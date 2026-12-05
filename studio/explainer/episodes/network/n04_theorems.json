@@ -1,0 +1,105 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Network Theory One Shot",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Chapter 4: Network theorems",
+   "narration": "Chapter four: the network theorems. Shortcuts that turn complicated circuits into simple ones: superposition, Thevenin, Norton, maximum power transfer, and a few more you must recognise in interviews.",
+   "kicker": "CHAPTER 4",
+   "title": "NETWORK THEOREMS",
+   "subtitle": "Superposition, Thevenin, Norton, max power"
+  },
+  {
+   "type": "theorem",
+   "chapter": "Superposition: both sources",
+   "narration": "Superposition: in a linear circuit with several sources, the response is the sum of the responses to each source acting alone. Here, a twelve volt and a six volt source feed a four ohm load through four ohm resistors. With both on, the load current is one point five amps.",
+   "mode": "both"
+  },
+  {
+   "type": "theorem",
+   "chapter": "Only the 12 V source",
+   "narration": "Turn off the six volt source. Turning off a voltage source means replacing it with a short circuit, zero volts. Now only the twelve volt source drives the load: one amp.",
+   "mode": "v1"
+  },
+  {
+   "type": "theorem",
+   "chapter": "Only the 6 V source",
+   "narration": "Now only the six volt source, with the twelve volt one shorted: zero point five amps. Add them: one plus zero point five, one point five amps. Exactly the total. Remember how to turn sources off: voltage sources become shorts, current sources become opens. And superposition works for voltages and currents, but never directly for power, because power isn't linear.",
+   "mode": "v2"
+  },
+  {
+   "type": "theorem",
+   "chapter": "Thevenin: open-circuit voltage",
+   "narration": "Thevenin's theorem: any linear circuit, seen from two terminals, is equivalent to one voltage source V T H in series with one resistance R T H. Step one: remove the load and find the open circuit voltage between A and B. Here, nine volts. That's V T H.",
+   "mode": "open"
+  },
+  {
+   "type": "theorem",
+   "chapter": "Thevenin: the resistance",
+   "narration": "Step two: turn off all independent sources, and find the resistance looking back into A and B. R one and R three, four ohms each, are now in parallel: two ohms. That's R T H. So the whole circuit is a nine volt source with two ohms. Put the four ohm load back: nine over two plus four, one point five amps. Same as before, but now trying a different load is instant: a one ohm load would get three amps.",
+   "mode": "rth"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Norton, and dependent sources",
+   "narration": "Norton's theorem is the current version: a current source I N in parallel with R N. R N equals R T H, and I N equals V T H over R T H: nine over two, four point five amps. It's the short circuit current between A and B. If the circuit has dependent sources, you can't just short the sources to find R T H. Instead, find V open circuit and I short circuit, and R T H equals V oc over I sc. Or apply a test source.",
+   "title": "NORTON",
+   "given": [
+    "VTH = 9 V",
+    "RTH = 2 Ω"
+   ],
+   "lines": [
+    "IN = VTH ÷ RTH = 4.5 A (short-circuit current)",
+    "RN = RTH = 2 Ω",
+    "with dependent sources: RTH = Voc ÷ Isc",
+    "or apply a test source Vt and find It"
+   ]
+  },
+  {
+   "type": "mpt",
+   "chapter": "Maximum power transfer",
+   "narration": "Maximum power transfer: a source delivers the most power to a load when the load resistance equals the Thevenin resistance. With nine volts and two ohms: the best load is two ohms, getting V T H squared over four R T H, eighty one over eight, about ten watts. But efficiency at that point is only fifty percent, because half the power is lost in R T H. Used in audio and radio matching, not in power systems.",
+   "vth": 9,
+   "rth": 2
+  },
+  {
+   "type": "numerical",
+   "chapter": "Other theorems",
+   "narration": "Four more to recognise. Reciprocity: in a passive network, a source at one place and a meter at another give the same reading if you swap them. Millman's theorem: parallel voltage sources with series resistances combine into one: V equals the sum of V over R, divided by the sum of one over R. Substitution: any branch can be replaced by a source with the same voltage or current. And Tellegen's theorem: the sum of V times I over every branch is zero, which is just conservation of energy.",
+   "title": "OTHER THEOREMS",
+   "given": [
+    "recognise them"
+   ],
+   "lines": [
+    "Reciprocity: swap source & meter → same reading",
+    "Millman: V = Σ(V/R) ÷ Σ(1/R)",
+    "Substitution: branch → equivalent source",
+    "Tellegen: Σ V·I = 0 (energy)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Numericals: theorems",
+   "narration": "Placement questions. One: V T H twelve volts, R T H three ohms. Current in a six ohm load? Twelve over nine, one point three three amps. Load for maximum power? Three ohms, getting one forty four over twelve, twelve watts. Two: a ten volt source with two ohms and a two amp current source with five ohms, both in parallel. Millman voltage? Ten over two plus two, seven, divided by a half plus a fifth, zero point seven: ten volts. Three: why can't we use superposition for power? Because power is current squared times R, which isn't linear.",
+   "title": "NUMERICALS",
+   "given": [
+    "placement"
+   ],
+   "lines": [
+    "I = 12 ÷ (3 + 6) = 1.33 A",
+    "max P at RL = 3 Ω: 144 ÷ 12 = 12 W",
+    "Millman: (10/2 + 2) ÷ (1/2 + 1/5) = 7 ÷ 0.7 = 10 V",
+    "superposition ✗ for power (I²R)"
+   ]
+  }
+ ]
+}

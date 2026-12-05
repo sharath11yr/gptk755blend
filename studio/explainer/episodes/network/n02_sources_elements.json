@@ -1,0 +1,126 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Network Theory One Shot",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Chapter 2: Elements and sources",
+   "narration": "Chapter two. Before we analyse circuits, let's name the parts properly. What makes an element active or passive, linear or non linear, and the four kinds of dependent source that appear in transistor models and in every placement test.",
+   "kicker": "CHAPTER 2",
+   "title": "ELEMENTS & SOURCES",
+   "subtitle": "Active, passive, ideal, practical, dependent"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Active and passive",
+   "narration": "An active element can supply energy to a circuit: batteries, generators, and the sources inside transistor models. A passive element can only absorb or store energy: resistors absorb it as heat, inductors and capacitors store it and give it back. A quick test: if an element can deliver more energy than it ever received, it's active. And the sign convention: when current enters the positive terminal of an element, it absorbs power, P equals V I. When current leaves the positive terminal, it delivers power.",
+   "title": "ACTIVE vs PASSIVE",
+   "given": [
+    "energy test"
+   ],
+   "lines": [
+    "active: can deliver energy (sources)",
+    "passive: absorbs/stores (R, L, C)",
+    "current INTO + terminal → absorbs P = V I",
+    "current OUT of + terminal → delivers power"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Linear, bilateral, lumped",
+   "narration": "Three more words. Linear: double the voltage, double the current, like a resistor. A diode is non linear. Bilateral: it behaves the same in both directions, like a resistor. A diode is unilateral. Lumped: the element sits at one point, like a resistor; a long transmission line is distributed. Most of network theory assumes linear, bilateral, lumped elements, which is why the theorems work.",
+   "title": "ELEMENT TYPES",
+   "given": [
+    "R",
+    "diode",
+    "cable"
+   ],
+   "lines": [
+    "linear: V ∝ I (R, L, C)  ·  diode: non-linear",
+    "bilateral: same both ways (R)  ·  diode: unilateral",
+    "lumped vs distributed (long lines)",
+    "theorems need LINEAR circuits"
+   ]
+  },
+  {
+   "type": "source",
+   "chapter": "Ideal and practical sources",
+   "narration": "An ideal voltage source keeps its voltage whatever current you draw. A real one has an internal resistance in series, so its voltage drops as the current rises. An ideal current source pushes the same current whatever the load. A real one has a resistance in parallel. And two rules students forget: never short an ideal voltage source, and never open circuit an ideal current source. Both are impossible conditions.",
+   "mode": "practical-v",
+   "v": 12,
+   "ri": 2
+  },
+  {
+   "type": "srctx",
+   "chapter": "Source transformation",
+   "narration": "A practical voltage source, V S with R in series, can be swapped for a current source V S over R with the same R in parallel. The load can't tell the difference. Here: twelve volts with four ohms becomes three amps with four ohms in parallel. The two ohm load gets two amps and four volts in both cases. This trick often turns a hard circuit into a simple one.",
+   "vs": 12,
+   "r": 4,
+   "rl": [
+    2
+   ],
+   "dir": "v2i"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Dependent sources",
+   "narration": "Dependent sources are controlled by a voltage or current somewhere else in the circuit. There are four. A voltage controlled voltage source, V C V S: output volts equal some number times a voltage, like an amplifier with gain. A current controlled current source, C C C S: like a B J T, where collector current equals beta times base current. A voltage controlled current source, like a MOSFET, I D equals g m times V G S. And a current controlled voltage source. They're drawn as diamonds. In mesh and nodal analysis, you write their controlling equation as one extra equation.",
+   "title": "DEPENDENT SOURCES",
+   "given": [
+    "diamond symbol"
+   ],
+   "lines": [
+    "VCVS: V = μ·Vx (amplifier)",
+    "CCCS: I = β·Ix (BJT)",
+    "VCCS: I = gm·Vx (MOSFET)",
+    "CCVS: V = r·Ix",
+    "add the controlling equation"
+   ]
+  },
+  {
+   "type": "stardelta",
+   "chapter": "Star-delta transformation",
+   "narration": "Some resistor networks are neither series nor parallel. The star delta transformation fixes that. A delta of six, twelve and eighteen ohms becomes a star. Each star resistor equals the product of the two delta resistors touching that corner, divided by the sum of all three. R A equals six times eighteen over thirty six, three ohms. R B, two ohms. R C, six ohms.",
+   "mode": "d2y",
+   "r": [
+    6,
+    12,
+    18
+   ]
+  },
+  {
+   "type": "stardelta",
+   "chapter": "Star to delta",
+   "narration": "And the other way. For each delta resistor, add up the products of the star resistors in pairs, and divide by the opposite star resistor. With a star of six, twelve and eighteen, the sum of products is three hundred and ninety six. R A B equals three ninety six over eighteen, twenty two. R C A, thirty three. R B C, sixty six. In a balanced Wheatstone bridge, no current flows through the middle resistor, so you can simply remove it.",
+   "mode": "y2d",
+   "r": [
+    6,
+    12,
+    18
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Numericals: elements and sources",
+   "narration": "Placement questions. One: a twelve volt source with two ohms internal resistance drives a ten ohm load. Terminal voltage? Current: twelve over twelve, one amp. Terminal voltage: twelve minus two, ten volts. Two: convert ten volts with five ohms in series into a current source. Two amps with five ohms in parallel. Three: three equal three ohm resistors in delta. Star equivalent? Each is three times three over nine, one ohm. Rule: for equal resistors, star equals delta divided by three.",
+   "title": "NUMERICALS",
+   "given": [
+    "placement"
+   ],
+   "lines": [
+    "12 V, 2 Ω, 10 Ω load → I = 1 A, Vt = 10 V",
+    "10 V + 5 Ω → 2 A ∥ 5 Ω",
+    "equal Δ 3 Ω → Y = 3 ÷ 3 = 1 Ω each",
+    "balanced bridge: middle R carries 0 A"
+   ]
+  }
+ ]
+}

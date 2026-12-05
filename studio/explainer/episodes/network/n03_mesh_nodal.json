@@ -1,0 +1,148 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Network Theory One Shot",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Chapter 3: Mesh and nodal analysis",
+   "narration": "Chapter three: the two systematic methods that solve any circuit. Mesh analysis, using loop currents and K V L. Nodal analysis, using node voltages and K C L. And their special cases: the supermesh and the supernode. We'll solve the same circuit both ways, and check that the answers agree.",
+   "kicker": "CHAPTER 3",
+   "title": "MESH & NODAL ANALYSIS",
+   "subtitle": "Including supermesh and supernode"
+  },
+  {
+   "type": "mesh",
+   "chapter": "Mesh analysis: step 1",
+   "narration": "Our circuit: twelve volts, R one two ohms, R two two ohms, R three four ohms in the middle, and R four two ohms. A mesh is a loop with no other loop inside it. This circuit has two meshes. Step one: give each mesh its own current, I one and I two, both drawn clockwise. The middle resistor R three is shared, so the current through it is I one minus I two.",
+   "mode": "label"
+  },
+  {
+   "type": "mesh",
+   "chapter": "Mesh 1: K V L",
+   "narration": "Step two: K V L around mesh one, going clockwise. Start at the battery: plus twelve volts. Through R one: minus two I one. Through R three: minus four times I one minus I two. The sum is zero. Simplify: six I one minus four I two equals twelve.",
+   "mode": "kvl1"
+  },
+  {
+   "type": "mesh",
+   "chapter": "Mesh 2: K V L",
+   "narration": "K V L around mesh two, clockwise. Through R two: minus two I two. Through R four: minus two I two. Through R three, now with current I two minus I one: minus four times I two minus I one. Sum zero. Simplify: minus four I one plus eight I two equals zero. Note: no source in this mesh, so the right side is zero.",
+   "mode": "kvl2"
+  },
+  {
+   "type": "mesh",
+   "chapter": "Solving",
+   "narration": "Two equations, two unknowns. From the second: I one equals two I two. Into the first: twelve I two minus four I two equals twelve, so I two is one point five amps, and I one is three amps. The current through R three is I one minus I two: one point five amps, downwards. If an answer comes out negative, the current simply flows opposite to the way you drew it.",
+   "mode": "solve"
+  },
+  {
+   "type": "mesh",
+   "chapter": "Supermesh",
+   "narration": "Now replace R three with a two amp current source in the shared branch. Problem: we can't write K V L through a current source, because we don't know its voltage. Solution: the supermesh. Combine both meshes into one big loop that goes around the current source, and write K V L around the outside: twelve minus two I one minus two I two minus two I two equals zero. Then add the source's equation: I two minus I one equals two amps. Solve: I one equals zero point six seven amps, I two equals two point six seven amps.",
+   "mode": "supermesh"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Supermesh: the solution",
+   "narration": "The algebra. K V L around the supermesh: two I one plus four I two equals twelve. The current source: I two equals I one plus two. Substitute: two I one plus four I one plus eight equals twelve, so six I one equals four, I one equals zero point six seven amps, and I two equals two point six seven amps. Rule: a current source on the outside edge of a mesh simply fixes that mesh current. A current source shared between two meshes needs a supermesh.",
+   "title": "SUPERMESH SOLVED",
+   "given": [
+    "2 A source between meshes"
+   ],
+   "lines": [
+    "KVL (outer loop): 12 = 2·I1 + 2·I2 + 2·I2",
+    "source: I2 − I1 = 2",
+    "→ 6·I1 = 4 → I1 = 0.67 A",
+    "I2 = 2.67 A"
+   ]
+  },
+  {
+   "type": "nodal",
+   "chapter": "Nodal analysis: step 1",
+   "narration": "Now the same circuit by nodal analysis. Step one: choose a reference node, ground, usually the one with the most connections: the bottom wire, zero volts. Step two: label the other node voltages. The top of the battery is twelve volts, already known. The unknowns are V a and V b.",
+   "mode": "label"
+  },
+  {
+   "type": "nodal",
+   "chapter": "K C L at node a",
+   "narration": "Step three: K C L at each unknown node, writing every current as leaving the node. At V a: through R one to the twelve volt node, V a minus twelve over two. Down through R three, V a over four. Through R two to V b, V a minus V b over two. Their sum is zero. Simplify: one point two five V a minus zero point five V b equals six.",
+   "mode": "kcla"
+  },
+  {
+   "type": "nodal",
+   "chapter": "K C L at node b",
+   "narration": "At V b: through R two back to V a, V b minus V a over two, and down through R four, V b over two. Sum zero: minus zero point five V a plus V b equals zero, so V b is half of V a.",
+   "mode": "kclb"
+  },
+  {
+   "type": "nodal",
+   "chapter": "Solving, and checking",
+   "narration": "Solve: one point two five V a minus zero point two five V a equals six, so V a equals six volts and V b equals three. Now any current: through R one, twelve minus six over two, three amps. That's exactly I one from mesh analysis. Through R three: six over four, one point five amps. Same answers, two methods.",
+   "mode": "solve"
+  },
+  {
+   "type": "nodal",
+   "chapter": "Supernode",
+   "narration": "Now put a two volt source between nodes a and b. We can't write the current through a voltage source directly. Solution: the supernode. Draw a bubble around both nodes and the source, and apply K C L to the whole bubble: V a minus twelve over two, plus V a over four, plus V b over two, equals zero. Add the source equation: V a minus V b equals two. Solve: V a equals five point six volts, V b equals three point six volts.",
+   "mode": "supernode"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Supernode: the solution",
+   "narration": "The algebra. K C L around the supernode: zero point five V a minus six plus zero point two five V a plus zero point five V b equals zero. The source: V b equals V a minus two. Substitute: one point two five V a minus seven equals zero, so V a equals five point six volts and V b equals three point six volts. Rule: a voltage source from a node to ground simply fixes that node's voltage. A voltage source between two non-ground nodes needs a supernode.",
+   "title": "SUPERNODE SOLVED",
+   "given": [
+    "2 V source between Va and Vb"
+   ],
+   "lines": [
+    "KCL (bubble): (Va−12)/2 + Va/4 + Vb/2 = 0",
+    "source: Va − Vb = 2",
+    "→ 1.25·Va = 7 → Va = 5.6 V",
+    "Vb = 3.6 V"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Mesh or nodal?",
+   "narration": "Which method should you use? Count the equations. Mesh needs one equation per mesh: branches minus nodes plus one. Nodal needs one per node, minus the reference. Choose the method with fewer equations. Many voltage sources? Nodal gets easier, since they fix node voltages. Many current sources? Mesh gets easier, since they fix mesh currents. And mesh analysis only works for planar circuits, ones you can draw with no crossing wires. Nodal works for any circuit.",
+   "title": "MESH vs NODAL",
+   "given": [
+    "count equations"
+   ],
+   "lines": [
+    "mesh eqns = B − N + 1",
+    "nodal eqns = N − 1",
+    "voltage sources → nodal · current sources → mesh",
+    "mesh only for planar circuits"
+   ]
+  },
+  {
+   "type": "graph",
+   "chapter": "Network topology",
+   "narration": "Network topology treats the circuit as a graph: nodes and branches. A tree connects every node with no loop; its branches are twigs, the rest are links. For N nodes, a tree has N minus one twigs, and the number of links, B minus N plus one, is exactly the number of independent loops: the number of mesh equations. Tie sets come from adding one link at a time, giving loop equations. Cut sets cut the graph in two, giving node equations.",
+   "mode": "tree"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Numericals: mesh and nodal",
+   "narration": "Placement questions. One: a circuit has six branches and four nodes. How many mesh equations and how many nodal equations? Mesh: six minus four plus one, three. Nodal: four minus one, three. Two: a ten volt source, two ohms, then a three ohm resistor to ground, and a six ohm resistor in parallel with it. Node voltage across the parallel pair? Three parallel six is two ohms, so V is ten times two over four, five volts. Three: in our mesh circuit, if R three is removed, what's the current? Twelve over two plus two plus two, two amps.",
+   "title": "NUMERICALS",
+   "given": [
+    "placement"
+   ],
+   "lines": [
+    "B = 6, N = 4 → mesh 3, nodal 3",
+    "3 ∥ 6 = 2 Ω → V = 10 × 2 ÷ 4 = 5 V",
+    "R3 removed → I = 12 ÷ 6 = 2 A",
+    "negative answer → direction reversed"
+   ]
+  }
+ ]
+}

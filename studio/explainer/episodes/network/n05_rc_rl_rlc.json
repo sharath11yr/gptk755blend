@@ -1,0 +1,135 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Network Theory One Shot",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Chapter 5: RC, RL and RLC",
+   "narration": "Chapter five: R C, R L and R L C circuits, explained like you're ten years old first, then properly. What each part does when you switch on, why things take time, and what happens when all three are together.",
+   "kicker": "CHAPTER 5",
+   "title": "RC · RL · RLC",
+   "subtitle": "The difference, explained simply"
+  },
+  {
+   "type": "numerical",
+   "chapter": "The simple picture",
+   "narration": "Think of three characters. The resistor, R, is a narrow pipe: it slows the flow, always, and turns energy into heat. The capacitor, C, is a water balloon: it fills up with charge, and as it fills it pushes back, until it's full and nothing flows. The inductor, L, is a heavy water wheel: it's hard to start, and once it's spinning it's hard to stop. Capacitors resist changes in voltage. Inductors resist changes in current. That's the whole difference.",
+   "title": "THREE CHARACTERS",
+   "given": [
+    "R",
+    "C",
+    "L"
+   ],
+   "lines": [
+    "R: narrow pipe → limits flow, makes heat",
+    "C: balloon → fills up, then stops current",
+    "L: heavy wheel → hard to start, hard to stop",
+    "C resists change in V · L resists change in I"
+   ]
+  },
+  {
+   "type": "rc",
+   "chapter": "RC: switching on",
+   "narration": "An R C circuit: a battery, a resistor and a capacitor. Switch on. The empty capacitor accepts charge easily, so the current is big at first: ten volts over one kilohm, ten milliamps. As the balloon fills, it pushes back, the current falls, and the capacitor voltage rises more and more slowly. The time constant tau equals R times C, one second here. After one tau, sixty three percent. After five tau, full.",
+   "mode": "charge",
+   "v": 10,
+   "r": 1000,
+   "c": 0.001
+  },
+  {
+   "type": "rl",
+   "chapter": "RL: switching on",
+   "narration": "An R L circuit: a battery, a resistor and an inductor. Switch on. Now it's the opposite. The heavy wheel won't move at first, so the current starts at zero and grows slowly, while the inductor's voltage starts high and falls. The time constant is L over R: ten henries over ten ohms, one second. After five tau, the current reaches its final value, V over R, one amp, and the inductor is just a wire.",
+   "mode": "on",
+   "v": 10,
+   "r": 10,
+   "l": 10
+  },
+  {
+   "type": "split",
+   "chapter": "RC vs RL, side by side",
+   "narration": "Side by side. In the R C circuit, the current jumps up at the start and then dies away, while the capacitor voltage creeps up. In the R L circuit, the current creeps up from zero, while the inductor voltage starts high and dies away. At the very first instant, a capacitor acts like a short circuit, and an inductor acts like an open circuit. After a long time, a capacitor acts like an open circuit, and an inductor acts like a short. Interviewers love that question.",
+   "a": {
+    "type": "rc",
+    "mode": "charge",
+    "v": 10,
+    "r": 1000,
+    "c": 0.001
+   },
+   "b": {
+    "type": "rl",
+    "mode": "on",
+    "v": 10,
+    "r": 10,
+    "l": 10
+   },
+   "la": "RC: current starts HIGH",
+   "lb": "RL: current starts at ZERO"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Initial and final conditions",
+   "narration": "The rules. At t equals zero plus, just after switching: a capacitor's voltage can't jump, so an uncharged capacitor is a short. An inductor's current can't jump, so an inductor with no current is an open. At t equals infinity, in D C steady state: a capacitor is an open circuit, and an inductor is a short circuit. With these four rules, you can solve the start and end of any switching circuit in seconds.",
+   "title": "INITIAL & FINAL",
+   "given": [
+    "t = 0⁺",
+    "t = ∞"
+   ],
+   "lines": [
+    "t=0⁺: VC can't jump → uncharged C = short",
+    "t=0⁺: IL can't jump → L = open",
+    "t=∞ (DC): C = open, L = short",
+    "v(t) = final + (initial − final)·e^(−t/τ)"
+   ]
+  },
+  {
+   "type": "damp",
+   "chapter": "RLC: all three together",
+   "narration": "Now put all three in series: an R L C circuit. The capacitor and inductor pass energy back and forth, like a spring and a mass. What happens depends on R. With a big resistance, ten ohms, the voltage rises slowly with no overshoot: overdamped. With exactly the right resistance, four ohms, it rises as fast as possible without overshooting: critically damped. With a small resistance, one ohm, it overshoots and rings before settling: underdamped. A car's suspension is tuned to be close to critically damped.",
+   "show": [
+    "over",
+    "crit",
+    "under"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "RLC formulas",
+   "narration": "The numbers. The natural frequency omega zero equals one over root L C: here one henry and a quarter farad, two radians per second. The damping depends on alpha, equal to R over two L. Overdamped if alpha is greater than omega zero, critically damped if equal, underdamped if less. Critical resistance: R equals two root L over C, two times root four, four ohms. Exactly the green curve.",
+   "title": "RLC DAMPING",
+   "given": [
+    "L = 1 H",
+    "C = 0.25 F"
+   ],
+   "lines": [
+    "ω0 = 1 ÷ √(LC) = 2 rad/s",
+    "α = R ÷ 2L",
+    "R_crit = 2√(L/C) = 2 × 2 = 4 Ω",
+    "R > 4 over · R = 4 critical · R < 4 under"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Numericals: transients",
+   "narration": "Placement questions. One: R ten k, C hundred microfarads. Time constant? One second. Time to full charge? Five seconds. Two: an R L circuit with twenty volts, five ohms, one henry. Final current? Four amps. Time constant? Zero point two seconds. Current at one tau? Sixty three percent of four, two point five two amps. Three: just after closing the switch, what's the current through an uncharged capacitor in series with ten volts and two ohms? It acts as a short: five amps.",
+   "title": "NUMERICALS",
+   "given": [
+    "placement"
+   ],
+   "lines": [
+    "τ = 10k × 100µ = 1 s, full ≈ 5 s",
+    "RL: I∞ = 20/5 = 4 A, τ = 1/5 = 0.2 s",
+    "I(τ) = 0.632 × 4 = 2.52 A",
+    "t = 0⁺: C short → I = 10 ÷ 2 = 5 A"
+   ]
+  }
+ ]
+}

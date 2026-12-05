@@ -1,0 +1,93 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Network Theory One Shot",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Chapter 7: Coupled circuits, two-ports, Laplace",
+   "narration": "Chapter seven: coupled coils and transformers, two-port networks, and the Laplace transform, the advanced tools of network theory.",
+   "kicker": "CHAPTER 7",
+   "title": "COUPLED · TWO-PORT · LAPLACE",
+   "subtitle": "The advanced tools"
+  },
+  {
+   "type": "coupled",
+   "chapter": "Mutual inductance",
+   "narration": "Two coils near each other share magnetic flux. A changing current in coil one induces a voltage in coil two: v two equals M times the rate of change of i one. M is the mutual inductance. The coupling coefficient k says how much flux they share, from zero to one: M equals k root L one L two. The induced voltage is biggest when i one changes fastest.",
+   "mode": "mutual",
+   "k": 0.5
+  },
+  {
+   "type": "coupled",
+   "chapter": "The dot convention",
+   "narration": "Which way is the induced voltage? Dots tell you. If current enters the dotted end of one coil, the induced voltage is positive at the dotted end of the other. In series, coils with aiding fluxes give L one plus L two plus two M. Opposing fluxes give L one plus L two minus two M.",
+   "mode": "dots",
+   "k": 0.5
+  },
+  {
+   "type": "twoport",
+   "chapter": "Two-port networks",
+   "narration": "A two port network is any circuit seen only from an input pair of terminals and an output pair. We don't care what's inside, only how V one, I one, V two and I two relate. Different parameter sets describe that relationship: Z, Y, h and A B C D.",
+   "mode": "box"
+  },
+  {
+   "type": "twoport",
+   "chapter": "Z parameters",
+   "narration": "Z parameters: V one equals z one one I one plus z one two I two, and V two equals z two one I one plus z two two I two. To measure them, open one port and drive the other. Inside our box is a T network: Z a two ohms, Z b four ohms, Z c six ohms. With port one open and one amp into port two: V two is ten volts, so z two two is ten ohms, and V one is six volts, so z one two is six ohms.",
+   "mode": "open1"
+  },
+  {
+   "type": "numerical",
+   "chapter": "All the parameter sets",
+   "narration": "For our T network: z one one equals Z a plus Z c, eight ohms. z two two equals Z b plus Z c, ten ohms. z one two equals z two one equals Z c, six ohms. Since z one two equals z two one, the network is reciprocal. Y parameters measure currents with ports shorted. h parameters mix them, used for transistors: h i e and h f e. A B C D parameters relate input to output, perfect for cascading stages: you just multiply the matrices.",
+   "title": "TWO-PORT PARAMETERS",
+   "given": [
+    "T: Za 2, Zb 4, Zc 6"
+   ],
+   "lines": [
+    "z11 = Za + Zc = 8 Ω · z22 = Zb + Zc = 10 Ω",
+    "z12 = z21 = Zc = 6 Ω (reciprocal)",
+    "Y: short-circuit · h: transistors (hie, hfe)",
+    "ABCD: cascade → multiply matrices"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Laplace in circuits",
+   "narration": "The Laplace transform turns differential equations into algebra. Each element becomes an impedance in s: a resistor is R, an inductor is s L, a capacitor is one over s C. Then you solve with ordinary circuit rules, and transform back. For an R C circuit driven by a step, V C of s equals V over s times one over one plus s R C, which transforms back to V times one minus e to the minus t over R C. The same curve we saw. Setting s equals j omega gives the A C impedances.",
+   "title": "LAPLACE",
+   "given": [
+    "s-domain"
+   ],
+   "lines": [
+    "R → R · L → sL · C → 1/(sC)",
+    "step input → V/s",
+    "RC: Vc(s) = V ÷ (s(1 + sRC))",
+    "→ V(1 − e^(−t/RC)) · s = jω gives AC"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Numericals: coupled and two-port",
+   "narration": "Placement questions. One: two coils, five millihenries and twenty millihenries, with k of zero point five. Mutual inductance? Zero point five times root a hundred, five millihenries. Total in series aiding? Five plus twenty plus ten, thirty five millihenries. Two: a two port has z one one five, z one two two, z two one two, z two two four. Is it reciprocal? Yes, z one two equals z two one. Three: Laplace impedance of a two henry inductor? Two s.",
+   "title": "NUMERICALS",
+   "given": [
+    "placement"
+   ],
+   "lines": [
+    "M = k√(L1L2) = 0.5 × √100 = 5 mH",
+    "series aiding: 5 + 20 + 2×5 = 35 mH",
+    "z12 = z21 → reciprocal",
+    "2 H → 2s"
+   ]
+  }
+ ]
+}

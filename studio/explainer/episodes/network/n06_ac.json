@@ -1,0 +1,146 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Network Theory One Shot",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Chapter 6: AC circuits and resonance",
+   "narration": "Chapter six: A C circuits. Sine waves, R M S, phasors, impedance, power factor, and resonance.",
+   "kicker": "CHAPTER 6",
+   "title": "AC CIRCUITS",
+   "subtitle": "Phasors, impedance, power, resonance"
+  },
+  {
+   "type": "phasor",
+   "chapter": "Where a sine wave comes from",
+   "narration": "A sine wave comes from rotation. Imagine an arrow spinning in a circle, like the coil inside a generator. Its height at every moment traces out a sine wave on the right. At zero degrees, height zero. At ninety degrees, maximum, the peak. At one eighty, back to zero. At two seventy, the negative peak. Then it repeats. This is the mains in India: the voltage rises to plus three hundred and twenty five volts, falls through zero to minus three hundred and twenty five, fifty times a second. v equals V m times sine theta.",
+   "mode": "gen",
+   "vm": 325,
+   "cycles": 2
+  },
+  {
+   "type": "dual",
+   "chapter": "Current direction in each half cycle",
+   "narration": "What does the current do? During the positive half cycle, the top terminal is positive, so conventional current flows out of the top, clockwise around the circuit, and electrons go the other way. During the negative half cycle, everything reverses: current flows anticlockwise. Every half cycle, the direction flips. Keep this picture in mind. When we study rectifiers, clippers and clampers, we'll trace the current path separately for the positive half and the negative half, exactly like this.",
+   "mode": "dcac",
+   "v": 9,
+   "r": 90
+  },
+  {
+   "type": "numerical",
+   "chapter": "Peak, peak-to-peak, period, frequency",
+   "narration": "The values of a sine wave. Peak, V m: the maximum, three hundred and twenty five volts. Peak to peak: from the top to the bottom, twice the peak, six hundred and fifty volts. Period, T: the time for one complete cycle. Frequency, f: the number of cycles per second, in hertz. They're related: f equals one over T. Fifty hertz means each cycle takes one over fifty, twenty milliseconds. Each half cycle, ten milliseconds.",
+   "title": "SINE WAVE VALUES",
+   "given": [
+    "Vm = 325 V",
+    "f = 50 Hz"
+   ],
+   "lines": [
+    "Vpp = 2 × Vm = 650 V",
+    "T = 1 ÷ f = 1 ÷ 50 = 20 ms",
+    "half cycle = 10 ms",
+    "ω = 2πf = 314 rad/s"
+   ]
+  },
+  {
+   "type": "phasor",
+   "chapter": "RMS: the useful value",
+   "narration": "Why do we call the mains two thirty volts, when it peaks at three twenty five? Because of R M S, root mean square. An A C voltage heats a resistor the same as a D C voltage of its R M S value. Square the wave, so negative parts become positive, take the average, then the square root. For a sine wave, R M S is the peak divided by root two, zero point seven zero seven times the peak. Three twenty five times zero point seven zero seven, two hundred and thirty volts. Meters read R M S. And the average of a full sine wave is zero, but the average of one half cycle is zero point six three seven times the peak, which we'll use for rectifiers.",
+   "mode": "rms",
+   "vm": 325,
+   "cycles": 2
+  },
+  {
+   "type": "phasor",
+   "chapter": "Phase",
+   "narration": "Phase is how far one wave is shifted from another. Here the current lags the voltage by sixty degrees: it reaches its peak a little later. Two waves with zero phase difference are in phase. A wave shifted by one hundred and eighty degrees is upside down, inverted. We'll see that a common emitter amplifier produces exactly that.",
+   "mode": "phase",
+   "vm": 325,
+   "phi": 60,
+   "cycles": 2
+  },
+  {
+   "type": "phasor",
+   "chapter": "R, L and C with AC",
+   "narration": "With a resistor, current and voltage are in phase. With an inductor, the current lags the voltage by ninety degrees: the coil resists the current changing, so it peaks later. With a capacitor, the current leads by ninety degrees: the capacitor must be filled with current before its voltage can rise. A memory trick: CIVIL. In a C, I leads V. V leads I in an L.",
+   "mode": "phase",
+   "vm": 10,
+   "phi": 90,
+   "cycles": 2,
+   "label1": "voltage",
+   "label2": "current (inductor)"
+  },
+  {
+   "type": "complex",
+   "chapter": "Phasors and complex numbers",
+   "narration": "To calculate A C circuits, we use complex numbers. A phasor is the arrow from before, frozen: its length is the magnitude, its angle is the phase. Written as a complex number, three plus j four has magnitude five and angle fifty three degrees. j means rotated by ninety degrees. Resistance is real, an inductor's impedance is plus j X L, a capacitor's is minus j X C. Then Ohm's law and all our methods work exactly as in D C.",
+   "mode": "plane",
+   "re": 3,
+   "im": 4
+  },
+  {
+   "type": "numerical",
+   "chapter": "Impedance and AC power",
+   "narration": "Impedance Z combines resistance and reactance: Z equals R plus j X. For a series R L: R three ohms, X L four ohms, Z is five ohms at fifty three degrees. With ten volts, the current is two amps, lagging by fifty three degrees. Power: real power P equals V I cos phi, the useful watts. Reactive power Q equals V I sin phi, energy sloshing back and forth, in vars. Apparent power S equals V I, in volt amps. Power factor equals cos phi: here zero point six.",
+   "title": "AC POWER",
+   "given": [
+    "R = 3 Ω, XL = 4 Ω",
+    "V = 10 V"
+   ],
+   "lines": [
+    "Z = 3 + j4 = 5∠53° Ω",
+    "I = 10 ÷ 5 = 2 A (lagging 53°)",
+    "P = VI cos φ = 20 × 0.6 = 12 W",
+    "Q = VI sin φ = 16 VAR · S = 20 VA"
+   ]
+  },
+  {
+   "type": "resonance",
+   "chapter": "Reactance against frequency",
+   "narration": "Put both reactances on one graph. A ten millihenry inductor's reactance rises in a straight line with frequency. A ten microfarad capacitor's reactance falls. They cross at one special frequency, where X L equals X C: about five hundred and three hertz. That's the resonant frequency: one over two pi root L C.",
+   "mode": "react"
+  },
+  {
+   "type": "resonance",
+   "chapter": "Series resonance",
+   "narration": "In a series R L C circuit, the total opposition, called impedance Z, is the square root of R squared plus X L minus X C, squared. At resonance, X L and X C cancel exactly, leaving only R. So the current peaks: with ten volts and ten ohms, one amp. With thirty ohms, a lower, wider peak. The sharpness is the quality factor Q: one over R times root L over C. Ten ohms gives Q of three point one six. Resonance is how radios select one station, as we'll see in filters.",
+   "mode": "curve",
+   "r": [
+    10,
+    30
+   ]
+  },
+  {
+   "type": "phasor",
+   "chapter": "Power in AC",
+   "narration": "In A C, power is voltage times current at each instant. When they're in phase, the product is always positive: real power delivered. When current lags or leads, some of the energy just flows back and forth without being used. The power factor, cos phi, tells you how much is actually used. A pure resistor has power factor one. A pure inductor or capacitor, zero.",
+   "mode": "power",
+   "vm": 10,
+   "phi": 60,
+   "cycles": 2
+  },
+  {
+   "type": "numerical",
+   "chapter": "Numericals: AC",
+   "narration": "Placement questions. One: what's the impedance of a hundred ohm resistor in series with a ten microfarad capacitor at a hundred and fifty nine hertz? X C equals one over two pi times one fifty nine times ten micro, a hundred ohms. Z equals a hundred minus j a hundred, a hundred and forty one ohms. Two: at resonance, what's the power factor of a series R L C? One, because X L and X C cancel. Three: a load draws five amps from two thirty volts at power factor zero point eight. Real power? Two thirty times five times zero point eight, nine twenty watts.",
+   "title": "NUMERICALS",
+   "given": [
+    "placement"
+   ],
+   "lines": [
+    "XC(159 Hz, 10 µF) ≈ 100 Ω",
+    "Z = 100 − j100 = 141∠−45° Ω",
+    "resonance → pf = 1",
+    "P = 230 × 5 × 0.8 = 920 W"
+   ]
+  }
+ ]
+}
