@@ -1,0 +1,179 @@
+{
+ "title": "How a Chip Is Made | Complete Flow From Idea to Silicon | VLSI",
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "How a chip is made",
+   "narration": "There are more transistors in your phone than there are people on Earth. Billions of them, each smaller than a virus, all on a piece of silicon the size of a fingernail. How is that even possible? In this video we follow one chip through its entire life: from an idea in an engineer's head, through design, verification and layout, to a factory that turns sand into a working processor. Every step, shown.",
+   "kicker": "VLSI",
+   "title": "HOW A CHIP IS MADE",
+   "subtitle": "From an idea to the chip in your phone"
+  },
+  {
+   "type": "dflow",
+   "chapter": "Step 1: the specification",
+   "narration": "Every chip starts as a specification. What must it do, how fast, using how much power, in how much area? Engineers call this P P A: power, performance, area. Architects then split the chip into blocks: processor cores, memory, buses, input and output. They also choose the instruction set, the language the processor understands, like ARM, x86, or the open RISC-V. For our example, a small chip with a counter and an A L U, running at one gigahertz on a seven nanometre process.",
+   "mode": "spec"
+  },
+  {
+   "type": "dflow",
+   "chapter": "Step 2: RTL design",
+   "narration": "Next, engineers describe the hardware in a hardware description language, like Verilog. It looks like code, but it describes circuits. This is a four bit counter. On every rising clock edge, if reset is high, q becomes zero, otherwise q becomes q plus one. This style is called R T L, register transfer level: it says how data moves between registers on each clock. Real chips have millions of lines of R T L, written by large teams.",
+   "mode": "rtl"
+  },
+  {
+   "type": "dflow",
+   "chapter": "Step 3: verification",
+   "narration": "Before anything is built, the design is tested in software. A testbench feeds in the clock and reset and checks every output. A simulator shows the waveforms: here the clock toggles, reset releases, and q counts zero, one, two, three. Engineers run thousands of tests, random and targeted, and measure coverage, how much of the design was exercised. A bug found now costs nothing. A bug found after manufacturing can cost millions, so verification takes most of the engineering effort.",
+   "mode": "sim"
+  },
+  {
+   "type": "dflow",
+   "chapter": "Step 4: logic synthesis",
+   "narration": "Now a synthesis tool turns the R T L into real logic gates. It reads the Verilog and maps it onto a standard cell library: pre-designed gates and flip flops provided for the factory's process. Our counter becomes four D flip flops and a few X O R and AND gates. The output is the netlist, a list of every gate and every connection. Static timing analysis then checks that every signal path is fast enough for one gigahertz.",
+   "mode": "synth"
+  },
+  {
+   "type": "dflow",
+   "chapter": "Step 5: physical design",
+   "narration": "Then the physical design. Floorplanning decides where each block sits on the chip. Placement positions millions of standard cells. Clock tree synthesis builds a network that delivers the clock to every flip flop at almost the same instant. And routing connects everything with metal wires across many layers. What was a list of gates becomes a real geometric layout.",
+   "mode": "pnr"
+  },
+  {
+   "type": "dflow",
+   "chapter": "Step 6: signoff and tape-out",
+   "narration": "Before manufacturing, final checks. Design rule check: does every shape obey the factory's rules for widths and spacings? Layout versus schematic: does the layout exactly match the netlist? Timing, power and voltage drop are verified. Then the final layout file, called G D S two, is sent to the factory. This moment is called tape-out, named after the days when designs were shipped on magnetic tape. Now the making begins.",
+   "mode": "gds"
+  },
+  {
+   "type": "fab",
+   "chapter": "Fab step 1: sand to pure silicon",
+   "narration": "Chips start as sand, which is mostly silicon dioxide. It's heated with carbon in a furnace to get silicon about ninety eight percent pure. That's nowhere near enough. Chemical refining purifies it to ninety nine point nine nine nine nine nine nine nine percent, nine nines, about one impurity per billion atoms. Any more impurity would act like uncontrolled doping, and the transistors wouldn't work.",
+   "mode": "sand"
+  },
+  {
+   "type": "fab",
+   "chapter": "Fab step 2: growing a single crystal",
+   "narration": "The pure silicon is melted at fourteen hundred degrees. A tiny seed crystal is dipped in and pulled up very slowly while rotating. The silicon atoms freeze onto the seed in a perfect, single crystal. This is the Czochralski method. The result is an ingot up to three hundred millimetres across and two metres long: one perfect crystal.",
+   "mode": "ingot"
+  },
+  {
+   "type": "fab",
+   "chapter": "Fab step 3: slicing wafers",
+   "narration": "The ingot is sliced with a diamond wire saw into thin discs called wafers, under a millimetre thick. They're polished until they're flatter and smoother than almost anything else humans make. Each wafer will hold hundreds of chips.",
+   "mode": "wafer"
+  },
+  {
+   "type": "fab",
+   "chapter": "Fab step 4: oxidation",
+   "narration": "The fabrication now repeats a few basic steps, again and again. The first is oxidation: the wafer is heated in oxygen or steam, and its surface turns into silicon dioxide, glass. This insulating layer protects the silicon, acts as a mask, and forms the gate oxide of transistors.",
+   "mode": "oxide"
+  },
+  {
+   "type": "fab",
+   "chapter": "Fab step 5: photolithography",
+   "narration": "The most important step: photolithography, how patterns are printed. The wafer is coated with a light sensitive photoresist. Ultraviolet light shines through a mask carrying the circuit pattern, and lenses shrink the image four times onto the wafer. Where light hits, the resist changes, and the developer washes it away. Now the pattern is on the wafer in resist. Modern machines use extreme ultraviolet light at thirteen point five nanometres, made by firing lasers at tiny droplets of tin. One such machine, made by A S M L, costs over a hundred and fifty million dollars.",
+   "mode": "litho"
+  },
+  {
+   "type": "fab",
+   "chapter": "Fab step 6: etching",
+   "narration": "Where the resist was removed, the oxide underneath is exposed. Etching removes it. A wet etch uses chemicals. A dry or plasma etch blasts it with ions straight down, which gives very sharp vertical walls for tiny features. Then the remaining resist is stripped off. Now the oxide itself carries the pattern.",
+   "mode": "etch"
+  },
+  {
+   "type": "fab",
+   "chapter": "Fab step 7: doping",
+   "narration": "Now we make the N and P regions you know from diodes and transistors. In ion implantation, dopant atoms, phosphorus for N type or boron for P type, are ionised, accelerated, and fired into the wafer. The oxide pattern blocks them everywhere except the openings. Then the wafer is heated, annealed, to repair the crystal and activate the dopants. This is how sources, drains and wells are made.",
+   "mode": "implant"
+  },
+  {
+   "type": "fab",
+   "chapter": "Fab step 8: deposition",
+   "narration": "Deposition adds thin films. Chemical vapour deposition lets gases react on the hot surface and leave a film. Sputtering knocks atoms off a target onto the wafer. Atomic layer deposition adds a single atomic layer at a time, for the thinnest films, like the gate oxide, just one or two nanometres thick, and the gate material on top.",
+   "mode": "depo"
+  },
+  {
+   "type": "fab",
+   "chapter": "Building one MOSFET",
+   "narration": "Put the steps together and you get a transistor. First, isolation trenches filled with oxide separate neighbouring transistors. Then the thin gate oxide and the gate. Then implants form the N plus source and drain, aligned to the gate. The transistor is covered in insulator, tungsten contacts are made to source, gate and drain, and the first copper wires connect them. Billions of these are built at once, side by side. Modern chips use FinFET and gate all around transistors, where the gate wraps around a thin fin or sheet of silicon for better control, but the idea is the same.",
+   "mode": "mosfet"
+  },
+  {
+   "type": "fab",
+   "chapter": "Fab step 9: the metal layers",
+   "narration": "Transistors alone do nothing until they're wired together. Above them, ten to fifteen layers of copper wiring are built, separated by insulator, connected vertically by vias. The lower layers carry fine local wiring between nearby gates. The upper layers are thick, carrying power and long distance signals. Each layer is polished perfectly flat before the next one is added. A modern chip has kilometres of wire.",
+   "mode": "metal"
+  },
+  {
+   "type": "fab",
+   "chapter": "Fab step 10: testing the wafer",
+   "narration": "After hundreds of steps over two or three months, the wafer is finished. Every chip on it is tested by probe needles that touch its pads and run test patterns. Some fail because of tiny defects, a speck of dust is enough. The fraction that works is the yield. Failed dies are marked and discarded later. Factories are clean rooms, ten thousand times cleaner than a hospital, to keep yield high.",
+   "mode": "probe"
+  },
+  {
+   "type": "fab",
+   "chapter": "Fab step 11: dicing",
+   "narration": "The wafer is mounted on tape and cut along the scribe lines with a diamond saw or a laser. Each small square is now a die, a bare chip. The good ones are picked for packaging.",
+   "mode": "dice"
+  },
+  {
+   "type": "fab",
+   "chapter": "Fab step 12: packaging and final test",
+   "narration": "A bare die is fragile and tiny. Packaging attaches it to a substrate, connects its pads with fine gold wire bonds or solder bumps, and seals it in plastic or ceramic, which also helps carry heat away. Solder balls underneath let it sit on a circuit board. Then final testing, and speed binning: chips that run faster are sold as the higher model. That's why two processors from the same wafer can be sold at different prices.",
+   "mode": "package"
+  },
+  {
+   "type": "numerical",
+   "chapter": "The whole journey",
+   "narration": "The whole journey, in order. Specification and architecture. R T L design. Verification. Synthesis to a netlist. Physical design and signoff. Tape-out. Then the factory: sand to pure silicon, ingot, wafers, then repeating oxidation, lithography, etching, doping and deposition to build transistors, then metal layers, wafer test, dicing, packaging and final test. From idea to your phone takes two to four years and thousands of engineers. In the full V L S I one shot, we go deep into every one of these steps.",
+   "title": "THE COMPLETE FLOW",
+   "given": [
+    "design",
+    "fabrication"
+   ],
+   "lines": [
+    "spec → RTL → verification → synthesis",
+    "→ physical design → signoff → TAPE-OUT",
+    "sand → ingot → wafer → (oxidise, litho, etch, dope, deposit) ×N",
+    "→ metal layers → wafer test → dice → package → final test"
+   ]
+  },
+  {
+   "type": "lab-outro",
+   "chapter": "Recap",
+   "narration": "That's how a chip is made. Design: spec, R T L, verification, synthesis, physical design, tape-out. Fabrication: purify silicon, grow a crystal, slice wafers, then build transistors and wires layer by layer with lithography, etching, doping and deposition, and finally test, dice and package. Next, the complete V L S I one shot, where we go deep into every step.",
+   "title": "FROM SAND TO SILICON",
+   "lines": [
+    "Design: spec → RTL → verify → synth → layout → tape-out",
+    "Fab: Si → wafer → litho/etch/dope/deposit → metal",
+    "Test → dice → package → your phone"
+   ],
+   "cta": "VLSI one shot next"
+  }
+ ],
+ "yt": {
+  "title": "How a Chip Is Made | Complete Flow From Idea to Silicon | VLSI",
+  "playlist": "VLSI",
+  "description": "The complete life of a chip: specification, RTL design in Verilog, verification, synthesis, physical design and tape-out, then fabrication from sand to silicon ingot, wafers, oxidation, photolithography (EUV), etching, ion implantation, deposition, building a MOSFET, copper metal layers, wafer test, dicing, packaging and binning.",
+  "tags": [
+   "how chips are made",
+   "vlsi",
+   "semiconductor manufacturing",
+   "photolithography",
+   "chip design flow",
+   "tape out",
+   "wafer fabrication",
+   "asml euv"
+  ]
+ }
+}

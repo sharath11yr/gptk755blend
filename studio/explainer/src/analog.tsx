@@ -3748,3 +3748,140 @@ export const OscScene: React.FC<any> = ({ dur, kind = "phase" }) => {
     <polyline points={q.join(" ")} fill="none" stroke={L.green} strokeWidth={5} /></svg></AbsoluteFill>;
 };
 ANALOG_SCENES.osc = OscScene;
+
+// ------------------------------------------------------------------ Chip fabrication (cross-section animations)
+/** {"type":"fab","mode":"sand"|"ingot"|"wafer"|"oxide"|"litho"|"etch"|"implant"|"depo"|"mosfet"|"metal"|"probe"|"dice"|"package"} */
+export const FabScene: React.FC<any> = ({ dur, mode = "litho" }) => {
+  const fr = useCurrentFrame(); const t = fr / 30;
+  const p = interpolate(fr, [dur * 0.06, dur * 0.94], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const T1 = { fill: L.text, fontFamily: MONO, fontWeight: 700 } as const;
+  const SI = "#8a96a3", OX = "#c9e3f5", PR = "#d46a9a", PO = "#6b5b95", CU = "#d08a4a";
+  const st = (a: number, b: number) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+  const side = (title: string, lines: string[]) => <g><text x={1440} y={200} textAnchor="middle" {...T1} fontSize={32}>{title}</text>
+    {lines.map((l, k) => <text key={k} x={1100} y={300 + k * 70} fill={L.text} fontFamily={SANS} fontSize={28} fontWeight={600} opacity={interpolate(p, [k * 0.14, k * 0.14 + 0.08], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}>• {l}</text>)}</g>;
+  const X0 = 120, XW = 860, Y0 = 760; // wafer cross-section: substrate top at Y0
+  const sub = <g><rect x={X0} y={Y0} width={XW} height={180} fill={SI} /><text x={X0 + XW / 2} y={Y0 + 110} textAnchor="middle" fill="#fff" fontFamily={SANS} fontSize={28} fontWeight={800}>P-type silicon wafer</text></g>;
+  let body: React.ReactNode;
+  if (mode === "sand") body = <g>
+    <ellipse cx={330} cy={760} rx={220} ry={60} fill="#e8d3a0" />{Array.from({ length: 60 }, (_, k) => <circle key={k} cx={130 + (k * 37) % 400} cy={720 + (k * 13) % 70} r={6} fill="#c9b07a" />)}
+    <text x={330} y={870} textAnchor="middle" {...T1} fontSize={26}>sand = SiO₂ (silica)</text>
+    <path d="M 580 700 L 700 700" stroke={L.amber} strokeWidth={8} markerEnd="" /><polygon points="700,685 730,700 700,715" fill={L.amber} />
+    <rect x={760} y={560} width={180} height={260} rx={20} fill="#4a5d70" /><circle cx={850} cy={640} r={40} fill="#ff7a30" opacity={0.6 + 0.3 * Math.sin(t * 5)} />
+    <text x={850} y={860} textAnchor="middle" {...T1} fontSize={24}>furnace + carbon, then chemical refining</text>
+    {side("STEP 1: SAND TO PURE SILICON", ["sand is silicon dioxide", "heated with carbon → 98% silicon", "refined (Siemens process) → 99.9999999% pure", "'nine nines': 1 impurity per billion atoms", "electronic-grade polysilicon"])}</g>;
+  else if (mode === "ingot") { const h = 400 * st(0.1, 0.9);
+    body = <g><rect x={300} y={700} width={300} height={140} rx={10} fill="#ff7a30" opacity={0.85} /><text x={450} y={790} textAnchor="middle" fill="#fff" fontFamily={SANS} fontSize={24} fontWeight={800}>molten silicon 1414 °C</text>
+      <line x1={450} y1={120} x2={450} y2={700 - h} stroke={L.wire} strokeWidth={6} /><rect x={380} y={700 - h} width={140} height={h} rx={20} fill={SI} transform={`rotate(${Math.sin(t) * 2} 450 ${700 - h / 2})`} />
+      <text x={470} y={200} {...T1} fontSize={24}>seed pulled up slowly, rotating</text>
+      {side("STEP 2: GROWING THE INGOT", ["Czochralski method", "a tiny seed crystal dips into molten Si", "pulled up slowly while rotating", "atoms line up into ONE perfect crystal", "ingot up to 300 mm wide, 2 m long"])}</g>; }
+  else if (mode === "wafer") body = <g><rect x={150} y={420} width={420} height={140} rx={60} fill={SI} />
+      {Array.from({ length: Math.round(8 * st(0.1, 0.8)) }, (_, k) => <ellipse key={k} cx={640 + k * 40} cy={490} rx={16} ry={70} fill="#b8c2cc" stroke="#6b7785" strokeWidth={2} />)}
+      <circle cx={760} cy={800} r={130} fill="url(#wg)" /><defs><radialGradient id="wg"><stop offset="0" stopColor="#e6ebf2" /><stop offset="1" stopColor="#8a96a3" /></radialGradient></defs>
+      <text x={760} y={970} textAnchor="middle" {...T1} fontSize={24}>polished mirror-smooth wafer</text>
+      {side("STEP 3: SLICING WAFERS", ["a diamond wire saw slices the ingot", "each wafer ≈ 0.7 mm thick, 300 mm wide", "lapped and polished (CMP) to atomic smoothness", "lightly doped P-type to start", "hundreds of chips will be built on each"])}</g>;
+  else if (mode === "oxide") { const o = 60 * st(0.1, 0.8);
+    body = <g>{sub}<rect x={X0} y={Y0 - o} width={XW} height={o} fill={OX} /><text x={X0 + XW / 2} y={Y0 - o / 2 + 10} textAnchor="middle" {...T1} fontSize={24}>{o > 20 ? "SiO₂ (oxide)" : ""}</text>
+      {Array.from({ length: 10 }, (_, k) => <circle key={k} cx={X0 + 40 + k * 85} cy={420 + ((k * 47 + t * 60) % 200)} r={10} fill="#7ac8ff" opacity={0.7} />)}<text x={X0 + XW / 2} y={380} textAnchor="middle" {...T1} fontSize={24}>O₂ / steam at 1000 °C</text>
+      {side("STEP 4: OXIDATION", ["wafer heated in oxygen or steam", "the surface turns into SiO₂ glass", "an excellent insulator", "used as masks, isolation, and the gate oxide", "thickness controlled to a few nanometres"])}</g>; }
+  else if (mode === "litho") { const s1 = st(0, 0.25), s2 = st(0.25, 0.6), s3 = st(0.6, 0.95);
+    body = <g>{sub}<rect x={X0} y={Y0 - 60} width={XW} height={60} fill={OX} /><rect x={X0} y={Y0 - 60 - 40 * s1} width={XW} height={40 * s1} fill={PR} opacity={s3 > 0 ? 1 : 1} />
+      {s3 > 0 && <rect x={X0 + 300} y={Y0 - 100} width={260} height={40} fill={L.bg0} opacity={s3} />}
+      <rect x={X0 + 60} y={300} width={XW - 120} height={22} fill="#333" /><rect x={X0 + 300} y={300} width={260} height={22} fill="#e8eef4" /><text x={X0 + XW / 2} y={285} textAnchor="middle" {...T1} fontSize={24}>mask (the chip pattern)</text>
+      {s2 > 0 && s2 < 1 && Array.from({ length: 6 }, (_, k) => <line key={k} x1={X0 + 310 + k * 48} y1={140} x2={X0 + 310 + k * 48} y2={Y0 - 100} stroke="#8a5cff" strokeWidth={6} opacity={0.6} />)}
+      <text x={X0 + XW / 2} y={130} textAnchor="middle" {...T1} fontSize={24} fill="#8a5cff">{s2 > 0 ? "UV / EUV light (13.5 nm)" : ""}</text>
+      <text x={X0 + XW / 2} y={Y0 - 120} textAnchor="middle" {...T1} fontSize={22} fill={PR}>{s1 < 1 ? "spin-coat photoresist" : s3 > 0 ? "developed: exposed resist washed away" : "photoresist"}</text>
+      {side("STEP 5: PHOTOLITHOGRAPHY", ["coat with light-sensitive photoresist", "shine UV through a mask with the pattern", "lenses shrink the image 4×", "develop: exposed resist dissolves", "EUV machines (ASML) print 10s of nm lines", "repeated 50-100 times per chip"])}</g>; }
+  else if (mode === "etch") { const e = st(0.1, 0.7), strip = st(0.75, 0.95);
+    body = <g>{sub}<rect x={X0} y={Y0 - 60} width={300} height={60} fill={OX} /><rect x={X0 + 560} y={Y0 - 60} width={XW - 560} height={60} fill={OX} />
+      <rect x={X0 + 300} y={Y0 - 60 + 60 * e} width={260} height={60 * (1 - e)} fill={OX} />
+      <rect x={X0} y={Y0 - 100} width={300} height={40} fill={PR} opacity={1 - strip} /><rect x={X0 + 560} y={Y0 - 100} width={XW - 560} height={40} fill={PR} opacity={1 - strip} />
+      {e < 1 && Array.from({ length: 8 }, (_, k) => <circle key={k} cx={X0 + 320 + (k * 31) % 220} cy={Y0 - 200 + ((k * 40 + t * 120) % 140)} r={8} fill="#ff5aa0" />)}
+      <text x={X0 + 430} y={Y0 - 220} textAnchor="middle" {...T1} fontSize={22} fill="#ff5aa0">plasma ions</text>
+      {side("STEP 6: ETCHING", ["remove material where the resist is open", "wet etch: chemical bath", "dry/plasma etch: ions blast straight down", "→ sharp vertical walls for tiny features", "then the resist is stripped off"])}</g>; }
+  else if (mode === "implant") { const d = st(0.1, 0.8);
+    body = <g>{sub}<rect x={X0} y={Y0 - 60} width={300} height={60} fill={OX} /><rect x={X0 + 560} y={Y0 - 60} width={XW - 560} height={60} fill={OX} />
+      <path d={`M ${X0 + 300} ${Y0} q 130 ${110 * d} 260 0`} fill="#2e5a87" opacity={0.85} /><text x={X0 + 430} y={Y0 + 50} textAnchor="middle" fill="#fff" fontFamily={SANS} fontSize={24} fontWeight={800}>{d > 0.4 ? "N+ region" : ""}</text>
+      {Array.from({ length: 10 }, (_, k) => <circle key={k} cx={X0 + 310 + (k * 27) % 240} cy={Y0 - 300 + ((k * 50 + t * 260) % 300)} r={7} fill={L.electron} />)}
+      <text x={X0 + 430} y={Y0 - 320} textAnchor="middle" {...T1} fontSize={22} fill={L.electron}>phosphorus ions, 10-200 keV</text>
+      {side("STEP 7: DOPING (ION IMPLANTATION)", ["accelerate dopant ions and fire them in", "phosphorus/arsenic → N-type", "boron → P-type", "oxide/resist blocks them elsewhere", "anneal (heat) repairs the crystal", "this makes the sources, drains and wells"])}</g>; }
+  else if (mode === "depo") { const g = st(0.1, 0.5), pz = st(0.5, 0.9);
+    body = <g>{sub}<rect x={X0 + 330} y={Y0 - 14 * g} width={200} height={14 * g} fill={OX} /><rect x={X0 + 330} y={Y0 - 14 - 100 * pz} width={200} height={100 * pz} fill={PO} />
+      <text x={X0 + 430} y={Y0 - 130} textAnchor="middle" {...T1} fontSize={22}>{pz > 0.5 ? "gate (poly / metal)" : g > 0.5 ? "gate oxide ~ 1-2 nm" : ""}</text>
+      {Array.from({ length: 12 }, (_, k) => <circle key={k} cx={X0 + 60 + (k * 71) % (XW - 120)} cy={300 + ((k * 31 + t * 80) % 260)} r={8} fill="#c9a0ff" opacity={0.7} />)}<text x={X0 + XW / 2} y={280} textAnchor="middle" {...T1} fontSize={22}>vapour atoms settle onto the wafer</text>
+      {side("STEP 8: DEPOSITION", ["add thin films of new material", "CVD: gases react on the surface", "PVD/sputtering: atoms knocked off a target", "ALD: one atomic layer at a time", "gate oxide, gate, insulators, metals"])}</g>; }
+  else if (mode === "mosfet") { const s = [st(0, 0.15), st(0.15, 0.3), st(0.3, 0.45), st(0.45, 0.6), st(0.6, 0.75), st(0.75, 0.9)];
+    body = <g>{sub}<rect x={X0} y={Y0} width={150} height={120 * s[0]} fill="#bfc8d2" /><rect x={X0 + XW - 150} y={Y0} width={150} height={120 * s[0]} fill="#bfc8d2" />
+      <path d={`M ${X0 + 190} ${Y0} q 90 ${90 * s[2]} 180 0`} fill="#2e5a87" opacity={s[2]} /><path d={`M ${X0 + 490} ${Y0} q 90 ${90 * s[2]} 180 0`} fill="#2e5a87" opacity={s[2]} />
+      <rect x={X0 + 370} y={Y0 - 12} width={120} height={12} fill={OX} opacity={s[1]} /><rect x={X0 + 370} y={Y0 - 92} width={120} height={80} fill={PO} opacity={s[1]} />
+      <rect x={X0 + 150} y={Y0 - 220} width={XW - 300} height={220 - 0} fill={OX} opacity={0.5 * s[3]} />
+      {[X0 + 280, X0 + 430, X0 + 580].map((x, k) => <rect key={k} x={x - 14} y={Y0 - 220} width={28} height={k === 1 ? 128 : 220} fill="#9aa5b1" opacity={s[4]} />)}
+      {[X0 + 280, X0 + 430, X0 + 580].map((x, k) => <rect key={k} x={x - 60} y={Y0 - 260} width={120} height={40} fill={CU} opacity={s[5]} />)}
+      {s[5] > 0.5 && <><text x={X0 + 280} y={Y0 - 280} textAnchor="middle" {...T1} fontSize={22}>S</text><text x={X0 + 430} y={Y0 - 280} textAnchor="middle" {...T1} fontSize={22}>G</text><text x={X0 + 580} y={Y0 - 280} textAnchor="middle" {...T1} fontSize={22}>D</text></>}
+      {side("BUILDING ONE MOSFET", ["1. isolation trenches (STI)", "2. gate oxide + gate", "3. implant N+ source & drain", "4. cover with insulator", "5. tungsten contacts", "6. first copper wires (S, G, D)"])}</g>; }
+  else if (mode === "metal") { const n = Math.round(1 + 9 * st(0.05, 0.9));
+    body = <g>{sub}{Array.from({ length: n }, (_, k) => <g key={k}><rect x={X0} y={Y0 - 40 - k * 50} width={XW} height={50} fill={OX} opacity={0.35} />
+        {Array.from({ length: 6 - Math.floor(k / 2) }, (_, j) => <rect key={j} x={X0 + 40 + j * (140 + k * 15)} y={Y0 - 30 - k * 50} width={60 + k * 10} height={18 + k * 2} fill={CU} />)}
+        <rect x={X0 + 70} y={Y0 - 12 - k * 50} width={10} height={20} fill="#9aa5b1" /></g>)}
+      <text x={X0 + XW / 2} y={Y0 - 60 - n * 50} textAnchor="middle" {...T1} fontSize={24}>metal layer {n}</text>
+      {side("STEP 9: METAL LAYERS", ["transistors are wired by copper lines", "10-15 stacked metal layers", "vias connect the layers vertically", "lower layers: thin local wires", "upper layers: thick power & global wires", "each layer polished flat (CMP)"])}</g>; }
+  else if (mode === "probe") { const dies = Array.from({ length: 80 }, (_, k) => [k % 10, Math.floor(k / 10)]); const cur = Math.floor(p * 80);
+    body = <g><circle cx={520} cy={560} r={360} fill="#c7d0da" />{dies.map(([i, j], k) => { const x = 520 - 300 + i * 60, y = 560 - 240 + j * 60; if (Math.hypot(x + 25 - 520, y + 25 - 560) > 330) return null; const bad = (k * 37) % 11 === 0;
+        return <rect key={k} x={x} y={y} width={54} height={54} fill={k < cur ? (bad ? L.red : L.green) : "#9aa5b1"} opacity={k < cur ? 0.85 : 0.6} />; })}
+      {side("STEP 10: WAFER TEST", ["probe needles touch every die", "run test patterns on each chip", "green: works · red: defect", "yield = good dies ÷ total", "bad dies are marked and later discarded"])}</g>; }
+  else if (mode === "dice") { const sp = 20 * st(0.3, 0.9);
+    body = <g>{Array.from({ length: 25 }, (_, k) => { const i = k % 5, j = Math.floor(k / 5); return <rect key={k} x={260 + i * (100 + sp)} y={260 + j * (100 + sp)} width={100} height={100} fill="#9aa5b1" stroke="#6b7785" strokeWidth={2} />; })}
+      {st(0, 0.3) < 1 && <line x1={240} y1={260 + 100 * Math.floor(st(0, 0.3) * 5)} x2={780} y2={260 + 100 * Math.floor(st(0, 0.3) * 5)} stroke={L.red} strokeWidth={4} />}
+      {side("STEP 11: DICING", ["wafer mounted on tape", "diamond saw or laser cuts the scribe lines", "each square is a 'die'", "good dies are picked for packaging"])}</g>; }
+  else { const s1 = st(0, 0.3), s2 = st(0.3, 0.6), s3 = st(0.6, 0.9);
+    body = <g><rect x={260} y={700} width={500} height={60} fill="#2e5a2e" opacity={0.8} />{Array.from({ length: 10 }, (_, k) => <circle key={k} cx={290 + k * 50} cy={770} r={12} fill="#c0c0c0" opacity={s3} />)}
+      <rect x={380} y={620 - 30 * (1 - s1)} width={260} height={60} fill="#9aa5b1" opacity={s1} /><text x={510} y={660} textAnchor="middle" {...T1} fontSize={22} opacity={s1}>die</text>
+      {Array.from({ length: 8 }, (_, k) => <path key={k} d={`M ${400 + k * 30} 620 q 0 -40 ${-120 + k * 10} 80`} fill="none" stroke="#d4af37" strokeWidth={3} opacity={s2} />)}
+      <rect x={340} y={540} width={340} height={160} rx={10} fill="#1b1b1b" opacity={s3 * 0.95} /><text x={510} y={630} textAnchor="middle" fill="#ddd" fontFamily={MONO} fontSize={28} fontWeight={800} opacity={s3}>CHIP</text>
+      {side("STEP 12: PACKAGING & FINAL TEST", ["die attached to a substrate", "wire bonds or flip-chip bumps connect it", "sealed in plastic/ceramic: protection + heat", "solder balls (BGA) to sit on a PCB", "final test & speed binning", "then into your phone"])}</g>; }
+  return <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%">{body}</svg></AbsoluteFill>;
+};
+ANALOG_SCENES.fab = FabScene;
+
+/** {"type":"dflow","mode":"spec"|"rtl"|"sim"|"synth"|"pnr"|"gds"} chip design flow, shown with real artifacts (code, waves, gates, layout) */
+export const DFlowScene: React.FC<any> = ({ dur, mode = "rtl" }) => {
+  const fr = useCurrentFrame(); const t = fr / 30;
+  const p = interpolate(fr, [dur * 0.06, dur * 0.94], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const T1 = { fill: L.text, fontFamily: MONO, fontWeight: 700 } as const;
+  const side = (title: string, lines: string[]) => <g><text x={1440} y={200} textAnchor="middle" {...T1} fontSize={32}>{title}</text>
+    {lines.map((l, k) => <text key={k} x={1100} y={300 + k * 70} fill={L.text} fontFamily={SANS} fontSize={28} fontWeight={600} opacity={interpolate(p, [k * 0.14, k * 0.14 + 0.08], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}>• {l}</text>)}</g>;
+  const code = ["module counter(", "  input  clk, rst,", "  output reg [3:0] q", ");", "  always @(posedge clk)", "    if (rst) q <= 0;", "    else     q <= q + 1;", "endmodule"];
+  let body: React.ReactNode;
+  if (mode === "spec") body = <g><rect x={140} y={200} width={760} height={680} rx={20} fill="#fffdf5" stroke="#c9b98a" strokeWidth={4} />
+    {["CHIP SPECIFICATION", "", "function : 4-bit counter + ALU core", "clock    : 1 GHz", "power    : < 50 mW", "area     : < 0.1 mm²", "process  : 7 nm", "interface: SPI, GPIO"].map((l, k) => <text key={k} x={180} y={270 + k * 70} {...T1} fontSize={k ? 28 : 34} fill={k ? L.text : L.amber} opacity={interpolate(p, [k * 0.1, k * 0.1 + 0.06], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}>{l}</text>)}
+    {side("STEP 1: SPECIFICATION & ARCHITECTURE", ["what must the chip do?", "targets: speed, power, area (PPA)", "architects split it into blocks", "CPU core, memory, buses, I/O", "decide the ISA: e.g. RISC-V or ARM"])}</g>;
+  else if (mode === "rtl") { const n = Math.ceil(p * code.length * 1.2);
+    body = <g><rect x={120} y={180} width={820} height={720} rx={16} fill="#1e2530" />{code.slice(0, n).map((l, k) => <text key={k} x={160} y={250 + k * 70} fill={k === 0 || k === 7 ? "#ff9f6b" : l.includes("always") || l.includes("if") || l.includes("else") ? "#7ac8ff" : "#d6e2ee"} fontFamily={MONO} fontSize={32} fontWeight={600} xmlSpace="preserve" style={{ fontVariantLigatures: "none" }}>{l}</text>)}
+      {side("STEP 2: RTL DESIGN (VERILOG)", ["hardware described as code", "RTL = Register Transfer Level", "says what happens on each clock edge", "this code becomes real flip-flops + adders", "languages: Verilog, SystemVerilog, VHDL"])}</g>; }
+  else if (mode === "sim") { const N = 16, cyc = Math.floor(p * N);
+    body = <g><text x={140} y={220} {...T1} fontSize={28}>simulation waveform</text>
+      {[["clk", 320], ["rst", 440], ["q[3:0]", 560]].map(([n, y]: any) => <text key={n} x={140} y={y + 10} {...T1} fontSize={26} fill={L.cyan}>{n}</text>)}
+      {Array.from({ length: cyc }, (_, k) => { const x = 300 + k * 40; const q = k < 2 ? 0 : (k - 2) % 16; return <g key={k}>
+        <polyline points={`${x},350 ${x},290 ${x + 20},290 ${x + 20},350 ${x + 40},350`} fill="none" stroke={L.green} strokeWidth={4} />
+        <line x1={x} y1={k < 2 ? 410 : 470} x2={x + 40} y2={k < 2 ? 410 : 470} stroke={L.amber} strokeWidth={4} />
+        <polygon points={`${x + 2},560 ${x + 6},530 ${x + 34},530 ${x + 38},560 ${x + 34},590 ${x + 6},590`} fill="none" stroke={L.text} strokeWidth={3} /><text x={x + 20} y={568} textAnchor="middle" {...T1} fontSize={18}>{q.toString(16)}</text></g>; })}
+      <text x={140} y={720} {...T1} fontSize={28} fill={L.green}>{cyc > 8 ? "✓ counts 0,1,2,3… as the spec says" : "running testbench…"}</text>
+      {side("STEP 3: VERIFICATION", ["a testbench drives inputs, checks outputs", "simulators: VCS, Xcelium, Verilator", "thousands of tests, random + directed", "coverage: did we test everything?", "~60-70% of design effort!"])}</g>; }
+  else if (mode === "synth") { const s = Math.min(1, p * 1.4);
+    body = <g><rect x={120} y={200} width={360} height={300} rx={12} fill="#1e2530" />{code.slice(4, 7).map((l, k) => <text key={k} x={140} y={260 + k * 60} fill="#d6e2ee" fontFamily={MONO} fontSize={20} xmlSpace="preserve" style={{ fontVariantLigatures: "none" }}>{l}</text>)}
+      <polygon points="500,340 560,320 560,360" fill={L.amber} />
+      {[0, 1, 2, 3].map((k) => <g key={k} opacity={Math.min(1, Math.max(0, s * 4 - k))}><rect x={620} y={200 + k * 150} width={110} height={90} rx={6} fill={L.bg0} stroke={L.amber} strokeWidth={4} />
+        <text x={675} y={252 + k * 150} textAnchor="middle" {...T1} fontSize={20}>D-FF</text><text x={675} y={278 + k * 150} textAnchor="middle" fill={L.dim} fontFamily={MONO} fontSize={16}>q[{k}]</text>
+        <path d={`M 800 ${215 + k * 150} q 40 0 40 30 q 0 30 -40 30 Z`} fill={L.bg0} stroke={L.cyan} strokeWidth={4} /><line x1={730} y1={245 + k * 150} x2={800} y2={245 + k * 150} stroke={L.wire} strokeWidth={3} />
+        <text x={900} y={252 + k * 150} {...T1} fontSize={18} fill={L.cyan}>XOR/AND</text></g>)}
+      {side("STEP 4: LOGIC SYNTHESIS", ["a tool (Synopsys DC, Cadence Genus, Yosys)", "turns RTL into real gates", "from a standard-cell library (AND, FF, …)", "output: the gate-level NETLIST", "STA checks every path meets 1 GHz"])}</g>; }
+  else if (mode === "pnr") { const s1 = Math.min(1, p * 2), s2 = Math.max(0, p * 2 - 1);
+    body = <g><rect x={140} y={180} width={760} height={760} fill="#0f1720" stroke="#4a5d70" strokeWidth={4} />
+      {Array.from({ length: 48 }, (_, k) => { const i = k % 8, j = Math.floor(k / 8); return <rect key={k} x={180 + i * 88} y={230 + j * 110} width={70 * s1} height={60} fill={["#4a7dff", "#3dd46a", "#ffb000", "#ff6a6a"][k % 4]} opacity={0.75} />; })}
+      {Array.from({ length: Math.round(40 * s2) }, (_, k) => { const x1 = 215 + (k * 97) % 700, y1 = 260 + (k * 61) % 640; return <polyline key={k} points={`${x1},${y1} ${x1 + ((k % 3) - 1) * 150},${y1} ${x1 + ((k % 3) - 1) * 150},${y1 + 110}`} fill="none" stroke={k % 2 ? "#d08a4a" : "#c9a0ff"} strokeWidth={3} />; })}
+      {side("STEP 5: PHYSICAL DESIGN", ["floorplan: where each block goes", "placement: millions of standard cells", "clock tree: clock reaches all FFs together", "routing: metal wires connect everything", "tools: Innovus, ICC2, OpenROAD"])}</g>; }
+  else { body = <g><rect x={140} y={180} width={760} height={760} fill="#0f1720" />{Array.from({ length: 160 }, (_, k) => { const x = 160 + (k * 53) % 720, y = 200 + (k * 97) % 720; return <rect key={k} x={x} y={y} width={20 + (k % 5) * 12} height={8 + (k % 3) * 6} fill={["#ff6a6a", "#4a7dff", "#3dd46a", "#ffb000", "#c9a0ff"][k % 5]} opacity={0.65} />; })}
+      <text x={520} y={980} textAnchor="middle" {...T1} fontSize={26} fill={L.green}>{p > 0.6 ? "✓ DRC clean · ✓ LVS match · TAPE-OUT!" : "running DRC / LVS…"}</text>
+      {side("STEP 6: SIGNOFF & TAPE-OUT", ["DRC: layout obeys the factory's rules", "LVS: layout matches the netlist", "timing, power, IR-drop signoff", "final layout file = GDSII / OASIS", "sent to the foundry = 'tape-out'"])}</g>; }
+  return <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%">{body}</svg></AbsoluteFill>;
+};
+ANALOG_SCENES.dflow = DFlowScene;
