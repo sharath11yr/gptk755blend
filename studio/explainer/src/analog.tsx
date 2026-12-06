@@ -3885,3 +3885,92 @@ export const DFlowScene: React.FC<any> = ({ dur, mode = "rtl" }) => {
   return <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%">{body}</svg></AbsoluteFill>;
 };
 ANALOG_SCENES.dflow = DFlowScene;
+
+// ------------------------------------------------------------------ Digital electronics engine
+/** {"type":"dig","mode":"bits"|"gates"|"cmos"|"nand"|"kmap"|"adder"|"mux"|"decoder"|"latch"|"dff"|"counter"|"shift"|"fsm","gate":"AND"|...} */
+const GATES: Record<string, (a: number, b: number) => number> = { AND: (a, b) => a & b, OR: (a, b) => a | b, NAND: (a, b) => 1 - (a & b), NOR: (a, b) => 1 - (a | b), XOR: (a, b) => a ^ b, XNOR: (a, b) => 1 - (a ^ b), NOT: (a) => 1 - a };
+export const DigScene: React.FC<any> = ({ dur, mode = "gates", gate = "AND", n = 4, mins = [] as number[] }) => {
+  const fr = useCurrentFrame(); const t = fr / 30;
+  const p = interpolate(fr, [dur * 0.04, dur * 0.96], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const T1 = { fill: L.text, fontFamily: MONO, fontWeight: 700 } as const;
+  const W = (pts: string, on = false) => <polyline points={pts} fill="none" stroke={on ? L.green : L.wire} strokeWidth={6} strokeLinejoin="round" />;
+  const bit = (x: number, y: number, v: number, lab = "") => <g><circle cx={x} cy={y} r={30} fill={v ? L.green : "#3a4a5a"} /><text x={x} y={y + 11} textAnchor="middle" fill="#fff" fontFamily={MONO} fontSize={32} fontWeight={800}>{v}</text>{lab && <text x={x} y={y - 44} textAnchor="middle" {...T1} fontSize={24}>{lab}</text>}</g>;
+  const gateShape = (x: number, y: number, g: string) => { const inv = g.startsWith("N") && g !== "NOT" || g === "XNOR"; const base = g.replace(/^N(?=AND|OR)/, "").replace("XNOR", "XOR");
+    return <g>{base === "AND" ? <path d={`M ${x} ${y - 70} L ${x + 80} ${y - 70} A 70 70 0 0 1 ${x + 80} ${y + 70} L ${x} ${y + 70} Z`} fill={L.bg0} stroke={L.amber} strokeWidth={6} />
+      : base === "NOT" ? <polygon points={`${x},${y - 60} ${x},${y + 60} ${x + 120},${y}`} fill={L.bg0} stroke={L.amber} strokeWidth={6} />
+      : <><path d={`M ${x} ${y - 70} Q ${x + 100} ${y - 70} ${x + 150} ${y} Q ${x + 100} ${y + 70} ${x} ${y + 70} Q ${x + 40} ${y} ${x} ${y - 70} Z`} fill={L.bg0} stroke={L.amber} strokeWidth={6} />{base === "XOR" && <path d={`M ${x - 20} ${y - 70} Q ${x + 20} ${y} ${x - 20} ${y + 70}`} fill="none" stroke={L.amber} strokeWidth={6} />}</>}
+      {(inv || g === "NOT") && <circle cx={x + (base === "NOT" ? 132 : 162)} cy={y} r={12} fill={L.bg0} stroke={L.amber} strokeWidth={5} />}
+      <text x={x + 60} y={y + 10} textAnchor="middle" {...T1} fontSize={26}>{g}</text></g>; };
+  const side = (title: string, lines: string[]) => <g><text x={1440} y={200} textAnchor="middle" {...T1} fontSize={32}>{title}</text>
+    {lines.map((l, k) => <text key={k} x={1100} y={300 + k * 70} fill={L.text} fontFamily={MONO} fontSize={26} fontWeight={600} opacity={interpolate(p, [k * 0.12, k * 0.12 + 0.06], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}>{l}</text>)}</g>;
+  let body: React.ReactNode;
+  if (mode === "bits") { const v = Math.floor(p * 15.99); const bs = [8, 4, 2, 1];
+    body = <g>{bs.map((w, k) => <g key={k}>{bit(240 + k * 160, 450, (v >> (3 - k)) & 1, `${w}`)}<text x={240 + k * 160} y={540} textAnchor="middle" fill={L.dim} fontFamily={MONO} fontSize={22}>2^{3 - k}</text></g>)}
+      <text x={480} y={680} textAnchor="middle" {...T1} fontSize={40}>binary {v.toString(2).padStart(4, "0")} = decimal {v} = hex {v.toString(16).toUpperCase()}</text>
+      <text x={480} y={760} textAnchor="middle" fill={L.dim} fontFamily={SANS} fontSize={26}>each place is worth double the one to its right</text>
+      {side("NUMBER SYSTEMS", [`decimal ${v}`, `= ${bs.filter((w) => v & w).join(" + ") || "0"}`, `binary  ${v.toString(2).padStart(4, "0")}`, `hex     ${v.toString(16).toUpperCase()}`, `BCD     0000 ${v.toString(2).padStart(4, "0")}${v > 9 ? " (invalid BCD)" : ""}`, `Gray    ${(v ^ (v >> 1)).toString(2).padStart(4, "0")}`])}</g>; }
+  else if (mode === "gates") { const step = Math.min(3, Math.floor(p * 4)); const a = step >> 1, b = step & 1; const f = GATES[gate]; const y = gate === "NOT" ? f(a, 0) : f(a, b);
+    const rows = gate === "NOT" ? [[0], [1]] : [[0, 0], [0, 1], [1, 0], [1, 1]];
+    body = <g>{bit(200, gate === "NOT" ? 540 : 470, a, "A")}{gate !== "NOT" && bit(200, 610, b, "B")}{W(`230,${gate === "NOT" ? 540 : 470} 440,${gate === "NOT" ? 540 : 500}`, !!a)}{gate !== "NOT" && W(`230,610 440,580`, !!b)}
+      {gateShape(440, 540, gate)}{W(`${gate === "NOT" ? 584 : 614},540 760,540`, !!y)}{bit(800, 540, y, "Y")}
+      <text x={1440} y={200} textAnchor="middle" {...T1} fontSize={32}>{gate} TRUTH TABLE</text>
+      {rows.map((r, k) => { const out = gate === "NOT" ? f(r[0], 0) : f(r[0], r[1]); const cur = gate === "NOT" ? r[0] === a : (r[0] === a && r[1] === b);
+        return <text key={k} x={1300} y={320 + k * 80} {...T1} fontSize={34} fill={cur ? L.amber : L.text}>{gate === "NOT" ? `A=${r[0]}  →  Y=${out}` : `A=${r[0]} B=${r[1]}  →  Y=${out}`}</text>; })}
+      <text x={1440} y={700} textAnchor="middle" fill={L.dim} fontFamily={SANS} fontSize={26}>{({ AND: "1 only if ALL inputs are 1", OR: "1 if ANY input is 1", NOT: "flips the input", NAND: "AND, then NOT: 0 only if all are 1", NOR: "OR, then NOT: 1 only if all are 0", XOR: "1 if inputs are DIFFERENT", XNOR: "1 if inputs are the SAME" } as any)[gate]}</text></g>; }
+  else if (mode === "cmos" || mode === "nand") { const nand = mode === "nand"; const step = Math.min(3, Math.floor(p * 4)); const a = step >> 1, b = nand ? step & 1 : 0;
+    const y = nand ? 1 - (a & b) : 1 - a;
+    const sw = (x: number, yy: number, on: boolean, pmos: boolean, lab: string) => <g><rect x={x - 40} y={yy - 50} width={80} height={100} rx={10} fill={on ? "rgba(46,196,160,0.3)" : L.bg0} stroke={on ? L.green : L.dim} strokeWidth={4} />
+      <text x={x} y={yy + 8} textAnchor="middle" {...T1} fontSize={20}>{lab}</text><text x={x + 60} y={yy + 8} {...T1} fontSize={18} fill={on ? L.green : L.dim}>{on ? "ON" : "off"}</text></g>;
+    body = <g><line x1={200} y1={200} x2={900} y2={200} stroke={L.red} strokeWidth={6} /><text x={200} y={180} {...T1} fontSize={24} fill={L.red}>VDD (1)</text><line x1={200} y1={900} x2={900} y2={900} stroke={L.wire} strokeWidth={6} /><text x={200} y={940} {...T1} fontSize={24}>GND (0)</text>
+      {nand ? <>{W("420,200 420,300")}{W("620,200 620,300")}{sw(420, 350, !a, true, "P(A)")}{sw(620, 350, !b, true, "P(B)")}{W("420,400 420,480 620,480 620,400")}{W("520,480 520,560")}
+          {sw(520, 610, !!a, false, "N(A)")}{W("520,660 520,700")}{sw(520, 750, !!b, false, "N(B)")}{W("520,800 520,900")}{W("520,480 780,480", !!y)}</>
+        : <>{W("520,200 520,300")}{sw(520, 350, !a, true, "PMOS")}{W("520,400 520,560")}{sw(520, 610, !!a, false, "NMOS")}{W("520,660 520,900")}{W("520,480 780,480", !!y)}</>}
+      {bit(820, 480, y, "Y")}{bit(200, 480, a, "A")}{nand && bit(200, 620, b, "B")}
+      {side(nand ? "CMOS NAND: 4 TRANSISTORS" : "CMOS NOT: 2 TRANSISTORS", nand ? ["PMOS in PARALLEL to VDD", "NMOS in SERIES to GND", "Y = 0 only if A AND B = 1", "both NMOS on → path to 0", "any PMOS on → path to 1", "NAND = universal gate"] : ["A = 0: PMOS ON → Y = 1", "A = 1: NMOS ON → Y = 0", "one always off: no DC path", "→ almost no power", "every gate is built like this"])}</g>; }
+  else if (mode === "kmap") { const ms: number[] = mins.length ? mins : [0, 2, 5, 7, 8, 10, 13, 15]; const gray = [0, 1, 3, 2];
+    const showG = p > 0.4;
+    body = <g><text x={520} y={180} textAnchor="middle" {...T1} fontSize={28}>4-variable K-map: F = Σm({ms.join(",")})</text>
+      {gray.map((r, i) => gray.map((c, j) => { const m = r * 4 + c; const on = ms.includes(m); return <g key={`${i}${j}`}><rect x={300 + j * 130} y={260 + i * 130} width={130} height={130} fill={on ? "rgba(46,196,160,0.25)" : L.bg0} stroke={L.wire} strokeWidth={3} />
+        <text x={365 + j * 130} y={340 + i * 130} textAnchor="middle" {...T1} fontSize={40} fill={on ? L.green : L.dim}>{on ? 1 : 0}</text><text x={300 + j * 130 + 8} y={282 + i * 130} fill={L.dim} fontFamily={MONO} fontSize={16}>m{m}</text></g>; }))}
+      {gray.map((c, j) => <text key={j} x={365 + j * 130} y={245} textAnchor="middle" {...T1} fontSize={22}>{c.toString(2).padStart(2, "0")}</text>)}{gray.map((r, i) => <text key={i} x={270} y={335 + i * 130} textAnchor="end" {...T1} fontSize={22}>{r.toString(2).padStart(2, "0")}</text>)}
+      <text x={240} y={240} {...T1} fontSize={20} fill={L.dim}>AB\CD</text>
+      {showG && <><rect x={435} y={395} width={250} height={250} rx={30} fill="none" stroke={L.red} strokeWidth={6} /><text x={560} y={800} textAnchor="middle" {...T1} fontSize={26} fill={L.red}>middle quad → B·D</text>
+        <rect x={290} y={250} width={540} height={520} rx={30} fill="none" stroke={L.cyan} strokeWidth={4} strokeDasharray="12 8" /><text x={560} y={850} textAnchor="middle" {...T1} fontSize={26} fill={L.cyan}>4 corners → B'·D'</text></>}
+      {side("SIMPLIFYING WITH A K-MAP", ["neighbours differ in ONE bit (Gray order)", "group 1s in 1, 2, 4, 8 (powers of 2)", "groups wrap around edges & corners", "bigger groups → simpler terms", "F = B·D + B'·D'  =  B XNOR D"])}</g>; }
+  else if (mode === "adder") { const step = Math.min(7, Math.floor(p * 8)); const a = (step >> 2) & 1, b = (step >> 1) & 1, ci = step & 1; const s = a ^ b ^ ci, co = (a & b) | (ci & (a ^ b));
+    body = <g>{bit(180, 380, a, "A")}{bit(180, 520, b, "B")}{bit(180, 660, ci, "Cin")}{gateShape(400, 450, "XOR")}{gateShape(640, 540, "XOR")}{gateShape(640, 760, "AND")}{gateShape(400, 700, "AND")}
+      {W(`210,380 400,420`, !!a)}{W(`210,520 400,480`, !!b)}{W(`550,450 640,510`, !!(a ^ b))}{W(`210,660 640,570`, !!ci)}{W(`790,540 880,540`, !!s)}{bit(920, 540, s, "SUM")}{bit(920, 800, co, "Cout")}
+      {side("FULL ADDER", [`A=${a} B=${b} Cin=${ci}`, `SUM  = A ⊕ B ⊕ Cin = ${s}`, `Cout = AB + Cin(A ⊕ B) = ${co}`, `binary: ${a}+${b}+${ci} = ${co}${s}`, "chain n of them → n-bit adder", "carry ripples → slow (lookahead fixes)"])}</g>; }
+  else if (mode === "mux") { const sel = Math.min(3, Math.floor(p * 4)); const ins = [0, 1, 1, 0];
+    body = <g><polygon points="420,250 620,330 620,750 420,830" fill={L.bg0} stroke={L.amber} strokeWidth={6} /><text x={520} y={550} textAnchor="middle" {...T1} fontSize={30}>4:1 MUX</text>
+      {ins.map((v, k) => <g key={k}>{bit(240, 320 + k * 150, v, `I${k}`)}{W(`270,${320 + k * 150} 420,${320 + k * 150}`, k === sel && !!v)}{k === sel && <circle cx={420} cy={320 + k * 150} r={14} fill={L.amber} />}</g>)}
+      {W(`620,540 800,540`, !!ins[sel])}{bit(840, 540, ins[sel], "Y")}<text x={520} y={900} textAnchor="middle" {...T1} fontSize={28}>select S1 S0 = {sel.toString(2).padStart(2, "0")} → Y = I{sel}</text>
+      {side("MULTIPLEXER", ["many inputs → one output", "select lines choose which", "2ⁿ inputs need n select lines", "used: data routing, buses", "a MUX can build ANY logic function", "DEMUX: one input → many outputs"])}</g>; }
+  else if (mode === "decoder") { const v = Math.min(7, Math.floor(p * 8));
+    body = <g>{[2, 1, 0].map((k, i) => bit(200, 380 + i * 150, (v >> k) & 1, `A${k}`))}<rect x={380} y={260} width={240} height={560} rx={14} fill={L.bg0} stroke={L.amber} strokeWidth={6} /><text x={500} y={550} textAnchor="middle" {...T1} fontSize={28}>3:8 DEC</text>
+      {Array.from({ length: 8 }, (_, k) => <g key={k}>{W(`620,${290 + k * 70} 740,${290 + k * 70}`, k === v)}<circle cx={760} cy={290 + k * 70} r={20} fill={k === v ? L.green : "#3a4a5a"} /><text x={800} y={298 + k * 70} {...T1} fontSize={22}>Y{k}</text></g>)}
+      {side("DECODER", [`input ${v.toString(2).padStart(3, "0")} → only Y${v} = 1`, "n inputs → 2ⁿ outputs", "selects ONE memory chip/row", "encoder: the reverse", "priority encoder: highest input wins", "7-segment decoder drives displays"])}</g>; }
+  else if (mode === "latch" || mode === "dff") { const N = 16; const k = Math.floor(p * N); const clk = (i: number) => (i % 2); const D = [0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0];
+    const Q: number[] = []; let q = 0; for (let i = 0; i < N; i++) { if (mode === "dff") { if (i > 0 && clk(i) === 1 && clk(i - 1) === 0) q = D[i]; } else { if (clk(i)) q = D[i]; } Q.push(q); }
+    const wave = (y: number, arr: number[], col: string, lab: string) => <g><text x={140} y={y + 10} {...T1} fontSize={26} fill={col}>{lab}</text>
+      <polyline points={arr.slice(0, k + 1).flatMap((v, i) => [`${260 + i * 50},${y + 30 - v * 60}`, `${310 + i * 50},${y + 30 - v * 60}`]).join(" ")} fill="none" stroke={col} strokeWidth={5} /></g>;
+    body = <g>{wave(260, Array.from({ length: N }, (_, i) => clk(i)), L.cyan, "CLK")}{wave(440, D, L.amber, "D")}{wave(620, Q, L.green, "Q")}
+      {side(mode === "dff" ? "D FLIP-FLOP (EDGE-TRIGGERED)" : "D LATCH (LEVEL-TRIGGERED)", mode === "dff" ? ["Q copies D ONLY at the rising edge", "between edges, D changes are ignored", "the basic memory cell of registers", "setup time: D stable before the edge", "hold time: D stable after the edge"] : ["while CLK = 1: Q follows D (transparent)", "while CLK = 0: Q holds its value", "SR latch: two cross-coupled NORs", "S=R=1 forbidden in SR latch", "JK fixes it: J=K=1 toggles"])}</g>; }
+  else if (mode === "counter") { const v = Math.floor(p * 16) % 16;
+    body = <g>{[0, 1, 2, 3].map((k) => <g key={k}><rect x={180 + k * 190} y={380} width={140} height={160} rx={10} fill={L.bg0} stroke={L.amber} strokeWidth={5} /><text x={250 + k * 190} y={470} textAnchor="middle" {...T1} fontSize={24}>T-FF {k}</text>{bit(250 + k * 190, 620, (v >> k) & 1, `Q${k}`)}</g>)}
+      <text x={540} y={800} textAnchor="middle" {...T1} fontSize={40}>count = {v} ({v.toString(2).padStart(4, "0")})</text>
+      {side("4-BIT COUNTER", ["each FF toggles when the one before falls", "counts 0 → 15, then wraps to 0", "n flip-flops → mod 2ⁿ counter", "ripple (async) vs synchronous", "mod-10 (decade) counter: reset at 10", "frequency divider: Q3 = clock ÷ 16"])}</g>; }
+  else if (mode === "shift") { const D = [1, 0, 1, 1, 0, 0, 1, 0]; const k = Math.min(8, Math.floor(p * 9)); const reg = [0, 0, 0, 0].map((_, i) => (k - 1 - i >= 0 ? D[k - 1 - i] : 0));
+    body = <g>{reg.map((v, i) => <g key={i}><rect x={260 + i * 170} y={420} width={140} height={140} rx={10} fill={L.bg0} stroke={L.amber} strokeWidth={5} />{bit(330 + i * 170, 490, v, `Q${i}`)}</g>)}
+      <text x={180} y={500} textAnchor="end" {...T1} fontSize={26} fill={L.cyan}>in →</text><text x={600} y={700} textAnchor="middle" {...T1} fontSize={28}>after {k} clocks, serial input {D.slice(0, k).join("")}</text>
+      {side("SHIFT REGISTER", ["bits move one place per clock", "SISO, SIPO, PISO, PIPO", "serial → parallel: UART, SPI", "shift left = × 2, shift right = ÷ 2", "ring / Johnson counters"])}</g>; }
+  else { const st = ["IDLE", "GOT 1", "GOT 10", "FOUND 101"]; const cur = Math.min(3, Math.floor(p * 4));
+    body = <g>{st.map((s, k) => <g key={k}><circle cx={250 + (k % 2) * 400} cy={330 + Math.floor(k / 2) * 380} r={95} fill={k === cur ? "rgba(46,196,160,0.3)" : L.bg0} stroke={k === cur ? L.green : L.amber} strokeWidth={6} />
+        <text x={250 + (k % 2) * 400} y={340 + Math.floor(k / 2) * 380} textAnchor="middle" {...T1} fontSize={24}>{s}</text></g>)}
+      <path d="M 345 330 L 555 330" stroke={L.wire} strokeWidth={4} /><text x={450} y={315} textAnchor="middle" {...T1} fontSize={22}>1</text>
+      <path d="M 650 425 L 650 615" stroke={L.wire} strokeWidth={4} /><text x={670} y={520} {...T1} fontSize={22}>0</text>
+      <path d="M 555 710 L 345 710" stroke={L.wire} strokeWidth={4} /><text x={450} y={695} textAnchor="middle" {...T1} fontSize={22}>1</text>
+      {side("FINITE STATE MACHINE: DETECT 101", ["states remember what we've seen", "each clock: input → next state", "Moore: output depends on state only", "Mealy: on state AND input", "traffic lights, vending machines, protocols"])}</g>; }
+  return <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%">{body}</svg></AbsoluteFill>;
+};
+ANALOG_SCENES.dig = DigScene;

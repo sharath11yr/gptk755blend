@@ -1,0 +1,102 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Digital Electronics One Shot",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Chapter 2: K-maps and combinational circuits",
+   "narration": "Chapter two: combinational circuits, where the output depends only on the inputs right now. First a fast way to simplify logic, the Karnaugh map, then the circuits every processor uses: adders, multiplexers, decoders and comparators.",
+   "kicker": "CHAPTER 2",
+   "title": "COMBINATIONAL CIRCUITS",
+   "subtitle": "K-maps, adders, MUX, decoders"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Truth table to SOP",
+   "narration": "Any logic function can be written from its truth table. Sum of products: for every row where the output is one, write the inputs as an AND term, with a bar on any input that's zero, then OR all the terms together. Each such term is a minterm. Product of sums does the opposite, using the zero rows. These are called canonical forms.",
+   "title": "SOP & POS",
+   "given": [
+    "truth table"
+   ],
+   "lines": [
+    "output-1 rows → minterms (AND terms)",
+    "OR them: F = Σm(…)",
+    "output-0 rows → maxterms → POS: F = ΠM(…)",
+    "then simplify (K-map)"
+   ]
+  },
+  {
+   "type": "dig",
+   "chapter": "The Karnaugh map",
+   "narration": "A Karnaugh map arranges the truth table in a grid, in Gray code order, so that neighbouring cells differ in only one variable. Our function has ones at minterms zero, two, five, seven, eight, ten, thirteen and fifteen. Now group the ones in blocks of one, two, four or eight. The middle four form a group: in all of them B and D are one, so the term is B D. The four corners are also neighbours, because the map wraps around: there, B and D are zero, B bar D bar. So F equals B D plus B bar D bar, which is B X N O R D. Eight minterms become one gate.",
+   "mode": "kmap",
+   "mins": [
+    0,
+    2,
+    5,
+    7,
+    8,
+    10,
+    13,
+    15
+   ]
+  },
+  {
+   "type": "dig",
+   "chapter": "Half adder and full adder",
+   "narration": "Adding binary numbers. A half adder adds two bits: the sum is A X O R B, and the carry is A AND B. A full adder also takes a carry in from the previous column: the sum is A X O R B X O R C in, and the carry out is A B plus C in times A X O R B. Chain four full adders, and you can add four bit numbers: the ripple carry adder. Its weakness: each carry must wait for the previous one. Carry look ahead adders compute the carries in parallel, which is why processors are fast.",
+   "mode": "adder"
+  },
+  {
+   "type": "dig",
+   "chapter": "Multiplexer",
+   "narration": "A multiplexer is a data selector: many inputs, one output, and select lines that choose which input gets through. A four to one MUX needs two select lines. With select one zero, input two appears at the output. A demultiplexer does the reverse. Multiplexers route data inside processors, and a MUX can implement any logic function directly from its truth table.",
+   "mode": "mux"
+  },
+  {
+   "type": "dig",
+   "chapter": "Decoder and encoder",
+   "narration": "A decoder turns a binary number into one active output: three inputs, eight outputs, and only the selected one goes high. Decoders select memory chips and rows. An encoder does the reverse: one active input becomes its binary code. A priority encoder handles several active inputs by choosing the highest. And a seven segment decoder turns a number into the right segments of a display.",
+   "mode": "decoder"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Comparator and parity",
+   "narration": "A magnitude comparator tells whether A is equal to, greater than, or less than B. Equality uses X N O R gates: A equals B when every bit pair matches. A parity generator, a chain of X O R gates, produces a bit that makes the number of ones even, so the receiver can detect a single flipped bit.",
+   "title": "COMPARATOR & PARITY",
+   "given": [
+    "A vs B"
+   ],
+   "lines": [
+    "A = B: all bits equal → AND of XNORs",
+    "A > B: first differing bit has A = 1",
+    "parity bit = XOR of all data bits",
+    "detects any single-bit error"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Numericals: combinational",
+   "narration": "Placement questions. One: how many select lines for a sixteen to one MUX? Four. Two: half adder outputs for one and one? Sum zero, carry one. Three: how many outputs does a four to sixteen decoder have, and how many are active? Sixteen, one. Four: implement F of A B C with ones at minterms one, two, four, seven: that's A X O R B X O R C, odd parity. Five: what's a don't care? An input combination that never happens, which you can group as a one or a zero to simplify.",
+   "title": "NUMERICALS",
+   "given": [
+    "placement"
+   ],
+   "lines": [
+    "16:1 MUX → 4 select lines",
+    "half adder 1+1 → S = 0, C = 1",
+    "4:16 decoder → 16 outputs, 1 active",
+    "Σm(1,2,4,7) = A ⊕ B ⊕ C",
+    "don't care (X): use it as 0 or 1"
+   ]
+  }
+ ]
+}

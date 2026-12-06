@@ -1,0 +1,116 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Digital Electronics One Shot",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Chapter 1: Gates and Boolean algebra",
+   "narration": "Chapter one: logic gates. Tiny circuits that take ones and zeros in and give a one or zero out, following a rule. Every digital system is built from these.",
+   "kicker": "CHAPTER 1",
+   "title": "LOGIC GATES",
+   "subtitle": "AND, OR, NOT, NAND, NOR, XOR, built from transistors"
+  },
+  {
+   "type": "dig",
+   "chapter": "AND gate",
+   "narration": "The AND gate. The output is one only if both inputs are one. Watch all four combinations: zero zero gives zero, zero one gives zero, one zero gives zero, one one gives one. Like two switches in series: the bulb lights only if both are closed. Written Y equals A dot B.",
+   "mode": "gates",
+   "gate": "AND"
+  },
+  {
+   "type": "dig",
+   "chapter": "OR gate",
+   "narration": "The OR gate: the output is one if any input is one. Only zero zero gives zero. Like two switches in parallel. Written Y equals A plus B. Careful: plus here means OR, not addition.",
+   "mode": "gates",
+   "gate": "OR"
+  },
+  {
+   "type": "dig",
+   "chapter": "NOT gate",
+   "narration": "The NOT gate, or inverter: one input, and the output is the opposite. Zero becomes one, one becomes zero. Written with a bar over A, or A prime.",
+   "mode": "gates",
+   "gate": "NOT"
+  },
+  {
+   "type": "dig",
+   "chapter": "NAND and NOR",
+   "narration": "NAND is AND followed by NOT: the output is zero only when both inputs are one. NOR is OR followed by NOT: the output is one only when both are zero. These two are called universal gates: you can build every other gate from NAND alone, or from NOR alone. That's why chips are full of them.",
+   "mode": "gates",
+   "gate": "NAND"
+  },
+  {
+   "type": "dig",
+   "chapter": "XOR and XNOR",
+   "narration": "XOR, exclusive OR: the output is one when the inputs are different. It's the heart of adders and parity checkers. XNOR is its opposite: one when the inputs are the same, an equality detector.",
+   "mode": "gates",
+   "gate": "XOR"
+  },
+  {
+   "type": "dig",
+   "chapter": "How a gate is built: CMOS NOT",
+   "narration": "How is a gate physically built? With MOSFETs, in C M O S. A NOT gate is one P channel MOSFET to the supply and one N channel MOSFET to ground. Input zero: the PMOS turns on, the NMOS off, and the output connects to the supply: one. Input one: the NMOS turns on, and the output connects to ground: zero. One transistor is always off, so almost no power is wasted.",
+   "mode": "cmos"
+  },
+  {
+   "type": "dig",
+   "chapter": "CMOS NAND",
+   "narration": "A NAND gate uses four transistors: two PMOS in parallel to the supply, and two NMOS in series to ground. The output only connects to ground when both NMOS are on, when A and B are both one. Otherwise at least one PMOS pulls it high. That's why NAND is the cheapest, fastest gate in C M O S, and why so much logic is built from it.",
+   "mode": "nand"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Boolean algebra",
+   "narration": "Boolean algebra lets us simplify logic. The key laws. A plus zero equals A, A dot one equals A. A plus one equals one, A dot zero equals zero. A plus A equals A. A plus A bar equals one, A dot A bar equals zero. And De Morgan's laws, the most asked: the complement of A dot B equals A bar plus B bar, and the complement of A plus B equals A bar dot B bar. Break the bar, change the sign.",
+   "title": "BOOLEAN LAWS",
+   "given": [
+    "De Morgan"
+   ],
+   "lines": [
+    "A + 0 = A, A·1 = A, A + 1 = 1, A·0 = 0",
+    "A + A' = 1, A·A' = 0, A + A = A",
+    "(A·B)' = A' + B'",
+    "(A + B)' = A'·B'  (break the bar, change the sign)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Simplifying an expression",
+   "narration": "Simplify A B plus A B bar. Factor out A: A times B plus B bar. B plus B bar is one, so the answer is just A. Another: A plus A B. Factor A: A times one plus B, which is A. This is the absorption law. Simplification means fewer gates, less power, smaller chips.",
+   "title": "SIMPLIFICATION",
+   "given": [
+    "AB + AB'",
+    "A + AB"
+   ],
+   "lines": [
+    "AB + AB' = A(B + B') = A",
+    "A + AB = A(1 + B) = A (absorption)",
+    "A + A'B = A + B",
+    "fewer gates → less area & power"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Numericals: gates",
+   "narration": "Placement questions. One: build NOT from a NAND? Tie both inputs together. Two: how many two input NAND gates make an XOR? Four. Three: output of a NOR gate with inputs one and zero? Zero. Four: which gates are universal? NAND and NOR. Five: simplify the complement of A plus B bar. De Morgan: A bar dot B.",
+   "title": "NUMERICALS",
+   "given": [
+    "placement"
+   ],
+   "lines": [
+    "NOT from NAND: tie inputs",
+    "XOR = 4 NAND gates",
+    "NOR(1,0) = 0",
+    "universal: NAND, NOR",
+    "(A + B')' = A'·B"
+   ]
+  }
+ ]
+}

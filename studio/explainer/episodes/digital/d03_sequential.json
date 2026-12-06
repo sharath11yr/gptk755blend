@@ -1,0 +1,97 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Digital Electronics One Shot",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Chapter 3: Sequential circuits",
+   "narration": "Chapter three: sequential circuits, which have memory. Their output depends on the inputs and on what happened before. This is how computers remember: latches, flip flops, registers, counters and state machines.",
+   "kicker": "CHAPTER 3",
+   "title": "SEQUENTIAL CIRCUITS",
+   "subtitle": "Latches, flip-flops, counters, registers, FSMs"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Memory from gates: the SR latch",
+   "narration": "Cross connect two NOR gates, the output of each feeding the other. Now the circuit can hold a value. Set, S equals one: Q becomes one, and stays one even after S returns to zero. Reset, R equals one: Q becomes zero and stays. S and R both zero: it holds. S and R both one is forbidden, because both outputs would be forced to zero, and the next state is unpredictable.",
+   "title": "SR LATCH",
+   "given": [
+    "2 NOR gates"
+   ],
+   "lines": [
+    "S=1, R=0 → Q = 1 (set)",
+    "S=0, R=1 → Q = 0 (reset)",
+    "S=0, R=0 → hold (memory!)",
+    "S=1, R=1 → forbidden"
+   ]
+  },
+  {
+   "type": "dig",
+   "chapter": "D latch",
+   "narration": "The D latch fixes that with one data input. While the clock, or enable, is high, Q follows D: it's transparent. While the clock is low, Q holds whatever it had. Watch the waveforms: during each high clock, Q copies D; during low clock, it freezes.",
+   "mode": "latch"
+  },
+  {
+   "type": "dig",
+   "chapter": "D flip-flop",
+   "narration": "A D flip flop changes only at the clock edge, the instant the clock rises. Between edges, D can change freely and Q ignores it. This is what makes synchronous design work: every flip flop in a chip updates at the same instant. D must be stable a little before the edge, the setup time, and a little after, the hold time. Violate them, and the flip flop can misbehave.",
+   "mode": "dff"
+  },
+  {
+   "type": "numerical",
+   "chapter": "JK and T flip-flops",
+   "narration": "The J K flip flop: J equals one sets, K equals one resets, both zero holds, and both one toggles, Q flips to its opposite. No forbidden state. The T flip flop is a J K with J and K tied together: T equals one toggles on every clock, T equals zero holds. T flip flops make counters. Every flip flop has a characteristic table and an excitation table, which we use for design.",
+   "title": "JK & T FLIP-FLOPS",
+   "given": [
+    "J, K, T"
+   ],
+   "lines": [
+    "JK: 00 hold, 01 reset, 10 set, 11 toggle",
+    "T = 1 → toggle, T = 0 → hold",
+    "D: Q(next) = D",
+    "race-around fixed by edge triggering"
+   ]
+  },
+  {
+   "type": "dig",
+   "chapter": "Counters",
+   "narration": "Connect T flip flops so each toggles when the previous one falls, and you get a counter: it counts zero, one, two up to fifteen, then wraps around. That's a ripple, or asynchronous, counter. In a synchronous counter, all flip flops share the clock, which is faster. With n flip flops, you count to two to the n. A mod ten counter resets when it reaches ten, used in clocks. And each stage divides the frequency by two.",
+   "mode": "counter"
+  },
+  {
+   "type": "dig",
+   "chapter": "Shift registers",
+   "narration": "A shift register is a row of D flip flops, each feeding the next. On each clock, every bit moves one place. Feed bits in serially, and after four clocks they're all available in parallel: serial to parallel conversion, used in serial communication like U A R T and S P I. Shifting left multiplies by two, shifting right divides by two.",
+   "mode": "shift"
+  },
+  {
+   "type": "dig",
+   "chapter": "Finite state machines",
+   "narration": "A finite state machine uses flip flops to remember which state it's in, and logic to decide the next state from the current state and the input. This one detects the pattern one zero one in a stream of bits. In a Moore machine, the output depends only on the state. In a Mealy machine, on the state and the input. Traffic lights, vending machines and communication protocols are all state machines.",
+   "mode": "fsm"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Numericals: sequential",
+   "narration": "Placement questions. One: how many flip flops for a mod twelve counter? Four, since two to the three is only eight. Two: a four bit ripple counter is clocked at one megahertz. Frequency at the last output? One megahertz over sixteen, sixty two point five kilohertz. Three: difference between a latch and a flip flop? A latch is level triggered, a flip flop is edge triggered. Four: what happens if setup time is violated? Metastability: the output can hover between zero and one for a while.",
+   "title": "NUMERICALS",
+   "given": [
+    "placement"
+   ],
+   "lines": [
+    "mod-12 → 4 FFs (2⁴ = 16 ≥ 12)",
+    "1 MHz ÷ 16 = 62.5 kHz",
+    "latch: level · flip-flop: edge",
+    "setup violation → metastability"
+   ]
+  }
+ ]
+}

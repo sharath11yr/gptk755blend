@@ -1,0 +1,104 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Digital Electronics One Shot",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Chapter 4: Logic families, converters, memory",
+   "narration": "Chapter four: the real world. Logic families and their voltage levels, connecting digital to analog with A D Cs and D A Cs, and the different kinds of memory.",
+   "kicker": "CHAPTER 4",
+   "title": "FAMILIES · ADC/DAC · MEMORY",
+   "subtitle": "How real digital chips behave"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Logic families: TTL and CMOS",
+   "narration": "Logic families are the technologies used to build gates. T T L uses bipolar transistors, runs on five volts, and is fast but power hungry. C M O S uses MOSFETs, consumes almost no power when idle, works from one to fifteen volts, and dominates today. Key specs: V I H, the lowest input voltage taken as one; V I L, the highest taken as zero; noise margin, the gap that protects against noise; fan out, how many gates one output can drive; propagation delay; and power.",
+   "title": "LOGIC FAMILIES",
+   "given": [
+    "TTL",
+    "CMOS"
+   ],
+   "lines": [
+    "TTL: BJTs, 5 V, fast, higher power",
+    "CMOS: MOSFETs, ~0 static power, dominant",
+    "noise margin NMH = VOH − VIH",
+    "fan-out, propagation delay, power-delay product"
+   ]
+  },
+  {
+   "type": "opamp",
+   "chapter": "Comparators and ADCs",
+   "narration": "Converting analog to digital starts with a comparator: an op amp that outputs one if the input is above a reference, zero if below. A flash A D C uses many comparators at once, the fastest type. A successive approximation A D C tries one bit at a time, like a binary search, and is the most common. The resolution of an n bit A D C is the full scale voltage over two to the n.",
+   "kind": "comp"
+  },
+  {
+   "type": "numerical",
+   "chapter": "DAC and ADC numbers",
+   "narration": "A digital to analog converter turns a binary number into a voltage, often with an R 2 R resistor ladder. Output equals the number over two to the n, times the reference. Resolution, the voltage of one step: for an eight bit converter with five volts, five over two fifty six, nineteen point five millivolts. Sampling must be at least twice the highest frequency, the Nyquist rule, which we'll meet in communication.",
+   "title": "ADC / DAC",
+   "given": [
+    "8-bit",
+    "Vref = 5 V"
+   ],
+   "lines": [
+    "resolution = 5 ÷ 256 = 19.5 mV",
+    "DAC: Vout = (D ÷ 2ⁿ) × Vref",
+    "D = 128 → 2.5 V",
+    "SAR ADC: n steps (binary search)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Memory types",
+   "narration": "Memories store bits. R A M, random access memory, loses its data without power. S R A M uses six transistors per bit, a pair of cross coupled inverters, fast, used for cache. D R A M uses one transistor and one capacitor per bit, dense and cheap, but the charge leaks, so it must be refreshed thousands of times a second: your computer's main memory. R O M keeps data without power: mask ROM, PROM, EPROM, EEPROM and flash, used in phones and SSDs. Memory size: address lines n give two to the n locations.",
+   "title": "MEMORY",
+   "given": [
+    "RAM vs ROM"
+   ],
+   "lines": [
+    "SRAM: 6T, fast, no refresh (cache)",
+    "DRAM: 1T1C, dense, needs refresh (main memory)",
+    "Flash/EEPROM: non-volatile (SSD, phones)",
+    "n address lines → 2ⁿ locations"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Numericals: final round",
+   "narration": "Final placement round. One: a memory has twelve address lines and eight data lines. Capacity? Four K by eight, four kilobytes. Two: a ten bit A D C with a ten point two four volt reference. Resolution? Ten millivolts. Three: why is C M O S power low? One transistor in each pair is always off. Four: the output of a four bit counter after twenty clocks from zero? Twenty mod sixteen, four. Five: which is faster, S R A M or D R A M? S R A M, no refresh, used as cache.",
+   "title": "FINAL ROUND",
+   "given": [
+    "placement"
+   ],
+   "lines": [
+    "12 address, 8 data → 4K × 8 = 4 KB",
+    "10-bit, 10.24 V → 10 mV per step",
+    "CMOS: no DC path → low power",
+    "20 mod 16 = 4",
+    "SRAM faster (cache), DRAM denser"
+   ]
+  },
+  {
+   "type": "lab-outro",
+   "chapter": "Course complete",
+   "narration": "That completes digital electronics: binary and codes, gates built from transistors, Boolean algebra and K maps, adders, multiplexers and decoders, latches, flip flops, counters, registers and state machines, logic families, converters and memories. Next in this series: the microprocessor, built from exactly these parts.",
+   "title": "DIGITAL ELECTRONICS COMPLETE",
+   "lines": [
+    "Numbers · gates · Boolean · K-maps",
+    "Adders · MUX · decoders",
+    "Flip-flops · counters · FSMs",
+    "Families · ADC/DAC · memory"
+   ],
+   "cta": "Subscribe for more"
+  }
+ ]
+}
