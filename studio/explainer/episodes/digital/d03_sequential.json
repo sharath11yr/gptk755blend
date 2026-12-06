@@ -19,19 +19,10 @@
    "subtitle": "Latches, flip-flops, counters, registers, FSMs"
   },
   {
-   "type": "numerical",
+   "type": "dig",
    "chapter": "Memory from gates: the SR latch",
-   "narration": "Cross connect two NOR gates, the output of each feeding the other. Now the circuit can hold a value. Set, S equals one: Q becomes one, and stays one even after S returns to zero. Reset, R equals one: Q becomes zero and stays. S and R both zero: it holds. S and R both one is forbidden, because both outputs would be forced to zero, and the next state is unpredictable.",
-   "title": "SR LATCH",
-   "given": [
-    "2 NOR gates"
-   ],
-   "lines": [
-    "S=1, R=0 → Q = 1 (set)",
-    "S=0, R=1 → Q = 0 (reset)",
-    "S=0, R=0 → hold (memory!)",
-    "S=1, R=1 → forbidden"
-   ]
+   "narration": "Here's the magic of memory. Two NOR gates, each output feeding back into the other gate's input. Set: S equals one forces Q to one. Now let S go back to zero: Q stays one! The feedback loop holds it. That's memory. Reset: R equals one forces Q to zero, and it stays zero when R returns. S and R both zero: hold. S and R both one: both outputs forced to zero, which breaks the rule that Q bar is the opposite of Q, so it's forbidden.",
+   "mode": "srlatch"
   },
   {
    "type": "dig",
@@ -44,6 +35,27 @@
    "chapter": "D flip-flop",
    "narration": "A D flip flop changes only at the clock edge, the instant the clock rises. Between edges, D can change freely and Q ignores it. This is what makes synchronous design work: every flip flop in a chip updates at the same instant. D must be stable a little before the edge, the setup time, and a little after, the hold time. Violate them, and the flip flop can misbehave.",
    "mode": "dff"
+  },
+  {
+   "type": "dig",
+   "chapter": "JK flip-flop in action",
+   "narration": "The J K flip flop, live. While J is one and K zero, Q is set. With both zero, it holds. With both one, watch Q toggle, flipping on every rising clock edge. With J zero and K one, it resets. In older level triggered J K latches, J equals K equals one made Q toggle again and again while the clock was high: the race around condition. Edge triggering, or a master slave design, fixes it.",
+   "mode": "jk"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Excitation tables and conversions",
+   "narration": "To design counters we need excitation tables: given the present state and the desired next state, what inputs are needed? For a D flip flop, D equals the next state. For J K: zero to zero needs J zero, K anything; zero to one, J one, K anything; one to zero, J anything, K one; one to one, J anything, K zero. Converting a J K into a D: connect J to D and K to D bar. Into a T: tie J and K together.",
+   "title": "EXCITATION TABLE (JK)",
+   "given": [
+    "Q → Q⁺"
+   ],
+   "lines": [
+    "0→0: J=0, K=X · 0→1: J=1, K=X",
+    "1→0: J=X, K=1 · 1→1: J=X, K=0",
+    "JK → D: J = D, K = D'",
+    "JK → T: J = K = T"
+   ]
   },
   {
    "type": "numerical",
@@ -65,6 +77,34 @@
    "chapter": "Counters",
    "narration": "Connect T flip flops so each toggles when the previous one falls, and you get a counter: it counts zero, one, two up to fifteen, then wraps around. That's a ripple, or asynchronous, counter. In a synchronous counter, all flip flops share the clock, which is faster. With n flip flops, you count to two to the n. A mod ten counter resets when it reaches ten, used in clocks. And each stage divides the frequency by two.",
    "mode": "counter"
+  },
+  {
+   "type": "dig",
+   "chapter": "Counters divide frequency",
+   "narration": "Look at the outputs of a counter as waveforms. Q zero toggles on every clock edge, at half the clock frequency. Q one toggles at a quarter, Q two at an eighth. So a counter is also a frequency divider. A thirty two point seven six eight kilohertz watch crystal, divided by two fifteen times, gives exactly one hertz: one tick per second.",
+   "mode": "divide"
+  },
+  {
+   "type": "dig",
+   "chapter": "Ring and Johnson counters",
+   "narration": "Two special counters made from shift registers. The ring counter feeds the last output back to the first: a single one circulates, giving n states with n flip flops. The Johnson, or twisted ring, counter feeds back the inverted last output, giving two n states: zero zero zero zero, one zero zero zero, one one zero zero, up to one one one one, then back down. Used as sequencers, for stepper motors and in decoding.",
+   "mode": "ring"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Designing a mod-N synchronous counter",
+   "narration": "Designing a counter step by step, for mod six: zero to five. One, how many flip flops? Three, since two to the three is eight. Two, write the state table: present state, next state. Three, use the excitation table to find each flip flop's inputs. Four, simplify each input with a K map, using states six and seven as don't cares. Five, draw the circuit. This exact procedure is a classic placement question.",
+   "title": "MOD-6 COUNTER DESIGN",
+   "given": [
+    "0 → 5 → 0"
+   ],
+   "lines": [
+    "3 FFs (2³ = 8 ≥ 6)",
+    "state table: 000→001→…→101→000",
+    "excitation table → FF inputs",
+    "K-maps with 110, 111 as don't cares",
+    "up/down counter: add a direction input"
+   ]
   },
   {
    "type": "dig",

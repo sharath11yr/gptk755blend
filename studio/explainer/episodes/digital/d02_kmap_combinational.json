@@ -50,10 +50,70 @@
    ]
   },
   {
+   "type": "numerical",
+   "chapter": "Don't cares, prime implicants, Quine-McCluskey",
+   "narration": "Three more K map ideas. Don't care conditions, marked X, are inputs that never occur: you may treat them as one if it makes a bigger group. A prime implicant is a group that can't be made bigger; an essential prime implicant covers a one nothing else covers, so it must be in the answer. For more than five or six variables, K maps get messy, and the Quine McCluskey tabular method does the same job systematically, and is what software uses.",
+   "title": "K-MAP DETAILS",
+   "given": [
+    "don't cares"
+   ],
+   "lines": [
+    "X = don't care → use as 1 or 0",
+    "prime implicant: largest possible group",
+    "essential PI: covers a 1 no other group does",
+    "Quine–McCluskey: tabular method"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Hazards",
+   "narration": "A hazard is a brief wrong output, a glitch, caused by different path delays. In F equals A B plus A bar C, when A changes with B and C both one, one term turns off a moment before the other turns on, and the output dips to zero. The fix: add the redundant consensus term B C, which stays one throughout. Static hazards glitch once, dynamic hazards glitch several times.",
+   "title": "HAZARDS",
+   "given": [
+    "F = AB + A'C"
+   ],
+   "lines": [
+    "A changes, B = C = 1 → brief 0 glitch",
+    "cause: unequal gate delays",
+    "fix: add consensus term BC",
+    "static vs dynamic hazards"
+   ]
+  },
+  {
    "type": "dig",
    "chapter": "Half adder and full adder",
    "narration": "Adding binary numbers. A half adder adds two bits: the sum is A X O R B, and the carry is A AND B. A full adder also takes a carry in from the previous column: the sum is A X O R B X O R C in, and the carry out is A B plus C in times A X O R B. Chain four full adders, and you can add four bit numbers: the ripple carry adder. Its weakness: each carry must wait for the previous one. Carry look ahead adders compute the carries in parallel, which is why processors are fast.",
    "mode": "adder"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Subtractors and BCD adder",
+   "narration": "A half subtractor: difference A X O R B, and borrow A bar dot B. A full subtractor adds a borrow in. But in practice, subtraction uses adders with two's complement: invert B, set carry in to one. A BCD adder adds two decimal digits: if the binary sum exceeds nine, add six to correct it. Seven plus five is twelve, one one zero zero; add six, one zero zero one zero: a carry and two, decimal twelve.",
+   "title": "SUBTRACTORS & BCD ADDER",
+   "given": [
+    "7 + 5 in BCD"
+   ],
+   "lines": [
+    "half subtractor: D = A ⊕ B, Bo = A'B",
+    "A − B = A + B' + 1 (adder does it)",
+    "BCD: 0111 + 0101 = 1100 > 9",
+    "+ 0110 → 1 0010 = 12 ✓"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Carry look-ahead",
+   "narration": "The ripple carry adder is slow because each carry waits for the previous one. Carry look ahead defines generate, G equals A B, and propagate, P equals A X O R B, for each bit. Then every carry can be computed directly: C one equals G zero plus P zero C zero, C two equals G one plus P one G zero plus P one P zero C zero, and so on, all at once. More gates, but much faster, which is why every processor uses it.",
+   "title": "CARRY LOOK-AHEAD",
+   "given": [
+    "G, P"
+   ],
+   "lines": [
+    "Gi = Ai·Bi (generate)",
+    "Pi = Ai ⊕ Bi (propagate)",
+    "C1 = G0 + P0·C0",
+    "C2 = G1 + P1·G0 + P1·P0·C0 (parallel)"
+   ]
   },
   {
    "type": "dig",
