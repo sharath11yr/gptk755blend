@@ -1,0 +1,151 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Number systems",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Number systems",
+   "kicker": "DIGITAL ELECTRONICS · FULL COURSE",
+   "title": "NUMBER SYSTEMS",
+   "subtitle": "Binary, octal, decimal, hexadecimal",
+   "narration": "Chapter one: number systems. Every conversion between binary, octal, decimal and hexadecimal, including fractions, and octal and hex arithmetic."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Positional number systems",
+   "narration": "In every positional system, each digit is multiplied by the base raised to its position. Decimal, base ten: three five seven is three hundreds, five tens, seven ones. Binary, base two, digits zero and one: positions are worth one, two, four, eight, sixteen. Octal, base eight, digits zero to seven. Hexadecimal, base sixteen, digits zero to nine then A to F, for ten to fifteen. The base is written as a subscript: one zero one base two is five.",
+   "title": "BASES",
+   "given": [
+    "value = Σ digit × baseᵖᵒˢ"
+   ],
+   "lines": [
+    "decimal (10): 0–9",
+    "binary (2): 0, 1",
+    "octal (8): 0–7",
+    "hex (16): 0–9, A=10 … F=15",
+    "1101₂ = 8+4+0+1 = 13"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Any base to decimal",
+   "narration": "To convert any base to decimal, multiply each digit by its place value and add. Binary one zero one one point one: eight plus zero plus two plus one, plus one half: eleven point five. Octal two seven: two times eight plus seven, twenty three. Hex two F: two times sixteen plus fifteen, forty seven. Hex one A three: one times two fifty six, plus ten times sixteen, plus three: four hundred nineteen.",
+   "title": "TO DECIMAL",
+   "given": [
+    "multiply by place value, add"
+   ],
+   "lines": [
+    "1011.1₂ = 8+2+1+0.5 = 11.5",
+    "27₈ = 2×8 + 7 = 23",
+    "2F₁₆ = 2×16 + 15 = 47",
+    "1A3₁₆ = 256 + 160 + 3 = 419",
+    "0.01₂ = 0.25"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Decimal to any base",
+   "narration": "Decimal to binary: keep dividing by two, write the remainders, and read them bottom to top. Thirteen: six remainder one, three remainder zero, one remainder one, zero remainder one: read upwards, one one zero one. For a fraction, keep multiplying by two and take the integer parts top to bottom: zero point six two five times two is one point two five, take one; zero point two five times two is zero point five, take zero; times two is one, take one: zero point one zero one. For octal or hex, divide by eight or sixteen instead: two fifty five is F F.",
+   "title": "FROM DECIMAL",
+   "given": [
+    "13 and 0.625 → binary"
+   ],
+   "lines": [
+    "13 ÷ 2: rem 1,0,1,1 → read up: 1101",
+    "0.625 × 2 → 1, 0, 1 → 0.101",
+    "255 ÷ 16 = 15 rem 15 → FF₁₆",
+    "100 ÷ 8: 12 r4, 1 r4, 0 r1 → 144₈",
+    "some fractions never end (0.1 decimal)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Binary, octal and hex shortcuts",
+   "narration": "Binary to octal: group bits in threes from the point. Binary to hex: group in fours. Because eight is two cubed and sixteen is two to the fourth, no division needed. One one zero one zero one one: as hex, group from the right, zero one one zero, one zero one one: six B. As octal, one, one zero one, zero one one: one five three. Reverse it by expanding each digit into three or four bits. Octal to hex: go through binary.",
+   "title": "GROUPING",
+   "given": [
+    "1101011₂"
+   ],
+   "lines": [
+    "hex: 0110 1011 → 6B",
+    "octal: 001 101 011 → 153",
+    "3F₁₆ → 0011 1111",
+    "725₈ → 111 010 101",
+    "octal → hex: via binary"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Binary arithmetic",
+   "narration": "Binary addition: zero plus zero zero, zero plus one one, one plus one is zero carry one, one plus one plus one is one carry one. One zero one one plus zero one one one: eleven plus seven, one zero zero one zero, eighteen. Subtraction with borrows: one zero zero zero minus zero zero one one: eight minus three, zero one zero one. Multiplication is shift and add; division is shift and subtract, just like long division.",
+   "title": "BINARY ARITHMETIC",
+   "given": [
+    "1011 + 0111"
+   ],
+   "lines": [
+    "1011 + 0111 = 10010 (11 + 7 = 18)",
+    "1000 − 0011 = 0101 (8 − 3 = 5)",
+    "101 × 11 = 1111 (5 × 3 = 15)",
+    "1100 ÷ 11 = 100 (12 ÷ 3 = 4)",
+    "carries ripple from right to left"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Octal and hexadecimal arithmetic",
+   "narration": "Octal and hex add the same way, but carry when the sum reaches eight or sixteen. Octal: seven plus five is twelve decimal, which is one carry and four: fourteen octal. Hex: nine plus eight is seventeen: eleven hex, one carry and one. A F plus two six: F plus six is twenty one, that's fifteen hex, write five carry one; A plus two plus one is thirteen, D: D five. Check: one seventy five plus thirty eight is two thirteen, and D five is two thirteen.",
+   "title": "OCTAL & HEX ARITHMETIC",
+   "given": [
+    "carry at 8 or 16"
+   ],
+   "lines": [
+    "7₈ + 5₈ = 14₈",
+    "9₁₆ + 8₁₆ = 11₁₆",
+    "AF + 26 = D5 (175 + 38 = 213)",
+    "FF + 1 = 100₁₆",
+    "hex subtraction: borrow 16"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Floating point (IEEE 754)",
+   "narration": "How are real numbers stored? IEEE seven fifty four single precision uses thirty two bits: one sign bit, eight exponent bits with a bias of one twenty seven, and twenty three mantissa bits, with a hidden leading one. Minus six point two five: in binary, one one zero point zero one, which is one point one zero zero one times two squared. Sign one, exponent two plus one twenty seven, one twenty nine, one zero zero zero zero zero zero one, mantissa one zero zero one followed by zeros. Double precision uses sixty four bits with bias one zero two three.",
+   "title": "IEEE 754 SINGLE",
+   "given": [
+    "−6.25"
+   ],
+   "lines": [
+    "−6.25 = −110.01₂ = −1.1001 × 2²",
+    "S = 1, E = 2 + 127 = 129 = 10000001",
+    "M = 1001000…0 (23 bits)",
+    "= C0C80000₁₆",
+    "double: 1 + 11 + 52, bias 1023"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: number systems",
+   "narration": "Questions. Convert two fifty six to hex: one zero zero. Binary of forty five: one zero one one zero one. Hex of binary one one one one zero zero zero one: F one. Octal seventy seven in decimal: sixty three. How many bits to represent one thousand? Ten, since two to the ten is one thousand twenty four. Largest number in n bits? Two to the n, minus one. Hex digits in a thirty two bit address? Eight.",
+   "title": "PLACEMENT: NUMBERS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "256 → 100₁₆",
+    "45 → 101101₂",
+    "11110001₂ → F1₁₆",
+    "77₈ → 63",
+    "1000 needs 10 bits",
+    "32-bit → 8 hex digits"
+   ]
+  }
+ ]
+}

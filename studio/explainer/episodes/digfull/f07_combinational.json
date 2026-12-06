@@ -1,0 +1,159 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "MUX, decoders and converters",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Combinational building blocks",
+   "kicker": "DIGITAL ELECTRONICS · FULL COURSE",
+   "title": "MUX · DECODERS · CONVERTERS",
+   "subtitle": "The blocks every system uses",
+   "narration": "Chapter seven: the building blocks. Multiplexers and how to implement any function with them, demultiplexers, encoders, priority encoders, decoders, seven segment displays, code converters, parity circuits, and hazards."
+  },
+  {
+   "type": "dig",
+   "mode": "mux",
+   "chapter": "Multiplexer",
+   "narration": "A multiplexer is a digital switch: many inputs, one output, and select lines that choose which input passes. A four to one MUX has four data inputs and two select lines. Select zero zero passes I zero, zero one passes I one, and so on. The output is S one bar S zero bar I zero plus S one bar S zero I one plus S one S zero bar I two plus S one S zero I three. Two to the n inputs need n select lines. ICs: 74153, dual four to one; 74151, eight to one."
+  },
+  {
+   "type": "dig2",
+   "mode": "muximpl",
+   "chapter": "Any function with a MUX",
+   "narration": "A MUX can build any function. F of A B C equals sigma m of one, two, six, seven, with a four to one MUX. Use A and B as select lines. For each pair, look at F when C is zero and when C is one. A B zero zero: m zero is zero, m one is one: F follows C, so I zero equals C. Zero one: m two is one, m three is zero: F equals C bar. One zero: both zero: I two equals zero. One one: both one: I three equals one. A three variable function on a four to one MUX, with no other gates except maybe one inverter."
+  },
+  {
+   "type": "numerical",
+   "chapter": "MUX design and trees",
+   "narration": "Bigger multiplexers are built from smaller ones: a tree. An eight to one MUX from two four to ones plus a two to one: the low select bits go to both four to ones, the high bit chooses between them. A sixteen to one from five four to ones. Rule of thumb: an n variable function fits on a two to the n minus one to one MUX. A two variable function on a four to one MUX directly: connect its truth table column to the inputs.",
+   "title": "MUX TREES",
+   "given": [
+    "build bigger MUXes"
+   ],
+   "lines": [
+    "8:1 = two 4:1 + one 2:1",
+    "16:1 = five 4:1 MUX",
+    "32:1 from 8:1s: four 8:1 + one 4:1",
+    "n-variable F → 2ⁿ⁻¹ : 1 MUX",
+    "2-var F on 4:1: inputs = truth table"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Demultiplexer",
+   "narration": "A demultiplexer does the reverse: one input, many outputs, and select lines choose which output receives the data. A one to four DEMUX: Y zero equals S one bar S zero bar D, and so on. A DEMUX with its data input held at one is exactly a decoder. MUX and DEMUX together let many signals share one wire, time division multiplexing. MUX versus DEMUX: many to one, versus one to many.",
+   "title": "DEMULTIPLEXER",
+   "given": [
+    "1:4 DEMUX"
+   ],
+   "lines": [
+    "Y0 = S1'S0'·D · Y1 = S1'S0·D",
+    "Y2 = S1S0'·D · Y3 = S1S0·D",
+    "DEMUX with D = 1 = decoder",
+    "MUX: many → 1 · DEMUX: 1 → many",
+    "IC 74155, 74138"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "decoder",
+   "chapter": "Decoder",
+   "narration": "A decoder turns an n bit code into one of two to the n output lines. A three to eight decoder: input one zero one makes only Y five high. Each output is one minterm, so a decoder plus an OR gate implements any function: for F equals sigma m of one, two, four, seven, OR together Y one, two, four and seven: a full adder's sum. Decoders select memory chips by address. Two three to eight decoders with an enable make a four to sixteen. The 74138 is the classic three to eight."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Encoders and priority encoders",
+   "narration": "An encoder does the reverse: two to the n inputs, n output bits giving the number of the active input. An eight to three encoder: if input five is high, output one zero one. Problem: what if two inputs are high? A priority encoder outputs the highest numbered active input, and a valid bit V says if any input is active. Inputs three and five high: output five. Keyboard encoders use this to turn a key press into a code. The 74148 is an eight to three priority encoder, and the 74147 a ten to four, decimal to B C D.",
+   "title": "ENCODERS",
+   "given": [
+    "8:3, priority"
+   ],
+   "lines": [
+    "octal → binary: 8 inputs → 3 bits",
+    "inputs 3 and 5 high → priority output 101",
+    "V = 1 if any input active",
+    "decimal → BCD: 74147",
+    "keyboard encoder"
+   ]
+  },
+  {
+   "type": "dig2",
+   "mode": "seg7",
+   "chapter": "BCD to 7-segment decoder",
+   "narration": "A seven segment display has segments a to g. A B C D to seven segment decoder lights the right ones for each digit. Watch it count: zero lights a, b, c, d, e, f; one lights only b and c; eight lights all seven. For a common cathode display, a one lights a segment: zero is three F hex. A common anode display needs active low: invert everything. Each segment is its own function of four inputs, simplified with a K map, using inputs ten to fifteen as don't cares. The 7447 drives common anode, the 7448 common cathode."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Code converters",
+   "narration": "Code converters are just combinational circuits. Binary to Gray: G three equals B three, G two equals B three X O R B two, and so on: three X O R gates. Gray to binary: B three equals G three, B two equals B three X O R G two: a chain. B C D to Excess three: add three, using a four bit adder with B fixed at zero zero one one, or design each output with K maps: E zero equals D bar, E one equals C D plus C bar D bar. Excess three to B C D subtracts three.",
+   "title": "CODE CONVERTERS",
+   "given": [
+    "design with K-maps"
+   ],
+   "lines": [
+    "binary → Gray: Gi = Bi+1 ⊕ Bi (3 XOR)",
+    "Gray → binary: Bi = Bi+1 ⊕ Gi",
+    "BCD → XS-3: add 0011",
+    "E0 = D' · E1 = CD + C'D' = C ⊙ D",
+    "inputs 10–15: don't cares"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Parity generator and checker",
+   "narration": "A parity generator is an X O R tree: X O R all the data bits, and you get the even parity bit. Three bits one zero one: one X O R zero X O R one equals zero, so the even parity bit is zero. The checker X O Rs all received bits including the parity bit: zero means no error detected, one means an error. For odd parity, add an inverter. The 74280 is a nine bit parity generator and checker.",
+   "title": "PARITY GENERATOR & CHECKER",
+   "given": [
+    "data 101"
+   ],
+   "lines": [
+    "even parity P = A ⊕ B ⊕ C = 0",
+    "odd parity P = (A ⊕ B ⊕ C)'",
+    "checker: A ⊕ B ⊕ C ⊕ P",
+    "= 0 → OK · = 1 → error",
+    "IC 74280 (9-bit)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Hazards",
+   "narration": "A hazard is a brief false output, a glitch, caused by unequal gate delays. A static one hazard: the output should stay one, but dips to zero for a moment. In F equals A B plus A bar C, when A changes with B and C both one, one AND turns off before the other turns on. On a K map, it shows as two groups that touch but don't overlap. The fix: add the redundant group covering the boundary, here B C. A dynamic hazard makes an output bounce several times during one change. Hazards matter in asynchronous circuits and clock gating.",
+   "title": "HAZARDS",
+   "given": [
+    "F = AB + A'C, B = C = 1"
+   ],
+   "lines": [
+    "A: 1 → 0, AB off before A'C on",
+    "→ glitch 1 → 0 → 1 (static-1)",
+    "static-0: should stay 0, glitches 1",
+    "fix: add consensus term BC",
+    "K-map: cover adjacent groups"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: combinational",
+   "narration": "Questions. Select lines for a thirty two to one MUX? Five. How many two to one MUXes for an eight to one? Seven. Implement a three variable function with which MUX? Four to one. Outputs of a four to sixteen decoder? Sixteen. Priority encoder with inputs one, four and six active: output? Six, one one zero. Segments lit for digit seven? a, b, c. Which gate is the parity generator made of? X O R.",
+   "title": "PLACEMENT: COMBINATIONAL",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "32:1 → 5 select lines",
+    "8:1 from 2:1s → 7 MUXes",
+    "3-var F → 4:1 MUX",
+    "4:16 decoder → 16 outputs",
+    "priority (1,4,6) → 110",
+    "digit 7 → segments a, b, c"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Counters",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Counters",
+   "kicker": "DIGITAL ELECTRONICS · FULL COURSE",
+   "title": "COUNTERS",
+   "subtitle": "Ripple, synchronous, mod-N, ring, Johnson",
+   "narration": "Chapter ten: counters. Asynchronous ripple counters, synchronous counters, up down counters, mod N counters, designing a counter for any sequence step by step, and ring and Johnson counters."
+  },
+  {
+   "type": "dig",
+   "mode": "counter",
+   "chapter": "Asynchronous ripple counter",
+   "narration": "An asynchronous, or ripple, counter: chain T flip flops with T equals one. The clock drives only the first. Each flip flop's output clocks the next. Q zero toggles every clock; Q one toggles when Q zero falls; Q two when Q one falls. Watch it count from zero to fifteen and wrap around. Simple, but each stage adds a delay, so the outputs settle one after another: ripple. That limits speed and causes glitches when decoding states."
+  },
+  {
+   "type": "dig",
+   "mode": "divide",
+   "chapter": "Counter as frequency divider",
+   "narration": "Each stage halves the frequency. Q zero is clock over two, Q one over four, Q two over eight. An n bit counter divides by two to the n. A digital watch divides a thirty two thousand seven hundred sixty eight hertz crystal by two to the fifteen, using fifteen flip flops, to get exactly one hertz."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Ripple counter numericals",
+   "narration": "Numericals. A four bit ripple counter with ten nanoseconds delay per flip flop: worst case settling, four times ten, forty nanoseconds. So the maximum clock is one over forty nanoseconds, twenty five megahertz. Flip flops for mod one hundred? Seven, since two to the seven is one twenty eight. Down counter: take the outputs from Q bar, or clock each stage from the previous Q bar for negative edge flip flops. The 7493 is a four bit ripple counter, the 7490 a decade counter.",
+   "title": "RIPPLE NUMERICALS",
+   "given": [
+    "4 bits, tpd = 10 ns"
+   ],
+   "lines": [
+    "settling = n × tpd = 40 ns",
+    "fmax = 1 / 40 ns = 25 MHz",
+    "mod-100 → 7 FFs (2⁷ = 128)",
+    "down counter: use Q'",
+    "7493 (mod-16), 7490 (mod-10)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Mod-N ripple counter",
+   "narration": "A mod ten, or decade, counter counts zero to nine and resets. Use four flip flops, and when the count reaches ten, one zero one zero, a NAND gate on Q three and Q one clears all flip flops at once. The count ten appears only for a few nanoseconds. For mod six: detect one one zero with a NAND on Q two and Q one. In general: NAND the outputs that are one in the number N, and connect it to the clear inputs.",
+   "title": "MOD-N RIPPLE",
+   "given": [
+    "mod-10 (decade)"
+   ],
+   "lines": [
+    "counts 0 → 9",
+    "at 1010: NAND(Q3, Q1) → CLEAR",
+    "mod-6: NAND(Q2, Q1) at 110",
+    "mod-12: NAND(Q3, Q2) at 1100",
+    "brief glitch state at N"
+   ]
+  },
+  {
+   "type": "dig2",
+   "mode": "sync",
+   "chapter": "Synchronous counter",
+   "narration": "In a synchronous counter, every flip flop gets the same clock, so all outputs change together, with no ripple. For a three bit up counter with T flip flops: T zero equals one, it always toggles. T one equals Q zero: toggle when the bit below is one. T two equals Q zero Q one: toggle when all lower bits are one. Watch the count. It's faster: the delay is one flip flop plus one AND gate, regardless of the number of bits."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Up/down counter",
+   "narration": "An up down counter adds a direction input M. Counting up, a bit toggles when all lower bits are one; counting down, when all lower bits are zero. So T one equals M Q zero plus M bar Q zero bar, and T two equals M Q zero Q one plus M bar Q zero bar Q one bar. In effect, a two to one MUX chooses Q or Q bar for each stage. The 74191 and 74193 are synchronous up down counters.",
+   "title": "UP/DOWN COUNTER",
+   "given": [
+    "M = 1 up, M = 0 down"
+   ],
+   "lines": [
+    "T0 = 1",
+    "T1 = M·Q0 + M'·Q0'",
+    "T2 = M·Q0Q1 + M'·Q0'Q1'",
+    "up: 0,1,2…7 · down: 7,6,5…0",
+    "IC 74191 / 74193"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Designing a synchronous counter: mod-6",
+   "narration": "Let's design a mod six synchronous counter with D flip flops, fully. Step one: three flip flops. Step two, state table: zero goes to one, one to two, two to three, three to four, four to five, five back to zero. Six and seven don't care. Step three: for D flip flops, D equals the next state bit. Step four, K maps: D zero equals Q zero bar. D one equals Q one bar Q zero Q two bar plus Q one Q zero bar. D two equals Q one Q zero plus Q two Q zero bar. Step five: draw it, and check that unused states six and seven lead back into the count: it's self starting.",
+   "title": "MOD-6 DESIGN (D FFs)",
+   "given": [
+    "000 → 001 → … → 101 → 000"
+   ],
+   "lines": [
+    "PS → NS: 0→1→2→3→4→5→0, 6,7 = X",
+    "D0 = Q0'",
+    "D1 = Q2'Q1'Q0 + Q1Q0'",
+    "D2 = Q1Q0 + Q2Q0'",
+    "unused: 110 → 111 → 100 ✓ self-starting"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Counter for any sequence",
+   "narration": "Design a counter for the sequence zero, three, five, six, repeat, with T flip flops. State table: zero zero zero goes to zero one one, which goes to one zero one, then one one zero, then back to zero zero zero. T is one where a bit changes. From zero zero zero to zero one one: T two zero, T one one, T zero one. From zero one one to one zero one: T two one, T one one, T zero zero. And so on, with unused states as don't cares, then K maps for each T. Same method works for any sequence and any flip flop: just use its excitation table.",
+   "title": "ANY SEQUENCE (T FFs)",
+   "given": [
+    "0 → 3 → 5 → 6 → 0"
+   ],
+   "lines": [
+    "000→011: T2T1T0 = 011",
+    "011→101: T = 110",
+    "101→110: T = 011",
+    "110→000: T = 110",
+    "T2 = Q1 · T1 = 1 · T0 = Q1'"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "ring",
+   "chapter": "Ring and Johnson counters",
+   "narration": "Ring counter: a shift register whose last output feeds the first. Load one zero zero zero and a single one circulates: n states with n flip flops, and no decoding needed. Johnson, or twisted ring, counter: feed back the inverted last output. It goes zero zero zero zero, one zero zero zero, one one zero zero, one one one zero, one one one one, zero one one one, zero zero one one, zero zero zero one: two n states with n flip flops. Each state is decoded with just a two input gate."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: counters",
+   "narration": "Questions. Mod of a four bit ring counter? Four. Of a four bit Johnson counter? Eight. Flip flops for mod twelve? Four. Five bit ripple counter, five nanoseconds each: maximum frequency? One over twenty five nanoseconds, forty megahertz. Synchronous versus asynchronous? Common clock, faster, no glitches; versus simpler. Unused states in a mod ten counter with four flip flops? Six. What does lock out mean? The counter gets stuck in unused states.",
+   "title": "PLACEMENT: COUNTERS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "4-bit ring: mod-4 · Johnson: mod-8",
+    "mod-12 → 4 FFs",
+    "5 × 5 ns = 25 ns → 40 MHz",
+    "mod-10 with 4 FFs → 6 unused states",
+    "lock-out: stuck in unused states"
+   ]
+  }
+ ]
+}

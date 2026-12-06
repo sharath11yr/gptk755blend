@@ -1,0 +1,146 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Converters and final round",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Converters and final round",
+   "kicker": "DIGITAL ELECTRONICS · FULL COURSE",
+   "title": "ADC · DAC · FINAL ROUND",
+   "subtitle": "Bridging analog and digital",
+   "narration": "The final chapter: converting between analog and digital, D A Cs and A D Cs with their numericals and ICs, and then a big placement round covering the whole course."
+  },
+  {
+   "type": "numerical",
+   "chapter": "DAC basics",
+   "narration": "A digital to analog converter turns a binary number into a proportional voltage. Resolution, the smallest step, equals the reference voltage over two to the n. For a four bit D A C with ten volts reference: ten over sixteen, zero point six two five volts. Output equals the number times the step: one zero one zero, ten, gives six point two five volts. Full scale output is fifteen times the step: nine point three seven five volts. Percent resolution: one over two to the n minus one, times one hundred.",
+   "title": "DAC NUMBERS",
+   "given": [
+    "4-bit, Vref = 10 V"
+   ],
+   "lines": [
+    "step = 10 / 2⁴ = 0.625 V",
+    "1010 (10) → 6.25 V",
+    "full scale 1111 → 9.375 V",
+    "% resolution = 1/(2ⁿ − 1) = 6.67%",
+    "8-bit: 10/256 = 39 mV"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Weighted resistor DAC",
+   "narration": "The binary weighted resistor D A C: an op amp summing amplifier with one resistor per bit: R for the M S B, two R, four R, eight R for the L S B. Each switch connects its resistor to the reference or ground, and currents add with binary weights. Simple, but for eight bits you need resistors from R to one twenty eight R, all precise: impractical. That's why the R two R ladder is used.",
+   "title": "WEIGHTED RESISTOR DAC",
+   "given": [
+    "R, 2R, 4R, 8R"
+   ],
+   "lines": [
+    "Vout = −Rf·Vref (b3/R + b2/2R + b1/4R + b0/8R)",
+    "MSB → smallest resistor",
+    "8 bits: R … 128R ✗ hard to match",
+    "→ R-2R ladder: only 2 values",
+    "DAC0808: 8-bit IC"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "dac",
+   "chapter": "R-2R ladder DAC",
+   "narration": "The R two R ladder uses only two resistor values. Each bit switches its two R resistor to the reference or ground, and the ladder halves the current at each node, giving binary weights. Watch the four bit input count up: the output rises in equal steps of half a volt with an eight volt reference. Easy to make precisely on a chip. Common ICs: D A C zero eight zero eight."
+  },
+  {
+   "type": "dig",
+   "mode": "adc",
+   "chapter": "Successive approximation ADC",
+   "narration": "The successive approximation A D C does a binary search. Five point three volts in, eight volt reference, four bits. Try one zero zero zero, four volts: below the input, keep the one. Try one one zero zero, six volts: too high, clear it. One zero one zero, five volts: keep. One zero one one, five point five: too high, clear. Result one zero one zero. An n bit S A R takes just n clock cycles. The A D C zero eight zero four is a classic eight bit S A R A D C."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Flash, counter and dual-slope ADCs",
+   "narration": "Other A D Cs. Flash: two to the n minus one comparators compare the input with every level at once: fastest, but an eight bit needs two fifty five comparators. Counter, or digital ramp: a counter counts up until the D A C output passes the input: up to two to the n clocks, slow. Successive approximation: n clocks, the best balance. Dual slope: integrates the input for a fixed time, then measures how long it takes to discharge with the reference: slow, but very accurate and rejects noise; used in digital multimeters. Sigma delta: high resolution audio.",
+   "title": "ADC TYPES",
+   "given": [
+    "n-bit conversion"
+   ],
+   "lines": [
+    "flash: 2ⁿ − 1 comparators, fastest",
+    "8-bit flash: 255 comparators",
+    "counter type: up to 2ⁿ clocks",
+    "SAR: n clocks (ADC0804)",
+    "dual-slope: accurate, slow (multimeters)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "ADC numericals",
+   "narration": "An eight bit A D C with a five volt reference. Step size: five over two fifty six, about nineteen point five millivolts. Input two point five volts: two point five over zero point zero one nine five, one twenty eight: one zero zero zero zero zero zero zero. Quantization error: plus or minus half a step, about nine point eight millivolts. A ten bit S A R with a one megahertz clock: ten microseconds per conversion, so up to one hundred thousand samples per second. Counter type, eight bit, one megahertz: up to two fifty six microseconds.",
+   "title": "ADC NUMBERS",
+   "given": [
+    "8-bit, Vref = 5 V"
+   ],
+   "lines": [
+    "step = 5 / 256 ≈ 19.5 mV",
+    "2.5 V → 128 → 10000000",
+    "quantization error ±½ LSB ≈ 9.8 mV",
+    "10-bit SAR @ 1 MHz: 10 µs",
+    "8-bit counter ADC @ 1 MHz: ≤ 256 µs"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Final round, part 1",
+   "narration": "The final round. One: two's complement of zero one one zero one zero zero zero: one zero zero one one zero zero zero. Two: one zero one one point zero one in decimal: eleven point two five. Three: Gray code of one zero zero one: one one zero one. Four: simplify A B plus A bar C plus B C: A B plus A bar C. Five: NAND gates for an X O R: four. Six: select lines for a sixty four to one MUX: six. Seven: sigma m of one, three, five, seven for three variables: C.",
+   "title": "FINAL ROUND 1",
+   "given": [
+    "placement-ready"
+   ],
+   "lines": [
+    "2's comp of 01101000 = 10011000",
+    "1011.01₂ = 11.25",
+    "1001 → Gray 1101",
+    "AB + A'C + BC = AB + A'C",
+    "XOR = 4 NAND · 64:1 → 6 selects",
+    "Σm(1,3,5,7) = C"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Final round, part 2",
+   "narration": "Part two. Eight: J K flip flop, J equals K equals one: toggles. Nine: four bit Johnson counter states: eight. Ten: flip flops for mod twenty: five. Eleven: Moore versus Mealy: Mealy output depends on input too. Twelve: ripple counter, six stages of eight nanoseconds: maximum frequency about twenty point eight megahertz. Thirteen: eight bit D A C with two point five six volt reference: step ten millivolts. Fourteen: flash A D C, six bits: sixty three comparators. Fifteen: next state of D one equals Q zero, D zero equals Q one bar from one one: one zero.",
+   "title": "FINAL ROUND 2",
+   "given": [
+    "placement-ready"
+   ],
+   "lines": [
+    "JK = 11 → toggle",
+    "4-bit Johnson → 8 states",
+    "mod-20 → 5 FFs",
+    "6 × 8 ns = 48 ns → 20.8 MHz",
+    "2.56 V / 256 = 10 mV",
+    "6-bit flash: 63 comparators",
+    "11 → 10"
+   ]
+  },
+  {
+   "type": "lab-outro",
+   "chapter": "Course complete",
+   "title": "DIGITAL ELECTRONICS COMPLETE",
+   "lines": [
+    "Numbers · codes · gates · Boolean · K-maps",
+    "Adders · MUX · decoders · converters",
+    "Flip-flops · registers · counters · FSMs",
+    "Families · memory · PLDs · ADC/DAC"
+   ],
+   "cta": "Subscribe for more",
+   "narration": "That completes the full digital electronics course: digital signals, number systems and codes, logic gates and universal gates, Boolean algebra, K maps and Quine McCluskey, arithmetic and combinational circuits, latches and flip flops, registers, counters, sequential analysis and state machines, logic families, memories, programmable logic, Verilog and data converters. Revise the numericals, and all the best for your placements."
+  }
+ ]
+}

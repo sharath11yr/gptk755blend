@@ -4239,3 +4239,82 @@ export const CMemScene: React.FC<any> = ({ dur, mode = "layout" }) => {
   return <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%">{body}</svg></AbsoluteFill>;
 };
 ANALOG_SCENES.cmem = CMemScene;
+
+/** Digital, full course extras: xor4, nandnand, fsm (moore/mealy), nextstate, sync, muximpl, seg7 */
+export const Dig2Scene: React.FC<any> = ({ dur, mode = "xor4", machine = "moore" }) => {
+  const { t, p } = useP(dur); let body: React.ReactNode;
+  const Wr = (pts: string, on = false) => <polyline points={pts} fill="none" stroke={on ? L.green : L.wire} strokeWidth={5} strokeLinejoin="round" />;
+  const bitc = (x: number, y: number, v: number, lb = "") => <g><circle cx={x} cy={y} r={26} fill={v ? L.green : "#3a4a5a"} /><text x={x} y={y + 10} textAnchor="middle" fill="#fff" fontFamily={MONO} fontSize={28} fontWeight={800}>{v}</text>{lb && lab(x, y - 36, lb, L.text, 22, "middle")}</g>;
+  const gate = (x: number, y: number, kind: "NAND" | "AND" | "OR", outOn: boolean, s = 1) => { const h = 50 * s, w = 70 * s;
+    return <g>{kind === "OR" ? <path d={`M ${x} ${y - h} Q ${x + w} ${y - h} ${x + w * 1.6} ${y} Q ${x + w} ${y + h} ${x} ${y + h} Q ${x + 25} ${y} ${x} ${y - h} Z`} fill={L.bg0} stroke={L.amber} strokeWidth={5} />
+      : <path d={`M ${x} ${y - h} L ${x + w} ${y - h} A ${h} ${h} 0 0 1 ${x + w} ${y + h} L ${x} ${y + h} Z`} fill={L.bg0} stroke={L.amber} strokeWidth={5} />}
+      {kind === "NAND" && <circle cx={x + w + h + 10} cy={y} r={9} fill={L.bg0} stroke={L.amber} strokeWidth={4} />}
+      {lab(x + w * 0.6, y + 8, kind, L.text, 16, "middle")}<circle cx={x + (kind === "OR" ? w * 1.6 : w + h + (kind === "NAND" ? 20 : 0)) + 8} cy={y} r={6} fill={outOn ? L.green : L.dim} /></g>; };
+  const outX = (x: number, kind: string, s = 1) => x + (kind === "OR" ? 70 * s * 1.6 : 70 * s + 50 * s + (kind === "NAND" ? 20 : 0));
+  if (mode === "xor4") { const k = Math.min(3, Math.floor(p * 4)); const a = k >> 1, b = k & 1; const n1 = 1 - (a & b), n2 = 1 - (a & n1), n3 = 1 - (b & n1), y = 1 - (n2 & n3);
+    body = <g>{bitc(140, 330, a, "A")}{bitc(140, 750, b, "B")}
+      {gate(330, 540, "NAND", !!n1)}{gate(580, 380, "NAND", !!n2)}{gate(580, 700, "NAND", !!n3)}{gate(820, 540, "NAND", !!y)}
+      {Wr("166,330 260,330 260,515 330,515", !!a)}{Wr("166,750 260,750 260,565 330,565", !!b)}{Wr("260,330 580,330 580,355", !!a)}{Wr("260,750 580,750 580,725", !!b)}
+      {Wr(`${outX(330, "NAND")},540 520,540 520,405 580,405`, !!n1)}{Wr("520,540 520,675 580,675", !!n1)}
+      {Wr(`${outX(580, "NAND")},380 780,380 780,515 820,515`, !!n2)}{Wr(`${outX(580, "NAND")},700 780,700 780,565 820,565`, !!n3)}
+      {lab(470, 520, `${n1}`, L.amber, 22)}{lab(730, 365, `${n2}`, L.amber, 22)}{lab(730, 690, `${n3}`, L.amber, 22)}
+      {Wr(`${outX(820, "NAND")},540 1010,540`, !!y)}{bitc(1030, 540, y, "Y")}
+      {sideP(p, "XOR FROM 4 NAND GATES", [`A=${a} B=${b} → Y = ${y}`, "N1 = (AB)'", "N2 = (A·N1)' · N3 = (B·N1)'", "Y = (N2·N3)' = A ⊕ B", "XNOR: add a 5th NAND as NOT", "NOR-only XOR needs 5 NOR gates"])}</g>; }
+  else if (mode === "nandnand") { const k = Math.min(15, Math.floor(p * 16)); const A = (k >> 3) & 1, B = (k >> 2) & 1, C = (k >> 1) & 1, D = k & 1; const ab = A & B, cd = C & D, F = ab | cd; const nand = p > 0.5;
+    const ins: [string, number, number][] = [["A", A, 300], ["B", B, 400], ["C", C, 640], ["D", D, 740]];
+    body = <g>{ins.map(([n, v, y]) => <g key={n}>{bitc(140, y, v, n)}{Wr(`166,${y} 360,${y}`, !!v)}</g>)}
+      {gate(360, 350, nand ? "NAND" : "AND", nand ? !ab : !!ab)}{gate(360, 690, nand ? "NAND" : "AND", nand ? !cd : !!cd)}
+      {Wr(`${outX(360, nand ? "NAND" : "AND")},350 620,350 620,495 680,495`, nand ? !ab : !!ab)}{Wr(`${outX(360, nand ? "NAND" : "AND")},690 620,690 620,585 680,585`, nand ? !cd : !!cd)}
+      {gate(680, 540, nand ? "NAND" : "OR", !!F)}{Wr(`${outX(680, nand ? "NAND" : "OR")},540 1000,540`, !!F)}{bitc(1020, 540, F, "F")}
+      {lab(580, 900, nand ? "NAND–NAND: same F, one gate type" : "AND–OR (sum of products)", nand ? L.green : L.amber, 28, "middle")}
+      {sideP(p, "F = AB + CD  →  NAND ONLY", ["SOP = AND then OR", "add 2 bubbles on each middle wire", "(they cancel: double NOT)", "AND+bubble = NAND, bubble+OR = NAND", "F = ((AB)'·(CD)')'  (De Morgan)", "POS → NOR–NOR the same way"])}</g>; }
+  else if (mode === "fsm") { const mealy = machine === "mealy"; const ns = mealy ? 3 : 4;
+    const nx: number[][] = mealy ? [[0, 1], [2, 1], [0, 1]] : [[0, 1], [2, 1], [0, 3], [2, 1]];
+    const out = (s: number, x: number) => mealy ? (s === 2 && x === 1 ? 1 : 0) : (s === 3 ? 1 : 0);
+    const inp = [1, 0, 1, 0, 1, 1, 0, 1]; const k = Math.min(inp.length, Math.floor(p * (inp.length + 1)));
+    let s = 0; const trace: [number, number, number, number][] = []; for (let i = 0; i < k; i++) { const x = inp[i]; const z = out(s, x); const n = nx[s][x]; trace.push([s, x, n, mealy ? z : out(n, 0)]); s = n; }
+    const pos = mealy ? [[250, 300], [650, 300], [450, 650]] : [[230, 300], [630, 300], [630, 680], [230, 680]];
+    const arrow = (a: number, b: number, lbl: string, key: string, curv = 0) => { const [x1, y1] = pos[a], [x2, y2] = pos[b]; const hot = trace.length > 0 && trace[trace.length - 1][0] === a && trace[trace.length - 1][2] === b && lbl.startsWith(String(trace[trace.length - 1][1]));
+      if (a === b) return <g key={key}><circle cx={x1} cy={y1 - 105} r={30} fill="none" stroke={hot ? L.amber : L.wire} strokeWidth={4} />{lab(x1, y1 - 145, lbl, hot ? L.amber : L.text, 20, "middle")}</g>;
+      const mx = (x1 + x2) / 2 + curv * (y2 - y1) * 0.25, my = (y1 + y2) / 2 - curv * (x2 - x1) * 0.25; const d = Math.hypot(x2 - x1, y2 - y1); const ex = x2 - (x2 - mx) / Math.hypot(x2 - mx, y2 - my) * 78, ey = y2 - (y2 - my) / Math.hypot(x2 - mx, y2 - my) * 78; void d;
+      return <g key={key}><path d={`M ${x1} ${y1} Q ${mx} ${my} ${ex} ${ey}`} fill="none" stroke={hot ? L.amber : L.wire} strokeWidth={4} /><circle cx={ex} cy={ey} r={8} fill={hot ? L.amber : L.wire} />{lab(mx, my - 8, lbl, hot ? L.amber : L.text, 20, "middle")}</g>; };
+    const lb = (x: number, n: number) => mealy ? `${x}/${out([0, 1, 2].indexOf(n) >= 0 ? n : 0, x)}` : `${x}`;
+    const edges: React.ReactNode[] = []; nx.forEach((r, a) => r.forEach((b, x) => edges.push(arrow(a, b, mealy ? `${x}/${out(a, x)}` : `${x}`, `${a}${x}`, a < b ? 1 : a > b ? 1 : 0)))); void lb;
+    body = <g>{edges}{pos.slice(0, ns).map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r={78} fill={L.bg0} /><circle cx={x} cy={y} r={78} fill={i === s ? "rgba(46,196,160,0.3)" : L.bg0} stroke={i === s ? L.green : L.amber} strokeWidth={5} />{lab(x, y + 2, `S${i}`, L.text, 30, "middle")}
+        {!mealy && lab(x, y + 34, `Z=${out(i, 0)}`, L.dim, 18, "middle")}</g>)}
+      {lab(140, 900, "input: ", L.dim, 24)}{inp.map((x, i) => <text key={i} x={240 + i * 40} y={900} {...TT} fontSize={30} fill={i < k ? L.amber : L.dim}>{x}</text>)}
+      {lab(140, 950, "Z:     ", L.dim, 24)}{trace.map(([, , , z], i) => <text key={i} x={240 + i * 40} y={950} {...TT} fontSize={30} fill={z ? L.green : L.text}>{z}</text>)}
+      <text x={1440} y={200} textAnchor="middle" {...TT} fontSize={30}>{mealy ? "MEALY 101 DETECTOR (overlap)" : "MOORE 101 DETECTOR (overlap)"}</text>
+      {lab(1100, 280, mealy ? "PS   X=0     X=1" : "PS   X=0  X=1   Z", L.dim, 26)}
+      {nx.map((r, a) => lab(1100, 340 + a * 56, mealy ? `S${a}   S${r[0]}/${out(a, 0)}    S${r[1]}/${out(a, 1)}` : `S${a}   S${r[0]}   S${r[1]}    ${out(a, 0)}`, a === s ? L.green : L.text, 26))}
+      {[mealy ? "output on the ARROW (state + input)" : "output inside the STATE", mealy ? "3 states, Z appears immediately" : "4 states, Z one clock later", "overlap: 10101 → detects twice", "states = what we've seen so far"].map((l, i) => lab(1100, 640 + i * 56, l, L.text, 24))}</g>; }
+  else if (mode === "nextstate") { const seq: number[][] = [[0, 0]]; for (let i = 0; i < 4; i++) { const [q1, q0] = seq[i]; seq.push([q0, 1 - q1]); } const k = Math.min(4, Math.floor(p * 5)); const [q1, q0] = seq[k];
+    const ff = (x: number, n: string, q: number) => <g><rect x={x} y={360} width={170} height={220} rx={10} fill={L.bg0} stroke={L.amber} strokeWidth={5} />{lab(x + 20, 440, "D", L.text, 26)}{lab(x + 150, 440, "Q", L.text, 26, "end")}{lab(x + 150, 540, "Q'", L.text, 26, "end")}{lab(x + 85, 620, n, L.amber, 24, "middle")}<polyline points={`${x},530 ${x + 20},545 ${x},560`} fill="none" stroke={L.text} strokeWidth={3} />{bitc(x + 210, 330, q, "")}</g>;
+    body = <g>{ff(300, "FF1", q1)}{ff(650, "FF0", q0)}
+      {Wr("820,430 900,430 900,300 260,300 260,430 300,430", !!q0)}{lab(560, 290, "D1 = Q0", L.green, 22, "middle")}
+      {Wr("470,530 560,530 560,430 650,430", !q1)}{lab(560, 650, "D0 = Q1'", L.cyan, 22, "middle")}
+      {Wr("250,545 300,545", false)}{Wr("600,545 650,545", false)}<line x1={250} y1={545} x2={250} y2={760} stroke={L.wire} strokeWidth={4} /><line x1={250} y1={760} x2={600} y2={760} stroke={L.wire} strokeWidth={4} /><line x1={600} y1={545} x2={600} y2={760} stroke={L.wire} strokeWidth={4} />{lab(420, 800, "CLK", L.dim, 22, "middle")}
+      <text x={1440} y={200} textAnchor="middle" {...TT} fontSize={30}>FIND THE NEXT STATE</text>{lab(1100, 280, "1. D1 = Q0,  D0 = Q1'", L.text, 26)}{lab(1100, 330, "2. for a D FF: Q⁺ = D", L.text, 26)}{lab(1100, 390, "Q1 Q0  →  Q1⁺ Q0⁺", L.dim, 26)}
+      {seq.slice(0, 4).map(([a, b], i) => lab(1100, 450 + i * 56, `${a}  ${b}   →   ${seq[i + 1][0]}  ${seq[i + 1][1]}`, i === k ? L.green : i < k ? L.text : L.dim, 28))}
+      {lab(1100, 700, "sequence: 00 → 01 → 11 → 10 → 00", L.amber, 26)}{lab(1100, 756, "= 2-bit Johnson counter (4 states)", L.text, 24)}</g>; }
+  else if (mode === "sync") { const v = Math.floor(p * 15.99) % 8; const q = [v & 1, (v >> 1) & 1, (v >> 2) & 1]; const T = [1, q[0], q[0] & q[1]];
+    body = <g>{[0, 1, 2].map((i) => <g key={i}><rect x={180 + i * 290} y={380} width={160} height={200} rx={10} fill={L.bg0} stroke={L.amber} strokeWidth={5} />{lab(200 + i * 290, 460, `T${i}`, L.text, 24)}{lab(320 + i * 290, 460, `Q${i}`, L.text, 24, "end")}{lab(300 + i * 290, 620, `T${i} = ${["1", "Q0", "Q0·Q1"][i]}`, T[i] ? L.green : L.dim, 22, "middle")}{bitc(260 + i * 290, 320, q[i], "")}{lab(260 + i * 290, 545, T[i] ? "toggles" : "holds", T[i] ? L.green : L.dim, 18, "middle")}</g>)}
+      <line x1={150} y1={720} x2={1000} y2={720} stroke={L.cyan} strokeWidth={4} />{[0, 1, 2].map((i) => <line key={i} x1={210 + i * 290} y1={720} x2={210 + i * 290} y2={580} stroke={L.cyan} strokeWidth={4} />)}{lab(150, 760, "common CLK → all flip-flops change together", L.cyan, 22)}
+      {lab(580, 860, `count = ${q[2]}${q[1]}${q[0]} = ${v}`, L.text, 34, "middle")}
+      {sideP(p, "3-BIT SYNCHRONOUS UP COUNTER", ["all FFs share ONE clock", "T0 = 1: Q0 toggles every clock", "T1 = Q0: toggle when Q0 = 1", "T2 = Q0·Q1: when both are 1", "no ripple delay → fast", "down counter: use Q' instead of Q", "up/down: MUX picks Q or Q'"])}</g>; }
+  else if (mode === "muximpl") { const k = Math.min(7, Math.floor(p * 8)); const A = (k >> 2) & 1, B = (k >> 1) & 1, C = k & 1; const ms = [1, 2, 6, 7]; const F = ms.includes(k) ? 1 : 0; const sel = A * 2 + B;
+    const inv = [["C", C], ["C'", 1 - C], ["0", 0], ["1", 1]] as [string, number][];
+    body = <g><polygon points="460,250 660,330 660,770 460,850" fill={L.bg0} stroke={L.amber} strokeWidth={6} />{lab(560, 560, "4:1 MUX", L.text, 28, "middle")}
+      {inv.map(([n, v], i) => <g key={i}>{lab(330, 338 + i * 150, `I${i} = ${n}`, i === sel ? L.amber : L.text, 26, "end")}{Wr(`345,${330 + i * 150} 460,${330 + i * 150}`, i === sel && !!v)}</g>)}
+      {lab(560, 900, `select A B = ${A}${B}  ·  C = ${C}`, L.text, 26, "middle")}{Wr("660,550 820,550", !!F)}{bitc(850, 550, F, "F")}
+      <text x={1440} y={200} textAnchor="middle" {...TT} fontSize={30}>F(A,B,C) = Σm(1,2,6,7) WITH A 4:1 MUX</text>
+      {lab(1100, 280, "A B │ m (C=0, C=1) │ input", L.dim, 24)}{[["00", "m0=0 m1=1", "C"], ["01", "m2=1 m3=0", "C'"], ["10", "m4=0 m5=0", "0"], ["11", "m6=1 m7=1", "1"]].map(([ab, m, i], r) => lab(1100, 340 + r * 56, `${ab}  │ ${m} │ ${i}`, r === sel ? L.green : L.text, 26))}
+      {["A, B → select lines", "look at F for C = 0 and C = 1", "same as C → C · opposite → C'", "both 0 → 0 · both 1 → 1", "n-variable function → 2ⁿ⁻¹ : 1 MUX"].map((l, i) => lab(1100, 600 + i * 56, l, L.text, 24))}</g>; }
+  else { const d = Math.floor(p * 9.99); const segs = [0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7d, 0x07, 0x7f, 0x6f][d];
+    const S: [string, number, number, number, number][] = [["a", 400, 250, 600, 250], ["b", 620, 270, 620, 500], ["c", 620, 560, 620, 790], ["d", 400, 810, 600, 810], ["e", 380, 560, 380, 790], ["f", 380, 270, 380, 500], ["g", 400, 530, 600, 530]];
+    body = <g>{S.map(([n, x1, y1, x2, y2], i) => <g key={n}><line x1={x1} y1={y1} x2={x2} y2={y2} stroke={(segs >> i) & 1 ? L.red : "#2a3440"} strokeWidth={34} strokeLinecap="round" />{lab((x1 + x2) / 2 + (x1 === x2 ? (x1 < 500 ? -50 : 50) : 0), (y1 + y2) / 2 + (x1 === x2 ? 8 : -26), n, L.dim, 24, "middle")}</g>)}
+      {lab(500, 920, `BCD ${d.toString(2).padStart(4, "0")} → digit ${d}`, L.text, 32, "middle")}
+      {sideP(p, "BCD TO 7-SEGMENT DECODER", [`segments  g f e d c b a`, `pattern   ${segs.toString(2).padStart(7, "0").split("").join(" ")}`, `= ${segs.toString(16).toUpperCase().padStart(2, "0")}h (common cathode)`, "common anode: invert (active low)", "IC 7447 (CA) / 7448 (CC)", "each segment = one K-map", "inputs 10–15 → don't cares"])}</g>; }
+  return <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%">{body}</svg></AbsoluteFill>;
+};
+ANALOG_SCENES.dig2 = Dig2Scene;

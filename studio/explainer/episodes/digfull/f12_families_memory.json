@@ -1,0 +1,147 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Families, memory, PLDs, HDL",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Families, memory, PLDs",
+   "kicker": "DIGITAL ELECTRONICS · FULL COURSE",
+   "title": "FAMILIES · MEMORY · PLDs · HDL",
+   "subtitle": "How real chips are built and programmed",
+   "narration": "Chapter twelve: logic families and their parameters, memories, programmable logic devices from P L A to F P G A, and a first look at Verilog."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Logic family parameters",
+   "narration": "Gates are compared by parameters. Fan out: how many gate inputs one output can drive: I O L over I I L. For standard TTL, sixteen milliamps over one point six, ten. Propagation delay: input to output time, about ten nanoseconds for standard TTL. Power dissipation per gate. Speed power product: delay times power, in picojoules: lower is better. Noise margin, as we saw. And the supply voltage range.",
+   "title": "FAMILY PARAMETERS",
+   "given": [
+    "standard TTL"
+   ],
+   "lines": [
+    "fan-out = IOL / IIL = 16 mA / 1.6 mA = 10",
+    "tpd ≈ 10 ns",
+    "P ≈ 10 mW per gate",
+    "speed-power product = 10 ns × 10 mW = 100 pJ",
+    "noise margin 0.4 V"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "RTL, DTL, TTL, ECL, CMOS",
+   "narration": "The families. R T L, resistor transistor logic, and D T L, diode transistor logic: historic. T T L, transistor transistor logic: bipolar, five volts, the 74 series; with a totem pole output stage. Schottky TTL, 74 S and 74 L S, stops transistors saturating, making them faster. E C L, emitter coupled logic: transistors never saturate, the fastest bipolar family, about one nanosecond, but power hungry, with negative supply. CMOS: almost zero static power, high fan out and noise margin, wide supply range: the 74 H C and 4000 series, and every modern chip.",
+   "title": "LOGIC FAMILIES",
+   "given": [
+    "comparison"
+   ],
+   "lines": [
+    "TTL: 5 V, 10 ns, 10 mW, fan-out 10",
+    "74LS: Schottky, 2 mW, faster",
+    "ECL: fastest (~1 ns), high power, −5.2 V",
+    "CMOS: ~0 static power, fan-out > 50",
+    "CMOS: power ∝ frequency"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Output types: totem pole, open collector, tri-state",
+   "narration": "Output stages. Totem pole: two transistors, one pulls up, one pulls down: fast, but two outputs must never be tied together. Open collector, or open drain in CMOS: only a pull down transistor, with an external pull up resistor. Several outputs can share one wire: wired AND, as in I two C. Tri state: an extra enable makes the output high, low, or high impedance, disconnected, so many devices can share a bus, taking turns.",
+   "title": "OUTPUT TYPES",
+   "given": [
+    "sharing a wire"
+   ],
+   "lines": [
+    "totem pole: active pull-up & pull-down",
+    "open collector/drain: external pull-up",
+    "→ wired-AND (I²C)",
+    "tri-state: 0, 1, or Z (high impedance)",
+    "→ shared data buses"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "RAM and ROM",
+   "narration": "Memory. R A M is read write and volatile. Static RAM stores each bit in a flip flop, six transistors: fast, used for cache. Dynamic RAM stores each bit as charge on a capacitor with one transistor: dense and cheap, but it leaks and needs refresh, used for main memory. R O M is non volatile: mask ROM is written at the factory; P R O M once by the user; E P R O M erased by ultraviolet light; E E P R O M electrically, byte by byte; flash, electrically in blocks. A memory of two to the n words by m bits needs n address lines and m data lines.",
+   "title": "RAM & ROM",
+   "given": [
+    "2ⁿ × m memory"
+   ],
+   "lines": [
+    "SRAM: flip-flop (6T), fast, cache",
+    "DRAM: 1T1C, dense, needs refresh",
+    "ROM → PROM → EPROM (UV) → EEPROM → flash",
+    "1K × 8: 10 address, 8 data lines",
+    "64K × 8 = 512 Kbit, 16 address lines"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "sram",
+   "chapter": "Inside an SRAM cell",
+   "narration": "Inside an S RAM cell: two inverters in a loop hold the bit, just like the latch we built. Two access transistors connect it to the bit lines when the word line is on. Reading senses the difference between the bit lines; writing forces new values onto them. Six transistors per bit."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Memory expansion",
+   "narration": "Building bigger memories from small chips. To make the word wider, place chips side by side, sharing address lines: two one K by four chips make one K by eight. To get more words, add chips and a decoder: the high address bits select the chip through its chip select. Four one K by eight chips plus a two to four decoder make four K by eight. Number of chips equals total size over chip size.",
+   "title": "MEMORY EXPANSION",
+   "given": [
+    "build 4K × 8 from 1K × 4"
+   ],
+   "lines": [
+    "chips = (4K × 8) / (1K × 4) = 8",
+    "2 chips in parallel → 8-bit word",
+    "4 rows → 2:4 decoder on A10, A11",
+    "address lines: 12 (4K)",
+    "chip select (CS) enables a chip"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "pla",
+   "chapter": "Programmable logic: PLA, PAL, ROM, FPGA",
+   "narration": "Programmable logic devices let you choose the logic after the chip is made. All implement sum of products. A P L A has a programmable AND array, choosing which inputs form each product term, and a programmable OR array, choosing which products each output uses. A P A L has a programmable AND array but a fixed OR. A P R O M has a fixed AND array, a full decoder, and a programmable OR. A C P L D combines many P A L blocks with an interconnect. An F P G A is a sea of small lookup tables, flip flops and programmable wiring."
+  },
+  {
+   "type": "numerical",
+   "chapter": "FPGA and HDL",
+   "narration": "An F P G A's basic block is a lookup table: a tiny memory with, say, four inputs and sixteen stored bits, which can implement any four input function, plus a flip flop. Thousands to millions of these, with programmable routing and block RAMs, are configured by a bitstream. We describe the circuit in a hardware description language: Verilog or V H D L. For example, a half adder in Verilog: module half adder, with inputs a and b, outputs s and c; assign s equals a X O R b; assign c equals a and b. A D flip flop: always at posedge clock, q gets d.",
+   "title": "FPGA & VERILOG",
+   "given": [
+    "describe hardware in code"
+   ],
+   "lines": [
+    "LUT: 4 inputs → any function (16 bits)",
+    "FPGA: LUTs + FFs + routing + BRAM",
+    "module ha(input a,b, output s,c);",
+    "  assign s = a ^ b; assign c = a & b;",
+    "always @(posedge clk) q <= d;"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: families and memory",
+   "narration": "Questions. Fastest logic family? E C L. Lowest power? CMOS. Fan out if I O L is eight milliamps and I I L is zero point four? Twenty. Address lines for a sixteen K by eight memory? Fourteen. Chips of two fifty six by four needed for one K by eight? Eight. Which output allows wired AND? Open collector. In a P A L, which array is programmable? The AND array. What's in an F P G A logic block? A lookup table and a flip flop.",
+   "title": "PLACEMENT: FAMILIES & MEMORY",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "fastest: ECL · lowest power: CMOS",
+    "fan-out = 8 / 0.4 = 20",
+    "16K × 8 → 14 address lines",
+    "1K×8 from 256×4 → 8 chips",
+    "wired-AND: open collector",
+    "PAL: programmable AND, fixed OR"
+   ]
+  }
+ ]
+}

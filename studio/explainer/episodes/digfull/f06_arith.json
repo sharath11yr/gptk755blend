@@ -1,0 +1,156 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Arithmetic circuits",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Arithmetic circuits",
+   "kicker": "DIGITAL ELECTRONICS · FULL COURSE",
+   "title": "ADDERS & SUBTRACTORS",
+   "subtitle": "Half, full, parallel, look-ahead, BCD",
+   "narration": "Chapter six: arithmetic circuits. Half and full adders and subtractors, built from gates and from NAND only, parallel and serial adders, the adder subtractor, carry look ahead, B C D adder, multiplier, and the A L U."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Half adder",
+   "narration": "A half adder adds two bits. Truth table: zero plus zero, sum zero carry zero; zero plus one and one plus zero, sum one carry zero; one plus one, sum zero carry one. Sum is one when the inputs differ: X O R. Carry is one only when both are one: AND. So: S equals A X O R B, C equals A B. It's called half because it can't accept a carry from a previous stage. With NAND only, it takes five NAND gates: the four NAND X O R plus one NAND as an inverter for the carry.",
+   "title": "HALF ADDER",
+   "given": [
+    "A + B"
+   ],
+   "lines": [
+    "S = A ⊕ B",
+    "C = A·B",
+    "00→0,0 · 01→1,0 · 10→1,0 · 11→0,1",
+    "NAND-only: 5 gates",
+    "NOR-only: 5 gates"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "adder",
+   "chapter": "Full adder",
+   "narration": "A full adder adds three bits: A, B and the carry in. Watch all eight combinations. Sum is one when an odd number of inputs are one: A X O R B X O R C in. Carry out is one when at least two inputs are one: A B plus C in times A X O R B, which also equals A B plus B C plus A C. A full adder can be built from two half adders and an OR gate: the first adds A and B, the second adds the carry in, and the OR combines the two carries. With NAND only: nine gates."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Parallel and serial adders",
+   "narration": "Chain four full adders, carry out of each into the next, to add four bit numbers: a ripple carry parallel adder. The catch: each carry waits for the one before, so the delay grows with the number of bits. For n bits, about two n gate delays. A serial adder uses just one full adder and a flip flop: it adds one bit pair per clock, saving the carry for the next clock. Slow, but tiny. The 7483 is a classic four bit parallel adder IC.",
+   "title": "PARALLEL & SERIAL",
+   "given": [
+    "4-bit ripple adder"
+   ],
+   "lines": [
+    "4 full adders, carry chains through",
+    "1011 + 0110 = 1 0001 (11 + 6 = 17)",
+    "delay ∝ n (carry ripples)",
+    "serial adder: 1 FA + 1 D FF, 1 bit/clock",
+    "IC 7483: 4-bit adder"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Binary adder-subtractor",
+   "narration": "One circuit can add and subtract. Put an X O R gate on each B input, controlled by a mode line M, which also feeds the first carry in. M equals zero: X O R passes B unchanged, carry in zero: A plus B. M equals one: X O R inverts B, carry in one: A plus B bar plus one, which is A minus B in two's complement. Overflow is detected by X O R ing the last two carries.",
+   "title": "ADDER–SUBTRACTOR",
+   "given": [
+    "M = mode"
+   ],
+   "lines": [
+    "each Bi → XOR with M",
+    "M = 0: A + B",
+    "M = 1: A + B' + 1 = A − B",
+    "Cin = M",
+    "V = C3 ⊕ C4 (overflow)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Half and full subtractor",
+   "narration": "A half subtractor computes A minus B: difference D equals A X O R B, same as the sum; borrow equals A bar B, one only when zero minus one. A full subtractor adds a borrow in: D equals A X O R B X O R B in, borrow out equals A bar B plus A bar B in plus B B in. A full subtractor can be made from two half subtractors and an OR gate. In practice, processors use adders with two's complement instead.",
+   "title": "SUBTRACTORS",
+   "given": [
+    "A − B − Bin"
+   ],
+   "lines": [
+    "half: D = A ⊕ B, Bo = A'B",
+    "full: D = A ⊕ B ⊕ Bin",
+    "Bo = A'B + A'Bin + B·Bin",
+    "= 2 half subtractors + OR",
+    "parallel subtractor: invert B, Cin = 1"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Carry look-ahead adder",
+   "narration": "To beat the ripple, carry look ahead computes all carries at once. For each bit: generate G equals A B, the bit makes a carry by itself; propagate P equals A X O R B, the bit passes an incoming carry along. Then C one equals G zero plus P zero C zero. C two equals G one plus P one G zero plus P one P zero C zero. Every carry is a two level sum of products, so the delay stays constant no matter how many bits: three gate delays for the carries. The 74182 is a look ahead carry generator.",
+   "title": "CARRY LOOK-AHEAD",
+   "given": [
+    "Gi = AiBi, Pi = Ai ⊕ Bi"
+   ],
+   "lines": [
+    "C1 = G0 + P0C0",
+    "C2 = G1 + P1G0 + P1P0C0",
+    "C3 = G2 + P2G1 + P2P1G0 + P2P1P0C0",
+    "Si = Pi ⊕ Ci",
+    "fixed delay, more gates"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BCD adder",
+   "narration": "A B C D adder adds two decimal digits. First add them in binary with a four bit adder. If the sum is more than nine, or there's a carry out, add six, zero one one zero, to correct it. The correction condition is K plus Z eight Z four plus Z eight Z two. Eight plus seven: binary one one one one, fifteen, greater than nine: add six: one zero one zero one: carry one, digit five: fifteen in B C D. Why six? Because B C D skips the six codes ten to fifteen.",
+   "title": "BCD ADDER",
+   "given": [
+    "8 + 7"
+   ],
+   "lines": [
+    "1000 + 0111 = 1111 (15 > 9)",
+    "+ 0110 → 1 0101 = BCD 15 ✓",
+    "correct if C + Z8Z4 + Z8Z2 = 1",
+    "4 + 3 = 0111 (≤ 9, no correction)",
+    "2 four-bit adders + logic"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Multiplier, comparator and ALU",
+   "narration": "A two by two bit multiplier: partial products are A and B bits ANDed: A zero B zero, A one B zero, A zero B one, A one B one, added with half adders. Three times three: one one times one one equals one zero zero one, nine. A magnitude comparator tells if A is greater, equal or less than B: for one bit, equal is A X N O R B, greater is A B bar, less is A bar B. The 7485 compares four bits. An A L U combines an adder, logic gates and a multiplexer that picks the operation, like the 74181.",
+   "title": "MULTIPLIER, COMPARATOR, ALU",
+   "given": [
+    "1-bit comparator"
+   ],
+   "lines": [
+    "2×2 multiplier: 4 AND + 2 half adders",
+    "11 × 11 = 1001 (3 × 3 = 9)",
+    "A = B: A ⊙ B · A > B: AB' · A < B: A'B",
+    "4-bit compare: 7485",
+    "ALU: 74181 (16 functions)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: arithmetic",
+   "narration": "Questions. Gates in a half adder? An X O R and an AND. How many half adders for a full adder? Two, plus an OR gate. NAND gates for a full adder? Nine. Delay of a sixteen bit ripple adder versus look ahead? Ripple grows with sixteen stages; look ahead is fixed. B C D sum of nine plus nine? Eighteen: one zero zero one zero plus six gives one, one zero zero zero: one eight. Full adders in an eight bit ripple adder? Eight.",
+   "title": "PLACEMENT: ARITHMETIC",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "HA = XOR + AND",
+    "FA = 2 HA + OR = 9 NAND",
+    "ripple delay ∝ n · CLA: constant",
+    "9 + 9 = 10010 + 0110 → 1 1000 (18)",
+    "8-bit ripple: 8 full adders"
+   ]
+  }
+ ]
+}

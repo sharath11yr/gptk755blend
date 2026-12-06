@@ -1,0 +1,190 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Signed numbers and codes",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Signed numbers and codes",
+   "kicker": "DIGITAL ELECTRONICS · FULL COURSE",
+   "title": "SIGNED NUMBERS & CODES",
+   "subtitle": "Complements, BCD, Gray, error detection",
+   "narration": "Chapter two: negative numbers, complements and overflow, then binary codes: BCD, Excess three, Gray, ASCII, and the codes that detect and correct errors."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Signed magnitude and complements",
+   "narration": "Three ways to store negatives in four bits. Signed magnitude: the left bit is the sign, the rest is the size: minus five is one one zero one. One's complement: flip every bit of plus five: one zero one zero. Two's complement: one's complement plus one: one zero one one. Signed magnitude and one's complement both have two zeros, plus zero and minus zero, which wastes a code and complicates circuits. Two's complement has one zero, and a range of minus eight to plus seven for four bits.",
+   "title": "SIGNED (4-bit), −5",
+   "given": [
+    "+5 = 0101"
+   ],
+   "lines": [
+    "signed magnitude: 1101",
+    "1's complement: 1010",
+    "2's complement: 1011",
+    "n-bit 2's range: −2ⁿ⁻¹ … 2ⁿ⁻¹ − 1",
+    "8-bit: −128 … +127"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "r's and (r−1)'s complement",
+   "narration": "The idea works in any base. The r minus one's complement subtracts each digit from the largest digit: the nine's complement of three five two is six four seven. The r's complement adds one: the ten's complement is six four eight. Shortcut for two's complement: copy bits from the right up to and including the first one, then flip the rest. Two's complement of zero one one zero one zero zero: keep one zero zero, flip the rest: one zero zero one one zero zero.",
+   "title": "COMPLEMENTS",
+   "given": [
+    "any base r"
+   ],
+   "lines": [
+    "9's comp of 352 = 647",
+    "10's comp of 352 = 648",
+    "1's comp of 0110 = 1001",
+    "2's comp shortcut: keep up to first 1, flip rest",
+    "0110100 → 1001100"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Subtraction with complements",
+   "narration": "Computers subtract by adding the complement. Seven minus three in four bit two's complement: zero one one one plus one one zero one, the two's complement of three: one zero one zero zero. Discard the final carry: zero one zero zero, four. Three minus seven: zero zero one one plus one zero zero one: one one zero zero, no carry, so the result is negative: its two's complement is zero one zero zero, so minus four. With one's complement, the carry is added back in: end around carry.",
+   "title": "COMPLEMENT SUBTRACTION",
+   "given": [
+    "4-bit, 2's complement"
+   ],
+   "lines": [
+    "7 − 3: 0111 + 1101 = 1 0100 → 4",
+    "3 − 7: 0011 + 1001 = 1100 → −4",
+    "2's: discard end carry",
+    "1's: add end-around carry",
+    "no separate subtractor needed"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Overflow",
+   "narration": "Overflow happens when the true result doesn't fit. In four bit two's complement, five plus four: zero one zero one plus zero one zero zero equals one zero zero one, which reads as minus seven. Wrong! Rule: overflow happens when adding two numbers of the same sign gives a result of the opposite sign. In hardware: overflow equals the carry into the sign bit X O R the carry out of it. Adding numbers of opposite signs can never overflow.",
+   "title": "OVERFLOW",
+   "given": [
+    "5 + 4 in 4 bits"
+   ],
+   "lines": [
+    "0101 + 0100 = 1001 → −7 ✗",
+    "same signs in, different sign out → overflow",
+    "V = C_in(MSB) ⊕ C_out(MSB)",
+    "+ and − together: never overflows",
+    "−8 + (−1): 1000 + 1111 → overflow"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "bits",
+   "chapter": "Binary codes: BCD and Gray",
+   "narration": "Now codes. Watch the counter: for each value we see binary, B C D, and Gray code. B C D, binary coded decimal or eight four two one code, writes each decimal digit with four bits: ninety two is one zero zero one, zero zero one zero. Codes ten to fifteen are invalid in B C D. Gray code changes only one bit between neighbours, so a rotating sensor never reads a wrong value in between. That's why K map labels use Gray order."
+  },
+  {
+   "type": "numerical",
+   "chapter": "BCD and Excess-3",
+   "narration": "B C D wastes six of sixteen codes, but makes displaying decimal easy. Ninety two in B C D: one zero zero one zero zero one zero. In binary it's one zero one one one zero zero: different! Excess three adds three to each digit before coding: five becomes eight, one zero zero zero. It's self complementing: the nine's complement is simply the bits flipped, which simplifies decimal subtraction. Other weighted codes: two four two one, and the unweighted Excess three.",
+   "title": "BCD & EXCESS-3",
+   "given": [
+    "92 and 5"
+   ],
+   "lines": [
+    "92 → BCD 1001 0010",
+    "92 → binary 1011100",
+    "5 → XS-3 5+3 = 8 → 1000",
+    "XS-3 is self-complementing",
+    "2421, 5421: other weighted codes"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Gray code conversion",
+   "narration": "Binary to Gray: keep the first bit, then each Gray bit is the X O R of neighbouring binary bits. Binary one zero one one: first bit one; one X O R zero is one; zero X O R one is one; one X O R one is zero: Gray one one one zero. Gray to binary: keep the first bit, then each binary bit is the previous binary bit X O R the next Gray bit. Gray one one one zero: one; one X O R one is zero; zero X O R one is one; one X O R zero is one: one zero one one. It comes back.",
+   "title": "GRAY CONVERSION",
+   "given": [
+    "binary 1011"
+   ],
+   "lines": [
+    "G3 = B3, Gi = Bi+1 ⊕ Bi",
+    "1011 → 1110",
+    "Bi = Bi+1 ⊕ Gi",
+    "1110 → 1011 ✓",
+    "used in encoders, K-maps"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "ASCII and EBCDIC",
+   "narration": "Text is stored with character codes. A S C I I uses seven bits: capital A is sixty five, hex forty one; small a is ninety seven, hex sixty one; the digit zero is forty eight, hex thirty. So small and capital letters differ by thirty two, a single bit. E B C D I C is an eight bit code used on I B M mainframes. Unicode, with U T F eight, extends A S C I I to every language.",
+   "title": "CHARACTER CODES",
+   "given": [
+    "7-bit ASCII"
+   ],
+   "lines": [
+    "'A' = 65 = 41h · 'a' = 97 = 61h",
+    "'0' = 48 = 30h",
+    "'a' − 'A' = 32 (one bit)",
+    "EBCDIC: 8-bit, IBM",
+    "Unicode / UTF-8"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Parity and error detection",
+   "narration": "Bits can flip on the way. A parity bit detects it. Even parity: add a bit so the total number of ones is even. For one zero one one zero zero one, four ones, even parity bit zero; odd parity bit one. The receiver counts again; if it's wrong, an error happened. Parity detects any single bit error, but misses two errors. A parity generator is just an X O R of all bits. Checksums and C R C, cyclic redundancy check, catch far more errors, used in networks and storage.",
+   "title": "PARITY",
+   "given": [
+    "data 1011001 (4 ones)"
+   ],
+   "lines": [
+    "even parity bit = 0 → 10110010",
+    "odd parity bit = 1",
+    "generator: P = XOR of all bits",
+    "detects 1 error, misses 2",
+    "CRC / checksum: stronger"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Hamming code",
+   "narration": "Hamming code can find and correct a single bit error. For four data bits we add three parity bits at positions one, two and four. P one checks positions one, three, five, seven; P two checks two, three, six, seven; P four checks four, five, six, seven. Send data one zero one one: positions three, five, six, seven get one, zero, one, one. P one: one, zero, one: even parity, zero. P two: one, one, one: one. P four: zero, one, one: zero. Code word: zero one one zero zero one one. If the receiver's checks fail, the failed parity positions add up to the position of the wrong bit.",
+   "title": "HAMMING (7,4)",
+   "given": [
+    "data 1011 → d3 d5 d6 d7"
+   ],
+   "lines": [
+    "P1 (1,3,5,7): 1⊕0⊕1 = 0",
+    "P2 (2,3,6,7): 1⊕1⊕1 = 1",
+    "P4 (4,5,6,7): 0⊕1⊕1 = 0",
+    "code = 0 1 1 0 0 1 1",
+    "syndrome = position of the bad bit",
+    "2ᵖ ≥ m + p + 1"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: codes",
+   "narration": "Questions. Two's complement of minus one in eight bits? All ones, F F. Range of eight bit two's complement? Minus one twenty eight to plus one twenty seven. B C D of fifty seven? Zero one zero one, zero one one one. Gray code of seven, binary zero one one one? Zero one zero zero. Excess three of nine? One one zero zero. Parity bits for sixteen data bits in Hamming code? Five, since two to the five is thirty two, at least sixteen plus five plus one.",
+   "title": "PLACEMENT: CODES",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "−1 (8-bit) = 11111111 = FFh",
+    "range: −128 … +127",
+    "57 → BCD 0101 0111",
+    "0111 → Gray 0100",
+    "9 → XS-3 1100",
+    "16 data bits → 5 Hamming bits"
+   ]
+  }
+ ]
+}

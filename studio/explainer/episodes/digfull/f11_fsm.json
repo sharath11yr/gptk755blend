@@ -1,0 +1,155 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "State machines",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "State machines",
+   "kicker": "DIGITAL ELECTRONICS · FULL COURSE",
+   "title": "SEQUENTIAL ANALYSIS & FSMs",
+   "subtitle": "Next state, state diagrams, Moore and Mealy",
+   "narration": "Chapter eleven: analysing and designing sequential circuits. How to find the next state of any circuit, state tables and state diagrams, Moore and Mealy machines, sequence detectors designed step by step, state reduction and state assignment."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Analysis procedure",
+   "narration": "To analyse a clocked sequential circuit: one, write the flip flop input equations from the circuit. Two, substitute them into the characteristic equations to get the next state equations. Three, build the state table: every present state and input, its next state and output. Four, draw the state diagram: circles for states, arrows for transitions labelled with the input. That's it: given any circuit, you can predict exactly what it does.",
+   "title": "ANALYSIS STEPS",
+   "given": [
+    "circuit → behaviour"
+   ],
+   "lines": [
+    "1. FF input equations (D1 = …)",
+    "2. next state: Q⁺ from characteristic eq.",
+    "3. state table: PS, input → NS, output",
+    "4. state diagram",
+    "5. describe: counter? detector?"
+   ]
+  },
+  {
+   "type": "dig2",
+   "mode": "nextstate",
+   "chapter": "Find the next state",
+   "narration": "Let's do it. Two D flip flops. The wires say: D one equals Q zero, and D zero equals Q one bar. For a D flip flop, the next state equals D. Start at zero zero: Q one plus equals Q zero, zero; Q zero plus equals Q one bar, one: next state zero one. From zero one: Q one plus equals one, Q zero plus equals one: one one. From one one: one, zero: one zero. From one zero: zero, zero: back to zero zero. The sequence is zero zero, zero one, one one, one zero: a two bit Johnson counter, which is also a Gray code counter."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Next state with JK flip-flops",
+   "narration": "Another, with J K flip flops: J A equals B, K A equals B bar, J B equals A bar, K B equals A. Characteristic: Q plus equals J Q bar plus K bar Q. A plus equals B A bar plus B A: which is B. B plus equals A bar B bar plus A bar B: which is A bar. Start at A B equals zero zero: A plus equals zero, B plus equals one: zero one. Then one one, then one zero, then zero zero. Same Johnson sequence. Interview tip: always reduce to Q plus equations first.",
+   "title": "NEXT STATE (JK)",
+   "given": [
+    "JA = B, KA = B', JB = A', KB = A"
+   ],
+   "lines": [
+    "A⁺ = JA·A' + KA'·A = BA' + BA = B",
+    "B⁺ = A'B' + A'B = A'",
+    "00 → 01 → 11 → 10 → 00",
+    "= 2-bit Johnson / Gray counter",
+    "tip: get Q⁺ equations first"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Moore vs Mealy",
+   "narration": "Two types of state machines. Moore: the output depends only on the present state; it's written inside the state circle. The output changes only after a clock edge, so it's clean and glitch free, but one clock later, and it usually needs more states. Mealy: the output depends on the present state and the present input; it's written on the arrows as input slash output. It reacts immediately, within the same clock, and usually needs fewer states, but inputs can cause glitches on the output.",
+   "title": "MOORE vs MEALY",
+   "given": [
+    "placement favourite"
+   ],
+   "lines": [
+    "Moore: Z = f(state)",
+    "Mealy: Z = f(state, input)",
+    "Moore: output in the circle, 1 clock later",
+    "Mealy: output on the arrow, immediate",
+    "Mealy: fewer states · Moore: glitch-free"
+   ]
+  },
+  {
+   "type": "dig2",
+   "mode": "fsm",
+   "chapter": "Moore sequence detector: 101",
+   "narration": "Design a Moore machine that detects the sequence one zero one, with overlap. States remember how much of the pattern we've seen. S zero: nothing yet. S one: got a one. S two: got one zero. S three: got one zero one: output one. From S zero, a one goes to S one, a zero stays. From S one, a zero goes to S two; another one stays in S one, since that one could start a new pattern. From S two, a one completes the pattern: S three; a zero means start over: S zero. From S three, because of overlap, the last one can start a new pattern: a zero goes to S two, a one to S one. Watch the input one zero one zero one one zero one: the output is one each time the pattern completes, including the overlapping one.",
+   "machine": "moore"
+  },
+  {
+   "type": "dig2",
+   "mode": "fsm",
+   "chapter": "Mealy sequence detector: 101",
+   "narration": "The same detector as Mealy needs only three states: S zero, nothing; S one, got one; S two, got one zero. From S two, an input one completes the pattern: output one on that arrow, and go to S one for overlap. Every other arrow outputs zero. The output appears in the same clock as the last bit, one clock earlier than Moore. For a non overlapping detector, after detection go back to S zero instead of S one.",
+   "machine": "mealy"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Sequence detector design steps",
+   "narration": "Full design procedure, using the Mealy one zero one detector. One: state diagram, as we drew. Two: state table: S zero, input zero goes to S zero output zero, input one goes to S one output zero; S one: zero goes to S two, one stays S one; S two: zero to S zero, one to S one output one. Three: state assignment: S zero equals zero zero, S one zero one, S two one zero. Four: with D flip flops, D equals next state; K maps give D one equals X bar Q zero, D zero equals X, and Z equals X Q one. Five: draw the circuit.",
+   "title": "DESIGN: MEALY 101",
+   "given": [
+    "S0 = 00, S1 = 01, S2 = 10, input X"
+   ],
+   "lines": [
+    "S0: X=0 → S0/0, X=1 → S1/0",
+    "S1: X=0 → S2/0, X=1 → S1/0",
+    "S2: X=0 → S0/0, X=1 → S1/1",
+    "D1 = X'Q0 · D0 = X",
+    "Z = X·Q1"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "State reduction and assignment",
+   "narration": "State reduction removes redundant states. Two states are equivalent if, for every input, they give the same output and go to the same or equivalent next states. Merge them, and the circuit needs fewer flip flops. Use row matching or an implication table. State assignment gives each state a binary code: binary, Gray, or one hot, where each state gets its own flip flop: more flip flops, but very simple logic, popular in F P G As. With n states, binary needs log two n rounded up flip flops.",
+   "title": "STATE REDUCTION",
+   "given": [
+    "fewer states → fewer FFs"
+   ],
+   "lines": [
+    "equivalent: same outputs, same next states",
+    "method: row matching, implication table",
+    "binary: ⌈log₂ n⌉ FFs",
+    "one-hot: n FFs, simple logic (FPGA)",
+    "Gray: fewer bit changes"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "ASM charts",
+   "narration": "An algorithmic state machine, A S M, chart is a flowchart for hardware. A rectangle is a state box, with Moore outputs inside. A diamond is a decision box, testing an input. An oval is a conditional output box, for Mealy outputs. Each A S M block is one state and takes one clock. It's used to design controllers, like a traffic light or a vending machine, and maps directly into Verilog case statements.",
+   "title": "ASM CHART",
+   "given": [
+    "flowchart for an FSM"
+   ],
+   "lines": [
+    "state box (rectangle): Moore outputs",
+    "decision box (diamond): input test",
+    "conditional output (oval): Mealy",
+    "1 ASM block = 1 state = 1 clock",
+    "→ Verilog case statement"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: FSMs",
+   "narration": "Questions. Flip flops for a machine with nine states, binary? Four. One hot? Nine. States in a Moore one zero one one detector, overlapping? Five. Mealy? Four. Which machine's output can glitch? Mealy. In the D one equals Q zero, D zero equals Q one bar circuit, next state of one zero? Zero zero. A J K flip flop with J equals one, K equals one, Q equals zero: next state? One.",
+   "title": "PLACEMENT: FSMs",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "9 states: binary 4 FFs, one-hot 9",
+    "Moore 1011 (overlap): 5 states",
+    "Mealy 1011: 4 states",
+    "glitchy output: Mealy",
+    "D1 = Q0, D0 = Q1': 10 → 00",
+    "JK = 11, Q = 0 → Q⁺ = 1"
+   ]
+  }
+ ]
+}

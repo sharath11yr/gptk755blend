@@ -1,0 +1,175 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Latches and flip-flops",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Latches and flip-flops",
+   "kicker": "DIGITAL ELECTRONICS · FULL COURSE",
+   "title": "LATCHES & FLIP-FLOPS",
+   "subtitle": "How circuits remember",
+   "narration": "Chapter eight: sequential circuits begin. Combinational circuits forget; sequential circuits remember. Clocks and triggering, the S R latch, the gated latches, S R, J K, D and T flip flops, master slave, race around, and converting one flip flop into another."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Combinational vs sequential",
+   "narration": "A combinational circuit's output depends only on its present inputs: an adder. A sequential circuit's output depends on present inputs and the past, stored as its state: a counter, a vending machine. Sequential circuits have feedback and memory elements. Synchronous sequential circuits change only on clock edges; asynchronous ones change whenever inputs change, faster but prone to races and hazards.",
+   "title": "COMBINATIONAL vs SEQUENTIAL",
+   "given": [
+    "memory = state"
+   ],
+   "lines": [
+    "combinational: output = f(inputs)",
+    "sequential: output = f(inputs, state)",
+    "memory: latches, flip-flops",
+    "synchronous: changes on clock",
+    "asynchronous: no clock, races"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Clock and triggering",
+   "narration": "How does a memory element know when to change? Level triggering: it responds the whole time the clock is high, or low. Edge triggering: it responds only at the instant the clock goes from zero to one, positive edge, or from one to zero, negative edge. Latches are level triggered; flip flops are edge triggered. Edge triggering is what makes large synchronous systems reliable: everything changes at the same instant.",
+   "title": "TRIGGERING",
+   "given": [
+    "level vs edge"
+   ],
+   "lines": [
+    "level: active while CLK = 1 (or 0)",
+    "positive edge: 0 → 1 (↑)",
+    "negative edge: 1 → 0 (↓)",
+    "latch = level · flip-flop = edge",
+    "symbol: triangle = edge, bubble = negative"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "srlatch",
+   "chapter": "SR latch from NOR gates",
+   "narration": "Here's the simplest memory: two NOR gates, each output feeding the other's input. Set, S equals one: Q goes to one. Now S returns to zero: Q stays one! The loop holds it. Reset, R equals one: Q goes to zero and stays. Both zero: hold. Both one: both outputs zero, which breaks Q bar being the opposite of Q, and when both drop together the final state is unpredictable: so S equals R equals one is not allowed. The NAND version uses active low inputs, S bar and R bar, and its forbidden state is both zero."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Gated SR and D latch",
+   "narration": "Add an enable, or clock, input with two AND gates in front: the gated S R latch responds only while enable is one. Next state equation: Q plus equals S plus R bar Q, with S R equal to zero. The D latch removes the forbidden state: connect S equals D and R equals D bar. While enable is one, Q follows D: the latch is transparent. When enable is zero, it holds. The 7475 is a quad D latch.",
+   "title": "GATED LATCHES",
+   "given": [
+    "EN = enable"
+   ],
+   "lines": [
+    "gated SR: AND gates before the latch",
+    "Q⁺ = S + R'Q (SR = 0)",
+    "D latch: S = D, R = D'",
+    "EN = 1: Q = D (transparent)",
+    "EN = 0: hold"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "latch",
+   "chapter": "D latch timing",
+   "narration": "Watch the waveforms. The clock, the D input, and Q. While the clock is high, Q copies D, even when D changes several times. When the clock goes low, Q freezes at whatever D was last. That transparency is a problem: a signal can race through several latches in one clock pulse. That's why we need edge triggered flip flops."
+  },
+  {
+   "type": "dig",
+   "mode": "dff",
+   "chapter": "D flip-flop timing",
+   "narration": "The D flip flop samples D only at the rising edge of the clock. Between edges, D can change freely and Q doesn't care. Q plus equals D. It's built from two latches in series, master and slave, enabled on opposite clock levels. Two timing rules: setup time, D must be stable a little before the edge, and hold time, a little after. Violate them and the output can go metastable. The 7474 is a dual D flip flop."
+  },
+  {
+   "type": "numerical",
+   "chapter": "SR, JK, D and T characteristic tables",
+   "narration": "The four flip flops and their characteristic equations. S R: Q plus equals S plus R bar Q, with S R equal one not allowed. J K: like S R, but J equals K equals one toggles: Q plus equals J Q bar plus K bar Q. D: Q plus equals D. T: toggle when T is one, hold when zero: Q plus equals T X O R Q. The T flip flop is a J K with J and K tied together.",
+   "title": "CHARACTERISTIC EQUATIONS",
+   "given": [
+    "Q⁺ = next state"
+   ],
+   "lines": [
+    "SR: Q⁺ = S + R'Q (SR = 0)",
+    "JK: Q⁺ = JQ' + K'Q",
+    "D: Q⁺ = D",
+    "T: Q⁺ = T ⊕ Q",
+    "JK: 00 hold, 01 reset, 10 set, 11 toggle"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "jk",
+   "chapter": "JK flip-flop in action",
+   "narration": "The J K flip flop on the clock. J one K zero: set. Both zero: hold. J zero K one: reset. Both one: watch Q toggle at every rising edge. That toggle mode is what makes counters possible. The 7476 and 74112 are J K flip flop ICs."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Race-around and master-slave",
+   "narration": "In a level triggered J K, with J equals K equals one, the output toggles, and the new output feeds back and toggles it again, over and over, as long as the clock is high: the race around condition. The final state is unknown. Fixes: make the clock pulse shorter than the propagation delay, which is impractical, use edge triggering, or use a master slave J K. The master responds while the clock is high, the slave copies the master when the clock goes low, so the output changes only once per clock.",
+   "title": "RACE-AROUND",
+   "given": [
+    "J = K = 1, level-triggered"
+   ],
+   "lines": [
+    "Q toggles repeatedly while CLK = 1",
+    "condition: tpulse > tpd",
+    "fix 1: tpulse < tpd (impractical)",
+    "fix 2: edge triggering",
+    "fix 3: master–slave JK"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Excitation tables",
+   "narration": "For design we need the reverse: given the present state and the next state we want, what inputs are needed? That's the excitation table. D: D equals Q plus. T: T is one if Q changes. J K: zero to zero, J zero K X; zero to one, J one K X; one to zero, J X K one; one to one, J X K zero. S R: zero to zero, S zero R X; zero to one, S one R zero; one to zero, S zero R one; one to one, S X R zero.",
+   "title": "EXCITATION TABLES",
+   "given": [
+    "Q → Q⁺"
+   ],
+   "lines": [
+    "JK: 0→0: 0X · 0→1: 1X · 1→0: X1 · 1→1: X0",
+    "SR: 0→0: 0X · 0→1: 10 · 1→0: 01 · 1→1: X0",
+    "D: D = Q⁺",
+    "T: T = Q ⊕ Q⁺",
+    "X = don't care"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Flip-flop conversions",
+   "narration": "To convert flip flop A into behaving like B: write B's characteristic table, use A's excitation table to find A's inputs, and simplify with a K map. J K to T: J equals T, K equals T. J K to D: J equals D, K equals D bar. S R to D: S equals D, R equals D bar. S R to J K: S equals J Q bar, R equals K Q. D to T: D equals T X O R Q. T to D: T equals D X O R Q. D to J K: D equals J Q bar plus K bar Q.",
+   "title": "CONVERSIONS",
+   "given": [
+    "target → inputs of source"
+   ],
+   "lines": [
+    "JK → T: J = K = T",
+    "JK → D: J = D, K = D'",
+    "SR → D: S = D, R = D'",
+    "SR → JK: S = JQ', R = KQ",
+    "D → T: D = T ⊕ Q · T → D: T = D ⊕ Q"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: flip-flops",
+   "narration": "Questions. Forbidden state of a NOR S R latch? S equals R equals one. Of a NAND latch? Both inputs zero. J equals K equals one: output? Toggles. How to make a T from a D flip flop? D equals T X O R Q. What's a latch versus flip flop? Level versus edge triggered. A D flip flop with Q bar fed back to D? It toggles every clock: a divide by two. What causes metastability? Violating setup or hold time.",
+   "title": "PLACEMENT: FLIP-FLOPS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "NOR SR: S = R = 1 invalid",
+    "NAND SR: S' = R' = 0 invalid",
+    "JK 11 → toggle",
+    "D = Q' → divide-by-2",
+    "T from D: D = T ⊕ Q",
+    "metastability: setup/hold violation"
+   ]
+  }
+ ]
+}

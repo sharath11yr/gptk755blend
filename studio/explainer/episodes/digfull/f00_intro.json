@@ -1,0 +1,108 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Introduction",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Digital electronics",
+   "kicker": "DIGITAL ELECTRONICS · FULL COURSE",
+   "title": "DIGITAL ELECTRONICS",
+   "subtitle": "Complete course · from zero to placement level",
+   "narration": "Welcome to the complete digital electronics course. This is not a quick revision: we'll go topic by topic, from what a digital signal is, through number systems, codes, logic gates, Boolean algebra, K maps, every combinational circuit, flip flops, registers, counters, state machines, logic families, memories, programmable logic, converters and Verilog. Every topic is explained from the very basics with circuits and worked examples, and after each one, placement interview questions."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Analog vs digital signals",
+   "narration": "A signal is a quantity that changes to carry information. An analog signal can take any value in a range: the temperature, the voltage from a microphone, smoothly rising and falling. A digital signal takes only a few fixed values, usually two: high and low. A light switch is digital: on or off. A dimmer is analog. Digital electronics works with these two level signals, called binary signals.",
+   "title": "ANALOG vs DIGITAL",
+   "given": [
+    "types of signals"
+   ],
+   "lines": [
+    "analog: any value, continuous",
+    "digital: fixed levels, discrete",
+    "binary: 2 levels → 0 and 1",
+    "examples: mic voltage (analog)",
+    "switch, bits in a CPU (digital)"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "bits",
+   "chapter": "Why only 0 and 1? Bits",
+   "narration": "Why two levels? Because they're almost impossible to confuse. If one is five volts and zero is zero volts, noise of half a volt changes nothing. With ten levels, a little noise would turn a three into a four. One binary digit is called a bit. Four bits make a nibble, eight bits a byte. Watch how four bits can represent sixteen different values, zero to fifteen: each position is worth double the one to its right."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Logic levels and noise margin",
+   "narration": "Real gates don't use exactly zero and five volts. For standard TTL: an input below zero point eight volts is read as zero, V I L; above two volts is one, V I H. Between is forbidden. Outputs are guaranteed below zero point four for low, V O L, and above two point four for high, V O H. The noise margin is the gap: high noise margin is V O H minus V I H, two point four minus two, zero point four volts. Low noise margin is V I L minus V O L, also zero point four. That's how much noise the signal can survive.",
+   "title": "LOGIC LEVELS (TTL, 5 V)",
+   "given": [
+    "VIL 0.8 · VIH 2.0 · VOL 0.4 · VOH 2.4"
+   ],
+   "lines": [
+    "input LOW: 0 – 0.8 V",
+    "input HIGH: 2.0 – 5 V",
+    "NMH = VOH − VIH = 2.4 − 2.0 = 0.4 V",
+    "NML = VIL − VOL = 0.8 − 0.4 = 0.4 V",
+    "positive logic: high = 1"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pulse waveforms and the clock",
+   "narration": "Digital circuits change in step with a clock: a square wave going high and low regularly. Its frequency is pulses per second; its period T is one over f. The duty cycle is the time high divided by the period: high for two microseconds out of a five microsecond period is forty percent. A real edge isn't instant: rise time is from ten to ninety percent of the swing, and fall time the reverse. Propagation delay is the time from an input change to the output change.",
+   "title": "CLOCK & PULSES",
+   "given": [
+    "T = 5 µs, high for 2 µs"
+   ],
+   "lines": [
+    "f = 1/T = 200 kHz",
+    "duty cycle = 2/5 = 40%",
+    "rise time: 10% → 90%",
+    "propagation delay: tpHL, tpLH",
+    "tp = (tpHL + tpLH) / 2"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Digital systems: advantages and parts",
+   "narration": "Why is everything digital today? Digital signals resist noise, can be stored perfectly for years, copied without loss, processed by programs, and built from billions of tiny cheap transistors. The disadvantages: the real world is analog, so we need converters, and digital needs more bandwidth. A digital system has inputs, a combinational part that computes from present inputs only, a sequential part that remembers, and outputs. Integrated circuits are graded by size: S S I up to ten gates, M S I up to a hundred, L S I thousands, V L S I millions and beyond.",
+   "title": "DIGITAL SYSTEMS",
+   "given": [
+    "advantages"
+   ],
+   "lines": [
+    "noise immune, exact storage & copies",
+    "programmable, cheap, tiny",
+    "needs ADC/DAC for real world",
+    "combinational vs sequential",
+    "SSI < 10 · MSI < 100 · LSI · VLSI"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: basics",
+   "narration": "Questions. What's the noise margin if V O H is four point four, V I H three point five? Zero point nine volts. A clock has a period of twenty nanoseconds: frequency? Fifty megahertz. Duty cycle of a wave high for three of ten milliseconds? Thirty percent. Difference between combinational and sequential? Sequential has memory: its output depends on past inputs too. How many values can eight bits represent? Two fifty six.",
+   "title": "PLACEMENT: BASICS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "NMH = 4.4 − 3.5 = 0.9 V",
+    "T = 20 ns → f = 50 MHz",
+    "3 ms of 10 ms → 30% duty",
+    "sequential = combinational + memory",
+    "8 bits → 2⁸ = 256 values"
+   ]
+  }
+ ]
+}

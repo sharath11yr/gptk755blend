@@ -1,0 +1,157 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Boolean algebra",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Boolean algebra",
+   "kicker": "DIGITAL ELECTRONICS · FULL COURSE",
+   "title": "BOOLEAN ALGEBRA",
+   "subtitle": "Laws, De Morgan, SOP, POS, canonical forms",
+   "narration": "Chapter four: Boolean algebra, the maths of logic. Every law, De Morgan's theorem, simplification step by step, and the standard forms: sum of products, product of sums, minterms and maxterms."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Basic laws",
+   "narration": "Boolean algebra has only zero and one, AND, OR and NOT. The laws. Identity: A plus zero is A, A dot one is A. Null: A plus one is one, A dot zero is zero. Idempotent: A plus A is A, A dot A is A. Complement: A plus A bar is one, A dot A bar is zero. Involution: A double bar is A. Commutative, associative and distributive laws work like normal algebra, with one surprise: A plus B C equals, A plus B, times, A plus C.",
+   "title": "BOOLEAN LAWS",
+   "given": [
+    "A, B, C ∈ {0, 1}"
+   ],
+   "lines": [
+    "A + 0 = A · A·1 = A",
+    "A + 1 = 1 · A·0 = 0",
+    "A + A = A · A·A = A",
+    "A + A' = 1 · A·A' = 0",
+    "A + BC = (A + B)(A + C)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Absorption and other theorems",
+   "narration": "More theorems to simplify fast. Absorption: A plus A B equals A, and A times A plus B equals A. Redundancy: A plus A bar B equals A plus B. Proof: A plus A bar B equals, A plus A bar, times A plus B, which is one times A plus B. Consensus: A B plus A bar C plus B C equals A B plus A bar C. And the duality principle: swap AND with OR and zero with one in any true equation, and you get another true equation.",
+   "title": "THEOREMS",
+   "given": [
+    "shortcuts"
+   ],
+   "lines": [
+    "absorption: A + AB = A",
+    "A(A + B) = A",
+    "redundancy: A + A'B = A + B",
+    "consensus: AB + A'C + BC = AB + A'C",
+    "dual: swap + ↔ · and 0 ↔ 1"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "De Morgan's theorem",
+   "narration": "De Morgan's theorem, the most used. The complement of a product is the sum of the complements: A B bar equals A bar plus B bar. The complement of a sum is the product of the complements: A plus B bar equals A bar B bar. In words: break the bar, change the sign. It's why a NAND is the same as an OR with inverted inputs, and a NOR is an AND with inverted inputs. For three variables: A B C bar is A bar plus B bar plus C bar.",
+   "title": "DE MORGAN",
+   "given": [
+    "break the bar, change the sign"
+   ],
+   "lines": [
+    "(AB)' = A' + B'",
+    "(A + B)' = A'·B'",
+    "NAND = OR with bubbled inputs",
+    "NOR = AND with bubbled inputs",
+    "(A + BC)' = A'(B' + C')"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Simplification step by step",
+   "narration": "Simplify Y equals A B plus A B C plus A B bar. Step one, absorption: A B plus A B C is A B. So Y equals A B plus A B bar. Step two, take out A: A times B plus B bar. Step three, B plus B bar is one. Y equals A. Another: Y equals A bar B plus A B plus A B bar. Group the first two: B times A bar plus A, which is B. Then B plus A B bar: by redundancy, B plus A. Y equals A plus B.",
+   "title": "SIMPLIFY",
+   "given": [
+    "Y = AB + ABC + AB'"
+   ],
+   "lines": [
+    "AB + ABC = AB (absorption)",
+    "AB + AB' = A(B + B') = A",
+    "Y = A",
+    "A'B + AB + AB' = B + AB'",
+    "= A + B (redundancy)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "SOP and POS",
+   "narration": "Two standard ways to write any function. Sum of products, S O P: OR of AND terms, like A B plus B bar C. It maps to AND gates feeding an OR gate. Product of sums, P O S: AND of OR terms, like, A plus B, times, B bar plus C. It maps to OR gates feeding an AND gate. Any function can be written either way, straight from the truth table.",
+   "title": "SOP & POS",
+   "given": [
+    "two-level forms"
+   ],
+   "lines": [
+    "SOP: AB + B'C (AND → OR)",
+    "POS: (A + B)(B' + C) (OR → AND)",
+    "SOP → NAND–NAND",
+    "POS → NOR–NOR",
+    "both are 2-level logic"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Minterms, maxterms, canonical forms",
+   "narration": "A minterm is an AND of all variables, each true or complemented, that equals one for exactly one input row. For three variables, row three, zero one one, is minterm m three: A bar B C. A maxterm is an OR term that's zero for exactly one row: row three, M three, is A plus B bar plus C bar. A canonical S O P is the OR of the minterms where F is one: F equals sigma m of one, three, six. Its canonical P O S uses the remaining rows: pi M of zero, two, four, five, seven. Note M i is the complement of m i.",
+   "title": "CANONICAL FORMS",
+   "given": [
+    "F(A,B,C) = Σm(1,3,6)"
+   ],
+   "lines": [
+    "m3 = A'BC (row 011)",
+    "M3 = A + B' + C'",
+    "F = Σm(1,3,6) = A'B'C + A'BC + ABC'",
+    "F = ΠM(0,2,4,5,7)",
+    "Mi = mi'"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Converting to standard form",
+   "narration": "To expand a term into canonical form, multiply in the missing variables. F equals A plus B C, with three variables. A is missing B and C: A times B plus B bar times C plus C bar gives four minterms: A B C, A B C bar, A B bar C, A B bar C bar: rows seven, six, five, four. B C is missing A: A B C and A bar B C: rows seven and three. F equals sigma m of three, four, five, six, seven. For P O S, add the missing variable as X X bar, then use A plus B C equals A plus B times A plus C.",
+   "title": "TO STANDARD FORM",
+   "given": [
+    "F = A + BC"
+   ],
+   "lines": [
+    "A = A(B+B')(C+C') → m4,5,6,7",
+    "BC = (A+A')BC → m3, m7",
+    "F = Σm(3,4,5,6,7)",
+    "POS: F = ΠM(0,1,2)",
+    "= (A+B+C)(A+B+C')(A+B'+C)"
+   ]
+  },
+  {
+   "type": "dig2",
+   "mode": "nandnand",
+   "chapter": "Two-level NAND-NAND realisation",
+   "narration": "Here's why S O P is so useful. F equals A B plus C D is an AND OR circuit. Now put two bubbles on each wire between the levels: two inversions cancel, so nothing changes. But an AND with a bubble after it is a NAND, and an OR with bubbles before it is also a NAND, by De Morgan. So any sum of products becomes NAND NAND with the same number of gates. Watch: the outputs match for every input. Similarly, product of sums becomes NOR NOR."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: Boolean",
+   "narration": "Questions. Simplify A plus A bar B: A plus B. Simplify A B plus A bar C plus B C: A B plus A bar C. Complement of A B plus C, by De Morgan: A bar plus B bar, times C bar. How many minterms for four variables? Sixteen. F equals sigma m of zero, two, four, six for three variables: simplest form? C bar, since all even rows have C equal zero. Dual of A plus one equals one? A times zero equals zero.",
+   "title": "PLACEMENT: BOOLEAN",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "A + A'B = A + B",
+    "AB + A'C + BC = AB + A'C",
+    "(AB + C)' = (A' + B')C'",
+    "4 variables → 16 minterms",
+    "Σm(0,2,4,6) = C'",
+    "dual of A + 1 = 1 is A·0 = 0"
+   ]
+  }
+ ]
+}

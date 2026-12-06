@@ -1,0 +1,145 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Logic gates",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Logic gates",
+   "kicker": "DIGITAL ELECTRONICS · FULL COURSE",
+   "title": "LOGIC GATES",
+   "subtitle": "Every gate, and the universal gates",
+   "narration": "Chapter three: logic gates. Every basic gate with its truth table, how gates are built from diodes and transistors, and how NAND and NOR alone can build every other gate."
+  },
+  {
+   "type": "dig",
+   "mode": "gates",
+   "chapter": "AND gate",
+   "narration": "The AND gate: the output is one only when all inputs are one. Think of two switches in series with a bulb: both must be closed for the light. Watch the inputs step through zero zero, zero one, one zero, one one: only the last gives one. The expression is Y equals A dot B. A three input AND needs all three to be one.",
+   "gate": "AND"
+  },
+  {
+   "type": "dig",
+   "mode": "gates",
+   "chapter": "OR gate",
+   "narration": "The OR gate: the output is one if any input is one. Two switches in parallel: closing either lights the bulb. Only zero zero gives zero. The expression is Y equals A plus B, where plus means OR, not addition.",
+   "gate": "OR"
+  },
+  {
+   "type": "dig",
+   "mode": "gates",
+   "chapter": "NOT gate",
+   "narration": "The NOT gate, or inverter: one input, and the output is the opposite. Zero gives one, one gives zero. It's written Y equals A bar, or A prime. Two NOT gates in a row give back the original signal.",
+   "gate": "NOT"
+  },
+  {
+   "type": "dig",
+   "mode": "gates",
+   "chapter": "NAND and NOR",
+   "narration": "NAND is AND followed by NOT: the output is zero only when all inputs are one. NOR is OR followed by NOT: the output is one only when all inputs are zero. The little bubble at the output means invert. These two are called universal gates, as we'll see.",
+   "gate": "NAND"
+  },
+  {
+   "type": "dig",
+   "mode": "gates",
+   "chapter": "XOR and XNOR",
+   "narration": "X O R, exclusive OR: the output is one when the inputs are different. It's written A circle plus B, and equals A B bar plus A bar B. It's the heart of adders, parity and comparators. X N O R is its opposite: one when the inputs are equal, so it's a one bit equality detector.",
+   "gate": "XOR"
+  },
+  {
+   "type": "numerical",
+   "chapter": "Gates from diodes and resistors",
+   "narration": "Before transistors, gates were built from diodes and resistors: D R L. An OR gate: each input through a diode to the output, with a resistor to ground. Any high input forward biases its diode and pulls the output high, minus a diode drop of zero point seven volts. An AND gate: diodes from the output to each input, with a pull up resistor to V C C. Any low input pulls the output low. D R L can't invert and loses voltage at each stage, so transistors took over: R T L, D T L, then T T L and CMOS.",
+   "title": "DIODE-RESISTOR LOGIC",
+   "given": [
+    "Vcc = 5 V, Vd = 0.7 V"
+   ],
+   "lines": [
+    "DRL OR: diodes to output, R to GND",
+    "high input → Vout ≈ 5 − 0.7 = 4.3 V",
+    "DRL AND: pull-up R, diodes to inputs",
+    "any low input → Vout ≈ 0.7 V",
+    "no inversion → RTL, DTL, TTL, CMOS"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "cmos",
+   "chapter": "CMOS NOT gate",
+   "narration": "Modern gates use CMOS. A NOT gate is a P MOS on top connected to V D D, and an N MOS below connected to ground. Input zero: the P MOS turns on, the N MOS off, so the output connects to V D D: one. Input one: the N MOS on, P MOS off: output zero. One transistor is always off, so no current flows from supply to ground: almost no power when idle."
+  },
+  {
+   "type": "dig",
+   "mode": "nand",
+   "chapter": "CMOS NAND gate",
+   "narration": "A CMOS NAND: two P MOS in parallel at the top, two N MOS in series at the bottom. For the output to be pulled to zero, both N MOS must be on: both inputs one. If either input is zero, its P MOS connects the output to one. A NOR is the reverse: P MOS in series, N MOS in parallel. Four transistors for a two input gate, and an AND needs six: a NAND plus an inverter. That's why NAND is the cheapest gate."
+  },
+  {
+   "type": "dig",
+   "mode": "universal",
+   "chapter": "NOT, AND, OR from NAND",
+   "narration": "Why is NAND universal? It can build every other gate. NOT: tie both NAND inputs together: A NAND A is A bar. AND: NAND followed by a NAND inverter: two gates. OR: invert each input with a NAND, then NAND them: by De Morgan, A bar NAND B bar equals A plus B: three gates. NOR: OR plus an inverter, four gates."
+  },
+  {
+   "type": "dig2",
+   "mode": "xor4",
+   "chapter": "XOR from four NAND gates",
+   "narration": "X O R takes four NAND gates. The first NAND makes N one, A B bar. The second NANDs A with N one; the third NANDs B with N one. The fourth NANDs those two together. Watch the inputs: whenever A and B differ, the output is one. X N O R needs a fifth NAND as an inverter. A favourite interview question: how many NAND gates for X O R? Four."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Universal gates with NOR",
+   "narration": "NOR is universal too. NOT: tie the inputs: A NOR A is A bar. OR: NOR then a NOR inverter: two gates. AND: invert each input with NOR, then NOR them: A bar NOR B bar equals A B: three gates. NAND: AND plus inverter: four. X N O R takes four NOR gates, and X O R five. A gate that can build all others is called functionally complete; so is the set AND, OR, NOT.",
+   "title": "NOR-ONLY GATES",
+   "given": [
+    "count of gates"
+   ],
+   "lines": [
+    "NOT: 1 NOR (inputs tied)",
+    "OR: 2 NOR · AND: 3 NOR",
+    "NAND: 4 NOR · XNOR: 4 NOR · XOR: 5 NOR",
+    "NAND: NOT 1, AND 2, OR 3, NOR 4, XOR 4",
+    "functionally complete set"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Gates using a 2:1 MUX",
+   "narration": "A two to one multiplexer is also universal. Its output is S bar I zero plus S I one. NOT: select is A, I zero is one, I one is zero: output A bar. AND: select A, I zero zero, I one B: when A is one, output B, else zero: A B. OR: select A, I zero B, I one one: A plus B. X O R: select A, I zero B, I one B bar.",
+   "title": "GATES FROM 2:1 MUX",
+   "given": [
+    "Y = S'·I0 + S·I1"
+   ],
+   "lines": [
+    "NOT: S = A, I0 = 1, I1 = 0",
+    "AND: S = A, I0 = 0, I1 = B",
+    "OR: S = A, I0 = B, I1 = 1",
+    "XOR: S = A, I0 = B, I1 = B'",
+    "MUX is functionally complete"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: gates",
+   "narration": "Questions. Which gates are universal? NAND and NOR. NAND gates for X O R? Four. NOR gates for AND? Three. Output of X O R with three inputs, one one one? One: it's odd parity. A X O R A? Zero. A X O R one? A bar. A X O R zero? A. Transistors in a CMOS two input NOR? Four. What does a bubble mean? Inversion.",
+   "title": "PLACEMENT: GATES",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "universal: NAND, NOR",
+    "XOR = 4 NAND = 5 NOR",
+    "AND = 3 NOR · OR = 3 NAND",
+    "1⊕1⊕1 = 1 (odd count)",
+    "A⊕A = 0 · A⊕1 = A' · A⊕0 = A"
+   ]
+  }
+ ]
+}

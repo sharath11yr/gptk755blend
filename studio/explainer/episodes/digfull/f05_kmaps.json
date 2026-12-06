@@ -1,0 +1,150 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "K-maps",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Karnaugh maps",
+   "kicker": "DIGITAL ELECTRONICS · FULL COURSE",
+   "title": "K-MAPS",
+   "subtitle": "Minimise any function by picture",
+   "narration": "Chapter five: Karnaugh maps, the fastest way to simplify. Two, three, four, five and six variable maps, don't cares, prime implicants, and the Quine McCluskey tabular method."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Two and three variable K-maps",
+   "narration": "A K map is a truth table drawn as a grid where neighbouring cells differ in only one variable. Two variables: a two by two grid. Three variables: two rows by four columns, with columns in Gray order: zero zero, zero one, one one, one zero. Put the ones in, then circle groups of adjacent ones in sizes one, two, four or eight. Each group drops the variables that change inside it. F equals sigma m of two, three, six, seven: one group of four where B equals one: F equals B.",
+   "title": "3-VARIABLE K-MAP",
+   "given": [
+    "F(A,B,C) = Σm(2,3,6,7)"
+   ],
+   "lines": [
+    "columns BC: 00 01 11 10 (Gray)",
+    "group of 4 → drop 2 variables",
+    "m2,3,6,7 all have B = 1 → F = B",
+    "Σm(0,1,2,3) = A'",
+    "Σm(1,3,5,7) = C"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "kmap",
+   "chapter": "Four-variable K-map",
+   "narration": "A four variable map has sixteen cells: A B on the rows and C D on the columns, both in Gray order. The edges wrap around: the left column is next to the right column, and the top row next to the bottom, like the map is wrapped on a doughnut. So the four corners form a group. Here, the middle four cells give B D, and the four corners give B bar D bar. F equals B D plus B bar D bar, which is B X N O R D. Rules: make groups as big as possible, as few as possible, every one covered.",
+   "mins": [
+    0,
+    2,
+    5,
+    7,
+    8,
+    10,
+    13,
+    15
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Grouping rules and implicants",
+   "narration": "The vocabulary. An implicant is any valid group. A prime implicant is a group that can't be made any bigger. An essential prime implicant covers at least one one that no other prime implicant covers, so it must be in the answer. Procedure: find all prime implicants, pick the essential ones, then cover any remaining ones with as few other primes as possible. Never use a group just because it's possible if all its ones are already covered.",
+   "title": "IMPLICANTS",
+   "given": [
+    "vocabulary"
+   ],
+   "lines": [
+    "implicant: any group of 1s",
+    "prime implicant (PI): cannot grow",
+    "essential PI: covers a 1 nobody else does",
+    "1. find PIs  2. take EPIs",
+    "3. cover the rest minimally"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Don't care conditions",
+   "narration": "Some input combinations never happen, like B C D codes ten to fifteen. We mark them X: don't care. When grouping, treat an X as one if it makes a bigger group, otherwise ignore it. F equals sigma m of one, three, seven, eleven, fifteen, plus don't cares zero, two, five. Using X at zero, two and five: the ones at one and three with X zero and two make A bar B bar; one, three, five, seven make A bar D; three, seven, eleven, fifteen make C D. Answer: F equals C D plus A bar B bar, or C D plus A bar D: both minimal.",
+   "title": "DON'T CARES",
+   "given": [
+    "F = Σm(1,3,7,11,15) + d(0,2,5)"
+   ],
+   "lines": [
+    "X can be 1 or 0, your choice",
+    "m3,7,11,15 → CD",
+    "m1,3 + X0,2 → A'B'",
+    "F = CD + A'B'",
+    "(or CD + A'D, also minimal)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "POS from a K-map",
+   "narration": "For product of sums, group the zeros instead. Each group gives an OR term, with variables complemented the opposite way: a zero variable appears true, a one variable appears barred. F equals sigma m of zero, one, two, three, four, five for three variables: zeros at six and seven, where A equals one and B equals one: one group, giving the sum term A bar plus B bar. F equals A bar plus B bar. Check: it's zero only when A and B are both one.",
+   "title": "POS FROM K-MAP",
+   "given": [
+    "F(A,B,C) = Σm(0,1,2,3,4,5)"
+   ],
+   "lines": [
+    "group the 0s: m6, m7",
+    "A = 1, B = 1 → (A' + B')",
+    "F = A' + B'",
+    "SOP gives the same: F = A' + B'",
+    "POS: 0 → variable, 1 → complement"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Five and six variable K-maps",
+   "narration": "Five variables: two four by four maps side by side, one for E equals zero, one for E equals one. A cell in one map is also adjacent to the same cell in the other: you can group through them like layers. Six variables: four maps, in a two by two arrangement. Beyond that, K maps become impractical, and we use the tabular method or software.",
+   "title": "5 & 6 VARIABLE MAPS",
+   "given": [
+    "32 and 64 cells"
+   ],
+   "lines": [
+    "5 vars: two 4×4 maps (A = 0, A = 1)",
+    "same position in both maps → adjacent",
+    "6 vars: four 4×4 maps",
+    "> 6 vars: Quine–McCluskey / software",
+    "VEM: put a variable inside cells"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Quine-McCluskey method",
+   "narration": "The Quine McCluskey method does the same job as a table, perfect for computers. Write each minterm in binary and group by the number of ones. Compare each group with the next: if two terms differ in one bit, combine them, writing a dash there. Repeat until nothing combines: what's left are the prime implicants. Then a prime implicant chart picks the essential ones. Example: minterms zero, one, two, five, six, seven. Zero and one combine to zero zero dash, zero and two to zero dash zero, and so on.",
+   "title": "QUINE–McCLUSKEY",
+   "given": [
+    "F = Σm(0,1,2,5,6,7)"
+   ],
+   "lines": [
+    "1. list minterms by count of 1s",
+    "2. combine pairs differing in 1 bit (–)",
+    "3. repeat → prime implicants",
+    "4. PI chart → essential PIs",
+    "F = A'B' + BC' + AC  (one solution)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: K-maps",
+   "narration": "Questions. Size of a K map for four variables? Sixteen cells. Can you group three cells? No: only powers of two. Simplify sigma m of zero to fifteen? F equals one. Sigma m of zero, five, ten, fifteen for four variables? No cells are adjacent: four separate terms, it can't be reduced. In fact it's A X N O R C times B X N O R D. Simplify sigma m of zero, two, eight, ten: the four corners: B bar D bar.",
+   "title": "PLACEMENT: K-MAPS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "4 vars → 16 cells",
+    "groups: 1, 2, 4, 8, 16 only",
+    "Σm(0…15) = 1",
+    "Σm(0,5,10,15): no adjacency",
+    "Σm(0,2,8,10) = B'D' (corners)"
+   ]
+  }
+ ]
+}

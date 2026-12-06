@@ -1,0 +1,109 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Registers",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Registers",
+   "kicker": "DIGITAL ELECTRONICS · FULL COURSE",
+   "title": "REGISTERS",
+   "subtitle": "Storing and shifting bits",
+   "narration": "Chapter nine: registers. Groups of flip flops that store words and shift bits: S I S O, S I P O, P I S O, P I P O, bidirectional and universal shift registers, and their applications."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Binary register",
+   "narration": "A register is a group of flip flops storing one word: n flip flops for n bits, all sharing one clock. A four bit register with a load control: when load is one, the inputs are copied in on the clock edge; when zero, each flip flop feeds back its own output through a MUX, holding its value. Registers are everywhere: the accumulator, program counter, instruction register in every C P U.",
+   "title": "REGISTER",
+   "given": [
+    "n bits → n flip-flops"
+   ],
+   "lines": [
+    "shared clock",
+    "load = 1: Q ← D on clock edge",
+    "load = 0: hold (MUX feedback)",
+    "IC 74175 / 74174",
+    "CPU: ACC, PC, IR"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "shift",
+   "chapter": "Shift registers",
+   "narration": "A shift register passes bits from one flip flop to the next on every clock. Here, a serial input enters on the left and moves one place right each clock: after four clocks, the four bits are all inside. Four types by how data goes in and out. Serial in serial out, S I S O: a delay line, n clocks of delay. Serial in parallel out, S I P O: serial to parallel converter, like a U A R T receiver. Parallel in serial out, P I S O: parallel to serial, like a U A R T transmitter. Parallel in parallel out, P I P O: a plain storage register."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Shift register timing",
+   "narration": "A numerical. A four bit S I S O register, clock one megahertz. How long for a bit to come out? Four clock cycles: four microseconds. To load a byte serially into an eight bit S I P O: eight clocks. Parallel loading: one clock. Load the pattern one zero one one serially, M S B first: after clock one, one zero zero zero; clock two, zero one zero zero; clock three, one zero one zero; clock four, one one zero one, reading Q zero to Q three.",
+   "title": "SHIFT TIMING",
+   "given": [
+    "4-bit SISO, 1 MHz"
+   ],
+   "lines": [
+    "delay = n × T = 4 µs",
+    "8-bit SIPO serial load: 8 clocks",
+    "PIPO load: 1 clock",
+    "PISO read out: n clocks",
+    "shift left = × 2, shift right = ÷ 2"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Bidirectional and universal shift register",
+   "narration": "A bidirectional shift register can shift left or right, chosen by a control line through a MUX at each flip flop input. A universal shift register does everything: hold, shift right, shift left and parallel load, chosen by two select lines S one S zero driving a four to one MUX at each flip flop. Zero zero hold, zero one shift right, one zero shift left, one one load. The 74194 is the classic four bit universal shift register.",
+   "title": "UNIVERSAL SHIFT REGISTER",
+   "given": [
+    "S1 S0 → 4:1 MUX per FF"
+   ],
+   "lines": [
+    "00: hold",
+    "01: shift right",
+    "10: shift left",
+    "11: parallel load",
+    "IC 74194"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Applications",
+   "narration": "Where are shift registers used? Serial communication: U A R T, S P I and I two C convert between parallel bytes and serial bits. Delay lines. Multiplying and dividing by two by shifting. Ring and Johnson counters and sequence generators. Linear feedback shift registers, L F S R, with X O R feedback, generate pseudo random sequences for testing and encryption. And expanding I O pins: a 74HC595 drives eight L E Ds from three microcontroller pins.",
+   "title": "APPLICATIONS",
+   "given": [
+    "everywhere"
+   ],
+   "lines": [
+    "serial ↔ parallel (UART, SPI)",
+    "time delay",
+    "× 2 / ÷ 2 by shifting",
+    "ring / Johnson counters",
+    "LFSR: pseudo-random (BIST, crypto)",
+    "74HC595: I/O expansion"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: registers",
+   "narration": "Questions. Flip flops in an eight bit register? Eight. Clocks to load four bits serially? Four. Which register converts serial to parallel? S I P O. Shifting zero zero one one left once gives? Zero one one zero: times two. Universal shift register modes? Hold, shift left, shift right, parallel load. Difference between a register and a counter? A register stores data; a counter goes through a sequence of states.",
+   "title": "PLACEMENT: REGISTERS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "8-bit register: 8 FFs",
+    "4-bit serial load: 4 clocks",
+    "serial → parallel: SIPO",
+    "0011 << 1 = 0110 (×2)",
+    "universal: hold, SL, SR, load"
+   ]
+  }
+ ]
+}
