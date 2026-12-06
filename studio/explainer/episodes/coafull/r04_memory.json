@@ -1,0 +1,138 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Memory internals",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Inside memory chips",
+   "kicker": "MICROPROCESSOR INTERNALS",
+   "title": "SRAM · DRAM · FLASH",
+   "subtitle": "How every bit is stored",
+   "narration": "Chapter three: memory internals. How is one bit actually stored? We'll build the six transistor and four transistor SRAM cells, the DRAM cell, flash, and see how they're arranged into memory chips."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Types of memory",
+   "narration": "First, the family tree. Volatile memory loses data without power: SRAM and DRAM. Non volatile keeps it: ROM, PROM programmable once, EPROM erased by ultraviolet light, EEPROM erased electrically, byte by byte, and flash, erased in blocks, used in SSDs, phones and pen drives. RAM means random access: any address takes the same time to reach.",
+   "title": "MEMORY TYPES",
+   "given": [
+    "volatile vs non-volatile"
+   ],
+   "lines": [
+    "volatile: SRAM, DRAM",
+    "ROM → PROM (once) → EPROM (UV)",
+    "EEPROM: electrical, byte-wise",
+    "flash: block erase (SSD, USB)",
+    "RAM = any address, same time"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "sram",
+   "chapter": "6T SRAM cell",
+   "narration": "The six transistor SRAM cell. At its heart, two inverters in a loop, each feeding the other: four transistors. If Q is one, the second inverter makes Q bar zero, which makes the first inverter keep Q at one. It holds forever, as long as power is on. Two more access transistors connect Q and Q bar to the bit lines when the word line is high. To read, turn on the word line and a sense amplifier compares the bit lines. To write, force the bit lines and turn on the word line, and the loop flips."
+  },
+  {
+   "type": "cpu",
+   "mode": "sram4",
+   "chapter": "4T SRAM cell",
+   "narration": "The four transistor SRAM cell saves area. It keeps the two cross coupled N MOS pull down transistors, and replaces the two P MOS pull ups with high value resistors, usually made of polysilicon stacked above, plus the two access transistors. Q equals one turns on the right N MOS, pulling Q bar to zero, which keeps the left N MOS off, so Q stays one. The catch: one side always has current flowing through its resistor to ground, so it wastes static power, and it's less stable at low voltage. That's why six T is standard today."
+  },
+  {
+   "type": "cpu",
+   "mode": "dram",
+   "chapter": "DRAM cell: 1T1C",
+   "narration": "D RAM is much simpler: one transistor and one tiny capacitor per bit. A charged capacitor is a one, empty is a zero. The word line turns the transistor on to connect the capacitor to the bit line. But the capacitor slowly leaks: watch the charge drain. Before it falls too far, the memory controller refreshes it, reading and rewriting every row about every sixty four milliseconds. Reading also drains the charge, so every read is followed by a write back. One transistor per bit makes D RAM four to six times denser and cheaper than SRAM: that's why it's your main memory."
+  },
+  {
+   "type": "numerical",
+   "chapter": "SRAM vs DRAM",
+   "narration": "Comparison. SRAM: six transistors per bit, fast, around one nanosecond, no refresh, expensive, low density: used for caches and registers. D RAM: one transistor and one capacitor, slower, around fifty nanoseconds, needs refresh, cheap, high density: used for main memory. Both are volatile. Flash uses a floating gate transistor: electrons trapped on an isolated gate change its threshold voltage, storing a bit for years without power. N AND flash is dense for storage; N OR flash allows random reads for code.",
+   "title": "SRAM vs DRAM vs FLASH",
+   "given": [
+    "placement favourite"
+   ],
+   "lines": [
+    "SRAM: 6T, ~1 ns, no refresh, cache",
+    "DRAM: 1T1C, ~50 ns, refresh, main memory",
+    "flash: floating gate, non-volatile",
+    "NAND: dense storage · NOR: code",
+    "SRAM ≈ 4–6× larger cell than DRAM"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Memory organisation",
+   "narration": "Memory chips are arrays of rows and columns. A one megabit chip might be a thousand twenty four by thousand twenty four array. The row decoder turns on one word line; sense amplifiers read the whole row; the column decoder picks the bits. A chip described as one K by eight has one thousand twenty four locations of eight bits: ten address lines and eight data lines. To build bigger memories, chips are combined: in parallel for wider words, with a decoder for more locations.",
+   "title": "MEMORY ORGANISATION",
+   "given": [
+    "make 4K × 8 from 1K × 4 chips"
+   ],
+   "lines": [
+    "1K × 8: 10 address, 8 data lines",
+    "chips needed = (4K×8)/(1K×4) = 8",
+    "2 chips side by side → 8-bit word",
+    "4 rows → 2:4 decoder on A10, A11",
+    "64K × 8 → 16 address lines"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "ROM, EEPROM and flash cells",
+   "narration": "Non volatile cells. Mask ROM: a transistor present or absent at each crossing, set at the factory. EPROM and flash: a floating gate transistor: a second gate, completely surrounded by oxide, traps electrons. Trapped electrons raise the threshold voltage, so the transistor won't turn on: read as a zero. Electrons are pushed on by hot electron injection or Fowler Nordheim tunnelling, and removed by tunnelling or, in EPROM, ultraviolet light. Flash can store several bits per cell by using several charge levels: M L C, T L C, Q L C.",
+   "title": "NON-VOLATILE CELLS",
+   "given": [
+    "floating gate"
+   ],
+   "lines": [
+    "mask ROM: fixed at fab",
+    "floating gate traps electrons → VT ↑",
+    "program: hot-electron / tunnelling",
+    "erase: tunnelling (flash), UV (EPROM)",
+    "SLC 1 bit · MLC 2 · TLC 3 · QLC 4",
+    "limited write cycles (wear)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "DRAM organisation and refresh",
+   "narration": "D RAM chips use multiplexed addresses: the row address is sent first with R A S bar, then the column address with C A S bar, halving the address pins. A one gigabit chip with an array of sixteen K rows by sixty four K columns needs fourteen row bits. Every row must be refreshed every sixty four milliseconds: sixteen K rows means one row every about three point nine microseconds. Modern D D R memory transfers on both clock edges: D D R four at sixteen hundred megahertz gives thirty two hundred mega transfers per second; times eight bytes, twenty five point six gigabytes per second.",
+   "title": "DRAM ORGANISATION",
+   "given": [
+    "RAS / CAS"
+   ],
+   "lines": [
+    "row with RAS', column with CAS'",
+    "refresh: all rows every 64 ms",
+    "16K rows → 64 ms / 16384 ≈ 3.9 µs",
+    "DDR: data on both edges",
+    "DDR4-3200 × 8 B = 25.6 GB/s"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: memory",
+   "narration": "Questions. Transistors in an SRAM cell? Six. D RAM cell? One transistor, one capacitor. Why refresh? Leakage. Which memory is used for cache? SRAM. What stores the bit in flash? Charge on a floating gate. Address lines for a four K by eight chip? Twelve. Chips of one K by four for an eight K by eight memory? Sixteen.",
+   "title": "PLACEMENT: MEMORY",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "SRAM: 6T · DRAM: 1T1C",
+    "refresh: capacitor leaks",
+    "cache: SRAM",
+    "flash: floating gate",
+    "4K × 8 → 12 lines",
+    "8K×8 / 1K×4 = 16 chips"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Cache and virtual memory",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Cache and memory hierarchy",
+   "kicker": "MICROPROCESSOR INTERNALS",
+   "title": "CACHE & HIERARCHY",
+   "subtitle": "Why your CPU has three caches",
+   "narration": "Chapter four: the memory hierarchy and cache. The C P U is a hundred times faster than main memory. Cache bridges the gap. We'll see how cache decides hits and misses, the three mapping methods, and the formulas interviews ask."
+  },
+  {
+   "type": "cpu",
+   "mode": "hier",
+   "chapter": "Memory hierarchy",
+   "narration": "The memory hierarchy is a pyramid. At the top, registers: tiny, a fraction of a nanosecond. Then L one cache, L two, L three, all SRAM, growing bigger and slower. Then main memory, D RAM, sixty nanoseconds. Then SSD, a hundred microseconds, and hard disk, ten milliseconds. It works because programs show locality. Temporal locality: what you used, you'll use again soon, like a loop variable. Spatial locality: you'll use the neighbours soon, like the next array element. So keeping recent and nearby data in fast memory catches most accesses."
+  },
+  {
+   "type": "cpu",
+   "mode": "cache",
+   "chapter": "Cache hits and misses",
+   "narration": "Here's a tiny direct mapped cache with four lines. Each address can go into only one line: address mod four. The rest of the address, the tag, records which block is there. Address zero: miss, load into line zero. One: miss, line one. Four: also maps to line zero: miss, and it replaces zero. Zero again: miss! It was just thrown out. Eight: line zero again, miss. One: still in line one: a hit. Zero, four and eight keep evicting each other: conflict misses. A two way set associative cache would fix much of this."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Mapping techniques",
+   "narration": "Three ways to map memory to cache. Direct mapped: each block has exactly one place: simple and fast, but conflicts. Fully associative: a block can go anywhere: no conflicts, but every tag must be compared at once, expensive. Set associative: the middle path: the cache is divided into sets, each with k lines, and a block can go in any line of its set. Replacement policies decide what to throw out: L R U, least recently used, F I F O, or random. Write through updates memory on every write; write back only when the line is evicted, using a dirty bit.",
+   "title": "MAPPING & POLICIES",
+   "given": [
+    "placement theory"
+   ],
+   "lines": [
+    "direct: block → line (addr mod lines)",
+    "fully associative: anywhere",
+    "k-way set associative: any of k in a set",
+    "replacement: LRU, FIFO, random",
+    "write-through vs write-back (dirty bit)",
+    "misses: compulsory, capacity, conflict"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Address breakdown",
+   "narration": "A classic numerical. A cache of sixty four kilobytes, block size sixty four bytes, direct mapped, thirty two bit addresses. Offset bits: log two of sixty four, six. Number of lines: sixty four K over sixty four, one thousand twenty four, so ten index bits. Tag: thirty two minus ten minus six, sixteen bits. For four way set associative: two fifty six sets, eight index bits, tag eighteen bits.",
+   "title": "CACHE ADDRESS BITS",
+   "given": [
+    "64 KB cache, 64 B blocks, 32-bit addr"
+   ],
+   "lines": [
+    "offset = log₂64 = 6 bits",
+    "lines = 64K / 64 = 1024 → index 10",
+    "tag = 32 − 10 − 6 = 16 bits",
+    "4-way: sets = 256 → index 8, tag 18",
+    "fully assoc: tag = 26, no index"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Average memory access time",
+   "narration": "Average memory access time: A M A T equals hit time plus miss rate times miss penalty. Hit time one nanosecond, miss rate five percent, penalty sixty nanoseconds: one plus three, four nanoseconds. With two levels: L one hit time plus L one miss rate times, L two hit time plus L two miss rate times memory penalty. Hit ratio ninety percent, cache ten nanoseconds, memory one hundred: effective time zero point nine times ten plus zero point one times one hundred ten, if the cache is checked first: twenty nanoseconds.",
+   "title": "AMAT",
+   "given": [
+    "h = 1 ns, miss 5%, penalty 60 ns"
+   ],
+   "lines": [
+    "AMAT = hit + miss rate × penalty",
+    "= 1 + 0.05 × 60 = 4 ns",
+    "H = 0.9, Tc = 10, Tm = 100:",
+    "Teff = 0.9×10 + 0.1×(10+100) = 20 ns",
+    "virtual memory: pages, TLB, page faults"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Set-associative mapping numerical",
+   "narration": "Another mapping numerical. Main memory sixty four K words, cache two K words, block size sixteen words, four way set associative. Address bits: sixteen. Offset: four bits. Number of blocks in cache: two K over sixteen, one twenty eight; sets: one twenty eight over four, thirty two: five set bits. Tag: sixteen minus five minus four, seven bits. Direct mapped would be seven line bits and five tag bits; fully associative, twelve tag bits.",
+   "title": "SET-ASSOCIATIVE",
+   "given": [
+    "64K words, 2K cache, 16-word blocks, 4-way"
+   ],
+   "lines": [
+    "address = 16 bits, offset = 4",
+    "blocks = 2K/16 = 128, sets = 32 → 5 bits",
+    "tag = 16 − 5 − 4 = 7 bits",
+    "direct: line 7, tag 5",
+    "fully associative: tag 12"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Write policies and replacement",
+   "narration": "Writes. Write through updates both cache and memory on every write: simple and consistent, but slow, often with a write buffer. Write back updates only the cache and marks the line dirty; memory is updated when the line is evicted: less traffic. On a write miss: write allocate brings the block into cache, no write allocate writes directly to memory. Replacement: L R U evicts the least recently used line, F I F O the oldest, random any. Cache coherence protocols like M E S I keep multiple cores' caches consistent.",
+   "title": "WRITE & REPLACE",
+   "given": [
+    "policies"
+   ],
+   "lines": [
+    "write-through: cache + memory each write",
+    "write-back: dirty bit, write on evict",
+    "write-allocate vs no-write-allocate",
+    "LRU, FIFO, random replacement",
+    "multicore: MESI coherence"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Virtual memory",
+   "narration": "One more layer: virtual memory. Every program thinks it has the whole address space to itself. The memory management unit translates virtual addresses into physical ones, page by page, usually four kilobytes, using a page table. A T L B, translation lookaside buffer, is a small cache of recent translations. If a page isn't in RAM, a page fault loads it from disk. This gives protection between programs and lets programs bigger than RAM run.",
+   "title": "VIRTUAL MEMORY",
+   "given": [
+    "4 KB pages, 32-bit addresses"
+   ],
+   "lines": [
+    "offset = log₂4096 = 12 bits",
+    "page number = 20 bits → 1M pages",
+    "MMU + page table → physical",
+    "TLB: cache of translations",
+    "page fault: load from disk"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Paging numericals and TLB",
+   "narration": "Paging numerical. Virtual address thirty two bits, page size four kilobytes, physical memory one gigabyte. Offset twelve bits; virtual page number twenty bits: about one million pages. Physical frames: one gigabyte over four kilobytes, two to the eighteen, so frame numbers are eighteen bits. With four byte page table entries, the page table takes four megabytes per process, which is why multi level page tables are used. Effective access time with a T L B: hit ratio ninety eight percent, T L B ten nanoseconds, memory one hundred: zero point nine eight times one ten plus zero point zero two times two ten: one hundred twelve nanoseconds.",
+   "title": "PAGING",
+   "given": [
+    "32-bit VA, 4 KB pages, 1 GB RAM"
+   ],
+   "lines": [
+    "offset 12 bits, VPN 20 bits",
+    "frames = 2³⁰/2¹² = 2¹⁸",
+    "page table = 2²⁰ × 4 B = 4 MB",
+    "EAT = 0.98(10+100) + 0.02(10+200)",
+    "= 107.8 + 4.2 = 112 ns"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: cache and VM",
+   "narration": "Questions. Hit ratio ninety five percent, cache five nanoseconds, memory one hundred, hierarchical access: average? Zero point nine five times five plus zero point zero five times one oh five: ten nanoseconds. Which miss can't be avoided? Compulsory. Which write policy uses a dirty bit? Write back. Page size eight kilobytes: offset bits? Thirteen. What is a T L B? A cache of page table entries. Page fault means? The page isn't in physical memory.",
+   "title": "PLACEMENT: CACHE & VM",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "0.95×5 + 0.05×105 = 10 ns",
+    "compulsory miss: unavoidable",
+    "dirty bit: write-back",
+    "8 KB page → 13 offset bits",
+    "TLB: cache of translations",
+    "page fault: page on disk"
+   ]
+  }
+ ]
+}

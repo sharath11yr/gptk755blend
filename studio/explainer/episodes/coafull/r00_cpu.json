@@ -1,0 +1,114 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "How a CPU is built",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Inside a processor",
+   "kicker": "PROCESSOR & MEMORY INTERNALS",
+   "title": "PROCESSOR & MEMORY INTERNALS",
+   "subtitle": "Complete course · computer organisation",
+   "narration": "Welcome to the complete course on how processors and memories work inside: computer organisation and architecture. How a C P U is built from gates, instruction formats and addressing modes, computer arithmetic with Booth's algorithm and division, the control unit, pipelining and hazards, memory cells, SRAM, D RAM and flash, cache, virtual memory, and input output with interrupts and D M A. Placement questions after every topic."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Parts of a CPU",
+   "narration": "Every processor has the same few parts, all built from logic gates. Registers: small groups of flip flops that hold numbers right now. The A L U: adders and logic gates that compute. The control unit: a state machine that reads each instruction and switches the right multiplexers and enables. The program counter, a register with an adder, pointing to the next instruction. And buses: groups of wires connecting them. An eight bit C P U has eight bit registers and an eight bit data bus.",
+   "title": "PARTS OF A CPU",
+   "given": [
+    "all made from gates + flip-flops"
+   ],
+   "lines": [
+    "registers: D flip-flops",
+    "ALU: adders + logic + MUX",
+    "control unit: FSM / decoder",
+    "PC: register + incrementer",
+    "buses: address, data, control"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "adder",
+   "chapter": "The ALU starts with an adder",
+   "narration": "The heart of the A L U is the adder. Here's a full adder: two X O R gates make the sum, and AND and OR gates make the carry. Chain eight of them and you can add eight bit numbers. Subtraction reuses it: invert B and set carry in to one, two's complement. A multiplexer at the output chooses between add, AND, OR and X O R results, based on control bits from the instruction. That's an A L U."
+  },
+  {
+   "type": "cpu",
+   "mode": "fetch",
+   "chapter": "Fetch, decode, execute",
+   "narration": "Here's the control unit running a program. The program counter points to the instruction in memory. Fetch: the opcode travels over the data bus into the instruction register. Decode: the control unit works out what it means. Execute: the A L U computes and the result lands in a register. Then P C moves on and it repeats, billions of times a second in a modern C P U. The clock keeps every step in lockstep: one clock cycle, one small step."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Buses and addressing",
+   "narration": "Three buses. The address bus carries which memory location we want; it's one way, from the C P U. Its width decides how much memory can be reached: n lines address two to the n locations. Sixteen lines: sixty four kilobytes. Twenty lines: one megabyte, like the eight zero eight six. Thirty two lines: four gigabytes. The data bus carries the actual data both ways; its width is the word size. The control bus carries read, write, and clock signals.",
+   "title": "BUS WIDTH",
+   "given": [
+    "n address lines → 2ⁿ locations"
+   ],
+   "lines": [
+    "16 lines → 64 KB (8085, 8051)",
+    "20 lines → 1 MB (8086)",
+    "32 lines → 4 GB",
+    "data bus = word size (8/16/32/64)",
+    "8085: 8-bit data, 16-bit address"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Bus organisation",
+   "narration": "Inside the C P U, registers and the A L U are connected by internal buses. In a single bus organisation, one shared bus connects everything: simple, but an addition needs several steps, since only one value moves at a time. Two bus and three bus organisations move two or three values at once, so an add like R one equals R two plus R three finishes in one step. Register transfer notation writes these micro operations: R one left arrow R two plus R three.",
+   "title": "BUS ORGANISATION",
+   "given": [
+    "internal datapath"
+   ],
+   "lines": [
+    "1-bus: one transfer per step",
+    "2-bus / 3-bus: parallel transfers",
+    "R1 ← R2 + R3 in 1 step (3-bus)",
+    "micro-operation: one register transfer",
+    "RTL notation: R1 ← R2"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Instruction cycle with micro-operations",
+   "narration": "The instruction cycle in register transfers. Fetch: M A R gets P C. M D R gets memory at M A R, and P C gets P C plus one. I R gets M D R. Decode. Then for an indirect operand, M A R gets the address part, M D R gets memory. Execute: for example A C gets A C plus M D R. Then check for interrupts: if one is pending, save P C and jump to the handler. M A R and M D R are the memory address and data registers.",
+   "title": "INSTRUCTION CYCLE",
+   "given": [
+    "MAR, MDR, PC, IR"
+   ],
+   "lines": [
+    "T0: MAR ← PC",
+    "T1: MDR ← M[MAR], PC ← PC + 1",
+    "T2: IR ← MDR",
+    "decode → (indirect) → execute",
+    "interrupt cycle: save PC, jump to ISR"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: CPU",
+   "narration": "Questions. What does M A R hold? The address of the memory location being accessed. M D R? The data read or to be written. Which register holds the current instruction? I R. Steps of the instruction cycle? Fetch, decode, operand fetch, execute, interrupt check. Why is a three bus organisation faster? It can move more values per clock.",
+   "title": "PLACEMENT: CPU",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "MAR: address · MDR: data",
+    "IR: current instruction",
+    "PC: next instruction",
+    "fetch → decode → execute → interrupt",
+    "3-bus: more transfers per step"
+   ]
+  }
+ ]
+}

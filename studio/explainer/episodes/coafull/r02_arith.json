@@ -1,0 +1,118 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Computer arithmetic",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Computer arithmetic",
+   "kicker": "PROCESSOR & MEMORY INTERNALS",
+   "title": "COMPUTER ARITHMETIC",
+   "subtitle": "Booth's multiplication, division, floating point",
+   "narration": "Chapter two: how the A L U does arithmetic. Signed numbers, overflow, fast adders, Booth's multiplication, restoring and non restoring division, and floating point."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Signed numbers and overflow",
+   "narration": "Processors use two's complement: invert and add one. In n bits the range is minus two to the n minus one, to two to the n minus one minus one. Overflow in addition happens when two operands of the same sign give a result of the opposite sign, detected as the carry into the sign bit X O R the carry out. Eight bits: one hundred plus fifty is one fifty, beyond one twenty seven: overflow, the result reads as minus one hundred six.",
+   "title": "SIGNED & OVERFLOW",
+   "given": [
+    "8-bit 2's complement"
+   ],
+   "lines": [
+    "range −128 … +127",
+    "100 + 50 = 150 → 10010110 = −106 ✗",
+    "V = Cin(MSB) ⊕ Cout(MSB)",
+    "sign extension: copy MSB",
+    "1's vs 2's: 2's has one zero"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Multiplication: shift and add",
+   "narration": "Unsigned multiplication works like pencil and paper: for each multiplier bit, if it's one, add the shifted multiplicand to the partial product. Hardware: an accumulator A, multiplier Q and multiplicand M; for each bit, if Q zero is one, add M to A, then shift A and Q right together. n bits take n steps. Thirteen times eleven: one one zero one times one zero one one: one hundred forty three.",
+   "title": "SHIFT-AND-ADD",
+   "given": [
+    "13 × 11"
+   ],
+   "lines": [
+    "if Q0 = 1: A ← A + M",
+    "shift A,Q right",
+    "repeat n times",
+    "1101 × 1011 = 10001111",
+    "= 143 ✓"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Booth's algorithm",
+   "narration": "Booth's algorithm multiplies signed two's complement numbers, and skips runs of ones. Look at the pair Q zero and Q minus one: zero zero or one one, just shift; one zero, subtract M then shift; zero one, add M then shift. Arithmetic shift right keeps the sign. Example: three times minus four. M equals zero zero one one, Q equals one one zero zero. Steps: zero zero shift, zero zero shift, one zero subtract M: A becomes one one zero one, shift; one one shift. Result: one one one one zero one zero zero: minus twelve.",
+   "title": "BOOTH'S ALGORITHM",
+   "given": [
+    "M = 3 (0011), Q = −4 (1100)"
+   ],
+   "lines": [
+    "Q0 Q−1 = 00/11 → shift",
+    "10 → A ← A − M, shift",
+    "01 → A ← A + M, shift",
+    "arithmetic shift right (keep sign)",
+    "result A:Q = 11110100 = −12 ✓"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Restoring and non-restoring division",
+   "narration": "Division by shift and subtract. Restoring division: shift A and Q left, subtract the divisor M from A. If A becomes negative, restore it by adding M back and set Q zero to zero; otherwise set Q zero to one. Repeat n times: Q is the quotient, A the remainder. Non restoring division skips the restore step: if A is negative, the next step adds M instead of subtracting, saving an operation per step, with one final correction. Seven divided by three: quotient two, remainder one.",
+   "title": "DIVISION",
+   "given": [
+    "7 ÷ 3"
+   ],
+   "lines": [
+    "restoring: shift, A ← A − M",
+    "if A < 0: restore A ← A + M, Q0 = 0",
+    "else Q0 = 1",
+    "non-restoring: next step adds M instead",
+    "7 ÷ 3 → Q = 0010, A = 0001"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Floating point",
+   "narration": "Floating point stores sign, exponent and mantissa. I E E E seven fifty four single precision: one sign bit, eight exponent bits with bias one twenty seven, twenty three fraction bits with a hidden one. Value equals minus one to the S, times one point F, times two to the E minus one twenty seven. Twelve point five is one one zero zero point one, which is one point one zero zero one times two cubed: S zero, E one three zero, fraction one zero zero one followed by zeros: four one four eight zero zero zero zero hex. Special values: exponent all ones means infinity or not a number; all zeros means zero or denormal.",
+   "title": "IEEE 754",
+   "given": [
+    "12.5"
+   ],
+   "lines": [
+    "12.5 = 1100.1 = 1.1001 × 2³",
+    "S = 0, E = 3 + 127 = 130 = 10000010",
+    "F = 1001000…",
+    "= 41480000h",
+    "E = 255: ∞ / NaN · E = 0: zero/denormal"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: arithmetic",
+   "narration": "Questions. Range of sixteen bit two's complement? Minus thirty two seven sixty eight to thirty two seven sixty seven. In Booth's algorithm, what does the pair one zero mean? Subtract the multiplicand. Main advantage of non restoring division? No restore step. Bias in single precision? One twenty seven. In double precision? One zero two three. Hidden bit? The leading one of the normalised mantissa.",
+   "title": "PLACEMENT: ARITHMETIC",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "16-bit: −32768 … 32767",
+    "Booth 10 → subtract M · 01 → add M",
+    "non-restoring: skips restore",
+    "bias: 127 (single), 1023 (double)",
+    "hidden leading 1"
+   ]
+  }
+ ]
+}

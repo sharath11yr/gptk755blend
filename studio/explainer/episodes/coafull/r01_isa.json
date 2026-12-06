@@ -1,0 +1,136 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Instructions and addressing",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Instruction set architecture",
+   "kicker": "PROCESSOR & MEMORY INTERNALS",
+   "title": "INSTRUCTIONS & ADDRESSING",
+   "subtitle": "Formats, addressing modes, RISC vs CISC",
+   "narration": "Chapter one: the instruction set, the contract between hardware and software. Instruction formats, zero to three address machines, every addressing mode with effective address numericals, and R I S C versus C I S C."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Instruction formats",
+   "narration": "An instruction has an opcode field, which says what to do, and operand fields, which say on what. With n opcode bits, two to the n operations are possible. Instruction length can be fixed, as in R I S C, or variable, as in x eighty six. A numerical: a thirty two bit instruction with sixty four operations and three register operands from thirty two registers: opcode six bits, registers three times five, fifteen bits, leaving eleven bits for other fields, like an immediate or function code.",
+   "title": "INSTRUCTION FORMAT",
+   "given": [
+    "32-bit instr, 64 ops, 32 registers"
+   ],
+   "lines": [
+    "opcode = log₂64 = 6 bits",
+    "3 registers × log₂32 = 15 bits",
+    "remaining 32 − 21 = 11 bits",
+    "fixed length (RISC) vs variable (CISC)",
+    "expanding opcodes"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Zero, one, two and three address instructions",
+   "narration": "Evaluate X equals A plus B times C plus D. Three address: ADD R one, A, B; ADD R two, C, D; MUL X, R one, R two: three instructions. Two address: the destination is also a source: MOV R one, A; ADD R one, B; and so on: more instructions. One address, an accumulator machine: LOAD A; ADD B; STORE T; LOAD C; ADD D; MUL T; STORE X. Zero address, a stack machine: PUSH A; PUSH B; ADD; PUSH C; PUSH D; ADD; MUL; POP X. Fewer addresses mean shorter instructions but more of them.",
+   "title": "ADDRESS FORMATS",
+   "given": [
+    "X = (A + B) × (C + D)"
+   ],
+   "lines": [
+    "3-addr: ADD R1,A,B · ADD R2,C,D · MUL X,R1,R2",
+    "2-addr: MOV R1,A · ADD R1,B …",
+    "1-addr (accumulator): LOAD, ADD, STORE",
+    "0-addr (stack): PUSH A, PUSH B, ADD …",
+    "fewer addresses → shorter, more instrs"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Addressing modes",
+   "narration": "How an operand's location is specified. Immediate: the value is in the instruction. Register: in a register. Direct, or absolute: the instruction holds the memory address. Indirect: the instruction holds the address of a location that holds the address: two memory accesses. Register indirect: a register holds the address. Displacement modes add a constant to a register: base register, indexed, and P C relative, used for branches. Auto increment and auto decrement step the register after or before use: perfect for arrays and stacks.",
+   "title": "ADDRESSING MODES",
+   "given": [
+    "where is the operand?"
+   ],
+   "lines": [
+    "immediate · register · direct",
+    "indirect: EA = M[A] (2 accesses)",
+    "register indirect: EA = R",
+    "displacement: EA = R + A",
+    "PC-relative: EA = PC + offset",
+    "auto-increment / decrement"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Effective address numericals",
+   "narration": "A numerical. An instruction at address one thousand, two words long, with address field five hundred; register R holds four hundred; memory at five hundred contains eight hundred. Direct: E A equals five hundred. Immediate: the operand is five hundred itself, at address one thousand and one. Indirect: E A equals memory at five hundred, eight hundred. Register indirect: four hundred. Indexed with R: five hundred plus four hundred, nine hundred. P C relative: the P C after fetch is one thousand and two, plus five hundred: fifteen hundred and two.",
+   "title": "EFFECTIVE ADDRESS",
+   "given": [
+    "instr at 1000 (2 words), A = 500, R = 400, M[500] = 800"
+   ],
+   "lines": [
+    "direct: EA = 500",
+    "immediate: operand = 500",
+    "indirect: EA = M[500] = 800",
+    "register indirect: EA = 400",
+    "indexed: 500 + 400 = 900",
+    "PC-relative: 1002 + 500 = 1502"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "RISC vs CISC in depth",
+   "narration": "C I S C: hundreds of instructions, variable length, many addressing modes, memory operands in arithmetic, micro programmed control, fewer instructions per program but several cycles each. R I S C: a small set of simple instructions, fixed length, few addressing modes, only load and store touch memory, many registers, hardwired control, one cycle per instruction, and easy pipelining. Modern x eighty six chips translate C I S C instructions into R I S C like micro operations internally.",
+   "title": "RISC vs CISC",
+   "given": [
+    "placement favourite"
+   ],
+   "lines": [
+    "CISC: many, complex, variable-length",
+    "CISC: memory operands, microprogrammed",
+    "RISC: few, simple, fixed 32-bit",
+    "RISC: load/store, hardwired, pipelined",
+    "x86 today: CISC outside, RISC µops inside"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Flynn's taxonomy",
+   "narration": "Flynn classifies computers by instruction and data streams. S I S D: single instruction, single data: a classic uniprocessor. S I M D: one instruction on many data at once: vector units, G P Us. M I S D: multiple instructions on the same data: rare, used for fault tolerance. M I M D: multiple processors each running their own instructions on their own data: multicore C P Us and clusters. Within M I M D: U M A, where all processors see memory at equal speed, and N U M A, where each processor has faster local memory.",
+   "title": "FLYNN'S TAXONOMY",
+   "given": [
+    "instruction × data streams"
+   ],
+   "lines": [
+    "SISD: uniprocessor",
+    "SIMD: vector/GPU",
+    "MISD: rare (fault tolerance)",
+    "MIMD: multicore, clusters",
+    "UMA vs NUMA memory"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: ISA",
+   "narration": "Questions. Opcode bits for one hundred twenty eight instructions? Seven. Stack machines use how many address fields? Zero. Indirect addressing needs how many memory accesses for the operand? Two. Which mode is used for branches? P C relative. G P U belongs to which Flynn class? S I M D. Which has more addressing modes, R I S C or C I S C? C I S C.",
+   "title": "PLACEMENT: ISA",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "128 ops → 7 bits",
+    "stack machine: 0-address",
+    "indirect: 2 memory accesses",
+    "branches: PC-relative",
+    "GPU: SIMD · CISC: more modes"
+   ]
+  }
+ ]
+}

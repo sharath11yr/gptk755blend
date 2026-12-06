@@ -1,0 +1,132 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Input/output",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Input and output",
+   "kicker": "PROCESSOR & MEMORY INTERNALS",
+   "title": "I/O · INTERRUPTS · DMA",
+   "subtitle": "How the CPU talks to devices",
+   "narration": "Chapter six: input and output. I O interfaces, memory mapped and isolated I O, programmed, interrupt driven and D M A transfer, priority interrupts, and I O processors."
+  },
+  {
+   "type": "numerical",
+   "chapter": "I/O interface",
+   "narration": "Devices are slower and different from the C P U, so each connects through an interface with data, status and control registers. The C P U reads status to see if the device is ready, writes control to command it, and transfers data through the data register. Isolated I O uses separate I N and O U T instructions and address space; memory mapped I O puts device registers at memory addresses, so any load or store works.",
+   "title": "I/O INTERFACE",
+   "given": [
+    "data, status, control registers"
+   ],
+   "lines": [
+    "interface buffers speed & format differences",
+    "status: ready? error?",
+    "control: commands",
+    "isolated I/O: IN/OUT",
+    "memory-mapped: load/store"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Programmed I/O and interrupts",
+   "narration": "Programmed I O: the C P U polls the status register in a loop until the device is ready: simple, but it wastes all that time. Interrupt driven I O: the device raises an interrupt when ready; the C P U finishes its current instruction, saves its state, runs the service routine, and returns. Vectored interrupts supply the routine's address directly. Priority: when several devices interrupt together, daisy chaining passes the acknowledge along a chain, closest device first, or a parallel priority encoder picks the highest.",
+   "title": "POLLING vs INTERRUPTS",
+   "given": [
+    "priority schemes"
+   ],
+   "lines": [
+    "polling: busy-wait, wastes CPU",
+    "interrupt: CPU free until device ready",
+    "save state → ISR → return",
+    "vectored: device gives ISR address",
+    "daisy chain vs parallel priority"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "DMA",
+   "narration": "For large transfers, like disk blocks, even interrupts per byte are too slow. A D M A controller is given the memory address, the count and the direction, then requests the bus. The C P U grants it and stays off the bus while the D M A moves data directly between device and memory, interrupting only when the whole block is done. Burst mode transfers the whole block at once; cycle stealing takes one bus cycle at a time; transparent mode uses cycles when the C P U isn't using the bus.",
+   "title": "DMA",
+   "given": [
+    "direct memory access"
+   ],
+   "lines": [
+    "DMA controller: address, count, direction",
+    "bus request → bus grant",
+    "burst: whole block, CPU waits",
+    "cycle stealing: one word at a time",
+    "interrupt at end of block"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "DMA numerical",
+   "narration": "A numerical. A device transfers at ten kilobytes per second, the C P U at one megahertz takes four cycles to handle each byte with interrupts. Interrupt overhead: ten thousand bytes times four cycles, forty thousand cycles per second: four percent of the C P U. With cycle stealing D M A, the C P U loses about one cycle per byte: one percent. For a disk at one megabyte per second, interrupt driven I O would need four hundred percent: impossible: D M A is essential.",
+   "title": "DMA vs INTERRUPT",
+   "given": [
+    "CPU 1 MHz, 4 cycles/byte"
+   ],
+   "lines": [
+    "10 KB/s × 4 = 40,000 cycles/s → 4%",
+    "DMA cycle stealing ≈ 1%",
+    "1 MB/s × 4 = 4M cycles/s → impossible",
+    "→ DMA for fast devices",
+    "IOP: a processor just for I/O"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Buses and I/O processors",
+   "narration": "A bus is a shared set of wires with an arbitration rule deciding who uses it: centralised, with a bus arbiter, or distributed. Synchronous buses share a clock; asynchronous buses use handshake signals, request and acknowledge. An input output processor, or channel, is a small processor that runs I O programs on its own, freeing the C P U: used in mainframes. Modern systems use P C I Express, point to point serial lanes.",
+   "title": "BUSES & IOP",
+   "given": [
+    "sharing the bus"
+   ],
+   "lines": [
+    "arbitration: centralised / distributed",
+    "synchronous vs asynchronous (handshake)",
+    "IOP / channel: runs I/O programs",
+    "PCIe: serial lanes, point-to-point",
+    "USB, SATA: serial"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Final round",
+   "narration": "The final round. One: a five stage pipeline with two nanosecond stages: time for one hundred instructions? Two hundred eight nanoseconds. Two: Booth pair one zero means? Subtract. Three: cache sixty four kilobytes, sixty four byte blocks, thirty two bit address, direct mapped: tag bits? Sixteen. Four: AMAT with hit time one, miss rate ten percent, penalty fifty? Six nanoseconds. Five: page size four kilobytes, thirty two bit address: number of pages? About one million. Six: why D M A? Fast block transfer without the C P U. Seven: S RAM or D RAM for cache? S RAM.",
+   "title": "FINAL ROUND",
+   "given": [
+    "placement-ready"
+   ],
+   "lines": [
+    "(5 + 99) × 2 ns = 208 ns",
+    "Booth 10 → subtract",
+    "tag = 32 − 10 − 6 = 16",
+    "AMAT = 1 + 0.1 × 50 = 6 ns",
+    "2³² / 2¹² = 2²⁰ pages",
+    "cache = SRAM · DMA: block I/O"
+   ]
+  },
+  {
+   "type": "lab-outro",
+   "chapter": "Course complete",
+   "title": "INTERNALS COMPLETE",
+   "lines": [
+    "CPU · ISA · addressing modes",
+    "Booth · division · floating point",
+    "Control unit · pipeline · hazards",
+    "SRAM · DRAM · flash · cache · VM · I/O"
+   ],
+   "cta": "Subscribe for more",
+   "narration": "That completes processor and memory internals: how a C P U is built, instruction formats and addressing modes, computer arithmetic, the control unit, pipelining and hazards, memory cells from SRAM to flash, cache and virtual memory, and I O with interrupts and D M A. Next: C programming, and how your code lives in this memory."
+  }
+ ]
+}
