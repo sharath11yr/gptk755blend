@@ -1,0 +1,150 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "FPGA, RISC-V, final round",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "FPGA, RISC-V and final round",
+   "kicker": "VLSI · FULL COURSE",
+   "title": "FPGA · RISC-V · FINAL",
+   "subtitle": "Platforms and the full revision round",
+   "narration": "Final chapter: F P G A technology, A S I C versus F P G A, RISC five, A I accelerators, and the complete placement round."
+  },
+  {
+   "type": "numerical",
+   "chapter": "FPGA architecture",
+   "narration": "An F P G A is a chip of configurable logic blocks, each with lookup tables and flip flops, connected by programmable routing, with block RAMs, D S P slices for multiply accumulate, clock managers, and I O blocks. A k input L U T is a two to the k bit memory that can implement any function of k inputs. Configuration is stored in SRAM, loaded at power up from flash. The design flow: H D L, synthesis to L U Ts, place and route, bitstream. Vendors: A M D Xilinx and Intel Altera.",
+   "title": "FPGA",
+   "given": [
+    "LUTs + FFs + routing"
+   ],
+   "lines": [
+    "CLB: LUTs + FFs + carry chains",
+    "6-input LUT = 64-bit memory",
+    "BRAM, DSP slices, PLL/MMCM",
+    "SRAM config (from flash at boot)",
+    "flow: HDL → synth → P&R → bitstream"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "ASIC vs FPGA",
+   "narration": "A S I C: designed for one purpose and fabricated: highest speed, lowest power and unit cost in volume, but millions in mask costs and months to make, and no changes after. F P G A: reprogrammable, available today, no mask cost, ideal for prototyping, low volumes and changing standards, but slower, more power, and higher unit cost. Many A S I C designs are prototyped on F P G As first. C P L Ds are small, non volatile, simpler devices.",
+   "title": "ASIC vs FPGA",
+   "given": [
+    "placement favourite"
+   ],
+   "lines": [
+    "ASIC: fast, low power, cheap in volume",
+    "ASIC: high NRE, fixed",
+    "FPGA: reprogrammable, quick",
+    "FPGA: slower, more power, higher unit cost",
+    "prototype on FPGA → tape out ASIC"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "RISC-V",
+   "narration": "RISC five is a free and open instruction set architecture: anyone can build a processor for it without paying license fees, unlike A R M or x eighty six. It's a load store R I S C design with thirty two integer registers, x zero always zero, and fixed thirty two bit instructions. The base set, R V thirty two I, is tiny: about forty instructions. Extensions add features: M for multiply, A for atomics, F and D for floating point, C for compressed sixteen bit instructions, V for vectors. Companies like SiFive and many Indian start ups build RISC five chips.",
+   "title": "RISC-V",
+   "given": [
+    "open ISA"
+   ],
+   "lines": [
+    "RV32I base: ~40 instructions",
+    "32 registers, x0 = 0, 32-bit instr",
+    "formats: R, I, S, B, U, J",
+    "extensions: M A F D C V",
+    "RV64GC: Linux-capable"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "RISC-V instruction formats",
+   "narration": "RISC five base instructions are thirty two bits, in six formats. R type for register operations: add rd, rs one, rs two. I type for immediates and loads: addi, lw. S type for stores. B type for branches. U type for upper immediates: lui, auipc. J type for jumps: jal. The opcode is always the lowest seven bits, and the register fields stay in the same positions in every format, which makes decoding simple and fast.",
+   "title": "RISC-V FORMATS",
+   "given": [
+    "32-bit"
+   ],
+   "lines": [
+    "R: add x3, x1, x2",
+    "I: addi x1, x0, 5 · lw x2, 8(x1)",
+    "S: sw · B: beq, bne",
+    "U: lui, auipc · J: jal",
+    "opcode bits [6:0], fixed register fields"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "AI accelerators",
+   "narration": "A I workloads are mostly matrix multiplication: millions of multiply and add operations. A general C P U does them one or a few at a time. An accelerator, like Google's T P U, uses a systolic array: a grid of hundreds of multiply accumulate units, with data flowing through rhythmically like a heartbeat, every unit doing useful work every cycle. They use low precision numbers like eight bit integers, and keep data in on chip SRAM, since moving data costs far more energy than computing.",
+   "title": "AI ACCELERATORS",
+   "given": [
+    "matrix multiply = MACs"
+   ],
+   "lines": [
+    "MAC: acc += a × b",
+    "systolic array: grid of MACs",
+    "INT8 / BF16 low precision",
+    "on-chip SRAM: data movement = energy",
+    "GPU, TPU, NPU"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Final round, part 1",
+   "narration": "The final round. One: saturation condition? V D S at least V G S minus V T. Two: switching threshold of a symmetric inverter? V D D over two. Three: transistors in a CMOS three input NAND? Six. Four: why P MOS wider? Lower mobility. Five: dynamic power with alpha zero point one five, C two nanofarads, one volt, one gigahertz? Zero point three watts. Six: what does a transmission gate fix? Weak level passing. Seven: master slave flip flop has how many latches? Two.",
+   "title": "FINAL ROUND 1",
+   "given": [
+    "placement-ready"
+   ],
+   "lines": [
+    "sat: VDS ≥ VGS − VT",
+    "VM = VDD/2 (symmetric)",
+    "NAND3: 6 transistors",
+    "PMOS wider: μp < μn",
+    "P = 0.15 × 2n × 1 × 1G = 0.3 W",
+    "TG: full swing · MS FF: 2 latches"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Final round, part 2",
+   "narration": "Part two. Eight: blocking or non blocking in sequential always blocks? Non blocking. Nine: what infers a latch? Incomplete if or case. Ten: period ten, clock to Q one, logic seven, setup one point five: slack? Plus zero point five. Eleven: hold violation fix? Delay buffers. Twelve: technique for leakage? Power gating. Thirteen: order of P D? Floorplan, power plan, place, C T S, route, sign off. Fourteen: L V S checks? Layout versus schematic. Fifteen: A S I C or F P G A for one million units? A S I C.",
+   "title": "FINAL ROUND 2",
+   "given": [
+    "placement-ready"
+   ],
+   "lines": [
+    "sequential: <=",
+    "latch: incomplete if/case",
+    "slack = 10 − 1.5 − 8 = +0.5 ns",
+    "hold: delay buffers",
+    "leakage: power gating",
+    "FP→PP→place→CTS→route→signoff",
+    "1M units → ASIC"
+   ]
+  },
+  {
+   "type": "lab-outro",
+   "chapter": "Course complete",
+   "title": "VLSI COMPLETE",
+   "lines": [
+    "MOSFET · inverter · CMOS logic",
+    "Sequential · Verilog · VHDL",
+    "Verification · synthesis · STA · DFT",
+    "Low power · PD · fab · FPGA · RISC-V"
+   ],
+   "cta": "Subscribe for more",
+   "narration": "That completes the full V L S I course: the MOS transistor, the inverter, static, pass transistor and dynamic logic, sequential circuits and clocking, Verilog and V H D L, verification, synthesis and static timing, low power and testability, physical design and sign off, fabrication, F P G As, RISC five and accelerators. Revise the timing numericals and H D L coding. All the best for your interviews."
+  }
+ ]
+}

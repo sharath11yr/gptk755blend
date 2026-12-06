@@ -1,0 +1,120 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Verification",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Front-end design",
+   "kicker": "VLSI · ONE SHOT",
+   "title": "RTL & VERIFICATION",
+   "subtitle": "Verilog, simulation, UVM, Spike",
+   "narration": "Chapter one: the front end. From a specification to Verilog R T L, then the biggest job in the industry: verification. Testbenches, assertions, coverage, UVM, and how RISC five processors are checked against the Spike reference model."
+  },
+  {
+   "type": "dflow",
+   "mode": "spec",
+   "chapter": "Specification",
+   "narration": "Every chip starts as a specification: a document saying exactly what the chip must do, its interfaces, registers, performance, power and area targets. For example: a thirty two bit RISC five core at one gigahertz, under one hundred milliwatts. Architects explore trade offs with models in C plus plus or Python before a single gate is drawn. A clear spec matters: every bug in the spec becomes a bug in silicon."
+  },
+  {
+   "type": "dflow",
+   "mode": "rtl",
+   "chapter": "RTL design in Verilog",
+   "narration": "R T L, register transfer level, describes the hardware in a language like Verilog or SystemVerilog: which registers exist and how data moves between them every clock. An always block at posedge clock describes flip flops; assign statements describe combinational logic. Remember: this isn't software. Every line becomes real gates running in parallel. Non blocking assignments, with less than equals, are used for flip flops; blocking, with equals, for combinational logic."
+  },
+  {
+   "type": "dflow",
+   "mode": "sim",
+   "chapter": "Simulation and testbenches",
+   "narration": "Verification asks: does the R T L do what the spec says? A testbench drives inputs into the design, the D U T, and checks the outputs. We simulate with tools like VCS, Questa or the free Icarus and Verilator, and look at waveforms. Directed tests check specific cases; constrained random tests throw millions of random but legal inputs to find corner cases nobody thought of. A scoreboard compares the D U T against a reference model automatically."
+  },
+  {
+   "type": "numerical",
+   "chapter": "UVM and coverage",
+   "narration": "Industrial verification uses UVM, the universal verification methodology, built on SystemVerilog classes. Its parts: a sequence generates transactions; a driver turns them into pin wiggles; a monitor watches the pins; an agent bundles them; a scoreboard checks results; and the environment holds it all. Coverage tells you when you're done: code coverage, did every line run, and functional coverage, did we see every interesting scenario, measured with covergroups. Assertions, written in S V A, check rules every cycle.",
+   "title": "UVM TESTBENCH",
+   "given": [
+    "SystemVerilog + UVM"
+   ],
+   "lines": [
+    "sequence → sequencer → driver → DUT",
+    "monitor → scoreboard (compare)",
+    "agent = driver + monitor + sequencer",
+    "code coverage vs functional coverage",
+    "SVA: assert property (req |-> ##[1:3] ack)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Assertions and formal verification",
+   "narration": "SystemVerilog assertions describe rules over time. Immediate assertions check now: assert, a not equal b. Concurrent assertions check over clocks: property: at posedge clk, req implies within one to three cycles ack: written req, implication, double hash bracket one colon three, ack. They fire whenever the design breaks the rule. Formal verification uses mathematics to prove a property for every possible input and state, not just simulated ones: model checking and equivalence checking. It finds deep corner case bugs that random simulation misses.",
+   "title": "ASSERTIONS & FORMAL",
+   "given": [
+    "SVA"
+   ],
+   "lines": [
+    "immediate: assert (a != b);",
+    "property p; @(posedge clk) req |-> ##[1:3] ack; endproperty",
+    "assert property (p);",
+    "formal: prove for all inputs",
+    "equivalence checking: RTL vs netlist"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Verification plan and metrics",
+   "narration": "Verification starts with a plan listing every feature to verify. Then the testbench, then tests: directed, constrained random, and regressions run every night. Coverage closes the loop: code coverage includes line, branch, condition, toggle and F S M coverage; functional coverage, written as covergroups and coverpoints with bins, measures whether every important scenario happened. Bugs are tracked until the bug rate falls and coverage reaches the targets: that's sign off for tape out.",
+   "title": "VERIFICATION PLAN",
+   "given": [
+    "when are we done?"
+   ],
+   "lines": [
+    "verification plan → testbench → tests",
+    "directed + constrained random + regression",
+    "code cov: line, branch, condition, toggle, FSM",
+    "functional cov: covergroup, coverpoint, bins",
+    "sign-off: coverage + bug rate"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Verifying RISC-V with Spike",
+   "narration": "For a RISC five processor, how do we know every instruction is right? Spike is the official RISC five instruction set simulator, the golden reference model. We run the same program on Spike and on the R T L, and compare after every instruction: program counter, register written, value. This is lockstep or trace comparison. Random instruction generators, like riscv dv, create millions of test programs. Formal verification can mathematically prove properties for all possible inputs.",
+   "title": "RISC-V VERIFICATION",
+   "given": [
+    "Spike = golden ISS"
+   ],
+   "lines": [
+    "same program on Spike + RTL",
+    "compare PC, rd, value each instruction",
+    "riscv-dv: random instruction streams",
+    "riscv-tests, compliance suites",
+    "formal: prove for ALL inputs"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: front end",
+   "narration": "Questions. Difference between blocking and non blocking? Blocking executes in order, immediately; non blocking schedules updates at the end of the time step. When is a latch inferred? Incomplete assignment in combinational logic. Code coverage one hundred percent: are we done? No, functional coverage may still have holes. What is a D U T? Design under test. What's Spike? The RISC five reference I S S. Task versus function? A function has no delays and returns one value; a task can have delays.",
+   "title": "PLACEMENT: FRONT END",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "= blocking (ordered), <= non-blocking",
+    "latch: missing else / default",
+    "100% code cov ≠ done",
+    "Spike: RISC-V golden model",
+    "function: no delay · task: can delay"
+   ]
+  }
+ ]
+}

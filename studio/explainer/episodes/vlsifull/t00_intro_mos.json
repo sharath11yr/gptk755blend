@@ -1,0 +1,126 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "MOS transistor",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "VLSI design",
+   "kicker": "VLSI · FULL COURSE",
+   "title": "VLSI DESIGN",
+   "subtitle": "Complete course · transistor to tape-out",
+   "narration": "Welcome to the complete V L S I course. From the MOS transistor and its physics, the inverter, CMOS logic, dynamic and pass transistor logic, sequential circuits, Verilog and V H D L, verification, synthesis and timing, low power design, design for test, physical design, fabrication, F P G As, and RISC five and accelerators. Every topic from the basics, with numericals and placement interview questions."
+  },
+  {
+   "type": "numerical",
+   "chapter": "VLSI industry roles",
+   "narration": "First, the map of jobs. Front end: architects write the specification, R T L designers write Verilog, and design verification engineers, the largest group, prove it works. Then synthesis and D F T, design for test. Back end: physical design engineers do floorplanning, placement, clock tree and routing, and S T A engineers check timing. Analog and mixed signal designers do P L Ls and A D Cs. Then the fab makes it, and post silicon validation tests the real chip.",
+   "title": "VLSI ROLES",
+   "given": [
+    "front end → back end → fab"
+   ],
+   "lines": [
+    "architecture / spec",
+    "RTL design (Verilog / SystemVerilog)",
+    "design verification (UVM) — most jobs",
+    "synthesis, DFT, STA",
+    "physical design (PnR)",
+    "analog / mixed-signal, validation"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Moore's law and scaling",
+   "narration": "Moore's law: the number of transistors on a chip doubles about every two years. From the four zero zero four's two thousand three hundred transistors to over a hundred billion today. Dennard scaling: shrinking dimensions by a factor S also cut voltage and capacitance, so power density stayed constant, until around two thousand five, when leakage stopped voltage scaling. Since then: multicore, FinFETs, gate all around transistors and chiplets keep progress going. Node names like three nanometers are now marketing labels rather than a real gate length.",
+   "title": "SCALING",
+   "given": [
+    "Moore's law"
+   ],
+   "lines": [
+    "transistors ×2 every ~2 years",
+    "4004: 2,300 → today > 100 billion",
+    "Dennard: scale L, V, C by 1/S",
+    "ended ~2005 (leakage)",
+    "→ multicore, FinFET, GAA, chiplets"
+   ]
+  },
+  {
+   "type": "fab",
+   "mode": "mosfet",
+   "chapter": "The MOSFET",
+   "narration": "Everything is built from the MOSFET. A silicon body, two doped regions called source and drain, and a gate on top, separated by a very thin oxide. In an N MOS, a positive gate voltage above the threshold V T pulls electrons up under the gate, forming a channel, and current flows from drain to source: switch on. Below V T: off. A P MOS is the opposite, made with holes: on when the gate is low. Channel length L sets the technology node name."
+  },
+  {
+   "type": "numerical",
+   "chapter": "MOSFET equations",
+   "narration": "Interviews ask the basics. Cut off: V G S below V T, no current. Linear region: V D S small, it acts like a resistor. Saturation: V D S at least V G S minus V T: I D equals half mu n C ox, W over L, times V G S minus V T squared. A wider transistor, larger W over L, gives more current: faster but bigger. Electrons move about two to three times faster than holes, so P MOS transistors are made about two to three times wider to match N MOS strength.",
+   "title": "MOSFET REGIONS",
+   "given": [
+    "μnCox = 200 µA/V², W/L = 10, VGS = 1.2 V, VT = 0.4 V"
+   ],
+   "lines": [
+    "cut-off: VGS < VT → ID = 0",
+    "saturation: VDS ≥ VGS − VT",
+    "ID = ½ μnCox (W/L)(VGS − VT)²",
+    "= ½ × 200µ × 10 × 0.64 = 0.64 mA",
+    "PMOS ≈ 2–3× wider (μn ≈ 2.5 μp)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Threshold voltage and body effect",
+   "narration": "The threshold voltage V T is the gate voltage needed to form the channel. It depends on oxide thickness, doping and the gate material. Body effect: if the source is above the body, V T rises: V T equals V T zero plus gamma times, root of two phi F plus V S B, minus root two phi F. That's why stacked transistors in series are slower. Channel length modulation: in saturation, I D still rises slightly with V D S, by a factor one plus lambda V D S. Sub threshold conduction: even below V T, a small leakage current flows, growing exponentially as V T drops.",
+   "title": "SECOND-ORDER EFFECTS",
+   "given": [
+    "real MOSFETs"
+   ],
+   "lines": [
+    "VT depends on tox, doping, gate material",
+    "body effect: VSB > 0 → VT increases",
+    "channel-length modulation: ID(1 + λVDS)",
+    "sub-threshold leakage ∝ e^(VGS/nVth)",
+    "velocity saturation, DIBL (short channel)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "NMOS vs PMOS and FinFET",
+   "narration": "N MOS conducts with electrons, P MOS with holes. Electron mobility is about two to three times higher, so N MOS is stronger for the same size. N MOS passes a strong zero but a weak one, dropping V T; P MOS passes a strong one but a weak zero. That's why CMOS uses P MOS to pull up and N MOS to pull down. Planar transistors leak too much below about twenty eight nanometers, so FinFETs wrap the gate around a fin on three sides for better control; gate all around transistors, used at three nanometers and below, surround the channel completely.",
+   "title": "NMOS · PMOS · FinFET",
+   "given": [
+    "devices"
+   ],
+   "lines": [
+    "μn ≈ 2–3 × μp → NMOS stronger",
+    "NMOS: strong 0, weak 1 (VDD − VT)",
+    "PMOS: strong 1, weak 0",
+    "FinFET: gate on 3 sides (22 nm →)",
+    "GAA / nanosheet: 3 nm and below"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: MOSFET",
+   "narration": "Questions. What's the saturation condition? V D S at least V G S minus V T. Why does N MOS pass a weak one? The output stops rising at V D D minus V T. Effect of body bias on V T? It increases. What causes sub threshold leakage? Weak inversion current below V T. Why FinFET? Better gate control, less leakage. Ratio of electron to hole mobility? About two to three.",
+   "title": "PLACEMENT: MOSFET",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "sat: VDS ≥ VGS − VT",
+    "NMOS passes weak 1",
+    "body effect raises VT",
+    "sub-threshold → leakage",
+    "FinFET: gate control",
+    "μn/μp ≈ 2–3"
+   ]
+  }
+ ]
+}

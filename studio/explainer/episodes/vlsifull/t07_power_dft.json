@@ -1,0 +1,105 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Low power and DFT",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Low power and testability",
+   "kicker": "VLSI · FULL COURSE",
+   "title": "LOW POWER · DFT",
+   "subtitle": "Saving energy, testing chips",
+   "narration": "Chapter seven: low power design techniques, and design for test: scan, A T P G, B I S T and J TAG."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Low power techniques",
+   "narration": "Dynamic power, alpha C V squared f: lower any term. Clock gating cuts activity alpha in idle blocks, often saving twenty to forty percent. Lower V D D: the biggest lever, but slower; multi voltage designs run each block at the lowest voltage that meets its timing, with level shifters between. D V F S, dynamic voltage and frequency scaling, lowers V and f when load is light. Leakage power: power gating cuts off V D D to idle blocks with header switches, with retention flops and isolation cells; multi V T libraries use high V T cells, low leakage, off critical paths.",
+   "title": "LOW POWER",
+   "given": [
+    "P = αCV²f + leakage"
+   ],
+   "lines": [
+    "clock gating → α ↓",
+    "multi-voltage + level shifters",
+    "DVFS: scale V and f with load",
+    "power gating: switches, isolation, retention",
+    "multi-VT: HVT off critical paths",
+    "UPF: power intent file"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "DFT: design for test",
+   "narration": "After manufacturing, every chip must be tested for defects. Design for test adds scan chains: all flip flops are linked into long shift registers in test mode, so a tester can shift in any state, run one clock, and shift out the result. Automatic test pattern generation finds patterns that detect stuck at faults: a wire stuck at zero or one. Memory B I S T, built in self test, tests the SRAMs. J TAG gives a standard test port.",
+   "title": "DFT",
+   "given": [
+    "test after fabrication"
+   ],
+   "lines": [
+    "scan chain: FFs → shift register",
+    "ATPG: patterns for stuck-at faults",
+    "MBIST: memory self-test",
+    "JTAG boundary scan",
+    "fault coverage target > 99%"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Fault models and ATPG",
+   "narration": "A fault model describes how a manufacturing defect behaves. Stuck at faults: a net stuck at zero or one. Transition faults: a net too slow to switch, caught by at speed tests. Bridging faults: two nets shorted. A T P G, automatic test pattern generation, finds input patterns that make each fault visible at an output: it must activate the fault, setting the net to the opposite value, and propagate the difference to an output. Fault coverage is the percentage detected; targets are above ninety nine percent for stuck at.",
+   "title": "FAULTS & ATPG",
+   "given": [
+    "stuck-at, transition"
+   ],
+   "lines": [
+    "stuck-at-0 / stuck-at-1",
+    "transition (slow-to-rise/fall): at-speed",
+    "bridging faults",
+    "ATPG: activate + propagate",
+    "coverage > 99%",
+    "n nets → 2n stuck-at faults"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Scan, BIST and JTAG",
+   "narration": "Scan design replaces each flip flop with a scan flip flop: a MUX in front chooses normal data or the scan input. In test mode, all flip flops form shift registers: shift in a pattern, apply one functional clock, shift out the response. Scan compression reduces test time. Logic B I S T uses an L F S R to generate patterns on chip and a M I S R to compress responses. Memory B I S T runs march algorithms on SRAMs. J TAG, I E E E eleven forty nine point one, gives a standard four wire test access port: T D I, T D O, T M S and T C K, plus boundary scan to test board connections.",
+   "title": "SCAN · BIST · JTAG",
+   "given": [
+    "testability"
+   ],
+   "lines": [
+    "scan FF = DFF + MUX",
+    "shift in → capture → shift out",
+    "LBIST: LFSR + MISR",
+    "MBIST: march tests on SRAM",
+    "JTAG: TDI, TDO, TMS, TCK (+TRST)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: power and DFT",
+   "narration": "Questions. Technique to reduce leakage in idle blocks? Power gating. To reduce dynamic power without lowering voltage? Clock gating. What's needed between voltage domains? Level shifters. Number of stuck at faults for a circuit with fifty nets? One hundred. What is a scan chain? Flip flops linked as a shift register in test mode. Pins of J TAG? T D I, T D O, T M S, T C K.",
+   "title": "PLACEMENT: POWER & DFT",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "leakage: power gating, HVT",
+    "dynamic: clock gating",
+    "domains: level shifters",
+    "50 nets → 100 stuck-at faults",
+    "scan chain: shift register in test",
+    "JTAG: TDI TDO TMS TCK"
+   ]
+  }
+ ]
+}

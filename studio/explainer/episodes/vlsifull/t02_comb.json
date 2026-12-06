@@ -1,0 +1,125 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "CMOS combinational logic",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "CMOS combinational logic",
+   "kicker": "VLSI · FULL COURSE",
+   "title": "COMBINATIONAL MOS LOGIC",
+   "subtitle": "Static CMOS, pass transistor, dynamic logic",
+   "narration": "Chapter two: building logic gates in CMOS. Pull up and pull down networks, NAND, NOR and complex gates, sizing, pass transistor and transmission gate logic, and dynamic and domino logic."
+  },
+  {
+   "type": "dig",
+   "mode": "nand",
+   "chapter": "CMOS NAND gate",
+   "narration": "A NAND gate: two P MOS in parallel to V D D, two N MOS in series to ground. The output goes to zero only when both N MOS are on: both inputs one. If either input is zero, its P MOS pulls the output high. A NOR is the opposite: P MOS in series, N MOS in parallel. Because P MOS are slow and series P MOS are even slower, NAND is preferred over NOR in CMOS design. Every logic function in a chip comes from these pull up and pull down networks."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pull-up and pull-down networks",
+   "narration": "Every static CMOS gate has a pull down network of N MOS to ground and a pull up network of P MOS to V D D, which are duals. Series N MOS make AND; parallel N MOS make OR; the P MOS network swaps series and parallel. The output is always inverted. NAND: N MOS in series, P MOS in parallel. NOR: N MOS parallel, P MOS series. An n input gate needs two n transistors. Since the output is inverted, AND needs a NAND plus an inverter: six transistors.",
+   "title": "PUN & PDN",
+   "given": [
+    "duality"
+   ],
+   "lines": [
+    "PDN: NMOS to GND · PUN: PMOS to VDD",
+    "series NMOS = AND · parallel = OR",
+    "PUN = dual of PDN",
+    "n inputs → 2n transistors",
+    "output inverted (NAND, NOR, AOI)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Complex gates: AOI and OAI",
+   "narration": "Complex gates implement whole functions in one stage. Y equals not of A B plus C: AND OR INVERT, A O I twenty one. Pull down: A and B in series, in parallel with C. Pull up: the dual: A and B in parallel, in series with C. Six transistors, instead of an AND, an OR and an inverter. O A I, OR AND INVERT, is the dual. Y equals not of, A plus B, times C: pull down A parallel B, in series with C. Full adders in libraries are built this way, in about twenty eight transistors.",
+   "title": "AOI / OAI",
+   "given": [
+    "Y = (AB + C)'"
+   ],
+   "lines": [
+    "PDN: (A series B) parallel C",
+    "PUN: (A parallel B) series C",
+    "6 transistors vs 3 gates",
+    "OAI: Y = ((A + B)C)'",
+    "mirror full adder: 28 transistors"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Sizing gates",
+   "narration": "Each path through a pull down or pull up should match a unit inverter's strength. Transistors in series add resistance, so make them wider. For a two input NAND, the two N MOS in series are each made twice as wide as an inverter's N MOS; the P MOS are in parallel, so each can be the inverter's size: if the unit inverter is N one, P two, then NAND N two, P two. A two input NOR: N MOS in parallel, size one; P MOS in series, size four each. That's why NOR is bigger and slower.",
+   "title": "GATE SIZING",
+   "given": [
+    "unit inverter: Wn = 1, Wp = 2"
+   ],
+   "lines": [
+    "NAND2: NMOS 2, 2 (series) · PMOS 2, 2",
+    "NOR2: NMOS 1, 1 · PMOS 4, 4 (series)",
+    "series k transistors → k × width",
+    "NOR worse: series PMOS",
+    "→ prefer NAND"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pass transistor and transmission gate",
+   "narration": "Pass transistor logic uses transistors as switches that pass signals, not just pull to rails. A single N MOS passes a weak one, V D D minus V T. A transmission gate puts an N MOS and a P MOS in parallel with complementary controls: it passes both zero and one fully. A two to one MUX needs just two transmission gates, four transistors, versus twelve in static CMOS. X O R gates and latches are also compact with transmission gates. The cost: signals lose strength through chains, so buffers are needed.",
+   "title": "PASS TRANSISTOR & TG",
+   "given": [
+    "switches"
+   ],
+   "lines": [
+    "NMOS pass: weak 1 (VDD − VT)",
+    "TG: NMOS ∥ PMOS → full swing",
+    "2:1 MUX = 2 TGs (4 transistors)",
+    "XOR with TGs: compact",
+    "chains need buffers"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Dynamic and domino logic",
+   "narration": "Dynamic logic uses a clock. In the precharge phase, clock low, a P MOS charges the output to one. In the evaluate phase, clock high, the N MOS network may discharge it. Only n plus two transistors, and fast. Problems: charge leakage, charge sharing, and you can't cascade dynamic gates directly, since a precharged output could wrongly discharge the next gate. Domino logic adds a static inverter after each dynamic gate, so outputs only rise during evaluation: they fall like dominoes. Used in high speed datapaths.",
+   "title": "DYNAMIC LOGIC",
+   "given": [
+    "precharge + evaluate"
+   ],
+   "lines": [
+    "CLK = 0: precharge output to 1",
+    "CLK = 1: evaluate via NMOS network",
+    "n + 2 transistors, fast",
+    "problems: leakage, charge sharing",
+    "domino: dynamic gate + inverter"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: CMOS logic",
+   "narration": "Questions. Transistors in a three input NOR? Six. Pull up of NAND is? P MOS in parallel. Transistors in a CMOS AND gate? Six. Which passes a strong one: N MOS or P MOS? P MOS. Transistors in a transmission gate two to one MUX? Four, plus an inverter for the select. What problem does domino logic solve? Cascading dynamic gates. Why is NOR slower than NAND? Series P MOS.",
+   "title": "PLACEMENT: CMOS LOGIC",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "NOR3: 6 transistors",
+    "NAND PUN: parallel PMOS",
+    "AND: 6 (NAND + INV)",
+    "strong 1: PMOS",
+    "TG MUX: 4 (+ INV for S')",
+    "domino: cascading dynamic gates"
+   ]
+  }
+ ]
+}

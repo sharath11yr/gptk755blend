@@ -1,0 +1,125 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Sequential MOS circuits",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Sequential CMOS",
+   "kicker": "VLSI · FULL COURSE",
+   "title": "SEQUENTIAL CIRCUITS IN CMOS",
+   "subtitle": "Latches, flip-flops, timing, clocking",
+   "narration": "Chapter three: storing bits in CMOS. Static and dynamic latches, master slave flip flops, setup, hold and clock to Q, metastability and synchronizers, and clock distribution."
+  },
+  {
+   "type": "numerical",
+   "chapter": "CMOS latches",
+   "narration": "A static latch: two cross coupled inverters hold the bit, with transmission gates choosing between loading new data and holding. When the clock is high, the input transmission gate is on: the latch is transparent. When low, the feedback transmission gate closes the loop and holds the value. A dynamic latch stores the value on a node's capacitance with just one transmission gate: smaller, but it leaks, so it must be clocked often.",
+   "title": "CMOS LATCH",
+   "given": [
+    "TG-based"
+   ],
+   "lines": [
+    "static: cross-coupled inverters + TGs",
+    "CLK = 1: transparent",
+    "CLK = 0: feedback holds",
+    "dynamic: charge on a node, leaks",
+    "positive vs negative latch"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Master-slave flip-flop",
+   "narration": "Two latches in series, one positive and one negative, make an edge triggered flip flop. While the clock is low, the master is transparent and follows D, and the slave holds. When the clock rises, the master closes, holding the value at the edge, and the slave opens, passing it to Q. So Q changes only at the rising edge. A transmission gate master slave D flip flop needs about sixteen to twenty transistors. Other styles: the C two MOS and true single phase clock, T S P C, flip flops.",
+   "title": "MASTER-SLAVE",
+   "given": [
+    "two latches"
+   ],
+   "lines": [
+    "master: transparent when CLK = 0",
+    "slave: transparent when CLK = 1",
+    "→ captures D at rising edge",
+    "TG-based DFF ≈ 16–20 transistors",
+    "C²MOS, TSPC styles"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "dff",
+   "chapter": "Flip-flops: setup and hold",
+   "narration": "Everything in timing comes back to the flip flop. It samples D at the rising clock edge. But it needs D to be stable for a short time before the edge, the setup time, and after the edge, the hold time. If D changes inside that window, the flip flop can go metastable: stuck between zero and one for a while. Static timing analysis checks every path in the chip to make sure data always arrives outside that window."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Flip-flop timing parameters",
+   "narration": "Three numbers per flip flop. Setup time: how long before the edge D must be stable. Hold time: how long after. Clock to Q delay: how long after the edge Q changes. For a path between two flip flops: T clock must be at least t c q plus t logic max plus t setup, minus skew. And t c q plus t logic min must exceed t hold, plus skew. A latch based design can borrow time between stages: time borrowing.",
+   "title": "TIMING PARAMETERS",
+   "given": [
+    "tsu, th, tcq"
+   ],
+   "lines": [
+    "T ≥ tcq + tlogic,max + tsu (− skew)",
+    "tcq + tlogic,min ≥ th (+ skew)",
+    "latches: time borrowing",
+    "pulsed latches: small, fast",
+    "sequencing overhead = tcq + tsu"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Metastability and synchronizers",
+   "narration": "If D changes inside the setup and hold window, the flip flop can get stuck near the middle voltage for an unpredictable time: metastability. It eventually resolves, randomly, but downstream logic may see different values. It's unavoidable when signals cross between clock domains. The fix: a two flip flop synchronizer, which gives the first flip flop a whole cycle to resolve. Mean time between failures grows exponentially with the resolution time. For multi bit data, use handshakes or asynchronous FIFOs with Gray coded pointers.",
+   "title": "METASTABILITY",
+   "given": [
+    "clock domain crossing"
+   ],
+   "lines": [
+    "violate tsu/th → stuck mid-level",
+    "resolves after random time",
+    "2-FF synchronizer for 1-bit CDC",
+    "MTBF ∝ e^(tr/τ)",
+    "multi-bit: async FIFO (Gray pointers)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Clock distribution",
+   "narration": "The clock reaches millions of flip flops, so it's the biggest and most critical net. Clock skew is the difference in arrival times; jitter is the variation from cycle to cycle. Distribution styles: H trees, which balance the path lengths geometrically; clock grids, which short everything together for low skew at high power; and the buffered trees built by C T S tools. Clock gating switches off the clock to idle blocks to save power, using an integrated clock gating cell to avoid glitches.",
+   "title": "CLOCK DISTRIBUTION",
+   "given": [
+    "skew & jitter"
+   ],
+   "lines": [
+    "skew: spatial difference",
+    "jitter: temporal variation",
+    "H-tree: balanced lengths",
+    "grid/mesh: low skew, high power",
+    "clock gating: ICG cell, saves power"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: sequential",
+   "narration": "Questions. How many latches in a master slave flip flop? Two. Is a latch level or edge triggered? Level. Setup time two hundred picoseconds, clock to Q one fifty, logic six hundred: minimum period? Nine fifty picoseconds. Fix for a single bit clock domain crossing? Two flip flop synchronizer. Does skew affect hold? Yes. What's jitter? Cycle to cycle variation in clock timing.",
+   "title": "PLACEMENT: SEQUENTIAL",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "master-slave: 2 latches",
+    "latch: level-triggered",
+    "Tmin = 150 + 600 + 200 = 950 ps",
+    "CDC: 2-FF synchronizer",
+    "skew affects hold and setup",
+    "jitter: cycle-to-cycle variation"
+   ]
+  }
+ ]
+}

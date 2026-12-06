@@ -1,0 +1,151 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Verilog and VHDL",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Hardware description languages",
+   "kicker": "VLSI · FULL COURSE",
+   "title": "VERILOG & VHDL",
+   "subtitle": "Describing hardware in code",
+   "narration": "Chapter four: hardware description languages. Verilog modules, data types, operators, continuous and procedural assignments, blocking and non blocking, coding combinational logic, flip flops and state machines, testbenches, and V H D L basics."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Verilog modules and data types",
+   "narration": "Everything in Verilog is a module with ports: module half adder, input a, b, output s, c. Data types: wire for connections driven by assign or module outputs; reg for values assigned inside always blocks; integer; and in SystemVerilog, logic replaces both. Values are four state: zero, one, X for unknown, and Z for high impedance. Vectors: wire seven colon zero data is an eight bit bus. Numbers: four tick b one zero one zero, eight tick h F F, sixteen tick d two fifty five. Modules are connected by instantiation, preferably with named ports.",
+   "title": "VERILOG BASICS",
+   "given": [
+    "module · wire · reg"
+   ],
+   "lines": [
+    "module ha(input a, b, output s, c);",
+    "wire / reg / logic (SV)",
+    "4-state: 0, 1, X, Z",
+    "wire [7:0] data; 8'hFF, 4'b1010",
+    "inst: ha u1(.a(x), .b(y), .s(s), .c(c));"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Modelling styles",
+   "narration": "Three ways to describe hardware. Gate level, structural: instantiate primitives, and u one, out, a, b. Dataflow: continuous assignment, assign sum equals a X O R b; assign y equals sel ? b : a. Behavioural: always blocks with if, case and loops. An always at star block describes combinational logic; an always at posedge clk describes flip flops. A four to one MUX: always at star, case sel, two tick b zero zero colon y equals i zero, and so on, with a default.",
+   "title": "MODELLING STYLES",
+   "given": [
+    "structural, dataflow, behavioural"
+   ],
+   "lines": [
+    "structural: and u1(y, a, b);",
+    "dataflow: assign y = sel ? b : a;",
+    "behavioural: always @(*) case (sel) …",
+    "always @(posedge clk) → flip-flops",
+    "always include default in case"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Operators",
+   "narration": "Verilog operators. Arithmetic: plus, minus, star, slash, percent. Bitwise: ampersand, pipe, caret, tilde work per bit. Logical: double ampersand, double pipe, exclamation give one bit. Reduction: ampersand a ANDs all bits of a into one bit; caret a gives parity. Shift: left and right shift, and arithmetic shift triple angle. Concatenation: braces a comma b joins buses; replication: braces four braces one tick b one, gives one one one one. Conditional: question mark colon. Equality: double equals gives X if any bit is X; triple equals compares X and Z exactly, simulation only.",
+   "title": "VERILOG OPERATORS",
+   "given": [
+    "a = 4'b1010"
+   ],
+   "lines": [
+    "&a = 0 (reduction AND) · |a = 1 · ^a = 0",
+    "{a, 2'b11} = 6'b101011",
+    "{4{1'b1}} = 4'b1111",
+    "a >> 1 = 0101 · a >>> 1 (signed)",
+    "== (X-aware) vs === (exact, sim only)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Verilog must-knows",
+   "narration": "Verilog interview essentials. Blocking versus non blocking: in a swap, a equals b, b equals a with blocking gives both the same value; with non blocking, they truly swap, because all right sides are read first. A latch is inferred if an if has no else in combinational logic: avoid it with defaults. wire is for connections, reg for values assigned in always blocks. Use always at star for combinational, always at posedge clk for sequential. Synthesizable code has no delays like hash ten.",
+   "title": "VERILOG ESSENTIALS",
+   "given": [
+    "always @(posedge clk)"
+   ],
+   "lines": [
+    "a <= b; b <= a; → true swap",
+    "a = b; b = a; → both = b",
+    "missing else → latch inferred",
+    "always @(*) comb · <= in sequential",
+    "#delays not synthesizable"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Coding flip-flops, counters and FSMs",
+   "narration": "A D flip flop with asynchronous reset: always at posedge clk or negedge rst n; if not rst n, q gets zero; else q gets d. Synchronous reset: only posedge clk in the list. A four bit counter: count gets count plus one. A state machine uses two or three blocks: a sequential block that updates state on the clock, a combinational block that computes next state with a case statement, and output logic. Use parameters or localparam for state names, and always a default branch to avoid latches.",
+   "title": "CODING SEQUENTIAL",
+   "given": [
+    "templates"
+   ],
+   "lines": [
+    "always @(posedge clk or negedge rst_n)",
+    "  if (!rst_n) q <= 0; else q <= d;",
+    "count <= count + 1;",
+    "FSM: state reg + next-state case + outputs",
+    "localparam IDLE = 2'd0, …"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Testbenches",
+   "narration": "A testbench is a module with no ports that instantiates the design and drives it. Generate a clock: initial clk equals zero; always hash five clk equals not clk: a ten time unit period. Apply stimuli in an initial block with delays, display results with dollar display or dollar monitor, dump waveforms with dollar dumpfile and dollar dumpvars, and end with dollar finish. Testbench code can use delays, loops, files and randomisation: it doesn't need to be synthesizable. The timescale directive sets units: one nanosecond with one picosecond precision.",
+   "title": "TESTBENCH",
+   "given": [
+    "not synthesizable"
+   ],
+   "lines": [
+    "`timescale 1ns/1ps",
+    "always #5 clk = ~clk;  // 100 MHz",
+    "initial begin a = 0; #10 a = 1; … end",
+    "$display, $monitor, $dumpvars",
+    "$random · $finish"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "VHDL basics",
+   "narration": "V H D L is the other main H D L, strongly typed and verbose, popular in Europe, defence and F P G A work. A design has an entity, declaring the ports, and an architecture, describing the behaviour. Signals connect things, assigned with less than equals; variables inside processes use colon equals. A process with a sensitivity list is like an always block: if rising edge of clk then q less than equals d. Types: std logic, with nine values, std logic vector, integer. Libraries: I E E E dot std logic eleven sixty four.",
+   "title": "VHDL",
+   "given": [
+    "entity + architecture"
+   ],
+   "lines": [
+    "entity ha is port(a, b: in std_logic; s, c: out std_logic);",
+    "architecture rtl of ha is begin",
+    "  s <= a xor b; c <= a and b; end;",
+    "process(clk) … if rising_edge(clk)",
+    "signal (<=) vs variable (:=)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: HDL",
+   "narration": "Questions. Write a two to one MUX in one line: assign y equals s ? b : a. Reduction X O R of eight tick b one zero one one zero zero one zero? Zero: four ones. Difference between wire and reg? Wire is driven continuously; reg holds values from procedural blocks. Which assignment for flip flops? Non blocking. What creates an unintended latch? Incomplete if or case in combinational logic. Is hash ten synthesizable? No. V H D L equivalent of a Verilog module? Entity and architecture.",
+   "title": "PLACEMENT: HDL",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "assign y = s ? b : a;",
+    "^8'b10110010 = 0 (four 1s)",
+    "wire: continuous · reg: procedural",
+    "flip-flops: <=",
+    "latch: incomplete if/case",
+    "#10 not synthesizable"
+   ]
+  }
+ ]
+}

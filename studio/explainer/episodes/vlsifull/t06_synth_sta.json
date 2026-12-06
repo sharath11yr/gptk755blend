@@ -1,0 +1,141 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Synthesis and STA",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Synthesis and timing",
+   "kicker": "VLSI · ONE SHOT",
+   "title": "SYNTHESIS & STA",
+   "subtitle": "Turning code into gates that meet timing",
+   "narration": "Chapter two: synthesis turns R T L into real gates, and static timing analysis proves the chip can run at its target clock. Setup time, hold time and slack numericals are the most asked V L S I interview questions, so we'll go slowly."
+  },
+  {
+   "type": "dflow",
+   "mode": "synth",
+   "chapter": "Synthesis",
+   "narration": "Synthesis tools like Design Compiler or Genus read the Verilog, plus a standard cell library from the foundry, and timing constraints in an S D C file: the clock period, input and output delays. They translate the code into a netlist: a list of real library gates, NANDs, NORs, flip flops, and how they connect, optimised for timing, area and power. Logic equivalence checking then proves the netlist does exactly what the R T L did."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Constraints and the SDC file",
+   "narration": "Synthesis and timing need constraints, written in S D C, synopsys design constraints. create clock defines the clock: name, period, the port. set input delay and set output delay describe the external timing at the ports. set clock uncertainty adds margin for jitter and skew. set false path and set multicycle path mark paths that don't need single cycle timing. set max transition, max capacitance and max fanout limit electrical design rules. Wrong constraints mean a chip that passes analysis but fails in silicon.",
+   "title": "SDC CONSTRAINTS",
+   "given": [
+    "create_clock …"
+   ],
+   "lines": [
+    "create_clock -period 2 [get_ports clk]",
+    "set_input_delay / set_output_delay",
+    "set_clock_uncertainty 0.1",
+    "set_false_path, set_multicycle_path",
+    "max transition / capacitance / fanout"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Setup check",
+   "narration": "The setup check. Data leaves flip flop one at a clock edge, goes through logic, and must reach flip flop two before the next edge, minus the setup time. Clock period ten nanoseconds. Clock to Q delay one, logic delay six, setup time one. Data arrives at one plus six, seven nanoseconds. It's required by ten minus one, nine. Setup slack: required minus arrival, nine minus seven, plus two nanoseconds. Positive slack means it passes. The maximum frequency: one over the sum, one over eight nanoseconds, one hundred twenty five megahertz.",
+   "title": "SETUP SLACK",
+   "given": [
+    "T = 10 ns, tcq = 1, tlogic = 6, tsu = 1"
+   ],
+   "lines": [
+    "arrival = tcq + tlogic = 7 ns",
+    "required = T − tsu = 9 ns",
+    "setup slack = 9 − 7 = +2 ns ✓",
+    "fmax = 1 / (1 + 6 + 1) = 125 MHz",
+    "fix violation: faster cells, pipeline"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Hold check",
+   "narration": "The hold check is about the same clock edge: new data must not race through and corrupt the value flip flop two is still capturing. Arrival: clock to Q plus the minimum logic delay, must be greater than the hold time. Clock to Q zero point five, minimum logic zero point two, hold time one. Arrival zero point seven, required one: slack minus zero point three: violation! Hold doesn't depend on the clock period, so slowing the clock never fixes it. The fix: add buffers to delay the data path.",
+   "title": "HOLD SLACK",
+   "given": [
+    "tcq = 0.5, tmin = 0.2, th = 1"
+   ],
+   "lines": [
+    "hold slack = (tcq + tmin) − th",
+    "= 0.7 − 1.0 = −0.3 ns ✗",
+    "independent of clock period!",
+    "fix: insert delay buffers",
+    "setup: max delay · hold: min delay"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Clock skew",
+   "narration": "With clock skew, the clock reaches flip flop two later than flip flop one, by skew s. Positive skew helps setup: required time becomes T plus s minus setup. But it hurts hold: required becomes hold plus s. Example: T ten, skew one: setup required eleven minus one, ten. For hold, with skew one, the hold requirement grows to two. Clock tree synthesis aims to keep skew close to zero. Also: clock jitter and uncertainty eat into the margin.",
+   "title": "CLOCK SKEW",
+   "given": [
+    "positive skew s = +1 ns"
+   ],
+   "lines": [
+    "setup: tcq + tlogic ≤ T + s − tsu",
+    "hold: tcq + tmin ≥ th + s",
+    "+skew helps setup, hurts hold",
+    "−skew helps hold, hurts setup",
+    "uncertainty (jitter) reduces margin"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "STA in practice",
+   "narration": "Static timing analysis checks every path without simulation: from inputs to registers, register to register, registers to outputs, and inputs to outputs. It uses cell delays from the library, which depend on input transition and output load, and wire delays from parasitics. Paths are checked at several corners: slow process, low voltage, high temperature for setup; fast corners for hold. O C V, on chip variation, adds derates. Fixes for setup: upsizing, buffering, restructuring logic, swapping to low V T cells, pipelining. For hold: adding delay buffers.",
+   "title": "STA PRACTICE",
+   "given": [
+    "corners & fixes"
+   ],
+   "lines": [
+    "path types: in→reg, reg→reg, reg→out, in→out",
+    "cell delay = f(input slew, output load)",
+    "setup: slow corner · hold: fast corner",
+    "OCV derates",
+    "setup fix: upsize, low-VT, restructure",
+    "hold fix: delay buffers"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Timing numericals 2",
+   "narration": "Another set. Clock period five nanoseconds, uncertainty zero point two, setup zero point three, clock to Q zero point four, logic four point two. Arrival four point six; required five minus zero point two minus zero point three, four point five: slack minus zero point one: violation. Fix by speeding up the logic by at least zero point one nanoseconds. With a multicycle path of two, required becomes nine point five: passes. Maximum frequency with no uncertainty: one over zero point four plus four point two plus zero point three, about two hundred four megahertz.",
+   "title": "TIMING NUMERICALS",
+   "given": [
+    "T 5, unc 0.2, tsu 0.3, tcq 0.4, logic 4.2"
+   ],
+   "lines": [
+    "arrival = 0.4 + 4.2 = 4.6 ns",
+    "required = 5 − 0.2 − 0.3 = 4.5 ns",
+    "slack = −0.1 ns ✗",
+    "multicycle 2: required 9.5 → passes",
+    "fmax ≈ 1/4.9 ns ≈ 204 MHz"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: timing",
+   "narration": "Questions. Clock to Q two, logic five, setup one: max frequency? One over eight nanoseconds, one twenty five megahertz. Can a hold violation be fixed by reducing frequency? No. Setup violation of zero point two nanoseconds: three fixes? Upsize cells, reduce logic levels, use useful skew, or pipeline. What causes metastability? Violating setup or hold, especially crossing clock domains. Fix for clock domain crossing? A two flip flop synchronizer for single bits, or a FIFO with Gray code pointers.",
+   "title": "PLACEMENT: TIMING",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "fmax = 1 / (2 + 5 + 1) = 125 MHz",
+    "hold: frequency doesn't help",
+    "setup fix: upsize, fewer levels, pipeline",
+    "CDC: 2-FF synchronizer",
+    "multi-bit CDC: async FIFO (Gray)"
+   ]
+  }
+ ]
+}

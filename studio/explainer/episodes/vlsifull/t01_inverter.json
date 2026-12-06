@@ -1,0 +1,141 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "MOS inverter",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "The MOS inverter",
+   "kicker": "VLSI · FULL COURSE",
+   "title": "MOS INVERTER",
+   "subtitle": "VTC, noise margins, delay, power",
+   "narration": "Chapter one: the inverter, the most important circuit in digital V L S I. Resistive and N MOS load inverters, the CMOS inverter's transfer curve, noise margins, switching threshold, sizing, delay and power."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Resistive and NMOS-load inverters",
+   "narration": "The simplest inverter: an N MOS pull down with a resistor to V D D. Input high, transistor on, output low; input low, output pulled high by the resistor. Problems: a resistor takes huge chip area, and when the output is low, current flows constantly: static power. N MOS load inverters replace the resistor with a transistor: an enhancement load, whose output high only reaches V D D minus V T, or a depletion load, which is better. All these are ratioed logic: the output low level depends on the sizes. CMOS solves both problems.",
+   "title": "LOAD INVERTERS",
+   "given": [
+    "history"
+   ],
+   "lines": [
+    "resistive load: big area, static power",
+    "enhancement load: VOH = VDD − VT",
+    "depletion load: VOH = VDD",
+    "ratioed: VOL depends on sizing",
+    "→ CMOS: ratioless, no static power"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "cmos",
+   "chapter": "CMOS inverter",
+   "narration": "Put one P MOS on top and one N MOS below, gates joined: the CMOS inverter. Input zero: P MOS on, N MOS off: output connected to V D D, one. Input one: N MOS on, P MOS off: output pulled to ground, zero. Notice that in either state, one transistor is off, so there's no path from V D D to ground: almost zero static power. That single fact is why CMOS took over the world."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Voltage transfer characteristic",
+   "narration": "The CMOS inverter's V T C plots output against input. Five regions. Input near zero: N MOS off, P MOS linear, output at V D D. As input passes V T n, N MOS turns on in saturation. In the middle, both are saturated and the output drops steeply: high gain. Then P MOS enters linear region; finally P MOS off and the output is zero. The switching threshold V M is where input equals output. For equal strength, V M is V D D over two. Making P MOS stronger shifts V M up.",
+   "title": "VTC",
+   "given": [
+    "5 regions"
+   ],
+   "lines": [
+    "Vin low: PMOS on, NMOS off → VDD",
+    "both saturated → steep transition",
+    "Vin high: NMOS on, PMOS off → 0",
+    "VM: Vin = Vout",
+    "βn = βp → VM = VDD/2"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Noise margins",
+   "narration": "Noise margins from the V T C. V I L and V I H are where the slope equals minus one. V O H and V O L are the output levels, V D D and zero for CMOS. N M H equals V O H minus V I H; N M L equals V I L minus V O L. For a symmetric CMOS inverter at one point two volts with V T zero point three, V I L is about zero point five two five and V I H zero point six seven five volts: N M L zero point five two five, N M H zero point five two five. Large and equal noise margins mean robust logic.",
+   "title": "NOISE MARGINS",
+   "given": [
+    "VDD = 1.2 V, VT = 0.3 V, symmetric"
+   ],
+   "lines": [
+    "VIL, VIH: slope = −1 points",
+    "NMH = VOH − VIH",
+    "NML = VIL − VOL",
+    "VIL ≈ (3VDD + 2VT)/8 = 0.525 V",
+    "NML = NMH ≈ 0.525 V (symmetric)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Sizing for symmetry",
+   "narration": "To make rise and fall equal, the P MOS must match the N MOS's current. Since mobility of holes is about two point five times lower, make the P MOS width about two point five times larger: W p over W n equals mu n over mu p. Beta, the transconductance, equals mu C ox W over L. With beta n equal to beta p, the switching threshold is V D D over two and rise and fall times are equal. In practice, designers often use a ratio of two to save area.",
+   "title": "SIZING",
+   "given": [
+    "βn = βp"
+   ],
+   "lines": [
+    "β = μCox(W/L)",
+    "μn ≈ 2.5 μp",
+    "Wp/Wn ≈ 2.5 for symmetry",
+    "→ tr = tf, VM = VDD/2",
+    "practical: Wp = 2 Wn"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Inverter delay",
+   "narration": "Delay is the time to charge or discharge the load capacitance through the transistor's on resistance: t p is about zero point six nine R C. The load includes the next gates' inputs, wires, and the inverter's own drain capacitance. Propagation delay t p equals t p H L plus t p L H over two. Rise and fall times are ten to ninety percent. Delay grows with load and falls with transistor width. With R equal to ten kilo ohms and C ten femtofarads: zero point six nine times one hundred picoseconds, sixty nine picoseconds.",
+   "title": "DELAY",
+   "given": [
+    "R = 10 kΩ, C = 10 fF"
+   ],
+   "lines": [
+    "tp ≈ 0.69 RC = 69 ps",
+    "tp = (tpHL + tpLH)/2",
+    "larger W → lower R → faster",
+    "larger load → slower",
+    "fan-out of 4 (FO4) delay: a standard unit"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Power in CMOS",
+   "narration": "Three components. Dynamic switching power: alpha C V D D squared f. Short circuit power: during transitions, both transistors are briefly on. Leakage: sub threshold, gate oxide tunnelling and junction leakage, even when idle. Example: a chip with ten nanofarads switching capacitance, activity zero point one, one volt, two gigahertz: zero point one times ten nano times one times two giga: two watts. Energy per transition is C V squared over two in the transistor plus the same in the load: C V squared from the supply per full cycle.",
+   "title": "CMOS POWER",
+   "given": [
+    "α 0.1, C 10 nF, V 1 V, f 2 GHz"
+   ],
+   "lines": [
+    "P = αCV²f = 2 W",
+    "short-circuit: both on briefly",
+    "leakage: sub-VT, gate, junction",
+    "energy per cycle from supply = CV²",
+    "halve V → ¼ dynamic power"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: inverter",
+   "narration": "Questions. Static power of an ideal CMOS inverter? Zero. Effect of making P MOS wider on V M? V M increases. Why is P MOS made wider? Lower hole mobility. Which region gives the high gain in the V T C? Both transistors saturated. Delay if R is five kilo ohms and C twenty femtofarads? Sixty nine picoseconds. What reduces dynamic power the most? Lowering V D D.",
+   "title": "PLACEMENT: INVERTER",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "ideal CMOS static power: 0",
+    "wider PMOS → VM ↑",
+    "PMOS wider: μp < μn",
+    "high gain: both saturated",
+    "0.69 × 5k × 20f = 69 ps",
+    "biggest lever: VDD (squared)"
+   ]
+  }
+ ]
+}
