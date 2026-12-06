@@ -1,0 +1,170 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "8085 instructions and timing",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Programming the 8085",
+   "kicker": "MICROPROCESSORS & MICROCONTROLLERS",
+   "title": "8085 INSTRUCTIONS & TIMING",
+   "subtitle": "Addressing modes, instruction set, timing diagrams",
+   "narration": "Chapter two: programming the eight zero eight five. Addressing modes, all instruction groups, instruction and machine cycles, timing diagrams, and classic programs."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Addressing modes",
+   "narration": "Five addressing modes. Immediate: data in the instruction: M V I A, three two hex. Register: data in a register: M O V A, B. Direct: the sixteen bit address in the instruction: L D A two zero zero zero hex loads A from that address. Register indirect: a register pair holds the address: M O V A, M uses H L; L D A X B uses B C. Implied: the operand is understood: C M A complements A.",
+   "title": "8085 ADDRESSING",
+   "given": [
+    "5 modes"
+   ],
+   "lines": [
+    "immediate: MVI A,32H",
+    "register: MOV A,B",
+    "direct: LDA 2000H · STA 3000H",
+    "register indirect: MOV A,M · LDAX B",
+    "implied: CMA, RAL"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Data transfer and arithmetic instructions",
+   "narration": "Data transfer: M O V, M V I, L D A, S T A, L X I loads a register pair, L H L D and S H L D, L D A X and S T A X, X C H G swaps H L and D E, I N and O U T. They don't affect flags. Arithmetic: A D D, A D C with carry, A D I, S U B, S B B, S U I, I N R and D C R increment and decrement, I N X and D C X for pairs, D A D adds a pair to H L, and D A A, decimal adjust after B C D addition. Note: I N X and D C X don't affect any flags; I N R affects all except carry.",
+   "title": "TRANSFER & ARITHMETIC",
+   "given": [
+    "flag effects"
+   ],
+   "lines": [
+    "MOV, MVI, LXI, LDA, STA, XCHG: no flags",
+    "ADD, SUB, ADI…: all flags",
+    "INR/DCR: all except CY",
+    "INX/DCX: no flags",
+    "DAD rp: HL ← HL + rp (only CY)",
+    "DAA: BCD correction"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Logical, branch and machine control",
+   "narration": "Logical: A N A, O R A, X R A, C M P compares without changing A, setting Z if equal and C Y if A is smaller; C M A complements A; R L C, R R C, R A L, R A R rotate. Branch: J M P, conditional jumps J Z, J N Z, J C, J N C, J P, J M, J P E, J P O; C A L L and R E T with conditions; R S T n restarts at n times eight. Stack: P U S H and P O P register pairs and P S W. Machine control: H L T, N O P, E I, D I, S I M and R I M for interrupt masks and serial data.",
+   "title": "LOGIC, BRANCH, CONTROL",
+   "given": [
+    "key instructions"
+   ],
+   "lines": [
+    "ANA/ORA/XRA, CMP (A < r → CY = 1)",
+    "RLC, RRC, RAL, RAR",
+    "JMP, JZ/JNZ/JC/JNC/JP/JM/JPE/JPO",
+    "CALL/RET (+ conditional), RST n → n×8",
+    "PUSH/POP, HLT, NOP, EI, DI, SIM, RIM"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Instruction cycle, machine cycle, T-state",
+   "narration": "Timing vocabulary. A T state is one clock period. A machine cycle is one bus operation, like one memory read: three to six T states. An instruction cycle is the full time for one instruction: one to five machine cycles. The opcode fetch takes four T states, others usually three. M V I A, data: opcode fetch, four T, plus memory read, three T: seven T states. At three megahertz, one T is three hundred thirty three nanoseconds: M V I takes two point three three microseconds. S T A: fetch, two reads for the address, one write: thirteen T states.",
+   "title": "TIMING",
+   "given": [
+    "T = 1/3 MHz = 333 ns"
+   ],
+   "lines": [
+    "opcode fetch: 4 T · memory read/write: 3 T",
+    "MOV A,B: 4 T (1 machine cycle)",
+    "MVI A,32H: 4 + 3 = 7 T = 2.33 µs",
+    "LDA addr: 4 + 3 + 3 + 3 = 13 T",
+    "STA addr: 13 T · CALL: 18 T"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Timing diagram of MOV and INR M",
+   "narration": "The opcode fetch machine cycle. T one: P C goes on the address bus, A L E pulses high to latch the low byte, I O M bar goes low for memory, status S one S zero equals one one. T two: R D bar goes low; memory puts the opcode on the data bus. T three: the opcode is read into the instruction register, R D bar goes high. T four: decoding. I N R M needs three machine cycles: opcode fetch, four T; memory read of the byte at H L, three T; memory write of the incremented byte, three T: ten T states in all.",
+   "title": "TIMING DIAGRAMS",
+   "given": [
+    "opcode fetch = 4 T"
+   ],
+   "lines": [
+    "T1: address out, ALE high, IO/M' = 0",
+    "T2: RD' low, opcode on bus",
+    "T3: opcode → IR",
+    "T4: decode",
+    "INR M: fetch (4) + read (3) + write (3) = 10 T"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Program: add two numbers",
+   "narration": "Add two eight bit numbers at two zero zero zero and two zero zero one hex, store the sum at two zero zero two and the carry at two zero zero three. L X I H, two zero zero zero. M O V A, M. I N X H. M V I C, zero zero. A D D M. J N C SKIP. I N R C. SKIP: S T A two zero zero two. M O V A, C. S T A two zero zero three. H L T. If the inputs are F F and zero two, the sum is zero one and the carry is one.",
+   "title": "PROGRAM: ADD",
+   "given": [
+    "[2000] + [2001]"
+   ],
+   "lines": [
+    "LXI H,2000H · MOV A,M · INX H",
+    "MVI C,00H · ADD M",
+    "JNC SKIP · INR C",
+    "SKIP: STA 2002H",
+    "MOV A,C · STA 2003H · HLT",
+    "FF + 02 → sum 01, carry 01"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Program: largest in an array and delay",
+   "narration": "Find the largest of ten numbers starting at two zero zero zero: L X I H, two zero zero zero; M V I C, zero nine; M O V A, M. LOOP: I N X H; C M P M; J N C SKIP; M O V A, M. SKIP: D C R C; J N Z LOOP; S T A three zero zero zero. A delay loop: M V I C, count; LOOP: D C R C, four T; J N Z LOOP, ten T when jumping. Delay is about fourteen T per pass: with count F F, two fifty five times fourteen, about three thousand five hundred seventy T, one point one nine milliseconds at three megahertz.",
+   "title": "PROGRAMS",
+   "given": [
+    "largest of 10, delay"
+   ],
+   "lines": [
+    "CMP M: CY = 1 if A < M → take M",
+    "DCR C · JNZ LOOP (count)",
+    "delay: MVI C,FFH · LOOP: DCR C · JNZ LOOP",
+    "≈ 255 × 14 T ≈ 3570 T",
+    "× 333 ns ≈ 1.19 ms"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8085 interrupts",
+   "narration": "Five hardware interrupts. TRAP: non maskable, highest priority, both edge and level triggered, vectors to zero zero two four hex. R S T seven point five: rising edge, vector zero zero three C. R S T six point five: level, zero zero three four. R S T five point five: level, zero zero two C. I N T R: lowest, non vectored: the device supplies an instruction like R S T n during I N T A. E I and D I enable or disable all except TRAP; S I M sets individual masks; R I M reads them. Software interrupts R S T zero to seven vector to n times eight.",
+   "title": "8085 INTERRUPTS",
+   "given": [
+    "priority high → low"
+   ],
+   "lines": [
+    "TRAP: NMI, 0024H",
+    "RST 7.5: edge, 003CH",
+    "RST 6.5: level, 0034H",
+    "RST 5.5: level, 002CH",
+    "INTR: non-vectored (via INTA')",
+    "RST n → n × 8 · SIM/RIM masks"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: 8085 programming",
+   "narration": "Questions. T states for M V I A, data? Seven. Which instruction swaps H L and D E? X C H G. Which flags does I N X affect? None. Vector address of R S T five? Two eight hex. Difference between C A L L and J M P? C A L L saves the return address on the stack. What does C M P B do if A equals B? Sets the zero flag. D A A is used after? B C D addition.",
+   "title": "PLACEMENT: 8085 PROGRAMMING",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "MVI: 7 T · STA: 13 T · INR M: 10 T",
+    "XCHG: HL ↔ DE",
+    "INX/DCX: no flags",
+    "RST 5 → 0028H",
+    "CALL pushes return address",
+    "DAA after BCD ADD"
+   ]
+  }
+ ]
+}

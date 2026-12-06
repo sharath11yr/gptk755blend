@@ -1,0 +1,137 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "8051 programming",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Programming the 8051",
+   "kicker": "MICROPROCESSORS & MICROCONTROLLERS",
+   "title": "8051 PROGRAMMING",
+   "subtitle": "Addressing, instructions, programs",
+   "narration": "Chapter seven: programming the eight zero five one. Addressing modes, every instruction group with examples, and the programs interviews ask."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Addressing modes",
+   "narration": "Addressing modes are the ways an instruction finds its data. Immediate: the data is in the instruction itself, with a hash: MOV A, hash five five puts fifty five hex in A. Register: MOV A, R zero. Direct: the RAM address is given: MOV A, forty hex copies the byte at address forty. Register indirect: a register holds the address: MOV A, at R zero. And indexed: MOVC A, at A plus D P T R, used to read lookup tables from code memory.",
+   "title": "ADDRESSING MODES",
+   "given": [
+    "5 modes"
+   ],
+   "lines": [
+    "immediate: MOV A,#55H",
+    "register: MOV A,R0",
+    "direct: MOV A,40H",
+    "register indirect: MOV A,@R0",
+    "indexed: MOVC A,@A+DPTR",
+    "only R0, R1 can be indirect pointers"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Data transfer and arithmetic",
+   "narration": "Instruction groups. Data transfer: MOV, MOVX for external RAM, MOVC for code memory, PUSH, POP, and X C H to exchange. Arithmetic: ADD, ADDC adds with carry, SUBB subtracts with borrow, there's no plain SUB, INC, DEC, MUL A B, which puts the sixteen bit result with low byte in A and high in B, DIV A B with quotient in A and remainder in B, and D A A, decimal adjust, for BCD addition.",
+   "title": "ARITHMETIC",
+   "given": [
+    "A = 25, B = 10 (decimal)"
+   ],
+   "lines": [
+    "MUL AB: 250 → A = FAh, B = 00h",
+    "DIV AB: A = 2 (quotient), B = 5 (rem)",
+    "SUBB A,#x: A − x − CY (clear CY first!)",
+    "ADD A,#0F0h with A=20h → 10h, CY = 1",
+    "DA A: fix BCD after ADD"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Logic, rotate and branch",
+   "narration": "Logic: ANL, ORL, XRL for AND, OR, XOR, CPL to complement, and CLR. Rotate: RL A and RR A rotate left and right, RLC and RRC rotate through the carry. Rotating left once multiplies by two. Branch: SJMP, a short jump within one twenty seven bytes, LJMP anywhere in sixty four kilobytes, JZ and JNZ jump if A is zero or not, JC and JNC check the carry, DJNZ decrements a register and jumps if not zero: the standard loop. CJNE compares and jumps if not equal. And LCALL, ACALL with RET for subroutines.",
+   "title": "LOGIC & BRANCH",
+   "given": [
+    "key instructions"
+   ],
+   "lines": [
+    "ANL / ORL / XRL / CPL / CLR",
+    "RL A: A × 2 · RR A: A ÷ 2",
+    "DJNZ R2,LOOP: loop counter",
+    "CJNE A,#10,NEXT: compare",
+    "SJMP ±127 · AJMP 2 KB · LJMP 64 KB",
+    "ACALL/LCALL … RET · RETI for interrupts"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Program: add numbers",
+   "narration": "An interview program: add ten bytes stored from RAM address forty hex, and keep the result in A. MOV R zero, hash forty: R zero points to the data. MOV R two, hash ten decimal: the counter. CLR A. LOOP: ADD A, at R zero. INC R zero. DJNZ R two, LOOP. Every pass adds one byte and moves the pointer, until the counter reaches zero. To handle results over two fifty five, add JNC SKIP and INC R seven, counting the carries in R seven.",
+   "title": "PROGRAM: SUM 10 BYTES",
+   "given": [
+    "data at 40h–49h"
+   ],
+   "lines": [
+    "MOV R0,#40H   ; pointer",
+    "MOV R2,#10    ; counter",
+    "CLR A",
+    "LOOP: ADD A,@R0",
+    "INC R0",
+    "DJNZ R2,LOOP  ; A = sum"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Program: delay loop",
+   "narration": "A software delay. With a twelve megahertz crystal, one machine cycle is one microsecond. DJNZ takes two machine cycles. MOV R three, hash two fifty, then HERE: DJNZ R three, HERE: two fifty times two, five hundred microseconds. Nest it inside another loop of two hundred: about one hundred milliseconds. Interviewers love asking you to calculate the delay of such loops. Remember to count the cycles of each instruction: MOV is one, DJNZ is two.",
+   "title": "PROGRAM: DELAY",
+   "given": [
+    "12 MHz → 1 MC = 1 µs"
+   ],
+   "lines": [
+    "MOV R3,#250      ; 1 MC",
+    "HERE: DJNZ R3,HERE ; 2 MC × 250",
+    "= 500 µs (+1)",
+    "outer loop × 200 → ≈ 100 ms",
+    "11.0592 MHz: × 1.085"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Bit instructions and BCD",
+   "narration": "The eight zero five one has a Boolean processor: instructions that work on single bits in the bit addressable area and in S F Rs like ports. S E T B P one point zero sets a pin, C L R clears, C P L toggles, A N L C, bit and O R L C, bit work with the carry as a one bit accumulator, J B and J N B jump on a bit, J B C jumps and clears. For B C D: A D D then D A A. Forty seven plus thirty eight in B C D: binary seven F, D A A corrects to eight five.",
+   "title": "BIT & BCD",
+   "given": [
+    "Boolean processor"
+   ],
+   "lines": [
+    "SETB P1.0 · CLR P1.0 · CPL P1.0",
+    "MOV C,P1.0 · ANL C,bit · ORL C,bit",
+    "JB / JNB / JBC bit,label",
+    "47h + 38h = 7Fh → DA A → 85h",
+    "SWAP A: exchange nibbles"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: instructions",
+   "narration": "Questions. What's in A and B after MOV A, hash twelve, MOV B, hash ten, MUL A B, with decimal values? One twenty: A equals seven eight hex, B equals zero. Difference between MOV and MOVX? MOVX accesses external data memory. Why is there no SUB? Only SUBB, so clear the carry first with CLR C. What does DJNZ do? Decrement, and jump if not zero. A equals eight one hex, RL A: what's A? Zero three. And RLC A, with carry zero? Zero two, and carry becomes one.",
+   "title": "PLACEMENT: INSTRUCTIONS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "12 × 10 = 120 → A = 78h, B = 00h",
+    "MOVX: external RAM via DPTR/@Ri",
+    "no SUB: use CLR C then SUBB",
+    "A = 81h, RL A → 03h",
+    "A = 81h, CY = 0, RLC A → 02h, CY = 1"
+   ]
+  }
+ ]
+}

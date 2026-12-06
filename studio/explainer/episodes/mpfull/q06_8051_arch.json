@@ -1,0 +1,128 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "8051 architecture",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "The 8051",
+   "kicker": "MICROPROCESSORS & MICROCONTROLLERS",
+   "title": "8051 ARCHITECTURE",
+   "subtitle": "Features, pins, memory, registers",
+   "narration": "Chapter six: the eight zero five one microcontroller: a complete computer on one chip. Features, pins, ports, registers, the internal memory map and the stack."
+  },
+  {
+   "type": "numerical",
+   "chapter": "8051 features",
+   "narration": "The eight zero five one at a glance. An eight bit C P U. Four kilobytes of on chip ROM for the program. One hundred twenty eight bytes of on chip RAM. Four eight bit I O ports: thirty two I O pins. Two sixteen bit timers. One full duplex serial port. Five interrupt sources. And a twelve megahertz typical crystal, where one machine cycle equals twelve clock cycles. The eight zero five two has two fifty six bytes of RAM, eight kilobytes of ROM and three timers.",
+   "title": "8051 FEATURES",
+   "given": [
+    "memorize this"
+   ],
+   "lines": [
+    "8-bit CPU, 40-pin DIP",
+    "4 KB ROM, 128 B RAM",
+    "4 ports × 8 = 32 I/O lines",
+    "2 × 16-bit timers, 1 serial port",
+    "5 interrupts · 1 machine cycle = 12 clocks",
+    "8052: 256 B RAM, 8 KB ROM, 3 timers"
+   ]
+  },
+  {
+   "type": "cpu",
+   "mode": "pins",
+   "chapter": "Pin diagram",
+   "narration": "Here's the forty pin chip. Pins one to eight: port one, plain I O. Pin nine: reset, active high. Pins ten to seventeen: port three, which doubles as serial receive and transmit, two external interrupts, two timer inputs, and read and write for external memory. Eighteen and nineteen: the crystal. Twenty: ground. Twenty one to twenty eight: port two, which also gives the high address byte. Twenty nine, P SEN, reads external program memory. Thirty, A L E, latches the low address. Thirty one, E A: tie it high to use internal ROM. Thirty two to thirty nine: port zero, which carries both the low address and data, and needs pull up resistors. And pin forty: V C C, five volts."
+  },
+  {
+   "type": "numerical",
+   "chapter": "8051 I/O ports",
+   "narration": "Four eight bit ports. Port zero, pins thirty two to thirty nine: open drain, needs external pull up resistors when used as I O; also the multiplexed low address and data bus for external memory. Port one: plain I O with internal pull ups. Port two: I O, and the high address byte for external memory. Port three: I O plus special functions: R X D, T X D, I N T zero, I N T one, T zero, T one, W R bar, R D bar. To use a pin as input, first write one to it. Each pin can sink about ten milliamps but source very little.",
+   "title": "8051 PORTS",
+   "given": [
+    "P0–P3"
+   ],
+   "lines": [
+    "P0: open drain → pull-ups, AD0–AD7",
+    "P1: plain I/O",
+    "P2: I/O + A8–A15",
+    "P3: RXD TXD INT0 INT1 T0 T1 WR RD",
+    "input: write 1 first (quasi-bidirectional)"
+   ]
+  },
+  {
+   "type": "cpu",
+   "mode": "fetch",
+   "chapter": "How an instruction runs",
+   "narration": "Every processor runs the same loop: fetch, decode, execute. Here's a tiny program in ROM. The program counter, P C, holds zero zero zero zero. Fetch: the byte seven four goes into the instruction register, and P C moves on. Decode: the control unit recognizes MOV A, immediate. Execute: it fetches the data byte, zero five, and puts it in the accumulator, A. Next, two four: ADD A, immediate zero three: the A L U adds, A becomes zero eight. Then F eight: MOV R zero, A: R zero becomes zero eight. That's how all code runs, one instruction at a time."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Key registers",
+   "narration": "The important registers. A, the accumulator: most arithmetic and logic results go here. B: used with A for multiply and divide. R zero to R seven: eight general purpose registers. The P C: sixteen bit, the address of the next instruction. D P T R, the data pointer: sixteen bits, made of D P H and D P L, used to access external memory and lookup tables. S P: the stack pointer, eight bits. And P S W, the program status word, with flags: carry, auxiliary carry, overflow, parity, and two bits R S one and R S zero that select the register bank.",
+   "title": "8051 REGISTERS",
+   "given": [
+    "A, B, R0–R7, PC, DPTR, SP, PSW"
+   ],
+   "lines": [
+    "A (ACC): main working register",
+    "B: for MUL AB, DIV AB",
+    "PC: 16-bit → 64 KB code",
+    "DPTR = DPH:DPL (16-bit pointer)",
+    "PSW: CY AC F0 RS1 RS0 OV – P",
+    "P = parity of A (1 if odd 1s)"
+   ]
+  },
+  {
+   "type": "cpu",
+   "mode": "ram51",
+   "chapter": "Internal RAM map",
+   "narration": "Let's map the internal RAM. Addresses zero zero to one F: four register banks, each with R zero to R seven. Only one bank is active at a time, chosen by the R S bits in P S W. Twenty to two F: sixteen bytes that are bit addressable: each of the one hundred twenty eight bits can be set or cleared on its own, great for flags. Thirty to seven F: general purpose scratch RAM, where the stack usually goes. Above that, eighty to F F: the special function registers, like A at E zero, B at F zero, and the ports."
+  },
+  {
+   "type": "cpu",
+   "mode": "stack",
+   "chapter": "The stack",
+   "narration": "The stack is a last in, first out store in internal RAM, used to save return addresses and registers. At reset, S P is zero seven. PUSH first increments S P to zero eight, then stores the byte there. Push another: S P becomes zero nine. POP reads the top byte, then decrements S P. So in the eight zero five one the stack grows upward. Since zero eight to one F is register banks one to three, programs usually move S P to around thirty hex. A CALL pushes the two byte return address automatically, and RET pops it."
+  },
+  {
+   "type": "numerical",
+   "chapter": "External memory interfacing",
+   "narration": "For more memory, the eight zero five one uses ports zero and two as a bus. Port zero carries the low address, latched by A L E into a seven four L S three seven three, then data. Port two carries the high address. P S E N bar reads external code memory, with E A tied low if there's no internal ROM. R D bar and W R bar on port three read and write external data RAM, using M O V X with D P T R or R zero and R one. Up to sixty four kilobytes of each.",
+   "title": "EXTERNAL MEMORY",
+   "given": [
+    "Harvard: 64 KB code + 64 KB data"
+   ],
+   "lines": [
+    "P0: A0–A7/D0–D7 (latched by ALE)",
+    "P2: A8–A15",
+    "PSEN': external code read (EA = 0)",
+    "RD', WR': external data (MOVX)",
+    "MOVX A,@DPTR · MOVC A,@A+DPTR"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: registers and memory",
+   "narration": "Questions. After reset, which register bank is active and what's S P? Bank zero, S P equals zero seven. P S W equals one eight hex: which bank? R S one and R S zero are both one: bank three, addresses one eight to one F. What's the address of R five in bank two? Bank two starts at ten hex, plus five: fifteen hex. How many bit addressable bits in RAM? One hundred twenty eight, at twenty to two F. What is the size of D P T R? Sixteen bits. A equals zero seven: parity flag? Three ones, odd, so P equals one.",
+   "title": "PLACEMENT: ARCHITECTURE",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "reset: bank 0, SP = 07h, PC = 0000h",
+    "PSW = 18h → RS1 RS0 = 11 → bank 3",
+    "R5 of bank 2 = 10h + 5 = 15h",
+    "bit-addressable RAM: 20h–2Fh, 128 bits",
+    "A = 07h → P = 1 (three 1s)"
+   ]
+  }
+ ]
+}

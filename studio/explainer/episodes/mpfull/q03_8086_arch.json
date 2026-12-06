@@ -1,0 +1,153 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "8086 architecture",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "The 8086",
+   "kicker": "MICROPROCESSORS & MICROCONTROLLERS",
+   "title": "8086 ARCHITECTURE",
+   "subtitle": "16-bit, segmentation, pipelining",
+   "narration": "Chapter three: the eight zero eight six, the sixteen bit ancestor of every P C. Its features, the bus interface and execution units, registers, flags, memory segmentation, pins, and minimum and maximum modes."
+  },
+  {
+   "type": "numerical",
+   "chapter": "8086 features",
+   "narration": "The eight zero eight six: sixteen bit microprocessor, forty pins, five volts. Twenty bit address bus: one megabyte of memory. Sixteen bit data bus, multiplexed with the address. Clock five to ten megahertz. Sixty four K I O ports. A six byte instruction queue, which pre fetches instructions: a simple pipeline. Two hundred fifty six interrupt types. Minimum mode for single processor systems, maximum mode for multiprocessor systems with the eight zero eight seven co processor.",
+   "title": "8086 FEATURES",
+   "given": [
+    "memorize"
+   ],
+   "lines": [
+    "16-bit, 40-pin, +5 V",
+    "20-bit address → 1 MB",
+    "AD0–AD15 multiplexed",
+    "6-byte instruction queue",
+    "256 interrupt types",
+    "min / max mode"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BIU and EU",
+   "narration": "The eight zero eight six is split into two units working in parallel. The bus interface unit, B I U, handles all bus activity: it has the segment registers, C S, D S, S S and E S, the instruction pointer, the address adder that forms twenty bit addresses, and the six byte queue, which it keeps filled. The execution unit, E U, decodes and executes instructions from the queue: it has the A L U, the general registers, pointer and index registers, and flags. While the E U executes, the B I U fetches ahead: that's pipelining.",
+   "title": "BIU & EU",
+   "given": [
+    "parallel units"
+   ],
+   "lines": [
+    "BIU: CS, DS, SS, ES, IP",
+    "BIU: address adder, 6-byte queue",
+    "EU: ALU, AX BX CX DX, SP BP SI DI, flags",
+    "BIU fetches while EU executes",
+    "= early pipelining"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8086 registers",
+   "narration": "General purpose: A X, the accumulator; B X, base; C X, count, used by loops and shifts; D X, data, used in multiply, divide and I O. Each splits into high and low bytes: A H and A L. Pointer and index: S P stack pointer, B P base pointer, S I source index, D I destination index. Segment registers: C S code, D S data, S S stack, E S extra. Instruction pointer I P. And the flag register.",
+   "title": "8086 REGISTERS",
+   "given": [
+    "16-bit"
+   ],
+   "lines": [
+    "AX (AH:AL), BX, CX (count), DX (I/O, MUL)",
+    "SP, BP: stack · SI, DI: strings",
+    "CS, DS, SS, ES: segments",
+    "IP: offset of next instruction",
+    "FLAGS"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8086 flags",
+   "narration": "Nine flags. Six status flags: carry, parity, auxiliary carry, zero, sign and overflow, set by results. Three control flags set by the programmer: trap, T F, for single stepping in debuggers; interrupt, I F, enables maskable interrupts; direction, D F, decides whether string instructions move forward, zero, or backward, one. Overflow: adding seven F hex and one in eight bits gives eight zero: two positives giving a negative: O F equals one.",
+   "title": "8086 FLAGS",
+   "given": [
+    "6 status + 3 control"
+   ],
+   "lines": [
+    "status: CF PF AF ZF SF OF",
+    "control: TF (single step), IF, DF",
+    "7Fh + 01h = 80h → OF = 1, SF = 1",
+    "STD: DF = 1 (strings backward)",
+    "STI/CLI: IF"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Memory segmentation",
+   "narration": "With sixteen bit registers, how do we make twenty bit addresses? Segmentation. Memory is viewed as segments of up to sixty four kilobytes. Physical address equals segment register times sixteen, plus the offset. C S two thousand hex and I P one hundred hex: two zero zero zero zero plus zero one zero zero: two zero one zero zero hex. Default pairs: C S with I P for code, S S with S P or B P for stack, D S with B X, S I or D I for data, E S with D I for string destinations. Benefits: relocatable programs and separate code, data and stack.",
+   "title": "SEGMENTATION",
+   "given": [
+    "PA = segment × 10h + offset"
+   ],
+   "lines": [
+    "CS 2000h, IP 0100h → 20100h",
+    "SS 3000h, SP FFFEh → 3FFFEh",
+    "DS 1234h, BX 0022h → 12362h",
+    "CS:IP · SS:SP/BP · DS:BX/SI/DI · ES:DI",
+    "segment up to 64 KB, 16-byte aligned"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8086 pins",
+   "narration": "Key pins. A D zero to fifteen: multiplexed address and data. A sixteen to nineteen, shared with status S three to S six. B H E bar: bus high enable, selects the upper byte bank. M N M X bar: chooses minimum or maximum mode. R D bar, READY, RESET, NMI, INTR, TEST bar, CLK. In minimum mode the eight zero eight six makes its own control signals: A L E, D E N bar, D T R bar, M I O bar, W R bar, I N T A bar, HOLD and H L D A. In maximum mode, an eight two eight eight bus controller generates them from status lines S zero to S two.",
+   "title": "8086 PINS",
+   "given": [
+    "40-pin"
+   ],
+   "lines": [
+    "AD0–AD15, A16–A19/S3–S6",
+    "BHE': upper byte (odd bank)",
+    "MN/MX': mode select",
+    "min: ALE, DEN', DT/R', M/IO', WR', INTA'",
+    "max: 8288 bus controller (S0–S2)",
+    "RQ/GT, LOCK, QS0–QS1 in max mode"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Even and odd memory banks",
+   "narration": "The eight zero eight six memory is split into two banks of five hundred twelve kilobytes. The even bank, on D zero to seven, is selected by A zero equals zero. The odd bank, on D eight to fifteen, by B H E bar equals zero. A word at an even address is read in one bus cycle using both banks; a word at an odd address needs two cycles. That's why compilers align data to even addresses.",
+   "title": "MEMORY BANKS",
+   "given": [
+    "A0 and BHE'"
+   ],
+   "lines": [
+    "even bank: A0 = 0 (D0–D7)",
+    "odd bank: BHE' = 0 (D8–D15)",
+    "BHE' A0 = 00 → word (both)",
+    "01 → upper byte · 10 → lower byte",
+    "odd-address word → 2 bus cycles"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: 8086",
+   "narration": "Questions. Physical address for D S one thousand hex, offset two three four five hex? One two three four five hex. Size of the instruction queue? Six bytes. Which register is the loop counter? C X. What does the direction flag control? String direction. Maximum segment size? Sixty four kilobytes. Memory of the eight zero eight six? One megabyte. Which pin chooses minimum or maximum mode? M N M X bar.",
+   "title": "PLACEMENT: 8086",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "DS 1000h + 2345h → 12345h",
+    "queue: 6 bytes (8088: 4)",
+    "CX: count register",
+    "DF: string direction",
+    "segment ≤ 64 KB · memory 1 MB",
+    "MN/MX' selects mode"
+   ]
+  }
+ ]
+}

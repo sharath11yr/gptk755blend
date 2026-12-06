@@ -1,0 +1,153 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "8086 instructions and interrupts",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Programming the 8086",
+   "kicker": "MICROPROCESSORS & MICROCONTROLLERS",
+   "title": "8086 INSTRUCTIONS",
+   "subtitle": "Addressing modes, instruction set, interrupts",
+   "narration": "Chapter four: the eight zero eight six instruction set: addressing modes, data transfer, arithmetic, logic, string, branch and process control instructions, and the interrupt system."
+  },
+  {
+   "type": "numerical",
+   "chapter": "8086 addressing modes",
+   "narration": "Immediate: M O V A X, one two three four hex. Register: M O V A X, B X. Direct: M O V A X, square bracket five zero zero zero. Register indirect: M O V A X, bracket B X. Based: B X or B P plus displacement. Indexed: S I or D I plus displacement. Based indexed: B X plus S I. Based indexed with displacement: B X plus S I plus eight. Plus string, I O, relative and implied modes. The effective address, E A, is the offset; the segment is added to make the physical address.",
+   "title": "8086 ADDRESSING",
+   "given": [
+    "EA = offset"
+   ],
+   "lines": [
+    "immediate · register",
+    "direct: [5000h]",
+    "register indirect: [BX]",
+    "based: [BX+8] · indexed: [SI+8]",
+    "based-indexed: [BX+SI+8]",
+    "PA = segment × 16 + EA"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Data transfer and arithmetic",
+   "narration": "Data transfer: M O V, P U S H, P O P, X C H G, X L A T for table lookup, I N and O U T, L E A loads an effective address, L D S and L E S load pointers, L A H F and S A H F. Arithmetic: A D D, A D C, S U B, S B B, I N C, D E C, N E G, C M P, M U L unsigned, I M U L signed, D I V, I D I V, and adjust instructions D A A, D A S, A A A, A A S, A A M, A A D. M U L B L multiplies A L by B L into A X. M U L B X multiplies A X by B X into D X colon A X.",
+   "title": "TRANSFER & ARITHMETIC",
+   "given": [
+    "MUL / DIV"
+   ],
+   "lines": [
+    "MUL BL: AX = AL × BL",
+    "MUL BX: DX:AX = AX × BX",
+    "DIV BL: AL = AX / BL, AH = remainder",
+    "DIV BX: AX = DX:AX / BX, DX = rem",
+    "LEA, XLAT, IN/OUT, PUSH/POP"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Logic, shift and string instructions",
+   "narration": "Logic: A N D, O R, X O R, N O T, T E S T. Shifts: S H L and S A L multiply by two, S H R divides unsigned, S A R divides signed keeping the sign; rotates R O L, R O R, R C L, R C R. String instructions work on blocks of memory using S I and D I: M O V S B copies a byte from D S S I to E S D I and steps both; C M P S, S C A S, L O D S, S T O S. With a R E P prefix and a count in C X, they repeat: a whole block copy in one instruction.",
+   "title": "LOGIC & STRINGS",
+   "given": [
+    "REP + CX"
+   ],
+   "lines": [
+    "SHL: ×2 · SHR: ÷2 · SAR: signed ÷2",
+    "ROL, ROR, RCL, RCR",
+    "MOVSB: [ES:DI] ← [DS:SI], SI++, DI++",
+    "REP MOVSB: repeat CX times",
+    "DF = 0 forward, 1 backward"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Branch and process control",
+   "narration": "Branch: J M P near or far, conditional jumps like J E, J N E, J G, J L for signed, J A, J B for unsigned, J C X Z. L O O P decrements C X and jumps if not zero; L O O P E and L O O P N E add a zero flag test. C A L L and R E T, near or far. I N T n, I N T O, I R E T. Process control: S T C, C L C, C M C for carry, S T D, C L D, S T I, C L I, H L T, W A I T, L O C K, N O P, and E S C for the co processor.",
+   "title": "BRANCH & CONTROL",
+   "given": [
+    "key instructions"
+   ],
+   "lines": [
+    "JE/JNE, JG/JL (signed), JA/JB (unsigned)",
+    "LOOP: CX−−, jump if CX ≠ 0",
+    "CALL/RET near & far",
+    "INT n, IRET",
+    "STC/CLC/CMC, STD/CLD, STI/CLI, HLT"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8086 program examples",
+   "narration": "Sum of ten bytes. M O V C X, ten. M O V S I, offset ARRAY. X O R A X, A X. LOOP ONE: A D D A L, bracket S I. A D C A H, zero. I N C S I. L O O P LOOP ONE. Block copy of one hundred bytes: C L D, M O V C X, one hundred, L E A S I, SRC, L E A D I, DST, R E P M O V S B. Five instructions for a whole block copy: that's C I S C power.",
+   "title": "8086 PROGRAMS",
+   "given": [
+    "sum, block copy"
+   ],
+   "lines": [
+    "MOV CX,10 · MOV SI,OFFSET ARR",
+    "XOR AX,AX",
+    "L1: ADD AL,[SI] · ADC AH,0 · INC SI",
+    "LOOP L1 → AX = sum",
+    "CLD · MOV CX,100 · REP MOVSB"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8086 interrupts",
+   "narration": "The eight zero eight six has two hundred fifty six interrupt types. The interrupt vector table occupies the first one kilobyte of memory, zero zero zero zero zero to zero zero three F F hex: four bytes per type, the I P and C S of the service routine. Address of type n's vector: four times n. Type zero: divide error. Type one: single step. Type two: N M I. Type three: breakpoint. Type four: overflow, with I N T O. On an interrupt, the C P U pushes flags, C S and I P, clears I F and T F, and loads the new C S and I P; I R E T restores them.",
+   "title": "8086 INTERRUPTS",
+   "given": [
+    "vector table 00000h–003FFh"
+   ],
+   "lines": [
+    "256 types × 4 bytes = 1 KB",
+    "vector address = 4 × n",
+    "type 0 divide error · 1 single-step",
+    "type 2 NMI · 3 breakpoint · 4 overflow",
+    "push FLAGS, CS, IP → load new CS:IP",
+    "INT 21h → vector at 00084h"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8087 co-processor",
+   "narration": "The eight zero eight seven numeric data processor adds floating point maths to the eight zero eight six: eighty bit internal registers in a stack of eight, and instructions for add, multiply, divide, square root, trigonometry and logs, about one hundred times faster than software. It watches the bus in maximum mode and executes E S C instructions. Today, the floating point unit is built into every C P U.",
+   "title": "8087 NDP",
+   "given": [
+    "math co-processor"
+   ],
+   "lines": [
+    "80-bit registers, stack of 8",
+    "FP add, mul, div, sqrt, trig, log",
+    "works with 8086 in max mode",
+    "ESC instructions, WAIT/TEST' sync",
+    "now integrated as the FPU"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: 8086 programming",
+   "narration": "Questions. After M U L B X, where is the product? D X colon A X. Which instruction repeats a string operation C X times? R E P. Vector address for interrupt type twenty one hex? Eighty four hex. What does L O O P do? Decrements C X and jumps if not zero. Difference between S H R and S A R? S A R keeps the sign bit. What is the interrupt vector table size? One kilobyte.",
+   "title": "PLACEMENT: 8086 PROGRAMMING",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "MUL BX → DX:AX",
+    "REP + CX",
+    "INT 21h → 4 × 21h = 84h",
+    "LOOP: CX−−, jump if ≠ 0",
+    "SAR keeps sign · SHR fills 0",
+    "IVT = 1 KB"
+   ]
+  }
+ ]
+}

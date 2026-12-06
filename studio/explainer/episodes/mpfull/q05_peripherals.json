@@ -1,0 +1,168 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Peripherals and interfacing",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Peripherals and interfacing",
+   "kicker": "MICROPROCESSORS & MICROCONTROLLERS",
+   "title": "PERIPHERALS & INTERFACING",
+   "subtitle": "8255, 8253, 8259, 8257, 8279, 8251",
+   "narration": "Chapter five: connecting the processor to the world. Memory and I O interfacing, memory mapped and isolated I O, data transfer schemes, D M A, and the classic Intel peripheral chips."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Memory interfacing",
+   "narration": "To connect memory chips, use the low address lines directly on the chip, and decode the high lines to produce chip select. Example: connect an eight K by eight EPROM and an eight K by eight RAM to the eight zero eight five. Eight K needs thirteen lines, A zero to A twelve. Decode A thirteen to A fifteen with a three to eight decoder, seventy four L S one three eight: output zero selects the EPROM at zero zero zero zero to one F F F hex, output one selects the RAM at two zero zero zero to three F F F hex. Partial decoding saves gates but creates mirror addresses.",
+   "title": "MEMORY INTERFACING",
+   "given": [
+    "8K × 8 chips on 8085"
+   ],
+   "lines": [
+    "8K → 13 lines (A0–A12)",
+    "decode A13–A15 (74LS138)",
+    "Y0: ROM 0000h–1FFFh",
+    "Y1: RAM 2000h–3FFFh",
+    "partial decoding → foldback addresses"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Memory mapped vs I/O mapped",
+   "narration": "Two ways to address I O. Isolated, or I O mapped I O: separate I O address space, using I N and O U T instructions and the I O M bar signal; the eight zero eight five has two fifty six input and two fifty six output ports with eight bit addresses. Memory mapped I O: devices take memory addresses, so any memory instruction works on them, and there are many more, but they use up memory space. A R M uses only memory mapped I O.",
+   "title": "I/O MAPPING",
+   "given": [
+    "isolated vs memory-mapped"
+   ],
+   "lines": [
+    "isolated: IN/OUT, IO/M' = 1",
+    "8085: 256 in + 256 out ports",
+    "8086: 64K ports (DX)",
+    "memory-mapped: MOV/LDA work on I/O",
+    "uses memory space · ARM: only memory-mapped"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Data transfer schemes",
+   "narration": "How does the C P U exchange data with slow devices? Programmed I O: the program checks a status flag in a loop, polling, wasting C P U time. Interrupt driven I O: the device interrupts when ready, and the C P U does other work meanwhile. Direct memory access, D M A: a D M A controller takes over the bus and moves blocks directly between the device and memory, the C P U just waits on HOLD and H L D A. D M A is the fastest for large blocks, like disks.",
+   "title": "DATA TRANSFER",
+   "given": [
+    "polling, interrupt, DMA"
+   ],
+   "lines": [
+    "programmed (polling): simple, wastes CPU",
+    "interrupt-driven: efficient",
+    "DMA: device ↔ memory directly",
+    "HOLD → HLDA: CPU releases bus",
+    "modes: burst, cycle stealing"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8255 PPI",
+   "narration": "The eight two five five programmable peripheral interface gives twenty four I O lines: port A, port B, and port C split into two four bit halves. A control word register sets the modes. Mode zero: simple input or output. Mode one: strobed I O with handshake using port C lines. Mode two: bidirectional on port A. Bit set reset mode sets or clears single bits of port C. Control word: D seven equals one for I O mode. For all ports as outputs in mode zero: eight zero hex. Port A input, others output: nine zero hex.",
+   "title": "8255 PPI",
+   "given": [
+    "24 I/O lines"
+   ],
+   "lines": [
+    "ports A, B, C (CU + CL)",
+    "mode 0: simple I/O",
+    "mode 1: handshake · mode 2: bidirectional (A)",
+    "BSR: set/reset one PC bit",
+    "all outputs, mode 0: CW = 80h",
+    "PA input, rest output: CW = 90h"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8253/8254 timer",
+   "narration": "The eight two five three programmable interval timer has three independent sixteen bit down counters, each with a clock, a gate and an output, and six modes. Mode zero: interrupt on terminal count. Mode one: programmable one shot. Mode two: rate generator. Mode three: square wave generator. Modes four and five: software and hardware triggered strobes. To make a one kilohertz square wave from a two megahertz clock: count two thousand, in mode three. The eight two five four is the faster version with a read back command.",
+   "title": "8253/54 TIMER",
+   "given": [
+    "3 × 16-bit counters"
+   ],
+   "lines": [
+    "mode 0: interrupt on terminal count",
+    "mode 1: one-shot · mode 2: rate generator",
+    "mode 3: square wave",
+    "modes 4, 5: strobes",
+    "2 MHz → 1 kHz: count = 2000 (mode 3)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8259 PIC",
+   "narration": "The eight two five nine programmable interrupt controller handles eight interrupt inputs and gives the C P U one interrupt line plus the vector. Cascading one master with up to eight slaves gives sixty four interrupts. It's programmed with initialisation command words, I C W one to four, and operation command words, O C W one to three. Its registers: I R R, interrupt request register; I S R, in service register; and I M R, mask register. Priority modes: fully nested, rotating, and special mask.",
+   "title": "8259 PIC",
+   "given": [
+    "8 → 64 interrupts"
+   ],
+   "lines": [
+    "8 IR inputs, cascade to 64",
+    "IRR (requests), ISR (in service), IMR (mask)",
+    "ICW1–ICW4: initialise",
+    "OCW1–OCW3: operate (masks, EOI)",
+    "fully nested, rotating priority"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8257 DMA, 8279 keyboard, 8251 USART",
+   "narration": "The eight two five seven D M A controller has four channels, each with a sixteen bit address and a fourteen bit count, so up to sixteen K bytes per transfer. It asks the C P U for the bus with HOLD. The eight two seven nine keyboard and display controller scans a sixty four key matrix with debounce, and refreshes up to sixteen seven segment digits, freeing the C P U. The eight two five one U S A R T converts parallel data to serial for R S two three two links, in synchronous or asynchronous mode.",
+   "title": "8257 · 8279 · 8251",
+   "given": [
+    "more peripherals"
+   ],
+   "lines": [
+    "8257: 4-channel DMA, 16 KB per block",
+    "8279: keyboard scan + display refresh",
+    "8279: 64 keys, 16 digits, debounce",
+    "8251: USART, sync/async serial",
+    "RS-232: ±12 V levels (MAX232)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Serial vs parallel communication",
+   "narration": "Parallel sends all bits together on many wires: fast but bulky, short distances. Serial sends one bit at a time on one or two wires: cheaper and longer range, and modern serial links are faster than parallel ever was. Asynchronous serial, like U A R T, frames each byte with a start and stop bit. Synchronous serial, like S P I and I two C, shares a clock. S P I: four wires, full duplex, fast. I two C: two wires, addressed devices, open drain. U S B and P C I Express are high speed serial.",
+   "title": "SERIAL vs PARALLEL",
+   "given": [
+    "interfaces"
+   ],
+   "lines": [
+    "parallel: many wires, short",
+    "serial: 1–2 wires, long, cheap",
+    "UART: start + 8 data + stop",
+    "SPI: 4 wires, full-duplex",
+    "I²C: 2 wires (SDA, SCL), addresses"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: peripherals",
+   "narration": "Questions. I O lines in the eight two five five? Twenty four. Control word for all ports output, mode zero? Eight zero hex. Counters in the eight two five three? Three. Count for a one kilohertz square wave from a one megahertz clock? One thousand. Interrupts with one master and eight slave eight two five nines? Sixty four. Which transfer scheme is fastest for blocks? D M A. Wires in I two C? Two.",
+   "title": "PLACEMENT: PERIPHERALS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "8255: 24 I/O, CW 80h all out",
+    "8253: 3 counters, count = fin/fout",
+    "1 MHz → 1 kHz: 1000",
+    "8259 cascade: 8 × 8 = 64",
+    "fastest: DMA",
+    "I²C: 2 wires"
+   ]
+  }
+ ]
+}

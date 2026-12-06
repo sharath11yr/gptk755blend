@@ -1,0 +1,138 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "8085 architecture",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "The 8085",
+   "kicker": "MICROPROCESSORS & MICROCONTROLLERS",
+   "title": "8085 ARCHITECTURE & PINS",
+   "subtitle": "The classic 8-bit microprocessor",
+   "narration": "Chapter one: the eight zero eight five microprocessor. Its features, internal architecture, registers, flags and every pin."
+  },
+  {
+   "type": "numerical",
+   "chapter": "8085 features",
+   "narration": "The eight zero eight five: eight bit microprocessor, forty pin D I P, single plus five volt supply. Sixteen bit address bus: sixty four kilobytes of memory. Eight bit data bus, multiplexed with the lower eight address lines. Three megahertz clock, from a six megahertz crystal divided by two. Seventy four instructions, two hundred forty six opcodes. Five hardware interrupts. And a serial input and output line, S I D and S O D.",
+   "title": "8085 FEATURES",
+   "given": [
+    "memorize"
+   ],
+   "lines": [
+    "8-bit, 40-pin, +5 V",
+    "16-bit address → 64 KB",
+    "AD0–AD7 multiplexed (ALE)",
+    "3 MHz (6 MHz crystal ÷ 2)",
+    "74 instructions, 246 opcodes",
+    "5 interrupts, SID/SOD"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8085 registers",
+   "narration": "Registers. The accumulator, A: eight bits, holds one operand and the result of arithmetic and logic. Six general purpose registers, B, C, D, E, H and L, which pair up as B C, D E and H L for sixteen bit work; H L is used as a memory pointer, called M. The program counter, P C, sixteen bits: the next instruction's address. The stack pointer, S P, sixteen bits: the top of the stack. The flag register. And internal temporary registers W and Z, not available to the programmer.",
+   "title": "8085 REGISTERS",
+   "given": [
+    "A, B, C, D, E, H, L, SP, PC"
+   ],
+   "lines": [
+    "A: accumulator (8-bit)",
+    "B C, D E, H L: register pairs",
+    "HL = memory pointer (M)",
+    "PC, SP: 16-bit",
+    "W, Z: temporary (hidden)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8085 flags",
+   "narration": "The flag register has five flags. Sign, S: copies bit seven of the result; one means negative. Zero, Z: set if the result is zero. Auxiliary carry, A C: carry from bit three to bit four, used for B C D. Parity, P: set if the result has an even number of ones. Carry, C Y: carry or borrow out of bit seven. Example: A equals nine A hex plus seven nine hex: sum one one three hex: A equals one three, carry one. Nine A has low nibble A, plus nine: carry out of bit three, A C one. One three hex is zero zero zero one zero zero one one: three ones, odd, P zero. Not zero, positive: S zero, Z zero.",
+   "title": "8085 FLAGS",
+   "given": [
+    "9Ah + 79h"
+   ],
+   "lines": [
+    "S Z – AC – P – CY",
+    "= 113h → A = 13h, CY = 1",
+    "A + 9 > F → AC = 1",
+    "13h = 00010011 → three 1s → P = 0",
+    "S = 0, Z = 0"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8085 architecture",
+   "narration": "Inside the eight zero eight five: the A L U with the accumulator, a temporary register and the flags. The register array with B to L, S P and P C, and the incrementer and decrementer address latch. The instruction register and decoder feed the timing and control unit, which generates all the control signals. The interrupt control block handles the five interrupts. The serial I O control handles S I D and S O D. An address buffer drives A eight to A fifteen, and an address data buffer drives A D zero to A D seven.",
+   "title": "8085 ARCHITECTURE",
+   "given": [
+    "functional blocks"
+   ],
+   "lines": [
+    "ALU + accumulator + temp + flags",
+    "register array: B…L, SP, PC",
+    "instruction register + decoder",
+    "timing & control unit",
+    "interrupt control, serial I/O",
+    "address & address/data buffers"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8085 pins",
+   "narration": "The forty pins by group. Address and data: A eight to fifteen, high address; A D zero to seven, multiplexed low address and data. Control and status: A L E, address latch enable, high in the first clock to latch the low address; R D bar and W R bar; I O M bar, high for I O, low for memory; S zero and S one status. Interrupts: TRAP, R S T seven point five, six point five, five point five, I N T R, and I N T A bar. D M A: HOLD and H L D A. Reset: RESET IN bar and RESET OUT. Serial: S I D, S O D. Clock: X one, X two, CLK OUT. READY for slow devices. V C C, pin forty, and ground, pin twenty.",
+   "title": "8085 PINS",
+   "given": [
+    "40-pin DIP"
+   ],
+   "lines": [
+    "A8–A15, AD0–AD7 (ALE demultiplexes)",
+    "RD', WR', IO/M', S0, S1",
+    "TRAP, RST 7.5/6.5/5.5, INTR, INTA'",
+    "HOLD, HLDA (DMA)",
+    "RESET IN', RESET OUT, READY",
+    "X1, X2, CLK OUT, SID, SOD, VCC 40, GND 20"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Demultiplexing the bus",
+   "narration": "Because A D zero to seven carry the low address in the first clock and data afterwards, we must separate them. A L E goes high during T one; it enables an octal latch, the seven four L S three seven three, which captures A zero to seven. When A L E falls, the latch holds the address while the same pins carry data. Combine I O M bar with R D bar and W R bar to get four control signals: M E M R bar, M E M W bar, I O R bar and I O W bar.",
+   "title": "DEMULTIPLEXING",
+   "given": [
+    "ALE + 74LS373"
+   ],
+   "lines": [
+    "T1: AD0–7 = address, ALE = 1",
+    "latch (74LS373) holds A0–A7",
+    "T2, T3: AD0–7 = data",
+    "MEMR' = RD' + IO/M'",
+    "IOR', IOW', MEMW' similarly"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: 8085",
+   "narration": "Questions. Address space of the eight zero eight five? Sixty four kilobytes. Size of the stack pointer? Sixteen bits. Which pin separates address and data? A L E. Which flag is used for B C D arithmetic? Auxiliary carry. Highest priority interrupt? TRAP. Frequency of operation with a six megahertz crystal? Three megahertz. What is M? The memory location pointed to by H L.",
+   "title": "PLACEMENT: 8085",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "64 KB · SP 16-bit",
+    "ALE demultiplexes AD0–7",
+    "AC flag for BCD (DAA)",
+    "TRAP: highest priority",
+    "6 MHz crystal → 3 MHz",
+    "M = [HL]"
+   ]
+  }
+ ]
+}
