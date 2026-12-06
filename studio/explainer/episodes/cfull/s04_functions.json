@@ -1,0 +1,158 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Functions and storage",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Functions",
+   "kicker": "C PROGRAMMING · FULL COURSE",
+   "title": "FUNCTIONS & STORAGE CLASSES",
+   "subtitle": "Calls, the stack, recursion, scope",
+   "narration": "Chapter four: functions. Declaration and definition, how calls use the stack, call by value and by reference, recursion, scope, storage classes, linkage, variadic functions and callbacks."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Declaring and defining functions",
+   "narration": "A function prototype declares the name, return type and parameter types: int add of int comma int, semicolon. The definition gives the body. The call passes arguments, which are copied into the parameters. Without a prototype before the call, old compilers assume it returns int. A function returning nothing uses void. main can be int main of void or int main of int argc, char star argv brackets.",
+   "title": "FUNCTIONS",
+   "given": [
+    "prototype · definition · call"
+   ],
+   "lines": [
+    "int add(int, int);       // prototype",
+    "int add(int a, int b) { return a + b; }",
+    "s = add(2, 3);           // call",
+    "void f(void): no return, no args",
+    "int main(int argc, char *argv[])"
+   ]
+  },
+  {
+   "type": "cmem",
+   "mode": "calls",
+   "chapter": "The call stack",
+   "narration": "Each function call gets a stack frame. main starts: its frame holds a. main calls square of three: a new frame is pushed, holding the argument n and the return address back into main. square calls multiply: another frame on top. multiply returns: its frame is popped, and its locals are gone forever. Then square returns, and we're back in main. This is why you must never return a pointer to a local variable: once the function returns, that memory is reused. And why infinite recursion crashes with a stack overflow."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pass by value vs by reference",
+   "narration": "C always passes arguments by value: the function gets a copy. So swap of a, b, swapping inside, changes only the copies: a and b in main are unchanged. To change the caller's variables, pass their addresses: swap of ampersand a, ampersand b, with the function taking int pointers, and swapping star x and star y. Now the function reaches into main's stack frame through the pointers. Arrays are always passed as a pointer to their first element, so changes to elements are visible to the caller.",
+   "title": "PASS BY VALUE vs ADDRESS",
+   "given": [
+    "swap"
+   ],
+   "lines": [
+    "void swap(int x, int y) → no effect",
+    "void swap(int *x, int *y)",
+    "{ int t = *x; *x = *y; *y = t; }",
+    "swap(&a, &b) → works",
+    "arrays decay to pointers"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Recursion",
+   "narration": "A recursive function calls itself, with a base case that stops it. Factorial: if n is zero return one, else n times fact of n minus one. Fibonacci: fib of n equals fib of n minus one plus fib of n minus two: elegant but exponential, since it recomputes values; the iterative version is linear. Each call adds a stack frame, so deep recursion can overflow the stack. Tail recursion, where the recursive call is the last action, can be optimised into a loop.",
+   "title": "RECURSION",
+   "given": [
+    "base case + recursive case"
+   ],
+   "lines": [
+    "fact(n) = n × fact(n−1), fact(0) = 1",
+    "fact(5) = 120",
+    "fib(n) = fib(n−1) + fib(n−2): O(2ⁿ)",
+    "iterative fib: O(n)",
+    "no base case → stack overflow"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Storage classes",
+   "narration": "Storage classes decide where a variable lives and for how long. auto: the default for locals, on the stack, created and destroyed with each call. static inside a function: lives in data or b s s for the whole program, and keeps its value between calls, initialised only once. static outside a function: global, but visible only in that file. extern: declares a global defined in another file. register: a hint to keep it in a C P U register; you can't take its address.",
+   "title": "STORAGE CLASSES",
+   "given": [
+    "scope + lifetime"
+   ],
+   "lines": [
+    "auto: stack, per call (default)",
+    "static local: keeps value between calls",
+    "static global: file-only visibility",
+    "extern: defined in another file",
+    "register: hint, no & allowed"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Static output question",
+   "narration": "A classic. void f, with static int c equals zero inside, then c plus plus and print c. Call f three times: prints one, two, three, because c is created once and keeps its value. Without static, it would print one, one, one. Another: a recursive function fact of n returns n times fact of n minus one, with fact of zero equal to one. Fact of four pushes five frames: four, three, two, one, zero, then multiplies on the way back: twenty four.",
+   "title": "OUTPUT QUESTIONS",
+   "given": [
+    "static & recursion"
+   ],
+   "lines": [
+    "static int c = 0; c++; → 1 2 3",
+    "without static → 1 1 1",
+    "fact(4): frames 4,3,2,1,0",
+    "returns 1·1·2·3·4 = 24",
+    "depth too big → stack overflow"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Scope and linkage",
+   "narration": "Scope is where a name is visible. Block scope: declared inside braces, visible until the closing brace. File scope: declared outside all functions, visible from there to the end of the file. A local with the same name hides the global. Linkage decides if a name is shared across files: external linkage, the default for globals and functions, shared by all files; internal linkage, with static, only this file; no linkage for locals. extern int x declares a global defined elsewhere.",
+   "title": "SCOPE & LINKAGE",
+   "given": [
+    "visibility"
+   ],
+   "lines": [
+    "block scope: inside { }",
+    "file scope: outside functions",
+    "local hides global of same name",
+    "external linkage: globals (default)",
+    "static global → internal linkage",
+    "extern int x; → defined elsewhere"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Variadic functions and callbacks",
+   "narration": "A variadic function takes a variable number of arguments, like printf. Declare int sum of int count, dot dot dot. Inside, use stdarg dot h: va list, va start, va arg to get each argument with its type, and va end. A callback is a function passed as a pointer to another function, which calls it later: qsort takes a comparison function, so it can sort anything. The dunder func identifier gives the current function's name, handy for logging.",
+   "title": "VARIADIC & CALLBACKS",
+   "given": [
+    "printf-style"
+   ],
+   "lines": [
+    "int sum(int n, ...)",
+    "va_list ap; va_start(ap, n);",
+    "x = va_arg(ap, int); … va_end(ap);",
+    "callback: qsort(arr, n, size, cmp)",
+    "__func__ → current function name"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: functions",
+   "narration": "Questions. Default return type in old C? int. Can a function return an array? Not directly; return a pointer or wrap it in a struct. Output of a function with static int c incremented and printed, called three times? One two three. What happens with recursion that has no base case? Stack overflow. Does C support function overloading? No. How do you change a caller's variable? Pass its address.",
+   "title": "PLACEMENT: FUNCTIONS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "old C: implicit int",
+    "no array return (use pointer/struct)",
+    "static local → 1 2 3",
+    "no base case → stack overflow",
+    "no overloading in C",
+    "modify caller: pass &x"
+   ]
+  }
+ ]
+}

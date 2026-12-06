@@ -1,0 +1,135 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Files and preprocessor",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Files and the preprocessor",
+   "kicker": "C PROGRAMMING · FULL COURSE",
+   "title": "FILES · PREPROCESSOR · ERRORS",
+   "subtitle": "File I/O, macros, headers, errors, argv",
+   "narration": "Chapter ten: file handling, the preprocessor with macros and header files, error handling, command line arguments and useful library functions."
+  },
+  {
+   "type": "numerical",
+   "chapter": "File handling",
+   "narration": "Files are accessed through a FILE pointer. fopen of name, mode returns it, or NULL on failure. Modes: r read, w write, which creates or empties the file, a append, r plus read and write, and b for binary. Text I O: fprintf, fscanf, fgets, fputs, fgetc, fputc. Binary I O: fwrite and fread copy raw bytes, like whole structures. fclose flushes and closes. fseek moves the position, ftell tells it, rewind goes to the start. feof checks for end of file; getc returns E O F, minus one, at the end.",
+   "title": "FILE HANDLING",
+   "given": [
+    "FILE *fp"
+   ],
+   "lines": [
+    "fp = fopen(\"a.txt\", \"r\"); if (!fp) …",
+    "modes: r, w, a, r+, w+, a+, rb, wb",
+    "fprintf, fscanf, fgets, fputs, fgetc",
+    "fwrite(&s, sizeof s, 1, fp) · fread",
+    "fseek, ftell, rewind, feof, fclose"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Reading a file",
+   "narration": "Reading a file line by line: char line of one hundred; while fgets of line, one hundred, fp is not NULL, printf line. Counting characters: int c; while c equals fgetc of fp, not equal to E O F, count plus plus. Note c must be int, not char, so E O F, minus one, can be told apart from a real byte two fifty five. Copying a file: read characters from one and write to the other. Remove a file with remove, rename with rename.",
+   "title": "READING FILES",
+   "given": [
+    "common patterns"
+   ],
+   "lines": [
+    "while (fgets(line, 100, fp)) …",
+    "int c; while ((c = fgetc(fp)) != EOF)",
+    "c must be int (EOF = −1)",
+    "copy: fgetc → fputc",
+    "remove(\"a.txt\"), rename(a, b)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Preprocessor and macros",
+   "narration": "The preprocessor runs before compilation and handles lines starting with hash. hash include pastes a header: angle brackets for system headers, quotes for your own. hash define creates macros: object like, hash define PI three point one four; function like, hash define SQ of x, open bracket open bracket x close bracket times open bracket x close bracket close bracket. Macros are text replacement with no type checking: always bracket arguments. SQ of i plus plus would increment twice: avoid side effects. Operators: hash makes a string, double hash pastes tokens.",
+   "title": "MACROS",
+   "given": [
+    "text replacement"
+   ],
+   "lines": [
+    "#define PI 3.14",
+    "#define SQ(x) ((x)*(x))",
+    "#define SQ(x) x*x → SQ(2+3) = 11 ✗",
+    "SQ(i++) → i incremented twice",
+    "# stringize · ## token-paste"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Conditional compilation and headers",
+   "narration": "Conditional compilation: hash if, hash ifdef, hash ifndef, hash else, hash elif, hash endif include or skip code: for debugging or for different platforms. Header guards stop a header from being included twice: hash ifndef MY H, hash define MY H, the contents, hash endif; or hash pragma once. Headers hold declarations, prototypes, macros and types; source files hold definitions. Predefined macros: underscore underscore FILE, LINE, DATE, TIME. hash pragma gives compiler specific instructions.",
+   "title": "CONDITIONAL & HEADERS",
+   "given": [
+    "#ifdef"
+   ],
+   "lines": [
+    "#ifdef DEBUG … #endif",
+    "guards: #ifndef X_H / #define X_H / #endif",
+    "#pragma once",
+    "headers: declarations · .c: definitions",
+    "__FILE__, __LINE__, __DATE__"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Error handling and command line",
+   "narration": "C has no exceptions. Functions signal errors by return values, like NULL or minus one, and set errno; perror prints a message and strerror of errno gives the text. exit of status ends the program: EXIT SUCCESS or EXIT FAILURE. Divide by zero with integers is undefined behaviour, usually a crash: check the divisor first. goto cleanup is a common pattern to free resources on errors. Command line arguments: int main of int argc, char star argv brackets: argc counts them including the program name, argv zero.",
+   "title": "ERRORS & ARGUMENTS",
+   "given": [
+    "no exceptions in C"
+   ],
+   "lines": [
+    "return codes, errno, perror(), strerror()",
+    "exit(EXIT_FAILURE)",
+    "check divisor before /",
+    "goto cleanup pattern",
+    "./a.out x y → argc = 3, argv[0] = \"./a.out\""
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Useful library functions",
+   "narration": "Handy libraries. math dot h: sqrt, pow, fabs, ceil, floor, sin, cos: link with minus l m. stdlib dot h: atoi and strtol convert strings to numbers, abs, qsort, bsearch, rand and srand: seed with srand of time of NULL, and rand percent n gives zero to n minus one. ctype dot h: isdigit, isalpha, toupper. time dot h: time, clock for measuring run time. signal dot h handles signals like control C.",
+   "title": "STANDARD LIBRARY",
+   "given": [
+    "useful headers"
+   ],
+   "lines": [
+    "<math.h>: sqrt, pow, ceil, floor (-lm)",
+    "<stdlib.h>: atoi, strtol, qsort, rand",
+    "srand(time(NULL)); rand() % n",
+    "<ctype.h>: isdigit, toupper",
+    "<time.h>: time(), clock()"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: files and preprocessor",
+   "narration": "Questions. Mode that creates a file or empties it? w. What does fopen return on failure? NULL. Why is the result of fgetc stored in an int? To distinguish E O F. Output of hash define MUL of a, b a times b, with MUL of two plus one, three plus one? Two plus one times three plus one: six. When does the preprocessor run? Before compilation. argc for dot slash a dot out hello? Two.",
+   "title": "PLACEMENT: FILES & MACROS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "\"w\": create/truncate",
+    "fopen fails → NULL",
+    "fgetc → int (EOF)",
+    "MUL(2+1, 3+1) = 2+1*3+1 = 6",
+    "preprocessor: before compile",
+    "./a.out hello → argc = 2"
+   ]
+  }
+ ]
+}

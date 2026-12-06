@@ -1,0 +1,136 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Data types",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Data types",
+   "kicker": "C PROGRAMMING · FULL COURSE",
+   "title": "DATA TYPES & CONVERSIONS",
+   "subtitle": "Sizes, ranges, promotion, casting",
+   "narration": "Chapter one: data types. Every type, its size and range, signed and unsigned, how C converts between types, and the tricky output questions that come from it."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Data types and sizes",
+   "narration": "Every variable is just bytes in memory, and its type says how many and how to read them. On a typical sixty four bit system: char is one byte, short two, int four, long eight, float four, double eight, and any pointer eight. A signed char holds minus one twenty eight to one twenty seven; unsigned, zero to two fifty five. An int holds about minus two point one billion to plus two point one billion. Use sizeof to check: sizes depend on the platform.",
+   "title": "DATA TYPES (64-bit)",
+   "given": [
+    "sizeof(...)"
+   ],
+   "lines": [
+    "char 1 · short 2 · int 4 · long 8",
+    "float 4 · double 8 · pointer 8",
+    "signed char: −128 … 127",
+    "unsigned char: 0 … 255",
+    "int: −2³¹ … 2³¹ − 1"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Signed and unsigned ranges",
+   "narration": "Signed integers use two's complement: an n bit type holds minus two to the n minus one, to two to the n minus one, minus one. Unsigned uses all bits for magnitude: zero to two to the n minus one. Eight bits: minus one twenty eight to one twenty seven, or zero to two fifty five. Sixteen bits: minus thirty two seven sixty eight to thirty two seven sixty seven, or zero to sixty five five thirty five. Thirty two bits: about plus minus two point one billion, or zero to four point two nine billion. limits dot h gives INT MAX, INT MIN and friends.",
+   "title": "RANGES",
+   "given": [
+    "n bits"
+   ],
+   "lines": [
+    "signed: −2ⁿ⁻¹ … 2ⁿ⁻¹ − 1",
+    "unsigned: 0 … 2ⁿ − 1",
+    "char: −128…127 · unsigned: 0…255",
+    "short: −32768…32767",
+    "int: ±2.1 × 10⁹ · unsigned: 0…4.29 × 10⁹",
+    "<limits.h>: INT_MAX, CHAR_BIT"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "float and double",
+   "narration": "float is thirty two bit I E E E seven fifty four: about seven significant digits. double is sixty four bit: about fifteen to sixteen digits. Floating point can't store most decimals exactly: zero point one plus zero point two is not exactly zero point three. So never compare floats with double equals; check if the difference is tiny. float f equals zero point one; if f equals equals zero point one, it's false! Because zero point one is a double, and the float version is slightly different.",
+   "title": "FLOATING POINT",
+   "given": [
+    "precision traps"
+   ],
+   "lines": [
+    "float: 4 B, ~7 digits",
+    "double: 8 B, ~15–16 digits",
+    "0.1 + 0.2 != 0.3 exactly",
+    "float f = 0.1; f == 0.1 → false",
+    "compare: fabs(a − b) < 1e-9"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Overflow and type conversion",
+   "narration": "What happens when a number doesn't fit? unsigned char c equals two fifty five; c plus plus: c becomes zero, it wraps around. For signed types, overflow is undefined behaviour. Integer division drops the fraction: seven divided by two is three, and seven percent two is one. If one operand is a float, it's a float division: seven point zero over two is three point five. Mixing signed and unsigned is dangerous: minus one compared with an unsigned one is treated as a huge number, so minus one greater than one u is true!",
+   "title": "CONVERSIONS",
+   "given": [
+    "tricky outputs"
+   ],
+   "lines": [
+    "unsigned char c = 255; c++ → 0",
+    "7 / 2 = 3 · 7 % 2 = 1 · 7.0 / 2 = 3.5",
+    "(int)3.9 = 3 (truncates)",
+    "-1 > 1u → TRUE (converted to unsigned)",
+    "char c = 'A' + 2 → 'C' (65 + 2)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Integer promotion and casting",
+   "narration": "In expressions, char and short are first promoted to int: char a equals one hundred, b equals one hundred; int c equals a plus b gives two hundred, no overflow, because the addition happens in int. Usual arithmetic conversions: if types differ, the smaller converts to the larger: int with double becomes double. Explicit casting: int sum equals seven, count equals two; float avg equals sum over count gives three point zero; float of sum over count gives three point five. Cast before dividing.",
+   "title": "PROMOTION & CASTING",
+   "given": [
+    "implicit vs explicit"
+   ],
+   "lines": [
+    "char/short → int in expressions",
+    "int + double → double",
+    "7 / 2 → 3 · (float)7 / 2 → 3.5",
+    "(int)3.99 → 3 (truncates)",
+    "char c = 300 → 44 (300 − 256)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Booleans and character arithmetic",
+   "narration": "C has no true boolean in C eighty nine: zero is false, anything else is true. C ninety nine adds underscore Bool, and stdbool dot h gives bool, true and false. Characters are small integers: 'A' is sixty five, 'a' is ninety seven, '0' is forty eight. So 'a' minus 'A' is thirty two, a character digit minus '0' gives its number: '7' minus '0' is seven. To uppercase: c minus thirty two, or toupper.",
+   "title": "BOOL & CHAR",
+   "given": [
+    "characters are numbers"
+   ],
+   "lines": [
+    "0 = false, non-zero = true",
+    "<stdbool.h>: bool, true, false",
+    "'A' = 65, 'a' = 97, '0' = 48",
+    "'7' − '0' = 7",
+    "'a' − 32 = 'A' · toupper()"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: types",
+   "narration": "Questions. sizeof int on a typical sixty four bit system? Four. sizeof long on sixty four bit Linux? Eight; on Windows, four. unsigned int x equals minus one: value? Four billion two ninety four million nine sixty seven thousand two ninety five. char c equals two fifty five, printed as percent d with signed char? Minus one. Seven slash two times two point zero? Six point zero. Is zero point one plus zero point two equal to zero point three? No.",
+   "title": "PLACEMENT: TYPES",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "sizeof(int) = 4",
+    "long: 8 (Linux 64) / 4 (Windows)",
+    "unsigned x = −1 → 4294967295",
+    "signed char 255 → −1",
+    "7/2 * 2.0 = 6.0",
+    "0.1 + 0.2 ≠ 0.3"
+   ]
+  }
+ ]
+}

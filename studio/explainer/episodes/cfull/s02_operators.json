@@ -1,0 +1,151 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Operators",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Operators",
+   "kicker": "C PROGRAMMING · FULL COURSE",
+   "title": "OPERATORS",
+   "subtitle": "Every operator and its traps",
+   "narration": "Chapter two: operators. Arithmetic, relational, logical, bitwise, assignment, increment and decrement, ternary, sizeof, comma, and precedence, with the output questions interviewers love."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Arithmetic and relational operators",
+   "narration": "Arithmetic: plus, minus, star, slash and percent. Integer division truncates toward zero: seven over two is three, minus seven over two is minus three. Modulus takes the sign of the dividend: minus seven percent two is minus one, seven percent minus two is one. Percent only works on integers; use fmod for floats. Relational operators: less than, greater than, less or equal, greater or equal, double equals, not equals: they give one for true, zero for false. So printf of five greater than three prints one.",
+   "title": "ARITHMETIC & RELATIONAL",
+   "given": [
+    "integer rules"
+   ],
+   "lines": [
+    "7 / 2 = 3 · −7 / 2 = −3",
+    "−7 % 2 = −1 · 7 % −2 = 1",
+    "% only for integers (fmod for float)",
+    "5 > 3 → 1 · 5 == 3 → 0",
+    "a = b (assign) vs a == b (compare)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Logical operators and short-circuit",
+   "narration": "Logical AND, double ampersand; OR, double pipe; NOT, exclamation. They treat any non zero as true and give one or zero. Short circuit: in a and and b, if a is false, b is never evaluated; in a or or b, if a is true, b is skipped. Output question: int i equals zero, j equals five; if i and and j plus plus; j stays five, because the plus plus never runs. Not of five is zero; not of zero is one; not not five is one.",
+   "title": "LOGICAL",
+   "given": [
+    "short-circuit"
+   ],
+   "lines": [
+    "&& || ! → result 0 or 1",
+    "a && b: b skipped if a false",
+    "a || b: b skipped if a true",
+    "i = 0; i && j++ → j unchanged",
+    "!5 = 0 · !0 = 1 · !!5 = 1"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Bitwise operators",
+   "narration": "Bitwise operators work on each bit: AND ampersand, OR pipe, X O R caret, NOT tilde, left shift and right shift. Twelve is one one zero zero, ten is one zero one zero. Twelve AND ten: one zero zero zero, eight. OR: one one one zero, fourteen. X O R: zero one one zero, six. Tilde twelve on a signed int: minus thirteen, since tilde x equals minus x minus one. Twelve shifted left by two: forty eight, times four. Twelve shifted right by two: three. Right shifting a negative number is implementation defined.",
+   "title": "BITWISE",
+   "given": [
+    "12 = 1100, 10 = 1010"
+   ],
+   "lines": [
+    "12 & 10 = 8",
+    "12 | 10 = 14",
+    "12 ^ 10 = 6",
+    "~12 = −13 (~x = −x − 1)",
+    "12 << 2 = 48 · 12 >> 2 = 3"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Bit manipulation",
+   "narration": "Bit tricks, very common in embedded interviews. Set bit n: x OR equals one shifted left by n. Clear bit n: x AND equals NOT of one shifted left by n. Toggle: X O R. Check: x AND one shift n, non zero means set. Is x a power of two? x AND x minus one equals zero. Count set bits: repeat x AND equals x minus one, counting steps. Swap without a temp: a X O R equals b, b X O R equals a, a X O R equals b.",
+   "title": "BIT TRICKS",
+   "given": [
+    "x = 10 (1010)"
+   ],
+   "lines": [
+    "set bit 0: x | 1 → 11 (1011)",
+    "clear bit 1: x & ~(1<<1) → 8",
+    "toggle bit 3: x ^ 8 → 2",
+    "power of 2: (x & (x−1)) == 0",
+    "count 1s: x &= x−1 until 0 → 2"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Assignment, increment and decrement",
+   "narration": "Compound assignment: x plus equals three means x equals x plus three; similarly minus equals, star equals, slash equals, percent equals, and the bitwise versions. Increment: prefix plus plus x increments then gives the new value; postfix x plus plus gives the old value then increments. int a equals five; int b equals a plus plus plus plus plus a? Undefined: a is modified twice without a sequence point. Never write that in real code, but know why it's undefined.",
+   "title": "ASSIGNMENT & ++/--",
+   "given": [
+    "a = 5"
+   ],
+   "lines": [
+    "x += 3 → x = x + 3",
+    "b = a++ → b = 5, a = 6",
+    "b = ++a → b = 6, a = 6",
+    "a++ + ++a → undefined behaviour",
+    "i = i++ → undefined"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Ternary, sizeof and comma",
+   "narration": "Ternary: condition question mark value one colon value two: max equals a greater than b ? a : b. sizeof is a compile time operator giving bytes: sizeof of int is four; sizeof of x plus plus doesn't even increment x, because the expression isn't evaluated. The comma operator evaluates left to right and gives the last value: x equals, one comma two comma three, sets x to three. But x equals one comma two, without brackets, sets x to one, since equals binds tighter than comma.",
+   "title": "TERNARY · sizeof · COMMA",
+   "given": [
+    "tricky outputs"
+   ],
+   "lines": [
+    "max = (a > b) ? a : b",
+    "sizeof(x++) → x NOT incremented",
+    "x = (1, 2, 3) → 3",
+    "x = 1, 2; → x = 1",
+    "sizeof('A') = 4 in C, 1 in C++"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Precedence and associativity",
+   "narration": "Precedence from high to low, roughly: postfix, then unary, plus plus, minus minus, not, tilde, star, ampersand, sizeof, casts; then multiply, divide, modulus; add, subtract; shifts; relational; equality; bitwise AND, X O R, OR; logical AND, OR; ternary; assignment; comma. Most are left to right; unary, ternary and assignment are right to left. Classic: a plus b times c multiplies first. x ampersand one double equals zero is x AND, one equals equals zero: because equality binds tighter than bitwise AND. Use brackets.",
+   "title": "PRECEDENCE",
+   "given": [
+    "when in doubt, bracket"
+   ],
+   "lines": [
+    "postfix > unary > * / % > + − > << >>",
+    "> relational > == != > & > ^ > |",
+    "> && > || > ?: > = > ,",
+    "x & 1 == 0 → x & (1 == 0) ✗",
+    "a = b = c → right-to-left"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: operators",
+   "narration": "Questions. Output of five plus two times three? Eleven. Minus nine percent four? Minus one. int x equals ten; x equals x plus plus; value? Undefined. Five X O R three? Six. Two shifted left by three? Sixteen. int i equals three; sizeof of i plus plus; then i? Three. One comma two comma three in brackets? Three.",
+   "title": "PLACEMENT: OPERATORS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "5 + 2*3 = 11",
+    "−9 % 4 = −1",
+    "x = x++ → undefined",
+    "5 ^ 3 = 6 · 2 << 3 = 16",
+    "sizeof(i++) → i unchanged",
+    "(1, 2, 3) = 3"
+   ]
+  }
+ ]
+}

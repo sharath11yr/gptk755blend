@@ -1,0 +1,134 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Advanced pointers",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Advanced pointers",
+   "kicker": "C PROGRAMMING · FULL COURSE",
+   "title": "ADVANCED POINTERS",
+   "subtitle": "Pointer to array, array of pointers, function pointers",
+   "narration": "Chapter seven: advanced pointers. Pointers to arrays, arrays of pointers, pointers to pointers, pointers and two D arrays, function pointers, and near, far, huge and restrict."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Array of pointers vs pointer to array",
+   "narration": "Two declarations that look alike. int star p of three: an array of three pointers to int: brackets bind tighter than star. int, open bracket star p close bracket, of three: one pointer to an array of three ints. If p points to such an array, p plus one jumps twelve bytes, a whole array. Rule: read from the name outwards, brackets and function brackets first, then star, respecting parentheses.",
+   "title": "ARRAY vs POINTER",
+   "given": [
+    "read from the name outward"
+   ],
+   "lines": [
+    "int *p[3]: array of 3 pointers",
+    "int (*p)[3]: pointer to array of 3 ints",
+    "(*p)[3]: p + 1 → +12 bytes",
+    "int *f(): function returning int*",
+    "int (*f)(): pointer to function"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pointers and 2D arrays",
+   "narration": "For int m of three, four: m is a pointer to its first row, of type pointer to array of four ints. m plus one points to row one, sixteen bytes later. star of m plus one is row one itself, which decays to a pointer to its first int. star of star of m plus one, plus two is m of one, two. So m of i, j equals star of star of m plus i, plus j. A double pointer int star star is not the same as a two D array.",
+   "title": "POINTERS & 2D ARRAYS",
+   "given": [
+    "int m[3][4]"
+   ],
+   "lines": [
+    "m + 1 → next row (+16 bytes)",
+    "*(m + 1) → row 1 → &m[1][0]",
+    "m[i][j] = *(*(m + i) + j)",
+    "int ** ≠ int [][4]",
+    "pass as int (*m)[4]"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pointer to pointer",
+   "narration": "A pointer to pointer holds the address of another pointer: int x equals five; int star p equals ampersand x; int star star pp equals ampersand p. Then star pp is p, and star star pp is five. Uses: changing a pointer inside a function, like allocating memory for the caller's pointer: void alloc of int star star p, star p equals malloc. Command line arguments are char star star argv. A chain of pointers can go deeper, but two levels is common.",
+   "title": "POINTER TO POINTER",
+   "given": [
+    "int **pp = &p;"
+   ],
+   "lines": [
+    "*pp = p · **pp = x = 5",
+    "modify caller's pointer: f(&p)",
+    "void alloc(int **p) { *p = malloc(…); }",
+    "char **argv: array of strings",
+    "dynamic 2D arrays: int **"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Function pointers and const",
+   "narration": "A function also lives at an address in the text segment, so you can point to it. int star f p, in brackets, of int, int, equals add: then f p of two, three calls add. Used for callbacks, like qsort's comparison function. And const with pointers: const int star p: the value is read only, the pointer can move. int star const p: the pointer is fixed, the value can change. Read it right to left.",
+   "title": "FUNCTION PTRS & CONST",
+   "given": [
+    "read right to left"
+   ],
+   "lines": [
+    "int (*fp)(int,int) = add;",
+    "fp(2, 3) → 5 (qsort callbacks)",
+    "const int *p: value fixed, p moves",
+    "int *const p: p fixed, value changes",
+    "const int *const p: both fixed"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Array of function pointers",
+   "narration": "An array of function pointers makes a menu or a calculator: int, open bracket star ops brackets close bracket, of int comma int, equals add, sub, mul, div. Then ops of choice, of a comma b, calls the chosen one without a switch. It's how state machines, interrupt vector tables and plugin systems work. A function can also return a function pointer, and typedef makes the syntax readable: typedef int, open bracket star Op close bracket, of int, int.",
+   "title": "FUNCTION POINTER TABLES",
+   "given": [
+    "dispatch without switch"
+   ],
+   "lines": [
+    "int (*ops[])(int,int) = {add, sub, mul};",
+    "r = ops[k](a, b);",
+    "typedef int (*Op)(int, int);",
+    "state machines, ISR vector tables",
+    "qsort(…, cmp) callback"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "near, far, huge and restrict",
+   "narration": "Old sixteen bit D O S compilers had near pointers, sixteen bit offsets within one segment; far pointers, segment and offset, thirty two bits; and huge pointers, normalised far pointers that can cross segments. They're obsolete on modern flat memory systems but still asked. restrict, from C ninety nine, promises the compiler that a pointer is the only way to access that memory, so it can optimise more aggressively.",
+   "title": "NEAR/FAR/HUGE, restrict",
+   "given": [
+    "legacy + optimisation"
+   ],
+   "lines": [
+    "near: 16-bit offset (same segment)",
+    "far: segment:offset, 32-bit",
+    "huge: normalised far pointer",
+    "obsolete on flat 32/64-bit memory",
+    "restrict: no aliasing → faster code"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: advanced pointers",
+   "narration": "Questions. What is int star p of five? An array of five int pointers. int, star p in brackets, of five? A pointer to an array of five ints. For int m of three, four, what's star of star of m plus two, plus one? m of two, one. Declare a pointer to a function taking a char and returning int: int, open bracket star f close bracket, of char. What's argv? A pointer to an array of char pointers.",
+   "title": "PLACEMENT: ADV. POINTERS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "int *p[5]: array of pointers",
+    "int (*p)[5]: pointer to array",
+    "*(*(m+2)+1) = m[2][1]",
+    "int (*f)(char);",
+    "char **argv / char *argv[]"
+   ]
+  }
+ ]
+}

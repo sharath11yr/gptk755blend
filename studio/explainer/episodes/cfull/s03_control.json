@@ -1,0 +1,118 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Control flow",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Control flow",
+   "kicker": "C PROGRAMMING · FULL COURSE",
+   "title": "DECISIONS & LOOPS",
+   "subtitle": "if, switch, for, while, do-while, jumps",
+   "narration": "Chapter three: control flow. if and else ladders, nested if, switch with fall through, all three loops, nested and infinite loops, break, continue and goto, with output questions."
+  },
+  {
+   "type": "numerical",
+   "chapter": "if, else if, nested if",
+   "narration": "if runs a block when its condition is non zero. else runs otherwise. An else if ladder checks conditions in order, and the first true one wins: marks ninety and above, A; eighty and above, B; else C. Nested if puts an if inside another. Dangling else: an else belongs to the nearest unmatched if, regardless of indentation. Common bug: if x equals five, with a single equals, assigns five and is always true.",
+   "title": "IF / ELSE",
+   "given": [
+    "decisions"
+   ],
+   "lines": [
+    "if (m >= 90) A; else if (m >= 80) B; else C;",
+    "first true branch wins",
+    "dangling else → nearest if",
+    "if (x = 5) → always true (assignment)",
+    "if (x == 5) → comparison"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "switch",
+   "narration": "switch jumps to the case matching an integer or character expression. Without a break, execution falls through into the next case: switch on two with cases one, two and three, each printing, and no breaks: prints two and three. default runs when nothing matches, and can be anywhere. Case labels must be constant integers, not variables or floats or strings. G C C allows ranges like case one dot dot dot five. Nested switch is allowed.",
+   "title": "SWITCH",
+   "given": [
+    "fall-through"
+   ],
+   "lines": [
+    "case labels: integer constants only",
+    "no break → falls through",
+    "switch(2): case 1,2,3 no breaks → \"23\"",
+    "default: no match",
+    "GCC: case 1 ... 5:"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "for, while, do-while",
+   "narration": "for, initialise, condition, update: for a known count. while, condition: checks before each pass, may run zero times. do, block, while, condition: checks after, so runs at least once. All three can do any loop. Output: for i equals zero, i less than five, i plus plus, semicolon, then printf i: the semicolon makes the loop empty, and prints five once. A for with empty brackets, for semicolon semicolon, is infinite, as is while one.",
+   "title": "LOOPS",
+   "given": [
+    "three forms"
+   ],
+   "lines": [
+    "for (i = 0; i < n; i++) — count known",
+    "while (cond) — may run 0 times",
+    "do { } while (cond); — at least once",
+    "for(i=0;i<5;i++); printf(\"%d\",i) → 5",
+    "for(;;) · while(1) → infinite"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Nested loops and patterns",
+   "narration": "A loop inside a loop: the inner loop runs fully for each pass of the outer one. To print a right triangle of stars with n rows: for i from one to n, for j from one to i, print star, then a newline. Total stars: n times n plus one over two. Two nested loops each of n run n squared times: that's O n squared. Pattern questions are common in coding rounds: practise triangles, pyramids and number patterns.",
+   "title": "NESTED LOOPS",
+   "given": [
+    "star triangle"
+   ],
+   "lines": [
+    "for (i = 1; i <= n; i++) {",
+    "  for (j = 1; j <= i; j++) printf(\"*\");",
+    "  printf(\"\\n\"); }",
+    "stars = n(n+1)/2",
+    "nested n × n → O(n²)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "break, continue, goto",
+   "narration": "break exits the innermost loop or switch immediately. continue skips the rest of this pass and goes to the next iteration: in a for loop, the update still runs. goto jumps to a label in the same function: avoid it, except to break out of deeply nested loops or for cleanup on errors. Output: for i from one to five, if i equals three continue, print i: prints one two four five. With break instead: one two.",
+   "title": "JUMPS",
+   "given": [
+    "break vs continue"
+   ],
+   "lines": [
+    "break: exit loop/switch",
+    "continue: next iteration",
+    "i = 1..5, skip 3 → 1 2 4 5",
+    "i = 1..5, break at 3 → 1 2",
+    "goto label; — cleanup, nested exits"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: control flow",
+   "narration": "Questions. Minimum runs of a do while? One. Of a while? Zero. int i equals zero; while i less than three, i plus plus; printf i? Three. switch on the character 'b' with cases 'a', 'b' printing each, no breaks? Prints b only? No: from case 'b' down: b, and any later cases. Can a switch case be a float? No. Output of for i equals zero, i less than three, i plus plus, printf i, with i declared outside? Zero one two.",
+   "title": "PLACEMENT: CONTROL",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "do-while ≥ 1 run · while ≥ 0",
+    "while(i<3) i++; → i = 3",
+    "no break → falls through to the end",
+    "case labels: no float/strings",
+    "for(;;) infinite"
+   ]
+  }
+ ]
+}

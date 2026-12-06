@@ -1,0 +1,115 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Dynamic memory",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Dynamic memory",
+   "kicker": "C PROGRAMMING · FULL COURSE",
+   "title": "MEMORY LAYOUT & DYNAMIC MEMORY",
+   "subtitle": "Segments, malloc, leaks, linked lists",
+   "narration": "Chapter nine: memory management. The memory layout of a running program, dynamic allocation with malloc, calloc, realloc and free, memory leaks, dynamic arrays and linked lists."
+  },
+  {
+   "type": "cmem",
+   "mode": "layout",
+   "chapter": "Memory layout",
+   "narration": "When your program runs, it gets memory divided into segments. At the bottom, text: your compiled machine code, read only. Then rodata: string literals and constants. Then data: global and static variables that have an initial value, like int g equals five. Then b s s: globals and statics with no value, automatically zeroed. Then the heap, which grows upward as you call malloc. At the top, the stack, which grows downward, holding local variables and function calls. In this code: x is on the stack, p itself is on the stack, but what p points to is on the heap."
+  },
+  {
+   "type": "cmem",
+   "mode": "heap",
+   "chapter": "malloc and free",
+   "narration": "The heap is memory you ask for while the program runs. malloc of sixteen gives you a block of sixteen bytes and returns its address. Another malloc of thirty two, block B. Now free A: that space becomes a hole. Ask for eight bytes: the allocator reuses part of the hole. Heap memory stays until you free it. If you lose the pointer without freeing, that's a memory leak. If you use it after freeing, a dangling pointer. calloc gives zero filled memory, and realloc resizes a block, possibly moving it."
+  },
+  {
+   "type": "numerical",
+   "chapter": "malloc, calloc, realloc, free",
+   "narration": "malloc of n returns a pointer to n uninitialised bytes, or NULL if it fails: always check. calloc of count, size allocates count times size bytes and zeroes them. realloc of p, new size resizes a block, possibly moving it and copying the contents; if it fails it returns NULL and the old block is still valid, so don't write p equals realloc of p directly. free of p releases it; free of NULL does nothing; freeing twice is undefined. Allocate an int array of n: int star a equals malloc of n times sizeof int.",
+   "title": "ALLOCATION FUNCTIONS",
+   "given": [
+    "<stdlib.h>"
+   ],
+   "lines": [
+    "malloc(n): uninitialised, may be NULL",
+    "calloc(n, size): zero-filled",
+    "realloc(p, size): may move",
+    "free(p); p = NULL;",
+    "double free → undefined behaviour"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Memory leaks and tools",
+   "narration": "A memory leak happens when allocated memory is never freed and the pointer is lost: in a loop or a long running server, memory use keeps growing until the program crashes. Common causes: overwriting the only pointer, returning early without freeing, forgetting to free each node of a list. Tools like Valgrind and AddressSanitizer find leaks, use after free, double free and buffer overflows. Rule: every malloc has exactly one matching free.",
+   "title": "MEMORY LEAKS",
+   "given": [
+    "find them"
+   ],
+   "lines": [
+    "p = malloc(…); p = malloc(…); → leak",
+    "early return without free",
+    "free list: free every node",
+    "valgrind ./a.out · -fsanitize=address",
+    "one malloc ↔ one free"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Dynamic arrays and linked lists",
+   "narration": "A dynamic array grows with realloc: start with capacity four, and when full, double it. Doubling keeps the average cost of appending constant. A linked list stores each element in a node on the heap with a pointer to the next: insertion at the head is O one, but finding the i th element is O n. To insert at the head: create a node with malloc, set its next to head, then head to it. To free a list, walk it, saving next before freeing each node.",
+   "title": "DYNAMIC STRUCTURES",
+   "given": [
+    "heap-based"
+   ],
+   "lines": [
+    "grow: if (n == cap) cap *= 2, realloc",
+    "append: amortised O(1)",
+    "node = malloc; node->next = head; head = node",
+    "list access: O(n) · insert at head: O(1)",
+    "free: save next, then free(node)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Structs, unions, enums, typedef",
+   "narration": "Quick facts. A struct pointer uses the arrow: p arrow x is the same as star p dot x. A union of int i and char c of four occupies four bytes; writing i and reading c shows the bytes of i, another endianness test. enum gives names to integers starting from zero. typedef creates an alias: typedef struct node Node. A linked list node holds data and a pointer to the next node, all allocated on the heap.",
+   "title": "STRUCT · UNION · ENUM",
+   "given": [
+    "struct node { int d; struct node *next; }"
+   ],
+   "lines": [
+    "p->x is (*p).x",
+    "union: size = largest member",
+    "enum {RED, GREEN, BLUE} → 0, 1, 2",
+    "typedef struct node Node;",
+    "linked list: nodes on the heap"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: memory",
+   "narration": "Questions. Which function zero initialises? calloc. Where do malloc'd blocks live? The heap. Where do local variables live? The stack. What does realloc do if it can't grow in place? Moves the block and copies the data. What is a memory leak? Allocated memory that's never freed. What happens on free of the same pointer twice? Undefined behaviour. Where are static locals stored? Data or b s s.",
+   "title": "PLACEMENT: MEMORY",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "calloc zero-fills",
+    "malloc → heap · locals → stack",
+    "realloc may move",
+    "leak: never freed",
+    "double free: undefined",
+    "static → .data/.bss"
+   ]
+  }
+ ]
+}

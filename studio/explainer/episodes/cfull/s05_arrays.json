@@ -1,0 +1,140 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Arrays and strings",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Arrays and strings",
+   "kicker": "C PROGRAMMING · FULL COURSE",
+   "title": "ARRAYS & STRINGS",
+   "subtitle": "1D, 2D, passing, strings, string functions",
+   "narration": "Chapter five: arrays and strings: how they're laid out in memory, multi dimensional arrays, passing arrays to functions, strings and the string library."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Arrays",
+   "narration": "An array is a fixed number of elements of one type, stored side by side. int marks of five equals ninety, eighty five, and so on. Indices go from zero to size minus one. Partial initialisation fills the rest with zero: int a of five equals one, two gives one two zero zero zero. int a of brackets equals one, two, three lets the compiler count: three elements. Number of elements: sizeof a over sizeof a of zero. C doesn't check bounds: a of five on a five element array reads garbage or crashes.",
+   "title": "ARRAYS",
+   "given": [
+    "int a[5] = {1, 2};"
+   ],
+   "lines": [
+    "→ {1, 2, 0, 0, 0}",
+    "index 0 … n − 1",
+    "n = sizeof(a) / sizeof(a[0])",
+    "int a[] = {1,2,3} → size 3",
+    "no bounds checking!"
+   ]
+  },
+  {
+   "type": "cmem",
+   "mode": "array",
+   "chapter": "Arrays and pointer arithmetic",
+   "narration": "An array is elements side by side. int a of four: ten, twenty, thirty, forty, at addresses one hundred, one oh four, one oh eight, one oh C hex, four bytes apart. The array name a is the address of the first element. Let p equal a. Now p plus one is not one hundred and one: it's one oh four, because pointer arithmetic moves by the size of the type. p plus two points to thirty. So a of i is exactly the same as star of a plus i. That's why C arrays start at zero: the index is the offset from the start."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Multi-dimensional arrays",
+   "narration": "A two D array int m of three, four is three rows of four, stored row by row in one long block: row major order. Element m of i, j is at address base plus, i times four plus j, times four bytes. For base one thousand, m of one, two is at one thousand plus six times four: one thousand twenty four. Initialise with nested braces. When passing to a function, all dimensions except the first must be given: void f of int m brackets, four.",
+   "title": "2D ARRAYS",
+   "given": [
+    "int m[3][4], base 1000"
+   ],
+   "lines": [
+    "row-major: rows stored one after another",
+    "&m[i][j] = base + (i×4 + j)×4",
+    "m[1][2] → 1000 + 6×4 = 1024",
+    "sizeof(m) = 48",
+    "f(int m[][4]) — columns required"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Passing and returning arrays",
+   "narration": "Arrays are passed as a pointer to the first element, so a function can change the caller's array, and sizeof inside the function gives the pointer size, eight, not the array size: always pass the length too. A function can't return a local array, since it disappears when the function returns: return a static array, a malloc'd one, or fill an array the caller passes in. C ninety nine allows variable length arrays: int a of n, sized at run time, on the stack.",
+   "title": "PASSING ARRAYS",
+   "given": [
+    "arrays decay to pointers"
+   ],
+   "lines": [
+    "void f(int a[], int n) ≡ f(int *a, int n)",
+    "sizeof(a) inside f → 8 (pointer)",
+    "changes visible to caller",
+    "don't return local arrays",
+    "VLA: int a[n] (C99)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Strings",
+   "narration": "A string in C is a char array ending with a zero byte, the null character. char s of brackets equals hello takes six bytes: five letters plus the null. strlen gives five, sizeof gives six. char star t equals hello points to a string literal in read only memory: trying to change it crashes. strcpy doesn't check sizes: copying into a small buffer overflows it, a famous security bug. Use strncpy or snprintf.",
+   "title": "STRINGS",
+   "given": [
+    "char s[] = \"hello\""
+   ],
+   "lines": [
+    "bytes: h e l l o \\0 → 6",
+    "strlen(s) = 5, sizeof(s) = 6",
+    "char *t = \"hi\"; t[0]='H' → crash",
+    "s == t compares addresses!",
+    "use strcmp() to compare text"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "String functions",
+   "narration": "The string dot h library. strlen: length without the null. strcpy of dest, src copies, including the null: dest must be big enough. strcat appends. strcmp compares: zero if equal, negative if the first is smaller, positive if larger, by character codes: strcmp of apple and banana is negative. strncpy and strncat limit the count. strchr finds a character, strstr a substring. Reading strings: scanf percent s stops at spaces; fgets reads a whole line safely; never use gets.",
+   "title": "STRING FUNCTIONS",
+   "given": [
+    "<string.h>"
+   ],
+   "lines": [
+    "strlen(\"hello\") = 5",
+    "strcpy, strcat: dest must fit",
+    "strcmp: 0 equal, <0, >0",
+    "strchr, strstr: search",
+    "fgets(buf, n, stdin) — never gets()"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Array of strings",
+   "narration": "An array of strings can be a two D char array: char names of three, ten, each row a fixed ten bytes. Or an array of pointers: char star names of three equals Ram, Sita, Ravi: each points to a string literal of its own length: less wasted space, but read only. Reversing a string, checking a palindrome, counting vowels and converting case are classic coding questions: use two indices from both ends, or loop until the null character.",
+   "title": "ARRAY OF STRINGS",
+   "given": [
+    "two ways"
+   ],
+   "lines": [
+    "char names[3][10]: fixed rows",
+    "char *names[3]: pointers to literals",
+    "reverse: swap s[i], s[n−1−i]",
+    "palindrome: compare ends",
+    "loop until s[i] == '\\0'"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: arrays and strings",
+   "narration": "Questions. sizeof of int a of ten? Forty. char s of brackets equals hello; sizeof and strlen? Six and five. Address of a of three if a starts at two thousand, int? Two thousand twelve. int m of two, three; m of one, zero's position in memory? Fourth element, offset twelve bytes. strcmp of abc and abd? Negative. What does fgets add that scanf percent s doesn't? Reads spaces, limits length.",
+   "title": "PLACEMENT: ARRAYS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "int a[10] → 40 bytes",
+    "\"hello\": sizeof 6, strlen 5",
+    "&a[3] = 2000 + 12 = 2012",
+    "m[1][0] → offset 3 × 4 = 12",
+    "strcmp(\"abc\",\"abd\") < 0"
+   ]
+  }
+ ]
+}

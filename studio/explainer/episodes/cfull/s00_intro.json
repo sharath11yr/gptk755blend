@@ -1,0 +1,125 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Introduction",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "C programming",
+   "kicker": "C PROGRAMMING · FULL COURSE",
+   "title": "C PROGRAMMING",
+   "subtitle": "Complete course · see it in memory",
+   "narration": "Welcome to the complete C programming course. Every topic, from your first program through data types, operators, control flow, functions, arrays, strings, pointers, structures, unions, dynamic memory, files and the preprocessor, and at every step we see what happens inside memory. Output questions and placement interview questions after every topic."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Why C?",
+   "narration": "C was created by Dennis Ritchie at Bell Labs around nineteen seventy two to write the Unix operating system. It's a middle level language: high level enough to be readable, low level enough to work directly with memory and hardware. Linux, Windows kernels, embedded firmware, databases, and the interpreters of Python itself are written in C. Standards: K and R C, A N S I C eighty nine, C ninety nine, C eleven, C seventeen and C twenty three. Learning C means understanding how computers actually run code.",
+   "title": "WHY C?",
+   "given": [
+    "Dennis Ritchie, 1972"
+   ],
+   "lines": [
+    "middle-level: readable + close to hardware",
+    "OS kernels, firmware, compilers",
+    "fast, portable, small",
+    "standards: C89, C99, C11, C17, C23",
+    "basis of C++, Java, C# syntax"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Structure of a C program",
+   "narration": "A C program: preprocessor directives like hash include stdio dot h; global declarations; the main function, where execution begins; and other functions. int main, open brace, printf of hello world backslash n, return zero, close brace. Every statement ends with a semicolon. Comments: slash slash for one line, slash star to star slash for many. main returns zero to the operating system to say the program succeeded.",
+   "title": "PROGRAM STRUCTURE",
+   "given": [
+    "hello world"
+   ],
+   "lines": [
+    "#include <stdio.h>",
+    "int main(void) {",
+    "    printf(\"Hello, World!\\n\");",
+    "    return 0;   // success",
+    "}"
+   ]
+  },
+  {
+   "type": "cmem",
+   "mode": "compile",
+   "chapter": "From source code to a running program",
+   "narration": "What happens when you type g c c hello dot c? Four steps. One, the preprocessor handles lines starting with hash: it pastes in the header files, and replaces macros, so N becomes five. Two, the compiler translates C into assembly language for your C P U. Three, the assembler turns assembly into machine code bytes: an object file, where calls like printf are still unresolved. Four, the linker joins your object file with the library that contains printf, fixes all addresses, and produces the executable. Then the loader copies it into memory and runs main."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Tokens, keywords and identifiers",
+   "narration": "A C program is made of tokens: keywords, identifiers, constants, string literals, operators and punctuators. Keywords are reserved words with fixed meaning: C has thirty two in C eighty nine, like int, char, if, while, return, static, struct, sizeof. Identifiers are names you choose: they may contain letters, digits and underscores, must not start with a digit, are case sensitive, and can't be keywords. So total underscore marks is valid, two total isn't, and int isn't.",
+   "title": "TOKENS",
+   "given": [
+    "32 keywords (C89)"
+   ],
+   "lines": [
+    "tokens: keywords, identifiers, constants,",
+    "strings, operators, punctuators",
+    "valid: total_marks, _x, x2",
+    "invalid: 2total, int, my-var",
+    "case-sensitive: Sum ≠ sum"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Variables, constants and literals",
+   "narration": "A variable is a named memory location: int age equals twenty reserves four bytes and stores twenty. Declaration tells the type; definition reserves memory; initialisation gives the first value. Constants can't change: const int MAX equals one hundred, or hash define PI three point one four. Literals: decimal twenty, octal zero twenty four, hex zero x one four, all the same value; character literal 'A'; floating three point one four or one point five e three; string literal hello, which ends with a hidden null character.",
+   "title": "VARIABLES & LITERALS",
+   "given": [
+    "int age = 20;"
+   ],
+   "lines": [
+    "declaration · definition · initialisation",
+    "const int MAX = 100; #define PI 3.14",
+    "20 = 024 (octal) = 0x14 (hex)",
+    "'A' char · 1.5e3 float · \"hi\" string",
+    "escape: \\n \\t \\\\ \\' \\\" \\0"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "printf, scanf and format specifiers",
+   "narration": "Output with printf, input with scanf. Format specifiers: percent d for int, percent u unsigned, percent l d long, percent f float, percent l f double in scanf, percent c char, percent s string, percent x hex, percent o octal, percent p pointer, percent percent prints a percent sign. Width and precision: percent five point two f prints three point one four one five nine as space three point one four. scanf needs the address: scanf percent d, ampersand x, except for strings, since an array name is already an address.",
+   "title": "printf & scanf",
+   "given": [
+    "format specifiers"
+   ],
+   "lines": [
+    "%d %u %ld %f %lf %c %s %x %o %p",
+    "printf(\"%5.2f\", 3.14159) → \" 3.14\"",
+    "printf(\"%-5d|\", 42) → \"42   |\"",
+    "scanf(\"%d\", &x);  // needs address",
+    "scanf(\"%s\", name); // array = address"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: basics",
+   "narration": "Questions. Who developed C? Dennis Ritchie. Is main a keyword? No, it's an identifier. Value of octal zero one two? Ten. What does printf return? The number of characters printed: printf of hello returns five. Which specifier prints an address? Percent p. Output of printf percent d with 'A'? Sixty five. Is int dollar sign valid? Not in standard C.",
+   "title": "PLACEMENT: BASICS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "C: Dennis Ritchie",
+    "main: identifier, not keyword",
+    "012 (octal) = 10",
+    "printf returns chars printed",
+    "%p for addresses",
+    "printf(\"%d\", 'A') → 65"
+   ]
+  }
+ ]
+}

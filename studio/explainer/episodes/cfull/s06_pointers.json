@@ -1,0 +1,124 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Pointers",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Pointers",
+   "kicker": "C PROGRAMMING · FULL COURSE",
+   "title": "POINTERS",
+   "subtitle": "Addresses, dereferencing, arithmetic, bugs",
+   "narration": "Chapter six: pointers, the heart of C. What they are, dereferencing, pointer arithmetic, null, void, dangling and wild pointers, and const pointers."
+  },
+  {
+   "type": "cmem",
+   "mode": "ptr",
+   "chapter": "What is a pointer?",
+   "narration": "Memory is a long row of numbered boxes; each number is an address. int x equals ten puts ten in a box, say at address one thousand hex. int star p declares a pointer: a box that will hold an address. p equals ampersand x: ampersand means address of, so p now holds one thousand hex: p points to x. And star p means the value at the address in p. So star p equals twenty goes to address one thousand and writes twenty: x is now twenty, even though we never wrote x. That's all a pointer is."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Declaring and dereferencing",
+   "narration": "int star p declares p as a pointer to int. The star belongs to the variable: int star p, q makes p a pointer but q a plain int. Ampersand x gives the address of x; star p gives the value at p. Pointer size doesn't depend on the type it points to: all pointers are eight bytes on sixty four bit systems. Printing: percent p for the address. Swapping with pointers lets functions change the caller's variables.",
+   "title": "DECLARE & DEREFERENCE",
+   "given": [
+    "int x = 10, *p = &x;"
+   ],
+   "lines": [
+    "p = &x → address of x",
+    "*p = 10 → value",
+    "*p = 20 → x becomes 20",
+    "int *p, q; → q is an int!",
+    "sizeof(any pointer) = 8 (64-bit)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pointer arithmetic",
+   "narration": "Adding one to a pointer moves it by the size of its type: int pointer plus one moves four bytes; char pointer one; double pointer eight. Subtracting two pointers into the same array gives the number of elements between them, not bytes. Comparing pointers works within one array. You can't add two pointers, or multiply them. p plus plus moves to the next element; star p plus plus gives the current value then moves the pointer; open bracket star p close bracket plus plus increments the value.",
+   "title": "POINTER ARITHMETIC",
+   "given": [
+    "int *p at 0x100"
+   ],
+   "lines": [
+    "p + 1 → 0x104 · char* +1 → +1",
+    "q − p → elements, not bytes",
+    "p + q → not allowed",
+    "*p++ → value, then p moves",
+    "(*p)++ → value incremented"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pointer puzzles",
+   "narration": "Puzzles. int a of five equals one, two, three, four, five. What's star of a plus three? Four. What's sizeof a? Twenty. sizeof of a pointer? Eight. int star p equals a plus one; p of one? Three. ampersand a plus one? It skips the whole array: address of a plus twenty bytes. A pointer to pointer: int star star pp equals ampersand p; star star pp is the value. And a void pointer can hold any address, but must be cast before dereferencing.",
+   "title": "POINTER PUZZLES",
+   "given": [
+    "int a[5] = {1,2,3,4,5}"
+   ],
+   "lines": [
+    "*(a + 3) = 4",
+    "sizeof(a) = 20 · sizeof(&a[0]) = 8",
+    "int *p = a + 1; p[1] = 3",
+    "&a + 1 → skips whole array (+20)",
+    "int **pp = &p; **pp = 2"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pointer dangers",
+   "narration": "The bugs. An uninitialised pointer, a wild pointer, points anywhere: writing through it corrupts memory. A NULL pointer dereference crashes with a segmentation fault. A dangling pointer points to memory that was freed or a local that went out of scope. Out of bounds access, a of five for a five element array, isn't checked by C: it silently reads or overwrites neighbours. Always initialise pointers, set them to NULL after free, and check bounds.",
+   "title": "POINTER BUGS",
+   "given": [
+    "segfaults explained"
+   ],
+   "lines": [
+    "wild: int *p; *p = 5 → ?",
+    "NULL: *NULL → segmentation fault",
+    "dangling: use after free / return local",
+    "out of bounds: no check in C",
+    "fix: init, NULL after free, check"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "NULL, void and const pointers",
+   "narration": "A NULL pointer points nowhere: initialise pointers to NULL and check before use. A void pointer is a generic pointer that can hold any address, as returned by malloc, but can't be dereferenced or used in arithmetic until it's cast to a real type. const int star p: pointer to const, the value can't change through p but p can move. int star const p: const pointer, p can't move but the value can change. const int star const p: neither.",
+   "title": "NULL · void · const",
+   "given": [
+    "read right-to-left"
+   ],
+   "lines": [
+    "int *p = NULL; if (p) …",
+    "void *v = malloc(8); int *q = (int*)v;",
+    "const int *p: *p fixed, p movable",
+    "int *const p: p fixed, *p changeable",
+    "const int *const p: both fixed"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: pointers",
+   "narration": "Questions. int a equals five; int star p equals ampersand a; star p plus equals two; a? Seven. int arr of three equals ten, twenty, thirty; int star p equals arr; star p plus plus, then star p? Twenty. double star d at one thousand; d plus two? One thousand sixteen. Can you dereference a void pointer? Not without a cast. What's a dangling pointer? One pointing to freed or out of scope memory.",
+   "title": "PLACEMENT: POINTERS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "*p += 2 → a = 7",
+    "*p++ then *p → 20",
+    "double* +2 → +16 bytes",
+    "void*: cast before *",
+    "dangling: freed / out-of-scope memory"
+   ]
+  }
+ ]
+}

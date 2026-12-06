@@ -1,0 +1,131 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Structures and unions",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Structures and unions",
+   "kicker": "C PROGRAMMING · FULL COURSE",
+   "title": "STRUCTS · UNIONS · ENUMS",
+   "subtitle": "Grouping data, padding, bit fields",
+   "narration": "Chapter eight: user defined types. Structures, nested and self referential structures, arrays of structures, structures with functions and pointers, padding and packing, unions, bit fields, enums and typedef."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Structures",
+   "narration": "A structure groups variables of different types under one name: struct student, with int roll, char name of twenty, float marks. Declare a variable: struct student s one. Access members with the dot: s one dot marks. Initialise with braces, or designated initialisers: dot roll equals one. Structures can be assigned as a whole, s two equals s one, copying every member, but can't be compared with double equals.",
+   "title": "STRUCTURES",
+   "given": [
+    "struct student"
+   ],
+   "lines": [
+    "struct student { int roll; char name[20]; float marks; };",
+    "struct student s1 = {1, \"Ram\", 89.5};",
+    "s1.marks = 92;",
+    "s2 = s1; // copies all members",
+    "s1 == s2 ✗ (compare member by member)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Arrays, pointers and functions with structs",
+   "narration": "An array of structures: struct student class of sixty. A pointer to a structure uses the arrow: p arrow marks is star p dot marks. Passing a struct to a function copies the whole thing: fine for small structs, but for big ones pass a pointer, and use const if the function shouldn't change it. Nested structures: a struct date inside struct employee: e dot dob dot year. Self referential structures contain a pointer to their own type: the basis of linked lists and trees.",
+   "title": "USING STRUCTS",
+   "given": [
+    "arrays, pointers, nesting"
+   ],
+   "lines": [
+    "struct student cls[60]; cls[3].roll",
+    "p->marks ≡ (*p).marks",
+    "pass big structs by pointer (const)",
+    "e.dob.year — nested",
+    "struct node { int d; struct node *next; };"
+   ]
+  },
+  {
+   "type": "cmem",
+   "mode": "struct",
+   "chapter": "Structures and padding",
+   "narration": "A struct groups variables. But its size is often more than the sum. struct with char c, int i, char d: one plus four plus one is six, but sizeof says twelve. Why? The C P U reads an int fastest when its address is a multiple of four, so the compiler inserts three padding bytes after c, and three more at the end so arrays of the struct stay aligned. Reorder to int, char, char: only eight bytes. Rule of thumb: order members from largest to smallest. A union is different: all members share the same memory, its size is the largest member."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Packing and alignment numericals",
+   "narration": "More padding questions. struct with char a, double b, char c on sixty four bit: one, plus seven padding, eight, one, plus seven: twenty four bytes. Reordered as double, char, char: eight plus one plus one plus six padding: sixteen. struct with char and short: one, one pad, two: four. Hash pragma pack of one removes padding: the first struct becomes ten bytes, but unaligned access may be slower or even crash on some processors. Rule: the struct's size is a multiple of its largest member's alignment.",
+   "title": "PADDING NUMERICALS",
+   "given": [
+    "64-bit, double aligned to 8"
+   ],
+   "lines": [
+    "{char; double; char} = 1+7+8+1+7 = 24",
+    "{double; char; char} = 8+1+1+6 = 16",
+    "{char; short} = 1+1+2 = 4",
+    "#pragma pack(1) → 10 bytes",
+    "size % largest alignment == 0"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Unions",
+   "narration": "A union is like a struct, but all members share the same memory: its size is the size of the largest member, and only one member is meaningful at a time. union data with int i, float f, char str of twenty: twenty bytes. Writing i then reading f reinterprets the same bytes. Uses: saving memory, variant types, and viewing the bytes of a value: union with int x and char b of four shows the byte order, an endianness test. Struct versus union: struct members each get their own space; union members overlap.",
+   "title": "UNIONS",
+   "given": [
+    "shared memory"
+   ],
+   "lines": [
+    "union { int i; float f; char s[20]; } → 20 B",
+    "only the last written member is valid",
+    "union { int x; char b[4]; } → see bytes",
+    "struct: sum (+padding) · union: max",
+    "tagged union: enum + union"
+   ]
+  },
+  {
+   "type": "cmem",
+   "mode": "endian",
+   "chapter": "Endianness",
+   "narration": "How is a four byte number, one two three four five six seven eight hex, stored at address one hundred? Little endian, used by x eighty six and A R M, stores the lowest byte first: seven eight, five six, three four, one two. Big endian stores the highest byte first: one two, three four, five six, seven eight, as written. Network protocols use big endian, so programs convert with h t o n l. You can test your machine in C: put one in an int, look at its first byte through a char pointer: if it's one, you're little endian."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Bit fields, enums and typedef",
+   "narration": "Bit fields pack small values into bits: struct with unsigned int day colon five, month colon four, year colon twelve: twenty one bits, fitting in four bytes. You can't take the address of a bit field. enum gives names to integer constants: enum color, RED, GREEN, BLUE: zero, one, two; you can set values: enum, A equals five, B: B is six. typedef creates an alias: typedef struct node Node; typedef unsigned char byte. A flexible array member, int data of empty brackets, as the last struct member, lets the struct have a variable sized tail allocated with malloc.",
+   "title": "BIT FIELDS · ENUM · TYPEDEF",
+   "given": [
+    "compact data"
+   ],
+   "lines": [
+    "unsigned day:5, month:4, year:12 → 4 B",
+    "no & on bit fields",
+    "enum {RED, GREEN, BLUE} → 0, 1, 2",
+    "enum {A = 5, B} → B = 6",
+    "typedef struct node Node;",
+    "flexible array: int data[];"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: structs",
+   "narration": "Questions. Size of a union with int and double? Eight. Size of struct with int and char on thirty two or sixty four bit? Eight. Can you compare two structs with equals equals? No. enum with X, Y equals ten, Z: value of Z? Eleven. How do you access a member through a pointer? Arrow. What's a self referential structure? One containing a pointer to its own type.",
+   "title": "PLACEMENT: STRUCTS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "union {int; double} = 8",
+    "struct {int; char} = 8",
+    "struct == ✗",
+    "enum {X, Y = 10, Z} → Z = 11",
+    "p->m · self-referential: linked list"
+   ]
+  }
+ ]
+}
