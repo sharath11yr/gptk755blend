@@ -1,0 +1,98 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "How a CPU works",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Inside a processor",
+   "kicker": "MICROPROCESSOR INTERNALS",
+   "title": "HOW A PROCESSOR IS BUILT",
+   "subtitle": "From gates to a working CPU",
+   "narration": "Welcome to microprocessor and microcontroller internals: how a processor is actually built from the gates and flip flops you already know, how it runs instructions, how pipelines make it fast, and how memories, SRAM, DRAM, cache and flash, are built inside. Placement questions after every topic."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Parts of a CPU",
+   "narration": "Every processor has the same few parts, all built from logic gates. Registers: small groups of flip flops that hold numbers right now. The A L U: adders and logic gates that compute. The control unit: a state machine that reads each instruction and switches the right multiplexers and enables. The program counter, a register with an adder, pointing to the next instruction. And buses: groups of wires connecting them. An eight bit C P U has eight bit registers and an eight bit data bus.",
+   "title": "PARTS OF A CPU",
+   "given": [
+    "all made from gates + flip-flops"
+   ],
+   "lines": [
+    "registers: D flip-flops",
+    "ALU: adders + logic + MUX",
+    "control unit: FSM / decoder",
+    "PC: register + incrementer",
+    "buses: address, data, control"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "adder",
+   "chapter": "The ALU starts with an adder",
+   "narration": "The heart of the A L U is the adder. Here's a full adder: two X O R gates make the sum, and AND and OR gates make the carry. Chain eight of them and you can add eight bit numbers. Subtraction reuses it: invert B and set carry in to one, two's complement. A multiplexer at the output chooses between add, AND, OR and X O R results, based on control bits from the instruction. That's an A L U."
+  },
+  {
+   "type": "cpu",
+   "mode": "fetch",
+   "chapter": "Fetch, decode, execute",
+   "narration": "Here's the control unit running a program. The program counter points to the instruction in memory. Fetch: the opcode travels over the data bus into the instruction register. Decode: the control unit works out what it means. Execute: the A L U computes and the result lands in a register. Then P C moves on and it repeats, billions of times a second in a modern C P U. The clock keeps every step in lockstep: one clock cycle, one small step."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Buses and addressing",
+   "narration": "Three buses. The address bus carries which memory location we want; it's one way, from the C P U. Its width decides how much memory can be reached: n lines address two to the n locations. Sixteen lines: sixty four kilobytes. Twenty lines: one megabyte, like the eight zero eight six. Thirty two lines: four gigabytes. The data bus carries the actual data both ways; its width is the word size. The control bus carries read, write, and clock signals.",
+   "title": "BUS WIDTH",
+   "given": [
+    "n address lines → 2ⁿ locations"
+   ],
+   "lines": [
+    "16 lines → 64 KB (8085, 8051)",
+    "20 lines → 1 MB (8086)",
+    "32 lines → 4 GB",
+    "data bus = word size (8/16/32/64)",
+    "8085: 8-bit data, 16-bit address"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8085 and 8086 in brief",
+   "narration": "Two classic processors still asked in interviews. The eight zero eight five: eight bit, forty pins, sixteen bit address, with registers A, B, C, D, E, H, L, and a multiplexed lower address and data bus, demultiplexed with A L E. The eight zero eight six: sixteen bit, twenty bit address for one megabyte, using segment registers: the physical address equals the segment times sixteen plus the offset. It has a bus interface unit with a six byte instruction queue, and an execution unit: an early form of pipelining.",
+   "title": "8085 & 8086",
+   "given": [
+    "CS = 2000h, IP = 0100h"
+   ],
+   "lines": [
+    "8085: 8-bit, A B C D E H L, flags",
+    "8086: 16-bit, 1 MB, segments",
+    "physical = segment × 16 + offset",
+    "= 20000h + 0100h = 20100h",
+    "8086: BIU + EU, 6-byte queue"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: CPU basics",
+   "narration": "Questions. How many address lines to address two megabytes? Two megabytes is two to the twenty one: twenty one lines. Eight zero eight six with C S two thousand hex and I P zero one hundred: physical address? Two zero one zero zero hex. What does the program counter hold? The address of the next instruction. What's the difference between the address bus and the data bus? Address is one way, selects where; data is two way, carries what. What's a machine cycle? The time for one bus operation, like a memory read.",
+   "title": "PLACEMENT: CPU BASICS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "2 MB → 2²¹ → 21 address lines",
+    "CS 2000h, IP 0100h → 20100h",
+    "PC: address of next instruction",
+    "address bus: one-way · data bus: two-way",
+    "4 GB → 32 lines"
+   ]
+  }
+ ]
+}

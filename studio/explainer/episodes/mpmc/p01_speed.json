@@ -1,0 +1,109 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Making CPUs fast",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Making processors fast",
+   "kicker": "MICROPROCESSOR INTERNALS",
+   "title": "PIPELINES & PERFORMANCE",
+   "subtitle": "How modern CPUs go fast",
+   "narration": "Chapter two: how processors go fast. Clock speed, pipelining, hazards, R I S C versus C I S C, and the performance formula every interviewer expects you to know."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Performance equation",
+   "narration": "How long does a program take? C P U time equals instruction count, times cycles per instruction, C P I, times clock period. A program of one million instructions, average C P I of two, at one gigahertz: one million times two times one nanosecond, two milliseconds. To go faster, you reduce any of the three: fewer instructions with a better compiler or C I S C, lower C P I with pipelining, or a faster clock with better transistors. M I P S equals clock rate over C P I, in millions.",
+   "title": "CPU PERFORMANCE",
+   "given": [
+    "IC = 10⁶, CPI = 2, f = 1 GHz"
+   ],
+   "lines": [
+    "time = IC × CPI × T",
+    "= 10⁶ × 2 × 1 ns = 2 ms",
+    "MIPS = f / (CPI × 10⁶) = 500",
+    "speedup = old time / new time",
+    "Amdahl: speedup limited by serial part"
+   ]
+  },
+  {
+   "type": "cpu",
+   "mode": "pipe",
+   "chapter": "Pipelining",
+   "narration": "Pipelining is like a laundry. Without it, you wash, dry, fold one load completely before starting the next. With it, while load one dries, load two washes. A R I S C pipeline splits each instruction into five stages: instruction fetch, decode, execute, memory access, write back. Watch the chart: each new instruction starts one cycle after the previous. After the pipeline fills, one instruction finishes every cycle. Five instructions take nine cycles instead of twenty five. For n instructions and k stages: k plus n minus one cycles."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pipeline hazards",
+   "narration": "Pipelines have hazards. A data hazard: an instruction needs a result the previous one hasn't written yet: ADD R one, then SUB uses R one. Fix: forwarding, sending the result straight from the A L U to the next instruction, or stalling, inserting bubbles. A control hazard: after a branch, we don't know which instruction to fetch next. Fix: branch prediction, guessing, and flushing if wrong. A structural hazard: two stages need the same hardware at once, like one memory for code and data, fixed with separate caches, Harvard style.",
+   "title": "HAZARDS",
+   "given": [
+    "5-stage pipeline"
+   ],
+   "lines": [
+    "data hazard: RAW dependency",
+    "→ forwarding / stall (bubble)",
+    "control hazard: branches",
+    "→ branch prediction, flush",
+    "structural: shared hardware",
+    "→ separate I and D caches"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pipeline numericals",
+   "narration": "A numerical. Five stages of two nanoseconds each. Without pipelining, one instruction takes ten nanoseconds; a hundred take one thousand. With pipelining: five plus ninety nine, one hundred and four cycles of two nanoseconds: two hundred and eight nanoseconds. Speedup: about four point eight, close to the number of stages. If stages are unequal, the clock must match the slowest stage, plus the latch delay. Ideal speedup equals the number of stages, never reached because of hazards and filling.",
+   "title": "PIPELINE MATH",
+   "given": [
+    "k = 5 stages × 2 ns, n = 100"
+   ],
+   "lines": [
+    "non-pipelined: 100 × 10 = 1000 ns",
+    "pipelined: (k + n − 1) × 2 = 208 ns",
+    "speedup = 1000 / 208 ≈ 4.8",
+    "max speedup = k = 5",
+    "clock = slowest stage + latch"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Beyond pipelines",
+   "narration": "Modern C P Us go further. Superscalar: several pipelines, issuing two to eight instructions per cycle. Out of order execution: running later instructions early if they don't depend on waiting ones. Branch predictors, right more than ninety five percent of the time. Multicore: several complete C P Us on one chip. And SIMD vector units doing the same operation on many numbers at once. Plus specialised accelerators: G P Us for graphics and A I, N P Us for neural networks.",
+   "title": "MODERN CPUs",
+   "given": [
+    "what's in your laptop"
+   ],
+   "lines": [
+    "superscalar: many instr/cycle",
+    "out-of-order execution",
+    "branch prediction (>95%)",
+    "multicore + SIMD vectors",
+    "GPU / NPU accelerators"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: performance",
+   "narration": "Questions. Four stage pipeline with stages of ten, twenty, fifteen and ten nanoseconds, latch one nanosecond: clock period? Twenty plus one, twenty one nanoseconds. Clock two gigahertz, C P I one point five, three billion instructions: time? Three times ten to nine times one point five times half a nanosecond: two point two five seconds. What is a pipeline bubble? A stall cycle that does nothing. Why does R I S C pipeline better? Fixed length, simple, single cycle instructions.",
+   "title": "PLACEMENT: PERFORMANCE",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "stages 10/20/15/10 + 1 → T = 21 ns",
+    "3×10⁹ × 1.5 × 0.5 ns = 2.25 s",
+    "bubble = stall (no-op cycle)",
+    "RISC: fixed length → easy pipeline",
+    "k stages, n instr → k + n − 1 cycles"
+   ]
+  }
+ ]
+}

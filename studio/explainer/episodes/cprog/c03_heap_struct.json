@@ -1,0 +1,102 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Heap and structures",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Heap, structs, bits",
+   "kicker": "C PROGRAMMING · IN MEMORY",
+   "title": "HEAP · STRUCTS · BITS",
+   "subtitle": "Dynamic memory and data layout",
+   "narration": "Chapter three: the heap, structures and unions, padding, endianness, and bit manipulation, all seen byte by byte."
+  },
+  {
+   "type": "cmem",
+   "mode": "heap",
+   "chapter": "malloc and free",
+   "narration": "The heap is memory you ask for while the program runs. malloc of sixteen gives you a block of sixteen bytes and returns its address. Another malloc of thirty two, block B. Now free A: that space becomes a hole. Ask for eight bytes: the allocator reuses part of the hole. Heap memory stays until you free it. If you lose the pointer without freeing, that's a memory leak. If you use it after freeing, a dangling pointer. calloc gives zero filled memory, and realloc resizes a block, possibly moving it."
+  },
+  {
+   "type": "cmem",
+   "mode": "struct",
+   "chapter": "Structures and padding",
+   "narration": "A struct groups variables. But its size is often more than the sum. struct with char c, int i, char d: one plus four plus one is six, but sizeof says twelve. Why? The C P U reads an int fastest when its address is a multiple of four, so the compiler inserts three padding bytes after c, and three more at the end so arrays of the struct stay aligned. Reorder to int, char, char: only eight bytes. Rule of thumb: order members from largest to smallest. A union is different: all members share the same memory, its size is the largest member."
+  },
+  {
+   "type": "cmem",
+   "mode": "endian",
+   "chapter": "Endianness",
+   "narration": "How is a four byte number, one two three four five six seven eight hex, stored at address one hundred? Little endian, used by x eighty six and A R M, stores the lowest byte first: seven eight, five six, three four, one two. Big endian stores the highest byte first: one two, three four, five six, seven eight, as written. Network protocols use big endian, so programs convert with h t o n l. You can test your machine in C: put one in an int, look at its first byte through a char pointer: if it's one, you're little endian."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Bit manipulation",
+   "narration": "Bit tricks, very common in embedded interviews. Set bit n: x OR equals one shifted left by n. Clear bit n: x AND equals NOT of one shifted left by n. Toggle: X O R. Check: x AND one shift n, non zero means set. Is x a power of two? x AND x minus one equals zero. Count set bits: repeat x AND equals x minus one, counting steps. Swap without a temp: a X O R equals b, b X O R equals a, a X O R equals b.",
+   "title": "BIT TRICKS",
+   "given": [
+    "x = 10 (1010)"
+   ],
+   "lines": [
+    "set bit 0: x | 1 → 11 (1011)",
+    "clear bit 1: x & ~(1<<1) → 8",
+    "toggle bit 3: x ^ 8 → 2",
+    "power of 2: (x & (x−1)) == 0",
+    "count 1s: x &= x−1 until 0 → 2"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Structs, unions, enums, typedef",
+   "narration": "Quick facts. A struct pointer uses the arrow: p arrow x is the same as star p dot x. A union of int i and char c of four occupies four bytes; writing i and reading c shows the bytes of i, another endianness test. enum gives names to integers starting from zero. typedef creates an alias: typedef struct node Node. A linked list node holds data and a pointer to the next node, all allocated on the heap.",
+   "title": "STRUCT · UNION · ENUM",
+   "given": [
+    "struct node { int d; struct node *next; }"
+   ],
+   "lines": [
+    "p->x is (*p).x",
+    "union: size = largest member",
+    "enum {RED, GREEN, BLUE} → 0, 1, 2",
+    "typedef struct node Node;",
+    "linked list: nodes on the heap"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Final round: C",
+   "narration": "Final round. One: sizeof of struct with char, double, char on sixty four bit? Twenty four. Two: int a equals five; printf of a, a plus plus, plus plus a? Undefined order: avoid. Three: where is a static local variable stored? In data or b s s. Four: char s of brackets equals abc; sizeof s? Four. Five: int star p equals malloc of four times sizeof int, p plus two moves how many bytes? Eight. Six: what does x AND x minus one do? Clears the lowest set bit. Seven: is zero x one two three four stored as three four first? Yes on little endian.",
+   "title": "FINAL ROUND",
+   "given": [
+    "placement-ready"
+   ],
+   "lines": [
+    "struct {char; double; char} = 24",
+    "static local → .data / .bss",
+    "char s[] = \"abc\" → sizeof 4",
+    "int *p; p + 2 → +8 bytes",
+    "x & (x−1): clears lowest set bit",
+    "little endian: LSB at lowest address"
+   ]
+  },
+  {
+   "type": "lab-outro",
+   "chapter": "Course complete",
+   "title": "C IN MEMORY COMPLETE",
+   "lines": [
+    "Compile · types · operators",
+    "Memory layout · stack frames",
+    "Pointers · arrays · strings",
+    "Heap · structs · padding · bits"
+   ],
+   "cta": "Subscribe for more",
+   "narration": "That completes C programming in memory: compilation, data types, operators and output tricks, the memory layout, stack frames and storage classes, pointers, arrays and strings, the heap, structures, padding, endianness and bit manipulation. Next: V L S I, where we build the chips that run all this code."
+  }
+ ]
+}

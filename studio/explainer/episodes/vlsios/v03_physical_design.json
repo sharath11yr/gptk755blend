@@ -1,0 +1,83 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Physical design",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Physical design",
+   "kicker": "VLSI · ONE SHOT",
+   "title": "PHYSICAL DESIGN",
+   "subtitle": "From netlist to layout",
+   "narration": "Chapter three: physical design, the back end. Turning a netlist of millions of gates into real geometry: floorplan, power planning, placement, clock tree synthesis, routing, and sign off checks before tape out."
+  },
+  {
+   "type": "dflow",
+   "mode": "pnr",
+   "chapter": "Place and route",
+   "narration": "The place and route tool, like Innovus or I C Compiler, takes the netlist and builds the layout. Floorplanning: decide the chip size, where the big blocks like memories sit, and where the I O pins go. Power planning: a grid of thick metal straps carrying V D D and ground everywhere. Placement: put every standard cell in rows, keeping connected cells close. Clock tree synthesis: build a balanced tree of buffers so the clock reaches every flip flop at nearly the same time. Routing: connect everything with metal wires on ten or more layers."
+  },
+  {
+   "type": "numerical",
+   "chapter": "PD steps and checks",
+   "narration": "The full order, often asked. Netlist and constraints in. Floorplan, power plan, placement, C T S, routing. Then sign off: S T A with extracted wire parasitics, D R C, the design rule check, making sure every shape obeys the foundry's spacing and width rules. L V S, layout versus schematic, proves the layout matches the netlist. I R drop analysis checks the power grid doesn't sag. Electromigration checks wires aren't so thin that the current slowly moves metal atoms. Then the final G D S file goes to the fab: tape out.",
+   "title": "PD FLOW",
+   "given": [
+    "netlist → GDSII"
+   ],
+   "lines": [
+    "floorplan → powerplan → place",
+    "→ CTS → route → signoff",
+    "DRC: foundry geometry rules",
+    "LVS: layout = schematic",
+    "IR drop, EM, antenna, STA",
+    "→ GDSII → tape-out"
+   ]
+  },
+  {
+   "type": "dflow",
+   "mode": "gds",
+   "chapter": "Layout and GDS",
+   "narration": "This is the final layout, stored as G D S two: just polygons on numbered layers: diffusion, polysilicon, contacts, and each metal layer. Each layer becomes one or more photomasks in the fab. At advanced nodes, a chip may need more than sixty masks, and a mask set costs millions of dollars, which is why every check before tape out matters so much."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Interconnect and physical effects",
+   "narration": "Wires now matter as much as transistors. Wire delay grows with resistance times capacitance, and long wires need repeaters, buffers placed along the way. Crosstalk: a switching wire couples noise into its neighbour, causing glitches or delay changes; fix with spacing or shielding. Antenna effect: during manufacturing, long metal wires collect charge that can damage a gate oxide; fix with diodes or layer jumping. Latch up: a parasitic thyristor in CMOS that shorts V D D to ground; prevented with well taps and guard rings.",
+   "title": "PHYSICAL EFFECTS",
+   "given": [
+    "placement theory"
+   ],
+   "lines": [
+    "wire delay ∝ R·C ∝ L² → repeaters",
+    "crosstalk: spacing, shielding",
+    "antenna effect: diodes, jumpers",
+    "latch-up: well taps, guard rings",
+    "IR drop: wider power straps"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: physical design",
+   "narration": "Questions. Order of P D steps? Floorplan, power plan, place, C T S, route, sign off. What does L V S check? Layout matches schematic. What does D R C check? Geometric rules from the foundry. Why do we do C T S after placement? The flip flop locations must be known. What's a good target for clock skew? As close to zero as possible, tens of picoseconds. What's the difference between hold and setup fixing in P D? Setup: upsize or move cells; hold: add delay buffers. What is utilisation? Cell area over core area, typically seventy percent.",
+   "title": "PLACEMENT: PD",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "FP → PP → place → CTS → route → signoff",
+    "LVS: layout vs schematic",
+    "DRC: spacing / width rules",
+    "CTS after placement",
+    "utilisation ≈ 70%"
+   ]
+  }
+ ]
+}

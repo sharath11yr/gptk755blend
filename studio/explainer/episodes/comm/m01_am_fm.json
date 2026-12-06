@@ -1,0 +1,119 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "AM and FM",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Analog modulation",
+   "kicker": "COMMUNICATION · ONE SHOT",
+   "title": "AM & FM",
+   "subtitle": "Amplitude and frequency modulation",
+   "narration": "Chapter one: analog modulation. We'll see how A M changes the height of the carrier, how F M changes its frequency, what bandwidth and power each needs, and how a radio picks one station out of hundreds."
+  },
+  {
+   "type": "com",
+   "mode": "am",
+   "chapter": "Amplitude modulation",
+   "narration": "Here's A M, step by step. On top, the message, a slow wave, like your voice. In the middle, the carrier: a fast, high frequency wave with constant height. At the bottom, the A M output: the carrier's amplitude now goes up and down following the message. Look at the outline of the peaks, the envelope: it's an exact copy of the message. The modulation index m is the message amplitude divided by the carrier amplitude. Here m is zero point six. If m goes above one, the envelope crosses itself, and the message gets distorted: over modulation."
+  },
+  {
+   "type": "com",
+   "mode": "spectrum",
+   "chapter": "AM spectrum and bandwidth",
+   "narration": "What frequencies does an A M signal contain? Take a carrier at one thousand kilohertz and a five kilohertz tone. Mathematically, multiplying them creates three frequencies: the carrier at one thousand, the lower sideband at nine ninety five, and the upper sideband at one thousand and five. The information is only in the sidebands. So the bandwidth is from nine ninety five to one thousand and five: ten kilohertz, which is twice the message frequency. That's why A M stations are spaced ten kilohertz apart."
+  },
+  {
+   "type": "numerical",
+   "chapter": "AM power and efficiency",
+   "narration": "How is power shared? Total power equals carrier power times one plus m squared over two. With m equal to one, total power is one point five times the carrier power, and the sidebands get only one third of it. Two thirds of the power is wasted on the carrier, which carries no information. That's why there are variants: D S B S C suppresses the carrier, S S B sends just one sideband, halving the bandwidth too, and V S B, vestigial sideband, was used for TV.",
+   "title": "AM POWER",
+   "given": [
+    "Pc = 100 W, m = 1"
+   ],
+   "lines": [
+    "Pt = Pc(1 + m²/2) = 150 W",
+    "sidebands: 50 W (each 25 W)",
+    "efficiency = m²/(2 + m²) = 33%",
+    "DSB-SC: no carrier · SSB: BW = fm",
+    "m = 0.5 → Pt = 112.5 W"
+   ]
+  },
+  {
+   "type": "com",
+   "mode": "fm",
+   "chapter": "Frequency modulation",
+   "narration": "Now F M. Same message, same carrier. But this time, the amplitude stays constant, and the frequency changes: where the message is high, the waves bunch together, higher frequency; where the message is low, they spread out. The maximum change is called the frequency deviation, delta f. Since noise mostly changes amplitude, and F M ignores amplitude, F M sounds much cleaner. F M radio uses eighty eight to one hundred and eight megahertz, with seventy five kilohertz deviation."
+  },
+  {
+   "type": "numerical",
+   "chapter": "FM bandwidth: Carson's rule",
+   "narration": "How much bandwidth does F M need? Carson's rule: B equals two times delta f plus f m. For broadcast F M, delta f is seventy five kilohertz and the highest audio frequency is fifteen kilohertz, so B equals two times ninety, one hundred and eighty kilohertz, which is why F M stations are two hundred kilohertz apart. The modulation index beta equals delta f over f m, here five. Phase modulation, P M, is the close cousin: the phase changes with the message instead.",
+   "title": "CARSON'S RULE",
+   "given": [
+    "Δf = 75 kHz, fm = 15 kHz"
+   ],
+   "lines": [
+    "β = Δf / fm = 5",
+    "B = 2(Δf + fm) = 2 × 90 = 180 kHz",
+    "channel spacing 200 kHz",
+    "narrowband FM: β < 1 → B ≈ 2fm",
+    "FM: more BW, much less noise"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "AM vs FM",
+   "narration": "A classic comparison. A M: narrow bandwidth, ten kilohertz, simple cheap receivers, long range on medium wave, but noisy. F M: wide bandwidth, two hundred kilohertz, complex receivers, shorter line of sight range, but excellent noise immunity and audio quality. In A M, the transmitted power changes with the message; in F M, it stays constant.",
+   "title": "AM vs FM",
+   "given": [
+    "placement favourite"
+   ],
+   "lines": [
+    "AM: BW 2fm, noisy, simple, long range",
+    "FM: BW 2(Δf+fm), clean, line-of-sight",
+    "AM power varies; FM power constant",
+    "AM: 535–1605 kHz · FM: 88–108 MHz"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Superheterodyne receiver",
+   "narration": "How does a radio pick one station? The superheterodyne receiver. The antenna catches every station. The tuner and a local oscillator mix the wanted station down to a fixed intermediate frequency: four fifty five kilohertz for A M, ten point seven megahertz for F M. Then sharp fixed filters and amplifiers at that I F do the work, and a detector recovers the audio. The local oscillator runs at the station frequency plus the I F. A catch: a station at the signal plus two I F, the image frequency, also lands on the I F, and must be filtered out before the mixer.",
+   "title": "SUPERHET RECEIVER",
+   "given": [
+    "tune 1000 kHz, IF = 455 kHz"
+   ],
+   "lines": [
+    "LO = 1000 + 455 = 1455 kHz",
+    "image = 1000 + 2×455 = 1910 kHz",
+    "AM IF 455 kHz · FM IF 10.7 MHz",
+    "AM detector: envelope (diode + RC)",
+    "fixed IF → easy sharp filtering"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: AM and FM",
+   "narration": "Let's test. A carrier of one hundred watts is modulated at m equals zero point five: total power? One hundred times one plus zero point two five over two, one hundred twelve point five watts. An A M signal has a carrier at six hundred kilohertz and audio up to five kilohertz: bandwidth? Ten kilohertz. An F M signal has deviation fifty kilohertz and audio ten kilohertz: bandwidth by Carson? Two times sixty, one hundred and twenty kilohertz. What happens when m equals one point two? Over modulation, envelope distortion.",
+   "title": "PLACEMENT: AM & FM",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "Pc = 100 W, m = 0.5 → Pt = 112.5 W",
+    "fc 600 kHz, fm 5 kHz → BW = 10 kHz",
+    "Δf 50 kHz, fm 10 kHz → B = 120 kHz",
+    "m = 1.2 → over-modulation",
+    "β = 50/10 = 5"
+   ]
+  }
+ ]
+}

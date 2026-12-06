@@ -1,0 +1,114 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Synthesis and timing",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Synthesis and timing",
+   "kicker": "VLSI · ONE SHOT",
+   "title": "SYNTHESIS & STA",
+   "subtitle": "Turning code into gates that meet timing",
+   "narration": "Chapter two: synthesis turns R T L into real gates, and static timing analysis proves the chip can run at its target clock. Setup time, hold time and slack numericals are the most asked V L S I interview questions, so we'll go slowly."
+  },
+  {
+   "type": "dflow",
+   "mode": "synth",
+   "chapter": "Synthesis",
+   "narration": "Synthesis tools like Design Compiler or Genus read the Verilog, plus a standard cell library from the foundry, and timing constraints in an S D C file: the clock period, input and output delays. They translate the code into a netlist: a list of real library gates, NANDs, NORs, flip flops, and how they connect, optimised for timing, area and power. Logic equivalence checking then proves the netlist does exactly what the R T L did."
+  },
+  {
+   "type": "dig",
+   "mode": "dff",
+   "chapter": "Flip-flops: setup and hold",
+   "narration": "Everything in timing comes back to the flip flop. It samples D at the rising clock edge. But it needs D to be stable for a short time before the edge, the setup time, and after the edge, the hold time. If D changes inside that window, the flip flop can go metastable: stuck between zero and one for a while. Static timing analysis checks every path in the chip to make sure data always arrives outside that window."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Setup check",
+   "narration": "The setup check. Data leaves flip flop one at a clock edge, goes through logic, and must reach flip flop two before the next edge, minus the setup time. Clock period ten nanoseconds. Clock to Q delay one, logic delay six, setup time one. Data arrives at one plus six, seven nanoseconds. It's required by ten minus one, nine. Setup slack: required minus arrival, nine minus seven, plus two nanoseconds. Positive slack means it passes. The maximum frequency: one over the sum, one over eight nanoseconds, one hundred twenty five megahertz.",
+   "title": "SETUP SLACK",
+   "given": [
+    "T = 10 ns, tcq = 1, tlogic = 6, tsu = 1"
+   ],
+   "lines": [
+    "arrival = tcq + tlogic = 7 ns",
+    "required = T − tsu = 9 ns",
+    "setup slack = 9 − 7 = +2 ns ✓",
+    "fmax = 1 / (1 + 6 + 1) = 125 MHz",
+    "fix violation: faster cells, pipeline"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Hold check",
+   "narration": "The hold check is about the same clock edge: new data must not race through and corrupt the value flip flop two is still capturing. Arrival: clock to Q plus the minimum logic delay, must be greater than the hold time. Clock to Q zero point five, minimum logic zero point two, hold time one. Arrival zero point seven, required one: slack minus zero point three: violation! Hold doesn't depend on the clock period, so slowing the clock never fixes it. The fix: add buffers to delay the data path.",
+   "title": "HOLD SLACK",
+   "given": [
+    "tcq = 0.5, tmin = 0.2, th = 1"
+   ],
+   "lines": [
+    "hold slack = (tcq + tmin) − th",
+    "= 0.7 − 1.0 = −0.3 ns ✗",
+    "independent of clock period!",
+    "fix: insert delay buffers",
+    "setup: max delay · hold: min delay"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Clock skew",
+   "narration": "With clock skew, the clock reaches flip flop two later than flip flop one, by skew s. Positive skew helps setup: required time becomes T plus s minus setup. But it hurts hold: required becomes hold plus s. Example: T ten, skew one: setup required eleven minus one, ten. For hold, with skew one, the hold requirement grows to two. Clock tree synthesis aims to keep skew close to zero. Also: clock jitter and uncertainty eat into the margin.",
+   "title": "CLOCK SKEW",
+   "given": [
+    "positive skew s = +1 ns"
+   ],
+   "lines": [
+    "setup: tcq + tlogic ≤ T + s − tsu",
+    "hold: tcq + tmin ≥ th + s",
+    "+skew helps setup, hurts hold",
+    "−skew helps hold, hurts setup",
+    "uncertainty (jitter) reduces margin"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "DFT: design for test",
+   "narration": "After manufacturing, every chip must be tested for defects. Design for test adds scan chains: all flip flops are linked into long shift registers in test mode, so a tester can shift in any state, run one clock, and shift out the result. Automatic test pattern generation finds patterns that detect stuck at faults: a wire stuck at zero or one. Memory B I S T, built in self test, tests the SRAMs. J TAG gives a standard test port.",
+   "title": "DFT",
+   "given": [
+    "test after fabrication"
+   ],
+   "lines": [
+    "scan chain: FFs → shift register",
+    "ATPG: patterns for stuck-at faults",
+    "MBIST: memory self-test",
+    "JTAG boundary scan",
+    "fault coverage target > 99%"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: timing",
+   "narration": "Questions. Clock to Q two, logic five, setup one: max frequency? One over eight nanoseconds, one twenty five megahertz. Can a hold violation be fixed by reducing frequency? No. Setup violation of zero point two nanoseconds: three fixes? Upsize cells, reduce logic levels, use useful skew, or pipeline. What causes metastability? Violating setup or hold, especially crossing clock domains. Fix for clock domain crossing? A two flip flop synchronizer for single bits, or a FIFO with Gray code pointers.",
+   "title": "PLACEMENT: TIMING",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "fmax = 1 / (2 + 5 + 1) = 125 MHz",
+    "hold: frequency doesn't help",
+    "setup fix: upsize, fewer levels, pipeline",
+    "CDC: 2-FF synchronizer",
+    "multi-bit CDC: async FIFO (Gray)"
+   ]
+  }
+ ]
+}

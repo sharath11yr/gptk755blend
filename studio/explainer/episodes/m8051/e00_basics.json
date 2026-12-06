@@ -1,0 +1,110 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "8051 basics",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "The 8051 microcontroller",
+   "kicker": "8051 · ONE SHOT",
+   "title": "8051 MICROCONTROLLER",
+   "subtitle": "Architecture, pins, memory, programming",
+   "narration": "Welcome to the complete eight zero five one microcontroller course in one video. We'll see what a microcontroller is, how it differs from a microprocessor, RISC versus CISC, the eight zero five one's architecture, pins, memory, registers, addressing modes, instructions, timers, serial port and interrupts, with real programs and placement questions after every topic."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Microprocessor vs microcontroller",
+   "narration": "A microprocessor, like an Intel Core or the old eight zero eight five, is just the C P U on a chip. To build a computer, you add RAM, ROM, timers and input output chips outside. A microcontroller puts the C P U, RAM, ROM, timers, serial port and I O pins all on one chip: a complete small computer. That makes it cheap, small and low power, perfect for washing machines, remotes, cars and toys. The eight zero five one, made by Intel in nineteen eighty, is the classic one taught everywhere.",
+   "title": "MPU vs MCU",
+   "given": [
+    "placement favourite"
+   ],
+   "lines": [
+    "microprocessor: CPU only, add RAM/ROM/IO",
+    "microcontroller: CPU + RAM + ROM + IO on one chip",
+    "MPU: PCs, high speed, general purpose",
+    "MCU: embedded, low cost, low power",
+    "8051: 8-bit, Intel 1980"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "RISC vs CISC",
+   "narration": "Two philosophies of instruction sets. C I S C, complex instruction set computer: many powerful instructions of different lengths, some taking many cycles; one instruction can do a lot, like multiply straight from memory. The eight zero five one and x eighty six are C I S C. R I S C, reduced instruction set computer: few, simple, fixed length instructions, each taking one cycle, with only load and store touching memory, and lots of registers. Easy to pipeline. A R M, RISC five and A V R are R I S C.",
+   "title": "RISC vs CISC",
+   "given": [
+    "placement favourite"
+   ],
+   "lines": [
+    "CISC: many complex, variable-length instr",
+    "CISC: memory operands, multi-cycle (8051, x86)",
+    "RISC: few simple, fixed-length instr",
+    "RISC: load/store, 1 cycle, many registers",
+    "RISC: easy pipelining (ARM, RISC-V, AVR)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Von Neumann vs Harvard",
+   "narration": "Another classic. Von Neumann architecture uses one memory and one bus for both program and data, so the C P U can't fetch an instruction and read data at the same time: the von Neumann bottleneck. Harvard architecture has separate memories and buses for code and data, so both can happen together. The eight zero five one is Harvard: separate code memory, up to sixty four kilobytes, and data memory, up to sixty four kilobytes external. Most modern C P Us are Harvard inside, at the cache level.",
+   "title": "VON NEUMANN vs HARVARD",
+   "given": [
+    "8051 = Harvard"
+   ],
+   "lines": [
+    "Von Neumann: one memory for code + data",
+    "→ bottleneck: one access at a time",
+    "Harvard: separate code & data memory",
+    "→ fetch + data access together",
+    "8051: 64 KB code + 64 KB data spaces"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "8051 features",
+   "narration": "The eight zero five one at a glance. An eight bit C P U. Four kilobytes of on chip ROM for the program. One hundred twenty eight bytes of on chip RAM. Four eight bit I O ports: thirty two I O pins. Two sixteen bit timers. One full duplex serial port. Five interrupt sources. And a twelve megahertz typical crystal, where one machine cycle equals twelve clock cycles. The eight zero five two has two fifty six bytes of RAM, eight kilobytes of ROM and three timers.",
+   "title": "8051 FEATURES",
+   "given": [
+    "memorize this"
+   ],
+   "lines": [
+    "8-bit CPU, 40-pin DIP",
+    "4 KB ROM, 128 B RAM",
+    "4 ports × 8 = 32 I/O lines",
+    "2 × 16-bit timers, 1 serial port",
+    "5 interrupts · 1 machine cycle = 12 clocks",
+    "8052: 256 B RAM, 8 KB ROM, 3 timers"
+   ]
+  },
+  {
+   "type": "cpu",
+   "mode": "pins",
+   "chapter": "Pin diagram",
+   "narration": "Here's the forty pin chip. Pins one to eight: port one, plain I O. Pin nine: reset, active high. Pins ten to seventeen: port three, which doubles as serial receive and transmit, two external interrupts, two timer inputs, and read and write for external memory. Eighteen and nineteen: the crystal. Twenty: ground. Twenty one to twenty eight: port two, which also gives the high address byte. Twenty nine, P SEN, reads external program memory. Thirty, A L E, latches the low address. Thirty one, E A: tie it high to use internal ROM. Thirty two to thirty nine: port zero, which carries both the low address and data, and needs pull up resistors. And pin forty: V C C, five volts."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: basics",
+   "narration": "Quick questions. How many I O pins does the eight zero five one have? Thirty two. Which port needs external pull up resistors? Port zero, it's open drain. What does E A equal zero do? Forces program fetch from external memory. Crystal eleven point zero five nine two megahertz: machine cycle time? Twelve divided by eleven point zero five nine two megahertz: one point zero eight five microseconds. Why that odd crystal? It divides exactly into standard serial baud rates like nine thousand six hundred.",
+   "title": "PLACEMENT: 8051 BASICS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "I/O pins: 32 (P0–P3)",
+    "P0 needs pull-ups (open drain)",
+    "EA = 0 → external code memory",
+    "11.0592 MHz → 1 MC = 1.085 µs",
+    "12 MHz → 1 MC = 1 µs",
+    "ALE demultiplexes AD0–AD7"
+   ]
+  }
+ ]
+}

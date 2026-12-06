@@ -4025,3 +4025,217 @@ export const DigScene: React.FC<any> = ({ dur, mode = "gates", gate = "AND", n =
   return <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%">{body}</svg></AbsoluteFill>;
 };
 ANALOG_SCENES.dig = DigScene;
+
+// ---------- Communication, processors/memory, and C-in-memory scenes ----------
+const useP = (dur: number) => { const fr = useCurrentFrame(); return { fr, t: fr / 30, p: interpolate(fr, [dur * 0.04, dur * 0.96], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }; };
+const TT = { fill: L.text, fontFamily: MONO, fontWeight: 700 } as const;
+const sideP = (p: number, title: string, lines: string[]) => <g><text x={1440} y={200} textAnchor="middle" {...TT} fontSize={32}>{title}</text>
+  {lines.map((l, k) => <text key={k} x={1090} y={300 + k * 68} fill={L.text} fontFamily={MONO} fontSize={26} fontWeight={600} opacity={interpolate(p, [k * 0.1, k * 0.1 + 0.05], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}>{l}</text>)}</g>;
+const plot = (fn: (x: number) => number, x0: number, x1: number, yc: number, amp: number, col: string, n = 600, upto = 1, w = 5) =>
+  <polyline points={Array.from({ length: Math.max(2, Math.floor(n * Math.min(1, upto))) }, (_, i) => { const x = i / (n - 1); return `${x0 + x * (x1 - x0)},${yc - fn(x) * amp}`; }).join(" ")} fill="none" stroke={col} strokeWidth={w} strokeLinejoin="round" />;
+const lab = (x: number, y: number, s: string, col: string = L.text, fs = 24, anchor: "start" | "middle" | "end" = "start") => <text x={x} y={y} textAnchor={anchor} {...TT} fill={col} fontSize={fs}>{s}</text>;
+const cell = (x: number, y: number, w: number, h: number, txt: string, on = false, col: string = L.green, fs = 22) => <g><rect x={x} y={y} width={w} height={h} rx={6} fill={on ? "rgba(46,196,160,0.28)" : L.bg0} stroke={on ? col : L.wire} strokeWidth={3} />
+  <text x={x + w / 2} y={y + h / 2 + fs * 0.36} textAnchor="middle" {...TT} fontSize={fs} fill={on ? L.text : L.text}>{txt}</text></g>;
+const S2P = Math.PI * 2;
+
+/** Communication: wave, am, fm, ask, fsk, psk, qpsk, qam, sample, alias, pcm, spectrum, antenna, mux */
+export const ComScene: React.FC<any> = ({ dur, mode = "wave", f = 100 }) => {
+  const { t, p } = useP(dur); let body: React.ReactNode;
+  const X0 = 140, X1 = 1000;
+  if (mode === "wave") { const lam = 300 / f; const ph = t * 0.6;
+    body = <g><line x1={X0} y1={520} x2={X1} y2={520} stroke={L.dim} strokeWidth={2} />{plot((x) => Math.sin(S2P * (3 * x - ph)), X0, X1, 520, 160, L.cyan)}
+      <line x1={X0 + (X1 - X0) * (0.25 + ph % 1) / 3} y1={300} x2={X0 + (X1 - X0) * (1.25 + ph % 1) / 3} y2={300} stroke={L.amber} strokeWidth={4} markerEnd="" />
+      {lab(X0 + (X1 - X0) * (0.75 + ph % 1) / 3, 285, "λ (one wavelength)", L.amber, 24, "middle")}
+      {lab(X0, 760, "amplitude = height · frequency = waves per second", L.dim, 22)}
+      {sideP(p, "FREQUENCY & WAVELENGTH", [`f = ${f} MHz (cycles per second)`, `T = 1/f = ${(1000 / f).toFixed(f >= 100 ? 0 : 1)} ns`, "λ = c / f,  c = 3×10⁸ m/s", `λ = 300 / ${f} MHz = ${lam < 1 ? (lam * 100).toFixed(0) + " cm" : lam.toFixed(lam < 10 ? 1 : 0) + " m"}`, "higher frequency → shorter λ", "→ smaller antennas"])}</g>; }
+  else if (mode === "am" || mode === "fm") { const fmm = 2, fc = 22, m = 0.6, beta = 5;
+    const msg = (x: number) => Math.sin(S2P * fmm * x); const car = (x: number) => Math.sin(S2P * fc * x);
+    const out = mode === "am" ? (x: number) => (1 + m * msg(x)) * car(x) / (1 + m) : (x: number) => Math.sin(S2P * fc * x - beta * Math.cos(S2P * fmm * x));
+    body = <g>{lab(X0, 215, "message (voice / data)", L.amber, 22)}{plot(msg, X0, X1, 290, 60, L.amber, 600, p * 3)}
+      {lab(X0, 410, "carrier (high frequency)", L.cyan, 22)}{plot(car, X0, X1, 500, 60, L.cyan, 1200, Math.max(0, p * 3 - 0.6))}
+      {lab(X0, 630, mode === "am" ? "AM output: amplitude follows the message" : "FM output: frequency follows the message", L.green, 22)}
+      {plot(out, X0, X1, 760, 100, L.green, 1600, Math.max(0, p * 3 - 1.2))}
+      {mode === "am" && p > 0.45 && <>{plot((x) => (1 + m * msg(x)) / (1 + m), X0, X1, 760, 100, L.amber, 300, 1, 3)}{plot((x) => -(1 + m * msg(x)) / (1 + m), X0, X1, 760, 100, L.amber, 300, 1, 3)}</>}
+      {sideP(p, mode === "am" ? "AMPLITUDE MODULATION" : "FREQUENCY MODULATION", mode === "am" ? ["s(t) = Ac[1 + m·sin ωm t]·sin ωc t", `modulation index m = Am/Ac = ${m}`, "m > 1 → over-modulation, distortion", "bandwidth = 2 × fm", "Pt = Pc(1 + m²/2)", "simple receiver, but noisy"] : ["frequency changes with the message", "Δf = frequency deviation", "β = Δf / fm (modulation index)", "Carson BW = 2(Δf + fm)", "amplitude constant → noise immune", "FM radio: 88–108 MHz, Δf = 75 kHz"])}</g>; }
+  else if (mode === "ask" || mode === "fsk" || mode === "psk") { const bits = [1, 0, 1, 1, 0, 0, 1, 0]; const nb = bits.length; const bw = (X1 - X0) / nb;
+    const fn = (x: number) => { const b = bits[Math.min(nb - 1, Math.floor(x * nb))]; const cyc = 3;
+      if (mode === "ask") return b ? Math.sin(S2P * cyc * nb * x) : 0;
+      if (mode === "fsk") return Math.sin(S2P * (b ? 4 : 2) * nb * x);
+      return Math.sin(S2P * cyc * nb * x + (b ? 0 : Math.PI)); };
+    body = <g>{bits.map((b, k) => <g key={k}>{cell(X0 + k * bw + 6, 230, bw - 12, 70, String(b), b === 1, L.green, 32)}<line x1={X0 + k * bw} y1={330} x2={X0 + k * bw} y2={820} stroke={L.wire} strokeDasharray="6 8" strokeWidth={2} /></g>)}
+      <polyline points={bits.flatMap((b, k) => [`${X0 + k * bw},${470 - b * 90}`, `${X0 + (k + 1) * bw},${470 - b * 90}`]).join(" ")} fill="none" stroke={L.amber} strokeWidth={5} />{lab(X0, 360, "data", L.amber, 22)}
+      {plot(fn, X0, X1, 680, 110, L.green, 3000, p * 1.2)}{lab(X0, 550, mode.toUpperCase() + " signal", L.green, 22)}
+      {sideP(p, mode === "ask" ? "ASK: AMPLITUDE SHIFT KEYING" : mode === "fsk" ? "FSK: FREQUENCY SHIFT KEYING" : "PSK: PHASE SHIFT KEYING", mode === "ask" ? ["1 → carrier ON, 0 → carrier OFF", "also called On-Off Keying (OOK)", "simplest, used in optical fiber, RFID", "BW = 2 × bit rate (approx)", "weakness: noise changes amplitude"] : mode === "fsk" ? ["1 → high frequency f1", "0 → low frequency f2", "amplitude constant → noise robust", "BW = |f1 − f2| + 2 × bit rate", "old modems, Bluetooth (GFSK), pagers"] : ["1 → phase 0°, 0 → phase 180°", "watch the wave flip at each change", "BPSK: 1 bit per symbol", "BW = 2 × bit rate, best noise immunity", "QPSK: 4 phases → 2 bits per symbol", "Wi-Fi, satellites, GPS"])}</g>; }
+  else if (mode === "qpsk" || mode === "qam") { const q = mode === "qam"; const pts: [number, number, string][] = [];
+    if (q) { const lv = [-3, -1, 1, 3]; const g = ["00", "01", "11", "10"]; lv.forEach((i, a) => lv.forEach((qq, b) => pts.push([i, qq, g[a] + g[3 - b]]))); }
+    else pts.push([1, 1, "00"], [-1, 1, "01"], [-1, -1, "11"], [1, -1, "10"]);
+    const sc = q ? 85 : 200; const cx = 560, cy = 540; const cur = Math.floor(t * 0.9) % pts.length;
+    body = <g><line x1={cx - 380} y1={cy} x2={cx + 380} y2={cy} stroke={L.dim} strokeWidth={3} /><line x1={cx} y1={cy - 380} x2={cx} y2={cy + 380} stroke={L.dim} strokeWidth={3} />
+      {lab(cx + 390, cy + 8, "I", L.dim, 26)}{lab(cx + 10, cy - 385, "Q", L.dim, 26)}
+      {!q && <circle cx={cx} cy={cy} r={sc * Math.SQRT2} fill="none" stroke={L.wire} strokeDasharray="8 8" strokeWidth={2} />}
+      {pts.map(([i, qq, s], k) => <g key={k}>{k === cur && <line x1={cx} y1={cy} x2={cx + i * sc} y2={cy - qq * sc} stroke={L.amber} strokeWidth={4} />}<circle cx={cx + i * sc} cy={cy - qq * sc} r={q ? 16 : 22} fill={k === cur ? L.amber : L.green} />
+        {lab(cx + i * sc, cy - qq * sc - (q ? 24 : 34), s, k === cur ? L.amber : L.text, q ? 18 : 26, "middle")}</g>)}
+      {sideP(p, q ? "16-QAM CONSTELLATION" : "QPSK CONSTELLATION", q ? ["amplitude AND phase both change", "16 points → 4 bits per symbol", "Gray coded: neighbours differ by 1 bit", "more points → faster but needs low noise", "64/256-QAM: Wi-Fi, 4G/5G, cable TV", "bit rate = symbol rate × log₂M"] : ["4 phases: 45°, 135°, 225°, 315°", "each symbol carries 2 bits", "same BW as BPSK → double data rate", "Gray code: neighbours differ by 1 bit", "1 Msymbol/s → 2 Mbit/s", "dot = one symbol (I, Q)"])}</g>; }
+  else if (mode === "sample" || mode === "alias" || mode === "pcm") { const al = mode === "alias"; const fs = al ? 6 : 16; const sig = (x: number) => Math.sin(S2P * (al ? 5 : 2) * x) * (mode === "pcm" ? 0.9 : 1);
+    const n = Math.floor(fs * Math.min(1, p * 1.4)); const yc = 540, A = 220;
+    const qz = (v: number) => Math.round((v + 1) * 3.5) / 3.5 - 1;
+    body = <g><line x1={X0} y1={yc} x2={X1} y2={yc} stroke={L.dim} strokeWidth={2} />{plot(sig, X0, X1, yc, A, L.cyan, 1200, 1, 4)}
+      {Array.from({ length: n + 1 }, (_, k) => { const x = k / fs; const v = mode === "pcm" ? qz(sig(x)) : sig(x); const px = X0 + x * (X1 - X0);
+        return <g key={k}><line x1={px} y1={yc} x2={px} y2={yc - v * A} stroke={L.amber} strokeWidth={4} /><circle cx={px} cy={yc - v * A} r={10} fill={L.amber} />
+          {mode === "pcm" && <text x={px} y={yc + 290} textAnchor="middle" {...TT} fontSize={14} fill={L.green}>{Math.round((v + 1) * 3.5).toString(2).padStart(3, "0")}</text>}</g>; })}
+      {mode === "pcm" && Array.from({ length: 8 }, (_, k) => <g key={k}><line x1={X0} y1={yc - (k / 3.5 - 1) * A} x2={X1} y2={yc - (k / 3.5 - 1) * A} stroke={L.wire} strokeDasharray="4 8" strokeWidth={1.5} />{lab(X0 - 10, yc - (k / 3.5 - 1) * A + 6, k.toString(2).padStart(3, "0"), L.dim, 14, "end")}</g>)}
+      {al && p > 0.6 && plot((x) => -Math.sin(S2P * x), X0, X1, yc, A, L.red, 600, 1, 4)}
+      {sideP(p, al ? "ALIASING (fs TOO LOW)" : mode === "pcm" ? "PCM: SAMPLE → QUANTIZE → CODE" : "SAMPLING", al ? ["signal 5 Hz, sampled at only 6 Hz", "fs < 2fm → samples fit a FAKE wave", "red: the 1 Hz alias we 'hear'", "fix: fs ≥ 2fm + anti-alias filter", "wagon wheels spinning backwards!"] : mode === "pcm" ? ["1. sample at fs ≥ 2fm", "2. round to nearest of 2ⁿ levels", "3. write each level as n bits", "3 bits → 8 levels (shown)", "bit rate = n × fs", "phone: 8 bits × 8 kHz = 64 kbps", "SQNR ≈ 6.02n + 1.76 dB"] : ["take the value every Ts seconds", "Nyquist: fs ≥ 2 × fmax", "here: 2 Hz signal, fs = 16 Hz ✓", "voice 3.4 kHz → fs = 8 kHz", "audio CD: 20 kHz → 44.1 kHz", "enough samples → perfect rebuild"])}</g>; }
+  else if (mode === "spectrum") { const fx = (k: number) => 570 + k * 160; const show = Math.min(3, Math.floor(p * 4));
+    body = <g><line x1={160} y1={760} x2={1000} y2={760} stroke={L.dim} strokeWidth={3} />{lab(1000, 800, "f (kHz)", L.dim, 22, "end")}
+      {show >= 1 && <><line x1={fx(0)} y1={760} x2={fx(0)} y2={360} stroke={L.cyan} strokeWidth={10} />{lab(fx(0), 800, "1000", L.cyan, 24, "middle")}{lab(fx(0), 340, "carrier", L.cyan, 22, "middle")}</>}
+      {show >= 2 && [-1, 1].map((s) => <g key={s}><line x1={fx(s)} y1={760} x2={fx(s)} y2={580} stroke={L.amber} strokeWidth={10} />{lab(fx(s), 800, String(1000 + s * 5), L.amber, 24, "middle")}{lab(fx(s), 560, s < 0 ? "LSB" : "USB", L.amber, 22, "middle")}</g>)}
+      {show >= 3 && <><line x1={fx(-1)} y1={870} x2={fx(1)} y2={870} stroke={L.green} strokeWidth={4} />{lab(fx(0), 910, "bandwidth = 2 × 5 = 10 kHz", L.green, 26, "middle")}</>}
+      {sideP(p, "AM SPECTRUM & BANDWIDTH", ["fc = 1000 kHz, fm = 5 kHz", "AM makes 3 frequencies:", "fc − fm, fc, fc + fm", "BW = 2fm = 10 kHz", "DSB-SC: remove carrier, saves power", "SSB: one sideband, BW = fm", "AM stations spaced 10 kHz apart"])}</g>; }
+  else if (mode === "antenna") { const lam = 300 / f; const q = lam / 4;
+    body = <g><line x1={300} y1={820} x2={800} y2={820} stroke={L.wire} strokeWidth={8} />{lab(550, 860, "ground plane", L.dim, 22, "middle")}
+      <line x1={550} y1={820} x2={550} y2={300} stroke={L.amber} strokeWidth={12} /><line x1={620} y1={300} x2={620} y2={820} stroke={L.green} strokeWidth={3} />{lab(640, 570, `λ/4 = ${q < 1 ? (q * 100).toFixed(0) + " cm" : q.toFixed(2) + " m"}`, L.green, 28)}
+      {[0, 1, 2].map((k) => <circle key={k} cx={550} cy={330} r={60 + ((t * 80 + k * 90) % 270)} fill="none" stroke={L.cyan} strokeWidth={3} opacity={1 - ((t * 80 + k * 90) % 270) / 270} />)}
+      {sideP(p, "ANTENNA SIZE", [`f = ${f} MHz`, `λ = 300 / ${f} = ${lam < 1 ? (lam * 100).toFixed(1) + " cm" : lam.toFixed(2) + " m"}`, `monopole λ/4 = ${q < 1 ? (q * 100).toFixed(1) + " cm" : q.toFixed(2) + " m"}`, `dipole λ/2 = ${q * 2 < 1 ? (q * 200).toFixed(1) + " cm" : (q * 2).toFixed(2) + " m"}`, "voice at 3 kHz → λ/4 = 25 km!", "→ why we modulate onto high fc"])}</g>; }
+  else { const k = Math.floor(t * 2) % 12; const cols = [L.amber, L.cyan, L.green];
+    body = <g>{lab(160, 240, "FDM: each user gets a FREQUENCY band", L.text, 26)}
+      {[0, 1, 2].map((c) => <g key={c}><path d={`M ${200 + c * 260} 500 Q ${300 + c * 260} 300 ${400 + c * 260} 500 Z`} fill={cols[c]} opacity={0.5} stroke={cols[c]} strokeWidth={4} />{lab(300 + c * 260, 540, `user ${c + 1}`, cols[c], 22, "middle")}</g>)}
+      <line x1={160} y1={500} x2={1000} y2={500} stroke={L.dim} strokeWidth={3} />{lab(1000, 540, "f", L.dim, 22, "end")}{lab(430, 480, "guard", L.dim, 16, "middle")}{lab(690, 480, "guard", L.dim, 16, "middle")}
+      {lab(160, 660, "TDM: each user gets a TIME slot", L.text, 26)}
+      {Array.from({ length: 12 }, (_, i) => <rect key={i} x={160 + i * 70} y={700} width={64} height={90} rx={6} fill={cols[i % 3]} opacity={i <= k ? 0.75 : 0.15} />)}
+      <line x1={160} y1={810} x2={1000} y2={810} stroke={L.dim} strokeWidth={3} />{lab(1000, 850, "t", L.dim, 22, "end")}
+      {sideP(p, "MULTIPLEXING", ["many signals share one channel", "FDM: different frequencies (radio, TV)", "TDM: take turns in time (phone, GSM)", "CDMA: different codes (3G)", "OFDM: many orthogonal sub-carriers", "(Wi-Fi, 4G, 5G)"])}</g>; }
+  return <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%">{body}</svg></AbsoluteFill>;
+};
+ANALOG_SCENES.com = ComScene;
+
+/** Processor & memory internals: fetch, ram51, pins, pipe, stack, timer, dram, sram4, cache, hier */
+export const CpuScene: React.FC<any> = ({ dur, mode = "fetch" }) => {
+  const { t, p } = useP(dur); let body: React.ReactNode;
+  if (mode === "fetch") { const prog: [string, string, string][] = [["0000", "74", "MOV A,#05"], ["0001", "05", ""], ["0002", "24", "ADD A,#03"], ["0003", "03", ""], ["0004", "F8", "MOV R0,A"]];
+    const k = Math.min(8, Math.floor(p * 9)); const ins = Math.floor(k / 3), ph = k % 3;
+    const pcs = [0, 2, 4, 5]; const st = [{ A: "00", R0: "00" }, { A: "05", R0: "00" }, { A: "08", R0: "00" }, { A: "08", R0: "08" }];
+    const done = ph === 2 ? ins + 1 : ins; const pc = ph === 0 ? pcs[ins] : pcs[ins + 1]; const ir = ["74", "24", "F8"][ins];
+    const at = pcs[ins];
+    body = <g>{lab(200, 200, "PROGRAM MEMORY (ROM)", L.dim, 22)}
+      {prog.map(([a, h, m], i) => <g key={i}>{lab(150, 268 + i * 80, a, L.dim, 22)}{cell(230, 230 + i * 80, 110, 64, h, (i === at || (ph === 2 && ins < 2 && i === at + 1)) , L.amber, 26)}{lab(360, 270 + i * 80, m, L.dim, 20)}</g>)}
+      <line x1={340} y1={262 + at * 80} x2={620} y2={330} stroke={ph < 2 ? L.amber : L.wire} strokeWidth={5} />{lab(560, 225, "data bus", L.amber, 18, "middle")}
+      {cell(640, 260, 220, 80, `PC = ${pc.toString(16).toUpperCase().padStart(4, "0")}`, ph === 0, L.cyan, 26)}
+      {cell(640, 380, 220, 80, `IR = ${ir}`, ph === 0, L.amber, 26)}
+      {cell(640, 500, 220, 80, ph >= 1 ? ["MOV A,#d", "ADD A,#d", "MOV R0,A"][ins] : "decode…", ph === 1, L.cyan, 22)}
+      {cell(640, 640, 220, 80, `A = ${st[done].A}`, ph === 2 && ins < 2, L.green, 26)}{cell(640, 760, 220, 80, `R0 = ${st[done].R0}`, ph === 2 && ins === 2, L.green, 26)}
+      {lab(750, 900, ["1. FETCH", "2. DECODE", "3. EXECUTE"][ph], L.amber, 34, "middle")}
+      {sideP(p, "FETCH → DECODE → EXECUTE", ["PC holds the next address", "fetch: opcode → IR, PC + 1", "decode: control unit reads opcode", "execute: ALU works, result stored", "74 05 → A = 05", "24 03 → A = 05 + 03 = 08", "F8 → R0 = A = 08"])}</g>; }
+  else if (mode === "ram51") { const segs: [number, number, string, string][] = [[0x00, 0x1f, "00–1F  register banks 0–3 (R0–R7 ×4)", L.cyan], [0x20, 0x2f, "20–2F  bit-addressable (128 bits)", L.amber], [0x30, 0x7f, "30–7F  general RAM / stack", L.green], [0x80, 0xff, "80–FF  SFRs: A, B, PSW, SP, DPTR, P0–P3…", L.red]];
+    const k = Math.min(4, Math.floor(p * 5) + 1); const y = (a: number) => 900 - a * 2.6;
+    body = <g>{segs.slice(0, k).map(([a, b, s, c], i) => <g key={i}><rect x={200} y={y(b + 1)} width={240} height={(b - a + 1) * 2.6} fill={c} opacity={0.3} stroke={c} strokeWidth={3} />{lab(460, (y(a) + y(b + 1)) / 2 + 8, s, c, 22)}{lab(190, y(a) - 2, a.toString(16).toUpperCase().padStart(2, "0") + "h", L.dim, 16, "end")}</g>)}
+      {lab(190, y(0x100) + 14, "FFh", L.dim, 16, "end")}
+      {sideP(p, "8051 INTERNAL MEMORY", ["4 KB ROM (code), 128 B RAM", "64 KB external code + 64 KB data", "4 banks of R0–R7, chosen by PSW RS1 RS0", "reset: bank 0, SP = 07h", "SFRs: A=E0h B=F0h PSW=D0h SP=81h", "P0=80h P1=90h P2=A0h P3=B0h", "8052: 256 B RAM, 3 timers"])}</g>; }
+  else if (mode === "pins") { const L1 = ["P1.0", "P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.6", "P1.7", "RST", "P3.0 RXD", "P3.1 TXD", "P3.2 INT0", "P3.3 INT1", "P3.4 T0", "P3.5 T1", "P3.6 WR", "P3.7 RD", "XTAL2", "XTAL1", "GND"];
+    const R1 = ["VCC", "P0.0 AD0", "P0.1 AD1", "P0.2 AD2", "P0.3 AD3", "P0.4 AD4", "P0.5 AD5", "P0.6 AD6", "P0.7 AD7", "EA/VPP", "ALE", "PSEN", "P2.7 A15", "P2.6 A14", "P2.5 A13", "P2.4 A12", "P2.3 A11", "P2.2 A10", "P2.1 A9", "P2.0 A8"];
+    const hl = Math.floor(p * 6); const hot = (s: string) => [/^P1/, /^P3/, /^P0/, /^P2/, /RST|XTAL|EA|ALE|PSEN/, /VCC|GND/][Math.min(5, hl)].test(s);
+    body = <g><rect x={420} y={150} width={240} height={790} rx={12} fill={L.panel} stroke={L.wire} strokeWidth={4} /><path d="M 510 150 A 30 30 0 0 0 570 150" fill={L.bg0} stroke={L.wire} strokeWidth={4} />{lab(540, 560, "8051", L.text, 40, "middle")}
+      {L1.map((s, i) => <g key={i}><line x1={380} y1={185 + i * 38.5} x2={420} y2={185 + i * 38.5} stroke={L.wire} strokeWidth={4} />{lab(435, 191 + i * 38.5, String(i + 1), L.dim, 16)}{lab(370, 192 + i * 38.5, s, hot(s) ? L.amber : L.text, 19, "end")}</g>)}
+      {R1.map((s, i) => <g key={i}><line x1={660} y1={185 + i * 38.5} x2={700} y2={185 + i * 38.5} stroke={L.wire} strokeWidth={4} />{lab(645, 191 + i * 38.5, String(40 - i), L.dim, 16, "end")}{lab(710, 192 + i * 38.5, s, hot(s) ? L.amber : L.text, 19)}</g>)}
+      {sideP(p, "8051 PIN DIAGRAM (40-PIN DIP)", ["P1: plain I/O (pins 1–8)", "P3: I/O + serial, interrupts, timers", "P0: I/O + low address/data (needs pull-ups)", "P2: I/O + high address A8–A15", "RST pin 9, XTAL 18–19, EA 31, ALE 30", "VCC 40, GND 20 · 32 I/O lines"])}</g>; }
+  else if (mode === "pipe") { const st = ["IF", "ID", "EX", "MEM", "WB"]; const cols = [L.cyan, L.amber, L.green, L.red, "#a78bfa"]; const cyc = Math.min(9, Math.floor(p * 10) + 1);
+    body = <g>{Array.from({ length: 9 }, (_, c) => lab(330 + c * 80, 240, `${c + 1}`, c < cyc ? L.text : L.dim, 22, "middle"))}{lab(150, 240, "cycle →", L.dim, 22)}
+      {Array.from({ length: 5 }, (_, i) => <g key={i}>{lab(150, 318 + i * 100, `I${i + 1}`, L.text, 26)}{st.map((s, j) => i + j < cyc ? <g key={j}><rect x={292 + (i + j) * 80} y={280 + i * 100} width={76} height={60} rx={6} fill={cols[j]} opacity={0.7} />{lab(330 + (i + j) * 80, 318 + i * 100, s, "#fff", 18, "middle")}</g> : null)}</g>)}
+      {sideP(p, "5-STAGE PIPELINE (RISC)", ["IF fetch · ID decode · EX execute", "MEM memory · WB write back", "like a laundry: overlap the steps", "5 instr: 25 cycles → 9 cycles", "ideal: 1 instruction per cycle", "hazards: data, control, structural", "fix: forwarding, stalls, prediction"])}</g>; }
+  else if (mode === "stack") { const ops = [["reset", 7, []], ["PUSH 0E0h (A=05)", 8, ["05"]], ["PUSH 0F0h (B=09)", 9, ["05", "09"]], ["POP 0E0h → A=09", 8, ["05"]]] as [string, number, string[]][];
+    const k = Math.min(3, Math.floor(p * 4)); const [op, sp, vals] = ops[k];
+    body = <g>{Array.from({ length: 6 }, (_, i) => { const a = 7 + i; const yy = 800 - i * 100; return <g key={i}>{lab(330, yy + 42, a.toString(16).toUpperCase().padStart(2, "0") + "h", L.dim, 22, "end")}{cell(350, yy, 200, 80, a >= 8 && vals[a - 8] ? vals[a - 8] : "", a >= 8 && !!vals[a - 8], L.green, 30)}</g>; })}
+      <polygon points={`${600},${840 - (sp - 7) * 100} ${640},${820 - (sp - 7) * 100} ${640},${860 - (sp - 7) * 100}`} fill={L.amber} />{lab(660, 850 - (sp - 7) * 100, `SP = ${sp.toString(16).toUpperCase().padStart(2, "0")}h`, L.amber, 28)}
+      {lab(450, 230, op, L.text, 30, "middle")}
+      {sideP(p, "STACK (LIFO) IN 8051", ["Last In, First Out, like plates", "8051 SP resets to 07h", "PUSH: SP = SP + 1, then store", "POP: read, then SP = SP − 1", "grows UP in 8051 (down in x86/ARM)", "CALL pushes return address (2 bytes)", "move SP to 30h+ to avoid bank 1"])}</g>; }
+  else if (mode === "timer") { const v = Math.floor(0xfc66 + (0x10000 - 0xfc66) * Math.min(1, p * 1.25)); const of = v >= 0x10000; const show = of ? 0 : v;
+    body = <g>{cell(250, 330, 260, 110, `TH0 = ${(show >> 8).toString(16).toUpperCase().padStart(2, "0")}`, false, L.cyan, 34)}{cell(530, 330, 260, 110, `TL0 = ${(show & 255).toString(16).toUpperCase().padStart(2, "0")}`, false, L.cyan, 34)}
+      <rect x={250} y={500} width={540} height={50} rx={8} fill={L.bg0} stroke={L.wire} strokeWidth={3} /><rect x={250} y={500} width={540 * Math.min(1, (v - 0xfc66) / (0x10000 - 0xfc66))} height={50} rx={8} fill={L.green} />
+      {lab(520, 610, `counts left: ${0x10000 - Math.min(v, 0x10000)}`, L.text, 26, "middle")}{cell(400, 680, 240, 90, `TF0 = ${of ? 1 : 0}`, of, L.red, 32)}{of && lab(520, 830, "overflow! 1 ms delay done", L.red, 28, "middle")}
+      {sideP(p, "8051 TIMER: 1 ms DELAY", ["crystal 11.0592 MHz ÷ 12", "→ 1 count = 1.085 µs", "1 ms ÷ 1.085 µs = 922 counts", "load 65536 − 922 = 64614 = FC66h", "TMOD = 01h (timer 0, mode 1, 16-bit)", "SETB TR0, wait for TF0 = 1", "baud 9600: TH1 = FDh (mode 2)"])}</g>; }
+  else if (mode === "dram") { const cyc = (t % 6) / 6; const lvl = cyc < 0.85 ? 1 - cyc * 0.7 : 1; const bit = lvl > 0.5;
+    body = <g><line x1={200} y1={300} x2={800} y2={300} stroke={L.amber} strokeWidth={6} />{lab(210, 285, "word line", L.amber, 22)}<line x1={300} y1={200} x2={300} y2={900} stroke={L.cyan} strokeWidth={6} />{lab(300, 940, "bit line", L.cyan, 22, "middle")}
+      <line x1={300} y1={450} x2={430} y2={450} stroke={L.wire} strokeWidth={5} /><line x1={430} y1={420} x2={430} y2={480} stroke={L.text} strokeWidth={5} /><line x1={450} y1={400} x2={450} y2={500} stroke={L.text} strokeWidth={5} /><line x1={450} y1={300} x2={450} y2={400} stroke={L.amber} strokeWidth={4} />
+      <line x1={430} y1={480} x2={430} y2={560} stroke={L.wire} strokeWidth={5} /><line x1={460} y1={480} x2={560} y2={480} stroke={L.wire} strokeWidth={5} />{lab(480, 470, "access transistor", L.dim, 18)}
+      <line x1={560} y1={480} x2={560} y2={580} stroke={L.wire} strokeWidth={5} /><line x1={510} y1={580} x2={610} y2={580} stroke={L.text} strokeWidth={7} /><line x1={510} y1={610} x2={610} y2={610} stroke={L.text} strokeWidth={7} /><line x1={560} y1={610} x2={560} y2={680} stroke={L.wire} strokeWidth={5} /><line x1={530} y1={680} x2={590} y2={680} stroke={L.wire} strokeWidth={5} />
+      <rect x={680} y={520} width={60} height={200} fill={L.bg0} stroke={L.wire} strokeWidth={3} /><rect x={680} y={720 - 200 * lvl} width={60} height={200 * lvl} fill={bit ? L.green : L.red} />{lab(710, 760, `${Math.round(lvl * 100)}%`, L.text, 22, "middle")}
+      {lab(710, 500, cyc < 0.85 ? "leaking…" : "REFRESH!", cyc < 0.85 ? L.dim : L.green, 22, "middle")}
+      {sideP(p, "DRAM CELL: 1T1C", ["1 transistor + 1 tiny capacitor", "charged = 1, empty = 0", "charge leaks away in milliseconds", "→ refresh every row every ~64 ms", "read is destructive → write back", "tiny cell → dense, cheap: main RAM", "SRAM 6T: fast, no refresh: cache"])}</g>; }
+  else if (mode === "sram4") { const q = p > 0.5 ? 1 : 0;
+    const res = (x: number, y: number) => <polyline points={`${x},${y} ${x},${y + 10} ${Array.from({ length: 6 }, (_, i) => `${x + (i % 2 ? 16 : -16)},${y + 20 + i * 12}`).join(" ")} ${x},${y + 92} ${x},${y + 100}`} fill="none" stroke={L.amber} strokeWidth={5} />;
+    const nm = (x: number, y: number, on: boolean) => <g><rect x={x - 40} y={y - 40} width={80} height={80} rx={8} fill={on ? "rgba(46,196,160,0.3)" : L.bg0} stroke={on ? L.green : L.dim} strokeWidth={4} />{lab(x, y + 8, "NMOS", L.text, 16, "middle")}</g>;
+    body = <g><line x1={300} y1={220} x2={800} y2={220} stroke={L.red} strokeWidth={6} />{lab(810, 228, "VDD", L.red, 22)}<line x1={300} y1={860} x2={800} y2={860} stroke={L.wire} strokeWidth={6} />{lab(810, 868, "GND", L.dim, 22)}
+      {res(420, 220)}{res(680, 220)}<line x1={420} y1={320} x2={420} y2={600} stroke={L.wire} strokeWidth={5} /><line x1={680} y1={320} x2={680} y2={600} stroke={L.wire} strokeWidth={5} />
+      {nm(420, 640, q === 0)}{nm(680, 640, q === 1)}<line x1={420} y1={680} x2={420} y2={860} stroke={L.wire} strokeWidth={5} /><line x1={680} y1={680} x2={680} y2={860} stroke={L.wire} strokeWidth={5} />
+      <polyline points="420,420 560,420 560,560 620,640 640,640" fill="none" stroke={L.cyan} strokeWidth={4} /><polyline points="680,480 540,480 540,580 480,640 460,640" fill="none" stroke={L.cyan} strokeWidth={4} />
+      <circle cx={420} cy={420} r={30} fill={q ? L.green : "#3a4a5a"} /><text x={420} y={431} textAnchor="middle" {...TT} fontSize={28} fill="#fff">{q}</text><circle cx={680} cy={480} r={30} fill={q ? "#3a4a5a" : L.green} /><text x={680} y={491} textAnchor="middle" {...TT} fontSize={28} fill="#fff">{1 - q}</text>
+      {lab(370, 425, "Q", L.text, 24, "end")}{lab(730, 485, "Q'", L.text, 24)}
+      {sideP(p, "4T SRAM CELL (RESISTOR LOAD)", ["2 cross-coupled NMOS + 2 resistors", "+ 2 access NMOS (not shown) = 4T+2R", "Q = 1 turns right NMOS ON → Q' = 0", "Q' = 0 keeps left NMOS OFF → Q = 1", "smaller than 6T, but static current", "flows → more power, less stable", "6T (PMOS loads): standard today"])}</g>; }
+  else if (mode === "cache") { const req = [0, 1, 4, 0, 8, 1]; const k = Math.min(req.length, Math.floor(p * (req.length + 1)));
+    const lines: (number | null)[] = [null, null, null, null]; const res: string[] = [];
+    req.slice(0, k).forEach((a) => { const i = a % 4, tg = Math.floor(a / 4); if (lines[i] === tg) res.push("HIT"); else { res.push("MISS"); lines[i] = tg; } });
+    body = <g>{lab(200, 220, "CPU asks for addresses:", L.dim, 24)}{req.map((a, i) => <g key={i}>{cell(200 + i * 110, 250, 90, 70, String(a), i < k, res[i] === "HIT" ? L.green : L.red, 28)}{i < k && lab(245 + i * 110, 350, res[i], res[i] === "HIT" ? L.green : L.red, 18, "middle")}</g>)}
+      {lab(200, 440, "direct-mapped cache, 4 lines: line = addr mod 4, tag = addr ÷ 4", L.dim, 20)}
+      {lines.map((tg, i) => <g key={i}>{lab(250, 518 + i * 90, `line ${i}`, L.text, 22, "end")}{cell(270, 480 + i * 90, 160, 70, tg === null ? "empty" : `tag ${tg}`, tg !== null, L.cyan, 22)}{cell(450, 480 + i * 90, 260, 70, tg === null ? "" : `data of addr ${tg * 4 + i}`, tg !== null, L.cyan, 20)}</g>)}
+      {k === req.length && lab(200, 880, "hits 1 / 6 → 0 and 4 and 8 fight for line 0 (conflict misses)", L.amber, 22)}
+      {sideP(p, "CACHE: HIT OR MISS", ["small fast SRAM near the CPU", "hit: found in cache (~1 ns)", "miss: fetch from DRAM (~60 ns)", "AMAT = hit time + miss rate × penalty", "1 + 0.05 × 60 = 4 ns", "misses: compulsory, capacity, conflict", "set-associative reduces conflicts"])}</g>; }
+  else { const lv: [string, string, string][] = [["registers", "~100 B", "0.3 ns"], ["L1 cache (SRAM)", "64 KB", "1 ns"], ["L2 cache", "1 MB", "4 ns"], ["L3 cache", "32 MB", "15 ns"], ["main memory (DRAM)", "16 GB", "60 ns"], ["SSD (flash)", "1 TB", "100 µs"], ["hard disk", "4 TB", "10 ms"]];
+    const k = Math.min(7, Math.floor(p * 8) + 1);
+    body = <g>{lv.slice(0, k).map(([n, s, l], i) => { const w = 140 + i * 110; return <g key={i}><rect x={560 - w / 2} y={200 + i * 100} width={w} height={86} rx={8} fill={[L.red, L.amber, L.amber, L.amber, L.green, L.cyan, L.cyan][i]} opacity={0.35} />{lab(560, 238 + i * 100, n, L.text, 22, "middle")}{lab(560, 268 + i * 100, `${s} · ${l}`, L.dim, 18, "middle")}</g>; })}
+      {sideP(p, "MEMORY HIERARCHY", ["top: fastest, smallest, costliest", "bottom: slowest, biggest, cheapest", "locality makes it work:", "temporal: used again soon", "spatial: neighbours used soon", "registers & cache: volatile SRAM", "flash & disk: non-volatile"])}</g>; }
+  return <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%">{body}</svg></AbsoluteFill>;
+};
+ANALOG_SCENES.cpu = CpuScene;
+
+/** C in memory: layout, calls, ptr, array, heap, compile, struct, endian */
+export const CMemScene: React.FC<any> = ({ dur, mode = "layout" }) => {
+  const { p } = useP(dur); let body: React.ReactNode;
+  const code = (x: number, y: number, ls: string[], hi = -1, fs = 24) => <g>{ls.map((l, i) => <text key={i} x={x} y={y + i * (fs + 14)} fontFamily={MONO} fontSize={fs} fontWeight={600} fill={i === hi ? L.amber : L.text} style={{ fontVariantLigatures: "none", whiteSpace: "pre" }}>{l}</text>)}</g>;
+  if (mode === "layout") { const segs: [string, string, number][] = [["stack ↓ (locals, calls)", L.green, 140], ["free space", L.bg0, 120], ["heap ↑ (malloc)", L.amber, 110], [".bss (zero / uninit globals)", L.cyan, 80], [".data (init globals)", L.cyan, 80], [".rodata (\"strings\", const)", "#a78bfa", 80], [".text (machine code)", L.red, 90]];
+    const k = Math.min(7, Math.floor(p * 8)); let y = 200;
+    const src: [string, number][] = [["int g = 5;", 4], ["int z;", 3], ["const char *s = \"hi\";", 5], ["int main() {", 6], ["  int x = 1;", 0], ["  static int c;", 3], ["  int *p = malloc(4);", 2], ["}", 6]];
+    body = <g>{lab(300, 185, "high address", L.dim, 18, "middle")}{segs.map(([n, c, h], i) => { const yy = y; y += h; return <g key={i}><rect x={160} y={yy} width={300} height={h} fill={c} opacity={i < k ? 0.35 : 0.08} stroke={L.wire} strokeWidth={2} />{lab(310, yy + h / 2 + 7, n, L.text, 17, "middle")}</g>; })}{lab(300, y + 30, "low address", L.dim, 18, "middle")}
+      {code(560, 260, src.map(([s]) => s), -1, 22)}{src.map(([, sg], i) => i < k * 1.2 ? <text key={i} x={1020} y={260 + i * 36} textAnchor="end" fontFamily={MONO} fontSize={18} fontWeight={700} fill={segs[sg][1] === L.bg0 ? L.dim : segs[sg][1]}>{["stack", "", "heap", ".bss", ".data", ".rodata", ".text"][sg]}</text> : null)}
+      {sideP(p, "MEMORY LAYOUT OF A C PROGRAM", ["text: your compiled code (read-only)", "data: globals with a value", "bss: globals = 0 / no value", "heap: malloc, grows upward", "stack: locals & calls, grows down", "x on stack; *p on heap; p on stack", "stack + heap meet → out of memory"])}</g>; }
+  else if (mode === "calls") { const frames: [string, string[]][] = [["main()", ["int a = 3", "ret → OS"]], ["sq(3)", ["int n = 3", "ret → main"]], ["mul(3,3)", ["x=3, y=3", "ret → sq"]]];
+    const seq = [1, 2, 3, 2, 1]; const k = seq[Math.min(4, Math.floor(p * 5))];
+    body = <g>{frames.slice(0, k).map(([n, ls], i) => <g key={i}><rect x={200} y={760 - i * 190} width={400} height={170} rx={8} fill={i === k - 1 ? "rgba(46,196,160,0.25)" : L.bg0} stroke={i === k - 1 ? L.green : L.wire} strokeWidth={4} />{lab(220, 800 - i * 190, n, L.amber, 26)}{ls.map((l, j) => lab(240, 840 - i * 190 + j * 36, l, L.text, 22))}</g>)}
+      {lab(640, 860 - (k - 1) * 190, "← SP (top)", L.amber, 24)}{lab(400, 970, "stack grows downward in address (drawn upward)", L.dim, 18, "middle")}
+      {code(700, 260, ["int mul(int x,int y){ return x*y; }", "int sq(int n){ return mul(n,n); }", "int main(){ int a=3; sq(a); }"], [2, 1, 0, 1, 2][Math.min(4, Math.floor(p * 5))] , 20)}
+      {sideP(p, "", [])}{lab(1090, 520, "each call PUSHES a frame:", L.text, 26)}{["args, return address, locals", "return POPS it, locals vanish", "infinite recursion → stack overflow", "never return a pointer to a local!", "recursion depth = frames on stack"].map((s, i) => lab(1090, 590 + i * 60, s, L.text, 24))}</g>; }
+  else if (mode === "ptr") { const k = Math.min(3, Math.floor(p * 4)); const xv = k >= 3 ? 20 : 10;
+    body = <g>{cell(200, 380, 260, 120, String(xv), k >= 3, L.green, 44)}{lab(330, 360, "int x", L.text, 26, "middle")}{lab(330, 540, "address 0x1000", L.dim, 22, "middle")}
+      {k >= 1 && <>{cell(640, 380, 260, 120, k >= 2 ? "0x1000" : "?", k >= 2, L.cyan, 38)}{lab(770, 360, "int *p", L.text, 26, "middle")}{lab(770, 540, "address 0x2000", L.dim, 22, "middle")}</>}
+      {k >= 2 && <path d="M 640 470 C 560 620 520 620 460 470" fill="none" stroke={L.cyan} strokeWidth={5} />}
+      {code(200, 680, ["int x = 10;", "int *p;", "p = &x;      // p holds x's address", "*p = 20;     // change x through p"], k, 26)}
+      {sideP(p, "POINTERS", ["a pointer = a variable holding an address", "&x → address of x (0x1000)", "*p → value at that address", "p = 0x1000, *p = " + xv + ", &p = 0x2000", "sizeof(p) = 8 on 64-bit", "NULL: points nowhere, don't use *", "int **pp: pointer to pointer"])}</g>; }
+  else if (mode === "array") { const k = Math.min(3, Math.floor(p * 4)); const at = [0, 1, 2, 2][k];
+    body = <g>{[10, 20, 30, 40].map((v, i) => <g key={i}>{cell(200 + i * 180, 420, 170, 110, String(v), i === at, L.green, 38)}{lab(285 + i * 180, 400, `a[${i}]`, L.text, 24, "middle")}{lab(285 + i * 180, 570, `0x${(0x100 + i * 4).toString(16)}`, L.dim, 20, "middle")}</g>)}
+      <polygon points={`${285 + at * 180},${600} ${265 + at * 180},${640} ${305 + at * 180},${640}`} fill={L.amber} />{lab(285 + at * 180, 680, ["p = a", "p + 1", "p + 2", "*(p+2) = 30"][k], L.amber, 26, "middle")}
+      {code(200, 790, ["int a[4] = {10, 20, 30, 40};", "int *p = a;          // = &a[0] = 0x100", "p + 1 → 0x104  (moves 4 bytes, not 1!)"], -1, 22)}
+      {sideP(p, "ARRAYS & POINTER MATH", ["elements sit side by side", "a[i] is exactly *(a + i)", "p + 1 jumps sizeof(int) = 4 bytes", "char* +1 → 1 byte, double* +1 → 8", "sizeof(a) = 16, a has 4 elements", "a[4]: out of bounds, no error!", "string = char array ending in '\\0'"])}</g>; }
+  else if (mode === "heap") { const st = ["", "A = malloc(16)", "B = malloc(32)", "free(A)", "C = malloc(8)"]; const k = Math.min(4, Math.floor(p * 5));
+    const blk: [string, number, number, string][] = []; if (k >= 1 && k < 3) blk.push(["A 16B", 0, 16, L.amber]); if (k >= 2) blk.push(["B 32B", 16, 32, L.cyan]); if (k >= 4) blk.push(["C 8B", 0, 8, L.green]);
+    body = <g><rect x={160} y={420} width={840} height={130} fill={L.bg0} stroke={L.wire} strokeWidth={3} />{lab(160, 400, "heap", L.dim, 22)}
+      {blk.map(([n, o, s, c], i) => <g key={i}><rect x={160 + o * 13} y={420} width={s * 13} height={130} fill={c} opacity={0.55} stroke={c} strokeWidth={3} />{lab(160 + o * 13 + s * 6.5, 495, n, L.text, 22, "middle")}</g>)}
+      {k === 3 && lab(160 + 8 * 13, 495, "hole", L.dim, 22, "middle")}{lab(580, 640, st[k], L.amber, 32, "middle")}
+      {code(160, 740, ["int *A = malloc(4 * sizeof(int));", "if (A == NULL) { /* no memory */ }", "free(A);  A = NULL;   // avoid dangling"], -1, 22)}
+      {sideP(p, "HEAP: malloc / free", ["malloc(n): n bytes, returns address", "memory stays until you free() it", "forget free → memory leak", "use after free → dangling pointer", "calloc: zero-filled · realloc: resize", "free holes → fragmentation", "C++ new/delete, Java/Python: GC"])}</g>; }
+  else if (mode === "compile") { const k = Math.min(4, Math.floor(p * 5));
+    const stg: [string, string, string[]][] = [["hello.c", "you write", ["#include <stdio.h>", "#define N 5", "int main(){ printf(\"%d\", N); }"]], ["hello.i", "1. preprocessor (cpp)", ["/* 700 lines of stdio.h */", "int main(){ printf(\"%d\", 5); }"]], ["hello.s", "2. compiler (cc1)", ["main:  mov esi, 5", "       lea rdi, .LC0", "       call printf"]], ["hello.o", "3. assembler (as)", ["7F 45 4C 46 02 01 01 00", "BE 05 00 00 00 48 8D 3D …", "printf: unresolved"]], ["a.out", "4. linker (ld)", ["+ printf from libc", "addresses fixed, ready to run", "loader copies it into RAM"]]];
+    const [fn, how, ls] = stg[k];
+    body = <g>{stg.map(([f], i) => <g key={i}>{cell(140 + i * 175, 220, 160, 64, f, i === k, L.amber, 20)}{i < 4 && lab(305 + i * 175, 262, "→", L.dim, 24, "middle")}</g>)}
+      {lab(160, 380, how, L.amber, 30)}<rect x={150} y={420} width={860} height={260} rx={10} fill={L.panel} stroke={L.wire} strokeWidth={3} />{code(180, 480, ls, -1, 24)}{lab(160, 740, fn, L.dim, 22)}
+      {sideP(p, "HOW C BECOMES A PROGRAM", ["gcc -E: preprocess (#include, #define)", "gcc -S: compile to assembly", "gcc -c: assemble to object file", "gcc: link → executable", "macros are text replacement", "compile error vs link error", "(undefined reference = linker)"])}</g>; }
+  else if (mode === "struct") { const ro = p > 0.5;
+    const a: [string, string][] = ro ? [["i", L.green], ["i", L.green], ["i", L.green], ["i", L.green], ["c", L.amber], ["d", L.cyan], ["pad", L.dim], ["pad", L.dim]] : [["c", L.amber], ["pad", L.dim], ["pad", L.dim], ["pad", L.dim], ["i", L.green], ["i", L.green], ["i", L.green], ["i", L.green], ["d", L.cyan], ["pad", L.dim], ["pad", L.dim], ["pad", L.dim]];
+    body = <g>{code(160, 260, ro ? ["struct S { int i; char c; char d; };", "sizeof = 8"] : ["struct S { char c; int i; char d; };", "sizeof = 12 (not 6!)"], 1, 26)}
+      {a.map(([n, c], i) => <g key={i}><rect x={160 + i * 70} y={480} width={64} height={100} rx={6} fill={c} opacity={n === "pad" ? 0.15 : 0.55} stroke={c} strokeWidth={3} />{lab(192 + i * 70, 540, n, L.text, 20, "middle")}{lab(192 + i * 70, 615, String(i), L.dim, 16, "middle")}</g>)}
+      {sideP(p, "STRUCT PADDING", ["CPU reads an int fastest at address ÷ 4", "compiler adds padding bytes", "char c; int i; char d → 12 bytes", "int i; char c; char d → 8 bytes", "rule: order big → small", "size is a multiple of largest member", "union: all members share memory"])}</g>; }
+  else { const by = ["12", "34", "56", "78"];
+    body = <g>{lab(160, 260, "int v = 0x12345678;  at address 0x100", L.text, 28)}
+      {[["little endian (x86, ARM)", [...by].reverse()], ["big endian (network, 8051 16-bit)", by]].map(([n, b], r) => <g key={r}>{lab(160, 400 + r * 250, n as string, r ? L.cyan : L.green, 26)}{(b as string[]).map((x, i) => <g key={i}>{cell(160 + i * 170, 430 + r * 250, 150, 100, x, p > 0.3 + r * 0.3, r ? L.cyan : L.green, 38)}{lab(235 + i * 170, 565 + r * 250, `0x10${i}`, L.dim, 18, "middle")}</g>)}</g>)}
+      {sideP(p, "ENDIANNESS", ["order of bytes in memory", "little: lowest byte first (78 56 34 12)", "big: highest byte first (12 34 56 78)", "check in C:", "int x = 1; char *c = (char*)&x;", "*c == 1 → little endian", "network byte order = big endian"])}</g>; }
+  return <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%">{body}</svg></AbsoluteFill>;
+};
+ANALOG_SCENES.cmem = CMemScene;

@@ -1,0 +1,88 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Sampling and PCM",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Analog to digital",
+   "kicker": "COMMUNICATION · ONE SHOT",
+   "title": "SAMPLING & PCM",
+   "subtitle": "Turning waves into bits",
+   "narration": "Chapter two: from analog to digital. Modern communication sends bits, not waves. We'll see how to take samples, how fast is fast enough, what goes wrong if we're too slow, and how P C M turns samples into bits."
+  },
+  {
+   "type": "com",
+   "mode": "sample",
+   "chapter": "Sampling",
+   "narration": "To turn a continuous wave into numbers, we measure it at regular moments: every T s seconds. These measurements are samples, the orange stems. The sampling frequency f s is one over T s. Here the signal is two hertz and we sample at sixteen hertz: plenty of samples per wave, and we could rebuild the original perfectly. The Nyquist sampling theorem says: f s must be at least twice the highest frequency in the signal. Voice limited to three point four kilohertz is sampled at eight kilohertz. Music up to twenty kilohertz, at forty four point one kilohertz."
+  },
+  {
+   "type": "com",
+   "mode": "alias",
+   "chapter": "Aliasing",
+   "narration": "What if we sample too slowly? Here's a five hertz signal sampled at only six hertz. Look at the samples. They fit a much slower wave just as well: the red one hertz wave. When we rebuild, we get that fake slow wave: this is aliasing. It's the same effect as car wheels in movies seeming to spin backwards. The fix: sample faster than twice the highest frequency, and put a low pass anti aliasing filter before the sampler to remove anything above f s over two."
+  },
+  {
+   "type": "com",
+   "mode": "pcm",
+   "chapter": "Pulse code modulation",
+   "narration": "P C M has three steps. One, sample. Two, quantize: round each sample to the nearest of a fixed set of levels. With three bits, we have eight levels, shown as dashed lines. Three, encode: write each level as a binary code, shown under each sample. Rounding creates a small error, quantization noise. More bits mean finer levels and less noise: every extra bit adds about six d B of signal to quantization noise ratio. Telephone P C M uses eight bits at eight kilohertz: sixty four kilobits per second."
+  },
+  {
+   "type": "numerical",
+   "chapter": "PCM numericals",
+   "narration": "Let's calculate. Voice, sampled at eight kilohertz, eight bits per sample: bit rate eight times eight, sixty four kilobits per second. A C D: forty four point one kilohertz, sixteen bits, two channels: one point four one megabits per second. Signal to quantization noise ratio for n bits: six point zero two n plus one point seven six d B; for eight bits, about fifty d B. The number of levels is two to the n: eight bits, two hundred fifty six levels. The step size is the full range divided by the number of levels.",
+   "title": "PCM CALCULATIONS",
+   "given": [
+    "fs = 8 kHz, n = 8"
+   ],
+   "lines": [
+    "bit rate = n × fs = 64 kbps",
+    "levels = 2⁸ = 256",
+    "SQNR = 6.02(8) + 1.76 ≈ 49.9 dB",
+    "CD: 44.1k × 16 × 2 = 1.411 Mbps",
+    "step Δ = range / 2ⁿ"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "DM, DPCM and line coding",
+   "narration": "Smarter variants. Delta modulation sends just one bit per sample: up or down. It's simple, but fails if the signal changes faster than the step, slope overload, and gives granular noise when it's flat. D P C M sends the difference from a predicted value, needing fewer bits. Then line coding decides how bits become voltages: N R Z, return to zero, Manchester, where every bit has a transition in the middle, making clock recovery easy; used in Ethernet.",
+   "title": "DM, DPCM & LINE CODES",
+   "given": [
+    "placement theory"
+   ],
+   "lines": [
+    "DM: 1 bit/sample (up/down)",
+    "DM errors: slope overload, granular",
+    "DPCM: send the difference → fewer bits",
+    "NRZ, RZ, AMI, Manchester",
+    "Manchester: mid-bit transition (Ethernet)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: sampling",
+   "narration": "Questions. A signal has components up to five kilohertz: minimum sampling rate? Ten kilohertz, the Nyquist rate. A signal at seven kilohertz sampled at ten kilohertz: what alias appears? Ten minus seven, three kilohertz. How many bits for at least forty d B S Q N R? Forty minus one point seven six, divided by six point zero two: six point three five, so seven bits. Ten signals of four kilohertz each, P C M with eight bits, time multiplexed: ten times eight kilohertz times eight, six hundred forty kilobits per second.",
+   "title": "PLACEMENT: SAMPLING",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "fmax 5 kHz → fs ≥ 10 kHz",
+    "7 kHz at fs 10 kHz → alias 3 kHz",
+    "SQNR ≥ 40 dB → n = 7 bits",
+    "10 ch × 8 kHz × 8 bits = 640 kbps",
+    "T1 line: 24 ch → 1.544 Mbps"
+   ]
+  }
+ ]
+}

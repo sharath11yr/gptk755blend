@@ -1,0 +1,130 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Fabrication, RISC-V, accelerators",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Fab, RISC-V, accelerators",
+   "kicker": "VLSI · ONE SHOT",
+   "title": "FAB · RISC-V · ACCELERATORS",
+   "subtitle": "Making it, and what we build",
+   "narration": "Chapter four: how the layout becomes silicon, a quick tour of fabrication, and then what the industry is building right now: RISC five processors and A I accelerators."
+  },
+  {
+   "type": "fab",
+   "mode": "litho",
+   "chapter": "Photolithography",
+   "narration": "In the fab, the mask pattern is printed onto the wafer by photolithography. The wafer is coated with light sensitive photoresist, light shines through the mask and a lens that shrinks it, and the exposed resist is washed away, leaving the pattern. Advanced nodes use extreme ultraviolet light at thirteen point five nanometers. This is repeated for every layer, dozens of times."
+  },
+  {
+   "type": "fab",
+   "mode": "etch",
+   "chapter": "Etching",
+   "narration": "Etching removes the material not protected by resist, carving the pattern into the layer below. Plasma dry etching cuts straight down, for very fine features."
+  },
+  {
+   "type": "fab",
+   "mode": "implant",
+   "chapter": "Ion implantation",
+   "narration": "Ion implantation fires dopant atoms, like boron or phosphorus, into the silicon to make N type and P type regions, the sources, drains and wells of the transistors. An anneal step then repairs the crystal damage."
+  },
+  {
+   "type": "fab",
+   "mode": "metal",
+   "chapter": "Metal interconnect",
+   "narration": "Finally, layer after layer of copper wiring is added on top, separated by insulators, using the damascene process: etch trenches, fill with copper, polish flat with C M P. A modern chip has over ten metal layers, with more than fifty kilometers of wire."
+  },
+  {
+   "type": "fab",
+   "mode": "package",
+   "chapter": "Test and package",
+   "narration": "The finished wafer is tested die by die, good dies are cut out, and each is packaged: attached to a substrate with bumps or wires, and sealed. Yield, the fraction of good dies, decides the cost of every chip."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Yield and cost",
+   "narration": "A yield numerical. A wafer of three hundred millimeters fits about six hundred dies of one hundred square millimeters. With a defect density of zero point one per square centimeter, the simple Poisson yield is e to the minus area times density: e to the minus one times zero point one, about ninety percent. So about five forty good dies. Doubling the die area lowers yield to eighty two percent and halves the dies per wafer, which is why big chips are so expensive, and why chiplets are popular.",
+   "title": "YIELD",
+   "given": [
+    "A = 1 cm², D = 0.1 /cm²"
+   ],
+   "lines": [
+    "Y = e^(−A·D) = e^(−0.1) ≈ 90%",
+    "600 dies × 0.9 ≈ 540 good",
+    "A = 2 cm² → Y ≈ 82%",
+    "bigger die → fewer, worse yield",
+    "→ chiplets"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "RISC-V",
+   "narration": "RISC five is a free and open instruction set architecture: anyone can build a processor for it without paying license fees, unlike A R M or x eighty six. It's a load store R I S C design with thirty two integer registers, x zero always zero, and fixed thirty two bit instructions. The base set, R V thirty two I, is tiny: about forty instructions. Extensions add features: M for multiply, A for atomics, F and D for floating point, C for compressed sixteen bit instructions, V for vectors. Companies like SiFive and many Indian start ups build RISC five chips.",
+   "title": "RISC-V",
+   "given": [
+    "open ISA"
+   ],
+   "lines": [
+    "RV32I base: ~40 instructions",
+    "32 registers, x0 = 0, 32-bit instr",
+    "formats: R, I, S, B, U, J",
+    "extensions: M A F D C V",
+    "RV64GC: Linux-capable"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "AI accelerators",
+   "narration": "A I workloads are mostly matrix multiplication: millions of multiply and add operations. A general C P U does them one or a few at a time. An accelerator, like Google's T P U, uses a systolic array: a grid of hundreds of multiply accumulate units, with data flowing through rhythmically like a heartbeat, every unit doing useful work every cycle. They use low precision numbers like eight bit integers, and keep data in on chip SRAM, since moving data costs far more energy than computing.",
+   "title": "AI ACCELERATORS",
+   "given": [
+    "matrix multiply = MACs"
+   ],
+   "lines": [
+    "MAC: acc += a × b",
+    "systolic array: grid of MACs",
+    "INT8 / BF16 low precision",
+    "on-chip SRAM: data movement = energy",
+    "GPU, TPU, NPU"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Final round: VLSI",
+   "narration": "Final round. One: P equals alpha C V squared f with alpha zero point two, C one nanofarad, V one volt, f five hundred megahertz? Zero point one watt. Two: T eight nanoseconds, clock to Q one, logic five, setup one: slack? Plus one nanosecond. Three: hold violation, fix? Add delay buffers. Four: a sixteen bit synchronous counter: how many flip flops? Sixteen. Five: what does L V S compare? Layout with schematic. Six: blocking or non blocking for sequential logic? Non blocking. Seven: what's Spike? The RISC five golden reference simulator.",
+   "title": "FINAL ROUND",
+   "given": [
+    "placement-ready"
+   ],
+   "lines": [
+    "P = 0.2 × 1n × 1 × 500M = 0.1 W",
+    "slack = (8 − 1) − (1 + 5) = +1 ns",
+    "hold fix: delay buffers",
+    "LVS: layout vs schematic",
+    "sequential: non-blocking (<=)",
+    "Spike: RISC-V reference ISS"
+   ]
+  },
+  {
+   "type": "lab-outro",
+   "chapter": "Course complete",
+   "title": "VLSI COMPLETE",
+   "lines": [
+    "MOSFET · CMOS · power",
+    "RTL · verification · UVM · Spike",
+    "Synthesis · STA · DFT",
+    "PD · fab · RISC-V · accelerators"
+   ],
+   "cta": "Subscribe for more",
+   "narration": "That completes the V L S I one shot: MOSFETs and CMOS gates, power and delay, specification and R T L, verification with testbenches, UVM, coverage and Spike, synthesis, setup and hold timing, D F T, physical design and sign off, fabrication and yield, RISC five and A I accelerators. Practice the timing numericals: they decide most V L S I interviews. All the best."
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "MOSFET and CMOS",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "VLSI",
+   "kicker": "VLSI · ONE SHOT",
+   "title": "VLSI ONE SHOT",
+   "subtitle": "From transistor to tape-out",
+   "narration": "Welcome to the complete V L S I course in one video. V L S I means very large scale integration: putting billions of transistors on one chip. We'll start with the MOSFET and CMOS gates, then the whole design flow: specification, R T L in Verilog, verification with simulators, UVM and Spike, synthesis, timing analysis, physical design, and fabrication, plus RISC five and A I accelerators. Placement questions after every topic, the kind asked for design and verification roles."
+  },
+  {
+   "type": "numerical",
+   "chapter": "VLSI industry roles",
+   "narration": "First, the map of jobs. Front end: architects write the specification, R T L designers write Verilog, and design verification engineers, the largest group, prove it works. Then synthesis and D F T, design for test. Back end: physical design engineers do floorplanning, placement, clock tree and routing, and S T A engineers check timing. Analog and mixed signal designers do P L Ls and A D Cs. Then the fab makes it, and post silicon validation tests the real chip.",
+   "title": "VLSI ROLES",
+   "given": [
+    "front end → back end → fab"
+   ],
+   "lines": [
+    "architecture / spec",
+    "RTL design (Verilog / SystemVerilog)",
+    "design verification (UVM) — most jobs",
+    "synthesis, DFT, STA",
+    "physical design (PnR)",
+    "analog / mixed-signal, validation"
+   ]
+  },
+  {
+   "type": "fab",
+   "mode": "mosfet",
+   "chapter": "The MOSFET",
+   "narration": "Everything is built from the MOSFET. A silicon body, two doped regions called source and drain, and a gate on top, separated by a very thin oxide. In an N MOS, a positive gate voltage above the threshold V T pulls electrons up under the gate, forming a channel, and current flows from drain to source: switch on. Below V T: off. A P MOS is the opposite, made with holes: on when the gate is low. Channel length L sets the technology node name."
+  },
+  {
+   "type": "numerical",
+   "chapter": "MOSFET equations",
+   "narration": "Interviews ask the basics. Cut off: V G S below V T, no current. Linear region: V D S small, it acts like a resistor. Saturation: V D S at least V G S minus V T: I D equals half mu n C ox, W over L, times V G S minus V T squared. A wider transistor, larger W over L, gives more current: faster but bigger. Electrons move about two to three times faster than holes, so P MOS transistors are made about two to three times wider to match N MOS strength.",
+   "title": "MOSFET REGIONS",
+   "given": [
+    "μnCox = 200 µA/V², W/L = 10, VGS = 1.2 V, VT = 0.4 V"
+   ],
+   "lines": [
+    "cut-off: VGS < VT → ID = 0",
+    "saturation: VDS ≥ VGS − VT",
+    "ID = ½ μnCox (W/L)(VGS − VT)²",
+    "= ½ × 200µ × 10 × 0.64 = 0.64 mA",
+    "PMOS ≈ 2–3× wider (μn ≈ 2.5 μp)"
+   ]
+  },
+  {
+   "type": "dig",
+   "mode": "cmos",
+   "chapter": "CMOS inverter",
+   "narration": "Put one P MOS on top and one N MOS below, gates joined: the CMOS inverter. Input zero: P MOS on, N MOS off: output connected to V D D, one. Input one: N MOS on, P MOS off: output pulled to ground, zero. Notice that in either state, one transistor is off, so there's no path from V D D to ground: almost zero static power. That single fact is why CMOS took over the world."
+  },
+  {
+   "type": "dig",
+   "mode": "nand",
+   "chapter": "CMOS NAND gate",
+   "narration": "A NAND gate: two P MOS in parallel to V D D, two N MOS in series to ground. The output goes to zero only when both N MOS are on: both inputs one. If either input is zero, its P MOS pulls the output high. A NOR is the opposite: P MOS in series, N MOS in parallel. Because P MOS are slow and series P MOS are even slower, NAND is preferred over NOR in CMOS design. Every logic function in a chip comes from these pull up and pull down networks."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Power and delay",
+   "narration": "Where does power go? Dynamic power: every time a node switches, its capacitance charges and discharges: P equals alpha C V squared f, where alpha is the activity factor. Lowering V D D is the most powerful lever, since it's squared. Short circuit power flows briefly while both transistors are partly on. Leakage power flows even when idle, and grows as transistors shrink. Delay is roughly R C: the transistor resistance times the load capacitance.",
+   "title": "CMOS POWER",
+   "given": [
+    "α = 0.1, C = 1 nF, V = 1 V, f = 1 GHz"
+   ],
+   "lines": [
+    "P = α C V² f = 0.1 × 1n × 1 × 1G = 0.1 W",
+    "halve V → ¼ the power",
+    "leakage: Isub, gate oxide, junction",
+    "clock gating: cut α",
+    "power gating: cut leakage"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: CMOS",
+   "narration": "Questions. Why is P MOS wider than N MOS? Hole mobility is lower. Transistors in a three input NAND? Six. Why is NAND preferred over NOR? N MOS in series is less bad than P MOS in series. What happens to dynamic power if voltage drops from one point two to zero point nine volts? Ratio zero point nine over one point two squared: zero point five six: forty four percent saving. What is the switching threshold of a symmetric inverter? About V D D over two.",
+   "title": "PLACEMENT: CMOS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "PMOS wider: μp < μn",
+    "3-input NAND: 6 transistors",
+    "NAND > NOR: series NMOS faster",
+    "1.2 V → 0.9 V: P × 0.56",
+    "symmetric inverter: VM ≈ VDD/2"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Pointers and arrays",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Pointers",
+   "kicker": "C PROGRAMMING · IN MEMORY",
+   "title": "POINTERS · ARRAYS · STRINGS",
+   "subtitle": "The most feared topic, made simple",
+   "narration": "Chapter two: pointers. The topic everyone fears, but it's simple once you see memory as numbered boxes. Pointers, pointer arithmetic, arrays, strings, pointers to pointers, and function pointers."
+  },
+  {
+   "type": "cmem",
+   "mode": "ptr",
+   "chapter": "What is a pointer?",
+   "narration": "Memory is a long row of numbered boxes; each number is an address. int x equals ten puts ten in a box, say at address one thousand hex. int star p declares a pointer: a box that will hold an address. p equals ampersand x: ampersand means address of, so p now holds one thousand hex: p points to x. And star p means the value at the address in p. So star p equals twenty goes to address one thousand and writes twenty: x is now twenty, even though we never wrote x. That's all a pointer is."
+  },
+  {
+   "type": "cmem",
+   "mode": "array",
+   "chapter": "Arrays and pointer arithmetic",
+   "narration": "An array is elements side by side. int a of four: ten, twenty, thirty, forty, at addresses one hundred, one oh four, one oh eight, one oh C hex, four bytes apart. The array name a is the address of the first element. Let p equal a. Now p plus one is not one hundred and one: it's one oh four, because pointer arithmetic moves by the size of the type. p plus two points to thirty. So a of i is exactly the same as star of a plus i. That's why C arrays start at zero: the index is the offset from the start."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Strings",
+   "narration": "A string in C is a char array ending with a zero byte, the null character. char s of brackets equals hello takes six bytes: five letters plus the null. strlen gives five, sizeof gives six. char star t equals hello points to a string literal in read only memory: trying to change it crashes. strcpy doesn't check sizes: copying into a small buffer overflows it, a famous security bug. Use strncpy or snprintf.",
+   "title": "STRINGS",
+   "given": [
+    "char s[] = \"hello\""
+   ],
+   "lines": [
+    "bytes: h e l l o \\0 → 6",
+    "strlen(s) = 5, sizeof(s) = 6",
+    "char *t = \"hi\"; t[0]='H' → crash",
+    "s == t compares addresses!",
+    "use strcmp() to compare text"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pointer puzzles",
+   "narration": "Puzzles. int a of five equals one, two, three, four, five. What's star of a plus three? Four. What's sizeof a? Twenty. sizeof of a pointer? Eight. int star p equals a plus one; p of one? Three. ampersand a plus one? It skips the whole array: address of a plus twenty bytes. A pointer to pointer: int star star pp equals ampersand p; star star pp is the value. And a void pointer can hold any address, but must be cast before dereferencing.",
+   "title": "POINTER PUZZLES",
+   "given": [
+    "int a[5] = {1,2,3,4,5}"
+   ],
+   "lines": [
+    "*(a + 3) = 4",
+    "sizeof(a) = 20 · sizeof(&a[0]) = 8",
+    "int *p = a + 1; p[1] = 3",
+    "&a + 1 → skips whole array (+20)",
+    "int **pp = &p; **pp = 2"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pointer dangers",
+   "narration": "The bugs. An uninitialised pointer, a wild pointer, points anywhere: writing through it corrupts memory. A NULL pointer dereference crashes with a segmentation fault. A dangling pointer points to memory that was freed or a local that went out of scope. Out of bounds access, a of five for a five element array, isn't checked by C: it silently reads or overwrites neighbours. Always initialise pointers, set them to NULL after free, and check bounds.",
+   "title": "POINTER BUGS",
+   "given": [
+    "segfaults explained"
+   ],
+   "lines": [
+    "wild: int *p; *p = 5 → ?",
+    "NULL: *NULL → segmentation fault",
+    "dangling: use after free / return local",
+    "out of bounds: no check in C",
+    "fix: init, NULL after free, check"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Function pointers and const",
+   "narration": "A function also lives at an address in the text segment, so you can point to it. int star f p, in brackets, of int, int, equals add: then f p of two, three calls add. Used for callbacks, like qsort's comparison function. And const with pointers: const int star p: the value is read only, the pointer can move. int star const p: the pointer is fixed, the value can change. Read it right to left.",
+   "title": "FUNCTION PTRS & CONST",
+   "given": [
+    "read right to left"
+   ],
+   "lines": [
+    "int (*fp)(int,int) = add;",
+    "fp(2, 3) → 5 (qsort callbacks)",
+    "const int *p: value fixed, p moves",
+    "int *const p: p fixed, value changes",
+    "const int *const p: both fixed"
+   ]
+  }
+ ]
+}

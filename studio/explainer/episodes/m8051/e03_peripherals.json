@@ -1,0 +1,126 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "8051 peripherals",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Timers, serial, interrupts",
+   "kicker": "8051 · ONE SHOT",
+   "title": "TIMERS · SERIAL · INTERRUPTS",
+   "subtitle": "Talking to the real world",
+   "narration": "Chapter three: the peripherals. The timers, the serial port, and interrupts, plus interfacing L E Ds, switches, displays and motors."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Timer modes and TMOD",
+   "narration": "The eight zero five one has two sixteen bit timers, timer zero and timer one. Each is a pair of registers: T H and T L. As a timer, it counts machine cycles; as a counter, it counts pulses on pin T zero or T one. The T MOD register sets the mode: mode zero, thirteen bit; mode one, sixteen bit; mode two, eight bit auto reload, where T H reloads T L automatically, perfect for baud rates; mode three, split timer. T CON holds the run bits, T R, and overflow flags, T F.",
+   "title": "TIMER MODES",
+   "given": [
+    "TMOD = GATE C/T M1 M0 (×2)"
+   ],
+   "lines": [
+    "mode 0: 13-bit",
+    "mode 1: 16-bit (0000–FFFF)",
+    "mode 2: 8-bit auto-reload",
+    "mode 3: split timer 0",
+    "TMOD = 01h: timer 0, mode 1",
+    "TR0 = run, TF0 = overflow flag"
+   ]
+  },
+  {
+   "type": "cpu",
+   "mode": "timer",
+   "chapter": "Timer: a 1 millisecond delay",
+   "narration": "Let's make a one millisecond delay with timer zero in mode one. The crystal is eleven point zero five nine two megahertz, so each count takes one point zero eight five microseconds. One millisecond needs nine twenty two counts. The timer counts up to F F F F and overflows, so we load sixty five thirty six minus nine twenty two, sixty four six fourteen, which is F C six six hex. Load T H zero with F C, T L zero with six six, set T R zero, and watch: when it rolls over, T F zero becomes one. One millisecond done."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Serial communication",
+   "narration": "The serial port sends bytes one bit at a time over T X D, and receives on R X D. S CON sets the mode; mode one is the common one: eight bit U A R T, with a start bit, eight data bits, and a stop bit. S BUF holds the byte being sent or received; T I and R I flags signal done. Timer one in mode two sets the baud rate. With eleven point zero five nine two megahertz, T H one equals F D gives nine thousand six hundred baud. To send: MOV S BUF, A, then wait for T I, and clear it.",
+   "title": "SERIAL PORT",
+   "given": [
+    "9600 baud, 11.0592 MHz"
+   ],
+   "lines": [
+    "SCON = 50h: mode 1, receive enable",
+    "TMOD = 20h: timer 1, mode 2",
+    "baud = 28800 / (256 − TH1)",
+    "TH1 = FDh → 28800/3 = 9600",
+    "FAh → 4800 · F4h → 2400",
+    "SBUF, TI (sent), RI (received)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Interrupts",
+   "narration": "An interrupt lets hardware stop the main program, run a special routine, then come back. The eight zero five one has five sources: external zero, timer zero, external one, timer one, and serial, plus reset. Each has a fixed vector address: zero zero zero three, zero B, one three, one B and two three hex. The I E register enables them: E A is the master switch. I P sets priority. The default priority order is the same as the list: external zero highest, serial lowest. An interrupt routine ends with RETI, not RET.",
+   "title": "INTERRUPTS",
+   "given": [
+    "IE = EA – ET2 ES ET1 EX1 ET0 EX0"
+   ],
+   "lines": [
+    "INT0 0003h · T0 000Bh · INT1 0013h",
+    "T1 001Bh · serial 0023h",
+    "IE = 82h → EA + timer 0",
+    "default priority: INT0 > T0 > INT1 > T1 > SI",
+    "end ISR with RETI",
+    "polling vs interrupt: CPU free"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Interfacing",
+   "narration": "Real world interfacing. An L E D: port pin through a three thirty ohm resistor; port pins sink current better than they source, so connect the L E D from V C C to the pin and write zero to light it. A switch: pin with a pull up, reads one normally, zero when pressed; add a debounce delay of about twenty milliseconds. A seven segment display: seven port pins through resistors, a lookup table gives the pattern for each digit. Motors and relays need a driver, like a transistor or an L two nine three D, never the pin directly. L C D sixteen by two uses eight data lines plus R S and E.",
+   "title": "INTERFACING",
+   "given": [
+    "5 V, LED 2 V, 10 mA"
+   ],
+   "lines": [
+    "R = (5 − 2) / 10 mA = 300 Ω → 330 Ω",
+    "sink current: LED from VCC to pin",
+    "switch: pull-up + 20 ms debounce",
+    "7-seg common cathode '0' = 3Fh",
+    "motor/relay: transistor or L293D",
+    "ADC0804, DAC0808, LCD 16×2"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Final round: 8051",
+   "narration": "Final round. One: on chip RAM and ROM? One twenty eight bytes and four kilobytes. Two: crystal twelve megahertz, timer mode one, count from zero: maximum delay? Sixty five thirty six microseconds. Three: T H one for forty eight hundred baud at eleven point zero five nine two megahertz? F A. Four: vector address of timer one interrupt? One B hex. Five: which instruction ends an interrupt routine? RETI. Six: R I S C or C I S C? C I S C. Seven: why does port zero need pull ups? It's open drain.",
+   "title": "FINAL ROUND",
+   "given": [
+    "placement-ready"
+   ],
+   "lines": [
+    "RAM 128 B · ROM 4 KB",
+    "12 MHz, mode 1 max = 65.536 ms",
+    "4800 baud → TH1 = FAh",
+    "Timer 1 vector = 001Bh",
+    "ISR ends with RETI",
+    "8051 = CISC, Harvard"
+   ]
+  },
+  {
+   "type": "lab-outro",
+   "chapter": "Course complete",
+   "title": "8051 COMPLETE",
+   "lines": [
+    "MPU vs MCU · RISC vs CISC",
+    "Pins · registers · RAM map · stack",
+    "Addressing modes · instructions",
+    "Timers · serial · interrupts"
+   ],
+   "cta": "Subscribe for more",
+   "narration": "That completes the eight zero five one: microprocessor versus microcontroller, R I S C versus C I S C, the architecture, pins, registers and memory map, addressing modes and instructions with programs, timers, serial port, interrupts and interfacing. Practice the timer and delay calculations, they come up in every interview."
+  }
+ ]
+}

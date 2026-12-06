@@ -1,0 +1,108 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "C basics",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "C programming",
+   "kicker": "C PROGRAMMING · IN MEMORY",
+   "title": "C PROGRAMMING IN MEMORY",
+   "subtitle": "See what your code does inside",
+   "narration": "Welcome to C programming, where we don't just write code: we see exactly where every variable lives in memory and what the machine does. Compilation, data types, operators, control flow, functions and the stack, pointers, arrays, strings, the heap, structures, and the tricky output questions placement interviews love."
+  },
+  {
+   "type": "cmem",
+   "mode": "compile",
+   "chapter": "From source code to a running program",
+   "narration": "What happens when you type g c c hello dot c? Four steps. One, the preprocessor handles lines starting with hash: it pastes in the header files, and replaces macros, so N becomes five. Two, the compiler translates C into assembly language for your C P U. Three, the assembler turns assembly into machine code bytes: an object file, where calls like printf are still unresolved. Four, the linker joins your object file with the library that contains printf, fixes all addresses, and produces the executable. Then the loader copies it into memory and runs main."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Data types and sizes",
+   "narration": "Every variable is just bytes in memory, and its type says how many and how to read them. On a typical sixty four bit system: char is one byte, short two, int four, long eight, float four, double eight, and any pointer eight. A signed char holds minus one twenty eight to one twenty seven; unsigned, zero to two fifty five. An int holds about minus two point one billion to plus two point one billion. Use sizeof to check: sizes depend on the platform.",
+   "title": "DATA TYPES (64-bit)",
+   "given": [
+    "sizeof(...)"
+   ],
+   "lines": [
+    "char 1 · short 2 · int 4 · long 8",
+    "float 4 · double 8 · pointer 8",
+    "signed char: −128 … 127",
+    "unsigned char: 0 … 255",
+    "int: −2³¹ … 2³¹ − 1"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Overflow and type conversion",
+   "narration": "What happens when a number doesn't fit? unsigned char c equals two fifty five; c plus plus: c becomes zero, it wraps around. For signed types, overflow is undefined behaviour. Integer division drops the fraction: seven divided by two is three, and seven percent two is one. If one operand is a float, it's a float division: seven point zero over two is three point five. Mixing signed and unsigned is dangerous: minus one compared with an unsigned one is treated as a huge number, so minus one greater than one u is true!",
+   "title": "CONVERSIONS",
+   "given": [
+    "tricky outputs"
+   ],
+   "lines": [
+    "unsigned char c = 255; c++ → 0",
+    "7 / 2 = 3 · 7 % 2 = 1 · 7.0 / 2 = 3.5",
+    "(int)3.9 = 3 (truncates)",
+    "-1 > 1u → TRUE (converted to unsigned)",
+    "char c = 'A' + 2 → 'C' (65 + 2)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Operators and precedence",
+   "narration": "Operators trip up many students. Increment: i plus plus uses then increments; plus plus i increments then uses. With i equals five, x equals i plus plus gives x five, i six. Logical AND and OR short circuit: in a and and b, if a is false, b is never evaluated. Bitwise: five AND three is one, five OR three is seven, five X O R three is six, one shifted left by three is eight. And precedence: star p plus plus increments the pointer, not the value.",
+   "title": "OPERATORS",
+   "given": [
+    "i = 5"
+   ],
+   "lines": [
+    "x = i++ → x = 5, i = 6",
+    "x = ++i → x = 6, i = 6",
+    "5 & 3 = 1 · 5 | 3 = 7 · 5 ^ 3 = 6",
+    "1 << 3 = 8 · 16 >> 2 = 4",
+    "*p++ → p moves; (*p)++ → value++"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Control flow",
+   "narration": "Control flow in brief. if, else if, else. switch on an integer, where a missing break falls through to the next case: a classic output question. Loops: for when you know the count, while when you don't, and do while, which always runs at least once. break leaves the loop, continue skips to the next iteration. Watch out for a semicolon right after the for: for i equals zero, i less than five, i plus plus, semicolon: the body runs only once, after the loop, with i equal to five.",
+   "title": "CONTROL FLOW",
+   "given": [
+    "output questions"
+   ],
+   "lines": [
+    "switch without break → falls through",
+    "do { } while(0): runs once",
+    "for(i=0;i<5;i++); → empty loop, i = 5",
+    "while(x = 0) → assignment, false",
+    "if (a = 5) is always true"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: basics",
+   "narration": "Questions. Output of printf percent d, sizeof of char 'A' in C? Four: a character constant is an int in C. Value of five slash two times two? Four. Output of int i equals ten; printf of i plus plus plus plus plus i? Undefined behaviour: modifying i twice without a sequence point. What does hash define SQ of x as x times x give for SQ of two plus three? Two plus three times two plus three: eleven, not twenty five! Always bracket macros.",
+   "title": "PLACEMENT: C BASICS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "sizeof('A') in C = 4 (int)",
+    "5 / 2 * 2 = 4",
+    "i++ + ++i → undefined behaviour",
+    "#define SQ(x) x*x → SQ(2+3) = 11",
+    "fix: #define SQ(x) ((x)*(x))"
+   ]
+  }
+ ]
+}

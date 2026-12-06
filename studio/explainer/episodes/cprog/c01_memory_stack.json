@@ -1,0 +1,82 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Memory and the stack",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Where variables live",
+   "kicker": "C PROGRAMMING · IN MEMORY",
+   "title": "MEMORY LAYOUT & STACK",
+   "subtitle": "Text, data, bss, heap, stack",
+   "narration": "Chapter one: where your variables live. We'll map a running C program's memory, see each function call push a frame on the stack, and understand storage classes, scope and lifetime."
+  },
+  {
+   "type": "cmem",
+   "mode": "layout",
+   "chapter": "Memory layout",
+   "narration": "When your program runs, it gets memory divided into segments. At the bottom, text: your compiled machine code, read only. Then rodata: string literals and constants. Then data: global and static variables that have an initial value, like int g equals five. Then b s s: globals and statics with no value, automatically zeroed. Then the heap, which grows upward as you call malloc. At the top, the stack, which grows downward, holding local variables and function calls. In this code: x is on the stack, p itself is on the stack, but what p points to is on the heap."
+  },
+  {
+   "type": "cmem",
+   "mode": "calls",
+   "chapter": "The call stack",
+   "narration": "Each function call gets a stack frame. main starts: its frame holds a. main calls square of three: a new frame is pushed, holding the argument n and the return address back into main. square calls multiply: another frame on top. multiply returns: its frame is popped, and its locals are gone forever. Then square returns, and we're back in main. This is why you must never return a pointer to a local variable: once the function returns, that memory is reused. And why infinite recursion crashes with a stack overflow."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Storage classes",
+   "narration": "Storage classes decide where a variable lives and for how long. auto: the default for locals, on the stack, created and destroyed with each call. static inside a function: lives in data or b s s for the whole program, and keeps its value between calls, initialised only once. static outside a function: global, but visible only in that file. extern: declares a global defined in another file. register: a hint to keep it in a C P U register; you can't take its address.",
+   "title": "STORAGE CLASSES",
+   "given": [
+    "scope + lifetime"
+   ],
+   "lines": [
+    "auto: stack, per call (default)",
+    "static local: keeps value between calls",
+    "static global: file-only visibility",
+    "extern: defined in another file",
+    "register: hint, no & allowed"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Static output question",
+   "narration": "A classic. void f, with static int c equals zero inside, then c plus plus and print c. Call f three times: prints one, two, three, because c is created once and keeps its value. Without static, it would print one, one, one. Another: a recursive function fact of n returns n times fact of n minus one, with fact of zero equal to one. Fact of four pushes five frames: four, three, two, one, zero, then multiplies on the way back: twenty four.",
+   "title": "OUTPUT QUESTIONS",
+   "given": [
+    "static & recursion"
+   ],
+   "lines": [
+    "static int c = 0; c++; → 1 2 3",
+    "without static → 1 1 1",
+    "fact(4): frames 4,3,2,1,0",
+    "returns 1·1·2·3·4 = 24",
+    "depth too big → stack overflow"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pass by value vs by reference",
+   "narration": "C always passes arguments by value: the function gets a copy. So swap of a, b, swapping inside, changes only the copies: a and b in main are unchanged. To change the caller's variables, pass their addresses: swap of ampersand a, ampersand b, with the function taking int pointers, and swapping star x and star y. Now the function reaches into main's stack frame through the pointers. Arrays are always passed as a pointer to their first element, so changes to elements are visible to the caller.",
+   "title": "PASS BY VALUE vs ADDRESS",
+   "given": [
+    "swap"
+   ],
+   "lines": [
+    "void swap(int x, int y) → no effect",
+    "void swap(int *x, int *y)",
+    "{ int t = *x; *x = *y; *y = t; }",
+    "swap(&a, &b) → works",
+    "arrays decay to pointers"
+   ]
+  }
+ ]
+}

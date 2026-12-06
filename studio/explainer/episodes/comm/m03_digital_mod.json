@@ -1,0 +1,100 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Digital modulation",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Digital modulation",
+   "kicker": "COMMUNICATION · ONE SHOT",
+   "title": "ASK · FSK · PSK · QAM",
+   "subtitle": "Sending bits on a carrier",
+   "narration": "Chapter three: digital modulation. Now our message is bits. How do we put ones and zeros onto a carrier? By switching its amplitude, its frequency, or its phase. This is what Wi-Fi, Bluetooth and your phone actually do."
+  },
+  {
+   "type": "com",
+   "mode": "ask",
+   "chapter": "ASK: amplitude shift keying",
+   "narration": "The simplest: amplitude shift keying. Look at the data on top: one zero one one zero zero one zero. For every one, the carrier is switched on; for every zero, it's off. That's why it's also called on off keying. It's very simple to build, and used in optical fiber, where light is on or off, and in cheap remote controls and R F I D tags. The weakness: noise changes amplitude, so a noisy channel can make a zero look like a one."
+  },
+  {
+   "type": "com",
+   "mode": "fsk",
+   "chapter": "FSK: frequency shift keying",
+   "narration": "Frequency shift keying. Same data. Now, a one is sent as a high frequency, and a zero as a lower frequency. Watch the wave: tightly packed waves for ones, stretched waves for zeros. The amplitude never changes, so noise affects it much less than A S K. The cost: more bandwidth, since two frequencies are used. Old dial up modems, pagers, and Bluetooth, which uses a smoothed version called G F S K, all use F S K."
+  },
+  {
+   "type": "com",
+   "mode": "psk",
+   "chapter": "PSK: phase shift keying",
+   "narration": "Phase shift keying. Frequency and amplitude stay the same. A one is sent with phase zero degrees, a zero with phase one eighty degrees: the wave flips upside down. Watch the boundaries where the bit changes: the wave suddenly jumps. This is binary P S K, B P S K. It has the best noise performance of the three, for the same power. It's used in satellites, G P S and as the base of Wi-Fi. The receiver needs the exact carrier phase to decode, so it's more complex: coherent detection."
+  },
+  {
+   "type": "com",
+   "mode": "qpsk",
+   "chapter": "QPSK: two bits per symbol",
+   "narration": "Why stop at two phases? Q P S K uses four phases: forty five, one thirty five, two twenty five, three fifteen degrees. Each phase, called a symbol, carries two bits. This picture is a constellation diagram: the horizontal axis is the in phase part, I, the vertical is the quadrature part, Q. Each dot is one symbol. Notice the labels are Gray coded: neighbours differ in one bit only, so a small error flips only one bit. Same bandwidth as B P S K, double the data rate."
+  },
+  {
+   "type": "com",
+   "mode": "qam",
+   "chapter": "QAM: amplitude and phase together",
+   "narration": "Quadrature amplitude modulation goes further: change amplitude and phase together. Sixteen Q A M has sixteen points, a four by four grid: four bits per symbol. Sixty four Q A M carries six bits, two fifty six Q A M carries eight. More points means faster data, but the points are closer together, so noise causes more errors. That's why your Wi-Fi drops to a slower modulation when you walk away from the router: the signal gets weaker, the noise wins."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Bandwidth and bit rate of digital schemes",
+   "narration": "Numbers. For M ary modulation, bits per symbol n equals log base two of M. Bit rate equals symbol rate, or baud rate, times n. B P S K at one mega baud: one megabit per second. Q P S K at one mega baud: two megabits. Sixteen Q A M: four megabits. The minimum bandwidth for B P S K and A S K is about two times the bit rate for a simple rectangular pulse, or equal to the bit rate with Nyquist filtering. F S K needs the gap between the two frequencies plus twice the bit rate.",
+   "title": "DIGITAL MOD NUMBERS",
+   "given": [
+    "Rs = 1 Mbaud"
+   ],
+   "lines": [
+    "n = log₂M bits per symbol",
+    "BPSK 1 · QPSK 2 · 8PSK 3 · 16QAM 4",
+    "Rb = Rs × n → 1, 2, 3, 4 Mbps",
+    "ASK/BPSK BW ≈ 2Rb",
+    "FSK BW ≈ |f1 − f2| + 2Rb"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Compare ASK, FSK, PSK",
+   "narration": "Interview comparison. Noise immunity, worst to best: A S K, then F S K, then P S K. Bandwidth: A S K and P S K are equal and narrowest; F S K needs the most. Complexity: A S K simplest, P S K most complex, needing coherent detection. Probability of error at the same energy: P S K is best, about three d B better than coherent F S K. D P S K, differential P S K, encodes the change in phase, so the receiver doesn't need the absolute carrier phase.",
+   "title": "ASK vs FSK vs PSK",
+   "given": [
+    "placement favourite"
+   ],
+   "lines": [
+    "noise immunity: PSK > FSK > ASK",
+    "bandwidth: FSK needs most",
+    "complexity: PSK most (coherent)",
+    "DPSK: no carrier phase needed",
+    "MSK/GMSK: smooth FSK (GSM)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: digital modulation",
+   "narration": "Questions. Sixty four Q A M: bits per symbol? Log two of sixty four, six. A modem sends twenty four hundred baud with sixteen Q A M: bit rate? Nine thousand six hundred bits per second. Which scheme suffers most from amplitude noise? A S K. Why Gray coding in a constellation? So that the most likely error, to a neighbour, causes only a one bit error. What happens when you go from sixteen to sixty four Q A M at the same power? Faster, but higher bit error rate.",
+   "title": "PLACEMENT: DIGITAL MOD",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "64-QAM → 6 bits/symbol",
+    "2400 baud × 4 = 9600 bps",
+    "worst noise immunity: ASK",
+    "Gray code → 1-bit errors",
+    "higher M → faster, more errors"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Cache and hierarchy",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Cache and memory hierarchy",
+   "kicker": "MICROPROCESSOR INTERNALS",
+   "title": "CACHE & HIERARCHY",
+   "subtitle": "Why your CPU has three caches",
+   "narration": "Chapter four: the memory hierarchy and cache. The C P U is a hundred times faster than main memory. Cache bridges the gap. We'll see how cache decides hits and misses, the three mapping methods, and the formulas interviews ask."
+  },
+  {
+   "type": "cpu",
+   "mode": "hier",
+   "chapter": "Memory hierarchy",
+   "narration": "The memory hierarchy is a pyramid. At the top, registers: tiny, a fraction of a nanosecond. Then L one cache, L two, L three, all SRAM, growing bigger and slower. Then main memory, D RAM, sixty nanoseconds. Then SSD, a hundred microseconds, and hard disk, ten milliseconds. It works because programs show locality. Temporal locality: what you used, you'll use again soon, like a loop variable. Spatial locality: you'll use the neighbours soon, like the next array element. So keeping recent and nearby data in fast memory catches most accesses."
+  },
+  {
+   "type": "cpu",
+   "mode": "cache",
+   "chapter": "Cache hits and misses",
+   "narration": "Here's a tiny direct mapped cache with four lines. Each address can go into only one line: address mod four. The rest of the address, the tag, records which block is there. Address zero: miss, load into line zero. One: miss, line one. Four: also maps to line zero: miss, and it replaces zero. Zero again: miss! It was just thrown out. Eight: line zero again, miss. One: still in line one: a hit. Zero, four and eight keep evicting each other: conflict misses. A two way set associative cache would fix much of this."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Mapping techniques",
+   "narration": "Three ways to map memory to cache. Direct mapped: each block has exactly one place: simple and fast, but conflicts. Fully associative: a block can go anywhere: no conflicts, but every tag must be compared at once, expensive. Set associative: the middle path: the cache is divided into sets, each with k lines, and a block can go in any line of its set. Replacement policies decide what to throw out: L R U, least recently used, F I F O, or random. Write through updates memory on every write; write back only when the line is evicted, using a dirty bit.",
+   "title": "MAPPING & POLICIES",
+   "given": [
+    "placement theory"
+   ],
+   "lines": [
+    "direct: block → line (addr mod lines)",
+    "fully associative: anywhere",
+    "k-way set associative: any of k in a set",
+    "replacement: LRU, FIFO, random",
+    "write-through vs write-back (dirty bit)",
+    "misses: compulsory, capacity, conflict"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Address breakdown",
+   "narration": "A classic numerical. A cache of sixty four kilobytes, block size sixty four bytes, direct mapped, thirty two bit addresses. Offset bits: log two of sixty four, six. Number of lines: sixty four K over sixty four, one thousand twenty four, so ten index bits. Tag: thirty two minus ten minus six, sixteen bits. For four way set associative: two fifty six sets, eight index bits, tag eighteen bits.",
+   "title": "CACHE ADDRESS BITS",
+   "given": [
+    "64 KB cache, 64 B blocks, 32-bit addr"
+   ],
+   "lines": [
+    "offset = log₂64 = 6 bits",
+    "lines = 64K / 64 = 1024 → index 10",
+    "tag = 32 − 10 − 6 = 16 bits",
+    "4-way: sets = 256 → index 8, tag 18",
+    "fully assoc: tag = 26, no index"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Average memory access time",
+   "narration": "Average memory access time: A M A T equals hit time plus miss rate times miss penalty. Hit time one nanosecond, miss rate five percent, penalty sixty nanoseconds: one plus three, four nanoseconds. With two levels: L one hit time plus L one miss rate times, L two hit time plus L two miss rate times memory penalty. Hit ratio ninety percent, cache ten nanoseconds, memory one hundred: effective time zero point nine times ten plus zero point one times one hundred ten, if the cache is checked first: twenty nanoseconds.",
+   "title": "AMAT",
+   "given": [
+    "h = 1 ns, miss 5%, penalty 60 ns"
+   ],
+   "lines": [
+    "AMAT = hit + miss rate × penalty",
+    "= 1 + 0.05 × 60 = 4 ns",
+    "H = 0.9, Tc = 10, Tm = 100:",
+    "Teff = 0.9×10 + 0.1×(10+100) = 20 ns",
+    "virtual memory: pages, TLB, page faults"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Virtual memory",
+   "narration": "One more layer: virtual memory. Every program thinks it has the whole address space to itself. The memory management unit translates virtual addresses into physical ones, page by page, usually four kilobytes, using a page table. A T L B, translation lookaside buffer, is a small cache of recent translations. If a page isn't in RAM, a page fault loads it from disk. This gives protection between programs and lets programs bigger than RAM run.",
+   "title": "VIRTUAL MEMORY",
+   "given": [
+    "4 KB pages, 32-bit addresses"
+   ],
+   "lines": [
+    "offset = log₂4096 = 12 bits",
+    "page number = 20 bits → 1M pages",
+    "MMU + page table → physical",
+    "TLB: cache of translations",
+    "page fault: load from disk"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Final round: internals",
+   "narration": "Final round. One: address lines for sixty four kilobytes? Sixteen. Two: transistors in an SRAM cell? Six, or four with resistor loads. Three: why does D RAM need refresh? Capacitor charge leaks. Four: five stage pipeline, one hundred instructions: cycles? One hundred and four. Five: hit time two nanoseconds, miss rate ten percent, penalty fifty: A M A T? Seven nanoseconds. Six: direct mapped cache of thirty two lines, sixteen byte blocks, sixteen bit address: tag bits? Sixteen minus five minus four, seven.",
+   "title": "FINAL ROUND",
+   "given": [
+    "placement-ready"
+   ],
+   "lines": [
+    "64 KB → 16 address lines",
+    "SRAM 6T (4T + 2R) · DRAM 1T1C",
+    "DRAM refresh: capacitor leaks",
+    "k + n − 1 = 104 cycles",
+    "AMAT = 2 + 0.1 × 50 = 7 ns",
+    "tag = 16 − 5 − 4 = 7 bits"
+   ]
+  },
+  {
+   "type": "lab-outro",
+   "chapter": "Course complete",
+   "title": "INTERNALS COMPLETE",
+   "lines": [
+    "CPU: registers · ALU · control · buses",
+    "Pipelines · hazards · performance",
+    "SRAM 6T/4T · DRAM · flash",
+    "Cache · mapping · AMAT · virtual memory"
+   ],
+   "cta": "Subscribe for more",
+   "narration": "That completes processor internals: how a C P U is built from gates, fetch decode execute, buses, pipelining and hazards, the performance equation, SRAM six T and four T, D RAM, flash, memory organisation, cache mapping, A M A T and virtual memory. Next: C programming, and how your code lives in this memory."
+  }
+ ]
+}
