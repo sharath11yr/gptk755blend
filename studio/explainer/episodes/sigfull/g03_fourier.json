@@ -1,0 +1,110 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Fourier series and transform",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Fourier analysis",
+   "kicker": "SIGNALS, SYSTEMS & DSP",
+   "title": "FOURIER SERIES & TRANSFORM",
+   "subtitle": "Signals as sums of sines",
+   "narration": "Chapter three: Fourier analysis. Any signal can be built from sine waves. Fourier series for periodic signals, the Fourier transform for all signals, their properties, and standard pairs."
+  },
+  {
+   "type": "pz",
+   "mode": "fourier",
+   "chapter": "Fourier series: building a square wave",
+   "narration": "Joseph Fourier's idea: any periodic signal is a sum of sines and cosines at multiples of its fundamental frequency, called harmonics. Watch a square wave being built: start with the fundamental sine, then add the third harmonic at one third the amplitude, the fifth at one fifth, and so on. The edges get sharper, but a small overshoot, about nine percent, never disappears: the Gibbs phenomenon. A square wave contains only odd harmonics."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Fourier series forms",
+   "narration": "Trigonometric form: x of t equals a zero plus the sum of a n cos n omega zero t plus b n sin n omega zero t. a zero is the D C average. Exponential form: sum of c n e to the j n omega zero t, with c n equals one over T times the integral of x of t e to the minus j n omega zero t. Symmetry shortcuts: even signals have only cosine terms; odd signals only sines; half wave symmetry gives only odd harmonics. Dirichlet conditions: absolutely integrable, finite maxima, minima and discontinuities in one period.",
+   "title": "FOURIER SERIES",
+   "given": [
+    "periodic x(t), ω0 = 2π/T"
+   ],
+   "lines": [
+    "x(t) = a0 + Σ(an cos nω0t + bn sin nω0t)",
+    "cn = (1/T)∫x(t)e^(−jnω0t)dt",
+    "even → cosines only · odd → sines only",
+    "half-wave symmetry → odd harmonics",
+    "Parseval: P = Σ|cn|²"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Fourier transform",
+   "narration": "For non periodic signals, the period goes to infinity and the harmonics merge into a continuous spectrum: the Fourier transform. X of omega equals the integral of x of t e to the minus j omega t d t. Inverse: x of t equals one over two pi times the integral of X of omega e to the j omega t d omega. Standard pairs: delta of t gives one: all frequencies equally. One gives two pi delta of omega. A rectangular pulse of width T gives a sinc: T times sinc. e to the minus a t u of t gives one over a plus j omega. cos omega zero t gives two impulses at plus and minus omega zero.",
+   "title": "FOURIER TRANSFORM",
+   "given": [
+    "X(ω) = ∫x(t)e^(−jωt)dt"
+   ],
+   "lines": [
+    "δ(t) ↔ 1",
+    "1 ↔ 2πδ(ω)",
+    "rect(t/T) ↔ T·sinc(ωT/2π)",
+    "e^(−at)u(t) ↔ 1/(a + jω)",
+    "cos ω0t ↔ π[δ(ω−ω0) + δ(ω+ω0)]"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Fourier transform properties",
+   "narration": "Properties save a lot of work. Linearity. Time shift: x of t minus t zero multiplies the transform by e to the minus j omega t zero: magnitude unchanged, only phase. Frequency shift, modulation: multiplying by e to the j omega zero t shifts the spectrum. Time scaling: x of a t gives one over a, X of omega over a: compress in time, expand in frequency. Convolution in time becomes multiplication in frequency, and vice versa. Differentiation multiplies by j omega. Duality. Parseval: energy in time equals energy in frequency over two pi.",
+   "title": "FT PROPERTIES",
+   "given": [
+    "shortcuts"
+   ],
+   "lines": [
+    "x(t − t0) ↔ e^(−jωt0)X(ω)",
+    "x(t)e^(jω0t) ↔ X(ω − ω0)",
+    "x(at) ↔ (1/|a|)X(ω/a)",
+    "x * h ↔ X·H (convolution → product)",
+    "dx/dt ↔ jωX(ω)",
+    "Parseval: ∫|x|²dt = (1/2π)∫|X|²dω"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Frequency response and filters",
+   "narration": "The frequency response H of omega is the Fourier transform of the impulse response. For an L T I system, a sine input comes out as a sine of the same frequency, scaled by the magnitude of H and shifted by its phase. An R C low pass: H equals one over one plus j omega R C; cut off at omega equals one over R C, where the magnitude is one over root two, minus three d B. Ideal filters, low pass, high pass, band pass and band stop, have flat pass bands and zero stop bands, but are non causal; real filters approximate them.",
+   "title": "FREQUENCY RESPONSE",
+   "given": [
+    "H(ω) = FT of h(t)"
+   ],
+   "lines": [
+    "sine in → same f out, |H| scale, ∠H shift",
+    "RC low-pass: H = 1/(1 + jωRC)",
+    "ωc = 1/RC → |H| = 1/√2 (−3 dB)",
+    "ideal LPF: non-causal (sinc h(t))",
+    "distortionless: |H| const, phase linear"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: Fourier",
+   "narration": "Questions. Fourier transform of delta of t? One. Of a D C constant? An impulse at zero frequency. A square wave has which harmonics? Odd only. Time compression by two does what to bandwidth? Doubles it. Convolution in time becomes what in frequency? Multiplication. Gibbs overshoot? About nine percent. Condition for distortionless transmission? Constant magnitude and linear phase.",
+   "title": "PLACEMENT: FOURIER",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "FT{δ(t)} = 1",
+    "FT{1} = 2πδ(ω)",
+    "square wave: odd harmonics",
+    "x(2t) → bandwidth × 2",
+    "conv ↔ multiplication",
+    "Gibbs ≈ 9% · distortionless: |H| const, linear ∠"
+   ]
+  }
+ ]
+}

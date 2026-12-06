@@ -1,0 +1,138 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Control systems and stability",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Control systems",
+   "kicker": "SIGNALS, SYSTEMS & DSP",
+   "title": "CONTROL SYSTEMS & STABILITY",
+   "subtitle": "Feedback, time response, Routh, Bode",
+   "narration": "Chapter eight: control systems, where poles and stability are everything. Open and closed loop, feedback, time response of first and second order systems, steady state error, Routh Hurwitz, root locus, and Bode and Nyquist stability margins."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Open loop and closed loop",
+   "narration": "An open loop system acts without checking the result: a toaster timer. A closed loop, or feedback, system measures the output and corrects: a thermostat, cruise control. With forward gain G and feedback H, negative feedback gives a closed loop transfer function G over one plus G H. Benefits: less sensitivity to parameter changes and disturbances, better accuracy, wider bandwidth. Costs: more components, and the risk of instability. The characteristic equation is one plus G H equals zero: its roots are the closed loop poles.",
+   "title": "FEEDBACK",
+   "given": [
+    "T = G/(1 + GH)"
+   ],
+   "lines": [
+    "open loop: no correction",
+    "closed loop: measure & correct",
+    "T(s) = G/(1 + GH) (negative feedback)",
+    "characteristic eq: 1 + GH = 0",
+    "sensitivity reduced by (1 + GH)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "First and second order response",
+   "narration": "First order system, one over tau s plus one: step response one minus e to the minus t over tau. Time constant tau: sixty three percent at tau, ninety eight percent at four tau. Second order: omega n squared over s squared plus two zeta omega n s plus omega n squared. Damping ratio zeta and natural frequency omega n. Underdamped, zeta between zero and one: peak overshoot equals e to the minus zeta pi over root one minus zeta squared. Zeta zero point five: sixteen percent. Settling time about four over zeta omega n. Peak time pi over omega d, where omega d equals omega n root one minus zeta squared.",
+   "title": "TIME RESPONSE",
+   "given": [
+    "ζ = 0.5, ωn = 4 rad/s"
+   ],
+   "lines": [
+    "1st order: 63% at τ, settles ≈ 4τ",
+    "Mp = e^(−ζπ/√(1−ζ²)) = 16.3%",
+    "ωd = 4√0.75 = 3.46 rad/s",
+    "tp = π/ωd = 0.91 s",
+    "ts ≈ 4/(ζωn) = 2 s"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Steady-state error",
+   "narration": "Steady state error is the final difference between input and output. For a unity feedback system, it depends on the type: the number of poles of G at the origin. Error constants: K p equals G of zero, K v equals limit of s G, K a equals limit of s squared G. Step input error: one over one plus K p. Ramp: one over K v. Parabola: one over K a. A type zero system has finite step error; type one has zero step error and finite ramp error; type two, zero step and ramp error. G equals ten over s plus two, type zero: K p five: step error one sixth.",
+   "title": "STEADY-STATE ERROR",
+   "given": [
+    "G = 10/(s + 2), unity feedback"
+   ],
+   "lines": [
+    "type = poles at origin",
+    "step: ess = 1/(1 + Kp)",
+    "ramp: 1/Kv · parabola: 1/Ka",
+    "Kp = G(0) = 5 → ess = 1/6",
+    "type 1: zero step error"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Routh-Hurwitz criterion",
+   "narration": "Routh Hurwitz tells whether any roots of the characteristic equation are in the right half plane, without solving it. Build the Routh array from the coefficients; the number of sign changes in the first column equals the number of right half plane poles. Example: s cubed plus two s squared plus three s plus K. Array: one, three; two, K; six minus K over two; K. Stable if six minus K is positive and K positive: zero less than K less than six. At K equals six, a row of zeros: poles on the j omega axis, at plus and minus j root three: marginally stable, it oscillates.",
+   "title": "ROUTH–HURWITZ",
+   "given": [
+    "s³ + 2s² + 3s + K"
+   ],
+   "lines": [
+    "s³: 1, 3",
+    "s²: 2, K",
+    "s¹: (6 − K)/2",
+    "s⁰: K",
+    "stable for 0 < K < 6",
+    "K = 6: poles ±j√3 → marginal"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Root locus",
+   "narration": "The root locus plots how the closed loop poles move as a gain K goes from zero to infinity. It starts at the open loop poles and ends at the open loop zeros or at infinity along asymptotes. It lies on the real axis to the left of an odd number of poles and zeros. Asymptote angles: one eighty times two q plus one, over P minus Z; they meet at the centroid: sum of poles minus sum of zeros, over P minus Z. Where the locus crosses the j omega axis, the system becomes marginally stable: that gives the maximum stable gain.",
+   "title": "ROOT LOCUS",
+   "given": [
+    "poles vs gain K"
+   ],
+   "lines": [
+    "starts at OL poles (K = 0)",
+    "ends at OL zeros / ∞",
+    "real axis: left of odd count",
+    "asymptotes: 180°(2q+1)/(P − Z)",
+    "centroid: (Σp − Σz)/(P − Z)",
+    "jω crossing → K max (marginal)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Bode, Nyquist and margins",
+   "narration": "In the frequency domain: a Bode plot shows gain in d B and phase versus log frequency. Each pole adds minus twenty d B per decade after its corner, each zero plus twenty. Gain margin: how much the gain can rise before instability, measured where phase is minus one eighty. Phase margin: one eighty plus the phase where gain is zero d B. Both positive means stable: typical targets six d B and forty five degrees. Nyquist criterion: Z equals N plus P: the closed loop right half plane poles equal the encirclements of minus one plus the open loop right half plane poles.",
+   "title": "FREQUENCY STABILITY",
+   "given": [
+    "margins"
+   ],
+   "lines": [
+    "pole: −20 dB/dec · zero: +20 dB/dec",
+    "GM: at phase = −180°",
+    "PM = 180° + ∠G at |G| = 0 dB",
+    "GM > 0 dB, PM > 0° → stable",
+    "Nyquist: Z = N + P",
+    "targets: GM ≈ 6 dB, PM ≈ 45°"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: control",
+   "narration": "Questions. Closed loop transfer function of G with unity negative feedback? G over one plus G. Overshoot with zeta equals zero point seven? About four point six percent. Settling time with zeta zero point five, omega n ten? Zero point eight seconds. Type one system, step error? Zero. s squared plus four s plus K: stable range? K greater than zero. Phase margin of zero means? Marginally stable. Poles of a critically damped system? Real and equal.",
+   "title": "PLACEMENT: CONTROL",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "T = G/(1 + G)",
+    "ζ = 0.7 → Mp ≈ 4.6%",
+    "ts = 4/(0.5 × 10) = 0.8 s",
+    "type 1: step error 0",
+    "s² + 4s + K: K > 0",
+    "PM = 0 → marginal · ζ = 1 → equal real poles"
+   ]
+  }
+ ]
+}

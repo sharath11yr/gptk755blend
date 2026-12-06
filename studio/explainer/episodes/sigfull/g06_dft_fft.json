@@ -1,0 +1,103 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "DFT and FFT",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "DFT and FFT",
+   "kicker": "SIGNALS, SYSTEMS & DSP",
+   "title": "DFT & FFT",
+   "subtitle": "Computing spectra on a computer",
+   "narration": "Chapter six: the discrete Fourier transform, its properties, circular convolution, zero padding and resolution, and the fast Fourier transform algorithm."
+  },
+  {
+   "type": "numerical",
+   "chapter": "DFT",
+   "narration": "The D F T samples the D T F T at N equally spaced frequencies: X of k equals the sum from n equals zero to N minus one of x of n times W N to the n k, where W N equals e to the minus j two pi over N, the twiddle factor. It works on finite length sequences and treats them as one period of a periodic signal. Example, four point D F T of one, one, zero, zero: X zero equals two; X one equals one minus j; X two equals zero; X three equals one plus j.",
+   "title": "DFT",
+   "given": [
+    "X[k] = Σ x[n]W_N^(nk), W_N = e^(−j2π/N)"
+   ],
+   "lines": [
+    "x = {1, 1, 0, 0}, N = 4",
+    "X[0] = 2",
+    "X[1] = 1 + W = 1 − j",
+    "X[2] = 1 + W² = 0",
+    "X[3] = 1 + W³ = 1 + j"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "DFT properties",
+   "narration": "Properties. Periodicity: X of k plus N equals X of k. Linearity. Circular shift: shifting x circularly multiplies X by a twiddle factor. Symmetry for real signals: X of N minus k is the conjugate of X of k: so only half the bins are unique. Circular convolution in time becomes multiplication of D F Ts. Parseval: the sum of magnitude x squared equals one over N times the sum of magnitude X squared. Frequency resolution is f s over N: more points, finer resolution.",
+   "title": "DFT PROPERTIES",
+   "given": [
+    "N-point"
+   ],
+   "lines": [
+    "periodic: X[k + N] = X[k]",
+    "real x: X[N − k] = X*[k]",
+    "circular conv ↔ product of DFTs",
+    "Parseval: Σ|x|² = (1/N)Σ|X|²",
+    "resolution Δf = fs / N"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Circular vs linear convolution",
+   "narration": "Multiplying D F Ts gives circular convolution, where the end wraps around to the start. To get the ordinary linear convolution of lengths L and M with D F Ts, zero pad both to at least L plus M minus one points. Circular convolution of one, two, three with one, one, one at N equals three: every output is the total, six, six, six, because everything wraps. Linear convolution: one, three, six, five, three. Overlap add and overlap save methods filter long signals block by block using F F Ts.",
+   "title": "CIRCULAR CONVOLUTION",
+   "given": [
+    "{1,2,3} ⊛ {1,1,1}, N = 3"
+   ],
+   "lines": [
+    "circular: {6, 6, 6}",
+    "linear: {1, 3, 6, 5, 3}",
+    "pad to N ≥ L + M − 1 → linear",
+    "overlap-add / overlap-save",
+    "fast filtering with FFT"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "FFT",
+   "narration": "Computing an N point D F T directly needs N squared complex multiplications. The F F T, Cooley Tukey radix two, splits the sequence into even and odd samples, computes two N over two point D F Ts, and combines them with butterflies, repeating down to two point D F Ts. That needs only N over two log two N multiplications. For N equals one thousand twenty four: a million versus about five thousand: two hundred times faster. Decimation in time reorders the input in bit reversed order; decimation in frequency reorders the output.",
+   "title": "FFT",
+   "given": [
+    "radix-2, N = 1024"
+   ],
+   "lines": [
+    "direct DFT: N² = 1,048,576 multiplications",
+    "FFT: (N/2)log₂N = 5,120",
+    "speed-up ≈ 205×",
+    "stages = log₂N = 10",
+    "DIT: bit-reversed input · DIF: bit-reversed output"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: DFT and FFT",
+   "narration": "Questions. Complex multiplications for a two fifty six point F F T? One twenty eight times eight: one thousand twenty four. Stages for N equals sixty four? Six. Resolution with f s eight kilohertz and N equals two fifty six? Thirty one point two five hertz. Bit reversed index of three in an eight point F F T? Zero one one becomes one one zero: six. D F T of delta of n? All ones. What does zero padding do? Interpolates the spectrum, doesn't add real resolution.",
+   "title": "PLACEMENT: DFT & FFT",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "256-pt: 128 × 8 = 1024 multiplications",
+    "N = 64 → 6 stages",
+    "8000/256 = 31.25 Hz",
+    "bit-reverse 011 → 110 = 6",
+    "DFT{δ[n]} = {1, 1, …, 1}",
+    "zero-padding: smoother, not finer"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Signals",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Signals, systems and DSP",
+   "kicker": "SIGNALS, SYSTEMS & DSP",
+   "title": "SIGNALS, SYSTEMS & DSP",
+   "subtitle": "Complete course · with poles, zeros & stability",
+   "narration": "Welcome to the complete signals, systems and D S P course. Signals and their classification, system properties, convolution, Fourier series and transform, Laplace and Z transforms, poles, zeros and stability in the s plane and z plane, sampling, D F T and F F T, digital filters, and control system stability. All from the basics, with numericals and placement questions after every topic."
+  },
+  {
+   "type": "numerical",
+   "chapter": "What is a signal?",
+   "narration": "A signal is any quantity that varies and carries information: a voltage over time, an image over space, a stock price over days. A continuous time signal, x of t, has a value at every instant. A discrete time signal, x of n, exists only at integer instants: a sequence of numbers, like samples. If its values are also quantised, it's a digital signal. Analog circuits process continuous signals; D S P processes discrete ones.",
+   "title": "SIGNALS",
+   "given": [
+    "x(t) and x[n]"
+   ],
+   "lines": [
+    "continuous-time x(t): every instant",
+    "discrete-time x[n]: integer n only",
+    "digital: discrete time + discrete values",
+    "1D (audio), 2D (images), 3D (video)",
+    "DSP processes x[n]"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Classification of signals",
+   "narration": "Ways to classify. Periodic: x of t plus T equals x of t for some T; the smallest is the fundamental period. Sum of two periodic signals is periodic only if the ratio of their periods is rational. Even: x of minus t equals x of t, like cosine; odd: x of minus t equals minus x of t, like sine; any signal is the sum of an even and an odd part. Deterministic versus random. Causal: zero for t less than zero. Energy signals have finite energy, zero average power, like a pulse; power signals have finite power, infinite energy, like a sine wave.",
+   "title": "CLASSIFICATION",
+   "given": [
+    "types"
+   ],
+   "lines": [
+    "periodic: x(t + T) = x(t)",
+    "sum periodic iff T1/T2 rational",
+    "even: x(−t) = x(t) · odd: x(−t) = −x(t)",
+    "xe = [x(t) + x(−t)]/2, xo = [x(t) − x(−t)]/2",
+    "energy: E finite, P = 0 · power: P finite, E = ∞"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Periodicity and energy numericals",
+   "narration": "Numericals. x of t equals cos of two t plus sin of three t: periods pi and two pi over three; ratio three over two, rational: periodic with T equals two pi. cos t plus cos of pi t: ratio pi, irrational: not periodic. Discrete cos of pi n over four: period eight. cos of n: not periodic in discrete time, since two pi over one is irrational. Energy of e to the minus two t times u of t: integral of e to the minus four t from zero to infinity: one quarter. Power of A cos omega t: A squared over two.",
+   "title": "NUMERICALS",
+   "given": [
+    "periodicity & energy"
+   ],
+   "lines": [
+    "cos2t + sin3t → T = 2π (periodic)",
+    "cos t + cos πt → not periodic",
+    "cos(πn/4) → N = 8",
+    "cos(n) → not periodic (DT)",
+    "E[e^(−2t)u(t)] = 1/4",
+    "P[A cos ωt] = A²/2"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Elementary signals",
+   "narration": "The building blocks. Unit step, u of t: zero before zero, one after. Unit impulse, delta of t: zero everywhere except t equals zero, with area one; the derivative of the step. Its sifting property: the integral of x of t times delta of t minus t zero equals x of t zero. Unit ramp, r of t equals t u of t: the integral of the step. Exponential, e to the a t: decaying if a is negative. Complex exponential, e to the j omega t, equals cos plus j sin, by Euler. Sinc, sine of pi t over pi t. And rectangular and triangular pulses.",
+   "title": "ELEMENTARY SIGNALS",
+   "given": [
+    "building blocks"
+   ],
+   "lines": [
+    "u(t), δ(t) = du/dt, r(t) = t·u(t)",
+    "∫x(t)δ(t − t0)dt = x(t0) (sifting)",
+    "δ[n] = u[n] − u[n − 1]",
+    "e^(jωt) = cos ωt + j sin ωt",
+    "sinc(t) = sin(πt)/(πt)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Operations on signals",
+   "narration": "Operations on the time axis. Time shifting: x of t minus two moves the signal right by two. Time reversal: x of minus t flips it about the origin. Time scaling: x of two t compresses it by two; x of t over two stretches it. Combined, like x of minus two t plus four: do the shift first, then scale and reverse: equivalently x of minus two, t minus two: reverse and compress, then shift right by two. Amplitude operations: scaling, addition, multiplication. In discrete time, x of two n drops samples: decimation.",
+   "title": "OPERATIONS",
+   "given": [
+    "x(−2t + 4)"
+   ],
+   "lines": [
+    "x(t − 2): shift right by 2",
+    "x(−t): reverse · x(2t): compress",
+    "x(−2t + 4) = x(−2(t − 2))",
+    "→ compress, reverse, shift right 2",
+    "x[2n]: decimation (drops samples)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: signals",
+   "narration": "Questions. Is sin of two pi t plus cos of four pi t periodic? Yes, period one. Fundamental period of e to the j pi n over three? Six. Even part of u of t? One half. Is u of t an energy or power signal? Power, with power one half. Integral of t squared delta of t minus three? Nine. Derivative of a ramp? The unit step.",
+   "title": "PLACEMENT: SIGNALS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "sin2πt + cos4πt → T = 1",
+    "e^(jπn/3) → N = 6",
+    "even part of u(t) = 1/2",
+    "u(t): power signal, P = 1/2",
+    "∫t²δ(t − 3)dt = 9",
+    "dr/dt = u(t)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "LTI systems and convolution",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "LTI systems",
+   "kicker": "SIGNALS, SYSTEMS & DSP",
+   "title": "LTI SYSTEMS & CONVOLUTION",
+   "subtitle": "Impulse response is everything",
+   "narration": "Chapter two: L T I systems. Why the impulse response describes everything, convolution in discrete and continuous time step by step, its properties, and correlation."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Impulse response",
+   "narration": "For an L T I system, the response to an impulse, h of t or h of n, tells you everything. Any input can be written as a sum of scaled, shifted impulses: x of n equals the sum of x of k delta of n minus k. By linearity and time invariance, the output is the same sum of scaled, shifted impulse responses: y of n equals the sum of x of k h of n minus k. That's convolution: y equals x star h. Causal means h is zero for negative time; stable means h is absolutely summable.",
+   "title": "IMPULSE RESPONSE",
+   "given": [
+    "y = x * h"
+   ],
+   "lines": [
+    "x[n] = Σ x[k]δ[n − k]",
+    "→ y[n] = Σ x[k]h[n − k]",
+    "y(t) = ∫x(τ)h(t − τ)dτ",
+    "causal ⇔ h = 0 for t < 0",
+    "stable ⇔ Σ|h| < ∞"
+   ]
+  },
+  {
+   "type": "pz",
+   "mode": "conv",
+   "chapter": "Discrete convolution step by step",
+   "narration": "Let's convolve x equals one, two, one with h equals one, one, one. Step one: flip h. Step two: shift it by n. Step three: multiply overlapping samples and add. At n equals zero, only one sample overlaps: one times one: y zero equals one. n equals one: one plus two: three. n equals two: all three overlap: one plus two plus one: four. Then three, then one. y equals one, three, four, three, one. The length is three plus three minus one: five."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Convolution shortcuts",
+   "narration": "Quick methods. The tabular, or multiplication, method: write it like long multiplication without carries: one two one times one one one gives one three four three one. Length of the result: N one plus N two minus one. If x starts at n equals minus one and h at zero, y starts at minus one: start indices add. Sum of y equals sum of x times sum of h: four times three, twelve: one plus three plus four plus three plus one is twelve. Convolving with delta of n minus k just shifts by k.",
+   "title": "CONVOLUTION SHORTCUTS",
+   "given": [
+    "{1,2,1} * {1,1,1}"
+   ],
+   "lines": [
+    "multiply like numbers, no carries",
+    "length = N1 + N2 − 1",
+    "start index = n1 + n2",
+    "Σy = Σx · Σh → 12 = 4 × 3 ✓",
+    "x[n] * δ[n − k] = x[n − k]"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Continuous convolution",
+   "narration": "Continuous example: u of t convolved with u of t: integral from zero to t of one, d tau: t u of t, a ramp. e to the minus a t u of t convolved with u of t: integral of e to the minus a tau from zero to t: one minus e to the minus a t, over a, times u of t: the step response of an R C circuit. Two rectangular pulses of width T convolve into a triangle of width two T. Graphically: flip one, slide it across the other, and the output is the overlap area.",
+   "title": "CONTINUOUS CONVOLUTION",
+   "given": [
+    "flip, slide, area"
+   ],
+   "lines": [
+    "u(t) * u(t) = t·u(t)",
+    "e^(−at)u(t) * u(t) = (1 − e^(−at))/a · u(t)",
+    "rect * rect = triangle (width 2T)",
+    "step response = ∫ h(t)",
+    "output = overlap area"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Properties of convolution",
+   "narration": "Convolution is commutative: x star h equals h star x. Associative: systems in cascade combine into one with h one star h two, in any order. Distributive: systems in parallel combine into h one plus h two. Identity: x star delta equals x. Step response is the running sum, or integral, of the impulse response. Correlation is like convolution without the flip: it measures similarity, used in radar and to detect signals in noise; autocorrelation at zero lag equals the energy.",
+   "title": "PROPERTIES",
+   "given": [
+    "algebra of systems"
+   ],
+   "lines": [
+    "commutative: x*h = h*x",
+    "cascade: h1 * h2",
+    "parallel: h1 + h2",
+    "x * δ = x",
+    "correlation: no flip, measures similarity",
+    "Rxx(0) = energy"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: convolution",
+   "narration": "Questions. Length of convolving five samples with three? Seven. One, one convolved with one, one? One, two, one. Delta of n minus two convolved with x of n? x of n minus two. u of n convolved with delta of n? u of n. Two systems in cascade with impulse responses h one and h two: overall? h one star h two. What does the step response equal? The integral of the impulse response.",
+   "title": "PLACEMENT: CONVOLUTION",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "5 + 3 − 1 = 7",
+    "{1,1} * {1,1} = {1,2,1}",
+    "x[n] * δ[n−2] = x[n−2]",
+    "cascade: h1 * h2 · parallel: h1 + h2",
+    "s(t) = ∫h(t)dt"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Digital filters",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Digital filters",
+   "kicker": "SIGNALS, SYSTEMS & DSP",
+   "title": "DIGITAL FILTERS",
+   "subtitle": "FIR, IIR, design methods, structures",
+   "narration": "Chapter seven: digital filters. F I R versus I I R, linear phase, window design, analog prototypes like Butterworth and Chebyshev, impulse invariance and the bilinear transform, and filter structures."
+  },
+  {
+   "type": "numerical",
+   "chapter": "FIR vs IIR",
+   "narration": "An F I R filter, finite impulse response, uses only present and past inputs: y of n equals the sum of b k x of n minus k. No feedback, so it's always stable, and it can have exactly linear phase. But it needs many taps for sharp filters. An I I R filter, infinite impulse response, also feeds back past outputs: y of n includes a k y of n minus k. It's efficient, achieving sharp responses with few coefficients, but it can be unstable, has non linear phase, and is sensitive to coefficient rounding.",
+   "title": "FIR vs IIR",
+   "given": [
+    "placement favourite"
+   ],
+   "lines": [
+    "FIR: no feedback, poles only at z = 0",
+    "FIR: always stable, linear phase possible",
+    "FIR: many taps",
+    "IIR: feedback, poles anywhere",
+    "IIR: efficient, but stability & phase issues"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Linear phase",
+   "narration": "A filter has linear phase when every frequency is delayed by the same amount, so the waveform shape is preserved: important for audio, data and images. An F I R filter has linear phase if its coefficients are symmetric, h of n equals h of N minus one minus n, or antisymmetric. Group delay is then N minus one over two samples. Four types, by symmetry and odd or even length; for example, type two, symmetric with even length, can't be a high pass filter because it has a forced zero at omega equals pi.",
+   "title": "LINEAR PHASE",
+   "given": [
+    "symmetric h[n]"
+   ],
+   "lines": [
+    "h[n] = h[N − 1 − n] → linear phase",
+    "group delay = (N − 1)/2 samples",
+    "N = 11 → delay 5 samples",
+    "4 types (sym/antisym × odd/even N)",
+    "type II: zero at ω = π (no HPF)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "FIR design by windowing",
+   "narration": "The ideal low pass filter's impulse response is a sinc, infinitely long. Truncating it with a rectangular window causes ripples, the Gibbs effect, about nine percent. Smoother windows reduce ripple at the cost of a wider transition band. Rectangular: narrowest main lobe, worst side lobes, minus thirteen d B. Hanning: minus thirty one. Hamming: minus forty one, very common. Blackman: minus fifty seven, widest transition. The Kaiser window has an adjustable parameter. Frequency sampling and Parks McClellan optimal design are other methods.",
+   "title": "WINDOW METHOD",
+   "given": [
+    "truncate the ideal sinc"
+   ],
+   "lines": [
+    "rectangular: −13 dB side lobe, narrowest",
+    "Hanning: −31 dB",
+    "Hamming: −41 dB",
+    "Blackman: −57 dB, widest transition",
+    "Kaiser: adjustable β"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Analog prototypes",
+   "narration": "I I R filters usually start from analog designs. Butterworth: maximally flat pass band, no ripple, monotonic roll off of twenty n d B per decade for order n. Chebyshev type one: ripple in the pass band, sharper roll off for the same order. Chebyshev type two: ripple in the stop band. Elliptic: ripple in both, the sharpest transition. Bessel: nearly linear phase. Butterworth order from specs: n is at least log of, ten to the zero point one A s minus one, over ten to the zero point one A p minus one, divided by two log of omega s over omega p.",
+   "title": "ANALOG PROTOTYPES",
+   "given": [
+    "magnitude shapes"
+   ],
+   "lines": [
+    "Butterworth: maximally flat, −20n dB/dec",
+    "Chebyshev I: passband ripple, sharper",
+    "Chebyshev II: stopband ripple",
+    "elliptic: sharpest, ripple both",
+    "Bessel: linear-ish phase",
+    "Butterworth poles on a circle"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Impulse invariance and bilinear transform",
+   "narration": "Converting analog to digital. Impulse invariance samples the analog impulse response: an analog pole at s equals p maps to z equals e to the p T. It preserves the impulse response shape but causes aliasing, so it only suits low pass and band pass. The bilinear transform substitutes s equals two over T times, one minus z inverse, over one plus z inverse. It maps the whole left half s plane inside the unit circle, so stable stays stable, with no aliasing, but frequencies are warped: omega analog equals two over T tan of omega over two. So we pre warp the critical frequencies.",
+   "title": "ANALOG → DIGITAL",
+   "given": [
+    "two methods"
+   ],
+   "lines": [
+    "impulse invariance: z = e^(pT)",
+    "aliasing → only LPF/BPF",
+    "bilinear: s = (2/T)(1 − z⁻¹)/(1 + z⁻¹)",
+    "LHP → inside unit circle, no aliasing",
+    "warping: Ω = (2/T)tan(ω/2) → pre-warp"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Filter structures",
+   "narration": "How filters are built from adders, multipliers and delays. F I R: the direct form, a tapped delay line, also called transversal; linear phase F I R can share multipliers for symmetric taps, halving them. I I R: direct form one, with separate delays for input and output; direct form two, canonical, which uses the minimum number of delays; cascade form, a chain of second order sections, less sensitive to coefficient quantisation, and the most used; parallel form; and lattice structures. Fixed point implementations must watch overflow and limit cycles.",
+   "title": "STRUCTURES",
+   "given": [
+    "realisation"
+   ],
+   "lines": [
+    "FIR: direct form (tapped delay line)",
+    "linear-phase FIR: half the multipliers",
+    "IIR: direct form I, II (canonic)",
+    "cascade of biquads: most robust",
+    "parallel, lattice forms"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: filters",
+   "narration": "Questions. Which filter is always stable? F I R. Which can have exact linear phase? F I R. Group delay of a twenty one tap linear phase F I R? Ten samples. Window with lowest side lobes among rectangular, Hamming, Blackman? Blackman. Which transform avoids aliasing? Bilinear. Which analog filter is maximally flat? Butterworth. Roll off of a third order Butterworth? Sixty d B per decade.",
+   "title": "PLACEMENT: FILTERS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "always stable: FIR",
+    "linear phase: FIR (symmetric)",
+    "21 taps → delay 10",
+    "lowest side lobes: Blackman",
+    "no aliasing: bilinear",
+    "Butterworth n = 3 → 60 dB/decade"
+   ]
+  }
+ ]
+}

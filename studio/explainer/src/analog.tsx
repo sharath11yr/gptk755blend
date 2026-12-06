@@ -4318,3 +4318,38 @@ export const Dig2Scene: React.FC<any> = ({ dur, mode = "xor4", machine = "moore"
   return <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%">{body}</svg></AbsoluteFill>;
 };
 ANALOG_SCENES.dig2 = Dig2Scene;
+
+/** Signals & systems: s (s-plane stability), z (z-plane stability), conv (discrete convolution), fourier (harmonics) */
+export const PZScene: React.FC<any> = ({ dur, mode = "s" }) => {
+  const { p } = useP(dur); let body: React.ReactNode;
+  const ax = (cx: number, cy: number, w: number, h: number, xl: string, yl: string) => <g><line x1={cx - w} y1={cy} x2={cx + w} y2={cy} stroke={L.dim} strokeWidth={3} /><line x1={cx} y1={cy - h} x2={cx} y2={cy + h} stroke={L.dim} strokeWidth={3} />{lab(cx + w + 10, cy + 8, xl, L.dim, 24)}{lab(cx + 10, cy - h - 10, yl, L.dim, 24)}</g>;
+  if (mode === "s" || mode === "z") { const zp = mode === "z";
+    const k = Math.min(2, Math.floor(p * 3)); const st = ["STABLE", "MARGINALLY STABLE", "UNSTABLE"][k]; const col = [L.green, L.amber, L.red][k];
+    const sig = [-0.6, 0, 0.35][k]; const r = [0.75, 1, 1.15][k]; const w = 0.9;
+    const cx = 330, cy = 520;
+    const resp = zp ? Array.from({ length: 24 }, (_, n) => Math.pow(r, n) * Math.cos(w * n)) : null;
+    body = <g>{zp ? <><circle cx={cx} cy={cy} r={200} fill={k === 0 ? "rgba(46,196,160,0.10)" : "none"} stroke={L.cyan} strokeWidth={4} />{lab(cx + 120, cy - 200, "|z| = 1", L.cyan, 22)}</>
+        : <><rect x={cx - 260} y={cy - 280} width={260} height={560} fill="rgba(46,196,160,0.10)" /><rect x={cx} y={cy - 280} width={260} height={560} fill="rgba(239,83,80,0.08)" />{lab(cx - 250, cy - 250, "LHP: stable", L.green, 22)}{lab(cx + 20, cy - 250, "RHP: unstable", L.red, 22)}</>}
+      {ax(cx, cy, 270, 290, zp ? "Re" : "σ", zp ? "Im" : "jω")}
+      {[1, -1].map((s) => { const x = zp ? cx + r * 200 * Math.cos(w) : cx + sig * 300, y = zp ? cy - s * r * 200 * Math.sin(w) : cy - s * 180; return <g key={s}><line x1={x - 18} y1={y - 18} x2={x + 18} y2={y + 18} stroke={col} strokeWidth={6} /><line x1={x - 18} y1={y + 18} x2={x + 18} y2={y - 18} stroke={col} strokeWidth={6} /></g>; })}
+      <circle cx={zp ? cx - 100 : cx - 120} cy={cy} r={16} fill="none" stroke={L.text} strokeWidth={4} />{lab(zp ? cx - 100 : cx - 120, cy + 45, "zero", L.dim, 18, "middle")}
+      {lab(cx, 880, zp ? `poles at r = ${r}` : `poles at σ = ${sig}`, col, 26, "middle")}
+      <line x1={700} y1={520} x2={1060} y2={520} stroke={L.dim} strokeWidth={2} />{lab(700, 300, zp ? "impulse response h[n]" : "impulse response h(t)", L.text, 22)}
+      {zp ? resp!.map((v, n) => { const y = 520 - Math.max(-3, Math.min(3, v)) * 60; return <g key={n}><line x1={710 + n * 15} y1={520} x2={710 + n * 15} y2={y} stroke={col} strokeWidth={3} /><circle cx={710 + n * 15} cy={y} r={5} fill={col} /></g>; })
+        : plot((x) => Math.max(-3.5, Math.min(3.5, Math.exp(sig * x * 6) * Math.cos(w * x * 30))), 700, 1060, 520, 60, col, 600, 1, 4)}
+      {lab(880, 760, st, col, 34, "middle")}
+      {sideP(p, zp ? "POLES IN THE z-PLANE" : "POLES IN THE s-PLANE", zp ? ["stable: all poles INSIDE unit circle", "|r| < 1 → rⁿ decays", "on the circle → marginal (oscillates)", "outside → unstable (grows)", "ROC must include |z| = 1", "zeros don't decide stability"] : ["stable: all poles in LEFT half", "σ < 0 → e^(σt) decays", "on jω axis (simple) → marginal", "right half → unstable (grows)", "repeated poles on jω → unstable", "zeros shape response, not stability"])}</g>; }
+  else if (mode === "conv") { const x = [1, 2, 1], h = [1, 1, 1]; const y = [1, 3, 4, 3, 1]; const k = Math.min(4, Math.floor(p * 5));
+    const stem = (bx: number, by: number, arr: number[], col: string, off = 0, hl = -1) => arr.map((v, i) => <g key={i}><line x1={bx + (i + off) * 80} y1={by} x2={bx + (i + off) * 80} y2={by - v * 45} stroke={col} strokeWidth={5} /><circle cx={bx + (i + off) * 80} cy={by - v * 45} r={9} fill={i === hl ? L.amber : col} />{lab(bx + (i + off) * 80, by + 30, String(v), L.text, 18, "middle")}</g>);
+    body = <g>{lab(160, 220, "x[n] = {1, 2, 1}", L.cyan, 24)}{stem(200, 330, x, L.cyan)}
+      {lab(160, 420, `h[${k} − k] flipped, shifted by n = ${k}`, L.amber, 24)}{stem(200, 530, [...h].reverse(), L.amber, k - 2)}
+      {lab(160, 640, "y[n] = Σ x[k] h[n − k]", L.green, 24)}{stem(200, 880, y.slice(0, k + 1), L.green, 0, k)}
+      {lab(800, 760, `y[${k}] = ${y[k]}`, L.green, 30)}
+      {sideP(p, "CONVOLUTION, STEP BY STEP", ["1. flip h[k] → h[−k]", "2. shift by n → h[n − k]", "3. multiply with x[k], add", "y = {1, 3, 4, 3, 1}", "length = 3 + 3 − 1 = 5", "LTI output = input * impulse response"])}</g>; }
+  else { const N = 1 + 2 * Math.min(6, Math.floor(p * 7)); const sq = (t: number) => Array.from({ length: (N + 1) / 2 }, (_, i) => { const n = 2 * i + 1; return Math.sin(n * t) / n; }).reduce((a, b) => a + b, 0) * 4 / Math.PI;
+    body = <g><line x1={140} y1={520} x2={1000} y2={520} stroke={L.dim} strokeWidth={2} />{plot((x) => Math.sign(Math.sin(x * 4 * Math.PI)) * 0.999, 140, 1000, 520, 200, L.wire, 800, 1, 2)}{plot((x) => sq(x * 4 * Math.PI), 140, 1000, 520, 200, L.green, 1600, 1, 4)}
+      {lab(570, 820, `sum of harmonics 1, 3, 5 … ${N}`, L.green, 28, "middle")}
+      {sideP(p, "FOURIER SERIES: SQUARE WAVE", ["any periodic signal = sum of sines", "square = (4/π)(sin t + sin 3t/3 + …)", "only odd harmonics", "more harmonics → sharper edges", "Gibbs: ~9% overshoot stays", "bandwidth ∝ highest harmonic"])}</g>; }
+  return <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%">{body}</svg></AbsoluteFill>;
+};
+ANALOG_SCENES.pz = PZScene;

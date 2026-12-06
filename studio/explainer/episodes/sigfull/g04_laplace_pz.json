@@ -1,0 +1,160 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Laplace, poles and zeros",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Laplace transform, poles and zeros",
+   "kicker": "SIGNALS, SYSTEMS & DSP",
+   "title": "LAPLACE · POLES · ZEROS · STABILITY",
+   "subtitle": "The s-plane tells you everything",
+   "narration": "Chapter four: the Laplace transform, region of convergence, inverse transform by partial fractions, transfer functions, and the key topic: poles and zeros, and how their position in the s plane decides stability: stable, marginally stable or unstable."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Laplace transform",
+   "narration": "The Laplace transform generalises Fourier with a complex frequency s equals sigma plus j omega: X of s equals the integral of x of t e to the minus s t d t. The extra e to the minus sigma t lets it handle growing signals. Pairs: delta gives one; u of t gives one over s; t u of t gives one over s squared; e to the minus a t u of t gives one over s plus a; sin omega t gives omega over s squared plus omega squared; cos omega t gives s over s squared plus omega squared. Fourier is Laplace evaluated on the j omega axis, if the R O C includes it.",
+   "title": "LAPLACE TRANSFORM",
+   "given": [
+    "s = σ + jω"
+   ],
+   "lines": [
+    "δ(t) ↔ 1 · u(t) ↔ 1/s",
+    "t·u(t) ↔ 1/s²",
+    "e^(−at)u(t) ↔ 1/(s + a)",
+    "sin ωt ↔ ω/(s² + ω²)",
+    "cos ωt ↔ s/(s² + ω²)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Region of convergence",
+   "narration": "The R O C is the set of s where the integral converges. For a right sided signal, like e to the minus a t u of t, the R O C is to the right of the rightmost pole: real part of s greater than minus a. For a left sided signal, to the left of the leftmost pole. Two sided: a strip between poles. The R O C never contains poles. The same X of s with different R O Cs means different signals. A causal system's R O C is a right half plane; a stable system's R O C includes the j omega axis.",
+   "title": "ROC",
+   "given": [
+    "region of convergence"
+   ],
+   "lines": [
+    "right-sided → right of rightmost pole",
+    "left-sided → left of leftmost pole",
+    "two-sided → strip",
+    "ROC contains no poles",
+    "causal: right half-plane",
+    "stable: ROC includes jω axis"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Properties and inverse Laplace",
+   "narration": "Key properties: differentiation in time multiplies by s, minus the initial value: that turns differential equations into algebra. Integration divides by s. Time shift multiplies by e to the minus s t zero. Initial value theorem: x of zero plus equals the limit of s X of s as s goes to infinity. Final value theorem: x of infinity equals the limit of s X of s as s goes to zero, valid only if the poles of s X of s are in the left half plane. Inverse by partial fractions: X of s equals one over s, s plus two, equals half over s minus half over s plus two: x of t equals half, one minus e to the minus two t, u of t.",
+   "title": "PROPERTIES & INVERSE",
+   "given": [
+    "X(s) = 1/(s(s + 2))"
+   ],
+   "lines": [
+    "dx/dt ↔ sX(s) − x(0⁻)",
+    "x(0⁺) = lim s→∞ sX(s)",
+    "x(∞) = lim s→0 sX(s) (if stable)",
+    "1/(s(s+2)) = ½/s − ½/(s+2)",
+    "x(t) = ½(1 − e^(−2t))u(t) → x(∞) = ½"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Transfer function, poles and zeros",
+   "narration": "The transfer function H of s is output over input in the Laplace domain, with zero initial conditions: the Laplace transform of the impulse response. Written as a ratio of polynomials, N of s over D of s. Zeros are the roots of the numerator: values of s where H becomes zero. Poles are the roots of the denominator: where H becomes infinite. H of s equals s plus one, over s plus two times s plus three: one zero at minus one, poles at minus two and minus three. On the s plane, poles are marked with crosses, zeros with circles. The order of the system is the number of poles.",
+   "title": "POLES & ZEROS",
+   "given": [
+    "H(s) = (s + 1)/((s + 2)(s + 3))"
+   ],
+   "lines": [
+    "zeros: N(s) = 0 → s = −1 (○)",
+    "poles: D(s) = 0 → s = −2, −3 (×)",
+    "order = number of poles = 2",
+    "characteristic equation: D(s) = 0",
+    "poles decide the natural response"
+   ]
+  },
+  {
+   "type": "pz",
+   "mode": "s",
+   "chapter": "Pole location decides stability",
+   "narration": "Here's the key idea. Each pole contributes a term e to the p t to the impulse response. A pole at sigma plus or minus j omega gives e to the sigma t times a cosine. If the poles are in the left half plane, sigma is negative: the response decays: stable. Move them onto the j omega axis: sigma is zero: the oscillation neither grows nor decays: marginally stable. Move them into the right half plane: sigma positive: the response grows without bound: unstable. Zeros don't decide stability; they only shape the response."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Stability rules in the s-plane",
+   "narration": "The rules, precisely. A causal L T I system is B I B O stable if and only if all poles lie strictly in the left half of the s plane. Marginally stable: no right half plane poles, and simple, non repeated, poles on the j omega axis, like an ideal L C oscillator with poles at plus and minus j omega, or an integrator with a pole at zero. Unstable: any pole in the right half plane, or repeated poles on the j omega axis, which give t sin omega t, growing. Closer to the j omega axis means slower decay, more ringing.",
+   "title": "STABILITY RULES",
+   "given": [
+    "causal LTI"
+   ],
+   "lines": [
+    "all poles in LHP → stable",
+    "simple poles on jω (incl. 0) → marginal",
+    "any RHP pole → unstable",
+    "repeated jω poles → unstable (t·sin ωt)",
+    "pole closer to jω → slower decay"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pole-zero examples",
+   "narration": "Classify. H of s equals one over s plus five: pole at minus five: stable, decays like e to the minus five t. One over s: pole at zero: an integrator: marginally stable. One over s squared plus four: poles at plus and minus j two: marginally stable, oscillates at two radians per second. One over s minus one: pole at plus one: unstable. One over s squared: double pole at zero: unstable, a ramp. s minus three, over s plus one, s plus two: zero in the right half plane but poles in the left: stable, a non minimum phase system.",
+   "title": "CLASSIFY",
+   "given": [
+    "where are the poles?"
+   ],
+   "lines": [
+    "1/(s + 5): −5 → stable",
+    "1/s: 0 → marginal (integrator)",
+    "1/(s² + 4): ±j2 → marginal",
+    "1/(s − 1): +1 → unstable",
+    "1/s²: double at 0 → unstable",
+    "(s − 3)/((s+1)(s+2)): stable, non-min-phase"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Poles and zeros in RLC circuits",
+   "narration": "Network theory connection. A series R L C circuit's current response has the characteristic equation s squared plus R over L s plus one over L C equals zero. Its poles decide the transient. Damping ratio zeta equals R over two times root C over L. Zeta greater than one: two real poles: overdamped. Zeta equals one: a double real pole: critically damped. Zeta less than one: complex conjugate poles: underdamped, ringing. R equals zero: poles on the j omega axis: undamped oscillation, marginally stable. A passive R L C network is always stable: its poles never enter the right half plane.",
+   "title": "RLC POLES",
+   "given": [
+    "s² + (R/L)s + 1/LC = 0"
+   ],
+   "lines": [
+    "ζ = (R/2)√(C/L), ωn = 1/√(LC)",
+    "ζ > 1: real poles → overdamped",
+    "ζ = 1: double pole → critical",
+    "ζ < 1: complex poles → underdamped",
+    "R = 0: jω poles → oscillates",
+    "passive RLC: always stable"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: poles and zeros",
+   "narration": "Questions. H of s equals s plus two over s squared plus four s plus three: poles? Minus one and minus three: stable. Zero? Minus two. One over s squared plus nine: stability? Marginal. Pole at s equals plus two: stable? No. For H of s equals s plus one, over s plus two times s plus three, what's the final value of the step response? H of zero: one sixth. Which decides stability, poles or zeros? Poles.",
+   "title": "PLACEMENT: POLES & ZEROS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "(s+2)/(s²+4s+3): poles −1, −3 → stable",
+    "zero at −2",
+    "1/(s² + 9): marginal",
+    "pole at +2: unstable",
+    "step response final value = H(0)",
+    "stability ← poles only"
+   ]
+  }
+ ]
+}

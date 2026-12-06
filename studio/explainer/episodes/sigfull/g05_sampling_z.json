@@ -1,0 +1,137 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Sampling and Z-transform",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Sampling and the Z-transform",
+   "kicker": "SIGNALS, SYSTEMS & DSP",
+   "title": "SAMPLING · DTFT · Z-TRANSFORM",
+   "subtitle": "Discrete-time analysis, z-plane stability",
+   "narration": "Chapter five: going discrete. The sampling theorem and aliasing, the discrete time Fourier transform, and the Z transform with its region of convergence, inverse, and stability in the z plane."
+  },
+  {
+   "type": "com",
+   "mode": "sample",
+   "chapter": "Sampling theorem",
+   "narration": "Sampling multiplies the signal by an impulse train. In frequency, that creates copies of the spectrum at every multiple of f s. If f s is at least twice the highest frequency, the copies don't overlap, and a low pass filter recovers the original exactly. That's the Nyquist rate. Here a two hertz signal sampled at sixteen hertz: plenty."
+  },
+  {
+   "type": "com",
+   "mode": "alias",
+   "chapter": "Aliasing",
+   "narration": "Below Nyquist, the copies overlap: aliasing. A five hertz signal sampled at six hertz looks exactly like a one hertz signal. Once aliased, it can't be undone, so an anti aliasing filter must remove high frequencies before sampling."
+  },
+  {
+   "type": "numerical",
+   "chapter": "DTFT",
+   "narration": "The discrete time Fourier transform: X of e to the j omega equals the sum of x of n e to the minus j omega n. It's continuous in omega and always periodic with period two pi, because e to the j omega n repeats. Only omega from minus pi to pi matters; omega equals pi is the highest digital frequency, corresponding to f s over two. Digital frequency omega equals two pi f over f s. Pairs: delta of n gives one; a to the n u of n gives one over one minus a e to the minus j omega, for magnitude of a less than one.",
+   "title": "DTFT",
+   "given": [
+    "X(e^jω) = Σ x[n]e^(−jωn)"
+   ],
+   "lines": [
+    "periodic in ω with period 2π",
+    "ω = π ↔ fs/2",
+    "ω = 2πf/fs",
+    "δ[n] ↔ 1",
+    "aⁿu[n] ↔ 1/(1 − ae^(−jω)), |a| < 1"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Z-transform",
+   "narration": "The Z transform: X of z equals the sum of x of n z to the minus n, with z a complex number. On the unit circle, z equals e to the j omega, it becomes the D T F T. Pairs: delta of n gives one. u of n gives one over one minus z inverse, for magnitude z greater than one. a to the n u of n gives one over one minus a z inverse, for magnitude z greater than magnitude a. Minus a to the n u of minus n minus one gives the same expression, but for magnitude z less than magnitude a: the R O C tells them apart.",
+   "title": "Z-TRANSFORM",
+   "given": [
+    "X(z) = Σ x[n]z⁻ⁿ"
+   ],
+   "lines": [
+    "δ[n] ↔ 1 (all z)",
+    "u[n] ↔ 1/(1 − z⁻¹), |z| > 1",
+    "aⁿu[n] ↔ 1/(1 − az⁻¹), |z| > |a|",
+    "−aⁿu[−n−1] ↔ same, |z| < |a|",
+    "z = e^(jω) → DTFT"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "ROC and properties",
+   "narration": "R O C rules in the z plane: it's a ring centred on the origin, contains no poles. Right sided sequences: outside the outermost pole. Left sided: inside the innermost. Two sided: a ring between poles. Finite length: the whole plane, except perhaps zero or infinity. Properties: time shift by k multiplies by z to the minus k: a unit delay is z inverse. Convolution becomes multiplication. Multiplying by a to the n scales z. Initial value: x of zero equals the limit of X of z as z goes to infinity.",
+   "title": "ROC & PROPERTIES",
+   "given": [
+    "z-plane rings"
+   ],
+   "lines": [
+    "right-sided: |z| > outermost pole",
+    "left-sided: |z| < innermost pole",
+    "finite-length: entire plane (± 0, ∞)",
+    "x[n − k] ↔ z⁻ᵏX(z) (z⁻¹ = delay)",
+    "x * h ↔ X(z)H(z)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Inverse Z-transform",
+   "narration": "Three methods. Partial fractions, then use the table. X of z equals one over, one minus half z inverse, times one minus one third z inverse, with magnitude z greater than half. Split: three over one minus half z inverse, minus two over one minus one third z inverse. So x of n equals three times half to the n, minus two times one third to the n, times u of n. Check x of zero: three minus two, one. Power series, or long division, gives the samples one by one. And the residue method using contour integration.",
+   "title": "INVERSE Z",
+   "given": [
+    "X(z) = 1/((1 − ½z⁻¹)(1 − ⅓z⁻¹)), |z| > ½"
+   ],
+   "lines": [
+    "= 3/(1 − ½z⁻¹) − 2/(1 − ⅓z⁻¹)",
+    "x[n] = [3(½)ⁿ − 2(⅓)ⁿ]u[n]",
+    "x[0] = 3 − 2 = 1 ✓",
+    "long division: sample by sample",
+    "residues"
+   ]
+  },
+  {
+   "type": "pz",
+   "mode": "z",
+   "chapter": "Stability in the z-plane",
+   "narration": "In discrete time, a pole at radius r contributes r to the n to the impulse response. Poles inside the unit circle, r less than one: the response decays: stable. On the unit circle: neither grows nor decays: marginally stable. Outside: grows: unstable. So for a causal system: stable if and only if all poles are inside the unit circle, which means the R O C, outside the outermost pole, includes the unit circle. The s plane's left half maps to inside the circle, and the j omega axis to the circle itself, through z equals e to the s T."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Difference equations and system function",
+   "narration": "Discrete systems are described by difference equations: y of n minus half y of n minus one equals x of n. Z transform both sides: Y of z times one minus half z inverse equals X of z. H of z equals one over one minus half z inverse: a pole at z equals half, inside the circle: stable. Impulse response half to the n u of n. y of n equals x of n plus two y of n minus one: pole at two: unstable. y of n equals x of n minus x of n minus one: only a zero at one: F I R, always stable.",
+   "title": "DIFFERENCE EQUATIONS",
+   "given": [
+    "y[n] − ½y[n−1] = x[n]"
+   ],
+   "lines": [
+    "H(z) = 1/(1 − ½z⁻¹) → pole z = ½",
+    "inside unit circle → stable",
+    "h[n] = (½)ⁿu[n]",
+    "y[n] = x[n] + 2y[n−1] → pole 2: unstable",
+    "FIR (no feedback): always stable"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: Z-transform",
+   "narration": "Questions. Z transform of delta of n minus three? z to the minus three. Pole at z equals zero point nine: stable? Yes, if causal. At one point one? Unstable. At z equals minus one, simple? Marginally stable. What does the s plane left half map to in the z plane? The inside of the unit circle. R O C of a finite length causal sequence? Entire z plane except z equals zero. Is an F I R filter always stable? Yes.",
+   "title": "PLACEMENT: Z-TRANSFORM",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "δ[n − 3] ↔ z⁻³",
+    "pole 0.9: stable · 1.1: unstable",
+    "pole −1 (simple): marginal",
+    "LHP ↔ inside unit circle (z = e^(sT))",
+    "finite causal: all z except 0",
+    "FIR: always stable"
+   ]
+  }
+ ]
+}

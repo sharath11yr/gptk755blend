@@ -1,0 +1,105 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "System properties",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Systems",
+   "kicker": "SIGNALS, SYSTEMS & DSP",
+   "title": "SYSTEM PROPERTIES",
+   "subtitle": "Linear, time-invariant, causal, stable",
+   "narration": "Chapter one: systems and their properties: memory, causality, linearity, time invariance, stability and invertibility, with a test for each and many examples."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Memory and causality",
+   "narration": "A system turns an input signal into an output. Memoryless, or static: the output depends only on the present input: y of t equals three x of t. With memory, or dynamic: it uses past or future inputs: y of n equals x of n minus one, or an integrator. Causal: the output depends only on present and past inputs, never the future: all real time systems are causal. y of n equals x of n plus one is non causal. y of t equals x of two t is non causal: at t equals one it needs x of two. y of t equals x of t over two is causal for t positive, but not for negative t, so overall non causal.",
+   "title": "MEMORY & CAUSALITY",
+   "given": [
+    "tests"
+   ],
+   "lines": [
+    "y(t) = 3x(t): memoryless, causal",
+    "y[n] = x[n − 1]: memory, causal",
+    "y[n] = x[n + 1]: non-causal",
+    "y(t) = x(2t): non-causal",
+    "y(t) = x(t/2): non-causal (t < 0)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Linearity",
+   "narration": "A system is linear if it obeys superposition: additivity and homogeneity. Test: input a x one plus b x two must give a y one plus b y two. y equals two x: linear. y equals x squared: not linear. y equals two x plus three: not linear, because zero input gives three, not zero: an incrementally linear system. y of t equals t x of t: linear, even though it has t in it. y equals x of t times cos omega t, a modulator: linear. y equals log x: not linear.",
+   "title": "LINEARITY",
+   "given": [
+    "superposition"
+   ],
+   "lines": [
+    "y = 2x: linear",
+    "y = x²: non-linear",
+    "y = 2x + 3: non-linear (zero-in ≠ zero-out)",
+    "y = t·x(t): linear",
+    "y = x(t)cos ωt: linear",
+    "quick test: zero in → zero out?"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Time invariance",
+   "narration": "Time invariant means a delay in the input causes the same delay in the output, and nothing else. Test: delay the input by t zero, find the output, and compare with the output delayed by t zero. y of t equals x of t minus two: time invariant. y of t equals t x of t: time variant, since the multiplier t doesn't shift. y equals x of two t: time variant. y of n equals x of minus n: time variant. y of n equals x of n squared, the input squared: time invariant. Linear plus time invariant is L T I, which we can analyse with convolution.",
+   "title": "TIME INVARIANCE",
+   "given": [
+    "shift in → same shift out"
+   ],
+   "lines": [
+    "y = x(t − 2): TI",
+    "y = t·x(t): time-variant",
+    "y = x(2t): time-variant",
+    "y[n] = x[−n]: time-variant",
+    "y[n] = x²[n]: TI",
+    "LTI → convolution applies"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Stability and invertibility",
+   "narration": "B I B O stability: every bounded input gives a bounded output. y equals x squared: stable. An integrator: unstable, since a step input gives a ramp that grows forever. y of n equals n x of n: unstable. For an L T I system: stable if the impulse response is absolutely integrable or summable. h of t equals e to the minus two t u of t: stable. h of n equals two to the n u of n: unstable. Invertible: different inputs give different outputs, so you can undo it: y equals two x is invertible; y equals x squared isn't, since plus and minus give the same output.",
+   "title": "STABILITY & INVERTIBILITY",
+   "given": [
+    "BIBO"
+   ],
+   "lines": [
+    "BIBO: bounded in → bounded out",
+    "LTI stable ⇔ ∫|h(t)|dt < ∞ (Σ|h[n]| < ∞)",
+    "e^(−2t)u(t): stable · 2ⁿu[n]: unstable",
+    "integrator: unstable",
+    "y = 2x invertible · y = x² not"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: systems",
+   "narration": "Questions. y of n equals x of n plus x of n minus one: linear, time invariant, causal, stable? Yes to all. y of t equals x of t plus five: linear? No. y of t equals sin of x of t: stable? Yes. y of n equals n x of n: time invariant? No. h of n equals zero point five to the n u of n: stable? Yes, sum is two. Is a differentiator stable? No: a step input gives an impulse.",
+   "title": "PLACEMENT: SYSTEMS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "x[n] + x[n−1]: L, TI, causal, stable",
+    "x(t) + 5: non-linear",
+    "sin(x(t)): stable",
+    "n·x[n]: time-variant",
+    "0.5ⁿu[n]: Σ = 2 → stable",
+    "differentiator: unstable"
+   ]
+  }
+ ]
+}
