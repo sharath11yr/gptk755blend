@@ -1,0 +1,135 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Noise",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Noise",
+   "kicker": "COMMUNICATION · FULL COURSE",
+   "title": "NOISE & SNR",
+   "subtitle": "Every source of noise and how to calculate it",
+   "narration": "Chapter five: noise, the enemy of all communication. Types of noise, thermal noise calculations, signal to noise ratio, noise figure, noise temperature, Friis formula, and how A M and F M compare."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Types of noise",
+   "narration": "External noise comes from outside the system: atmospheric noise from lightning, below thirty megahertz; extraterrestrial noise from the sun and galaxy; and man made noise from motors, ignition and switches. Internal noise comes from the components: thermal, or Johnson, noise from random electron motion in resistors; shot noise from the random arrival of charge carriers in diodes and transistors; partition noise; and flicker, or one over f, noise at low frequencies.",
+   "title": "TYPES OF NOISE",
+   "given": [
+    "external vs internal"
+   ],
+   "lines": [
+    "atmospheric (lightning) < 30 MHz",
+    "extraterrestrial: solar, cosmic",
+    "man-made: motors, ignition",
+    "thermal (Johnson): resistors",
+    "shot: diodes/transistors · flicker: 1/f"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Thermal noise",
+   "narration": "Thermal noise power is P n equals k T B, with k Boltzmann's constant, one point three eight times ten to the minus twenty three, T in kelvin, and B the bandwidth. It's white: the same at all frequencies. The noise voltage across a resistor: V n equals root of four k T B R. A one megaohm resistor at twenty seven degrees, three hundred kelvin, over ten kilohertz bandwidth: four times one point three eight e minus twenty three times three hundred times ten to the four times ten to the six: about twelve point nine microvolts.",
+   "title": "THERMAL NOISE",
+   "given": [
+    "R = 1 MΩ, T = 300 K, B = 10 kHz"
+   ],
+   "lines": [
+    "Pn = kTB",
+    "Vn = √(4kTBR)",
+    "= √(4 × 1.38e−23 × 300 × 1e4 × 1e6)",
+    "≈ 12.9 µV",
+    "kT at 290 K = −174 dBm/Hz"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Shot noise and noise in series",
+   "narration": "Shot noise current: I n equals root of two q I B, with q the electron charge. A diode carrying one milliamp over one megahertz: root of two times one point six e minus nineteen times ten to the minus three times ten to the six: about seventeen point nine nanoamps. Noise from several resistors: in series, add the resistances first, then compute; voltages add as root sum of squares, since noises are uncorrelated. In parallel, use the parallel resistance.",
+   "title": "SHOT & COMBINED NOISE",
+   "given": [
+    "I = 1 mA, B = 1 MHz"
+   ],
+   "lines": [
+    "In = √(2qIB) ≈ 17.9 nA",
+    "series R1, R2: Vn = √(4kTB(R1+R2))",
+    "= √(Vn1² + Vn2²)",
+    "parallel: use R1‖R2",
+    "uncorrelated → add powers"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "SNR and noise figure",
+   "narration": "Signal to noise ratio: S N R equals signal power over noise power, in d B ten log. Every amplifier adds noise, so S N R gets worse. Noise factor F equals S N R in over S N R out; noise figure is ten log F, in d B. An ideal noiseless amplifier has F equals one, zero d B. If S N R in is forty d B and out is thirty five d B, the noise figure is five d B. Equivalent noise temperature: T e equals, F minus one, times two ninety kelvin. F of two: T e two ninety kelvin.",
+   "title": "SNR & NOISE FIGURE",
+   "given": [
+    "SNRin 40 dB, SNRout 35 dB"
+   ],
+   "lines": [
+    "F = SNRin / SNRout",
+    "NF = 40 − 35 = 5 dB",
+    "F = 10^(0.5) = 3.16",
+    "Te = (F − 1) × 290 K = 627 K",
+    "ideal: F = 1, NF = 0 dB"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Friis formula",
+   "narration": "In a cascade of stages, the total noise factor is F equals F one plus F two minus one over G one plus F three minus one over G one G two, and so on. The first stage dominates if its gain is high. That's why receivers start with a low noise amplifier. Example: L N A with F one equals two, gain one hundred; mixer with F two equals ten. Total F equals two plus nine over one hundred, two point zero nine. Swap them, mixer first with gain ten: ten plus one over ten, ten point one. Huge difference.",
+   "title": "FRIIS FORMULA",
+   "given": [
+    "LNA: F1 = 2, G1 = 100 · mixer: F2 = 10"
+   ],
+   "lines": [
+    "F = F1 + (F2−1)/G1 + (F3−1)/(G1G2)",
+    "LNA first: 2 + 9/100 = 2.09",
+    "mixer first (G = 10): 10 + 1/10 = 10.1",
+    "→ put the LNA first",
+    "Te = Te1 + Te2/G1 + …"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Noise in AM and FM",
+   "narration": "How do receivers compare? Figure of merit, gamma, is output S N R over the S N R of the message sent directly. For A M with an envelope detector: m squared over two plus m squared: at most one third. D S B S C and S S B with coherent detection: one. F M: three beta squared over two: for beta of five, thirty seven point five, a gain of about sixteen d B over the baseline, at the cost of bandwidth. But F M has a threshold: below a carrier to noise ratio of about ten d B, the output collapses.",
+   "title": "FIGURE OF MERIT",
+   "given": [
+    "γ = SNRo / SNRbaseband"
+   ],
+   "lines": [
+    "AM (envelope): m²/(2 + m²) ≤ 1/3",
+    "DSB-SC, SSB (coherent): 1",
+    "FM: 3β²/2 → β = 5: 37.5",
+    "FM threshold ≈ 10 dB CNR",
+    "trade bandwidth for SNR"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: noise",
+   "narration": "Questions. Thermal noise power in one megahertz at two ninety kelvin? Minus one seventy four plus sixty, minus one fourteen d B m. Noise figure of three d B means F equals? Two. Te for F equals two? Two ninety kelvin. Which stage dominates noise in a receiver? The first. S N R in fifty d B, noise figure eight d B: S N R out? Forty two d B. Doubling bandwidth changes thermal noise by? Plus three d B.",
+   "title": "PLACEMENT: NOISE",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "−174 + 10log(10⁶) = −114 dBm",
+    "NF 3 dB → F = 2",
+    "F = 2 → Te = 290 K",
+    "first stage dominates (Friis)",
+    "50 − 8 = 42 dB",
+    "B × 2 → noise +3 dB"
+   ]
+  }
+ ]
+}

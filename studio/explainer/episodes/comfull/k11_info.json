@@ -1,0 +1,134 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Information theory",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Information theory",
+   "kicker": "COMMUNICATION · FULL COURSE",
+   "title": "INFORMATION THEORY",
+   "subtitle": "Entropy, source coding, capacity",
+   "narration": "Chapter eleven: information theory, Shannon's mathematics of communication. Information content, entropy, source coding with Shannon Fano and Huffman codes, and channel capacity."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Information content",
+   "narration": "How much information does a message carry? The rarer it is, the more. Information I equals log base two of one over p, measured in bits. A fair coin toss, p one half: one bit. An event with probability one quarter: two bits. One with probability one eighth: three bits. A certain event, p equals one: zero bits, no surprise at all.",
+   "title": "INFORMATION",
+   "given": [
+    "I = log₂(1/p) bits"
+   ],
+   "lines": [
+    "p = 1/2 → 1 bit",
+    "p = 1/4 → 2 bits",
+    "p = 1/8 → 3 bits",
+    "p = 1 → 0 bits (no surprise)",
+    "log₂x = 3.32 log₁₀x"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Entropy",
+   "narration": "Entropy H is the average information per symbol: the sum of p log two one over p. A source with four symbols of probabilities one half, one quarter, one eighth, one eighth: H equals half times one, plus quarter times two, plus two eighths times three: one point seven five bits per symbol. Maximum entropy happens when all symbols are equally likely: log two M. For four symbols, two bits. Information rate R equals symbol rate times H: at one thousand symbols per second, one thousand seven hundred fifty bits per second.",
+   "title": "ENTROPY",
+   "given": [
+    "p = 1/2, 1/4, 1/8, 1/8"
+   ],
+   "lines": [
+    "H = Σ p·log₂(1/p)",
+    "= 0.5 + 0.5 + 0.375 + 0.375 = 1.75 bits",
+    "Hmax = log₂M = 2 bits",
+    "R = r·H = 1000 × 1.75 = 1750 bps",
+    "binary H(p): max 1 at p = 0.5"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Source coding and Shannon-Fano",
+   "narration": "The source coding theorem: the average code length can't be less than the entropy, but can get as close as we like. Efficiency equals H over the average length L. Shannon Fano coding: sort symbols by probability, split the list into two groups of nearly equal total probability, give one group zero and the other one, and repeat in each group. For our source: A gets zero, B one zero, C one one zero, D one one one.",
+   "title": "SOURCE CODING",
+   "given": [
+    "A 1/2, B 1/4, C 1/8, D 1/8"
+   ],
+   "lines": [
+    "L ≥ H (source coding theorem)",
+    "Shannon–Fano: split into equal halves",
+    "A 0 · B 10 · C 110 · D 111",
+    "L = 0.5(1) + 0.25(2) + 0.125(3)×2 = 1.75",
+    "η = H/L = 100%"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Huffman coding",
+   "narration": "Huffman coding gives the optimal prefix code. Repeatedly combine the two least probable symbols into one node, until one remains, then read codes from the tree. Probabilities zero point four, zero point two, zero point two, zero point one, zero point one. Combine the two zero point ones: zero point two. Now combine two zero point twos: zero point four. Then zero point two and zero point four: zero point six. Finally zero point four and zero point six. Code lengths come out two, two, two, three, three: average two point two bits. Entropy is about two point one two: efficiency ninety six percent. It's used in Z I P, J P E G and M P three.",
+   "title": "HUFFMAN",
+   "given": [
+    "p = 0.4, 0.2, 0.2, 0.1, 0.1"
+   ],
+   "lines": [
+    "merge two smallest repeatedly",
+    "lengths: 2, 2, 2, 3, 3",
+    "L = 0.8 + 0.4 + 0.4 + 0.3 + 0.3 = 2.2",
+    "H ≈ 2.12 bits → η ≈ 96.5%",
+    "prefix code: no code is a prefix of another"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Channel capacity",
+   "narration": "Shannon's channel capacity: C equals B log two of one plus S over N, the maximum error free rate. A channel of three kilohertz with S N R thirty d B, a ratio of one thousand: C equals three thousand times about ten: thirty kilobits per second. The channel coding theorem says: if the rate is below C, codes exist that make errors as rare as we want; above C, impossible. As bandwidth goes to infinity, capacity approaches one point four four S over N zero: there's a limit. The minimum E b over N zero for reliable communication is minus one point six d B, the Shannon limit.",
+   "title": "CHANNEL CAPACITY",
+   "given": [
+    "B = 3 kHz, SNR = 30 dB"
+   ],
+   "lines": [
+    "C = B log₂(1 + S/N)",
+    "= 3000 × log₂(1001) ≈ 29.9 kbps",
+    "R < C → arbitrarily low error",
+    "B → ∞: C → 1.44 S/N0",
+    "Shannon limit: Eb/N0 = −1.6 dB"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Binary symmetric channel",
+   "narration": "A binary symmetric channel flips each bit with probability p. Its capacity is one minus H of p, where H of p equals p log one over p plus one minus p log one over one minus p. With p equals zero point one: H is about zero point four seven, so C equals zero point five three bits per use. With p equals zero point five, the output is pure noise: capacity zero. Mutual information measures how much the output tells us about the input.",
+   "title": "BINARY SYMMETRIC CHANNEL",
+   "given": [
+    "error probability p"
+   ],
+   "lines": [
+    "C = 1 − H(p)",
+    "p = 0.1: H ≈ 0.469 → C ≈ 0.531",
+    "p = 0: C = 1",
+    "p = 0.5: C = 0 (useless)",
+    "mutual information I(X;Y) = H(X) − H(X|Y)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: information theory",
+   "narration": "Questions. Information in a symbol with probability one sixteenth? Four bits. Entropy of a fair die? Log two of six, two point five eight bits. Maximum entropy of eight symbols? Three bits. Capacity of a one megahertz channel with S N R of three? One megahertz times log two of four: two megabits. Which code is optimal among prefix codes? Huffman.",
+   "title": "PLACEMENT: INFORMATION",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "p = 1/16 → 4 bits",
+    "fair die: log₂6 = 2.58 bits",
+    "8 symbols: Hmax = 3 bits",
+    "B 1 MHz, SNR 3 → C = 2 Mbps",
+    "optimal prefix code: Huffman"
+   ]
+  }
+ ]
+}

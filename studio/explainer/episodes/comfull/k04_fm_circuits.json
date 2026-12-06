@@ -1,0 +1,183 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "FM circuits and receivers",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "FM circuits, transmitters, receivers",
+   "kicker": "COMMUNICATION · FULL COURSE",
+   "title": "FM CIRCUITS · Tx · Rx",
+   "subtitle": "Modulators, detectors, superheterodyne",
+   "narration": "Chapter four: how F M is generated and detected, pre emphasis, and how complete transmitters and receivers are built."
+  },
+  {
+   "type": "numerical",
+   "chapter": "FM modulators",
+   "narration": "Direct method: the message directly changes the oscillator frequency. A varactor diode, whose capacitance changes with voltage, sits in the L C tank of the oscillator; or a voltage controlled oscillator. Simple, but the carrier frequency drifts. The indirect, or Armstrong, method: generate narrowband F M from a stable crystal oscillator using a balanced modulator and a ninety degree phase shift, then use frequency multipliers to raise both the carrier and the deviation, and a mixer to set the final carrier. Very stable.",
+   "title": "FM MODULATORS",
+   "given": [
+    "direct vs indirect"
+   ],
+   "lines": [
+    "direct: varactor / VCO in the tank",
+    "fi = 1/(2π√(LC(v))) → varies with message",
+    "direct: simple, but drift",
+    "Armstrong (indirect): NBFM + ×N multipliers",
+    "multiplier ×N scales fc and Δf"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Frequency multiplier numerical",
+   "narration": "An Armstrong numerical. Narrowband F M at two hundred kilohertz with deviation twenty five hertz. We need seventy five kilohertz deviation: multiply by three thousand. The carrier would become six hundred megahertz: too high. So multiply in two stages, with a mixer in between to bring the carrier down, because mixing shifts the carrier but doesn't change deviation. That's the key insight: multipliers multiply deviation, mixers don't.",
+   "title": "ARMSTRONG NUMERICAL",
+   "given": [
+    "NBFM: fc = 200 kHz, Δf = 25 Hz"
+   ],
+   "lines": [
+    "need Δf = 75 kHz → ×3000",
+    "fc would be 600 MHz ✗",
+    "multiply ×N1, mix down, multiply ×N2",
+    "multiplier: scales fc and Δf",
+    "mixer: shifts fc only, Δf unchanged"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "FM demodulators",
+   "narration": "F M detectors convert frequency changes into amplitude. Slope detector: a tuned circuit set off to one side, on its slope, so amplitude varies with frequency, then an envelope detector. Simple but non linear. Balanced slope detector: two tuned circuits above and below. Foster Seeley discriminator: phase difference between primary and secondary of a tuned transformer; linear, but sensitive to amplitude, so needs a limiter. Ratio detector: similar, but inherently rejects amplitude changes. The P L L detector: a phase locked loop tracks the frequency, and its control voltage is the message: excellent and cheap on chip.",
+   "title": "FM DEMODULATORS",
+   "given": [
+    "frequency → voltage"
+   ],
+   "lines": [
+    "slope detector: off-tune LC + envelope",
+    "balanced slope: two tuned circuits",
+    "Foster–Seeley: needs limiter",
+    "ratio detector: amplitude-immune",
+    "PLL: VCO control voltage = message",
+    "quadrature detector: in ICs"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Pre-emphasis and de-emphasis",
+   "narration": "In F M, noise at the output increases with audio frequency, while voice and music have weaker high frequencies. Fix: pre emphasis at the transmitter boosts high audio frequencies with an R C high pass network, time constant seventy five microseconds in India and the U S, fifty in Europe. The receiver's de emphasis, a matching low pass, cuts them back, and the high frequency noise along with them. The corner frequency: one over two pi times seventy five microseconds, about two point one two kilohertz.",
+   "title": "PRE-EMPHASIS",
+   "given": [
+    "τ = 75 µs"
+   ],
+   "lines": [
+    "Tx: boost highs (pre-emphasis)",
+    "Rx: cut highs (de-emphasis)",
+    "noise at high f reduced",
+    "fc = 1/(2π·75 µs) ≈ 2.12 kHz",
+    "Europe: 50 µs → 3.18 kHz"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Transmitters",
+   "narration": "An A M broadcast transmitter: a crystal oscillator for a stable carrier, buffer and frequency multipliers, a driver, and a class C power amplifier whose collector supply is modulated by the amplified audio: high level modulation. An F M transmitter: the modulated oscillator or Armstrong chain, frequency multipliers to reach the final frequency, and class C power amplifiers, since F M has constant amplitude. An S S B transmitter must use linear amplifiers after modulation.",
+   "title": "TRANSMITTERS",
+   "given": [
+    "building blocks"
+   ],
+   "lines": [
+    "crystal osc → buffer → multipliers",
+    "AM: high-level, modulated class-C PA",
+    "FM: class-C OK (constant envelope)",
+    "SSB/DSB: linear amplifiers needed",
+    "antenna matching network"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "TRF receiver",
+   "narration": "The first radio receivers were tuned radio frequency, T R F: several R F amplifier stages, all tuned to the station, then a detector and audio amplifier. Problem: every stage must be re tuned together for each station, and the selectivity and bandwidth change across the band: the bandwidth of a tuned circuit is f over Q, so at higher frequencies it's wider. A Q of one hundred at five hundred fifty kilohertz gives five point five kilohertz bandwidth, but at one point six megahertz sixteen kilohertz: too wide, two stations leak in.",
+   "title": "TRF RECEIVER",
+   "given": [
+    "BW = f/Q, Q = 100"
+   ],
+   "lines": [
+    "several tuned RF stages",
+    "550 kHz → BW 5.5 kHz",
+    "1650 kHz → BW 16.5 kHz ✗",
+    "selectivity varies over the band",
+    "→ superheterodyne"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Superheterodyne receiver",
+   "narration": "The superheterodyne fixes it: convert every station to one fixed intermediate frequency. R F amplifier, then a mixer driven by a local oscillator at f s plus f i. The mixer outputs the difference: always the I F, four fifty five kilohertz for A M, ten point seven megahertz for F M. Then sharp fixed I F amplifiers provide most gain and selectivity, then the detector and audio amplifier. Automatic gain control, A G C, feeds back the detected level to keep the volume steady between strong and weak stations.",
+   "title": "SUPERHETERODYNE",
+   "given": [
+    "fs = 1000 kHz, IF = 455 kHz"
+   ],
+   "lines": [
+    "fLO = fs + fIF = 1455 kHz",
+    "mixer → difference = 455 kHz",
+    "IF amps: fixed, sharp, high gain",
+    "AGC: steady output level",
+    "FM: IF 10.7 MHz + limiter + discriminator"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Image frequency",
+   "narration": "The superhet's weakness: the image frequency. A station at f s plus two f i also mixes to the I F: one thousand plus nine ten, nineteen ten kilohertz. It must be rejected before the mixer by the R F stage. The image rejection ratio: alpha equals root of one plus Q squared rho squared, where rho equals f image over f s minus f s over f image. With Q of one hundred: rho is one point nine one minus zero point five two, one point three nine; alpha about one thirty nine, or forty two d B. A higher I F pushes the image further away.",
+   "title": "IMAGE FREQUENCY",
+   "given": [
+    "fs = 1000 kHz, IF = 455 kHz, Q = 100"
+   ],
+   "lines": [
+    "fsi = fs + 2fIF = 1910 kHz",
+    "ρ = 1910/1000 − 1000/1910 = 1.39",
+    "α = √(1 + Q²ρ²) ≈ 139 (42.9 dB)",
+    "higher IF → better image rejection",
+    "lower IF → better selectivity"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Receiver characteristics",
+   "narration": "Receivers are judged by: sensitivity, the weakest signal that gives a usable output, often in microvolts. Selectivity, the ability to reject nearby stations. Fidelity, how faithfully all audio frequencies are reproduced. Image rejection. And double spotting: hearing a strong station at two places on the dial, caused by poor image rejection. Double conversion receivers use two I Fs: a high first I F for image rejection and a low second I F for selectivity.",
+   "title": "RECEIVER PARAMETERS",
+   "given": [
+    "quality measures"
+   ],
+   "lines": [
+    "sensitivity: weakest usable signal",
+    "selectivity: reject adjacent channels",
+    "fidelity: reproduce all audio",
+    "image rejection, double spotting",
+    "double conversion: high IF1, low IF2"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: circuits",
+   "narration": "Questions. A M receiver tuned to seven hundred kilohertz with I F four fifty five: local oscillator? One one five five kilohertz. Image? One six one zero kilohertz. Which F M detector doesn't need a limiter? The ratio detector. Why class C in F M transmitters? Constant amplitude. Pre emphasis time constant seventy five microseconds: corner? About two point one kilohertz. What does A G C do? Keeps output level constant.",
+   "title": "PLACEMENT: Tx/Rx",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "fs 700, IF 455 → LO 1155 kHz",
+    "image = 700 + 910 = 1610 kHz",
+    "no limiter: ratio detector",
+    "FM → class-C OK",
+    "τ 75 µs → 2.12 kHz"
+   ]
+  }
+ ]
+}

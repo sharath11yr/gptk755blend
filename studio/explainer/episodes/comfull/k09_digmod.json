@@ -1,0 +1,110 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Digital modulation",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Digital modulation",
+   "kicker": "COMMUNICATION · FULL COURSE",
+   "title": "ASK · FSK · PSK · QPSK · DPSK",
+   "subtitle": "Bits on a carrier",
+   "narration": "Chapter nine: digital modulation. A S K, F S K, P S K, D P S K, Q P S K and their bandwidths, detectors and error performance."
+  },
+  {
+   "type": "com",
+   "mode": "ask",
+   "chapter": "ASK",
+   "narration": "Amplitude shift keying: a one switches the carrier on, a zero off. On off keying. Watch the data and the signal. Bandwidth about two times the bit rate for rectangular pulses. Detection: non coherent, with an envelope detector, or coherent. Simple and cheap: used in optical fiber and R F I D. But noise directly affects the amplitude."
+  },
+  {
+   "type": "com",
+   "mode": "fsk",
+   "chapter": "FSK",
+   "narration": "Frequency shift keying: one is frequency f one, zero is f two. Constant amplitude, better noise immunity. Bandwidth is about the separation, f one minus f two, plus two times the bit rate. Detection: non coherently with two band pass filters and envelope detectors, comparing which is stronger, or coherently. Minimum shift keying, M S K, uses the smallest separation, half the bit rate, with continuous phase; G M S K adds Gaussian filtering and was used in G S M."
+  },
+  {
+   "type": "com",
+   "mode": "psk",
+   "chapter": "BPSK",
+   "narration": "Binary phase shift keying: one is phase zero, zero is phase one eighty: s of t equals plus or minus A cos omega c t. Same bandwidth as A S K, two times the bit rate, but the best noise performance, three d B better than coherent F S K. It needs coherent detection: a local carrier in phase, recovered by squaring the signal to remove the modulation, then dividing the frequency by two, or with a Costas loop."
+  },
+  {
+   "type": "numerical",
+   "chapter": "DPSK",
+   "narration": "Differential P S K avoids needing the absolute carrier phase. The data is first differentially encoded: each transmitted bit is the X N O R of the data bit and the previous encoded bit, and then sent by B P S K. The receiver just compares each symbol's phase with the previous symbol's phase: a delay and multiply. No carrier recovery needed. The cost: about one d B worse than B P S K, and errors tend to come in pairs.",
+   "title": "DPSK",
+   "given": [
+    "phase change carries the bit"
+   ],
+   "lines": [
+    "dk = bk ⊙ dk−1 (differential encoding)",
+    "then BPSK",
+    "receiver: compare with previous symbol",
+    "no carrier recovery",
+    "~1 dB worse than BPSK, paired errors"
+   ]
+  },
+  {
+   "type": "com",
+   "mode": "qpsk",
+   "chapter": "QPSK",
+   "narration": "Q P S K sends two bits per symbol using four phases, forty five, one thirty five, two twenty five and three fifteen degrees, shown in the constellation. It's really two B P S K signals on cos and sin carriers, the I and Q channels, each carrying one bit. Same bandwidth as B P S K for the same symbol rate, so twice the data rate in the same bandwidth, with the same bit error rate. Offset Q P S K delays Q by half a symbol to avoid one eighty degree jumps."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Bit error rate",
+   "narration": "How often are bits wrong? It depends on E b over N zero, the energy per bit divided by noise density. For B P S K and Q P S K: P e equals Q of root two E b over N zero. Coherent F S K needs three d B more. Non coherent F S K needs more again. At a bit error rate of ten to the minus five, B P S K needs about nine point six d B of E b over N zero. Each d B of S N R makes a big difference: the curves fall steeply.",
+   "title": "BIT ERROR RATE",
+   "given": [
+    "Pe vs Eb/N0"
+   ],
+   "lines": [
+    "BPSK, QPSK: Pe = Q(√(2Eb/N0))",
+    "coherent FSK, ASK: 3 dB worse",
+    "DPSK: ~1 dB worse than BPSK",
+    "non-coherent FSK: worst",
+    "BER 10⁻⁵ → BPSK needs ≈ 9.6 dB"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Comparison",
+   "narration": "Summary table. A S K: bandwidth two R b, worst noise immunity, simplest. F S K: largest bandwidth, moderate immunity, non coherent possible. B P S K: bandwidth two R b, best immunity, coherent. D P S K: no carrier recovery. Q P S K: bandwidth R b, half of B P S K, same error rate. Q P S K is the workhorse of satellites and early 3 G.",
+   "title": "SCHEME COMPARISON",
+   "given": [
+    "Rb = bit rate"
+   ],
+   "lines": [
+    "ASK: BW 2Rb, worst noise",
+    "FSK: BW |f1−f2| + 2Rb",
+    "BPSK: BW 2Rb, best Pe",
+    "QPSK: BW Rb, same Pe as BPSK",
+    "DPSK: no carrier recovery"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: digital modulation",
+   "narration": "Questions. B P S K at ten kilobits: minimum bandwidth with rectangular pulses? Twenty kilohertz. Q P S K at the same bit rate? Ten kilohertz. Which scheme needs no carrier recovery? D P S K. Which is used in G S M? G M S K. Phases in Q P S K? Four. What does E b over N zero measure? Energy per bit relative to noise density.",
+   "title": "PLACEMENT: DIGITAL MOD",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "BPSK 10 kbps → 20 kHz",
+    "QPSK 10 kbps → 10 kHz",
+    "no carrier: DPSK",
+    "GSM: GMSK",
+    "QPSK: 4 phases, 2 bits/symbol"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "M-ary and QAM",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "M-ary modulation",
+   "kicker": "COMMUNICATION · FULL COURSE",
+   "title": "M-ARY · QAM · OFDM",
+   "subtitle": "More bits per symbol",
+   "narration": "Chapter ten: sending many bits per symbol. M ary P S K, Q A M, constellation diagrams, spectral efficiency, and O F D M."
+  },
+  {
+   "type": "numerical",
+   "chapter": "M-ary signalling",
+   "narration": "Instead of two symbols, use M symbols, each carrying n equals log two M bits. Symbol rate equals bit rate over n. Eight P S K: three bits per symbol, so at nine thousand six hundred bits per second the symbol rate is three thousand two hundred baud. Bandwidth scales with the symbol rate, so M ary saves bandwidth. The price: the points get closer together, so more power is needed for the same error rate.",
+   "title": "M-ARY",
+   "given": [
+    "n = log₂M"
+   ],
+   "lines": [
+    "M = 8 → 3 bits/symbol",
+    "Rs = Rb / n = 9600/3 = 3200 baud",
+    "BW ∝ Rs → saves bandwidth",
+    "points closer → more SNR needed",
+    "baud = symbols per second"
+   ]
+  },
+  {
+   "type": "com",
+   "mode": "qam",
+   "chapter": "QAM",
+   "narration": "Quadrature amplitude modulation changes both amplitude and phase. Sixteen Q A M is a four by four grid: four bits per symbol. The points are spread across the plane, so they're further apart than sixteen P S K, which puts all sixteen on one circle. That's why Q A M is preferred for high orders: sixty four, two fifty six, even one zero two four Q A M in Wi-Fi six. Gray coding makes neighbouring points differ by one bit."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Spectral efficiency",
+   "narration": "Spectral efficiency is bits per second per hertz. With Nyquist filtering, bandwidth equals the symbol rate, so efficiency equals log two M: B P S K one, Q P S K two, sixteen Q A M four, sixty four Q A M six, two fifty six Q A M eight. A twenty megahertz Wi-Fi channel with sixty four Q A M can approach one hundred twenty megabits per second before coding overhead.",
+   "title": "SPECTRAL EFFICIENCY",
+   "given": [
+    "η = Rb / B"
+   ],
+   "lines": [
+    "BPSK 1 · QPSK 2 · 8PSK 3",
+    "16-QAM 4 · 64-QAM 6 · 256-QAM 8",
+    "20 MHz × 6 ≈ 120 Mbps (raw)",
+    "adaptive modulation: change M with SNR",
+    "near router → 256-QAM, far → QPSK"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "OFDM",
+   "narration": "O F D M, orthogonal frequency division multiplexing, splits a wide channel into hundreds of narrow sub carriers, each carrying a slow Q A M stream. The sub carriers are spaced exactly one over the symbol time apart, so they're orthogonal and don't interfere even though their spectra overlap. Slow symbols resist multipath echoes, and a cyclic prefix guards each symbol. It's built with an F F T. Used in Wi-Fi, 4 G, 5 G, digital TV and D S L.",
+   "title": "OFDM",
+   "given": [
+    "many orthogonal sub-carriers"
+   ],
+   "lines": [
+    "spacing Δf = 1/Tsymbol",
+    "overlapping but orthogonal",
+    "long symbols → multipath robust",
+    "cyclic prefix = guard",
+    "IFFT at Tx, FFT at Rx · Wi-Fi, LTE, 5G"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: M-ary",
+   "narration": "Questions. Bits per symbol in two fifty six Q A M? Eight. Symbol rate for twelve megabits per second with sixteen Q A M? Three mega baud. Why Q A M over P S K for sixteen points? Larger distance between points. What makes O F D M sub carriers not interfere? Orthogonality: spacing equals one over symbol time. What happens to Wi-Fi speed far from the router? It falls back to a lower order modulation.",
+   "title": "PLACEMENT: M-ARY",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "256-QAM → 8 bits",
+    "12 Mbps / 4 = 3 Mbaud",
+    "QAM: points further apart",
+    "OFDM: Δf = 1/T",
+    "far away → lower M"
+   ]
+  }
+ ]
+}

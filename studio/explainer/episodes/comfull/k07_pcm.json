@@ -1,0 +1,141 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "PCM, DPCM, delta modulation",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Pulse code modulation",
+   "kicker": "COMMUNICATION · FULL COURSE",
+   "title": "PCM · DPCM · DELTA MOD",
+   "subtitle": "Turning samples into bits",
+   "narration": "Chapter seven: digital transmission of analog signals. P C M, quantization and its noise, companding, differential P C M, and delta modulation with its errors."
+  },
+  {
+   "type": "com",
+   "mode": "pcm",
+   "chapter": "PCM: sample, quantize, encode",
+   "narration": "P C M in three steps. Sample at f s. Quantize: round each sample to the nearest of L levels; three bits give eight levels, the dashed lines. Encode: write each level as an n bit code, shown under each sample. The bit rate is n times f s. The required bandwidth is at least half the bit rate. P C M is the basis of digital telephony, C Ds, and every digital recording."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Quantization noise",
+   "narration": "Rounding creates quantization error, at most half a step. Step size delta equals the peak to peak range over L, with L equals two to the n. The error is uniformly spread, so its mean square value is delta squared over twelve. For a full scale sine wave, the signal to quantization noise ratio is six point zero two n plus one point seven six d B: each extra bit gains about six d B. Eight bits: about fifty d B. For a range of minus one to plus one volt and three bits: delta is two over eight, zero point two five volts; maximum error zero point one two five volts.",
+   "title": "QUANTIZATION",
+   "given": [
+    "range −1…+1 V, n = 3"
+   ],
+   "lines": [
+    "L = 2³ = 8 levels",
+    "Δ = 2/8 = 0.25 V",
+    "max error = Δ/2 = 0.125 V",
+    "noise power = Δ²/12",
+    "SQNR = 6.02n + 1.76 dB"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "PCM bit rate and bandwidth",
+   "narration": "A numerical. Voice band limited to four kilohertz, sampled at the Nyquist rate, eight kilohertz, with two fifty six levels, eight bits. Bit rate: sixty four kilobits per second. Minimum transmission bandwidth: half the bit rate, thirty two kilohertz. T one carrier: twenty four voice channels times eight bits plus one framing bit, one ninety three bits per frame, eight thousand frames per second: one point five four four megabits per second. E one: thirty two times eight times eight thousand: two point zero four eight megabits.",
+   "title": "PCM NUMBERS",
+   "given": [
+    "voice 4 kHz, 256 levels"
+   ],
+   "lines": [
+    "fs = 8 kHz, n = 8",
+    "Rb = 8 × 8k = 64 kbps",
+    "BT min = Rb/2 = 32 kHz",
+    "T1: (24×8 + 1) × 8k = 1.544 Mbps",
+    "E1: 32 × 8 × 8k = 2.048 Mbps"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Companding",
+   "narration": "Uniform quantization gives weak signals poor S Q N R, since the step size is the same. Speech is mostly weak, so we compress before quantizing and expand after: companding. Small signals get finer steps. North America and Japan use mu law with mu equals two fifty five; Europe and India use A law with A equals eighty seven point six. It gives roughly constant S Q N R across a wide range of loudness, with just eight bits.",
+   "title": "COMPANDING",
+   "given": [
+    "compress + expand"
+   ],
+   "lines": [
+    "non-uniform quantization",
+    "weak signals → finer steps",
+    "μ-law: μ = 255 (USA, Japan)",
+    "A-law: A = 87.6 (Europe, India)",
+    "8 bits ≈ quality of ~13 bits uniform"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "DPCM",
+   "narration": "Neighbouring samples are similar, so sending the full value each time wastes bits. Differential P C M predicts the next sample from previous ones and sends only the difference, the prediction error, which is small and needs fewer bits. The receiver adds it back to its own prediction. A D P C M adapts the step size too, giving toll quality voice at thirty two kilobits per second, half of P C M.",
+   "title": "DPCM",
+   "given": [
+    "send the difference"
+   ],
+   "lines": [
+    "e[n] = x[n] − x̂[n] (prediction error)",
+    "fewer bits per sample",
+    "receiver: x = x̂ + e",
+    "ADPCM: adaptive steps, 32 kbps",
+    "used in voice codecs"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Delta modulation",
+   "narration": "Delta modulation is D P C M with one bit: each sample says up or down by a fixed step delta. The receiver builds a staircase. Very simple. Two errors: slope overload, when the signal rises faster than delta per sample and the staircase can't keep up: avoid by delta times f s at least the signal's maximum slope, two pi f m A m. And granular noise, when the signal is flat and the staircase hunts up and down. Adaptive delta modulation changes the step size to fight both.",
+   "title": "DELTA MODULATION",
+   "given": [
+    "1 bit per sample"
+   ],
+   "lines": [
+    "bit 1: step up Δ · bit 0: step down Δ",
+    "slope overload: Δ·fs < max slope",
+    "no overload: Δ·fs ≥ 2πfm·Am",
+    "granular noise: Δ too big for flat parts",
+    "ADM: adaptive step size"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Delta modulation numerical",
+   "narration": "Numerical. A tone of one kilohertz with amplitude one volt is delta modulated at sixty four kilohertz. Maximum slope: two pi times one thousand times one: six thousand two hundred eighty three volts per second. To avoid slope overload, delta must be at least that divided by sixty four thousand: about zero point zero nine eight volts. Bit rate: sixty four kilobits, one bit per sample, same as P C M here, but much simpler hardware.",
+   "title": "DM NUMERICAL",
+   "given": [
+    "fm = 1 kHz, Am = 1 V, fs = 64 kHz"
+   ],
+   "lines": [
+    "max slope = 2π fm Am = 6283 V/s",
+    "Δmin = 6283 / 64000 ≈ 98 mV",
+    "bit rate = fs = 64 kbps",
+    "Δ too big → granular noise",
+    "Δ too small → slope overload"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: PCM",
+   "narration": "Questions. Eight bit P C M, S Q N R? About fifty d B. Levels for seven bits? One twenty eight. Bit rate for music of twenty kilohertz sampled at forty four point one kilohertz, sixteen bits, stereo? One point four one megabits per second. Which law is used in India? A law. Bits per sample in delta modulation? One. Error when the staircase can't follow a steep signal? Slope overload.",
+   "title": "PLACEMENT: PCM",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "8 bits → 49.9 dB",
+    "7 bits → 128 levels",
+    "44.1k × 16 × 2 = 1.411 Mbps",
+    "India/Europe: A-law",
+    "DM: 1 bit/sample",
+    "slope overload"
+   ]
+  }
+ ]
+}

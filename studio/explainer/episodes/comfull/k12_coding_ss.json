@@ -1,0 +1,125 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Error control and spread spectrum",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Error control and spread spectrum",
+   "kicker": "COMMUNICATION · FULL COURSE",
+   "title": "CODING · SPREAD SPECTRUM",
+   "subtitle": "Correcting errors, sharing the spectrum",
+   "narration": "Chapter twelve: error control coding, block codes, Hamming codes, cyclic codes and C R C, convolutional codes; then spread spectrum, D S S S, F H S S and C D M A, and multiplexing."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Error control basics",
+   "narration": "Channel coding adds redundant bits so errors can be detected or corrected. Two strategies: A R Q, automatic repeat request, detects errors and asks for a resend; F E C, forward error correction, fixes errors at the receiver without asking. An n, k block code adds n minus k check bits to k data bits; the code rate is k over n. The Hamming distance between code words, the number of differing bits, decides power: minimum distance d can detect d minus one errors and correct the floor of d minus one over two.",
+   "title": "ERROR CONTROL",
+   "given": [
+    "(n, k) block code"
+   ],
+   "lines": [
+    "ARQ: detect + resend",
+    "FEC: correct at receiver",
+    "code rate = k/n",
+    "detect d_min − 1 errors",
+    "correct ⌊(d_min − 1)/2⌋ errors"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Hamming codes",
+   "narration": "Hamming codes are single error correcting block codes with minimum distance three. Parity bits sit at positions one, two, four, eight; the number of parity bits p must satisfy two to the p at least k plus p plus one. Seven four Hamming code: four data, three parity, rate four sevenths. The receiver recomputes the parities; the failed checks form the syndrome, which is the binary position of the wrong bit. Syndrome one zero one means bit five is wrong: flip it.",
+   "title": "HAMMING CODE",
+   "given": [
+    "(7,4), d_min = 3"
+   ],
+   "lines": [
+    "2ᵖ ≥ k + p + 1",
+    "k = 4 → p = 3 → (7,4)",
+    "k = 11 → p = 4 → (15,11)",
+    "syndrome = position of error",
+    "101 → flip bit 5"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Cyclic codes and CRC",
+   "narration": "Cyclic codes have the property that any cyclic shift of a code word is another code word, which makes them easy to build with shift registers. C R C, cyclic redundancy check, treats the data as a polynomial, appends zeros, and divides by a generator polynomial using X O R division; the remainder is appended. The receiver divides again: a non zero remainder means an error. Example: data one one zero one, generator one zero one one, three zeros appended: remainder zero zero one, transmitted one one zero one zero zero one.",
+   "title": "CRC",
+   "given": [
+    "data 1101, g(x) = 1011"
+   ],
+   "lines": [
+    "append 3 zeros: 1101000",
+    "XOR-divide by 1011 → remainder 001",
+    "send 1101 001",
+    "receiver: remainder 0 → OK",
+    "Ethernet CRC-32, burst errors"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Convolutional codes",
+   "narration": "Convolutional codes encode a stream rather than blocks: each output depends on the current and previous few input bits, held in a shift register. A rate one half code with constraint length three outputs two bits per input bit, from modulo two sums of the register taps. They're decoded with the Viterbi algorithm, which finds the most likely path through a trellis. Used in G S M, satellites and Wi-Fi; turbo and L D P C codes, which get close to the Shannon limit, are used in 4 G and 5 G.",
+   "title": "CONVOLUTIONAL CODES",
+   "given": [
+    "rate 1/2, K = 3"
+   ],
+   "lines": [
+    "shift register + XOR taps",
+    "2 output bits per input bit",
+    "Viterbi decoding (trellis)",
+    "GSM, satellites, Wi-Fi",
+    "turbo, LDPC: near Shannon limit (4G/5G)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Spread spectrum",
+   "narration": "Spread spectrum deliberately spreads a signal over a much wider bandwidth than needed. Direct sequence, D S S S: multiply each data bit by a fast pseudo noise chip sequence; the receiver multiplies again by the same code to collapse it back. Processing gain equals chip rate over bit rate. Frequency hopping, F H S S: hop the carrier across many frequencies in a pseudo random pattern, as in Bluetooth, which hops one thousand six hundred times per second. Benefits: resistance to jamming and interference, low probability of interception, and multiple access.",
+   "title": "SPREAD SPECTRUM",
+   "given": [
+    "DSSS, FHSS"
+   ],
+   "lines": [
+    "DSSS: data × PN chips",
+    "processing gain = Rc/Rb",
+    "Rc 1.2288 Mcps, Rb 9.6 kbps → 128 (21 dB)",
+    "FHSS: Bluetooth, 1600 hops/s",
+    "anti-jam, secure, multiple access"
+   ]
+  },
+  {
+   "type": "com",
+   "mode": "mux",
+   "chapter": "Multiple access: FDMA, TDMA, CDMA",
+   "narration": "How do many users share one channel? Frequency division, F D M A: each user gets a frequency band, with guard bands between. Time division, T D M A: each user gets a time slot in turn, as in G S M with eight slots per carrier. Code division, C D M A: everyone transmits at once over the whole band, each with a unique spreading code; the receiver picks out one user by correlating with that code. O F D M A, in 4 G and 5 G, gives each user a set of sub carriers."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: coding",
+   "narration": "Questions. Minimum distance three: errors corrected? One. Detected? Two. Parity bits for eleven data bits in Hamming code? Four. Code rate of a fifteen eleven code? Eleven fifteenths. Processing gain with a chip rate one hundred times the bit rate? Twenty d B. Which decoder is used for convolutional codes? Viterbi. Bluetooth uses which spread spectrum? Frequency hopping.",
+   "title": "PLACEMENT: CODING",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "d_min 3 → correct 1, detect 2",
+    "k = 11 → p = 4",
+    "(15,11): rate 11/15",
+    "Rc/Rb = 100 → 20 dB",
+    "Viterbi decoder",
+    "Bluetooth: FHSS"
+   ]
+  }
+ ]
+}

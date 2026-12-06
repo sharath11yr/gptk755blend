@@ -1,0 +1,118 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Line codes and pulse shaping",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Baseband transmission",
+   "kicker": "COMMUNICATION · FULL COURSE",
+   "title": "LINE CODES · PULSE SHAPING",
+   "subtitle": "How bits become voltages",
+   "narration": "Chapter eight: baseband transmission. How bits are drawn as voltage pulses, line codes, inter symbol interference, Nyquist's criterion, raised cosine pulses, and the eye diagram."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Line codes",
+   "narration": "A line code turns bits into a voltage waveform. Unipolar N R Z: one is plus V, zero is zero volts, for the full bit: simple but has a D C component. Polar N R Z: one is plus V, zero is minus V. Return to zero, R Z: the pulse lasts half the bit then returns to zero: more transitions for clock recovery, double bandwidth. Bipolar, or A M I: zero is zero volts, ones alternate plus and minus: no D C, and an error breaks the alternation. Manchester: every bit has a transition in the middle, one is high to low, zero low to high: self clocking, used in Ethernet.",
+   "title": "LINE CODES",
+   "given": [
+    "data 1 0 1 1 0"
+   ],
+   "lines": [
+    "unipolar NRZ: +V, 0",
+    "polar NRZ: +V, −V",
+    "RZ: pulse returns to 0 mid-bit",
+    "AMI (bipolar): 0 → 0 V, 1s alternate ±",
+    "Manchester: transition mid-bit (Ethernet)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Choosing a line code",
+   "narration": "What makes a good line code? No D C component, since many channels have transformers. Enough transitions for clock recovery. Small bandwidth. Error detection ability. And immunity to polarity inversion. A M I has no D C but long runs of zeros lose the clock; B eight Z S and H D B three fix that by substituting special patterns. Manchester needs double the bandwidth of N R Z. Four B five B and eight B ten B codes add a few bits to guarantee transitions.",
+   "title": "LINE CODE PROPERTIES",
+   "given": [
+    "desired features"
+   ],
+   "lines": [
+    "no DC · clock recovery · low BW",
+    "AMI: error detection, no DC",
+    "B8ZS / HDB3: replace long zero runs",
+    "Manchester: BW = 2× NRZ",
+    "4B/5B, 8B/10B: guaranteed transitions"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Inter-symbol interference",
+   "narration": "A real channel has limited bandwidth, so each pulse spreads in time and overlaps its neighbours: inter symbol interference, I S I. It's the main limit on bit rate in wired links. Nyquist showed that with an ideal low pass channel of bandwidth B, you can send up to two B symbols per second with zero I S I, using sinc shaped pulses that cross zero at every other sampling instant.",
+   "title": "ISI & NYQUIST",
+   "given": [
+    "channel bandwidth B"
+   ],
+   "lines": [
+    "pulses spread → overlap neighbours",
+    "max symbol rate = 2B (Nyquist)",
+    "sinc pulse: zero at other samples",
+    "B = 3 kHz → 6000 symbols/s",
+    "practical: raised cosine"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Raised cosine pulse shaping",
+   "narration": "Sinc pulses are impossible to make exactly. The raised cosine filter has a gentler roll off, set by the roll off factor alpha between zero and one. Bandwidth equals R s over two, times one plus alpha. With alpha zero point five and two thousand four hundred symbols per second: one point five times twelve hundred, eighteen hundred hertz. Alpha equals one doubles the minimum bandwidth but is easiest to build. It's usually split as root raised cosine filters at the transmitter and receiver.",
+   "title": "RAISED COSINE",
+   "given": [
+    "Rs = 2400 symbols/s, α = 0.5"
+   ],
+   "lines": [
+    "B = (Rs/2)(1 + α)",
+    "= 1200 × 1.5 = 1800 Hz",
+    "α = 0: ideal Nyquist (sinc)",
+    "α = 1: B = Rs",
+    "root-raised-cosine at Tx and Rx"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Eye diagram and equalizers",
+   "narration": "An eye diagram overlays many bit periods on an oscilloscope. A wide open eye means clean signals. The height of the opening shows the noise margin, the width shows the timing margin, and the best sampling time is where it's widest. A closing eye means I S I and noise. An equalizer, a filter that undoes the channel's distortion, reopens the eye. Adaptive equalizers adjust themselves, as in modems and high speed links.",
+   "title": "EYE DIAGRAM",
+   "given": [
+    "visual check of ISI"
+   ],
+   "lines": [
+    "open eye → good",
+    "eye height: noise margin",
+    "eye width: timing margin",
+    "closing eye: ISI + noise",
+    "equalizer reopens it"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: baseband",
+   "narration": "Questions. Which line code is used in Ethernet? Manchester. Which has no D C and detects errors? A M I. Maximum symbol rate over a four kilohertz channel? Eight thousand symbols per second. Raised cosine with alpha one, nine thousand six hundred symbols per second: bandwidth? Nine thousand six hundred hertz. What does a closed eye mean? Severe I S I or noise.",
+   "title": "PLACEMENT: BASEBAND",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "Ethernet: Manchester",
+    "AMI: no DC, error detection",
+    "B = 4 kHz → 8000 symbols/s",
+    "α = 1: B = Rs = 9600 Hz",
+    "closed eye → ISI/noise"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "AM circuits, DSB-SC, SSB, VSB",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "AM circuits and sidebands",
+   "kicker": "COMMUNICATION · FULL COURSE",
+   "title": "AM CIRCUITS · DSB · SSB · VSB",
+   "subtitle": "Modulators, detectors, suppressed carrier",
+   "narration": "Chapter two: how A M is generated and detected, and the improved versions: double sideband suppressed carrier, single sideband and vestigial sideband, with their modulators and demodulators."
+  },
+  {
+   "type": "numerical",
+   "chapter": "AM modulators",
+   "narration": "Two families of A M generators. Low level modulation modulates a small signal and then amplifies with linear amplifiers. High level modulation modulates at the final power stage: a collector modulated class C amplifier, very efficient, used in broadcast. Circuits: the square law modulator uses a non linear device like a diode: its output contains the product term, and a band pass filter around f c keeps the A M. The switching modulator uses a diode switching at the carrier rate, also followed by a band pass filter.",
+   "title": "AM MODULATORS",
+   "given": [
+    "generation"
+   ],
+   "lines": [
+    "square-law: v² term → product",
+    "switching modulator: diode as switch",
+    "+ band-pass filter at fc",
+    "low-level: modulate, then linear amp",
+    "high-level: class-C collector modulation"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Envelope detector",
+   "narration": "The simplest A M demodulator: the envelope detector. A diode rectifies the A M wave, and an R C circuit holds the peaks: the capacitor charges to each peak and discharges slightly through R before the next one, tracing the envelope. Choose the time constant carefully: much longer than the carrier period, one over f c, so it holds between cycles, but shorter than one over f m, or it can't follow the message: then it misses the downward slopes, called diagonal clipping. Condition: R C less than root of one minus m squared, over omega m m.",
+   "title": "ENVELOPE DETECTOR",
+   "given": [
+    "fc = 1 MHz, fm = 5 kHz, m = 0.5"
+   ],
+   "lines": [
+    "1/fc ≪ RC ≪ 1/fm",
+    "1 µs ≪ RC ≪ 200 µs",
+    "no diagonal clipping: RC ≤ √(1−m²)/(ωm·m)",
+    "= 0.866 / (2π·5k·0.5) ≈ 55 µs",
+    "square-law detector: for weak signals"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "DSB-SC",
+   "narration": "In ordinary A M, two thirds of the power, the carrier, carries no information. D S B S C, double sideband suppressed carrier, sends only the two sidebands: s of t equals m of t times cos omega c t. One hundred percent of the power is useful. Same bandwidth: two f m. The catch: the envelope no longer follows the message, so an envelope detector fails. We need coherent detection.",
+   "title": "DSB-SC",
+   "given": [
+    "s(t) = m(t)·cos ωct"
+   ],
+   "lines": [
+    "carrier suppressed → η = 100%",
+    "BW = 2fm (same as AM)",
+    "power saving vs AM (m = 1): 66.7%",
+    "envelope ≠ message → no envelope detector",
+    "needs coherent (synchronous) detection"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "DSB-SC modulators and demodulators",
+   "narration": "Generating D S B S C: the balanced modulator uses two A M modulators driven with opposite message signals: subtracting their outputs cancels the carrier and leaves the sidebands. The ring modulator uses four diodes in a ring switched by the carrier: a product modulator. To demodulate, multiply again by a local carrier of exactly the same frequency and phase, then low pass filter: coherent detection. A phase error phi multiplies the output by cos phi: at ninety degrees, the output vanishes, the quadrature null effect. The Costas loop is a P L L that locks the local carrier automatically.",
+   "title": "DSB-SC CIRCUITS",
+   "given": [
+    "product modulator"
+   ],
+   "lines": [
+    "balanced modulator: 2 AM mods, subtract",
+    "ring modulator: 4 diodes",
+    "coherent detection: × cos ωct, then LPF",
+    "phase error φ → output × cos φ",
+    "φ = 90° → null · Costas loop fixes it"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "SSB-SC",
+   "narration": "Both sidebands carry the same information, so send only one: single sideband suppressed carrier. Bandwidth halves to f m, and power drops further. It's used in amateur radio and long distance H F voice. Generating it: the filter method passes D S B through a sharp band pass filter that removes one sideband, hard when the sidebands are close. The phase shift method, Hartley: two balanced modulators, one fed with ninety degree shifted message and carrier; adding or subtracting the outputs cancels one sideband. The Weaver method avoids wideband phase shifters. Demodulate coherently.",
+   "title": "SSB-SC",
+   "given": [
+    "one sideband"
+   ],
+   "lines": [
+    "BW = fm (half of AM)",
+    "power saving vs AM (m = 1): 83.3%",
+    "filter method: sharp BPF",
+    "phase-shift (Hartley): 2 BMs + 90° shifts",
+    "Weaver: third method · detect coherently"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "VSB",
+   "narration": "For signals with content near zero hertz, like television video, the S S B filter is impossible to build. Vestigial sideband sends one full sideband plus a small part, a vestige, of the other. The bandwidth is f m plus the vestige: a little more than S S B. Analog TV used V S B with a four point two megahertz video and one point two five megahertz vestige. The demodulator works because the vestige filter response is symmetric around the carrier.",
+   "title": "VSB",
+   "given": [
+    "TV video"
+   ],
+   "lines": [
+    "one sideband + a vestige of the other",
+    "BW = fm + fv",
+    "fm = 4.2 MHz, fv = 1.25 MHz → 5.45 MHz",
+    "used: analog TV video",
+    "easier filter than SSB"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Comparing AM, DSB, SSB, VSB",
+   "narration": "Comparison. Bandwidth: A M and D S B two f m; S S B f m; V S B slightly more than f m. Power efficiency: A M worst; S S B best. Receiver: A M uses a cheap envelope detector; others need coherent detection. That's why broadcast radio uses A M, with millions of cheap receivers, while point to point links use S S B.",
+   "title": "AM FAMILY COMPARISON",
+   "given": [
+    "placement favourite"
+   ],
+   "lines": [
+    "AM: BW 2fm, η ≤ 33%, envelope detector",
+    "DSB-SC: 2fm, 100%, coherent",
+    "SSB: fm, 100%, coherent, complex Tx",
+    "VSB: fm + fv, TV",
+    "broadcast → AM (cheap receivers)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: AM circuits",
+   "narration": "Questions. Power saving in D S B S C compared with A M at m equals one? Sixty six point seven percent. In S S B? Eighty three point three percent. Envelope detector time constant for a five hundred kilohertz carrier and four kilohertz message? Between two microseconds and two hundred fifty microseconds, closer to the low end. Which method uses ninety degree phase shifters? The phase shift, Hartley method. Why does the quadrature null occur? Local carrier ninety degrees out of phase.",
+   "title": "PLACEMENT: AM CIRCUITS",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "DSB-SC saving: 66.7%",
+    "SSB saving: 83.3%",
+    "1/fc = 2 µs ≪ RC ≪ 1/fm = 250 µs",
+    "Hartley = phase-shift method",
+    "quadrature null: φ = 90°"
+   ]
+  }
+ ]
+}

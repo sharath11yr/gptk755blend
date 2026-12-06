@@ -1,0 +1,98 @@
+{
+ "style": "lab",
+ "theme": "ece",
+ "badge": "GETYR ECE",
+ "engine": "kokoro",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "checked": true,
+ "plain_titles": true,
+ "tag": "GETYR ECE",
+ "title": "Sampling and pulse modulation",
+ "scenes": [
+  {
+   "type": "lab-title",
+   "chapter": "Sampling and pulse modulation",
+   "kicker": "COMMUNICATION · FULL COURSE",
+   "title": "SAMPLING · PAM · PWM · PPM",
+   "subtitle": "From continuous to discrete",
+   "narration": "Chapter six: the bridge to digital. The sampling theorem, aliasing, types of sampling, and pulse amplitude, width and position modulation."
+  },
+  {
+   "type": "com",
+   "mode": "sample",
+   "chapter": "The sampling theorem",
+   "narration": "Sampling takes the value of a signal at regular intervals T s. The sampling theorem: a band limited signal with highest frequency f m can be perfectly rebuilt from its samples if f s is at least two f m. Two f m is the Nyquist rate; one over two f m, the Nyquist interval. Here, a two hertz signal sampled at sixteen hertz: plenty. Rebuilding uses a low pass filter that passes up to f m."
+  },
+  {
+   "type": "com",
+   "mode": "alias",
+   "chapter": "Aliasing",
+   "narration": "Sample too slowly and the spectrum copies overlap: aliasing. A five hertz signal sampled at six hertz looks exactly like a one hertz signal: the red wave. The alias appears at the difference between f s and the signal frequency. The cure: sample above the Nyquist rate, and use an anti aliasing low pass filter before the sampler. In practice we sample a bit faster than Nyquist, leaving a guard band, so the filters can be realistic: voice up to three point four kilohertz sampled at eight kilohertz."
+  },
+  {
+   "type": "numerical",
+   "chapter": "Types of sampling",
+   "narration": "Ideal, or impulse, sampling multiplies the signal by a train of impulses: a theoretical model. Natural sampling multiplies by a train of rectangular pulses: the pulse tops follow the signal. Flat top sampling holds each sample constant for the pulse width: a sample and hold circuit. Flat top sampling causes aperture effect: a slight high frequency loss, corrected with an equalizer.",
+   "title": "TYPES OF SAMPLING",
+   "given": [
+    "ideal, natural, flat-top"
+   ],
+   "lines": [
+    "ideal: impulses (theory)",
+    "natural: tops follow the signal",
+    "flat-top: sample & hold",
+    "flat-top → aperture effect",
+    "fix: equalizer (1/sinc)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Nyquist numericals",
+   "narration": "Numericals. Signal x of t equals cos two hundred pi t plus cos six hundred pi t: frequencies one hundred and three hundred hertz: Nyquist rate six hundred hertz. A signal of sinc type with bandwidth five kilohertz squared: bandwidth doubles to ten, Nyquist rate twenty kilohertz. A band pass signal from twenty to twenty five kilohertz can be sampled at as little as twice its bandwidth, ten kilohertz, using band pass sampling, if the frequencies fit.",
+   "title": "NYQUIST NUMERICALS",
+   "given": [
+    "x(t) = cos200πt + cos600πt"
+   ],
+   "lines": [
+    "f = 100 Hz, 300 Hz → fN = 600 Hz",
+    "x²(t) doubles bandwidth",
+    "B = 5 kHz → x² → fN = 20 kHz",
+    "7 kHz sampled at 10 kHz → alias 3 kHz",
+    "bandpass sampling: ≥ 2 × bandwidth"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "PAM, PWM, PPM",
+   "narration": "Pulse modulation uses a pulse train as the carrier. Pulse amplitude modulation, P A M: the height of each pulse follows the message. Simple, but noise affects amplitude. Pulse width modulation, P W M or P D M: the width varies, height constant; used in motor control and class D amplifiers. Pulse position modulation, P P M: the position shifts, width constant; power efficient and noise resistant. P W M can be made with a comparator comparing the message with a sawtooth, and P P M from P W M with a monostable at each falling edge.",
+   "title": "PULSE MODULATION",
+   "given": [
+    "carrier = pulse train"
+   ],
+   "lines": [
+    "PAM: amplitude ∝ message",
+    "PWM/PDM: width ∝ message",
+    "PPM: position ∝ message",
+    "PWM: comparator + sawtooth",
+    "PPM: from PWM trailing edges"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Placement questions: sampling",
+   "narration": "Questions. Nyquist rate for a four kilohertz signal? Eight kilohertz. Nyquist interval? One hundred twenty five microseconds. What is aliasing? Overlap of spectral copies from undersampling. Which pulse modulation is used in motor speed control? P W M. A twelve kilohertz tone sampled at twenty kilohertz: alias at? Eight kilohertz. Which sampling causes aperture effect? Flat top.",
+   "title": "PLACEMENT: SAMPLING",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "fm 4 kHz → fN 8 kHz, TN 125 µs",
+    "aliasing: spectral overlap",
+    "motor control: PWM",
+    "12 kHz @ fs 20 kHz → 8 kHz alias",
+    "aperture effect: flat-top"
+   ]
+  }
+ ]
+}
