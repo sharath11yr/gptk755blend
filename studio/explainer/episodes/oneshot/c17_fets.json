@@ -340,6 +340,150 @@
    "kind": "nmos"
   },
   {
+   "type": "numerical",
+   "chapter": "FET numerical: JFET Shockley equation",
+   "narration": "JFET drain current: I D equals I D S S times, one minus V G S over V P, squared. I D S S ten milliamps, V P minus four volts. At V G S zero: ten milliamps. At minus one: ten times zero point seven five squared: five point six two five. At minus two: two point five milliamps. At minus four: zero, pinched off. The quick points: V G S equals V P over two gives I D S S over four; I D equals I D S S over two at V G S about zero point three V P.",
+   "title": "SHOCKLEY EQUATION",
+   "given": [
+    "IDSS 10 mA, VP −4 V"
+   ],
+   "lines": [
+    "ID = IDSS(1 − VGS/VP)²",
+    "VGS 0 → 10 mA · −1 → 5.625 mA",
+    "VGS −2 → 2.5 mA (IDSS/4)",
+    "VGS −4 → 0 (pinch-off)",
+    "ID = IDSS/2 at VGS ≈ 0.3VP"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "FET numerical: JFET self-bias",
+   "narration": "Self bias design. Same JFET, I D S S ten milliamps, V P minus four. We want I D of two point five milliamps, which needs V G S of minus two volts. Gate is at zero through R G, so V G S equals minus I D R S: R S equals two over two point five milliamps: eight hundred ohms. With V D D twenty volts and R D three point three k: V D S equals twenty minus two point five milliamps times four point one k: nine point seven five volts. Check saturation: V D S greater than V G S minus V P, which is two volts: yes.",
+   "title": "SELF-BIAS",
+   "given": [
+    "IDSS 10 mA, VP −4 V, VDD 20 V, RD 3.3k"
+   ],
+   "lines": [
+    "target ID 2.5 mA → VGS = −2 V",
+    "RS = 2/2.5m = 800 Ω",
+    "VDS = 20 − 2.5m(3.3k + 0.8k) = 9.75 V",
+    "sat: VDS > VGS − VP = 2 V ✓",
+    "RG ~ 1 MΩ (no gate current)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "FET numerical: JFET gm and gain",
+   "narration": "Transconductance. g m zero equals two I D S S over magnitude V P: five millisiemens. At V G S minus two: g m equals g m zero times, one minus V G S over V P: two point five millisiemens. Common source amplifier with R S bypassed and R D three point three k: A v equals minus g m R D: minus eight point two five. With R S unbypassed, eight hundred ohms: minus g m R D over one plus g m R S: minus eight point two five over three: minus two point seven five. Input impedance is just R G: one mega ohm.",
+   "title": "JFET gm & GAIN",
+   "given": [
+    "gm0 = 2IDSS/|VP|, RD 3.3k, RS 800 Ω"
+   ],
+   "lines": [
+    "gm0 = 2 × 10m/4 = 5 mS",
+    "gm = 5m(1 − 2/4) = 2.5 mS",
+    "bypassed: Av = −gmRD = −8.25",
+    "unbypassed: −8.25/(1 + 2) = −2.75",
+    "Zin = RG = 1 MΩ"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "FET numerical: enhancement MOSFET current",
+   "narration": "Enhancement MOSFET: I D equals k times, V G S minus V T, squared, in saturation. k zero point five milliamps per volt squared, V T two volts. V G S one volt: below threshold: zero. V G S five: zero point five times nine: four point five milliamps. V G S four: two milliamps. In process terms, k equals half mu n C ox W over L: with mu n C ox two hundred microamps per volt squared and W over L twenty, k is two milliamps per volt squared, and an overdrive of half a volt gives zero point five milliamps.",
+   "title": "E-MOSFET CURRENT",
+   "given": [
+    "k 0.5 mA/V², VT 2 V"
+   ],
+   "lines": [
+    "VGS < VT → ID = 0",
+    "VGS 5 V → 0.5(3)² = 4.5 mA",
+    "VGS 4 V → 0.5(2)² = 2 mA",
+    "k = ½μnCox(W/L) = ½ × 200µ × 20 = 2 mA/V²",
+    "VOV 0.5 V → 2m × 0.25 = 0.5 mA"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "FET numerical: MOSFET region check",
+   "narration": "Which region? Same MOSFET, V G S five, so I D four point five milliamps if saturated. V D D fifteen volts, R D two k. V D S equals fifteen minus four point five times two: six volts. Saturation needs V D S at least V G S minus V T: three volts. Six is more, so saturated: the answer holds. Now make R D three k: V D S would be fifteen minus thirteen point five, one point five volts: less than three, so it's in the ohmic, triode region instead, and we must use the triode equation: I D equals k times, two V O V V D S minus V D S squared.",
+   "title": "REGION CHECK",
+   "given": [
+    "VGS 5 V, VT 2 V, k 0.5 mA/V², VDD 15 V"
+   ],
+   "lines": [
+    "RD 2k: VDS = 15 − 9 = 6 V ≥ 3 V → saturation ✓",
+    "RD 3k: VDS would be 1.5 V < 3 V ✗",
+    "→ triode: ID = k[2VOV·VDS − VDS²]",
+    "always check after solving",
+    "ohmic: switch · saturation: amplifier"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "FET numerical: MOSFET divider bias",
+   "narration": "Voltage divider bias with source resistor. V D D twelve, R one equals R two, so V G equals six volts, R S one k, k zero point five, V T two. V G S equals six minus I D times one k. Substitute into the square law: I D equals zero point five times, four minus I D, squared, with I D in milliamps. That gives I D squared minus ten I D plus sixteen equals zero: I D equals two or eight milliamps. Eight would make V G S minus two, below threshold: reject. So I D equals two milliamps, V G S four volts.",
+   "title": "DIVIDER + RS (QUADRATIC)",
+   "given": [
+    "VG 6 V, RS 1k, k 0.5 mA/V², VT 2 V"
+   ],
+   "lines": [
+    "VGS = 6 − ID·RS",
+    "ID = 0.5(4 − ID)²",
+    "ID² − 10ID + 16 = 0 → ID = 2 or 8 mA",
+    "8 mA → VGS = −2 < VT ✗",
+    "ID = 2 mA, VGS = 4 V ✓"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "FET numerical: MOSFET amplifiers",
+   "narration": "Small signal gains at that point: g m equals two k times V O V: two times zero point five times two: two millisiemens. Or g m equals two I D over V O V: same. Common source with R D five k: A v equals minus g m R D: minus ten. Source follower with R S two k: A v equals g m R S over one plus g m R S: four over five: zero point eight; output resistance about one over g m: five hundred ohms. Common gate: A v plus ten, input resistance one over g m, five hundred ohms. Channel length modulation: r o equals one over lambda I D: lambda zero point zero two, two milliamps: twenty five k, intrinsic gain g m r o fifty.",
+   "title": "CS · CD · CG",
+   "given": [
+    "gm = 2 mS, RD 5k, RS 2k, λ 0.02 V⁻¹"
+   ],
+   "lines": [
+    "gm = 2k·VOV = 2ID/VOV = 2 mS",
+    "CS: Av = −gmRD = −10",
+    "CD: gmRS/(1 + gmRS) = 0.8, Zout ≈ 1/gm",
+    "CG: Av = +10, Zin = 1/gm = 500 Ω",
+    "ro = 1/(λID) = 25k → gm·ro = 50"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "FET numerical: depletion MOSFET",
+   "narration": "Depletion MOSFET: it conducts at V G S zero, and can be driven either way. I D S S eight milliamps, V P minus four volts. Depletion mode, V G S minus two: eight times zero point five squared: two milliamps. Enhancement mode, V G S plus one: eight times one plus zero point two five squared: twelve point five milliamps. Same Shockley equation, but V G S can be positive. That's the difference from a JFET, whose gate junction would conduct.",
+   "title": "DEPLETION MOSFET",
+   "given": [
+    "IDSS 8 mA, VP −4 V"
+   ],
+   "lines": [
+    "ID = IDSS(1 − VGS/VP)²",
+    "VGS −2 → 8 × 0.25 = 2 mA",
+    "VGS 0 → 8 mA",
+    "VGS +1 → 8 × 1.5625 = 12.5 mA",
+    "JFET can't go positive (gate diode)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "FET numerical: MOSFET as a switch",
+   "narration": "Power switching. A MOSFET with R D S on of twenty milli ohms carries ten amps: conduction loss I squared R: two watts. Switching loss: about half V I times the switching time times frequency: twelve volts, ten amps, fifty nanoseconds total transition, one hundred kilohertz: half times one twenty times fifty nano times one hundred k: zero point three watts. To turn it fully on, the gate must be driven well above V T, typically ten volts, or use a logic level MOSFET. Gate charge Q g of twenty nano coulombs at one hundred kilohertz needs average gate current of two milliamps.",
+   "title": "MOSFET SWITCH",
+   "given": [
+    "RDS(on) 20 mΩ, 10 A, 12 V, 100 kHz"
+   ],
+   "lines": [
+    "Pcond = I²R = 100 × 0.02 = 2 W",
+    "Psw ≈ ½VI·tsw·f = ½ × 120 × 50n × 100k = 0.3 W",
+    "drive VGS ≫ VT (10 V or logic-level)",
+    "Igate(avg) = Qg·f = 20n × 100k = 2 mA",
+    "add gate resistor + flyback for coils"
+   ]
+  },
+  {
    "type": "lab-outro",
    "chapter": "Chapter 17 recap",
    "narration": "Recap. A J F E T's reverse biased gate squeezes the channel: I D equals I D S S times one minus V G S over V P, squared. A MOSFET's insulated gate creates a channel above V T: I D equals k times V G S minus V T, squared, in saturation. MOSFETs need no gate current and switch with low loss. C M O S pairs a P and an N MOSFET so one is always off. Next: feedback and oscillators.",

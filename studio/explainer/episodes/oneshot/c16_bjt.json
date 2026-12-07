@@ -1066,6 +1066,230 @@
    "kind": "mirror"
   },
   {
+   "type": "numerical",
+   "chapter": "BJT numerical: alpha and beta",
+   "narration": "Problem type one: alpha and beta. Beta equals I C over I B; alpha equals I C over I E; and alpha equals beta over beta plus one. With beta one hundred, alpha is one hundred over one hundred one, zero point nine nine. If I E is ten milliamps: I B equals I E over beta plus one, ninety nine microamps; I C equals alpha I E, nine point nine milliamps. Check: I E equals I B plus I C. Going the other way, alpha zero point nine eight gives beta equals alpha over one minus alpha: forty nine.",
+   "title": "α AND β",
+   "given": [
+    "β = 100, IE = 10 mA"
+   ],
+   "lines": [
+    "α = β/(β + 1) = 0.990",
+    "IB = IE/(β + 1) = 99 µA",
+    "IC = α·IE = 9.90 mA",
+    "IE = IB + IC ✓",
+    "α = 0.98 → β = α/(1 − α) = 49"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BJT numerical: fixed bias",
+   "narration": "Fixed bias. V C C twelve volts, R B four seventy kilo ohms, R C two point two kilo ohms, beta one hundred. Base loop: I B equals twelve minus zero point seven, over four seventy k: twenty four microamps. I C equals beta I B: two point four milliamps. V C E equals V C C minus I C R C: twelve minus five point two nine: six point seven one volts. V C E is well above zero point two, so it's in the active region. Saturation current, V C C over R C: five point four five milliamps.",
+   "title": "FIXED BIAS",
+   "given": [
+    "VCC 12 V, RB 470 kΩ, RC 2.2 kΩ, β 100"
+   ],
+   "lines": [
+    "IB = (12 − 0.7)/470k = 24.0 µA",
+    "IC = βIB = 2.40 mA",
+    "VCE = 12 − 2.40m × 2.2k = 6.71 V",
+    "active (VCE > 0.2 V)",
+    "IC(sat) = 12/2.2k = 5.45 mA"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BJT numerical: emitter bias",
+   "narration": "Emitter bias. V C C twenty volts, R B four thirty k, R C two k, R E one k, beta fifty. Base loop: twenty equals I B R B plus zero point seven plus I E R E, and I E equals beta plus one times I B. So I B equals nineteen point three, over four thirty k plus fifty one k: forty point one microamps. I C equals two point zero one milliamps. V C E equals twenty minus I C times R C plus R E: about thirteen point nine eight volts. R E reflected into the base as beta plus one times R E: that's the stabilising feedback.",
+   "title": "EMITTER BIAS",
+   "given": [
+    "VCC 20 V, RB 430k, RC 2k, RE 1k, β 50"
+   ],
+   "lines": [
+    "IB = 19.3/(430k + 51 × 1k) = 40.1 µA",
+    "IC = 50 × 40.1µ = 2.01 mA",
+    "VCE ≈ 20 − 2.01m(2k + 1k) = 13.98 V",
+    "VE = IE·RE ≈ 2.05 V",
+    "RE appears as (β+1)RE at the base"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BJT numerical: voltage-divider bias",
+   "narration": "Voltage divider bias, the classic. V C C twenty two, R one thirty nine k, R two three point nine k, R C ten k, R E one point five k, beta one hundred. Check beta R E, one fifty k, is at least ten times R two: yes, so use the approximate method. V B equals twenty two times three point nine over forty two point nine: two volts. V E equals one point three volts. I E equals one point three over one point five k: zero point eight six seven milliamps. V C E equals twenty two minus zero point eight six seven milliamps times eleven point five k: twelve point zero three volts.",
+   "title": "VOLTAGE-DIVIDER BIAS",
+   "given": [
+    "VCC 22, R1 39k, R2 3.9k, RC 10k, RE 1.5k, β 100"
+   ],
+   "lines": [
+    "βRE = 150k ≥ 10R2 → approximate OK",
+    "VB = 22 × 3.9/42.9 = 2.00 V",
+    "VE = 1.30 V → IE = 0.867 mA",
+    "VCE = 22 − 0.867m × 11.5k = 12.03 V",
+    "independent of β ✓"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BJT numerical: exact voltage-divider",
+   "narration": "The exact method for the same circuit uses Thevenin. R T H equals thirty nine k parallel three point nine k: three point five five k. V T H equals two volts. I B equals V T H minus zero point seven, over R T H plus beta plus one times R E: one point three, over three point five five k plus one fifty one point five k: eight point three nine microamps. I C equals zero point eight four milliamps. V C E equals twenty two minus zero point eight four times eleven point five: twelve point three six volts. Very close to the approximate answer.",
+   "title": "EXACT (THEVENIN)",
+   "given": [
+    "same circuit"
+   ],
+   "lines": [
+    "RTH = 39k ∥ 3.9k = 3.55 kΩ, VTH = 2 V",
+    "IB = 1.3/(3.55k + 101 × 1.5k) = 8.39 µA",
+    "IC = 0.839 mA",
+    "VCE = 22 − 0.839m × 11.5k = 12.36 V",
+    "approx 12.03 V vs exact 12.36 V"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BJT numerical: saturation check",
+   "narration": "Is it saturated? V C C ten volts, R C one k, R B ten k, input five volts, beta one hundred. I B equals five minus zero point seven over ten k: zero point four three milliamps. If active, I C would be forty three milliamps. But the most the collector can carry is ten minus zero point two over one k: nine point eight milliamps. Forty three is more than nine point eight, so the transistor is saturated: I C is nine point eight milliamps and V C E is zero point two volts. Rule: if beta I B exceeds I C sat, it's saturated.",
+   "title": "SATURATION CHECK",
+   "given": [
+    "VCC 10, RC 1k, RB 10k, Vin 5 V, β 100"
+   ],
+   "lines": [
+    "IB = 4.3/10k = 0.43 mA",
+    "βIB = 43 mA",
+    "IC(sat) = (10 − 0.2)/1k = 9.8 mA",
+    "43 > 9.8 → SATURATED",
+    "IC = 9.8 mA, VCE = 0.2 V"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BJT numerical: designing a switch",
+   "narration": "Design a switch for a one hundred milliamp relay from a five volt microcontroller pin, with minimum beta fifty. I B minimum equals one hundred over fifty: two milliamps. For a hard switch, overdrive by two to three times: about five milliamps. R B equals five minus zero point seven, over five milliamps: eight sixty ohms: use eight twenty ohms. Add a flyback diode across the relay coil. The transistor's power when on: I C times V C E sat: one hundred milliamps times zero point two: twenty milliwatts.",
+   "title": "SWITCH DESIGN",
+   "given": [
+    "load 100 mA, Vin 5 V, βmin 50"
+   ],
+   "lines": [
+    "IB(min) = 100m/50 = 2 mA",
+    "overdrive ×2.5 → IB ≈ 5 mA",
+    "RB = (5 − 0.7)/5m = 860 Ω → 820 Ω",
+    "P = IC × VCE(sat) = 20 mW",
+    "+ flyback diode on the relay"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BJT numerical: CE amplifier gain",
+   "narration": "Common emitter gain. I E equals one milliamp, so r e equals twenty six millivolts over I E: twenty six ohms. With R C four point seven k and R E fully bypassed: A v equals minus R C over r e: minus one eighty one. With a load of four point seven k, R C parallel R L is two point three five k: minus ninety. Remove the bypass capacitor with R E one k: A v equals minus four point seven k over one thousand twenty six: minus four point five eight. Input impedance looking into the base: beta r e, two point six k bypassed; beta times r e plus R E, one hundred two point six k unbypassed.",
+   "title": "CE GAIN",
+   "given": [
+    "IE 1 mA, RC 4.7k, RE 1k, β 100"
+   ],
+   "lines": [
+    "re = 26 mV/IE = 26 Ω",
+    "bypassed: Av = −RC/re = −181",
+    "with RL 4.7k: −(RC∥RL)/re = −90",
+    "unbypassed: −4.7k/(26 + 1k) = −4.58",
+    "Zb = βre = 2.6k · β(re + RE) = 102.6k"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BJT numerical: CC and CB",
+   "narration": "Common collector, the emitter follower: R E two k, I E two milliamps so r e thirteen ohms, beta one hundred. A v equals R E over R E plus r e: two thousand over two thousand thirteen: zero point nine nine four. Input impedance beta times r e plus R E: two hundred one k; output impedance about r e: thirteen ohms. Common base: R C four point seven k, r e twenty six ohms: A v equals plus R C over r e: one eighty one, no inversion. Input impedance just r e: twenty six ohms. Current gain about one.",
+   "title": "CC & CB",
+   "given": [
+    "CC: RE 2k, re 13 Ω · CB: RC 4.7k, re 26 Ω"
+   ],
+   "lines": [
+    "CC: Av = 2000/2013 = 0.994",
+    "CC: Zin = β(re + RE) = 201 kΩ, Zout ≈ 13 Ω",
+    "CB: Av = +RC/re = +181",
+    "CB: Zin = re = 26 Ω, Ai ≈ 1",
+    "CE inverts; CB, CC don't"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BJT numerical: h-parameters",
+   "narration": "h parameter model. h i e one point one kilo ohm, h f e fifty, h r e and h o e negligible, R L two k. Current gain A i equals h f e: fifty. Input impedance Z i equals h i e: one point one k. Voltage gain A v equals minus h f e R L over h i e: minus fifty times two k over one point one k: minus ninety point nine. Relation to r e: h i e equals beta r e, so r e here is twenty two ohms, and h f e equals beta. With h o e included, the output resistance one over h o e is in parallel with R L.",
+   "title": "h-PARAMETERS",
+   "given": [
+    "hie 1.1k, hfe 50, RL 2k"
+   ],
+   "lines": [
+    "Ai = hfe = 50",
+    "Zi = hie = 1.1 kΩ",
+    "Av = −hfe·RL/hie = −90.9",
+    "hie = β·re → re = 22 Ω",
+    "hoe: 1/hoe in parallel with RL"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BJT numerical: coupling capacitor",
+   "narration": "Choosing a coupling capacitor. The amplifier's input impedance is five kilo ohms, and it must pass audio down to twenty hertz. Rule: the capacitor's reactance at the lowest frequency should be at most one tenth of the impedance it feeds: five hundred ohms. C equals one over two pi f X c: one over two pi times twenty times five hundred: fifteen point nine microfarads: use twenty two microfarads. The lower cut off is one over two pi R C: with exactly five k and fifteen point nine micro, two hertz. A bypass capacitor across R E must be sized against r e plus R E over beta, a much smaller resistance, so it needs a much bigger capacitor.",
+   "title": "COUPLING CAPACITOR",
+   "given": [
+    "Zin 5 kΩ, flow 20 Hz"
+   ],
+   "lines": [
+    "Xc ≤ Zin/10 = 500 Ω at 20 Hz",
+    "C = 1/(2π × 20 × 500) = 15.9 µF",
+    "→ 22 µF standard",
+    "fc = 1/(2πRC) ≈ 2 Hz",
+    "bypass: vs (re + RTH/β) → larger C"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BJT numerical: Darlington and multistage",
+   "narration": "Darlington: two transistors with betas of one hundred each give an overall beta of about ten thousand. A ten microamp base current gives one hundred milliamps out. The base emitter drop doubles: one point four volts. Multistage: stage gains of minus fifty and minus forty multiply to plus two thousand. In decibels: twenty log of fifty is thirty four, twenty log of forty is thirty two: total sixty six d B. The second stage's input impedance loads the first, so always calculate stage one's gain with that load.",
+   "title": "DARLINGTON & MULTISTAGE",
+   "given": [
+    "β1 = β2 = 100 · Av1 = −50, Av2 = −40"
+   ],
+   "lines": [
+    "βD ≈ β1β2 = 10,000",
+    "IB 10 µA → IC = 100 mA",
+    "VBE(D) = 1.4 V",
+    "Av = (−50)(−40) = 2000",
+    "dB: 34 + 32 = 66 dB"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BJT numerical: stability and leakage",
+   "narration": "Stability factor S equals d I C over d I C B O. Fixed bias: S equals beta plus one: one hundred one, very poor. Collector feedback is better. Voltage divider bias: S equals beta plus one times, one plus R T H over R E, over beta plus one plus R T H over R E. With R T H three point five five k, R E one point five k, beta one hundred: R T H over R E is two point three seven; S equals one oh one times three point three seven over one oh three point three seven: about three point three. Leakage I C B O doubles every ten degrees: ten nanoamps at twenty five degrees becomes three twenty nanoamps at seventy five.",
+   "title": "STABILITY FACTOR",
+   "given": [
+    "β = 100, RTH 3.55k, RE 1.5k"
+   ],
+   "lines": [
+    "fixed bias: S = β + 1 = 101",
+    "VDB: S = (β+1)(1 + RTH/RE)/(β + 1 + RTH/RE)",
+    "= 101 × 3.37 / 103.37 ≈ 3.3",
+    "ICBO ×2 per 10 °C",
+    "10 nA @ 25 °C → 320 nA @ 75 °C"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BJT numerical: frequency limits",
+   "narration": "High frequency. f T is the frequency where beta falls to one. f beta, the beta cut off, equals f T over beta: f T three hundred megahertz and beta one hundred give three megahertz. Miller effect in a common emitter stage: the base collector capacitance C mu appears at the input multiplied by one plus the gain magnitude: C mu two picofarads, gain one hundred: two hundred two picofarads. With a source resistance of one k, the input pole is at one over two pi times one k times two oh two p: about seven hundred eighty eight kilohertz.",
+   "title": "FREQUENCY LIMITS",
+   "given": [
+    "fT 300 MHz, β 100, Cμ 2 pF, |Av| 100, Rs 1k"
+   ],
+   "lines": [
+    "fβ = fT/β = 3 MHz",
+    "Miller: Cin = Cμ(1 + |Av|) = 202 pF",
+    "fH = 1/(2π × 1k × 202p) ≈ 788 kHz",
+    "CB / cascode avoid Miller",
+    "GBW ≈ constant"
+   ]
+  },
+  {
    "type": "bjt",
    "chapter": "Placement questions: BJT",
    "narration": "Placement rapid fire. One: base current twenty microamps, beta one fifty. Collector current? Three milliamps. Emitter current? Three point zero two. Two: alpha is zero point nine nine. Beta? Ninety nine. Three: which configuration has the highest input impedance? Common collector. Highest voltage gain with no inversion? Common base. Which inverts? Common emitter. Four: why is voltage divider bias most used? It makes the Q point independent of beta. Five: a transistor used as a switch works in which regions? Cutoff and saturation. Six: what's the purpose of the bypass capacitor? To restore the A C gain lost to R E.",

@@ -154,6 +154,182 @@
    ]
   },
   {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: inverting amplifier",
+   "narration": "Inverting amplifier. R f one hundred k, R one ten k: gain minus ten. Input zero point five volts gives minus five volts. Input impedance equals R one: ten k. Now input two volts: the ideal answer minus twenty volts is impossible with plus and minus twelve volt supplies: the output saturates near minus eleven volts, about a volt inside the rail. The bias current compensation resistor on the non inverting input should be R one parallel R f: nine point oh nine k.",
+   "title": "INVERTING",
+   "given": [
+    "Rf 100k, R1 10k, ±12 V"
+   ],
+   "lines": [
+    "Av = −Rf/R1 = −10",
+    "Vin 0.5 V → Vout = −5 V",
+    "Vin 2 V → −20 V ✗ → saturates ≈ −11 V",
+    "Zin = R1 = 10 kΩ",
+    "Rcomp = R1 ∥ Rf = 9.09 kΩ"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: non-inverting and follower",
+   "narration": "Non inverting. R f ninety k, R one ten k: gain one plus nine: ten. Input zero point three volts gives three volts. Input impedance is extremely high, ideally infinite. To design a gain of twenty five with R one one k: R f equals twenty four k. Voltage follower: R f zero, R one open: gain exactly one, used as a buffer: a sensor with ten k source resistance driving a one hundred ohm load directly would drop to about one percent of its signal; through a follower it delivers all of it.",
+   "title": "NON-INVERTING & FOLLOWER",
+   "given": [
+    "Rf 90k, R1 10k"
+   ],
+   "lines": [
+    "Av = 1 + Rf/R1 = 10",
+    "Vin 0.3 V → 3 V",
+    "gain 25, R1 1k → Rf = 24k",
+    "follower: Av = 1, Zin → ∞",
+    "10k source into 100 Ω: 1% · buffered: 100%"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: summing and averaging",
+   "narration": "Summing amplifier. R f ten k, three inputs each through ten k: V one one volt, V two two volts, V three minus zero point five. V out equals minus the sum: minus two point five volts. Weighted summer: R one ten k, R two five k, R three two point five k with R f ten k: gains one, two and four: a simple three bit D A C: inputs one, one, one give minus seven volts. Averager: make R f equal R over n: with three ten k inputs and R f three point three three k, the output is minus the average.",
+   "title": "SUMMING",
+   "given": [
+    "Rf 10k, inputs 1, 2, −0.5 V"
+   ],
+   "lines": [
+    "Vout = −Rf(V1/R1 + V2/R2 + V3/R3)",
+    "equal R: −(1 + 2 − 0.5) = −2.5 V",
+    "weighted 10k, 5k, 2.5k → ×1, ×2, ×4",
+    "(1, 1, 1) → −7 V (3-bit DAC)",
+    "averager: Rf = R/n"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: difference amplifier and CMRR",
+   "narration": "Difference amplifier with R one equals R two ten k, R f equals R three fifty k: V out equals five times V two minus V one. V two two point two, V one two point zero: one volt. Common mode: both at five volts gives zero, ideally. Real op amps: differential gain ten to the five, common mode gain one: C M R R equals ten to the five: one hundred d B. With a differential input of ten microvolts and common mode of one volt, V out equals one volt from the difference plus one volt from common mode: an error equal to the signal! That's why high C M R R matters.",
+   "title": "DIFFERENCE & CMRR",
+   "given": [
+    "R1 = R2 = 10k, Rf = R3 = 50k"
+   ],
+   "lines": [
+    "Vout = (Rf/R1)(V2 − V1) = 5 × 0.2 = 1 V",
+    "V1 = V2 → 0 (ideal)",
+    "CMRR = Ad/Ac = 10⁵ → 100 dB",
+    "Vd 10 µV, Vcm 1 V → 1 V + 1 V",
+    "resistor mismatch ruins CMRR"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: instrumentation amplifier",
+   "narration": "Three op amp instrumentation amplifier: gain equals, one plus two R over R G, times R three over R two. With R twenty five k, R G one k, and the difference stage at unity: one plus fifty: fifty one. To get a gain of one thousand with R twenty five k: two R over R G must be nine ninety nine: R G equals fifty point oh five ohms. Used for thermocouples, strain gauges and E C G, where tiny differential signals sit on large common mode voltages. Its input impedance is very high on both inputs.",
+   "title": "INSTRUMENTATION AMP",
+   "given": [
+    "R 25k, RG 1k, R3/R2 = 1"
+   ],
+   "lines": [
+    "A = (1 + 2R/RG)(R3/R2)",
+    "= 1 + 50k/1k = 51",
+    "A = 1000 → RG = 50k/999 = 50.05 Ω",
+    "one resistor sets the gain",
+    "high Zin, high CMRR"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: integrator and differentiator",
+   "narration": "Integrator: R ten k, C zero point one microfarad, so R C is one millisecond. A one volt D C input makes the output ramp at minus one over R C: minus one thousand volts per second: after five milliseconds, minus five volts, until it saturates. A square wave input gives a triangle. A resistor across C, ten times R, limits D C gain. Differentiator with the same R and C: V out equals minus R C d V by d t: a ramp of one volt per millisecond gives minus one volt. A triangle input becomes a square wave.",
+   "title": "INTEGRATOR & DIFFERENTIATOR",
+   "given": [
+    "R 10k, C 0.1 µF → RC = 1 ms"
+   ],
+   "lines": [
+    "integrator: slope = −Vin/RC = −1000 V/s",
+    "1 V for 5 ms → −5 V",
+    "square in → triangle out",
+    "differentiator: Vout = −RC·dVin/dt",
+    "1 V/ms ramp → −1 V · triangle → square"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: slew rate and bandwidth",
+   "narration": "Real limits. Slew rate: the fastest the output can change. A seven four one has zero point five volts per microsecond. For a sine of peak V p, the maximum frequency without distortion is S R over two pi V p: for ten volts peak, about seven point nine six kilohertz. Gain bandwidth product: one megahertz for the seven four one. At a closed loop gain of one hundred, the bandwidth is ten kilohertz; at a gain of ten, one hundred kilohertz. Rise time is zero point three five over bandwidth: thirty five microseconds at ten kilohertz.",
+   "title": "SLEW RATE & GBW",
+   "given": [
+    "SR 0.5 V/µs, GBW 1 MHz"
+   ],
+   "lines": [
+    "fmax = SR/(2πVp) = 0.5M/(2π × 10) = 7.96 kHz",
+    "BW = GBW/ACL: gain 100 → 10 kHz",
+    "gain 10 → 100 kHz",
+    "tr = 0.35/BW = 35 µs",
+    "full-power bandwidth limited by SR"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: offset voltage and bias current",
+   "narration": "D C errors. Input offset voltage of two millivolts in a non inverting amplifier with gain one hundred one gives a two hundred two millivolt output offset, even with zero input. Bias current of eighty nanoamps through a feedback resistor of one mega ohm makes eighty millivolts of error: fix it with a compensation resistor equal to R one parallel R f on the other input; then only the offset current, say twenty nanoamps, matters: twenty millivolts. Offset nulling pins, or choosing a precision op amp, remove the rest.",
+   "title": "OFFSET & BIAS",
+   "given": [
+    "Vos 2 mV, gain 101 · IB 80 nA, Rf 1 MΩ"
+   ],
+   "lines": [
+    "output offset = Vos × (1 + Rf/R1) = 202 mV",
+    "IB × Rf = 80 mV",
+    "add Rcomp = R1 ∥ Rf",
+    "→ only Ios × Rf = 20 mV",
+    "null pins / precision op-amps"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: Schmitt trigger",
+   "narration": "Inverting Schmitt trigger with saturation at plus and minus twelve volts, R one ten k to ground, R two forty k from output to the non inverting input. Feedback fraction beta equals R one over R one plus R two: zero point two. Upper trip point: beta times plus twelve: two point four volts; lower: minus two point four volts. Hysteresis four point eight volts. Noise smaller than four point eight volts can't cause false switching. A plain comparator with no hysteresis would chatter as a noisy signal crosses zero.",
+   "title": "SCHMITT TRIGGER",
+   "given": [
+    "±Vsat 12 V, R1 10k, R2 40k"
+   ],
+   "lines": [
+    "β = R1/(R1 + R2) = 0.2",
+    "UTP = +βVsat = +2.4 V",
+    "LTP = −βVsat = −2.4 V",
+    "hysteresis = 4.8 V",
+    "no hysteresis → chatter on noise"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: active filters and converters",
+   "narration": "Active first order low pass: R ten k, C zero point zero one microfarad: f c equals one over two pi R C: one point five nine kilohertz, with pass band gain one plus R f over R one. Second order Sallen Key with equal R and C has the same f c, and Q zero point five unless the gain is raised; gain one point five eight six gives Butterworth. Transimpedance amplifier for a photodiode: ten microamps through R f one hundred k gives one volt. Voltage to current converter: V in over R sets the load current regardless of load.",
+   "title": "FILTERS & CONVERTERS",
+   "given": [
+    "R 10k, C 0.01 µF"
+   ],
+   "lines": [
+    "fc = 1/(2πRC) = 1.59 kHz",
+    "Sallen-Key Butterworth: gain 1.586",
+    "transimpedance: Vout = −Iin·Rf = −1 V",
+    "V→I: IL = Vin/R (independent of load)",
+    "precision rectifier: no 0.7 V drop"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: placement mix",
+   "narration": "A rapid mix. Inverting amplifier, R f fifty k, R one five k, input minus zero point two: output plus two volts. Non inverting with gain eleven and input one volt on plus and minus ten volt rails: about nine volts, saturated. Ideal op amp: input current? Zero. Voltage between the inputs with negative feedback? Zero: the virtual short. Open loop gain of the seven four one? About two hundred thousand. C M R R ninety d B means a ratio of? Thirty one thousand six hundred.",
+   "title": "PLACEMENT MIX",
+   "given": [
+    "quick round"
+   ],
+   "lines": [
+    "Rf 50k, R1 5k, Vin −0.2 → +2 V",
+    "gain 11 × 1 V on ±10 V → saturates ≈ 9 V",
+    "ideal: Iin = 0, V+ = V− (virtual short)",
+    "741: AOL ≈ 2 × 10⁵",
+    "90 dB → 31,623"
+   ]
+  },
+  {
    "type": "lab-outro",
    "chapter": "Chapter 20 recap",
    "narration": "Recap. An op amp amplifies V plus minus V minus by about two hundred thousand. With negative feedback, two golden rules: the inputs are equal, and they draw no current. Inverting gain minus R f over R in, non-inverting one plus R f over R g, follower one. Summing, difference, instrumentation, integrator, differentiator, active filters. Without feedback it's a comparator, and with positive feedback a Schmitt trigger. Watch the rails, the slew rate and the gain bandwidth product. Next: the five five five timer.",
