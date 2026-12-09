@@ -257,14 +257,15 @@ const Code: React.FC<any> = ({ step, lines = [], hl: hls = {}, out = "", out_at 
 };
 
 // ------------------------------------------------------------------ 9. equations step by step
-const wrapTxt = (t: string, max: number): string[] => { if (t.length <= max) return [t]; const out: string[] = []; let cur = "";
-  for (const w of t.split(" ")) { if (cur && (cur + " " + w).length > max) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w; } if (cur) out.push(cur); return out; };
+const effLen = (t: string) => t.length + (t.match(/[⊕√∑∫]/g) || []).length * 1.6;
+const wrapTxt = (t: string, max: number): string[] => { if (effLen(t) <= max) return [t]; const out: string[] = []; let cur = "";
+  for (const w of t.split(" ")) { if (cur && effLen(cur + " " + w) > max) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w; } if (cur) out.push(cur); return out; };
 const Steps: React.FC<any> = ({ step, f, lines: raw = [] }) => {
   const lines: any[] = []; raw.forEach((l: any) => wrapTxt(String(l.t), l.box ? 30 : 34).forEach((t, k, arr) => lines.push({ ...l, t, box: l.box && arr.length === 1, s: undefined, _w: arr.length > 1 })));
   const shown = lines.filter((l: any) => vis(step, l.at)); const lh = Math.min(150, (H - 40) / Math.max(1, lines.length));
   return <g>{shown.map((l: any, i: number) => { const last = l.at === step;
-    const wide = (l.t.match(/[⊕√∑∫]/g) || []).length * 0.6; const avail = l.box ? 800 : 920;
-    const s = Math.min(64, avail / (0.62 * (l.t.length + wide)));
+    const avail = l.box ? 800 : 920;
+    const s = Math.min(64, avail / (0.62 * effLen(l.t)));
     return <g key={i} opacity={last ? fade(f, 0, 10) : 1}><T x={W / 2} y={60 + i * lh + lh / 2} s={s} f={MONO} c={l.c ? (K as any)[l.c] || l.c : (l.box ? K.hi : K.text)} w={l.box ? 800 : 500}>{l.t}</T>
       {l.box && <rect x={60} y={60 + i * lh + 10} width={W - 120} height={lh - 20} rx={18} fill="none" stroke={K.hi} strokeWidth={5} />}</g>; })}</g>;
 };
