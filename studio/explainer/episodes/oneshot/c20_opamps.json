@@ -315,6 +315,166 @@
   },
   {
    "type": "numerical",
+   "chapter": "Op-amp numerical: currents and node voltages",
+   "narration": "Basic analysis using the golden rules. Inverting amplifier, R one two k, R f ten k, input one volt, load one k. The inverting input is at zero volts, a virtual ground. Current through R one: one volt over two k, zero point five milliamps. No current enters the op amp, so the same zero point five milliamps flows through R f. Output: minus zero point five milliamps times ten k: minus five volts. Load current: five volts over one k, five milliamps. The op amp output must supply both: five point five milliamps. Non inverting: R one one k, R f nine k, input zero point five: the inverting node is also at zero point five volts; zero point five milliamps through R one and R f; output five volts.",
+   "title": "NODE VOLTAGES & CURRENTS",
+   "given": [
+    "R1 2k, Rf 10k, Vin 1 V, RL 1k"
+   ],
+   "lines": [
+    "V− = 0 (virtual ground)",
+    "I1 = 1/2k = 0.5 mA = If",
+    "Vout = −0.5m × 10k = −5 V",
+    "IL = 5 mA → op-amp supplies 5.5 mA",
+    "non-inv: V− = Vin, Vout = Vin(1 + Rf/R1)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: AC-coupled inverting amplifier",
+   "narration": "A C coupling an op amp. Put a capacitor in series with R one in an inverting amplifier: it blocks any D C on the input, so offsets from the previous stage don't get amplified. R one ten k, R f one hundred k, C one microfarad. Mid band gain: minus ten. The capacitor and R one form a high pass corner: one over two pi times ten k times one micro: fifteen point nine hertz. Above that, gain minus ten; at fifteen point nine hertz, three d B down; below, it falls twenty d B per decade. The input impedance at mid band is still R one, ten k.",
+   "title": "AC-COUPLED INVERTING",
+   "given": [
+    "R1 10k, Rf 100k, Cin 1 µF"
+   ],
+   "lines": [
+    "mid-band Av = −Rf/R1 = −10",
+    "fL = 1/(2πR1C) = 15.9 Hz",
+    "DC blocked → no offset amplified",
+    "below fL: −20 dB/decade",
+    "Zin (mid-band) = R1 = 10 kΩ"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: single-supply AC amplifier",
+   "narration": "Running an op amp from one twelve volt supply, like a battery circuit. Bias the non inverting input at half the supply with two equal resistors, one hundred k each: six volts. Couple the signal in through a capacitor of one microfarad. The input sees the two bias resistors in parallel, fifty k: input corner one over two pi times fifty k times one micro: three point two hertz. Gain: R f ten k, R one one k: eleven. But put a ten microfarad capacitor in series with R one, so at D C the gain is one and the output sits at six volts, the middle of its swing. That capacitor's corner: one over two pi times one k times ten micro: fifteen point nine hertz. Couple the output to the load through another capacitor.",
+   "title": "SINGLE-SUPPLY NON-INVERTING",
+   "given": [
+    "VCC 12 V, bias 100k/100k, Cin 1 µF, R1 1k + 10 µF, Rf 10k"
+   ],
+   "lines": [
+    "V+ bias = 6 V (mid-supply)",
+    "input corner: 1/(2π × 50k × 1µ) = 3.2 Hz",
+    "AC gain = 1 + 10k/1k = 11",
+    "DC gain = 1 (C in series with R1) → Vout(DC) = 6 V",
+    "R1-C corner: 1/(2π × 1k × 10µ) = 15.9 Hz"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: cascaded stages and T-network",
+   "narration": "Cascading. Stage one inverting with gain minus ten, stage two non inverting with gain five: total minus fifty, about thirty four d B. Input zero point one volts gives minus five volts. High gain without huge resistors: the T network. R one ten k, feedback made of R two and R three, both one hundred k, with R four one k from their middle to ground. Gain equals minus, R two plus R three plus R two R three over R four, all over R one: minus one hundred k plus one hundred k plus ten mega, over ten k: minus one thousand twenty. A gain of a thousand with no resistor above one hundred k.",
+   "title": "CASCADE & T-NETWORK",
+   "given": [
+    "T: R1 10k, R2 = R3 100k, R4 1k"
+   ],
+   "lines": [
+    "cascade: (−10)(+5) = −50 → 34 dB",
+    "Vin 0.1 V → −5 V",
+    "T: A = −(R2 + R3 + R2R3/R4)/R1",
+    "= −(100k + 100k + 10M)/10k = −1020",
+    "high gain, small resistors"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: non-inverting summer and comparators",
+   "narration": "Non inverting summer: two inputs through equal ten k resistors to the plus input give their average there; with a gain of two, R f equals R one, the output is V one plus V two, with no inversion: two plus three, five volts. Comparators: a zero crossing detector switches at zero volts: a sine input becomes a square wave. A window comparator uses two comparators: with limits two and four volts, an input of three volts is inside the window: output high; one volt or five volts: low. Non inverting Schmitt trigger, input through R one ten k, feedback R two fifty k, saturation twelve: trip points plus and minus twelve times R one over R two: plus and minus two point four volts.",
+   "title": "SUMMER & COMPARATORS",
+   "given": [
+    "V1 2 V, V2 3 V · window 2–4 V"
+   ],
+   "lines": [
+    "V+ = (V1 + V2)/2, gain 2 → Vout = V1 + V2 = 5 V",
+    "zero-crossing: sine → square",
+    "window 2–4 V: 3 V → HIGH, 1 V/5 V → LOW",
+    "non-inv Schmitt: ±Vsat·R1/R2 = ±2.4 V",
+    "hysteresis = 4.8 V"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: practical integrator and differentiator",
+   "narration": "Real integrators drift: any input offset gets integrated until the output saturates. Fix: a resistor R f across the capacitor. R ten k, C zero point one microfarad, R f one hundred k. D C gain is now limited to minus R f over R: minus ten. The corner f a equals one over two pi R f C: fifteen point nine hertz; it integrates properly for frequencies well above that, about ten times: one hundred fifty nine hertz and up. Real differentiators amplify noise, since gain rises with frequency. Fix: a small resistor, one k, in series with C. It works as a differentiator from f a, one over two pi R C, one fifty nine hertz, up to f b, one over two pi times one k times C, one point five nine kilohertz.",
+   "title": "PRACTICAL INT & DIFF",
+   "given": [
+    "R 10k, C 0.1 µF, Rf 100k, R1 1k"
+   ],
+   "lines": [
+    "integrator: DC gain = −Rf/R = −10",
+    "fa = 1/(2πRfC) = 15.9 Hz → integrates above ~159 Hz",
+    "differentiator: fa = 1/(2πRC) = 159 Hz",
+    "fb = 1/(2πR1C) = 1.59 kHz (noise limit)",
+    "differentiates between fa and fb"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: log amp and precision rectifier",
+   "narration": "Non linear circuits. A log amplifier puts a transistor or diode in the feedback path: V out equals minus V T times the log of V in over R I s. Each tenfold increase of input changes the output by V T times ln ten: about sixty millivolts at room temperature. One volt to ten volts input: the output moves by minus sixty millivolts. An antilog amplifier swaps the diode and resistor. Precision rectifier, the super diode: a diode inside the feedback loop. The diode's zero point seven volt drop is divided by the open loop gain: zero point seven over two hundred thousand: three point five microvolts. So it can rectify signals of a few millivolts that a plain diode would ignore.",
+   "title": "LOG AMP & PRECISION RECTIFIER",
+   "given": [
+    "VT = 25.85 mV, AOL 2 × 10⁵"
+   ],
+   "lines": [
+    "log: Vout = −VT ln(Vin / RIs)",
+    "per decade: VT ln10 ≈ 60 mV",
+    "1 V → 10 V: ΔVout = −60 mV",
+    "super-diode drop = 0.7/AOL = 3.5 µV",
+    "rectifies millivolt signals"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: op-amp oscillators",
+   "narration": "Oscillators. Wien bridge: R and C in series and in parallel in the positive feedback. Frequency one over two pi R C: R ten k, C ten nanofarads: one point five nine kilohertz. At that frequency the network passes one third, so the amplifier needs a gain of exactly three: R f equals two times R one: twenty k with ten k. Slightly more to start, then a lamp, diodes or an A G C stabilise the amplitude. R C phase shift oscillator with three R C sections: frequency one over two pi root six R C: six hundred fifty hertz for the same R and C; the network attenuates by twenty nine, so the inverting gain must be twenty nine: R f two ninety k with R ten k.",
+   "title": "OP-AMP OSCILLATORS",
+   "given": [
+    "R 10k, C 10 nF"
+   ],
+   "lines": [
+    "Wien: f = 1/(2πRC) = 1.59 kHz",
+    "Wien gain = 3 → Rf = 2R1 = 20k",
+    "RC phase-shift: f = 1/(2π√6·RC) = 650 Hz",
+    "phase-shift gain = 29 → Rf = 290k",
+    "Barkhausen: Aβ = 1, phase 0°/360°"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: second-order and band-pass filters",
+   "narration": "Second order Sallen Key low pass, unity gain: R one equals R two, ten k; C one twenty two nanofarads, C two eleven nanofarads. Cut off: one over two pi R root of C one C two: about one point zero two kilohertz. Q equals half root of C one over C two: zero point seven oh seven: Butterworth, maximally flat. Roll off forty d B per decade, twice a first order filter. Band pass by cascading a high pass at one hundred hertz with a low pass at ten kilohertz: bandwidth nine point nine kilohertz; centre frequency the geometric mean: root of one hundred times ten thousand: one kilohertz. Q equals centre over bandwidth: about zero point one: a wide band filter.",
+   "title": "2nd-ORDER & BAND-PASS",
+   "given": [
+    "R 10k, C1 22 nF, C2 11 nF · fL 100 Hz, fH 10 kHz"
+   ],
+   "lines": [
+    "fc = 1/(2πR√(C1C2)) = 1.02 kHz",
+    "Q = ½√(C1/C2) = 0.707 → Butterworth",
+    "−40 dB/decade (2nd order)",
+    "BPF: BW = fH − fL = 9.9 kHz",
+    "f0 = √(fL·fH) = 1 kHz, Q ≈ 0.1"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "Op-amp numerical: designing with gain-bandwidth",
+   "narration": "An advanced design problem. We need a gain of one thousand with at least twenty kilohertz of bandwidth, using op amps with a one megahertz gain bandwidth product. One stage with gain one thousand: bandwidth only one kilohertz: fails. Two stages, each with gain root of one thousand, thirty one point six: each has bandwidth thirty one point six kilohertz. Cascading two identical stages shrinks the bandwidth by root of, two to the half minus one: zero point six four four: about twenty point four kilohertz. It meets the spec. Also check slew rate: for ten volts peak at twenty kilohertz you need two pi f V p: one point two six volts per microsecond, so a seven four one at zero point five is too slow: choose a faster op amp.",
+   "title": "DESIGN WITH GBW",
+   "given": [
+    "A = 1000, BW ≥ 20 kHz, GBW 1 MHz"
+   ],
+   "lines": [
+    "1 stage: BW = 1M/1000 = 1 kHz ✗",
+    "2 stages × 31.6: each BW = 31.6 kHz",
+    "cascade: 31.6k × √(2^½ − 1) = 20.4 kHz ✓",
+    "SR needed = 2π × 20k × 10 = 1.26 V/µs",
+    "741 (0.5 V/µs) too slow → faster op-amp"
+   ]
+  },
+  {
+   "type": "numerical",
    "chapter": "Op-amp numerical: placement mix",
    "narration": "A rapid mix. Inverting amplifier, R f fifty k, R one five k, input minus zero point two: output plus two volts. Non inverting with gain eleven and input one volt on plus and minus ten volt rails: about nine volts, saturated. Ideal op amp: input current? Zero. Voltage between the inputs with negative feedback? Zero: the virtual short. Open loop gain of the seven four one? About two hundred thousand. C M R R ninety d B means a ratio of? Thirty one thousand six hundred.",
    "title": "PLACEMENT MIX",

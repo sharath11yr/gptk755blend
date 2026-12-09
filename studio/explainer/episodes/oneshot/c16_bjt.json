@@ -1290,6 +1290,38 @@
    ]
   },
   {
+   "type": "numerical",
+   "chapter": "BJT numerical: sizing the bypass capacitor",
+   "narration": "Sizing the emitter bypass capacitor. The capacitor must short R E at the lowest frequency, but it doesn't see R E alone: it sees R E in parallel with the resistance looking into the emitter: r e plus the source side resistance divided by beta. Voltage divider bias with R T H three point five five k, source resistance six hundred ohms, beta one hundred, r e twenty six ohms, R E one point five k. R T H parallel R s is five hundred thirteen ohms; over beta, five point one ohms; plus r e: thirty one ohms. In parallel with R E: about thirty point five ohms. For a cutoff of twenty hertz: C E equals one over two pi times twenty times thirty point five: two hundred sixty one microfarads: use three thirty microfarads. That's why bypass capacitors are so much bigger than coupling capacitors.",
+   "title": "BYPASS CAPACITOR SIZING",
+   "given": [
+    "RTH 3.55k, Rs 600 Ω, β 100, re 26 Ω, RE 1.5k, fL 20 Hz"
+   ],
+   "lines": [
+    "Re = RE ∥ (re + (RTH ∥ Rs)/β)",
+    "(RTH ∥ Rs)/β = 513/100 = 5.1 Ω",
+    "re + 5.1 = 31.1 Ω → ∥ 1.5k = 30.5 Ω",
+    "CE = 1/(2π × 20 × 30.5) = 261 µF",
+    "→ 330 µF (vs ~µF for coupling caps)"
+   ]
+  },
+  {
+   "type": "numerical",
+   "chapter": "BJT numerical: low cutoff from all three capacitors",
+   "narration": "Each capacitor makes its own low frequency corner. Same amplifier: input capacitor ten microfarads, output capacitor one microfarad, bypass capacitor one hundred microfarads, R C four point seven k, load ten k. Input: it sees R s plus R in, where R in is R T H parallel beta r e: three point five five k parallel two point six k, one point five k; plus six hundred ohms: two point one k: f equals seven point six hertz. Output: R C plus R L, fourteen point seven k: ten point eight hertz. Bypass: thirty point five ohms: fifty two hertz. The overall low cutoff is set by the highest of them: about fifty two hertz, so the bypass capacitor dominates. To lower it, increase C E first.",
+   "title": "LOW-FREQUENCY CUTOFF",
+   "given": [
+    "Cs 10 µF, CC 1 µF, CE 100 µF, RC 4.7k, RL 10k"
+   ],
+   "lines": [
+    "fLs = 1/(2π(Rs + Rin)Cs) = 1/(2π × 2.1k × 10µ) = 7.6 Hz",
+    "fLC = 1/(2π(RC + RL)CC) = 1/(2π × 14.7k × 1µ) = 10.8 Hz",
+    "fLE = 1/(2π × 30.5 × 100µ) = 52.2 Hz",
+    "overall fL ≈ highest = 52 Hz (CE dominates)",
+    "each corner: −20 dB/decade below it"
+   ]
+  },
+  {
    "type": "bjt",
    "chapter": "Placement questions: BJT",
    "narration": "Placement rapid fire. One: base current twenty microamps, beta one fifty. Collector current? Three milliamps. Emitter current? Three point zero two. Two: alpha is zero point nine nine. Beta? Ninety nine. Three: which configuration has the highest input impedance? Common collector. Highest voltage gain with no inversion? Common base. Which inverts? Common emitter. Four: why is voltage divider bias most used? It makes the Q point independent of beta. Five: a transistor used as a switch works in which regions? Cutoff and saturation. Six: what's the purpose of the bypass capacitor? To restore the A C gain lost to R E.",
