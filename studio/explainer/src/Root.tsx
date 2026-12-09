@@ -16,6 +16,8 @@ import { ChannelIntro, ChannelOutro } from "./brand";
 import { FlowIntro, FlowOutro } from "./flow";
 import { FlowIntro2, FlowOutro2 } from "./flow2";
 import sample from "../episodes/titanic.json";
+import { EceShort, shortTotal } from "./eceshort";
+const ECE_SAMPLE = { subject: "digital", topic: "sample", beats: [{ role: "hook", show: "ECE Short", frames: 60 }], visual: { kind: "chain", n: 10 } };
 
 const FPS = 30;
 const SCENES: Record<string, React.FC<any>> = { title: Title, ship: Ship, map: MapScene, counter: Counter, bars: Bars,
@@ -94,5 +96,7 @@ export const Root: React.FC = () => (
     <Composition id="Short" component={Film as any} fps={FPS} width={1080} height={1920} durationInFrames={total(sample, sample.short, true)}
       defaultProps={{ ep: sample, short: true }}
       calculateMetadata={({ props }: any) => ({ durationInFrames: total(props.ep, props.ep.short, !props.ep.short_scenes, true) })} />
+    <Composition id="EceShort" component={EceShort as any} fps={30} width={1080} height={1920} durationInFrames={60}
+      defaultProps={{ ep: ECE_SAMPLE }} calculateMetadata={({ props }: any) => ({ durationInFrames: shortTotal(props.ep) })} />
   </>
 );
