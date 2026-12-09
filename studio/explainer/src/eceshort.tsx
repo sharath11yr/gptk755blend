@@ -257,6 +257,31 @@ const Code: React.FC<any> = ({ step, lines = [], hl: hls = {}, out = "", out_at 
   </g>;
 };
 
+
+// ------------------------------------------------------------------ 8b. C code on top, RAM (stack frame) below
+const CMem: React.FC<any> = ({ step, f, lines = [], hl: hls = {}, out = "", out_at = 99, mem = {} }) => {
+  const maxLen = Math.max(10, ...lines.map((l: string) => l.length)); const lh = Math.min(52, 400 / Math.max(1, lines.length)); const s = Math.min(42, 1540 / maxLen, lh * 0.8);
+  const cur = hls[String(step)]; const cells: any[] = mem[String(Math.min(step, out_at))] || [];
+  const n = cells.length; const per = n <= 4 ? Math.max(1, n) : n <= 8 ? 4 : 5; const cw = 940 / per; const rows = Math.ceil(n / per); const ch = Math.min(150, 300 / Math.max(1, rows));
+  return <g>
+    <rect x={20} y={0} width={W - 40} height={lines.length * lh + 30} rx={18} fill="#f3f7fb" stroke={K.line} strokeWidth={3} />
+    {lines.map((l: string, i: number) => { const on = cur !== undefined && (Array.isArray(cur) ? cur.includes(i) : cur === i);
+      return <g key={i}>{on && <rect x={28} y={15 + i * lh} width={W - 56} height={lh} rx={6} fill="rgba(217,108,0,0.18)" />}
+        <text x={44} y={15 + i * lh + lh / 2 + 2} fontSize={s} fill={on ? K.hi : K.text} fontWeight={on ? 700 : 500} fontFamily={MONO} dominantBaseline="middle" xmlSpace="preserve">{l}</text></g>; })}
+    {step >= out_at && <g><rect x={20} y={lines.length * lh + 42} width={W - 40} height={62} rx={14} fill="#0d1b2a" /><text x={44} y={lines.length * lh + 75} fontSize={36} fill="#46f29a" fontFamily={MONO} dominantBaseline="middle" xmlSpace="preserve">{"> " + out}</text></g>}
+    <rect x={20} y={540} width={W - 40} height={350} rx={20} fill="#eef6ff" stroke={K.cyan} strokeWidth={4} />
+    <rect x={40} y={522} width={420} height={40} rx={12} fill={K.cyan} /><T x={250} y={543} s={26} c="#fff" w={800}>RAM · stack frame of main()</T>
+    {n === 0 && <T x={W / 2} y={715} s={34} c={K.dim}>empty: no variables yet</T>}
+    {cells.map((c: any, k: number) => { const x = 30 + (k % per) * cw, y = 580 + Math.floor(k / per) * (ch + 8); const pop = c.ch ? 1 + 0.08 * Math.max(0, 1 - f / 12) : 1;
+      const vs = Math.min(ch * 0.36, (cw - 30) / (0.62 * Math.max(2, String(c.v).length)));
+      return <g key={k} transform={`translate(${x + cw / 2},${y + ch / 2}) scale(${pop}) translate(${-(x + cw / 2)},${-(y + ch / 2)})`}>
+        <rect x={x + 8} y={y} width={cw - 16} height={ch} rx={14} fill="#fff" stroke={c.ch ? K.hi : K.cyan} strokeWidth={c.ch ? 7 : 4} />
+        <T x={x + cw / 2} y={y + ch * 0.2} s={Math.min(28, ch * 0.2)} c={K.violet} w={800} f={MONO}>{c.n}</T>
+        <T x={x + cw / 2} y={y + ch * 0.53} s={vs} c={c.ch ? K.hi : K.text} w={800} f={MONO}>{String(c.v)}</T>
+        <T x={x + cw / 2} y={y + ch * 0.84} s={Math.min(22, ch * 0.16)} c={K.dim} f={MONO}>{c.a}</T></g>; })}
+  </g>;
+};
+
 // ------------------------------------------------------------------ 9. equations step by step
 const effLen = (t: string) => t.length + (t.match(/[⊕√∑∫]/g) || []).length * 1.6;
 const wrapTxt = (t: string, max: number): string[] => { if (effLen(t) <= max) return [t]; const out: string[] = []; let cur = "";
@@ -326,7 +351,7 @@ const Bars: React.FC<any> = ({ step, f, items = [], unit = "", log = false }) =>
       <T x={280 + w} y={y + bh / 2} a="start" s={32} c={K.text}>{it.txt ?? `${it.v} ${unit}`}</T></g>; })}</g>;
 };
 
-const VIS: Record<string, React.FC<any>> = { circuit: Circuit, chain: Chain, logic: Logic, mux: Mux, blocks: Blocks, plot: Plot, table: Table, counter: Counter, code: Code, steps: Steps, qam: Qam, mem: Mem, bars: Bars, scene: (p: any) => <Scene {...p} sub={(v: any, x: number, y: number, w: number, h: number, step: number, f: number) => { const C = VIS[v?.kind]; return C ? <svg x={x} y={y} width={w} height={h} viewBox={`0 0 ${W} ${H}`} style={{ overflow: "visible" }}><C {...v} step={step} f={f} /></svg> : null; }} /> };
+const VIS: Record<string, React.FC<any>> = { circuit: Circuit, chain: Chain, logic: Logic, mux: Mux, blocks: Blocks, plot: Plot, table: Table, counter: Counter, code: Code, cmem: CMem, steps: Steps, qam: Qam, mem: Mem, bars: Bars, scene: (p: any) => <Scene {...p} sub={(v: any, x: number, y: number, w: number, h: number, step: number, f: number) => { const C = VIS[v?.kind]; return C ? <svg x={x} y={y} width={w} height={h} viewBox={`0 0 ${W} ${H}`} style={{ overflow: "visible" }}><C {...v} step={step} f={f} /></svg> : null; }} /> };
 
 // ------------------------------------------------------------------ layout
 export const FPS = 30;
