@@ -7,11 +7,12 @@ import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurr
 import { SANS, fade, prog, rise } from "./theme";
 import { THEMES } from "./lab";
 import "@fontsource/jetbrains-mono/500.css";
+import { Scene } from "./scene";
 
-const MONO = `"JetBrains Mono", monospace`;
+export const MONO = `"JetBrains Mono", monospace`;
 // same look as the long courses: the light "ece" lab theme (src/lab.tsx THEMES.ece)
 const E = THEMES.ece;
-const K = {
+export const K = {
   bg: E.bg0, bg1: E.bg1, panel: "#ffffff", line: E.off, text: E.text, dim: E.dim, cyan: E.cyan,
   gold: E.amber, green: E.green, red: E.red, violet: "#6a3fd6", wire: E.wire, hi: E.amber, grid: E.grid, grid2: E.grid2,
 };
@@ -22,7 +23,7 @@ const SUBJ: Record<string, string> = {
 const W = 1000, H = 900;   // visual panel size (SVG units)
 
 // ------------------------------------------------------------------ small helpers
-const T: React.FC<{ x: number; y: number; s?: number; c?: string; a?: any; w?: number; f?: string; o?: number; children: any }> =
+export const T: React.FC<{ x: number; y: number; s?: number; c?: string; a?: any; w?: number; f?: string; o?: number; children: any }> =
   ({ x, y, s = 40, c = K.text, a = "middle", w = 600, f = SANS, o = 1, children }) =>
   <text x={x} y={y} fontSize={s} fill={c} textAnchor={a} fontFamily={f} fontWeight={w} opacity={o} dominantBaseline="middle">{children}</text>;
 const vis = (step: number, at?: number) => (at === undefined || step >= at);
@@ -325,7 +326,7 @@ const Bars: React.FC<any> = ({ step, f, items = [], unit = "", log = false }) =>
       <T x={280 + w} y={y + bh / 2} a="start" s={32} c={K.text}>{it.txt ?? `${it.v} ${unit}`}</T></g>; })}</g>;
 };
 
-const VIS: Record<string, React.FC<any>> = { circuit: Circuit, chain: Chain, logic: Logic, mux: Mux, blocks: Blocks, plot: Plot, table: Table, counter: Counter, code: Code, steps: Steps, qam: Qam, mem: Mem, bars: Bars };
+const VIS: Record<string, React.FC<any>> = { circuit: Circuit, chain: Chain, logic: Logic, mux: Mux, blocks: Blocks, plot: Plot, table: Table, counter: Counter, code: Code, steps: Steps, qam: Qam, mem: Mem, bars: Bars, scene: (p: any) => <Scene {...p} sub={(v: any, x: number, y: number, w: number, h: number, step: number, f: number) => { const C = VIS[v?.kind]; return C ? <svg x={x} y={y} width={w} height={h} viewBox={`0 0 ${W} ${H}`} style={{ overflow: "visible" }}><C {...v} step={step} f={f} /></svg> : null; }} /> };
 
 // ------------------------------------------------------------------ layout
 export const FPS = 30;
