@@ -352,8 +352,7 @@ const Beat: React.FC<{ ep: any; b: any; i: number; d: number }> = ({ ep, b, i, d
     {isCta && <div style={{ position: "absolute", left: 60, right: 60, top: 520, textAlign: "center", fontFamily: SANS }}>
       <div style={{ fontSize: 96, fontWeight: 800, color: K.hi, transform: `scale(${1 + 0.04 * Math.sin(f / 5)})` }}>Comment your answer!</div>
       <div style={{ fontSize: 50, fontWeight: 600, color: K.text, marginTop: 40, lineHeight: 1.3 }}>{big}</div>
-      <svg width="200" height="200" viewBox="0 0 100 100" style={{ marginTop: 60, transform: `translateY(${10 * Math.sin(f / 4)}px)` }}><path d="M50 10 V80 M20 55 L50 85 L80 55" stroke={K.hi} strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      <div style={{ fontSize: 40, fontWeight: 700, color: col, marginTop: 30, letterSpacing: 4 }}>FOLLOW FOR 2 ECE SHORTS A DAY</div></div>}
+      <svg width="200" height="200" viewBox="0 0 100 100" style={{ marginTop: 60, transform: `translateY(${10 * Math.sin(f / 4)}px)` }}><path d="M50 10 V80 M20 55 L50 85 L80 55" stroke={K.hi} strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></div>}
   </AbsoluteFill>;
 };
 
