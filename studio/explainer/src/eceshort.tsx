@@ -36,7 +36,9 @@ const Elem: React.FC<{ e: any; on: boolean; glow: boolean }> = ({ e, on, glow })
   const len = Math.hypot(bx - ax, by - ay), ang = Math.atan2(by - ay, bx - ax) * 180 / Math.PI;
   const mx = (ax + bx) / 2, my = (ay + by) / 2; const body = 90;
   const lead = (len - body) / 2;
-  const lbl0 = 0; const lbl = e.label ? <g transform={`translate(${mx},${my})`}><T x={e.lx ?? (Math.abs(ang) % 180 === 90 ? 78 : 0)} y={e.ly ?? (Math.abs(ang) % 180 === 90 ? 0 : -62)} s={e.ls || 44} c={glow ? K.hi : K.text} a={Math.abs(ang) % 180 === 90 ? "start" : "middle"}>{e.label}</T></g> : null;
+  const vert = Math.abs(ang) % 180 === 90; const ls = e.ls || 44; const lw = String(e.label || "").length * ls * 0.58;
+  const left = vert && e.lx === undefined && mx + 78 + lw > W - 10;
+  const lbl = e.label ? <g transform={`translate(${mx},${my})`}><T x={e.lx ?? (vert ? (left ? -78 : 78) : 0)} y={e.ly ?? (vert ? 0 : -62)} s={ls} c={glow ? K.hi : K.text} a={vert ? (left ? "end" : "start") : "middle"}>{e.label}</T></g> : null;
   const leads = <><line x1={0} y1={0} x2={lead} y2={0} stroke={col} strokeWidth={sw} /><line x1={lead + body} y1={0} x2={len} y2={0} stroke={col} strokeWidth={sw} /></>;
   let sym: any = null;
   const g = (inner: any) => <g transform={`translate(${ax},${ay}) rotate(${ang})`}>{leads}<g transform={`translate(${lead},0)`}>{inner}</g></g>;
@@ -220,7 +222,7 @@ const Table: React.FC<any> = ({ step, head = [], rows = [], row_at = [], hl_row,
   const s = Math.min(46, rh * 0.45, cw * (head.length > 4 ? 0.3 : 0.24));
   return <g>{[head, ...rows].map((r: any[], i: number) => { if (i > 0 && !vis(step, row_at[i - 1])) return null; const glow = i > 0 && hl_row === i - 1 && step >= (hl_at ?? 0);
     return <g key={i}><rect x={30} y={y0 + i * rh} width={W - 60} height={rh - 8} rx={14} fill={i === 0 ? "rgba(0,119,182,0.12)" : glow ? "rgba(217,108,0,0.14)" : K.panel} stroke={glow ? K.hi : K.line} strokeWidth={glow ? 5 : 2} />
-      {r.map((c: any, j: number) => <T key={j} x={30 + cw * (j + 0.5)} y={y0 + i * rh + (rh - 8) / 2} s={s} c={i === 0 ? K.cyan : glow ? K.hi : K.text} f={i === 0 ? SANS : MONO} w={i === 0 ? 800 : 500}>{String(c)}</T>)}</g>; })}</g>;
+      {r.map((c: any, j: number) => <T key={j} x={30 + cw * (j + 0.5)} y={y0 + i * rh + (rh - 8) / 2} s={Math.min(s, (cw - 16) / (0.62 * Math.max(1, String(c).length)))} c={i === 0 ? K.cyan : glow ? K.hi : K.text} f={i === 0 ? SANS : MONO} w={i === 0 ? 800 : 500}>{String(c)}</T>)}</g>; })}</g>;
 };
 
 // ------------------------------------------------------------------ 7. counter / flip-flops with clock
@@ -255,10 +257,14 @@ const Code: React.FC<any> = ({ step, lines = [], hl: hls = {}, out = "", out_at 
 };
 
 // ------------------------------------------------------------------ 9. equations step by step
-const Steps: React.FC<any> = ({ step, f, lines = [] }) => {
+const wrapTxt = (t: string, max: number): string[] => { if (t.length <= max) return [t]; const out: string[] = []; let cur = "";
+  for (const w of t.split(" ")) { if (cur && (cur + " " + w).length > max) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w; } if (cur) out.push(cur); return out; };
+const Steps: React.FC<any> = ({ step, f, lines: raw = [] }) => {
+  const lines: any[] = []; raw.forEach((l: any) => wrapTxt(String(l.t), l.box ? 30 : 34).forEach((t, k, arr) => lines.push({ ...l, t, box: l.box && arr.length === 1, s: undefined, _w: arr.length > 1 })));
   const shown = lines.filter((l: any) => vis(step, l.at)); const lh = Math.min(150, (H - 40) / Math.max(1, lines.length));
-  return <g>{shown.map((l: any, i: number) => { const last = i === shown.length - 1 && l.at === step;
-    const s = l.s || Math.min(64, 1500 / Math.max(10, l.t.length));
+  return <g>{shown.map((l: any, i: number) => { const last = l.at === step;
+    const wide = (l.t.match(/[⊕√∑∫]/g) || []).length * 0.6; const avail = l.box ? 800 : 920;
+    const s = Math.min(64, avail / (0.62 * (l.t.length + wide)));
     return <g key={i} opacity={last ? fade(f, 0, 10) : 1}><T x={W / 2} y={60 + i * lh + lh / 2} s={s} f={MONO} c={l.c ? (K as any)[l.c] || l.c : (l.box ? K.hi : K.text)} w={l.box ? 800 : 500}>{l.t}</T>
       {l.box && <rect x={60} y={60 + i * lh + 10} width={W - 120} height={lh - 20} rx={18} fill="none" stroke={K.hi} strokeWidth={5} />}</g>; })}</g>;
 };
@@ -279,9 +285,9 @@ const Qam: React.FC<any> = ({ step, f, m = 16, pick = -1, pick_at = 1, mode = "q
   return <g><line x1={cx - span - 60} y1={cy} x2={cx + span + 60} y2={cy} stroke={K.line} strokeWidth={4} /><line x1={cx} y1={cy - span - 60} x2={cx} y2={cy + span + 60} stroke={K.line} strokeWidth={4} />
     <T x={cx + span + 40} y={cy - 30} s={30} c={K.dim}>I</T><T x={cx + 30} y={cy - span - 50} s={30} c={K.dim}>Q</T>
     {Array.from({ length: m }, (_, k) => { const i = k % side, q = Math.floor(k / side); const x = cx - span + i * g, y = cy + span - q * g; const sel = step >= pick_at && k === pick;
-      const pop = spring({ frame: f - k * 1.5, fps: 30, config: { damping: 14 } });
+      const pop = spring({ frame: f - k * (m > 64 ? 0.1 : 1.5), fps: 30, config: { damping: 14 } });
       const code = ((gray(q) << (bitsN / 2)) | gray(i)).toString(2).padStart(bitsN, "0");
-      return <g key={k}><circle cx={x} cy={y} r={(sel ? 26 : m > 16 ? 11 : 17) * (step === 0 ? pop : 1)} fill={sel ? K.hi : K.cyan} />{(m <= 16 || sel) && <T x={x} y={y + (m > 16 ? 34 : 40)} s={m > 16 ? 22 : 26} f={MONO} c={sel ? K.hi : K.dim}>{code}</T>}</g>; })}
+      return <g key={k}><circle cx={x} cy={y} r={(sel ? Math.max(14, Math.min(26, g * 0.9)) : Math.min(m > 16 ? 11 : 17, g * 0.32)) * (step === 0 && m <= 256 ? pop : 1)} fill={sel ? K.hi : K.cyan} />{(m <= 16 || sel) && <T x={x} y={y + (m > 16 ? 34 : 40)} s={m > 16 ? 22 : 26} f={MONO} c={sel ? K.hi : K.dim}>{code}</T>}</g>; })}
     <T x={W / 2} y={H - 30} s={40} w={800} c={K.gold}>{m}-QAM = {bitsN} bits per symbol</T></g>;
 };
 
@@ -312,7 +318,7 @@ const Mem: React.FC<any> = ({ step, f, cell = "dram" }) => {
 // ------------------------------------------------------------------ 12. bars
 const Bars: React.FC<any> = ({ step, f, items = [], unit = "", log = false }) => {
   const max = Math.max(...items.map((i: any) => log ? Math.log10(i.v) + 1 : i.v)); const bh = Math.min(120, (H - 80) / items.length - 30);
-  return <g>{items.map((it: any, i: number) => { if (!vis(step, it.at)) return null; const v = log ? Math.log10(it.v) + 1 : it.v; const w = (W - 380) * (v / max) * prog(f, 0, 25);
+  return <g>{items.map((it: any, i: number) => { if (!vis(step, it.at)) return null; const v = log ? Math.log10(it.v) + 1 : it.v; const txt = String(it.txt ?? `${it.v} ${unit}`); const wmax = Math.max(60, W - 300 - txt.length * 19); const w = Math.min(wmax, (W - 380) * (v / max)) * prog(f, 0, 25);
     const y = 60 + i * (bh + 30); return <g key={i}><T x={250} y={y + bh / 2} a="end" s={36} w={700}>{it.label}</T>
       <rect x={270} y={y} width={Math.max(4, w)} height={bh} rx={12} fill={it.color || [K.cyan, K.gold, K.green, K.violet, K.red][i % 5]} />
       <T x={280 + w} y={y + bh / 2} a="start" s={32} c={K.text}>{it.txt ?? `${it.v} ${unit}`}</T></g>; })}</g>;
