@@ -151,6 +151,30 @@ const ICON: Record<string, (c: string, g: boolean, it: any, f: number) => React.
     return <g>{body}{t === "XOR" && <path d="M -70 -45 Q -40 0 -70 45" {...S({ c, g })} />}{(t === "NAND" || t === "NOR" || t === "NOT") && <circle cx={t === "NOT" ? 52 : 72} cy={0} r={11} fill="#fff" {...S({ c, g })} />}<T x={0} y={72} s={24} c={K.dim} w={700}>{t}</T></g>; },
   stack: (c, g, it) => { const items: string[] = it.items ?? []; return <g><polyline points="-90,-200 -90,200 90,200 90,-200" {...S({ c, g })} />{items.map((t, k) => <g key={k}><rect x={-80} y={190 - (k + 1) * 64} width={160} height={58} rx={10} fill="#cfe3f7" stroke={K.cyan} strokeWidth={3} /><T x={0} y={190 - (k + 1) * 64 + 30} s={30} c={K.text} f={MONO}>{t}</T></g>)}</g>; },
   gauge: (c, g, it) => { const v = Math.max(0, Math.min(1, it.value ?? 0.5)); const a = Math.PI * (1 - v); return <g><path d="M -80 0 A 80 80 0 0 1 80 0" {...S({ c, g })} /><line x1={0} y1={0} x2={70 * Math.cos(a)} y2={-70 * Math.sin(a)} stroke={K.red} strokeWidth={7} strokeLinecap="round" /><circle r={9} fill={c} /></g>; },
+  ff: (c, g, it) => { const ins: string[][] = it.ins ?? []; const ys = ins.length === 1 ? [-60] : ins.length === 2 ? [-110, -10] : ins.map((_, k) => -120 + k * 70);
+    const one = (v: any) => String(v) === "1"; const bitc = (v: any) => one(v) ? K.green : v === "?" ? K.hi : K.dim;
+    const pin = (y: number, v: any, nm: string, k: number) => <g key={k}><line x1={-250} y1={y} x2={-140} y2={y} stroke={bitc(v)} strokeWidth={7} />
+      <rect x={-330} y={y - 38} width={76} height={76} rx={12} fill={one(v) ? "rgba(10,155,85,0.15)" : "#f3f5f8"} stroke={bitc(v)} strokeWidth={5} /><T x={-292} y={y + 3} s={50} c={bitc(v)} f={MONO} w={800}>{String(v)}</T>
+      <T x={-105} y={y + 2} s={40} c={K.text} w={800}>{nm}</T></g>;
+    const q = it.q; const qc = q === "?" ? K.hi : one(q) ? K.gold : K.dim;
+    return <g><rect x={-140} y={-170} width={280} height={340} rx={18} fill="#fff" {...S({ c, g })} />
+      <T x={0} y={30} s={46} c={K.violet} w={800}>{it.t ?? ""}</T><T x={0} y={80} s={24} c={K.dim} w={700}>flip-flop</T>
+      {ins.map(([nm, v], k) => pin(ys[k], v, nm, k))}
+      <line x1={-250} y1={110} x2={-140} y2={110} stroke={it.edge ? K.hi : K.wire} strokeWidth={7} /><polyline points="-140,88 -112,110 -140,132" {...S({ c, g })} />
+      <polyline points={`-340,130 -310,130 -310,80 -270,80 -270,130 -255,130`} fill="none" stroke={it.edge ? K.hi : K.dim} strokeWidth={5} />
+      {it.edge && <polygon points="-310,95 -322,115 -298,115" fill={K.hi} />}
+      <T x={-300} y={170} s={24} c={K.dim} w={700}>CLK</T>
+      <line x1={140} y1={-60} x2={230} y2={-60} stroke={qc} strokeWidth={7} /><T x={105} y={-58} s={40} c={K.text} w={800}>Q</T>
+      <circle cx={290} cy={-60} r={56} fill={one(q) ? "#fff3b0" : "#f3f5f8"} stroke={qc} strokeWidth={6} />{one(q) && <circle cx={290} cy={-60} r={84} fill={K.gold} opacity={0.2} />}
+      <T x={290} y={-56} s={58} c={qc} f={MONO} w={800}>{String(q ?? "")}</T></g>; },
+  dec: (c, g, it) => { const n = it.n ?? 3; const bits: string = it.bits ?? ""; const outs = 2 ** n; const sp = Math.min(70, 720 / outs); const H = outs * sp + 40; const lit = it.lit ?? -1;
+    const iy = (k: number) => -((n - 1) * 90) / 2 + k * 90;
+    return <g><rect x={-110} y={-H / 2} width={220} height={H} rx={18} fill="#fff" {...S({ c, g })} /><T x={0} y={4} s={34} c={K.violet} w={800}>{`${n}→${outs}`}</T>
+      {Array.from({ length: n }, (_, k) => { const v = bits[k] ?? "0"; const on = v === "1"; const col = on ? K.green : K.dim; const y = iy(k);
+        return <g key={k}><line x1={-230} y1={y} x2={-110} y2={y} stroke={col} strokeWidth={6} /><rect x={-310} y={y - 36} width={72} height={72} rx={12} fill={on ? "rgba(10,155,85,0.15)" : "#f3f5f8"} stroke={col} strokeWidth={5} /><T x={-274} y={y + 3} s={46} c={col} f={MONO} w={800}>{v}</T></g>; })}
+      {Array.from({ length: outs }, (_, k) => { const y = -H / 2 + 20 + sp * (k + 0.5); const on = k === lit; const r = Math.min(20, sp * 0.36);
+        return <g key={k}><line x1={110} y1={y} x2={200} y2={y} stroke={on ? K.gold : K.line} strokeWidth={on ? 6 : 4} /><circle cx={200 + r + 4} cy={y} r={r} fill={on ? "#ffd54a" : "#eceff1"} stroke={on ? K.gold : K.line} strokeWidth={4} />
+          {on && <circle cx={200 + r + 4} cy={y} r={r * 2.2} fill={K.gold} opacity={0.25} />}<T x={250 + 2 * r} y={y + 2} s={Math.min(30, sp * 0.62)} c={on ? K.hi : K.dim} w={on ? 800 : 600} a="start">{`Y${k}`}</T></g>; })}</g>; },
 };
 
 const Icon: React.FC<{ it: any; f: number; step: number }> = ({ it, f, step }) => {
