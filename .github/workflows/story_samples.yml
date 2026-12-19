@@ -4,7 +4,7 @@ name: Story Shorts - render samples
 on:
   push:
     branches: [main]
-    paths: ["studio/explainer/episodes/story/**", "studio/explainer/src/story3d.tsx", ".github/workflows/story_samples.yml"]
+    paths: ["studio/explainer/episodes/story/**", "studio/explainer/src/photoshort.tsx", ".github/workflows/story_samples.yml"]
   workflow_dispatch:
 permissions: {contents: write}
 concurrency: {group: story-samples, cancel-in-progress: true}
@@ -27,10 +27,10 @@ jobs:
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           gh release view story-samples >/dev/null 2>&1 || gh release create story-samples --title "Story Shorts samples" --notes "Samples for review"
-          for j in episodes/story/*.json; do
+          for j in episodes/story/ece_uart.json; do
             n=$(basename $j .json)
             rm -rf public/audio && python voice_short.py "$j" public props.json
-            npx remotion render src/index.ts Story3D "$n.mp4" --props=props.json --concurrency=4 --crf=18 --gl=swangle --timeout=120000 --log=error
+            npx remotion render src/index.ts PhotoShort "$n.mp4" --props=props.json --concurrency=4 --crf=18 --log=error
             ffprobe -v error -show_entries format=duration -of csv=p=0 "$n.mp4"
             gh release upload story-samples "$n.mp4" --clobber
           done
