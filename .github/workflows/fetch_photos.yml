@@ -2,7 +2,7 @@ name: Fetch openly licensed photos (Wikimedia Commons)
 on:
   workflow_dispatch:
     inputs:
-      queries: {description: "semicolon-separated searches", default: "ESP32;ESP-WROOM-32;NodeMCU ESP32;GPS module;NEO-6M;GPS receiver module"}
+      queries: {description: "semicolon-separated searches", default: "intitle:ESP32;intitle:ESP-WROOM;Espressif ESP32 board;intitle:NodeMCU;GPS receiver module;intitle:GPS module"}
 permissions: {contents: write}
 jobs:
   fetch:
@@ -26,9 +26,9 @@ jobs:
               for p in (d.get("query", {}).get("pages", {}) or {}).values():
                   i = p["imageinfo"][0]; m = i.get("extmetadata", {}); lic = m.get("LicenseShortName", {}).get("value", "")
                   print(q, "|", p["title"], "|", lic, "|", i["url"][-40:])
-                  if not re.search(r"CC|Public domain|PD", lic, re.I) or not re.search(r"\.(jpe?g|png)$", i["url"], re.I): continue
+                  if not re.search(r"CC|Public domain|PD", lic, re.I) or not re.search(r"\.(jpe?g|png)$", i["url"].split("?")[0], re.I): continue
                   name = re.sub(r"[^A-Za-z0-9_.-]", "_", p["title"].replace("File:", ""))[:80]
-                  src = i.get("thumburl") or i["url"]
+                  src = (i.get("thumburl") or i["url"]).split("?")[0]
                   urllib.request.urlretrieve(urllib.request.Request(src, headers=UA).full_url, os.path.join(out, name))
                   cred[name] = {"query": q, "license": lic, "artist": re.sub("<[^>]+>", "", m.get("Artist", {}).get("value", "")), "page": i.get("descriptionurl"), "w": i["width"], "h": i["height"]}
                   time.sleep(1)
