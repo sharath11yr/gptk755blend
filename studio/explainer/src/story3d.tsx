@@ -177,6 +177,11 @@ const Uart3: React.FC<{ step: number; local: number; f: number; acc: string }> =
       {[0, 1, 2, 3].map((i) => <Orb key={"a" + i} p={curveAt(tx, ((f / 70) + i / 4) % 1)} color="#ffe066" s={0.09} />)}
       {[0, 1].map((i) => <Orb key={"b" + i} p={curveAt(rx, ((f / 90) + i / 2) % 1)} color="#7dffb0" s={0.09} />)}
     </group>}
+    {step >= 5 && <group>
+      <Label text={["START = 0"]} pos={[-2.05, 3.0, -0.4]} w={1.4} h={0.32} rot={[0, 0, 0]} fg="#f1c40f" size={80} />
+      <Label text={["8 DATA BITS"]} pos={[0.25, 3.0, -0.4]} w={3.2} h={0.32} rot={[0, 0, 0]} fg={acc} size={60} />
+      <Label text={["STOP = 1"]} pos={[2.1, 3.0, -0.4]} w={1.4} h={0.32} rot={[0, 0, 0]} fg="#f1c40f" size={80} />
+    </group>}
     {step >= 5 && ["S", ...byte.split(""), "P"].map((c, i) => {
       const edge = i === 0 || i === 9;
       return <BitCube key={i} pos={[-2.25 + i * 0.5, 2.5 + Math.sin(f / 15 + i) * 0.03, -0.4]} on={edge || c === "1"} color={edge ? "#f1c40f" : acc} s={0.36} op={ease(local, 8 + i * 4, 16 + i * 4)} />;
