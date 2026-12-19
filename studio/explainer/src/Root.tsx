@@ -17,6 +17,7 @@ import { FlowIntro, FlowOutro } from "./flow";
 import { FlowIntro2, FlowOutro2 } from "./flow2";
 import sample from "../episodes/titanic.json";
 import { EceShort, shortTotal } from "./eceshort";
+import { StoryShort, storyTotal } from "./storyshort";
 const ECE_SAMPLE = { subject: "digital", topic: "sample", beats: [{ role: "hook", show: "ECE Short", frames: 60 }], visual: { kind: "chain", n: 10 } };
 
 const FPS = 30;
@@ -98,5 +99,7 @@ export const Root: React.FC = () => (
       calculateMetadata={({ props }: any) => ({ durationInFrames: total(props.ep, props.ep.short, !props.ep.short_scenes, true) })} />
     <Composition id="EceShort" component={EceShort as any} fps={30} width={1080} height={1920} durationInFrames={60}
       defaultProps={{ ep: ECE_SAMPLE }} calculateMetadata={({ props }: any) => ({ durationInFrames: shortTotal(props.ep) })} />
+    <Composition id="StoryShort" component={StoryShort as any} fps={30} width={1080} height={1920} durationInFrames={60}
+      defaultProps={{ ep: { visual: "uart", beats: [{ step: 0, frames: 60 }] } }} calculateMetadata={({ props }: any) => ({ durationInFrames: storyTotal(props.ep) })} />
   </>
 );

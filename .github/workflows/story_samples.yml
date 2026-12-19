@@ -1,0 +1,35 @@
+name: Story Shorts - render samples
+# Renders every studio/explainer/episodes/story/*.json as a vertical Story Short and attaches the MP4s
+# to the release "story-samples" for the owner to review. Nothing is uploaded to YouTube.
+on:
+  push:
+    branches: [main]
+    paths: ["studio/explainer/episodes/story/**", "studio/explainer/src/storyshort.tsx", ".github/workflows/story_samples.yml"]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: story-samples, cancel-in-progress: true}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults: {run: {working-directory: studio/explainer}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          npm ci || npm install
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          pip install -q "kokoro>=0.9.4" soundfile
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release view story-samples >/dev/null 2>&1 || gh release create story-samples --title "Story Shorts samples" --notes "Samples for review"
+          for j in episodes/story/*.json; do
+            n=$(basename $j .json)
+            rm -rf public/audio && python voice_short.py "$j" public props.json
+            npx remotion render src/index.ts StoryShort "$n.mp4" --props=props.json --concurrency=4 --crf=18 --log=error
+            ffprobe -v error -show_entries format=duration -of csv=p=0 "$n.mp4"
+            gh release upload story-samples "$n.mp4" --clobber
+          done
