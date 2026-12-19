@@ -208,9 +208,9 @@ const Attack: React.FC<{ step: number; f: number; acc: string }> = ({ step, f, a
     <line x1={mid.x} y1={mid.y + 50} x2={eveX + 130} y2={eveY - 60} stroke="#e74c3c" strokeWidth={5} opacity={caught ? 1 : 0.3} />
     {step === 3 && go < 0.97 && <Packet x={p.x} y={p.y} text={txt} bad={txt === bad} acc={acc} />}
     {defense && <g opacity={ease(f, 10, 30)}>
-      <rect x={90} y={1330} width={900} height={120} rx={22} fill="rgba(0,0,0,0.5)" stroke="#f1c40f" strokeWidth={3} />
-      <text x={540} y={1378} fill="#f1c40f" fontSize={32} fontFamily={SANS} fontWeight={800} textAnchor="middle">fingerprint (hash) signed by Alice</text>
-      <text x={540} y={1426} fill={TXT} fontSize={30} fontFamily={SANS} fontWeight={700} textAnchor="middle">message changed → fingerprint doesn't match → rejected</text></g>}
+      <rect x={90} y={1245} width={900} height={120} rx={22} fill="rgba(0,0,0,0.5)" stroke="#f1c40f" strokeWidth={3} />
+      <text x={540} y={1293} fill="#f1c40f" fontSize={32} fontFamily={SANS} fontWeight={800} textAnchor="middle">fingerprint (hash) signed by Alice</text>
+      <text x={540} y={1341} fill={TXT} fontSize={30} fontFamily={SANS} fontWeight={700} textAnchor="middle">message changed → fingerprint doesn't match → rejected</text></g>}
   </g>;
 };
 
