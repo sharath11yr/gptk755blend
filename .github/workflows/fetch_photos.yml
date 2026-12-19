@@ -29,7 +29,10 @@ jobs:
                   if not re.search(r"CC|Public domain|PD", lic, re.I) or not re.search(r"\.(jpe?g|png)$", i["url"].split("?")[0], re.I): continue
                   name = re.sub(r"[^A-Za-z0-9_.-]", "_", p["title"].replace("File:", ""))[:80]
                   src = (i.get("thumburl") or i["url"]).split("?")[0]
-                  urllib.request.urlretrieve(urllib.request.Request(src, headers=UA).full_url, os.path.join(out, name))
+                  try:
+                      open(os.path.join(out, name), "wb").write(urllib.request.urlopen(urllib.request.Request(src, headers=UA)).read())
+                  except Exception as e:
+                      print("skip", name, e); continue
                   cred[name] = {"query": q, "license": lic, "artist": re.sub("<[^>]+>", "", m.get("Artist", {}).get("value", "")), "page": i.get("descriptionurl"), "w": i["width"], "h": i["height"]}
                   time.sleep(1)
               time.sleep(2)
