@@ -91,46 +91,95 @@ const BitCube: React.FC<{ pos: [number, number, number]; on: boolean; color: str
 );
 
 // ---------------------------------------------------------------- ECE: UART in 3D
+// Realistic ESP32 DevKit: black PCB, silver WROOM shield + PCB antenna, micro-USB, EN/BOOT, 2 x 19 header pins.
+const PIN_N = 19, PIN_P = 0.254 * 1.0;
+const Esp32: React.FC<{ pos: [number, number, number]; hl: number[]; acc: string; names: Record<number, string> }> = ({ pos, hl, acc, names }) => {
+  const W = 2.6, L = 5.4;
+  return <group position={pos}>
+    <mesh castShadow receiveShadow position={[0, 0.06, 0]}><boxGeometry args={[W, 0.12, L]} /><meshStandardMaterial color="#141516" roughness={0.5} /></mesh>
+    {/* WROOM module: antenna strip + silver shield */}
+    <mesh castShadow position={[0, 0.16, -L / 2 + 0.55]}><boxGeometry args={[1.8, 0.08, 0.9]} /><meshStandardMaterial color="#1d3b2a" roughness={0.6} /></mesh>
+    <Wire3 pts={[[-0.7, 0.21, -L / 2 + 0.3], [-0.45, 0.21, -L / 2 + 0.75], [-0.2, 0.21, -L / 2 + 0.3], [0.05, 0.21, -L / 2 + 0.75], [0.3, 0.21, -L / 2 + 0.3], [0.55, 0.21, -L / 2 + 0.75]]} color="#d6b45a" r={0.025} />
+    <mesh castShadow position={[0, 0.25, -L / 2 + 1.95]}><boxGeometry args={[1.8, 0.26, 1.9]} /><meshStandardMaterial color="#c9ced2" metalness={1} roughness={0.22} /></mesh>
+    <Label text={["ESP-WROOM-32"]} pos={[0, 0.385, -L / 2 + 1.95]} w={1.6} h={0.4} fg="#5d6368" size={50} />
+    {/* small chips, regulator, LEDs, buttons, USB */}
+    <ChipM pos={[0.25, 0.12, 0.9]} size={[0.6, 0.12, 0.6]} label="CP2102" pins={4} />
+    <mesh castShadow position={[-0.55, 0.2, 1.6]}><boxGeometry args={[0.35, 0.16, 0.5]} /><meshStandardMaterial color="#1a1a1a" /></mesh>
+    {[[-0.8, -1], [0.8, 1]].map(([x], i) => <group key={i} position={[x, 0.12, L / 2 - 0.6]}>
+      <mesh castShadow position={[0, 0.08, 0]}><boxGeometry args={[0.42, 0.16, 0.42]} /><meshStandardMaterial color="#d9d9d9" metalness={0.8} roughness={0.3} /></mesh>
+      <mesh position={[0, 0.2, 0]}><cylinderGeometry args={[0.12, 0.12, 0.08, 20]} /><meshStandardMaterial color="#222" /></mesh>
+      <Label text={[i ? "BOOT" : "EN"]} pos={[0, 0.005, -0.4]} w={0.6} h={0.2} fg="#cfd8dc" size={120} /></group>)}
+    <mesh castShadow position={[0, 0.25, L / 2 - 0.1]}><boxGeometry args={[0.75, 0.3, 0.6]} /><meshStandardMaterial color="#cfd6da" metalness={1} roughness={0.2} /></mesh>
+    <mesh position={[-0.3, 0.15, 0.2]}><boxGeometry args={[0.12, 0.06, 0.08]} /><meshStandardMaterial color="#ff3b3b" emissive="#ff3b3b" emissiveIntensity={2} toneMapped={false} /></mesh>
+    {/* two header rows */}
+    {[-1, 1].map((side) => <group key={side}>
+      <mesh castShadow position={[side * (W / 2 - 0.16), 0.2, 0.1]}><boxGeometry args={[0.22, 0.2, PIN_N * PIN_P]} /><meshStandardMaterial color="#0c0c0c" /></mesh>
+      {Array.from({ length: PIN_N }).map((_, i) => {
+        const z = 0.1 - (PIN_N - 1) * PIN_P / 2 + i * PIN_P; const on = side > 0 && hl.includes(i);
+        return <mesh key={i} position={[side * (W / 2 - 0.16), 0.42, z]}><boxGeometry args={[0.05, 0.28, 0.05]} />
+          <meshStandardMaterial color="#e4c04a" metalness={1} roughness={0.2} emissive={on ? acc : "#000"} emissiveIntensity={on ? 2 : 0} toneMapped={false} /></mesh>;
+      })}
+    </group>)}
+    {Object.entries(names).map(([i, n]) => <Label key={i} text={[n]} pos={[W / 2 - 0.62, 0.125, 0.1 - (PIN_N - 1) * PIN_P / 2 + Number(i) * PIN_P]} w={0.62} h={0.22} fg={hl.includes(Number(i)) ? acc : "#cfd8dc"} size={150} />)}
+  </group>;
+};
+export const espPin = (pos: number[], i: number): [number, number, number] => [pos[0] + 2.6 / 2 - 0.16, 0.5, pos[2] + 0.1 - (PIN_N - 1) * PIN_P / 2 + i * PIN_P];
+
+// NEO-6M style GPS module: blue PCB, tan ceramic patch antenna, 4 pins on the left edge.
+const Gps: React.FC<{ pos: [number, number, number]; hl: boolean; acc: string }> = ({ pos, hl, acc }) => (
+  <group position={pos}>
+    <mesh castShadow receiveShadow position={[0, 0.06, 0]}><boxGeometry args={[2.3, 0.12, 2.6]} /><meshStandardMaterial color="#1b4f9c" roughness={0.45} /></mesh>
+    <mesh castShadow position={[0.25, 0.24, 0]}><boxGeometry args={[1.5, 0.26, 1.5]} /><meshStandardMaterial color="#c9a36a" roughness={0.7} /></mesh>
+    <mesh position={[0.25, 0.38, 0]}><boxGeometry args={[0.9, 0.03, 0.9]} /><meshStandardMaterial color="#d8dde0" metalness={1} roughness={0.25} /></mesh>
+    <mesh position={[0.25, 0.4, 0]}><cylinderGeometry args={[0.09, 0.09, 0.04, 20]} /><meshStandardMaterial color="#b0b6ba" metalness={1} /></mesh>
+    <Label text={["GPS · NEO-6M"]} pos={[0.25, 0.125, 1.08]} w={1.9} h={0.32} fg="#e8f0ff" size={56} />
+    {["VCC", "RX", "TX", "GND"].map((n, i) => { const z = -0.57 + i * 0.38; const on = hl && i > 0;
+      return <group key={n}><mesh castShadow position={[-0.95, 0.2, z]}><boxGeometry args={[0.2, 0.2, 0.22]} /><meshStandardMaterial color="#0c0c0c" /></mesh>
+        <mesh position={[-0.95, 0.42, z]}><boxGeometry args={[0.05, 0.28, 0.05]} /><meshStandardMaterial color="#e4c04a" metalness={1} roughness={0.2} emissive={on ? acc : "#000"} emissiveIntensity={on ? 2 : 0} toneMapped={false} /></mesh>
+        <Label text={[n]} pos={[-0.55, 0.125, z]} w={0.5} h={0.22} fg={on ? acc : "#cfd8dc"} size={150} /></group>; })}
+  </group>
+);
+const gpsPin = (pos: number[], i: number): [number, number, number] => [pos[0] - 0.95, 0.5, pos[2] - 0.57 + i * 0.38];
+
 const UART_CAM: Record<number, number[]> = {
-  0: [0, 7.5, 9.5, 0, 0, 0], 1: [3.2, 3.6, 4.2, 2.6, 0.6, 0], 2: [0, 6, 6.5, 0, 0.3, 0], 3: [-0.5, 4.2, 5.5, 0, 0.4, 0],
-  4: [0.4, 4.4, 4.6, 0, 0.3, 0.2], 5: [0, 4.5, 6.4, 0, 1, 0], 6: [0, 8, 9, 0, 0, 0],
+  0: [0, 5.2, 7.2, 0, 0, 0], 1: [2.6, 4.2, 4.6, 2.4, 0.6, 0], 2: [0, 6, 6.5, 0, 0.3, 0], 3: [-0.3, 4.6, 5.8, 0, 0.4, 0],
+  4: [0.4, 4.6, 4.8, 0, 0.3, 0.2], 5: [0, 4.8, 6.6, 0, 1, 0], 6: [0, 8, 9, 0, 0, 0],
 };
 const Uart3: React.FC<{ step: number; local: number; f: number; acc: string }> = ({ step, local, f, acc }) => {
   const byte = "01000001";
-  const ex = -2.5, sx = 2.7;
-  const pinsE = [-1.4, -0.4, 0.6, 1.6], pinsS = [-0.9, -0.3, 0.3, 0.9];     // z of 3V3/TX/RX/GND and VCC/TX/RX/GND
-  const eX = ex + 1.65, sX = sx - 1.15;
-  const tx = [[eX, 0.65, pinsE[1]], [0, 1.6, pinsE[1]], [sX, 0.65, pinsS[2]]];   // ESP TX -> sensor RX
-  const rx = [[sX, 0.65, pinsS[1]], [0, 1.3, pinsS[1] + 0.3], [eX, 0.65, pinsE[2]]];   // sensor TX -> ESP RX
-  const gnd = [[eX, 0.65, pinsE[3]], [0, 0.9, 1.4], [sX, 0.65, pinsS[3]]];
+  const E = [-2.0, 0, 0], G = [2.6, 0, 0];
+  const iTX = 8, iRX = 9, iGND = 14;   // pins on the ESP32 right header
   const wires = step >= 4;
+  const up = (p: number[], h: number) => [p[0], p[1] + h, p[2]];
+  const eTX = espPin(E, iTX), eRX = espPin(E, iRX), eG = espPin(E, iGND), gRX = gpsPin(G, 1), gTX = gpsPin(G, 2), gG = gpsPin(G, 3);
+  const mid = (a: number[], b: number[], h: number) => [(a[0] + b[0]) / 2, h, (a[2] + b[2]) / 2];
+  const tx = [eTX, up(eTX, 0.4), mid(eTX, gRX, 1.7), up(gRX, 0.4), gRX];       // ESP TX -> GPS RX
+  const rx = [gTX, up(gTX, 0.4), mid(gTX, eRX, 1.35), up(eRX, 0.4), eRX];       // GPS TX -> ESP RX
+  const gnd = [eG, up(eG, 0.3), mid(eG, gG, 0.9), up(gG, 0.3), gG];
   return <group>
-    <Pcb pos={[ex, 0, 0]} size={[3.6, 4.6]} color="#1d4c8f" name="ESP32" />
-    <ChipM pos={[ex - 0.3, 0.12, 0.1]} size={[1.6, 0.22, 1.6]} label="CPU" pins={7} />
-    <mesh castShadow position={[ex - 0.3, 0.2, -1.5]}><boxGeometry args={[1.8, 0.16, 0.9]} /><meshStandardMaterial color="#c8d0d6" metalness={1} roughness={0.25} /></mesh>
-    {["3V3", "TX", "RX", "GND"].map((n, i) => <Pin key={n} pos={[eX, 0.12, pinsE[i]]} name={n} on={wires && i > 0} acc={acc} side={1} />)}
-    <Pcb pos={[sx, 0, 0]} size={[2.6, 2.8]} color="#1f6b3a" name="SENSOR" />
-    <ChipM pos={[sx + 0.35, 0.12, 0.1]} size={[1.0, 0.2, 0.8]} label="TEMP" pins={4} />
-    {["VCC", "TX", "RX", "GND"].map((n, i) => <Pin key={n} pos={[sX, 0.12, pinsS[i]]} name={n} on={wires && i > 0} acc={acc} side={-1} />)}
-    {step === 1 && byte.split("").map((c, i) => <BitCube key={i} pos={[sx - 1.4 + i * 0.4, 1.7 + Math.sin(f / 12 + i) * 0.04, 0.1]} on={c === "1"} color={acc} op={ease(local, i * 4, i * 4 + 12)} />)}
+    <Esp32 pos={E as any} hl={wires ? [iTX, iRX, iGND] : []} acc={acc} names={{ [iTX]: "TX", [iRX]: "RX", [iGND]: "GND" }} />
+    <Gps pos={G as any} hl={wires} acc={acc} />
+    {step === 1 && byte.split("").map((c, i) => <BitCube key={i} pos={[G[0] - 1.4 + i * 0.4, 1.8 + Math.sin(f / 12 + i) * 0.04, 0]} on={c === "1"} color={acc} op={ease(local, i * 4, i * 4 + 12)} />)}
     {step === 2 && byte.split("").map((c, i) => {
-      const z = -1.4 + i * 0.4; const p = [[eX, 0.7, z], [0, 1.0, z], [sX, 0.7, z]];
+      const a = espPin(E, 4 + i), z = a[2]; const p = [a, [0.3, 1.0, z], [G[0] - 0.95, 0.5, z]];
       const t = ease(local, 15, 75);
-      return <group key={i}><Wire3 pts={p} color={["#e74c3c", "#f39c12", "#f1c40f", "#2ecc71", "#1abc9c", "#3498db", "#9b59b6", "#ecf0f1"][i]} r={0.035} />
-        {c === "1" || true ? <BitCube pos={[curveAt(p, t).x, curveAt(p, t).y + 0.25, z]} on={c === "1"} color={acc} s={0.22} /> : null}</group>;
+      const q = curveAt(p, t);
+      return <group key={i}><Wire3 pts={p} color={["#e74c3c", "#f39c12", "#f1c40f", "#2ecc71", "#1abc9c", "#3498db", "#9b59b6", "#ecf0f1"][i]} r={0.03} />
+        <BitCube pos={[q.x, q.y + 0.25, q.z]} on={c === "1"} color={acc} s={0.2} /></group>;
     })}
     {step === 3 && <group>
-      <Wire3 pts={tx} color={acc} r={0.07} />
-      {byte.split("").map((c, i) => { const t = ((local / 120) - i * 0.12); return t > 0 && t < 1 ? <BitCube key={i} pos={[curveAt(tx, t).x, curveAt(tx, t).y + 0.28, curveAt(tx, t).z]} on={c === "1"} color={acc} s={0.26} /> : null; })}
+      <Wire3 pts={tx} color={acc} r={0.06} />
+      {byte.split("").map((c, i) => { const t = (local / 120) - i * 0.12; if (t <= 0 || t >= 1) return null; const q = curveAt(tx, t);
+        return <BitCube key={i} pos={[q.x, q.y + 0.28, q.z]} on={c === "1"} color={acc} s={0.24} />; })}
     </group>}
     {wires && <group>
-      <Wire3 pts={tx} color="#f1c40f" /><Wire3 pts={rx} color="#2ecc71" /><Wire3 pts={gnd} color="#2b2b2b" r={0.07} />
-      {[0, 1, 2, 3].map((i) => <Orb key={"a" + i} p={curveAt(tx, ((f / 70) + i / 4) % 1)} color="#ffe066" />)}
-      {[0, 1].map((i) => <Orb key={"b" + i} p={curveAt(rx, ((f / 90) + i / 2) % 1)} color="#7dffb0" />)}
+      <Wire3 pts={tx} color="#f1c40f" r={0.055} /><Wire3 pts={rx} color="#2ecc71" r={0.055} /><Wire3 pts={gnd} color="#2b2b2b" r={0.06} />
+      {[0, 1, 2, 3].map((i) => <Orb key={"a" + i} p={curveAt(tx, ((f / 70) + i / 4) % 1)} color="#ffe066" s={0.09} />)}
+      {[0, 1].map((i) => <Orb key={"b" + i} p={curveAt(rx, ((f / 90) + i / 2) % 1)} color="#7dffb0" s={0.09} />)}
     </group>}
     {step >= 5 && ["S", ...byte.split(""), "P"].map((c, i) => {
       const edge = i === 0 || i === 9;
-      return <BitCube key={i} pos={[-2.25 + i * 0.5, 2.4 + Math.sin(f / 15 + i) * 0.03, -0.6]} on={edge || c === "1"} color={edge ? "#f1c40f" : acc} s={0.36} op={ease(local, 8 + i * 4, 16 + i * 4)} />;
+      return <BitCube key={i} pos={[-2.25 + i * 0.5, 2.5 + Math.sin(f / 15 + i) * 0.03, -0.4]} on={edge || c === "1"} color={edge ? "#f1c40f" : acc} s={0.36} op={ease(local, 8 + i * 4, 16 + i * 4)} />;
     })}
   </group>;
 };
