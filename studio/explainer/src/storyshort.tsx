@@ -217,7 +217,7 @@ const Attack: React.FC<{ step: number; f: number; acc: string }> = ({ step, f, a
 const VIS: Record<string, React.FC<{ step: number; f: number; acc: string }>> = { uart: Uart, attack: Attack };
 
 // ---------------------------------------------------------------- frame
-const Card: React.FC<{ c: any; i: number; n: number; acc: string }> = ({ c, i, n, acc }) => {
+export const Card: React.FC<{ c: any; i: number; n: number; acc: string }> = ({ c, i, n, acc }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
   const s = spring({ frame: f, fps, config: { damping: 16 } });
   return <div style={{ position: "absolute", left: 50, right: 50, bottom: 170, transform: `translateY(${(1 - s) * 60}px)`, opacity: s,
