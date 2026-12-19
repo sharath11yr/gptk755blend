@@ -1,0 +1,38 @@
+name: Fetch openly licensed photos (Wikimedia Commons)
+on:
+  workflow_dispatch:
+    inputs:
+      queries: {description: "semicolon-separated searches", default: "ESP32 DevKitC;ESP32 development board;NEO-6M GPS module;u-blox GPS module"}
+permissions: {contents: write}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search and download (CC / public-domain only)
+        env: {Q: "${{ inputs.queries }}"}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, time, urllib.parse, urllib.request
+          UA = {"User-Agent": "GetYrEducation/1.0 (educational YouTube animations)"}
+          out = "studio/explainer/public/photos"; os.makedirs(out, exist_ok=True)
+          cred = {}
+          for q in os.environ["Q"].split(";"):
+              url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "generator": "search", "gsrsearch": q,
+                    "gsrnamespace": 6, "gsrlimit": 8, "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1600,
+                    "iiextmetadatafilter": "LicenseShortName|Artist", "format": "json"})
+              d = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA)))
+              for p in (d.get("query", {}).get("pages", {}) or {}).values():
+                  i = p["imageinfo"][0]; m = i.get("extmetadata", {}); lic = m.get("LicenseShortName", {}).get("value", "")
+                  if not re.search(r"CC|Public domain|PD", lic, re.I) or not re.search(r"\.(jpe?g|png)$", i["url"], re.I): continue
+                  name = re.sub(r"[^A-Za-z0-9_.-]", "_", p["title"].replace("File:", ""))[:80]
+                  src = i.get("thumburl") or i["url"]
+                  urllib.request.urlretrieve(urllib.request.Request(src, headers=UA).full_url, os.path.join(out, name))
+                  cred[name] = {"query": q, "license": lic, "artist": re.sub("<[^>]+>", "", m.get("Artist", {}).get("value", "")), "page": i.get("descriptionurl"), "w": i["width"], "h": i["height"]}
+                  time.sleep(1)
+              time.sleep(2)
+          json.dump(cred, open(os.path.join(out, "credits.json"), "w"), indent=1)
+          print(len(cred), "photos")
+          PY
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studio/explainer/public/photos && git commit -qm "photos: Wikimedia Commons (CC/PD) [skip ci]" && git push -q || echo nothing
