@@ -42,8 +42,8 @@ const Chip: React.FC<{ x: number; y: number; w: number; h: number; label?: strin
 );
 
 // A dev board (ESP32-like): blue PCB, metal-can module, header pins, labelled pins on the right edge.
-const Board: React.FC<{ x: number; y: number; w: number; h: number; name: string; fill?: string; pins: string[]; hl?: string[]; acc: string }> =
-  ({ x, y, w, h, name, fill = "url(#pcb)", pins, hl = [], acc }) => (
+const Board: React.FC<any> =
+  ({ x, y, w, h, name, fill = "url(#pcb)", pins, hl = [], acc, left }: any) => (
   <g filter="url(#shadow)">
     <rect x={x} y={y} width={w} height={h} rx={18} fill={fill} stroke="#5a7ea8" strokeOpacity={0.35} strokeWidth={2} />
     {[0, 1, 2, 3].map((i) => <circle key={i} cx={x + (i % 2 ? w - 20 : 20)} cy={y + (i > 1 ? h - 20 : 20)} r={8} fill="#0a1424" stroke="url(#metal)" strokeWidth={3} />)}
@@ -51,8 +51,9 @@ const Board: React.FC<{ x: number; y: number; w: number; h: number; name: string
     {pins.map((p, i) => {
       const py = y + 90 + i * ((h - 130) / Math.max(1, pins.length - 1));
       const on = hl.includes(p);
-      return <g key={p}><rect x={x + w - 34} y={py - 11} width={22} height={22} rx={3} fill="#111" stroke={on ? acc : "url(#metal)"} strokeWidth={on ? 4 : 3} />
-        <text x={x + w - 44} y={py + 8} fill={on ? acc : "#a9bfd6"} fontSize={22} fontFamily={SANS} fontWeight={700} textAnchor="end">{p}</text></g>;
+      const px = left ? x + 12 : x + w - 34;
+      return <g key={p}><rect x={px} y={py - 11} width={22} height={22} rx={3} fill="#111" stroke={on ? acc : "url(#metal)"} strokeWidth={on ? 4 : 3} />
+        <text x={left ? x + 44 : x + w - 44} y={py + 8} fill={on ? acc : "#a9bfd6"} fontSize={22} fontFamily={SANS} fontWeight={700} textAnchor={left ? "start" : "end"}>{p}</text></g>;
     })}
   </g>
 );
@@ -83,14 +84,14 @@ const Uart: React.FC<{ step: number; f: number; acc: string }> = ({ step, f, acc
     const a = ease(f, 0, 25);
     return <g opacity={a}>
       <Board x={ax} y={by} w={380} h={520} name="ESP32" pins={["3V3", "TX", "RX", "GND"]} acc={acc} />
-      <Board x={bx} y={by + 80} w={370} h={360} name="SENSOR" fill="url(#pcb2)" pins={["VCC", "TX", "RX", "GND"]} acc={acc} />
+      <Board x={bx} y={by + 80} w={370} h={360} name="SENSOR" fill="url(#pcb2)" pins={["VCC", "TX", "RX", "GND"]} acc={acc} left />
       <Chip x={ax + 70} y={by + 150} w={200} h={200} label="CPU" pins={7} />
       <Chip x={bx + 90} y={by + 210} w={150} h={110} label="TEMP" pins={5} />
       {step === 1 && <g>
         <rect x={140} y={1010} width={800} height={130} rx={24} fill="rgba(0,0,0,0.45)" stroke={LINE} strokeWidth={3} />
         {byte.split("").map((c, i) => <text key={i} x={200 + i * 98} y={1095} fill={c === "1" ? acc : "#6d8077"} fontSize={78} fontFamily="monospace" fontWeight={800} textAnchor="middle"
           opacity={ease(f, i * 4, i * 4 + 10)}>{c}</text>)}
-        <text x={540} y={1200} fill={DIM} fontSize={34} fontFamily={SANS} fontWeight={600} textAnchor="middle">65 °F  =  8 bits  =  1 byte</text>
+        <text x={540} y={1200} fill={DIM} fontSize={34} fontFamily={SANS} fontWeight={600} textAnchor="middle">65  =  01000001  =  8 bits  =  1 byte</text>
       </g>}
     </g>;
   }
@@ -116,16 +117,16 @@ const Uart: React.FC<{ step: number; f: number; acc: string }> = ({ step, f, acc
   const txrx = step >= 4;
   return <g>
     <Board x={ax} y={by} w={380} h={520} name="ESP32" pins={["3V3", "TX", "RX", "GND"]} hl={txrx ? ["TX", "RX", "GND"] : []} acc={acc} />
-    <Board x={bx} y={by + 80} w={370} h={360} name="SENSOR" fill="url(#pcb2)" pins={["VCC", "TX", "RX", "GND"]} hl={["TX", "RX", "GND"]} acc={acc} />
+    <Board x={bx} y={by + 80} w={370} h={360} name="SENSOR" fill="url(#pcb2)" pins={["VCC", "TX", "RX", "GND"]} hl={["TX", "RX", "GND"]} acc={acc} left />
     <Chip x={ax + 70} y={by + 150} w={200} h={200} label="CPU" pins={7} />
     {/* cross-over wiring: board pins are on each right edge; sensor pins drawn on its left via wires */}
-    <Wire d={`M ${ax + 380} 562 C 560 562, 560 685, ${bx} 685`} col="#f1c40f" />
-    <Wire d={`M ${ax + 380} 692 C 560 692, 560 575, ${bx} 575`} col="#2ecc71" />
-    <Wire d={`M ${ax + 380} 822 C 560 822, 560 795, ${bx} 795`} col="#222" w={12} />
-    <Flow x1={ax + 390} y1={562} x2={bx - 10} y2={685} f={f} col="#f1c40f" n={5} />
-    <Flow x1={bx - 10} y1={575} x2={ax + 390} y2={692} f={f + 40} col="#2ecc71" n={3} />
-    <text x={548} y={540} fill="#f1c40f" fontSize={28} fontFamily={SANS} fontWeight={800} textAnchor="middle">TX → RX</text>
-    <text x={548} y={735} fill="#2ecc71" fontSize={28} fontFamily={SANS} fontWeight={800} textAnchor="middle">RX ← TX</text>
+    <Wire d={`M ${ax + 368} 550 C 560 550, 560 653, ${bx + 12} 653`} col="#f1c40f" />
+    <Wire d={`M ${ax + 368} 680 C 560 680, 560 577, ${bx + 12} 577`} col="#2ecc71" />
+    <Wire d={`M ${ax + 368} 810 C 560 810, 560 730, ${bx + 12} 730`} col="#3a3a3a" w={12} />
+    <Flow x1={ax + 380} y1={550} x2={bx + 12} y2={653} f={f} col="#f1c40f" n={5} />
+    <Flow x1={bx + 12} y1={577} x2={ax + 380} y2={680} f={f + 40} col="#2ecc71" n={3} />
+    <text x={548} y={510} fill="#f1c40f" fontSize={28} fontFamily={SANS} fontWeight={800} textAnchor="middle">TX → RX</text>
+    <text x={548} y={760} fill="#2ecc71" fontSize={28} fontFamily={SANS} fontWeight={800} textAnchor="middle">RX ← TX</text>
     <text x={548} y={860} fill={DIM} fontSize={26} fontFamily={SANS} fontWeight={700} textAnchor="middle">GND shared</text>
     {step >= 5 && (() => {
       const cells = ["S", ...byte.split(""), "P"]; const a = ease(f, 0, 20);
@@ -167,7 +168,7 @@ const Packet: React.FC<{ x: number; y: number; text: string; bad?: boolean; acc:
 );
 
 const Attack: React.FC<{ step: number; f: number; acc: string }> = ({ step, f, acc }) => {
-  const ay = 360, aX = 40, bX = 790;
+  const ay = 430, aX = 30, bX = 780;
   const path = (t: number) => ({ x: aX + 250 + (bX - aX - 250) * t, y: ay + 235 - Math.sin(Math.PI * t) * 180 });
   const t = interpolate(f, [15, 150], [0, 1], clamp);
   const ok = "Pay ₹500", bad = "Pay ₹50,000";
@@ -180,14 +181,14 @@ const Attack: React.FC<{ step: number; f: number; acc: string }> = ({ step, f, a
   if (step === 1) {   // normal delivery
     const p = path(t);
     return <g>{net}<Phone x={aX} y={ay} name="Alice" col="#7fd1ff" msg={ok} acc={acc} /><Phone x={bX} y={ay} name="Bob" col="#ffd27f" msg={t > 0.98 ? ok : undefined} acc={acc} />
-      <Packet x={p.x} y={p.y} text={ok} acc={acc} /></g>;
+      {t < 0.97 && <Packet x={p.x} y={p.y} text={ok} acc={acc} />}</g>;
   }
   const mid = path(0.5);
-  const eveX = 410, eveY = 980;
+  const eveX = 410, eveY = 1080;
   if (step === 2) {   // passive: Eve copies, Bob still gets the real message
     const p = path(t);
     return <g>{net}<Phone x={aX} y={ay} name="Alice" col="#7fd1ff" msg={ok} acc={acc} /><Phone x={bX} y={ay} name="Bob" col="#ffd27f" msg={t > 0.98 ? ok : undefined} acc={acc} />
-      <Packet x={p.x} y={p.y} text={ok} acc={acc} />
+      {t < 0.97 && <Packet x={p.x} y={p.y} text={ok} acc={acc} />}
       <g filter="url(#shadow)"><rect x={eveX} y={eveY} width={260} height={170} rx={20} fill="url(#phone)" stroke="#4a545a" strokeWidth={4} />
         <text x={eveX + 130} y={eveY + 60} fill="#b39ddb" fontSize={32} fontFamily={SANS} fontWeight={800} textAnchor="middle">Eve (listens)</text>
         {t > 0.5 && <text x={eveX + 130} y={eveY + 120} fill="#b39ddb" fontSize={30} fontFamily={SANS} fontWeight={700} textAnchor="middle">copy: {ok}</text>}</g>
@@ -205,11 +206,11 @@ const Attack: React.FC<{ step: number; f: number; acc: string }> = ({ step, f, a
       <text x={eveX + 130} y={eveY + 55} fill="#ff8a80" fontSize={26} fontFamily={SANS} fontWeight={700} textAnchor="middle">in the middle</text>
       {caught && edit < 1 && step === 3 && <text x={eveX + 130} y={eveY + 105} fill="#ffd27f" fontSize={28} fontFamily={SANS} fontWeight={800} textAnchor="middle">editing…</text>}</g>
     <line x1={mid.x} y1={mid.y + 50} x2={eveX + 130} y2={eveY - 60} stroke="#e74c3c" strokeWidth={5} opacity={caught ? 1 : 0.3} />
-    {step < 6 && <Packet x={p.x} y={p.y} text={defense ? bad : txt} bad={txt === bad || defense} acc={acc} lock={defense} />}
+    {step === 3 && go < 0.97 && <Packet x={p.x} y={p.y} text={txt} bad={txt === bad} acc={acc} />}
     {defense && <g opacity={ease(f, 10, 30)}>
-      <rect x={90} y={1220} width={900} height={120} rx={22} fill="rgba(0,0,0,0.5)" stroke="#f1c40f" strokeWidth={3} />
-      <text x={540} y={1268} fill="#f1c40f" fontSize={32} fontFamily={SANS} fontWeight={800} textAnchor="middle">fingerprint (hash) signed by Alice</text>
-      <text x={540} y={1316} fill={TXT} fontSize={30} fontFamily={SANS} fontWeight={700} textAnchor="middle">message changed → fingerprint doesn't match → rejected</text></g>}
+      <rect x={90} y={1330} width={900} height={120} rx={22} fill="rgba(0,0,0,0.5)" stroke="#f1c40f" strokeWidth={3} />
+      <text x={540} y={1378} fill="#f1c40f" fontSize={32} fontFamily={SANS} fontWeight={800} textAnchor="middle">fingerprint (hash) signed by Alice</text>
+      <text x={540} y={1426} fill={TXT} fontSize={30} fontFamily={SANS} fontWeight={700} textAnchor="middle">message changed → fingerprint doesn't match → rejected</text></g>}
   </g>;
 };
 
@@ -226,7 +227,7 @@ const Card: React.FC<{ c: any; i: number; n: number; acc: string }> = ({ c, i, n
     <div style={{ flex: 1 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
         <div style={{ color: TXT, fontSize: 46, fontWeight: 800, fontFamily: SANS }}>{c.title}</div>
-        <div style={{ color: DIM, fontSize: 28, fontFamily: SANS }}>{i}/{n}</div></div>
+        {!c.noCount && <div style={{ color: DIM, fontSize: 28, fontFamily: SANS }}>{i}/{n}</div>}</div>
       <div style={{ color: DIM, fontSize: 34, fontFamily: SANS, marginTop: 8, lineHeight: 1.3 }}>{c.text}</div>
     </div>
   </div>;
@@ -239,7 +240,7 @@ const BeatView: React.FC<{ ep: any; b: any; idx: number; n: number }> = ({ ep, b
     <svg width={W} height={1920} viewBox={`0 0 ${W} 1920`} style={{ position: "absolute", inset: 0 }}>
       <Defs acc={acc} />
       <ellipse cx={540} cy={1000} rx={520} ry={160} fill="url(#floor)" />
-      <g transform="translate(0,40)">{V && <V step={b.step ?? idx} f={f} acc={acc} />}</g>
+      <g transform="translate(0,170)">{V && <V step={b.step ?? idx} f={f} acc={acc} />}</g>
     </svg>
     {b.hook && <div style={{ position: "absolute", top: 190, left: 60, right: 60, textAlign: "center", color: TXT, fontSize: 64, fontWeight: 900, fontFamily: SANS, lineHeight: 1.15,
       opacity: ease(f, 0, 12), transform: `translateY(${(1 - ease(f, 0, 12)) * 30}px)` }}

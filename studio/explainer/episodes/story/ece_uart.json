@@ -1,10 +1,71 @@
-{"id":"story_ece_uart","brand":"GETYR ECE","tag":"HOW IT WORKS","accent":"#bdf26b","visual":"uart","kokoro_voice":"af_heart","speed":0.95,
-"beats":[
-{"step":0,"hook":"Your ESP32 reads a sensor.<br>How do the numbers *actually travel*?","say":"Your E S P thirty two reads a temperature sensor. But how do the numbers actually travel from one chip to the other?"},
-{"step":1,"card":{"icon":"01","title":"The data","text":"A reading like 65 is stored as 8 bits: one byte."},"say":"First, the data. A reading, say sixty five, is stored inside the sensor as eight bits: zero one zero zero zero zero zero one. One byte."},
-{"step":2,"card":{"icon":"≡","title":"Option 1: parallel","text":"8 wires, every bit at the same time."},"say":"One way to send it: eight wires, one for each bit, all at the same time. Fast. But eight wires between every pair of chips gets bulky and messy."},
-{"step":3,"card":{"icon":"→","title":"Option 2: serial","text":"One wire. The bits go one after another."},"say":"So most devices do this instead. One wire, and the bits travel one after another, in a line. That's serial communication."},
-{"step":4,"card":{"icon":"⇄","title":"UART on a real board","text":"TX goes to RX, RX goes to TX, ground is shared."},"say":"On a real board, the simplest serial link is U A R T. The ESP thirty two's T X pin, transmit, goes to the sensor's R X pin, receive. R X goes to T X. And both share ground, so they agree on what zero volts means."},
-{"step":5,"card":{"icon":"⏱","title":"The frame","text":"Start bit, 8 data bits, stop bit, at an agreed speed."},"say":"Each byte is wrapped in a frame: a start bit says a byte is coming, then the eight data bits, then a stop bit. Both sides agree on the speed in advance, for example nine thousand six hundred bits per second."},
-{"step":5,"card":{"icon":"?","title":"Your turn","text":"9600 baud, 10 bits per frame. Bytes per second?","noCount":true},"say":"Quick question. At nine thousand six hundred baud, with ten bits in every frame, how many bytes per second can the sensor send? Comment your answer!"}
-]}
+{
+ "id": "story_ece_uart",
+ "brand": "GETYR ECE",
+ "tag": "HOW IT WORKS",
+ "accent": "#bdf26b",
+ "visual": "uart",
+ "kokoro_voice": "af_heart",
+ "speed": 1.0,
+ "beats": [
+  {
+   "step": 0,
+   "hook": "Your ESP32 reads a sensor.<br>How do the numbers *actually travel*?",
+   "say": "Your E S P thirty two reads a sensor. But how do the numbers actually travel between the two chips?"
+  },
+  {
+   "step": 1,
+   "card": {
+    "icon": "01",
+    "title": "The data",
+    "text": "A reading like 65 is stored as 8 bits: one byte."
+   },
+   "say": "A reading like sixty five is stored as eight bits: one byte."
+  },
+  {
+   "step": 2,
+   "card": {
+    "icon": "≡",
+    "title": "Option 1: parallel",
+    "text": "8 wires, every bit at the same time."
+   },
+   "say": "One way: eight wires, all bits at once. Fast, but bulky and messy."
+  },
+  {
+   "step": 3,
+   "card": {
+    "icon": "→",
+    "title": "Option 2: serial",
+    "text": "One wire. The bits go one after another."
+   },
+   "say": "So most devices use one wire, and send the bits one after another. That's serial."
+  },
+  {
+   "step": 4,
+   "card": {
+    "icon": "⇄",
+    "title": "UART on a real board",
+    "text": "TX goes to RX, RX goes to TX, ground is shared."
+   },
+   "say": "On a real board, that's U A R T. T X goes to the sensor's R X, R X goes to T X, and both share ground."
+  },
+  {
+   "step": 5,
+   "card": {
+    "icon": "⏱",
+    "title": "The frame",
+    "text": "Start bit, 8 data bits, stop bit, at an agreed speed."
+   },
+   "say": "Each byte gets a start bit, eight data bits, and a stop bit, at an agreed speed like nine thousand six hundred bits per second."
+  },
+  {
+   "step": 5,
+   "card": {
+    "icon": "?",
+    "title": "Your turn",
+    "text": "9600 baud, 10 bits per frame. Bytes per second?",
+    "noCount": true
+   },
+   "say": "Your turn: at nine thousand six hundred baud, with ten bits per frame, how many bytes per second? Comment your answer!"
+  }
+ ]
+}
