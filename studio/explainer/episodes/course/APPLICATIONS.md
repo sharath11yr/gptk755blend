@@ -36,6 +36,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 26 ASCII code | Shift key = one lamp (hook), old writing machine with a bell, paper tape and the Delete code, photo10 before photo2, one smiley makes 160 signs to 70, hidden message in the parachute on Mars |
 | 27 EBCDIC code | file of a bank computer with strange signs (hook), punched card, program that prints 41 letters, name with two dots before a court, 80 columns of a card = 80 letters on a screen, digits F1 F2 F5 F0 of a card payment |
 | 28 Code conversion | kitchen scale that shows 27 for 39 grams (hook), angle of the lens in an eye test (Gray, binary, BCD), QR code with 3 digits in 10 bits, frequency list of a satellite in BCD |
+| 29 Parity | card trick with one flipped card (hook), Belgian election 2003 with 4,096 votes too many, ninth memory chip of the IBM PC, speed word with 32 bits in an airliner, dead disk in a data centre (RAID 5), cut cable, one person in a stadium / on three Earths |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
