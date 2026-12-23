@@ -33,6 +33,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 23 BCD 8421 | phones that showed 2016 in the year 2010 (hook), clock chip DS1307 (45 minutes printed as 69), phone number in a SIM card with swapped digits, display chip with a forbidden code (doubt), clock made of lamps (practice) |
 | 24 Excess-3 | computer of the election night 1952 (hook), Stibitz and the calculation over a telephone line in 1940, engine temperature of a car = byte − 40, cut cable that must not look like a zero |
 | 25 Gray code | robot arm that seems to jump from 7 to 15 (hook), weather vane with a wheel of six rings, 3D scanner with stripes of light, 16 points of a Wi-Fi signal, tower of Hanoi solved by the bit that changes |
+| 26 ASCII code | Shift key = one lamp (hook), old writing machine with a bell, paper tape and the Delete code, photo10 before photo2, one smiley makes 160 signs to 70, hidden message in the parachute on Mars |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
