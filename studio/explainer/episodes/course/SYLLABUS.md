@@ -33,7 +33,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 
 22. Binary Codes: the Big Picture (written)
 23. BCD 8421 (written)
-24. Excess-3 Code
+24. Excess-3 Code (written)
 25. Gray Code
 26. ASCII Code
 27. EBCDIC Code

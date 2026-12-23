@@ -31,6 +31,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 21 Floating point | mass of the sun and of an ant (hook), a GPS car that jumps 80 cm, a game figure that shakes 1,000 km from the start, 16-bit numbers in AI chips, truck of 4096 kg (practice) |
 | 22 Binary codes, the map | braille dots on a lift button (hook), two windows as a message, the five keys of Baudot's telegraph, DNA in groups of three, Bacon's hidden message of 1605, tripled bits (practice) |
 | 23 BCD 8421 | phones that showed 2016 in the year 2010 (hook), clock chip DS1307 (45 minutes printed as 69), phone number in a SIM card with swapped digits, display chip with a forbidden code (doubt), clock made of lamps (practice) |
+| 24 Excess-3 | computer of the election night 1952 (hook), Stibitz and the calculation over a telephone line in 1940, engine temperature of a car = byte − 40, cut cable that must not look like a zero |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
