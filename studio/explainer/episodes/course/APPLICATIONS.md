@@ -30,6 +30,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 20 Signed arithmetic, overflow | rocket of 1996 with one number too big, view counter of a music video, clocks that are full in 2038, a plane that must be switched off after 248 days, too loud sound, coins in an old game (practice) |
 | 21 Floating point | mass of the sun and of an ant (hook), a GPS car that jumps 80 cm, a game figure that shakes 1,000 km from the start, 16-bit numbers in AI chips, truck of 4096 kg (practice) |
 | 22 Binary codes, the map | braille dots on a lift button (hook), two windows as a message, the five keys of Baudot's telegraph, DNA in groups of three, Bacon's hidden message of 1605, tripled bits (practice) |
+| 23 BCD 8421 | phones that showed 2016 in the year 2010 (hook), clock chip DS1307 (45 minutes printed as 69), phone number in a SIM card with swapped digits, display chip with a forbidden code (doubt), clock made of lamps (practice) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
