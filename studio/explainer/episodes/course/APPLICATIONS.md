@@ -20,12 +20,13 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 10 Logic levels, pulses | servo of a robot arm, ultrasonic parking sensor, 5 V sensor on a 3.3 V board, reset button of an ESP32 |
 | 11 Components, operations | lift (hook and all parts), one shop bill with a bar code, bank card with a computer under the gold square, washing machine after a power cut, microwave oven (practice) |
 | 12 Advantages, limits | repair of Voyager 1 from Earth, copies of a video tape, wheels that turn backwards in a film, stripes in the sky of a photo, iron with a two-metal strip, X-ray picture and lamp (practice) |
+| 13 Binary addition, subtraction | last level of an old arcade game (255 + 1 = 0), three sounds in one speaker, camera that finds a person by subtracting two pictures, step counter with 8 bits (practice) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
 |---|---|
-| binary addition, subtraction | step counter, scoreboard, game score that jumps to a negative number |
-| complements, signed numbers | view counter that ran out of bits, temperature below zero in a freezer |
+| multiplication, division, octal and hex arithmetic | zoom of a photo, brightness of a screen, area of a game map, memory address + 0x10 |
+| complements, signed numbers | game score that jumps to a negative number, view counter that ran out of bits, temperature below zero in a freezer |
 | codes: BCD, Gray, ASCII, parity, Hamming | petrol pump display, volume wheel that never misreads, emoji in a message, barcode check digit, QR code with a torn corner, memory in a satellite |
 | gates | two-hand safety switch of a press, seat belt warning, stairs light with two switches (XOR), hidden message with XOR, fire alarm |
 | Boolean algebra, K-map | fewer chips in a cheap toy, a simple door lock |
