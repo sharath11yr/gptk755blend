@@ -42,13 +42,13 @@ L.scene("remote", "Real example 2: the TV remote", dict(type="remote", acc="dec"
 L.scene("never", "Real example 3: why 0.1 + 0.2 is strange", dict(type="frac", base=2, rows=[["0.1", "0.2", "0"], ["0.2", "0.4", "0"], ["0.4", "0.8", "0"], ["0.8", "1.6", "1"], ["0.6", "1.2", "1"], ["0.2", "0.4", "0"]], steps=["0.1", "0.2", "0.3", "0.4", "0.5", "0.6"], read="1.1", answer="0.00011...", result="1.2", asize=0.72, acc="red"),
   "The third example is a famous one, and every programmer meets it. Try zero point one. A very simple number for you. |Zero point two. |Zero point four. |Zero point eight. |One point six. |One point two. And now |zero point two again. We were already here. It will go round and round, forever.",
   ("So in binary, |zero point one never ends. |The computer has to cut it somewhere, so it stores a value that is very, very close, but not exact. This is why, if you add zero point one and zero point two in Python, you get zero point three, followed by many zeros, and a four. It is not a bug. It is binary.", "0.1 + 0.2 = 0.30000000000000004"))
-L.scene("ask", "Questions you feel shy to ask", dict(type="ask", acc="dec", items=[
-    dict(q="Do I stop at one, or at zero?", a="at zero", color="bin", lines=["1 ÷ 2 = 0, left over 1", "forget it, and you lose the first bit"], at=["0.2", "0.3"]),
-    dict(q="My register has 8 bits, my answer has 4?", a="add zeros in front", color="bin", asize=0.8, lines=["1101 → 00001101", "the value is still 13"]),
-    dict(q="Which method is better in an exam?", a="division", color="dec", lines=["coins are faster for checking", "both give the same answer"], at=["2.2", "2.3"])]),
-  "Now the shy questions. |Do I stop when I get one, or when I get zero? Always |at zero. One divided by two is zero, and one is left over. |If you forget this last step, you lose the biggest bit, and the full answer is wrong. This is the most common mistake.",
-  "|My register has eight bits, but my answer has only four. What do I do? |Add zeros in front, until it is full. The value does not change.",
-  "|Which method should I use in an exam? |Division, because the steps give you marks. |And use the coins to check the answer.")
+L.scene("doubts", "Clearing common doubts", dict(type="doubt", acc="dec", items=[
+    dict(h="Where exactly to stop", a="at zero", lines=["1 ÷ 2 = 0, left over 1", "forget it, and you lose the first bit"], at=["0.2", "0.3"]),
+    dict(h="Four bits in an 8-bit register", a="add zeros in front", asize=0.8, lines=["1101 → 00001101", "the value is still 13"]),
+    dict(h="Division or coins?", a="division in exams", color="dec", asize=0.8, lines=["the steps give you marks", "coins: a fast way to check"], at=["2.2", "2.3"])]),
+  "Now let me clear the doubts that come up most often. |First, when to stop. Always |at zero, not at one. One divided by two is zero, and one is left over. |If you forget this last step, you lose the biggest bit, and the full answer is wrong. This is the most common mistake.",
+  "|Second. A register may have eight bits, while your answer has only four. |Then add zeros in front, until it is full. The value does not change.",
+  "|And third, which of the two methods to use. In an exam, |write the division, because the steps give you marks. |Then use the coins to check your answer.")
 L.scene("home", "Your turn", dict(type="home", items=[dict(t="25", color="dec", to="bin", label="binary", at="0.1"), dict(t="100", color="dec", to="bin", label="binary", at="0.2"), dict(t="0.375", color="dec", to="bin", label="binary", at="0.3")]),
   "Your turn. |Twenty five. |One hundred. And |zero point three seven five. Convert all three into binary, and write them in the comments. And please check each one before you post it.")
 L.scene("end", "", dict(type="end"), ("In the next lesson, we go from binary to octal, and from octal to binary, without any division at all. This is Get Your Roots. See you there.", "Next: Binary and Octal"))

@@ -1,7 +1,7 @@
 """Digital Electronics 01 - Number systems. Writes de01_number_systems.json.  "|" = animation cue on the next word."""
 import json, pathlib
 E, CH = [], {"title": "", "hook": "", "quantity": "What is a number system?", "decimal": "Decimal: base 10", "place": "Place value", "switch": "Why computers use binary",
-  "binary": "Binary: base 2", "octal": "Octal: base 8", "hex": "Hexadecimal: base 16", "device": "Real example 1: a temperature sensor", "colour": "Real example 2: every colour on your screen", "faq": "Questions you feel shy to ask", "recap": "Recap"}
+  "binary": "Binary: base 2", "octal": "Octal: base 8", "hex": "Hexadecimal: base 16", "device": "Real example 1: a temperature sensor", "colour": "Real example 2: every colour on your screen", "faq": "Clearing common doubts", "recap": "Recap"}
 def B(scene, say, cap=""): E.append(dict(scene=scene, say=" ".join(say.split()), cap=cap))
 B("hook", "Look at this little display. |It says twenty five degrees. But here is something strange. |Open the chip that sent this number, and you will not find a two anywhere. You will not find a five either.")
 B("hook", "What you will find |is this. One, zero, zero, one, one, zero, one, one, zero. Only ones and zeros.")
@@ -47,7 +47,7 @@ B("hex", "Now take this byte. |One one zero one. That is |eight, plus four, plus
 B("hex", "Eight bits became two symbols. So |thirty two bits become only eight symbols. This is why memory addresses, colour codes, and chip registers are written in hex. And the |zero x in front? It has no value. It only says, what follows is hex.", "32 bits → 8 hex digits")
 B("device", "Now let us see all of this in a real circuit. This is an |L M thirty five temperature sensor, connected to an E S P thirty two. The room is at |twenty five degrees.")
 B("device", "This sensor gives ten millivolts for every degree. So twenty five degrees becomes |zero point two five volts. This is still analog. The processor cannot store a voltage like this.", "LM35: 10 mV per °C → 0.25 V")
-B("device", "So the signal goes into the |A D C, the analog to digital converter. Take an ideal twelve bit A D C, with a three point three volt reference. Zero point two five, divided by three point three, multiplied by four thousand and ninety five. The answer is |three hundred and ten.", "0.25 ÷ 3.3 × 4095 = 310")
+B("device", "So the signal goes into the |ADC, the analog to digital converter. Take an ideal twelve bit ADC, with a three point three volt reference. Zero point two five, divided by three point three, multiplied by four thousand and ninety five. The answer is |three hundred and ten.", "0.25 ÷ 3.3 × 4095 = 310")
 B("device", "Inside the chip, that number is |one, zero, zero, one, one, zero, one, one, zero. Real voltages, sitting on real transistors. This is the only form that the hardware knows.", "Binary: the only form the hardware knows")
 B("device", "When the engineer opens the debugger, the same bits are shown as |one three six, in hex. In octal, it would be |four six six. Easy to read, and easy to check.")
 B("device", "And at the end, the program |does the maths, and sends the answer to the display in |decimal. Because you are a human, and you like ten symbols.")
@@ -55,11 +55,11 @@ B("device", "So remember this. |Binary is for the machine. |Octal and hex are fo
 B("colour", "Here is a second real example, and you are looking at it right now. Your screen. Every single dot on it is made of three small lights. |Red, |green, and |blue.")
 B("colour", "The brightness of each light is stored in one byte. So it can go from zero, fully off, to two hundred and fifty five, fully on. Now let us mix them. |Red is full, two hundred and fifty five. |Green is about half, one hundred and twenty eight. |Blue is off, zero. And what your eye sees is |orange.", "One light = one byte = 0 to 255")
 B("colour", "Now, how does a designer write this orange? In binary, it is twenty four bits. Nobody wants to read that. So they write it in hex, two symbols for each light. |F F, for two hundred and fifty five. |Eight zero, for one hundred and twenty eight. And |zero zero. This is the colour code that you see in every design app. And now, you can read it.")
-B("faq", "Now, the silly questions. The ones you feel shy to ask. First. |Does the computer convert binary into hex inside? |No. Hex is only how we show it on the screen. The bits stay the same.")
-B("faq", "Second. |Is hex more accurate than binary? |No. It is the same number, just with fewer symbols.")
-B("faq", "Third. |Is one zero always ten? |Only in decimal. In binary, it is |two. In octal, it is |eight. In hex, it is |sixteen. This is why we write the small base number below it.")
-B("faq", "Fourth. |Can I write one two nine in octal? |No. Nine does not exist there. The biggest digit is always one less than the base.")
-B("faq", "Fifth. |Why not base three? |It was tried. In nineteen fifty eight, a computer in Moscow called Setun used three levels. It worked. But switches with two levels were easier to build, so binary won.")
+B("faq", "Before we finish, let me clear a few doubts that students usually get in this topic. First. |The computer never converts binary into hex inside. There are only bits. |Hex is just how we show them on the screen.")
+B("faq", "Second. |Hex is not more accurate than binary. |It is the same number, only written with fewer symbols.")
+B("faq", "Third. |One zero does not always mean ten. |Only in decimal. In binary, it is |two. In octal, it is |eight. In hex, it is |sixteen. This is why we write the small base number below it.")
+B("faq", "Fourth. |One two nine cannot be an octal number. |Nine does not exist there. The biggest digit is always one less than the base.")
+B("faq", "And fifth. |Why do we use two levels, and not three? |Three was tried. In nineteen fifty eight, a computer in Moscow called Setun used three levels. It worked. But switches with two levels were easier to build, so binary won.")
 B("recap", "Let us put everything together. |Decimal, base ten. |Binary, base two. |Octal, base eight. Three bits for each symbol. |Hexadecimal, base sixteen. Four bits for each symbol. The same quantity, written in four ways.")
 B("recap", "And now, it is your turn. |One zero one one zero one. Tell me its value in octal, in hex, and in decimal. Pause here, and try. Then write your answer in the comments.", "Write it in octal, hex and decimal")
 B("recap", "In the next video, we will convert any number into any other system, step by step. And also, numbers with a point. This is Get Your Roots. See you there.", "Next: every conversion, step by step")

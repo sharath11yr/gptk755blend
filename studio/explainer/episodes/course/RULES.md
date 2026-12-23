@@ -1,7 +1,8 @@
 # How every lesson is made
 
 1. One topic, one video. The topic list comes from both websites; nothing is left out.
-2. Order: hook, topic step by step, worked examples, 2 to 3 real-world examples of how the thing really works, the questions students feel shy to ask, practice.
+2. Order: hook, topic step by step, worked examples, 2 to 3 real-world examples of how the thing really works, clearing the doubts students usually get, practice.
+   - The doubts part is taught like a professional teacher explains it. No "shy" or "silly" questions, no question numbers, no student voice.
 3. **Nothing to memorize.** Every method must be easy enough that a student can rebuild it from one small idea.
    - If the usual textbook method is long, or needs a table or big numbers, teach the easier method, on the same example, so the student sees the same answer.
    - Always say why it works, in one or two sentences.

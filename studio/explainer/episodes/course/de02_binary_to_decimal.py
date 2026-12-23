@@ -43,15 +43,15 @@ L.scene("ip", "Real example 3: your WiFi router", dict(type="ip", acc="dec", oct
   "The third example is inside your phone. Open the WiFi details, and you will find the address of your router. In many homes it is |one nine two, dot, one six eight, dot, one, dot, one. But the router does not store any dots. It stores |thirty two bits, in four groups of eight. The dots are only there to help you.",
   "Let us read them, with today's method. The first group is |one, one, and then six zeros. One hundred and twenty eight, plus sixty four. That is |one hundred and ninety two. The second group is |one zero one zero, one zero zero zero. One hundred and twenty eight, plus thirty two, plus eight. That is |one hundred and sixty eight. And the last two groups are |simply one, and one.",
   ("And this explains something. No part of this kind of address can ever be more than two hundred and fifty five. Because eight bits cannot hold anything bigger. So if somebody gives you an address with three hundred inside it, you know immediately that it is wrong.", "8 bits: never more than 255"))
-L.scene("ask", "Questions you feel shy to ask", dict(type="ask", acc="dec", items=[
-    dict(q="Do zeros in front change the number?", a="NO", lines=["0011 = 11 = 3", "but zeros at the end do: 110 = 6"], at=["0.2", "0.3"]),
-    dict(q="Is 1021 a binary number?", a="NO", lines=["binary has only 0 and 1"]),
-    dict(q="How do I know if it is odd or even?", a="last bit", color="bin", lines=["ends with 1: odd", "ends with 0: even"]),
-    dict(q="Is there a quick way for all ones?", a="YES", color="bin", lines=["1111 = 16 − 1 = 15", "11111111 = 256 − 1 = 255"], at=["3.3", "3.4"])]),
-  "Now the questions you feel shy to ask. |Do zeros in front change the number? |No. Zero zero one one is still three. But be careful. |A zero at the end does change it. One one zero is six.",
-  "|Is one zero two one a binary number? |No. If you see a two, or any other digit, it is not binary. This is a favourite trick question in exams.",
-  "|How do I know quickly, if a binary number is odd or even? Just look at |the last bit. Every other weight is an even number. Only the last weight is one. So if it ends with one, it is odd.",
-  "|And is there a quick way, when all the bits are one? |Yes. Take the next weight, and subtract one. |Four ones. The next weight is sixteen. So fifteen. |Eight ones. Two hundred and fifty six, minus one. Two hundred and fifty five.")
+L.scene("doubts", "Clearing common doubts", dict(type="doubt", acc="dec", items=[
+    dict(h="Zeros at the front, zeros at the end", a="0011 = 11", lines=["both are 3", "but 110 is 6"], at=["0.2", "0.3"]),
+    dict(h="Is it a binary number?", a="only 0 and 1", color="dec", lines=["1021 is not binary"]),
+    dict(h="Odd or even, at a glance", a="last bit", lines=["ends with 1: odd", "ends with 0: even"]),
+    dict(h="When all the bits are 1", a="next weight − 1", lines=["1111 = 16 − 1 = 15", "11111111 = 256 − 1 = 255"], at=["3.3", "3.4"])]),
+  "Now let me clear a few doubts that students usually get in this topic. |First, zeros. |A zero at the front changes nothing. Zero zero one one is still three. |But a zero at the end does change it. One one zero is six.",
+  "|Next, how to recognise a binary number. |Only zero and one are allowed. So one zero two one is not binary, because it has a two. This is a favourite trick in exams.",
+  "|You can also see at a glance if a number is odd or even. Just look at |the last bit. Every other weight is an even number. Only the last weight is one. So if it ends with one, it is odd.",
+  "|And when all the bits are one, you do not have to add anything. |Take the next weight, and subtract one. |Four ones. The next weight is sixteen. So fifteen. |Eight ones. Two hundred and fifty six, minus one. Two hundred and fifty five.")
 L.scene("recap", "Recap", dict(type="cards", items=[dict(big="1 2 4", color="soft", at="0.1", size=0.9, lines=["write weights", "from the right"]), dict(big="1", color="bin", at="0.2", size=1.3, lines=["take the weight", "0 = leave it"]), dict(big="+", color="dec", at="0.3", size=1.3, lines=["add them", "that is your answer"]), dict(big="0.5", color="hex", at="0.4", size=1.0, lines=["after the point:", "0.5, 0.25, 0.125"])]),
   "So, three steps. |Write the weights from the right, doubling each time. |Take the weights where you see a one. |And add. After the point, |the weights become half, and half again.")
 L.scene("home", "Your turn", dict(type="home", items=[dict(t="10011", color="bin", to="dec", label="decimal", at="0.1"), dict(t="1110001", color="bin", to="dec", label="decimal", at="0.2"), dict(t="11.01", color="bin", to="dec", label="decimal", at="0.3")]),

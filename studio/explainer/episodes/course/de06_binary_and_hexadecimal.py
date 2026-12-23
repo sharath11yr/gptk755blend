@@ -38,13 +38,13 @@ L.scene("file", "Real example 3: how a computer knows a photo", dict(type="code"
   "The third example. Take a photo, and change its name from dot P N G to dot T X T. Many programs still know that it is a photo. How? Let us open the file, and look at |the first eight bytes. Engineers always look at files in hex.",
   "Take the second byte. |Five zero. Zero one zero one, zero zero zero zero. That is |sixty four plus sixteen. Eighty. In the character table, eighty is |the letter P. Four E is |the letter N. Four seven is |the letter G. So the file itself says, I am a P N G.",
   ("Every type has its own first bytes. Photos of type J PEG begin with F F, D eight. A program reads these bytes and compares them, so it does not have to trust the name. And people who search for deleted photos on a memory card do exactly the same. They search for these bytes.", "JPEG files start with FF D8"))
-L.scene("ask", "Questions you feel shy to ask", dict(type="ask", acc="dec", items=[
-    dict(q="Why letters? Why not just write 10?", a="nobody could read it", color="red", asize=0.8, lines=["110 → is it 1, 10 ?  or 11, 0 ?", "one place must hold one symbol"], at=["0.3", "0.4"]),
-    dict(q="0x2F, 2Fh, #2F. Are they different?", a="all the same", color="bin", asize=0.9, lines=["only a sign that says: this is hex", "small or capital letters, no difference"], at=["1.3", "1.4"]),
-    dict(q="Does the computer store letters inside?", a="no, only bits", color="bin", asize=0.9, lines=["hex is only for our eyes"])]),
-  "The shy questions. |Why do we need letters? Why not just write ten? |Because nobody could read it. |If you see one, one, zero, is it one and ten? Or eleven and zero? |One place must hold only one symbol.",
-  "|Sometimes there is zero x in front, sometimes an h at the end, sometimes a hash sign. |It is all the same. |It only tells you that this is hex. |And capital or small letters make no difference.",
-  "|Does the computer store the letters inside? |No. Inside there are only bits. |Hex is made for our eyes.")
+L.scene("doubts", "Clearing common doubts", dict(type="doubt", acc="dec", items=[
+    dict(h="Why hex needs letters", a="one place, one symbol", color="hex", asize=0.8, lines=["110 → is it 1, 10 ?", "110 → or 11, 0 ?"], at=["0.3", "0.4"]),
+    dict(h="0x2F, 2Fh, and #2F", a="all the same", asize=0.9, lines=["only a sign that says: this is hex", "small or capital letters, no difference"], at=["1.3", "1.4"]),
+    dict(h="What the computer really stores", a="only bits", asize=0.9, lines=["hex is only for our eyes"], at=["2.3"])]),
+  "Now let me clear the common doubts. |First, why we do not simply write ten. |One place must hold only one symbol. |If you see one, one, zero, it could be one and ten. |Or it could be eleven and zero. Nobody could read it.",
+  "|Second, the different styles. Sometimes there is zero x in front, sometimes an h at the end, sometimes a hash sign. |It is all the same. |It only tells you that this is hex. |And capital or small letters make no difference.",
+  "|And third. The computer does not store any letters for a hex number. |Inside there are only bits. |Hex is made for our eyes.")
 L.scene("home", "Your turn", dict(type="home", items=[dict(t="111010101", color="bin", to="hex", label="hex", at="0.1"), dict(t="C4", color="hex", to="bin", label="binary", at="0.2"), dict(t="1011.01", color="bin", to="hex", label="hex", at="0.3")]),
   "Your turn. |One one one zero one, zero one zero one, into hex. |C four, into binary. And |one zero one one, point, zero one, into hex. Do not forget to fill the short groups. Write your answers in the comments.")
 L.scene("end", "", dict(type="end"), ("In the next lesson, hexadecimal to decimal, and decimal to hexadecimal. This is Get Your Roots. See you there.", "Next: Hexadecimal and Decimal"))
