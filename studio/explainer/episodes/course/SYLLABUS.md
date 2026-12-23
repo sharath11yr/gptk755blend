@@ -26,7 +26,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 17. 1's and 2's Complement (written)
 18. 9's, 10's and (r-1)'s, r's Complement (written)
 19. Signed Numbers (written)
-20. Signed Arithmetic and Overflow
+20. Signed Arithmetic and Overflow (written)
 21. Floating Point (IEEE 754)
 
 ## Codes

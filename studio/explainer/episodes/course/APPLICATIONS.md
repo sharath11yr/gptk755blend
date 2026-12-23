@@ -27,12 +27,12 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 17 Complements | a clock that only goes forward, one switch for plus and minus in a processor, X-ray with inverted picture, noise-cancelling headphones, who chooses the check number of a program file |
 | 18 9's, 10's, r's complement | office calculator of 1887 with two digits on every key, change in a shop, last digit of a bar code |
 | 19 Signed numbers | a mouse that moves to the left, a phone game that feels the tilt, dates before 1970 are negative seconds |
+| 20 Signed arithmetic, overflow | rocket of 1996 with one number too big, view counter of a music video, clocks that are full in 2038, a plane that must be switched off after 248 days, too loud sound, coins in an old game (practice) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
 |---|---|
 | multiplication, division, octal and hex arithmetic | zoom of a photo, brightness of a screen, area of a game map, memory address + 0x10 |
-| complements, signed numbers | game score that jumps to a negative number, view counter that ran out of bits, temperature below zero in a freezer |
 | codes: BCD, Gray, ASCII, parity, Hamming | petrol pump display, volume wheel that never misreads, emoji in a message, QR code with a torn corner, memory in a satellite |
 | gates | two-hand safety switch of a press, seat belt warning, stairs light with two switches (XOR), hidden message with XOR, fire alarm |
 | Boolean algebra, K-map | fewer chips in a cheap toy, a simple door lock |
