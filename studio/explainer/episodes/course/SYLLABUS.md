@@ -44,7 +44,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 
 ## Logic gates
 
-32. Logic Gates: the Big Picture
+32. Logic Gates: the Big Picture (written)
 33. AND Gate
 34. OR Gate
 35. NOT Gate

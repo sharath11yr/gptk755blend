@@ -1,9 +1,11 @@
 """Exact sounds for words that the voice would read wrong. Only the spoken text changes, not the text in the lesson file."""
 import re
-SOUND = {"Cassini": "kəsˈini", "EBCDIC": "ˈɛbsɪdɪk", "Emile": "ɛmˈil", "Baudot": "boʊdˈoʊ", "Ramanujan": "ɹɑmˈɑnʊʤən", "Yuki": "jˈuki"}
+SOUND = {"Cassini": "kəsˈini", "EBCDIC": "ˈɛbsɪdɪk", "Emile": "ɛmˈil", "Baudot": "boʊdˈoʊ", "Ramanujan": "ɹɑmˈɑnʊʤən", "Yuki": "jˈuki", "Konrad": "kˈɑnɹæd", "Zuse": "zˈuzə"}
 DIGIT_A = re.compile(r"\bA(?= (?:zero|one|two|three|four|five|six|seven|eight|nine|is ten|times|[A-F]\b))|(?<=\bbig )A(?=[, ])|(?<=\bsmall )A(?=[, ])|(?<=\bletter )A(?=[, ])|(?<=\band )A(?=,)|(?<=\bA )A\b|(?<=\bN )A(?= N\b)")
+GATE_A = re.compile(r"(?<![.!?] )(?<!^)\bA\b|\bA(?= (?:is|and|or|yes|no|bar|dot|plus|times|goes|comes|falls|AND|OR|B)\b|,)")
 def say_text(t, letter_a=False):
-    """letter_a: a lesson with hexadecimal numbers, where A before a digit is the letter and not the article"""
-    if letter_a: t = DIGIT_A.sub("[A](/ˈA/)", t)
+    """letter_a: a lesson with hexadecimal numbers, where A before a digit is the letter and not the article. "gate": A is an input, only a capital A at the start of a sentence can be the article"""
+    if letter_a == "gate": t = GATE_A.sub("[A](/ˈA/)", t)
+    elif letter_a: t = DIGIT_A.sub("[A](/ˈA/)", t)
     for w, s in SOUND.items(): t = re.sub(rf"\b{w}\b", f"[{w}](/{s}/)", t)
     return t

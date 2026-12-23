@@ -39,6 +39,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 29 Parity | card trick with one flipped card (hook), Belgian election 2003 with 4,096 votes too many, ninth memory chip of the IBM PC, speed word with 32 bits in an airliner, dead disk in a data centre (RAID 5), cut cable, one person in a stadium / on three Earths |
 | 30 Hamming code | the lost weekend of Richard Hamming in 1947 (hook), memory of Cassini at Saturn (32 + 7 bits, 25 to 50 repairs an hour), DDR5 chip that repairs itself (128 + 8 bits), game with seven cards and one lie |
 | 31 Block coding | a silent line (hook), alphabet of the pilots (Bravo, Delta), network cable that says 'free' all the time, 14 bits on a CD for 8 bits, Mariner 9 at Mars (32 bits for 6, repairs 7), speed of USB (doubt) |
+| 32 Logic gates | heavy bag on a car seat (hook), metal sheets of the Z1 in a living room in Berlin 1938, adding machine out of 10,000 dominoes, gate with living crabs, light gets 3 m far while a gate switches |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
