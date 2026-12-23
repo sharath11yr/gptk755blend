@@ -16,6 +16,9 @@
   "moon": "Real example 1: the alarm near the Moon",
   "esc": "Real example 2: coloured text",
   "chmod": "Real example 3: a famous Python mistake",
+  "d1": "Common doubt: which number do I divide by?",
+  "d2": "Common doubt: can 8 be left over?",
+  "d3": "Common doubt: how can 144 and 100 be the same?",
   "home": "Your turn",
   "end": ""
  },
@@ -489,6 +492,64 @@
     ]
    }
   },
+  "d1": {
+   "acc": "dec",
+   "type": "packby",
+   "n": 29,
+   "show": "0",
+   "packs": [
+    {
+     "size": 8,
+     "at": "0.1",
+     "label": "octal: divide by 8",
+     "color": "oct"
+    },
+    {
+     "size": 2,
+     "at": "1.1",
+     "label": "binary: divide by 2",
+     "color": "bin"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "packby",
+   "n": 24,
+   "show": "0",
+   "packs": [
+    {
+     "size": 8,
+     "at": "0.1",
+     "keep": 2,
+     "label": "8 left over?",
+     "color": "oct"
+    },
+    {
+     "size": 8,
+     "at": "1.1",
+     "label": "3 full columns, nothing left",
+     "color": "oct"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "balance",
+   "left": {
+    "t": "144",
+    "sys": "octal",
+    "color": "oct"
+   },
+   "right": {
+    "t": "100",
+    "sys": "decimal",
+    "color": "dec"
+   },
+   "leftAt": "0.1",
+   "rightAt": "0.2",
+   "level": "1.1"
+  },
   "home": {
    "type": "home",
    "items": [
@@ -522,7 +583,10 @@
  "early": [
   "ex2",
   "eights",
-  "chmod"
+  "chmod",
+  "d1",
+  "d2",
+  "d3"
  ],
  "kokoro_voice": "af_heart",
  "speed": 0.95,
@@ -559,7 +623,7 @@
   },
   {
    "scene": "chain",
-   "say": "The same number. |One, five, seven. Start from the left. |Write one. |Times eight, that is eight. Plus five, |thirteen. |Times eight, one hundred and four. Plus seven, |one hundred and eleven. The same answer.",
+   "say": "The same number. |One, five, seven. Look at the direction. With the weights, we started from the right. Now we start from the left, and move to the right. |Write one. |Times eight, that is eight. Plus five, |thirteen. |Times eight, one hundred and four. Plus seven, |one hundred and eleven. The same answer.",
    "cap": "× 8, + next digit"
   },
   {
@@ -670,6 +734,36 @@
   {
    "scene": "chmod",
    "say": "The correct way is |zero, letter o, seven five five. It tells Python, this is octal. And its decimal value is |four hundred and ninety three. Now |everything is right. The same three digits, in two number systems, are two different numbers.",
+   "cap": ""
+  },
+  {
+   "scene": "d1",
+   "say": "Now let me clear a few doubts. Many students mix this up. Do I divide by eight, or by two, or by ten? Think about packing. You want octal, so you |pack in eights. That means, divide by eight.",
+   "cap": ""
+  },
+  {
+   "scene": "d1",
+   "say": "If you want binary, you |pack in twos. Divide by two. So it is always the base that you want to reach, never the one you come from.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "The second doubt. You divide by eight, and |eight are left over. Can that be right? Look at them.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "They are |exactly one more full column. So nothing is left. In octal, only zero to seven can be left over. If you ever see an eight or a nine there, go back, and check your division.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "And the last one. |One four four in octal. And |one hundred in decimal. One looks much bigger than the other.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "But |they are equal. One sixty four, four eights, and four ones. One hundred. In octal, every place is worth less, so the same quantity needs a bigger looking number. That is why we always write the base with the number.",
    "cap": ""
   },
   {

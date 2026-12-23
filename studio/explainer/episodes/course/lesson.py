@@ -9,13 +9,17 @@ class Lesson:
         refs = [r for r in _refs(set)]; n = [b["say"].count("|") for b in s.ep["beats"] if b["scene"] == name]
         for r in refs:  # every cue used by the 3D set must exist in the script
             b, c = (r.split(".") + ["0"])[:2]; assert int(b) < len(n) and int(c) <= n[int(b)], f"{name}: no cue {r} (beats have {n})"
+    def doubts(s, *items):
+        """Common doubts, each one shown with its own picture: (heading, set, beat, beat ...). The first object is on stage at once."""
+        s.d = [f"d{i + 1}" for i in range(len(items))]
+        for n, (h, st, *beats) in zip(s.d, items): s.scene(n, f"Common doubt: {h}", {"acc": "dec", **st}, *beats)
     def opening(s, early=(), pre={}):
         """No empty stage. early: the first cue of the scene happens at once. pre: an opening picture until the first cue (its times: "+seconds")."""
         for n in [*early, *pre]: assert n in s.ep["sets"], f"no scene {n}"
-        s.ep["early"] = list(early)
+        s.ep["early"] = [*early, *getattr(s, "d", [])]
         for n, k in pre.items(): s.ep["sets"][n]["pre"] = k
     def save(s): s.p.write_text(json.dumps(s.ep, indent=1, ensure_ascii=False)); print(s.ep["id"], len(s.ep["beats"]), "beats", sum(len(b["say"].split()) for b in s.ep["beats"]), "words")
-TIMES = {"at", "show", "weights_at", "powers", "sumAt", "totalAt", "read", "result", "set", "add", "on", "textAt", "until", "coins", "lcdOut", "out", "lsb", "mix", "bits_at", "change", "off", "avg", "press", "short", "long", "blink", "split", "pad", "resultAt", "drop", "namesAt", "wordsAt", "digitsAt", "focus", "dial", "reply", "tagAt", "alarm", "alarmAt", "first", "bytes", "tap", "field", "card", "hex", "noteAt", "pinsAt", "warm", "tempAt", "needle", "hot", "move", "three", "four", "divide", "weightsAt", "lineAt", "fill", "count", "second", "leftAt", "rightAt", "vAt", "level", "ramp", "stairs", "roll", "stop", "push", "names", "nameA", "nameD", "knob", "open", "full", "real", "snap", "snap2", "lost", "more", "noise", "clean", "mid", "dig", "mag", "per", "freq", "fifty", "one", "ms", "comb", "comb2", "seq", "person", "dshow"}
+TIMES = {"at", "show", "weights_at", "powers", "sumAt", "totalAt", "read", "result", "set", "add", "on", "textAt", "until", "coins", "lcdOut", "out", "lsb", "mix", "bits_at", "change", "off", "avg", "press", "short", "long", "blink", "split", "pad", "resultAt", "drop", "namesAt", "wordsAt", "digitsAt", "focus", "dial", "reply", "tagAt", "alarm", "alarmAt", "first", "bytes", "tap", "field", "card", "hex", "noteAt", "pinsAt", "warm", "tempAt", "needle", "hot", "move", "three", "four", "divide", "weightsAt", "lineAt", "fill", "count", "second", "leftAt", "rightAt", "vAt", "level", "ramp", "stairs", "roll", "stop", "push", "names", "nameA", "nameD", "knob", "open", "full", "real", "snap", "snap2", "lost", "more", "noise", "clean", "mid", "dig", "mag", "per", "freq", "fifty", "one", "ms", "comb", "comb2", "seq", "person", "dshow", "way", "balls", "alone", "fill", "val", "full", "gap", "res", "lineAt", "name", "two", "three", "cross", "top", "bottom", "clash", "glide", "tick", "dig", "endAt", "okAt"}
 def _refs(o, key=""):
     if isinstance(o, dict):
         for k, v in o.items():

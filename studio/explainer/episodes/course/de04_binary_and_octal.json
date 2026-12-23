@@ -15,6 +15,9 @@
   "plane": "Real example 1: the code of an aeroplane",
   "linux": "Real example 2: permission denied",
   "trap": "Real example 3: the zero that changes your number",
+  "d1": "Common doubt: why start from the right?",
+  "d2": "Common doubt: can I skip the small zeros?",
+  "d3": "Common doubt: do I have to go through decimal?",
   "home": "Your turn",
   "end": ""
  },
@@ -301,6 +304,82 @@
     ]
    }
   },
+  "d1": {
+   "acc": "dec",
+   "type": "tilerows",
+   "rows": [
+    {
+     "label": "from the left",
+     "t": [
+      "101",
+      "110",
+      "10"
+     ],
+     "w": 1.9,
+     "colors": [
+      null,
+      null,
+      "red"
+     ],
+     "color": "grey",
+     "at": "0.1",
+     "end": "562",
+     "endColor": "red",
+     "endAt": "0.2",
+     "ok": false,
+     "okAt": "0.2"
+    },
+    {
+     "label": "from the right",
+     "t": [
+      "10",
+      "111",
+      "010"
+     ],
+     "w": 1.9,
+     "colors": [
+      "dec",
+      null,
+      null
+     ],
+     "color": "oct",
+     "at": "1.1",
+     "end": "272",
+     "endAt": "1.2",
+     "ok": true,
+     "okAt": "1.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "count",
+   "rows": [
+    {
+     "t": "011010",
+     "n": 26,
+     "at": "0.1",
+     "balls": "0.2"
+    },
+    {
+     "t": "1110",
+     "n": 14,
+     "at": "1.1",
+     "balls": "1.2",
+     "bad": true
+    }
+   ]
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "cube",
+   "show": "0",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
   "home": {
    "type": "home",
    "items": [
@@ -335,7 +414,10 @@
   "codes",
   "ex4",
   "linux",
-  "trap"
+  "trap",
+  "d1",
+  "d2",
+  "d3"
  ],
  "kokoro_voice": "af_heart",
  "speed": 0.95,
@@ -464,6 +546,31 @@
    "scene": "trap",
    "say": "In C, and in Arduino, |a zero in front means, this number is octal. So the compiler does not see fifty. It sees |five zero, in octal. Five eights, plus zero. Forty. And |seven is seven in both systems, so there you do not even notice the mistake. But if you write |zero eight, you get an error. Because eight does not exist in octal. So never add zeros in front of a number in your code.",
    "cap": "050 = 5 × 8 + 0 = 40"
+  },
+  {
+   "scene": "d1",
+   "say": "Now let me clear the usual doubts. Why do we make the groups from the right side? Let us try it from the left. |One zero one, one one zero, and one zero is left over at the end. |Five six two. And that is wrong.",
+   "cap": ""
+  },
+  {
+   "scene": "d1",
+   "say": "The place of the ones is on the right. So that is where a group must begin. |From the right, zero one zero, one one one, and one zero. The short group is now at the front, where an extra zero changes nothing. |Two seven two. Correct.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "The second doubt. Two in binary is one zero. So why do I have to write zero one zero? Take three two in octal. |Zero one one, zero one zero. |Twenty six balls.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Now skip the small zeros. |One one, one zero. |Fourteen balls. The number is broken, because every bit slipped into the wrong place. So every octal digit gives exactly three bits. Only the zeros at the very front can go.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "The third doubt. Do I have to go to decimal first, and then to octal? No. Look why. Start with one cube. |One bit makes it two. |Another bit makes it four. |And the third bit makes it eight. So three bits and one octal digit are exactly the same size. That is why you can change them directly.",
+   "cap": ""
   },
   {
    "scene": "home",

@@ -57,12 +57,24 @@ B("device", "So remember this. |Binary is for the machine. |Octal and hex are fo
 B("colour", "Here is a second real example, and you are looking at it right now. Your screen. Every single dot on it is made of three small lights. |Red, |green, and |blue.")
 B("colour", "The brightness of each light is stored in one byte. So it can go from zero, fully off, to two hundred and fifty five, fully on. Now let us mix them. |Red is full, two hundred and fifty five. |Green is about half, one hundred and twenty eight. |Blue is off, zero. And what your eye sees is |orange.", "One light = one byte = 0 to 255")
 B("colour", "Now, how does a designer write this orange? In binary, it is twenty four bits. Nobody wants to read that. So they write it in hex, two symbols for each light. |F F, for two hundred and fifty five. |Eight zero, for one hundred and twenty eight. And |zero zero. This is the colour code that you see in every design app. And now, you can read it.")
+DOUBTS = [
+  ("does the computer use hex inside?", dict(type="leds", acc="dec", bits="00101111", on="0.1", text="2F", textAt="0.2"),
+    ["Now let me clear the doubts that students usually have here. The first one. Does the computer change binary into hex inside? No. Inside, there are |only bits. On, and off. We read them in groups of four, and we call them |two F. Hex is only made for our eyes."]),
+  ("is hex more accurate than binary?", dict(type="balance", acc="dec", left=dict(t="1111", sys="binary", color="bin"), right=dict(t="F", sys="hex", color="hex"), leftAt="0.1", rightAt="0.2", level="1.1"),
+    ["The second doubt. Is hex more accurate, because it looks more modern? Let us put them on a balance. |One one one one, in binary. And |F, in hex.",
+     "|They are exactly equal. Fifteen, and fifteen. It is the same quantity, only written with fewer symbols."]),
+  ("can 129 be an octal number?", dict(type="tilerows", acc="dec", rows=[dict(label="octal digits", t=["0", "1", "2", "3", "4", "5", "6", "7"], color="oct", at="0.1", step=4), dict(label="is it octal?", t=["1", "2", "9"], color="oct", colors=[None, None, "red"], at="0.2", ok=False, okAt="0.3")]),
+    ["And the last doubt. How do I know if a number can be octal? |These are all the digits that octal has. Zero to seven. Now look at |one, two, nine. The nine |does not exist there. So this can never be octal. It is a simple rule. The biggest digit is always one less than the base."])]
+for i, (h, st, say) in enumerate(DOUBTS):
+    CH[f"d{i + 1}"] = f"Common doubt: {h}"
+    for x in say: B(f"d{i + 1}", x)
 B("recap", "Let us put everything together. |Decimal, base ten. |Binary, base two. |Octal, base eight. Three bits for each symbol. |Hexadecimal, base sixteen. Four bits for each symbol. The same quantity, written in four ways.")
 B("recap", "And now, it is your turn. |One zero one one zero one. Tell me its value in octal, in hex, and in decimal. Pause here, and try. Then write your answer in the comments.", "Write it in octal, hex and decimal")
 B("recap", "In the next video, we will convert any number into any other system, step by step. And also, numbers with a point. This is Get Your Roots. See you there.", "Next: every conversion, step by step")
 SETS = {"base": dict(type="tens", acc="dec", show="0.1", steps=["0.2", "0.3", "0.4", "0.5"], base="1.1", code="1.2"), "colour": dict(type="rgb", acc="hex", hex="FF8000", name="orange", lights=["0.1", "0.2", "0.3"], levels=["1.1", "1.2", "1.3"], mix="1.4", codes=["2.1", "2.2", "2.3"])}
 ep = dict(id="de01", sets=SETS, title="Number Systems", chapters=CH, kokoro_voice="af_heart", speed=0.97, beats=E,
-  early=["quantity", "decimal", "octal", "hex", "base", "recap"])  # the first picture is on stage at once
+  early=["quantity", "decimal", "octal", "hex", "base", "recap", *[f"d{i + 1}" for i in range(len(DOUBTS))]])  # the first picture is on stage at once
+SETS.update({f"d{i + 1}": x[1] for i, x in enumerate(DOUBTS)})
 SETS["colour"]["pre"] = dict(type="dots", dots="+4.6")
 p = pathlib.Path(__file__).with_suffix(".json"); p.write_text(json.dumps(ep, indent=1, ensure_ascii=False))
 print(len(E), "beats", sum(len(b["say"].split()) for b in E), "words")

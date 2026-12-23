@@ -15,6 +15,9 @@
   "rfid": "Real example 1: the card that opens a door",
   "port": "Real example 2: one line, six pins",
   "file": "Real example 3: how a computer knows a photo",
+  "d1": "Common doubt: why not simply write 10 and 11?",
+  "d2": "Common doubt: 0x2F, 2Fh, and #2F",
+  "d3": "Common doubt: does the computer store letters?",
   "home": "Your turn",
   "end": ""
  },
@@ -365,6 +368,84 @@
     ]
    }
   },
+  "d1": {
+   "acc": "dec",
+   "type": "tilerows",
+   "rows": [
+    {
+     "label": "1 and 10 ?",
+     "t": [
+      "1",
+      "10"
+     ],
+     "w": 1.9,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "label": "11 and 0 ?",
+     "t": [
+      "11",
+      "0"
+     ],
+     "w": 1.9,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "label": "hex",
+     "t": [
+      "1A",
+      "or",
+      "B0"
+     ],
+     "w": 1.9,
+     "color": "hex",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "tilerows",
+   "rows": [
+    {
+     "label": "in C and Python",
+     "t": [
+      "0x2F"
+     ],
+     "w": 3.2,
+     "color": "hex",
+     "at": "0.1"
+    },
+    {
+     "label": "in datasheets",
+     "t": [
+      "2Fh"
+     ],
+     "w": 3.2,
+     "color": "hex",
+     "at": "0.2"
+    },
+    {
+     "label": "in web colours",
+     "t": [
+      "#2F"
+     ],
+     "w": 3.2,
+     "color": "hex",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "leds",
+   "bits": "00101111",
+   "on": "0.1",
+   "text": "2F",
+   "textAt": "1.1"
+  },
   "home": {
    "type": "home",
    "items": [
@@ -397,7 +478,10 @@
  },
  "early": [
   "ex4",
-  "byte"
+  "byte",
+  "d1",
+  "d2",
+  "d3"
  ],
  "kokoro_voice": "af_heart",
  "speed": 0.95,
@@ -526,6 +610,31 @@
    "scene": "file",
    "say": "Every type has its own first bytes. Photos of type J PEG begin with F F, D eight. A program reads these bytes and compares them, so it does not have to trust the name. And people who search for deleted photos on a memory card do exactly the same. They search for these bytes.",
    "cap": "JPEG files start with FF D8"
+  },
+  {
+   "scene": "d1",
+   "say": "Now let me clear the common doubts. Why does hex need letters? Why can we not just write ten? Because then you see one one zero, and nobody knows what it means. Is it |one, and ten? Or is it |eleven, and zero?",
+   "cap": ""
+  },
+  {
+   "scene": "d1",
+   "say": "So one place must hold only one symbol. With letters, |it is clear. The first one is written, one A. And the second one is B zero. No confusion.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "The second doubt. The same number is written in different styles. In programs, there is |zero x in front. In datasheets, there is often |an H at the end. In web colours, there is |a hash sign. The value is always two F. The extra sign only tells you, this is hex. And small or capital letters make no difference.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "And the third doubt. If I write two F in my program, does the computer store the letter F? No. Inside, there are |only bits. On, and off.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "We only read them |in groups of four, and call them two F. So hex is made for our eyes. The computer never needs it.",
+   "cap": ""
   },
   {
    "scene": "home",

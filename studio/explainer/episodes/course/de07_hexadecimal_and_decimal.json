@@ -16,6 +16,9 @@
   "url": "Real example 1: the %20 in web addresses",
   "temp": "Real example 2: a digital thermometer",
   "car": "Real example 3: the engine speed",
+  "d1": "Common doubt: 12 is left over. Do I write 12?",
+  "d2": "Common doubt: 25 in hex, or 25 in decimal?",
+  "d3": "Common doubt: why by hand, if my laptop can do it?",
   "home": "Your turn",
   "end": ""
  },
@@ -432,6 +435,88 @@
     ]
    }
   },
+  "d1": {
+   "acc": "dec",
+   "type": "tilerows",
+   "rows": [
+    {
+     "t": [
+      "2",
+      "C"
+     ],
+     "color": "hex",
+     "at": "0.1",
+     "end": "= 44",
+     "endAt": "0.2",
+     "ok": true,
+     "okAt": "0.2"
+    },
+    {
+     "t": [
+      "2",
+      "1",
+      "2"
+     ],
+     "color": "hex",
+     "colors": [
+      null,
+      "red",
+      "red"
+     ],
+     "at": "1.1",
+     "end": "= 530",
+     "endColor": "red",
+     "endAt": "1.2",
+     "ok": false,
+     "okAt": "1.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "count",
+   "rows": [
+    {
+     "t": "25",
+     "n": 25,
+     "at": "0.1",
+     "balls": "0.2",
+     "color": "dec",
+     "label": "decimal"
+    },
+    {
+     "t": "25",
+     "n": 37,
+     "at": "1.1",
+     "balls": "1.2",
+     "color": "hex",
+     "label": "hex"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "code",
+   "title": "serial monitor",
+   "w": 11,
+   "h": 4.6,
+   "fs": 0.72,
+   "lines": [
+    {
+     "t": "room = 0x19   (25 °C)",
+     "at": "0.1"
+    },
+    {
+     "t": "room = 0x1A   (26 °C)",
+     "at": "0.2"
+    },
+    {
+     "t": "room = 0xFF   (255 °C ?)",
+     "at": "1.1",
+     "color": "red"
+    }
+   ]
+  },
   "home": {
    "type": "home",
    "items": [
@@ -465,7 +550,10 @@
  "early": [
   "quick",
   "ex5",
-  "url"
+  "url",
+  "d1",
+  "d2",
+  "d3"
  ],
  "kokoro_voice": "af_heart",
  "speed": 0.95,
@@ -497,7 +585,7 @@
   },
   {
    "scene": "chain",
-   "say": "Two hundred and fifty six, four thousand and ninety six. Do you have to memorize these big weights? No. The easy way from the binary and octal lessons works here too. Take the same number, |one, A, seven. This time, we start from the left.",
+   "say": "Two hundred and fifty six, four thousand and ninety six. Do you have to memorize these big weights? No. The easy way from the binary and octal lessons works here too. Take the same number, |one, A, seven. And look at the direction. With the weights, we started from the right. This time, we start from the left, and move to the right.",
    "cap": ""
   },
   {
@@ -584,6 +672,36 @@
    "scene": "car",
    "say": "Four symbols, so the weights go up to |four thousand and ninety six. |One of them. Ten times two hundred and fifty six. Fifteen times sixteen. And eight. Six thousand, nine hundred and four. The engine counts in quarter turns, |so divide by four. |One thousand, seven hundred and twenty six. That is what the mechanic sees.",
    "cap": "The rule: value ÷ 4 = turns per minute"
+  },
+  {
+   "scene": "d1",
+   "say": "Now let me clear the usual doubts. You divide forty four by sixteen. Two, and twelve is left over. We write |two C. |And two C is forty four.",
+   "cap": ""
+  },
+  {
+   "scene": "d1",
+   "say": "But some students write the twelve as |one two. Now there are three symbols, and it is a completely different number. |Five hundred and thirty. One place, one symbol. So ten to fifteen are always letters.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "The second doubt. You see a |twenty five, and there is no letter in it. Is it decimal? If it is, then |there are twenty five balls.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "But it can also be |hex. Two sixteens, and five. |Thirty seven balls. Nobody can tell the difference just by looking. So always write the base, or put a zero x in front.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "And the third doubt. Why do we practise this by hand? Because one day, you will look at a screen like this. The room temperature. |One nine in hex. Twenty five degrees. Fine. |One A. Twenty six. Fine.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "And then |F F. Two hundred and fifty five degrees? If you can read hex in your head, you feel immediately that something is wrong. Usually it means that the sensor is not connected. That feeling comes only from practice.",
+   "cap": ""
   },
   {
    "scene": "home",

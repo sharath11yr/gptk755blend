@@ -2,7 +2,9 @@
 
 0. The student: starts from zero, and we take them up to the advanced level. Diploma and engineering students both. Never use a word that no earlier lesson (or this one) has explained. Follow the order of the websites, from the base up.
 1. One topic, one video. The topic list comes from both websites; nothing is left out.
-2. Order: hook, topic step by step, worked examples, 2 to 3 real-world examples of how the thing really works, practice. No doubts or question section: the doubts get their own playlist later (DOUBTS_LATER.md).
+2. Order: hook, topic step by step, worked examples, 2 to 3 real-world examples of how the thing really works, common doubts, practice.
+   - **Common doubts are part of every lesson** (3 to 4 of them, `L.doubts(...)`). Heading "Common doubt: ...", never "shy". Every doubt is shown with something to count, stack, weigh or see breaking (src/course/doubts.tsx), never answered with text.
+   - **Always show the direction.** When a method runs over digits, the student must see where it starts, which way it goes, and which digit is being used now (start: MSB, arrow, pointer). Say it too.
    - **Show, do not write.** Every idea is explained with something the student can see moving (balls, blocks, towers, a real device), and with an example. Text on the screen is only for numbers, short labels and the answer. A scene that is only text is not allowed.
 3. **Nothing to memorize.** Every method must be easy enough that a student can rebuild it from one small idea.
    - If the usual textbook method is long, or needs a table or big numbers, teach the easier method, on the same example, so the student sees the same answer.
@@ -22,5 +24,7 @@ Easy methods used so far:
 Every scene shows its picture from the first second. `L.opening(early=[...])` puts the first object on stage at once; `pre={...}` shows an opening picture while the topic is introduced. Before a lesson is rendered, `node course_openings.mjs <out> <props.json>` must report 0 empty.
 Pictures can be changed without recording again: the render takes the newest sets from the lesson file (`course_sync.py`). Only a changed script needs a new voice.
 
-## 7. Publishing pace
-One or two long lessons a day, plus 2 to 3 separate Shorts. Nothing is uploaded before the owner has seen and approved a full lesson.
+## 7. Publishing (approved by the owner on 23 December 2026)
+- One or two long lessons a day, plus 2 to 3 Shorts, scheduled on YouTube; the same Shorts go to Instagram as Reels. Every video is checked (frames, length, sound) before it is scheduled.
+- Length is free: 15 to 20 minutes or more is fine if the topic needs it. Never hurry, accuracy first.
+- Shorts are made separately, never cut from the long video: one example per Short, as many Shorts as the lesson has examples (5, 10, 15). The first second shows the question, the end shows the answer clearly. Up to 60 seconds.

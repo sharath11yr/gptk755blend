@@ -14,6 +14,10 @@
   "dip": "Real example 1: machine address",
   "i2c": "Real example 2: finding an LCD",
   "ip": "Real example 3: your WiFi router",
+  "d1": "Common doubt: do extra zeros change the number?",
+  "d2": "Common doubt: is every number with 1 and 0 binary?",
+  "d3": "Common doubt: odd or even, without converting",
+  "d4": "Common doubt: what if all the bits are one?",
   "recap": "The whole lesson in one picture",
   "home": "Your turn",
   "end": ""
@@ -165,6 +169,7 @@
    "type": "doubling",
    "bits": "110101",
    "show": "0.1",
+   "way": "0.2",
    "steps": [
     "1.1",
     "1.2",
@@ -238,6 +243,107 @@
     "router": "+4.5"
    }
   },
+  "d1": {
+   "acc": "dec",
+   "type": "count",
+   "rows": [
+    {
+     "t": "0011",
+     "n": 3,
+     "at": "0.1",
+     "balls": "0.2"
+    },
+    {
+     "t": "110",
+     "n": 6,
+     "at": "1.1",
+     "balls": "1.2",
+     "color": "oct"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "tilerows",
+   "rows": [
+    {
+     "t": [
+      "1",
+      "0",
+      "1",
+      "1"
+     ],
+     "color": "bin",
+     "at": "0.1",
+     "ok": true,
+     "okAt": "0.2"
+    },
+    {
+     "t": [
+      "1",
+      "0",
+      "2",
+      "1"
+     ],
+     "color": "bin",
+     "colors": [
+      null,
+      null,
+      "red",
+      null
+     ],
+     "at": "1.1",
+     "ok": false,
+     "okAt": "1.2"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "count",
+   "rows": [
+    {
+     "t": "1101",
+     "n": 13,
+     "at": "0.1",
+     "balls": "0.2",
+     "pair": true,
+     "alone": "0.3",
+     "mark": [
+      3
+     ]
+    },
+    {
+     "t": "1100",
+     "n": 12,
+     "at": "1.1",
+     "balls": "1.2",
+     "pair": true,
+     "color": "oct",
+     "mark": [
+      3
+     ]
+    }
+   ],
+   "alone": "0.3"
+  },
+  "d4": {
+   "acc": "dec",
+   "type": "stackup",
+   "n": 4,
+   "name": "0.1",
+   "steps": [
+    "0.2",
+    "0.2",
+    "0.2",
+    "0.2"
+   ],
+   "full": "1.1",
+   "gap": "1.2",
+   "res": "1.3",
+   "line": "11111111  =  256 − 1  =  255",
+   "lineAt": "2.1"
+  },
   "recap": {
    "type": "weights",
    "acc": "bin",
@@ -300,7 +406,11 @@
   "ex3",
   "point",
   "fast",
-  "recap"
+  "recap",
+  "d1",
+  "d2",
+  "d3",
+  "d4"
  ],
  "kokoro_voice": "af_heart",
  "speed": 0.95,
@@ -392,12 +502,12 @@
   },
   {
    "scene": "fast",
-   "say": "Now let me show you a much easier way. No weights at all. Take |one one zero one zero one. We start from the left, and we use real balls. There is only one rule. Double what you have, and add the next bit.",
+   "say": "Now let me show you a much easier way. No weights at all. Take |one one zero one zero one. And please look at the direction. When we wrote the weights, we started from the right side. Here, it is the opposite. We start from the |left side, from the M S B, and we move to the right, one bit at a time. We use real balls. And there is only one rule. Double what you have, and add the next bit.",
    "cap": ""
   },
   {
    "scene": "fast",
-   "say": "The first bit is |one. So, one ball. The next bit is one. |Double it, two balls, and add one. Three. Next is zero. |Double it. Six, and nothing to add. Next is one. |Double, twelve, and one more. Thirteen. Then zero. |Just double. Twenty six. And the last bit is one. |Double, fifty two, and one more. Fifty three balls. That is the answer.",
+   "say": "The first bit from the left is |one. So, one ball. Move one place to the right. The next bit is one. |Double it, two balls, and add one. Three. Next is zero. |Double it. Six, and nothing to add. Next is one. |Double, twelve, and one more. Thirteen. Then zero. |Just double. Twenty six. And the last bit is one. |Double, fifty two, and one more. We have reached the right end, the L S B, so we stop. Fifty three balls. That is the answer.",
    "cap": ""
   },
   {
@@ -439,6 +549,51 @@
    "scene": "ip",
    "say": "And this explains something. No part of this kind of address can ever be more than two hundred and fifty five. Because eight bits cannot hold anything bigger. So if somebody gives you an address with three hundred inside it, you know immediately that it is wrong.",
    "cap": "8 bits: never more than 255"
+  },
+  {
+   "scene": "d1",
+   "say": "Now let me clear the doubts that students usually have here. The first one. |Zero zero one one. There are two zeros at the front. They have big weights, but we take nothing from them. So it is |still three balls.",
+   "cap": ""
+  },
+  {
+   "scene": "d1",
+   "say": "Now put a zero |at the end. One one zero. Every bit has moved one place to the left, so everything became double. |Six balls. So a zero at the front changes nothing, and a zero at the end doubles the number.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "The second doubt. How do you know that a number is binary? |Check every digit. Only zero and one are allowed. So this one |can be binary.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "And |this one? Look at the third digit. It is a two. |So it can never be binary. This is a favourite trick in exams. They ask you to convert it, and the correct answer is, this number is not valid.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "The third one saves you time. Is this number odd or even? |One one zero one. |Put the balls in pairs. |One ball is alone. So it is odd. And look, the last bit is one.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Now |the last bit is zero. |Every ball has a partner. So it is even. The reason is simple. Eight, four, and two are always pairs. Only the last weight is a single one. So you only look at the last bit.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "And the last doubt. What if every bit is a one? |One one one one. You could |stack all the weights. Eight, four, two, and one.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "But look at |the next weight, sixteen. Our tower is almost as high. |Only one small block is missing. So |sixteen minus one. Fifteen. You do not have to add anything.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "It always works. |Eight ones. The next weight is two hundred and fifty six. Minus one, two hundred and fifty five. That is why two hundred and fifty five is everywhere in computers.",
+   "cap": ""
   },
   {
    "scene": "recap",
