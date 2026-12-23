@@ -11,8 +11,9 @@
   "ex3": "Example 3: a full byte",
   "point": "Example 4: after the point",
   "fast": "The fast way: double and add",
-  "dip": "Real use 1: machine address",
-  "i2c": "Real use 2: finding an LCD",
+  "dip": "Real example 1: machine address",
+  "i2c": "Real example 2: finding an LCD",
+  "ip": "Real example 3: your WiFi router",
   "ask": "Questions you feel shy to ask",
   "recap": "Recap",
   "home": "Your turn",
@@ -135,7 +136,11 @@
    "sum": "128 + 32 + 8 + 4",
    "sumAt": "1.5",
    "total": "172",
-   "totalAt": "1.6"
+   "totalAt": "1.6",
+   "ends": [
+    "2.1",
+    "2.2"
+   ]
   },
   "point": {
    "type": "weights",
@@ -143,6 +148,7 @@
    "base": 2,
    "show": "0.1",
    "weights": "1.1",
+   "powers": "1.2",
    "take": [
     "2.1",
     null,
@@ -238,6 +244,11 @@
    "type": "weights",
    "digits": "0100111",
    "base": 2,
+   "lcd": [
+    "I2C address?",
+    "0100111"
+   ],
+   "lcdOut": "1",
    "show": "0.1",
    "weights": "1.1",
    "take": [
@@ -254,6 +265,30 @@
    "total": "39 = 0x27",
    "totalAt": "1.7",
    "tcolor": "hex"
+  },
+  "ip": {
+   "type": "ip",
+   "acc": "dec",
+   "octets": [
+    192,
+    168,
+    1,
+    1
+   ],
+   "show": "0.1",
+   "bits": "0.2",
+   "read": [
+    "1.1",
+    "1.3",
+    "1.5",
+    "1.5"
+   ],
+   "sums": [
+    "128 + 64",
+    "128 + 32 + 8",
+    "1",
+    "1"
+   ]
   },
   "ask": {
    "type": "ask",
@@ -446,13 +481,18 @@
    "cap": ""
   },
   {
+   "scene": "ex3",
+   "say": "Remember the two exam words. The left one, with the biggest weight, is the |M S B. The right one, with the smallest weight, is the |L S B. That is why we count the weights starting from the L S B.",
+   "cap": ""
+  },
+  {
    "scene": "point",
    "say": "What if there is a point in the middle? |One zero one, point, one one. Do not panic. The same rule continues.",
    "cap": ""
   },
   {
    "scene": "point",
-   "say": "Moving left, the weight becomes double. So moving right, it must become |half. After one comes half. Zero point five. And half of that is zero point two five.",
+   "say": "Moving left, the weight becomes double. So moving right, it must become |half. After one comes half. Zero point five. And half of that is zero point two five. In powers, that is |two power minus one, and two power minus two.",
    "cap": "Left: × 2     Right: ÷ 2"
   },
   {
@@ -494,6 +534,21 @@
    "scene": "i2c",
    "say": "Put the |weights. |Thirty two, |four, |two, and |one. |That is thirty nine. And thirty nine in hex is |two seven. That is the famous zero x two seven, that you copy from the internet without knowing where it came from. Now you know.",
    "cap": ""
+  },
+  {
+   "scene": "ip",
+   "say": "The third example is inside your phone. Open the WiFi details, and you will find the address of your router. In many homes it is |one nine two, dot, one six eight, dot, one, dot, one. But the router does not store any dots. It stores |thirty two bits, in four groups of eight. The dots are only there to help you.",
+   "cap": ""
+  },
+  {
+   "scene": "ip",
+   "say": "Let us read them, with today's method. The first group is |one, one, and then six zeros. One hundred and twenty eight, plus sixty four. That is |one hundred and ninety two. The second group is |one zero one zero, one zero zero zero. One hundred and twenty eight, plus thirty two, plus eight. That is |one hundred and sixty eight. And the last two groups are |simply one, and one.",
+   "cap": ""
+  },
+  {
+   "scene": "ip",
+   "say": "And this explains something. No part of this kind of address can ever be more than two hundred and fifty five. Because eight bits cannot hold anything bigger. So if somebody gives you an address with three hundred inside it, you know immediately that it is wrong.",
+   "cap": "8 bits: never more than 255"
   },
   {
    "scene": "ask",

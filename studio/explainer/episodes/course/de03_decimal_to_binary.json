@@ -9,10 +9,13 @@
   "ex1": "Example 1: divide by two",
   "ex2": "Example 2: an even number",
   "sub": "The fast way: pay with coins",
-  "led": "Real use: a chip register",
   "frac": "Example 4: after the point",
-  "never": "The number that never ends",
+  "mix1": "Example 5: a full exam question",
   "bits": "How many bits do I need?",
+  "led": "Real example 1: motor speed",
+  "pwm": "Real example 1: motor speed",
+  "remote": "Real example 2: the TV remote",
+  "never": "Real example 3: why 0.1 + 0.2 is strange",
   "ask": "Questions you feel shy to ask",
   "home": "Your turn",
   "end": ""
@@ -80,7 +83,8 @@
     "0.4"
    ],
    "read": "1.1",
-   "result": "1.2",
+   "result": "1.3",
+   "lsb": "1.2",
    "note": "13 in binary"
   },
   "ex2": {
@@ -137,13 +141,6 @@
     ]
    ]
   },
-  "led": {
-   "type": "leds",
-   "bits": "11001000",
-   "on": "0.1",
-   "text": "speed = 200",
-   "textAt": "0"
-  },
   "frac": {
    "type": "frac",
    "base": 2,
@@ -172,7 +169,130 @@
    "read": "2.1",
    "answer": ".101",
    "result": "2.2",
-   "asize": 1.3
+   "asize": 1.3,
+   "head": {
+    "t": "10.625",
+    "at": "0.1",
+    "out": "1",
+    "parts": [
+     {
+      "a": "10",
+      "b": "divide by 2",
+      "at": "0.2"
+     },
+     {
+      "a": ".625",
+      "b": "multiply by 2",
+      "at": "0.3"
+     }
+    ]
+   }
+  },
+  "mix1": {
+   "type": "ladder",
+   "n": 37,
+   "base": 2,
+   "steps": [
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6",
+    "0.7"
+   ],
+   "read": "0.8",
+   "result": "0.8",
+   "note": "37.75: first the 37",
+   "lines": [
+    {
+     "t": "0.75 × 2 = 1.5   keep 1",
+     "at": "1.1",
+     "color": "oct"
+    },
+    {
+     "t": "0.5 × 2 = 1.0   keep 1",
+     "at": "1.2",
+     "color": "oct"
+    },
+    {
+     "t": "100101.11",
+     "at": "1.3",
+     "color": "dec"
+    }
+   ]
+  },
+  "bits": {
+   "type": "cards",
+   "items": [
+    {
+     "big": "8",
+     "color": "bin",
+     "at": "0.1",
+     "size": 1.4,
+     "lines": [
+      "bits",
+      "up to 255"
+     ]
+    },
+    {
+     "big": "10",
+     "color": "dec",
+     "at": "0.2",
+     "size": 1.4,
+     "lines": [
+      "bits",
+      "up to 1023"
+     ]
+    },
+    {
+     "big": "12",
+     "color": "oct",
+     "at": "0.3",
+     "size": 1.4,
+     "lines": [
+      "bits",
+      "up to 4095"
+     ]
+    },
+    {
+     "big": "16",
+     "color": "hex",
+     "at": "0.4",
+     "size": 1.4,
+     "lines": [
+      "bits",
+      "up to 65535"
+     ]
+    }
+   ]
+  },
+  "led": {
+   "type": "leds",
+   "bits": "11001000",
+   "on": "0.1",
+   "text": "speed = 200",
+   "textAt": "0"
+  },
+  "pwm": {
+   "type": "pwm",
+   "a": 200,
+   "b": 100,
+   "on": "0.1",
+   "off": "0.2",
+   "avg": "1.1",
+   "change": "1.2"
+  },
+  "remote": {
+   "type": "remote",
+   "acc": "dec",
+   "n": 69,
+   "press": "0.1",
+   "sum": "64 + 4 + 1",
+   "sumAt": "1.1",
+   "bits": "1.2",
+   "blink": "1.3",
+   "short": "1.4",
+   "long": "1.5"
   },
   "never": {
    "type": "frac",
@@ -222,51 +342,6 @@
    "result": "1.2",
    "asize": 0.72,
    "acc": "red"
-  },
-  "bits": {
-   "type": "cards",
-   "items": [
-    {
-     "big": "8",
-     "color": "bin",
-     "at": "0.1",
-     "size": 1.4,
-     "lines": [
-      "bits",
-      "up to 255"
-     ]
-    },
-    {
-     "big": "10",
-     "color": "dec",
-     "at": "0.2",
-     "size": 1.4,
-     "lines": [
-      "bits",
-      "up to 1023"
-     ]
-    },
-    {
-     "big": "12",
-     "color": "oct",
-     "at": "0.3",
-     "size": 1.4,
-     "lines": [
-      "bits",
-      "up to 4095"
-     ]
-    },
-    {
-     "big": "16",
-     "color": "hex",
-     "at": "0.4",
-     "size": 1.4,
-     "lines": [
-      "bits",
-      "up to 65535"
-     ]
-    }
-   ]
   },
   "ask": {
    "type": "ask",
@@ -390,8 +465,8 @@
   },
   {
    "scene": "ex1",
-   "say": "Now, why do we read |upwards? Think of the balls. The first ball that was left alone was the ones place, the smallest one. The last one was the eights place, the biggest. And we always write the biggest place first. So from bottom to top. |One one zero one.",
-   "cap": "First remainder = smallest place"
+   "say": "Now, why do we read |upwards? Think of the balls. The first ball that was left alone was the ones place, the smallest one. The |L S B. The last one was the eights place, the M S B. And we always write the biggest place first. So from bottom to top. |One one zero one.",
+   "cap": "First remainder = LSB,  last remainder = MSB"
   },
   {
    "scene": "ex2",
@@ -419,13 +494,8 @@
    "cap": "200 = 11001000"
   },
   {
-   "scene": "led",
-   "say": "And this is our motor from the beginning. When the code says two hundred, the chip switches on |exactly these three bits in its register. One hundred and twenty eight, sixty four, and eight. The motor driver sees them, and gives about seventy eight percent speed. Two hundred out of two hundred and fifty five.",
-   "cap": "200 ÷ 255 ≈ 78 % speed"
-  },
-  {
    "scene": "frac",
-   "say": "Now, what about a number with a point? Say, ten point six two five. We do it in two parts. Ten is easy. Divide by two, and you get one zero one zero. But for the part after the point, we do the opposite. We multiply by two.",
+   "say": "Now, what about a number with a point? Say, |ten point six two five. We do it in two parts. |Ten is easy. Divide by two, and you get one zero one zero. But for |the part after the point, we do the opposite. We multiply by two.",
    "cap": ""
   },
   {
@@ -439,19 +509,59 @@
    "cap": "10.625 = 1010.101"
   },
   {
+   "scene": "mix1",
+   "say": "Now a complete question, like in the exam. |Thirty seven point seven five. First, the thirty seven. |Eighteen, left over one. |Nine, zero. |Four, one. |Two, zero. |One, zero. |Zero, one. |Read upwards. One zero zero one zero one.",
+   "cap": ""
+  },
+  {
+   "scene": "mix1",
+   "say": "Now the point seven five. |Times two is one point five. Keep the one. |Point five times two is one. Keep the one. Nothing is left. So the answer is |one zero zero one zero one, point, one one. Check it. Thirty two, plus four, plus one, plus half, plus a quarter. Thirty seven point seven five. Correct.",
+   "cap": "Check: 32 + 4 + 1 + 0.5 + 0.25 = 37.75"
+  },
+  {
+   "scene": "bits",
+   "say": "A very common interview question. How many bits do you need for the number one thousand? Keep doubling until you cross it. |Eight bits go up to two hundred and fifty five. Not enough. |Ten bits go up to one thousand and twenty three. Enough. So the answer is ten. |Twelve bits go up to four thousand and ninety five, that is a common A D C. And |sixteen bits go up to sixty five thousand, five hundred and thirty five.",
+   "cap": ""
+  },
+  {
+   "scene": "led",
+   "say": "And this is our motor from the beginning. When the code says two hundred, the chip switches on |exactly these three bits in its register. One hundred and twenty eight, sixty four, and eight. This is what is really stored inside. But how can three bits control a motor?",
+   "cap": "200 = 128 + 64 + 8"
+  },
+  {
+   "scene": "pwm",
+   "say": "Inside the chip there is a counter. It counts from zero to two hundred and fifty five, again and again, hundreds of times every second. |As long as the counter is below our number, two hundred, the motor gets power. |After that, the power is cut, until the counter starts again from zero.",
+   "cap": ""
+  },
+  {
+   "scene": "pwm",
+   "say": "So the motor gets power for about |seventy eight percent of the time. The switching is so fast that the motor cannot follow it. It only feels the average. Now change the number to one hundred. |It gets power for only thirty nine percent of the time, and it slows down. This is called P W M. Computer fans, drones, and robots all use it. And it all starts with one decimal number, stored in binary.",
+   "cap": ""
+  },
+  {
+   "scene": "remote",
+   "say": "Second example. The remote in your hand. Every button has a number. Let us say this button sends |sixty nine. Now, the remote has only one small light in front. An infrared light, that your eyes cannot see. So how do you send the number sixty nine, with only one light?",
+   "cap": ""
+  },
+  {
+   "scene": "remote",
+   "say": "First, convert it. |Sixty four, plus four, plus one. So in eight bits it is |zero one zero zero, zero one zero one. Now the remote starts |blinking. After each blink there is a gap. In one very common type of remote, |a short gap means zero, and |a long gap means one. Eight bits, eight gaps.",
+   "cap": ""
+  },
+  {
+   "scene": "remote",
+   "say": "The television measures the gaps, gets back the same eight bits, and finds sixty nine. Then it looks in its table, and does that job. One small detail. This remote sends the L S B first, so the bits travel in the reverse order. And the full message is over in less than one tenth of a second.",
+   "cap": "LSB goes first"
+  },
+  {
    "scene": "never",
-   "say": "Now something interesting. Try zero point one. A very simple number for you. |Zero point two. |Zero point four. |Zero point eight. |One point six. |One point two. And now |zero point two again. We were already here. It will go round and round, forever.",
+   "say": "The third example is a famous one, and every programmer meets it. Try zero point one. A very simple number for you. |Zero point two. |Zero point four. |Zero point eight. |One point six. |One point two. And now |zero point two again. We were already here. It will go round and round, forever.",
    "cap": ""
   },
   {
    "scene": "never",
    "say": "So in binary, |zero point one never ends. |The computer has to cut it somewhere, so it stores a value that is very, very close, but not exact. This is why, if you add zero point one and zero point two in Python, you get zero point three, followed by many zeros, and a four. It is not a bug. It is binary.",
    "cap": "0.1 + 0.2 = 0.30000000000000004"
-  },
-  {
-   "scene": "bits",
-   "say": "A very common interview question. How many bits do you need for the number one thousand? Keep doubling until you cross it. |Eight bits go up to two hundred and fifty five. Not enough. |Ten bits go up to one thousand and twenty three. Enough. So the answer is ten. |Twelve bits go up to four thousand and ninety five, that is a common A D C. And |sixteen bits go up to sixty five thousand, five hundred and thirty five.",
-   "cap": ""
   },
   {
    "scene": "ask",

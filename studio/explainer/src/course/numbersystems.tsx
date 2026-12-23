@@ -13,7 +13,7 @@ const Weights: React.FC<{ x: number; y: number; w: number; o: (i: number) => num
 
 /* ---------- real hardware ---------- */
 const MM = 0.1;
-const useBoards = () => useMemo(() => {
+export const useBoards = () => useMemo(() => {
   const esp = espDevkit(), lcd = lcd1602(); let panel: any; lcd.root.traverse((o: any) => { if (!panel && o.material?.map && o.geometry?.type === "PlaneGeometry" && o.geometry.parameters.width > 60) panel = o; });
   const c = document.createElement("canvas"); c.width = 1024; c.height = 230; const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   if (panel) panel.material = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
@@ -93,9 +93,10 @@ const Cubes: React.FC<{ n: V3; pos: V3; c?: number; color: string; s?: number }>
   const ref = React.useRef<THREE.InstancedMesh>(null); const N = n[0] * n[1] * n[2];
   React.useLayoutEffect(() => { const m = new THREE.Matrix4(); let k = 0; for (let x = 0; x < n[0]; x++) for (let y = 0; y < n[1]; y++) for (let z = 0; z < n[2]; z++) ref.current!.setMatrixAt(k++, m.makeTranslation((x - (n[0] - 1) / 2) * c, (y + 0.5) * c, (z - (n[2] - 1) / 2) * c)); ref.current!.instanceMatrix.needsUpdate = true; }, [N, c]);
   return <group position={pos} scale={Math.max(s, 0.0001)}><instancedMesh ref={ref} args={[undefined as any, undefined as any, N]} castShadow receiveShadow frustumCulled={false}><boxGeometry args={[c * 0.9, c * 0.9, c * 0.9]} /><meshStandardMaterial color={color} roughness={0.35} emissive={color} emissiveIntensity={0.08} /></instancedMesh></group>; };
+const PointRow: React.FC<{ T: Clock }> = ({ T }) => { const X = [-5.6, -3.0, -0.4, 2.8, 5.4], d = "34526", w = ["100", "10", "1", "1/10", "1/100"], q = ["10²", "10¹", "10⁰", "10⁻¹", "10⁻²"]; return <>{X.map((x, i) => <group key={i}><Tile t={d[i]} w={1.9} color={i > 2 ? OCT : DEC} pos={[x, 0.3, 0]} s={pop(T.p(5, 1, 12 + i * 3))} /><Lbl t={w[i]} pos={[x, 2.2, 0.2]} h={0.8} color={i > 2 ? OCT : "#a9b6c6"} o={i > 2 ? T.p(5, 2, 14 + (i - 3) * 40) : T.p(5, 1, 24)} /><Lbl t={q[i]} pos={[x, 3.3, 0.2]} h={0.66} color="#8896a8" o={i > 2 ? T.p(5, 3, 14 + (i - 3) * 30) : T.p(5, 1, 24)} /></group>)}<Ball pos={[1.2, -0.6, 0.2]} r={0.17} color={WHITE} glow={0.6} s={pop(T.p(5, 1, 20))} /></>; };
 const Place: Set = {
-  acc: DEC, cam: [["0.0", 0, 1.4, 14, 0, 0.8, 0], ["1.1", 2.4, 2.2, 14.5, 2.2, 0.2, 0], ["1.2", 0.6, 2.2, 14.5, 0.5, 0.2, 0], ["1.3", -1.2, 2.6, 15.5, -0.8, 0.3, 0], ["2.0", 0, 2.0, 16, 0, 0.4, 0], ["3.1", 1.6, 1.7, 15.5, 1.4, 0.0, 0], ["4.0", 0, 2.0, 17.5, 0, 0.1, 0]],
-  C: ({ T }) => { const X = [-4.6, 0, 4.6], c3 = ["#e58a5a", DEC, "#d8dee7"], S = 0.21;
+  acc: DEC, cam: [["0.0", 0, 1.4, 14, 0, 0.8, 0], ["1.1", 2.4, 2.2, 14.5, 2.2, 0.2, 0], ["1.2", 0.6, 2.2, 14.5, 0.5, 0.2, 0], ["1.3", -1.2, 2.6, 15.5, -0.8, 0.3, 0], ["2.0", 0, 2.0, 16, 0, 0.4, 0], ["3.1", 1.6, 1.7, 15.5, 1.4, 0.0, 0], ["4.0", 0, 2.0, 17.5, 0, 0.1, 0], ["5.0", 0, 1.0, 15, 0, 0.6, 0]],
+  C: ({ T }) => { if (T.b === 5) return <PointRow T={T} />; const X = [-4.6, 0, 4.6], c3 = ["#e58a5a", DEC, "#d8dee7"], S = 0.21;
     return <>
       {"345".split("").map((d, i) => <D3 key={i} t={d} pos={[mix((i - 1) * 1.5, X[i], T.p(1, 0, 30)), 2.6, 0]} size={1.7} color={c3[i]} s={pop(T.p(0, 1))} />)}
       {range(5).map((i) => <Cubes key={i} n={[1, 1, 1]} c={S * 1.6} color={c3[2]} pos={[X[2] - 1.2 + i * 0.6, -3, 0.6]} s={pop(T.p(1, 1, 10 + i * 6))} />)}
@@ -126,8 +127,8 @@ const Switch: Set = {
           {on > 0.5 && range(7).map((i) => { const u = ((T.f / 60 + i / 7) % 1); return <Ball key={i} pos={[mix(-5.4, 5.0, u), -0.8, 0.12]} r={0.15} color="#fff6b0" glow={1.4} />; })}
           <group position={[5.7, 0.1, 0]}><mesh><sphereGeometry args={[0.85, 32, 24]} /><meshPhysicalMaterial color={on > 0.5 ? "#fff0a0" : "#8ea0b8"} emissive="#ffd84a" emissiveIntensity={on * 1.6} transparent opacity={mix(0.45, 0.95, on)} roughness={0.05} /></mesh>
             <mesh position={[0, -0.95, 0]}><cylinderGeometry args={[0.4, 0.36, 0.6, 24]} /><meshStandardMaterial color="#cfd5dc" metalness={1} roughness={0.3} /></mesh>{on > 0.01 && <pointLight position={[0, 0, 1.4]} intensity={on * 40} color="#ffd84a" distance={10} />}</group>
-          <D3 t="1" pos={[0, 2.9, 0]} size={1.6} color={BIN} s={pop(T.p(1, 1)) * (1 - T.p(1, 2, 8))} /><D3 t="0" pos={[0, 2.9, 0]} size={1.6} color="#9db0cc" s={pop(T.p(1, 2))} />
-          <Lbl t={T.p(1, 2) > 0.5 ? "OFF: no current" : "ON: current flows"} pos={[0, 1.55, 0.2]} h={0.66} o={T.p(1, 1)} />
+          <D3 t="1" pos={[0, 2.7, 0]} size={1.5} color={BIN} s={pop(T.p(1, 1)) * (1 - T.p(1, 2, 8))} /><D3 t="0" pos={[0, 2.7, 0]} size={1.5} color="#9db0cc" s={pop(T.p(1, 2))} />
+          <Lbl t={T.p(1, 2) > 0.5 ? "OFF: no current" : "ON: current flows"} pos={[0, 1.4, 0.2]} h={0.66} o={T.p(1, 1)} />
         </group>}</>; }
     const two = T.p(4, 0, 24), H = 5.0, y0 = -2.1; // panel spans 0 V to 3.3 V
     const nz = T.b === 3 ? T.p(3, 1, 20) : T.b === 4 ? T.p(4, 3, 20) : T.b >= 5 ? 0.6 : 0;
@@ -156,7 +157,7 @@ const Binary: Set = {
   C: ({ T }) => {
     if (T.b < 2) { const v = T.p(0, 2, 22) + T.p(1, 1, 26) + T.p(1, 3, 22) + T.p(1, 4, 34); const means = T.p(1, 4) > 0.5 ? "= 4" : T.p(1, 3) > 0.5 ? "= 3" : T.p(1, 2) > 0 ? "= 2" : "";
       return <><Meter total={v} symbols="01" n={3} color={BIN} pos={[-1.0, 0.3, 0]} />{means && <D3 t={means} pos={[3.9, 0.3, 0.8]} size={1.2} color={DEC} s={pop(means === "= 2" ? T.p(1, 2) : 1)} />}</>; }
-    if (T.b === 4) return <><Row s="11111111" w={1.25} gap={0.2} y={1.0} pops={(i) => Math.max(0, Math.min(1, (T.f - T.at(4, 1) - i * 5) / 12))} />
+    if (T.b >= 4) return <><Lbl t="MSB" pos={[-5.08, -0.35, 0.3]} h={0.75} color={BIN} o={T.p(5, 1)} /><Lbl t="LSB" pos={[5.08, -0.35, 0.3]} h={0.75} color={BIN} o={T.p(5, 2)} /><Row s="11111111" w={1.25} gap={0.2} y={1.0} pops={(i) => Math.max(0, Math.min(1, (T.f - T.at(4, 1) - i * 5) / 12))} />
       <Weights vals={["128", "64", "32", "16", "8", "4", "2", "1"]} x={0} w={1.45} y={2.35} o={(i) => T.p(4, 1, 40 + i * 4)} h={0.55} color="#9fb0c4" /><D3 t="255" pos={[0, -1.3, 0.4]} size={1.5} color={DEC} s={pop(T.p(4, 2))} /></>;
     const X = [-4.2, -1.4, 1.4, 4.2], W = ["8", "4", "2", "1"], order = [4, 3, 2, 1], bits = "1101", q = [2, 3, 0, 4];
     return <>{X.map((x, i) => { const shown = T.p(2, order[i]), on = T.b === 3 && bits[i] === "1" ? T.p(3, q[i]) : 0; return <group key={i}>
@@ -233,7 +234,7 @@ const Device: Set = {
       {flow && range(6).map((i) => <Ball key={i} pos={along(wOut, ((T.f / 70 + i / 6) % 1))} r={0.1} color="#fff3a8" glow={1.5} />)}
       {T.b >= 5 && T.p(5, 1) > 0.5 && range(5).map((i) => <Ball key={i} pos={along(bus(sda, 1), ((T.f / 60 + i / 5) % 1))} r={0.09} color="#d5ecff" glow={1.5} />)}
       {!all && <>{T.b < 1 && <Lbl t="LM35" pos={[S[0], 2.75, S[2] - 0.2]} h={0.5} color={WHITE} o={T.p(0, 1) * (1 - T.p(0, 2))} rot={[-0.3, 0, 0]} />}
-      {T.b < 2 && <V t="25 °C" p={[S[0], 2.55, S[2] - 0.2]} b={0} c={2} col={DEC} s={0.5} />}{T.b < 3 && <V t="0.25 V" p={[-2.4, 2.6, -2.6]} b={1} c={1} col={DEC} s={0.5} />}
+      {T.b < 2 && <V t="25 °C" p={[S[0], 2.8, S[2] - 0.2]} b={0} c={2} col={DEC} s={0.5} />}{T.b < 3 && <V t="0.25 V" p={[-2.4, 2.6, -2.6]} b={1} c={1} col={DEC} s={0.5} />}
       <Lbl t="12-bit ADC" pos={[0.9, 2.1, -1.2]} h={0.42} color="#a9b6c6" o={T.p(2, 1) * (1 - T.p(3, 0))} rot={[-0.35, 0, 0]} />{T.b < 5 && <V t="310" p={[0.9, 2.95, -1.7]} b={2} c={2} col={DEC} s={0.8} />}
       {T.b >= 3 && T.b < 5 && <group rotation={[0, 0, 0]}>{"000100110110".split("").map((c, i) => <Tile key={i} t={c} w={0.5} color={BIN} on={+c} rot={[-0.3, 0, 0]} pos={[(i - 5.5) * 0.56 + (Math.floor(i / 4) - 1) * 0.16 * T.p(4, 0), 1.95, -0.9]} s={pop(i < 3 ? T.p(3, 1, 10) : T.p(3, 1, 14 + (i - 3) * 9))} />)}</group>}
       {T.b === 4 && <><V t="0x136" p={[-2.3, 4.05, -2.0]} b={4} c={1} col={HEX} s={0.62} /><V t="466" p={[3.6, 4.05, -2.0]} b={4} c={2} col={OCT} s={0.62} /></>}

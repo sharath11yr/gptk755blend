@@ -17,12 +17,13 @@ L.scene("ex2", "Example 2: six bits", dict(type="weights", digits="110010", base
   "Next one. A little longer. |One one zero zero one zero. Write the weights first, from the right. |One, two, four, eight, sixteen, thirty two.",
   "Thirty two, |take it. Sixteen, |take it. Eight and four are |zero, so leave them both. Two, |take it. And the last one is |zero.",
   "|Thirty two plus sixteen is forty eight. Plus two. |Fifty.")
-L.scene("ex3", "Example 3: a full byte", dict(type="weights", digits="10101100", base=2, show="0.1", weights="0.2", slow=5, take=["1.1", None, "1.2", None, "1.3", "1.4", None, None], sum="128 + 32 + 8 + 4", sumAt="1.5", total="172", totalAt="1.6"),
+L.scene("ex3", "Example 3: a full byte", dict(type="weights", digits="10101100", base=2, show="0.1", weights="0.2", slow=5, take=["1.1", None, "1.2", None, "1.3", "1.4", None, None], sum="128 + 32 + 8 + 4", sumAt="1.5", total="172", totalAt="1.6", ends=["2.1", "2.2"]),
   ("Now a full byte. Eight bits. |One zero one zero, one one zero zero. The weights go up to |one hundred and twenty eight. Please pause the video, and try it yourself first.", "Pause and try it first"),
-  "Did you try? |One hundred and twenty eight, plus |thirty two, plus |eight, plus |four. |Add them. |One hundred and seventy two. If you have seen an address like one seven two, dot sixteen, on your office network, that one seven two is exactly these eight bits.")
-L.scene("point", "Example 4: after the point", dict(type="weights", digits="101.11", base=2, show="0.1", weights="1.1", take=["2.1", None, "2.2", "2.3", "2.4"], sum="4 + 1 + 0.5 + 0.25", sumAt="2.5", total="5.75", totalAt="2.6", w=1.45),
+  "Did you try? |One hundred and twenty eight, plus |thirty two, plus |eight, plus |four. |Add them. |One hundred and seventy two. If you have seen an address like one seven two, dot sixteen, on your office network, that one seven two is exactly these eight bits.",
+  ("Remember the two exam words. The left one, with the biggest weight, is the |M S B. The right one, with the smallest weight, is the |L S B. That is why we count the weights starting from the L S B."))
+L.scene("point", "Example 4: after the point", dict(type="weights", digits="101.11", base=2, show="0.1", weights="1.1", powers="1.2", take=["2.1", None, "2.2", "2.3", "2.4"], sum="4 + 1 + 0.5 + 0.25", sumAt="2.5", total="5.75", totalAt="2.6", w=1.45),
   "What if there is a point in the middle? |One zero one, point, one one. Do not panic. The same rule continues.",
-  ("Moving left, the weight becomes double. So moving right, it must become |half. After one comes half. Zero point five. And half of that is zero point two five.", "Left: × 2     Right: ÷ 2"),
+  ("Moving left, the weight becomes double. So moving right, it must become |half. After one comes half. Zero point five. And half of that is zero point two five. In powers, that is |two power minus one, and two power minus two.", "Left: × 2     Right: ÷ 2"),
   "So we take |four. We take |one. After the point, we take |zero point five. And |zero point two five. |Add them all. |Five point seven five.")
 L.scene("fast", "The fast way: double and add", dict(type="big", items=[
     dict(t="110101", at="0.1", y=3.0, size=1.3, color="bin"),
@@ -32,12 +33,16 @@ L.scene("fast", "The fast way: double and add", dict(type="big", items=[
   "Now let me show you a faster way, without writing any weights. Take |one one zero one zero one. This time, start from the left. The rule is, double what you have, and add the next bit.",
   "Start with |one. Double it, and add one. |Three. Double it, add zero. |Six. Double it, add one. |Thirteen. Double, add zero. |Twenty six. Double, add one. |Fifty three. So the answer is |fifty three. You can do this in your head, and also this is how a program does it.",
   ("Why does it work? Because when a new bit comes, every old bit moves one place to the left. And moving one place left, means double.", "One place to the left = double"))
-L.scene("dip", "Real use 1: machine address", dict(type="dip", bits="01000110", set="0", weights="0.1", read="0.2", add="1.4", text="64 + 4 + 2 = 70", acc="dec"),
+L.scene("dip", "Real example 1: machine address", dict(type="dip", bits="01000110", set="0", weights="0.1", read="0.2", add="1.4", text="64 + 4 + 2 = 70", acc="dec"),
   "Now let us go back to our machine. Write the |weights above the switches. On this one, the biggest is on the left. A switch that is up means one. So |we read zero one zero zero, zero one one zero.",
   "Only three switches are on. |Sixty four. |Four. And |two. So the address is |seventy. Five seconds. And one warning. Some machines put the smallest weight on the left side, so always check the manual.")
-L.scene("i2c", "Real use 2: finding an LCD", dict(type="weights", digits="0100111", base=2, show="0.1", weights="1.1", take=[None, "1.2", None, None, "1.3", "1.4", "1.5"], sum="32 + 4 + 2 + 1", sumAt="1.6", total="39 = 0x27", totalAt="1.7", tcolor="hex"),
+L.scene("i2c", "Real example 2: finding an LCD", dict(type="weights", digits="0100111", base=2, lcd=["I2C address?", "0100111"], lcdOut="1", show="0.1", weights="1.1", take=[None, "1.2", None, None, "1.3", "1.4", "1.5"], sum="32 + 4 + 2 + 1", sumAt="1.6", total="39 = 0x27", totalAt="1.7", tcolor="hex"),
   "One more from real life. Many small L C D displays use a chip that answers to a seven bit address. The datasheet writes it in binary. |Zero one zero, zero one one one.",
   "Put the |weights. |Thirty two, |four, |two, and |one. |That is thirty nine. And thirty nine in hex is |two seven. That is the famous zero x two seven, that you copy from the internet without knowing where it came from. Now you know.")
+L.scene("ip", "Real example 3: your WiFi router", dict(type="ip", acc="dec", octets=[192, 168, 1, 1], show="0.1", bits="0.2", read=["1.1", "1.3", "1.5", "1.5"], sums=["128 + 64", "128 + 32 + 8", "1", "1"]),
+  "The third example is inside your phone. Open the WiFi details, and you will find the address of your router. In many homes it is |one nine two, dot, one six eight, dot, one, dot, one. But the router does not store any dots. It stores |thirty two bits, in four groups of eight. The dots are only there to help you.",
+  "Let us read them, with today's method. The first group is |one, one, and then six zeros. One hundred and twenty eight, plus sixty four. That is |one hundred and ninety two. The second group is |one zero one zero, one zero zero zero. One hundred and twenty eight, plus thirty two, plus eight. That is |one hundred and sixty eight. And the last two groups are |simply one, and one.",
+  ("And this explains something. No part of this kind of address can ever be more than two hundred and fifty five. Because eight bits cannot hold anything bigger. So if somebody gives you an address with three hundred inside it, you know immediately that it is wrong.", "8 bits: never more than 255"))
 L.scene("ask", "Questions you feel shy to ask", dict(type="ask", acc="dec", items=[
     dict(q="Do zeros in front change the number?", a="NO", lines=["0011 = 11 = 3", "but zeros at the end do: 110 = 6"], at=["0.2", "0.3"]),
     dict(q="Is 1021 a binary number?", a="NO", lines=["binary has only 0 and 1"]),

@@ -1,0 +1,187 @@
+# Digital Electronics: full playlist (one topic, one video)
+
+Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syllabus.py` checks it).
+
+## Digital basics
+
+1. Number Systems (written)
+2. Binary to Decimal (written)
+3. Decimal to Binary (written)
+4. Binary and Octal
+5. Octal and Decimal
+6. Binary and Hexadecimal
+7. Hexadecimal and Decimal
+8. Octal and Hexadecimal
+9. Analog vs Digital: Types of Signals and Systems
+10. Logic Levels and Pulse Waveforms
+11. Digital System Components and Operations
+12. Advantages and Limits of Digital Systems
+
+## Arithmetic
+
+13. Binary Addition and Subtraction
+14. Binary Multiplication and Division
+15. Octal Arithmetic
+16. Hexadecimal Arithmetic
+17. 1's and 2's Complement
+18. 9's, 10's and (r-1)'s, r's Complement
+19. Signed Numbers
+20. Signed Arithmetic and Overflow
+21. Floating Point (IEEE 754)
+
+## Codes
+
+22. Binary Codes: the Big Picture
+23. BCD 8421
+24. Excess-3 Code
+25. Gray Code
+26. ASCII Code
+27. EBCDIC Code
+28. Code Conversion by Hand
+29. Parity and Error Detection
+30. Hamming Code: Error Correction
+31. Block Coding
+
+## Logic gates
+
+32. Logic Gates: the Big Picture
+33. AND Gate
+34. OR Gate
+35. NOT Gate
+36. NAND Gate
+37. NOR Gate
+38. XOR Gate
+39. XNOR Gate
+40. NAND as a Universal Gate: NOT, AND, OR, NOR
+41. XOR and XNOR from NAND
+42. NOR as a Universal Gate: NOT, OR, AND, NAND
+43. XOR and XNOR from NOR
+44. Gates from Diodes and Resistors
+45. CMOS Inverter and Logic
+46. CMOS NAND and NOR
+47. Threshold Logic
+
+## Boolean algebra
+
+48. Boolean Algebra: the Idea
+49. Laws of Boolean Algebra
+50. De Morgan's Theorem
+51. Consensus Theorem
+52. Boolean Functions and Truth Tables
+53. Simplifying with Boolean Algebra
+54. Functional Completeness
+55. Minterms and Maxterms
+56. SOP Form
+57. POS Form
+58. Canonical and Standard Forms
+59. Two-Level Logic
+
+## Minimization
+
+60. K-Map: the Idea and 2 Variables
+61. 3-Variable K-Map
+62. 4-Variable K-Map
+63. Don't Care Conditions
+64. 5-Variable K-Map
+65. 6-Variable K-Map
+66. Quine-McCluskey Method
+67. Variable Entrant Map
+
+## Combinational circuits
+
+68. What is a Combinational Circuit?
+69. Half Adder
+70. Full Adder
+71. Half Subtractor
+72. Full Subtractor
+73. Parallel Adder (Ripple Carry)
+74. Parallel Subtractor and Adder-Subtractor
+75. Carry Look-Ahead Adder
+76. Serial Adder
+77. BCD Adder
+78. Multiplexer
+79. Building Bigger Multiplexers
+80. Boolean Functions with a Multiplexer
+81. Multiplexer as a Universal Gate
+82. Demultiplexer
+83. Decoder
+84. Circuits using a Decoder
+85. Encoder
+86. Priority Encoder
+87. Keyboard Encoder
+88. 7-Segment Display and BCD Decoder
+89. Comparator
+90. Parity Generator and Checker
+91. Code Converters: Binary and BCD
+92. Binary and Gray Code Converter
+93. BCD and Excess-3 Converter
+94. Arithmetic Logic Unit (ALU)
+95. Hazards
+
+## Sequential circuits
+
+96. What is a Sequential Circuit?
+97. One-Bit Memory Cell
+98. Latches
+99. Clock and Triggering
+100. Flip-Flops: the Big Picture
+101. SR Flip-Flop
+102. D Flip-Flop
+103. JK Flip-Flop
+104. Race-Around Condition
+105. Master-Slave JK Flip-Flop
+106. T Flip-Flop
+107. Flip-Flop Conversion: the Method
+108. Converting SR to D, T and JK
+109. Converting JK to D and T
+110. Registers
+111. Shift Registers
+112. SISO Shift Register
+113. SIPO Shift Register
+114. PISO Shift Register
+115. PIPO Register
+116. Bidirectional Shift Register
+117. Universal Shift Register
+118. Uses of Shift Registers
+119. Counters: the Big Picture
+120. Ripple (Asynchronous) Counter
+121. Synchronous Counter
+122. Mod-N and Decade Counters
+123. Ring Counter
+124. Johnson Counter
+125. Counter for Any Sequence
+126. Finite State Machines: Mealy and Moore
+127. Designing a Sequence Detector
+128. State Reduction and Assignment
+129. Algorithmic State Machine Charts
+130. Asynchronous Sequential Circuits
+131. Sequential Binary Multiplier
+
+## Converters, memory and hardware
+
+132. Analog to Digital Converter (ADC)
+133. Digital to Analog Converter (DAC)
+134. ADC and DAC Chips
+135. Memory Devices
+136. RAM and ROM
+137. Cache Memory
+138. Programmable Logic Devices
+139. PLA
+140. PAL
+141. FPGA
+142. Types of Integrated Circuits
+143. Logic Families: TTL, ECL, CMOS
+144. CPU Architecture
+
+## HDL and digital communication
+
+145. Hardware Description Language
+146. Verilog Data Types
+147. Combinational Circuits in Verilog
+148. Sequential Circuits in Verilog
+149. Line Coding: Unipolar, Polar, Bipolar
+150. Scrambling
+151. Baseband and Broadband
+152. Transmission Impairment
+153. Modulation
+154. GATE and Placement Questions: Full Revision

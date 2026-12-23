@@ -10,13 +10,15 @@ class Lesson:
         for r in refs:  # every cue used by the 3D set must exist in the script
             b, c = (r.split(".") + ["0"])[:2]; assert int(b) < len(n) and int(c) <= n[int(b)], f"{name}: no cue {r} (beats have {n})"
     def save(s): s.p.write_text(json.dumps(s.ep, indent=1, ensure_ascii=False)); print(s.ep["id"], len(s.ep["beats"]), "beats", sum(len(b["say"].split()) for b in s.ep["beats"]), "words")
-TIMES = {"at", "show", "weights_at", "powers", "sumAt", "totalAt", "read", "result", "set", "add", "on", "textAt", "until", "coins"}
+TIMES = {"at", "show", "weights_at", "powers", "sumAt", "totalAt", "read", "result", "set", "add", "on", "textAt", "until", "coins", "lcdOut", "out", "lsb", "mix", "bits_at", "change", "off", "avg", "press", "short", "long", "blink"}
 def _refs(o, key=""):
     if isinstance(o, dict):
         for k, v in o.items():
             if k == "weights" and isinstance(v, str): yield v
+            elif k == "bits" and isinstance(v, str) and "." in v: yield v
+            elif k == "read" and isinstance(v, list): yield from v
             elif k in TIMES and isinstance(v, str): yield v
-            elif k in ("steps", "take") or (k == "at" and isinstance(v, list)): yield from (x for x in v if x)
+            elif k in ("steps", "take", "ends", "lights", "levels", "codes") or (k == "at" and isinstance(v, list)): yield from (x for x in v if x)
             else: yield from _refs(v)
     elif isinstance(o, list):
         for v in o: yield from _refs(v)

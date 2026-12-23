@@ -1,7 +1,7 @@
 """Digital Electronics 01 - Number systems. Writes de01_number_systems.json.  "|" = animation cue on the next word."""
 import json, pathlib
 E, CH = [], {"title": "", "hook": "", "quantity": "What is a number system?", "decimal": "Decimal: base 10", "place": "Place value", "switch": "Why computers use binary",
-  "binary": "Binary: base 2", "octal": "Octal: base 8", "hex": "Hexadecimal: base 16", "device": "Inside a real circuit", "faq": "Questions you feel shy to ask", "recap": "Recap"}
+  "binary": "Binary: base 2", "octal": "Octal: base 8", "hex": "Hexadecimal: base 16", "device": "Real example 1: a temperature sensor", "colour": "Real example 2: every colour on your screen", "faq": "Questions you feel shy to ask", "recap": "Recap"}
 def B(scene, say, cap=""): E.append(dict(scene=scene, say=" ".join(say.split()), cap=cap))
 B("hook", "Look at this little display. |It says twenty five degrees. But here is something strange. |Open the chip that sent this number, and you will not find a two anywhere. You will not find a five either.")
 B("hook", "What you will find |is this. One, zero, zero, one, one, zero, one, one, zero. Only ones and zeros.")
@@ -20,6 +20,7 @@ B("place", "The five is sitting in the |units place. So it means five single cub
 B("place", "Every time you move one step to the left, the weight becomes |ten times bigger. One, ten, hundred. In powers, that is |ten power zero, ten power one, ten power two.")
 B("place", "And here is a doubt that many of you have. Why does it start from |power zero, and not from power one? Because the first place must count single things. And ten power zero |is one. If we started from power one, the smallest thing we could count would be ten.", "10⁰ = 1, so the first place counts single things")
 B("place", "That ten, the number of symbols, is called the |base, or the radix. Change the base, and you get a new number system. That is the whole secret.", "Base (radix) = how many symbols you have")
+B("place", "And what if there is a point? Like |three hundred and forty five, point two six. Moving left makes the weight ten times bigger. So moving right makes it ten times smaller. After one comes |one tenth, and then one hundredth. In powers, |ten power minus one, and ten power minus two. The same rule, in every number system.", "Left: 10 times bigger. Right: 10 times smaller.")
 B("switch", "So why does a computer not use base ten, like us? Let us go inside. A processor is made of |transistors. Millions, sometimes billions of them. And in a digital chip, each transistor works like |a tiny switch.")
 B("switch", "When the switch is |on, current flows. We call it one. When it is |off, no current flows. We call it zero.")
 B("switch", "But wait. A wire can carry any voltage. Then why not use |ten voltage levels, one for each digit? Good question. Let us try it. We have three point three volts, and we cut it into ten levels. Each level is only about |one third of a volt.", "3.3 V ÷ 10 levels = 0.33 V each")
@@ -31,6 +32,7 @@ B("binary", "So the wheel goes back to zero, and pushes the next one. |One zero.
 B("binary", "Because the base is two, the weights are powers of two. |One. |Two. |Four. |Eight. Each place is double the place before it.", "Each place is double the one before")
 B("binary", "So what is |one one zero one? Just add the weights where you see a one. |Eight, plus |four, plus |one. That is |thirteen.")
 B("binary", "Eight bits together are called |a byte. The biggest value is when all of them are one. And that is |two hundred and fifty five. This is why you see two hundred and fifty five everywhere in electronics.", "1 byte = 8 bits = 0 to 255")
+B("binary", "Two words you must know for exams. The bit with the biggest weight, on the left side, is called |M S B. The most significant bit. And the bit with the smallest weight, on the right side, is |L S B. The least significant bit. Change the L S B, and the value changes by only one. Change the M S B, and it changes by |one hundred and twenty eight.")
 B("octal", "Now the machine is happy. But you are not. Look at |this number. One one zero, one one one, one zero one. Nine bits. Look away, and try to write it again. Most people |make a mistake. And real registers have thirty two bits, not nine.")
 B("octal", "The computer does not need anything else. We need something shorter, for human eyes. So engineers did a smart thing. They cut the bits into |groups of three.", "Octal is for people, not for the machine")
 B("octal", "Why three? Because three bits can make exactly |eight patterns. From zero zero zero, to one one one. That is zero to seven. Eight patterns, |eight symbols. Nothing is wasted.", "2 × 2 × 2 = 8 patterns")
@@ -50,6 +52,9 @@ B("device", "Inside the chip, that number is |one, zero, zero, one, one, zero, o
 B("device", "When the engineer opens the debugger, the same bits are shown as |one three six, in hex. In octal, it would be |four six six. Easy to read, and easy to check.")
 B("device", "And at the end, the program |does the maths, and sends the answer to the display in |decimal. Because you are a human, and you like ten symbols.")
 B("device", "So remember this. |Binary is for the machine. |Octal and hex are for the engineer. And |decimal is for the user.")
+B("colour", "Here is a second real example, and you are looking at it right now. Your screen. Every single dot on it is made of three small lights. |Red, |green, and |blue.")
+B("colour", "The brightness of each light is stored in one byte. So it can go from zero, fully off, to two hundred and fifty five, fully on. Now let us mix them. |Red is full, two hundred and fifty five. |Green is about half, one hundred and twenty eight. |Blue is off, zero. And what your eye sees is |orange.", "One light = one byte = 0 to 255")
+B("colour", "Now, how does a designer write this orange? In binary, it is twenty four bits. Nobody wants to read that. So they write it in hex, two symbols for each light. |F F, for two hundred and fifty five. |Eight zero, for one hundred and twenty eight. And |zero zero. This is the colour code that you see in every design app. And now, you can read it.")
 B("faq", "Now, the silly questions. The ones you feel shy to ask. First. |Does the computer convert binary into hex inside? |No. Hex is only how we show it on the screen. The bits stay the same.")
 B("faq", "Second. |Is hex more accurate than binary? |No. It is the same number, just with fewer symbols.")
 B("faq", "Third. |Is one zero always ten? |Only in decimal. In binary, it is |two. In octal, it is |eight. In hex, it is |sixteen. This is why we write the small base number below it.")
@@ -58,6 +63,7 @@ B("faq", "Fifth. |Why not base three? |It was tried. In nineteen fifty eight, a 
 B("recap", "Let us put everything together. |Decimal, base ten. |Binary, base two. |Octal, base eight. Three bits for each symbol. |Hexadecimal, base sixteen. Four bits for each symbol. The same quantity, written in four ways.")
 B("recap", "And now, it is your turn. |One zero one one zero one. Tell me its value in octal, in hex, and in decimal. Pause here, and try. Then write your answer in the comments.", "Write it in octal, hex and decimal")
 B("recap", "In the next video, we will convert any number into any other system, step by step. And also, numbers with a point. This is Get Your Roots. See you there.", "Next: every conversion, step by step")
-ep = dict(id="de01", title="Number Systems", chapters=CH, kokoro_voice="af_heart", speed=0.97, beats=E)
+SETS = {"colour": dict(type="rgb", acc="hex", hex="FF8000", name="orange", lights=["0.1", "0.2", "0.3"], levels=["1.1", "1.2", "1.3"], mix="1.4", codes=["2.1", "2.2", "2.3"])}
+ep = dict(id="de01", sets=SETS, title="Number Systems", chapters=CH, kokoro_voice="af_heart", speed=0.97, beats=E)
 p = pathlib.Path(__file__).with_suffix(".json"); p.write_text(json.dumps(ep, indent=1, ensure_ascii=False))
 print(len(E), "beats", sum(len(b["say"].split()) for b in E), "words")
