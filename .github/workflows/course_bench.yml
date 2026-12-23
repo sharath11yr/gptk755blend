@@ -1,0 +1,35 @@
+name: 3D course - drawing speed test
+# Draws the same frames with the old and the new drawing library, and compares time and pictures.
+on:
+  workflow_dispatch:
+    inputs:
+      ep: {description: "lesson", default: "de02_binary_to_decimal"}
+      frames: {description: "frame ranges, space separated", default: "3000-3079 9000-9079"}
+permissions: {contents: read}
+env: {GH_TOKEN: "${{ github.token }}", EP: "${{ inputs.ep }}", FR: "${{ inputs.frames }}"}
+defaults: {run: {working-directory: studio/explainer}}
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          for t in 1 2 3 4; do sudo timeout -k 5 150 sh -c 'apt-get update -qq && apt-get install -y -qq libegl1 libgl1-mesa-dri libgles2 ffmpeg > /dev/null' && break; [ $t = 4 ] && exit 1; sleep 5; done
+          npm ci || npm install
+          gh release download "course-$EP" -p voice.tgz && tar xzf voice.tgz
+          python3 course_sync.py "episodes/course/$EP.json" props.json
+          curl -fsSL --retry 5 -o /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-headless-shell-linux64.zip
+          unzip -q /tmp/c.zip -d /tmp/chrome; B=/tmp/chrome/chrome-headless-shell-linux64/chrome-headless-shell; "$B" --version; nproc
+          npx remotion bundle src/index.ts --out-dir=build --log=error; npx remotion browser ensure
+          o="--props=props.json --muted --crf=17 --timeout=180000 --log=error"; k=0
+          for r in $FR; do k=$((k+1))
+            s=$(date +%s); npx remotion render build Course3D old$k.mp4 $o --frames=$r --concurrency=4 --gl=swangle; e=$(date +%s); echo "frames $r old: $((e-s)) s" | tee -a $GITHUB_STEP_SUMMARY
+            s=$(date +%s); LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1 python3 course_render.py build Course3D props.json $r new$k.mp4 "$B"; e=$(date +%s); echo "frames $r new: $((e-s)) s" | tee -a $GITHUB_STEP_SUMMARY
+            ffmpeg -hide_banner -i old$k.mp4 -i new$k.mp4 -lavfi "ssim;[0:v][1:v]psnr" -f null - 2>&1 | grep -i "ssim\|psnr" | tee -a $GITHUB_STEP_SUMMARY
+            ffmpeg -y -loglevel error -i old$k.mp4 -i new$k.mp4 -filter_complex "[0:v]select='eq(n,40)'[a];[1:v]select='eq(n,40)'[b];[a][b]hstack" -frames:v 1 cmp$k.png
+          done
+      - uses: actions/upload-artifact@v4
+        with: {name: bench, path: "studio/explainer/cmp*.png", retention-days: 3}
