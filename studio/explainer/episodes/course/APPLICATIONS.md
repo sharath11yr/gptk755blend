@@ -26,6 +26,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 16 Hexadecimal arithmetic | flag emoji = two numbers, check number of a program file, address of an item in the bag of a game |
 | 17 Complements | a clock that only goes forward, one switch for plus and minus in a processor, X-ray with inverted picture, noise-cancelling headphones, who chooses the check number of a program file |
 | 18 9's, 10's, r's complement | office calculator of 1887 with two digits on every key, change in a shop, last digit of a bar code |
+| 19 Signed numbers | a mouse that moves to the left, a phone game that feels the tilt, dates before 1970 are negative seconds |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
