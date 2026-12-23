@@ -10,12 +10,11 @@
   "ex2": "Example 2: six bits",
   "ex3": "Example 3: a full byte",
   "point": "Example 4: after the point",
-  "fast": "The fast way: double and add",
+  "fast": "The easy way: double and add",
   "dip": "Real example 1: machine address",
   "i2c": "Real example 2: finding an LCD",
   "ip": "Real example 3: your WiFi router",
-  "doubts": "Clearing common doubts",
-  "recap": "Recap",
+  "recap": "The whole lesson in one picture",
   "home": "Your turn",
   "end": ""
  },
@@ -163,71 +162,16 @@
    "w": 1.45
   },
   "fast": {
-   "type": "big",
-   "items": [
-    {
-     "t": "110101",
-     "at": "0.1",
-     "y": 3.0,
-     "size": 1.3,
-     "color": "bin"
-    },
-    {
-     "t": "start: 1",
-     "at": "1.1",
-     "y": 1.3,
-     "x": -4.8,
-     "size": 0.75,
-     "flat": 1
-    },
-    {
-     "t": "1 × 2 + 1 = 3",
-     "at": "1.2",
-     "y": 0.2,
-     "x": -4.8,
-     "size": 0.75,
-     "flat": 1
-    },
-    {
-     "t": "3 × 2 + 0 = 6",
-     "at": "1.3",
-     "y": -0.9,
-     "x": -4.8,
-     "size": 0.75,
-     "flat": 1
-    },
-    {
-     "t": "6 × 2 + 1 = 13",
-     "at": "1.4",
-     "y": 1.3,
-     "x": 3.6,
-     "size": 0.75,
-     "flat": 1
-    },
-    {
-     "t": "13 × 2 + 0 = 26",
-     "at": "1.5",
-     "y": 0.2,
-     "x": 3.6,
-     "size": 0.75,
-     "flat": 1
-    },
-    {
-     "t": "26 × 2 + 1 = 53",
-     "at": "1.6",
-     "y": -0.9,
-     "x": 3.6,
-     "size": 0.75,
-     "flat": 1,
-     "color": "dec"
-    },
-    {
-     "t": "53",
-     "at": "1.7",
-     "y": -2.3,
-     "size": 1.1,
-     "color": "dec"
-    }
+   "type": "doubling",
+   "bits": "110101",
+   "show": "0.1",
+   "steps": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "1.6"
    ]
   },
   "dip": {
@@ -290,96 +234,31 @@
     "1"
    ]
   },
-  "doubts": {
-   "type": "doubt",
-   "acc": "dec",
-   "items": [
-    {
-     "h": "Zeros at the front, zeros at the end",
-     "a": "0011 = 11",
-     "lines": [
-      "both are 3",
-      "but 110 is 6"
-     ],
-     "at": [
-      "0.2",
-      "0.3"
-     ]
-    },
-    {
-     "h": "Is it a binary number?",
-     "a": "only 0 and 1",
-     "color": "dec",
-     "lines": [
-      "1021 is not binary"
-     ]
-    },
-    {
-     "h": "Odd or even, at a glance",
-     "a": "last bit",
-     "lines": [
-      "ends with 1: odd",
-      "ends with 0: even"
-     ]
-    },
-    {
-     "h": "When all the bits are 1",
-     "a": "next weight − 1",
-     "lines": [
-      "1111 = 16 − 1 = 15",
-      "11111111 = 256 − 1 = 255"
-     ],
-     "at": [
-      "3.3",
-      "3.4"
-     ]
-    }
-   ]
-  },
   "recap": {
-   "type": "cards",
-   "items": [
-    {
-     "big": "1 2 4",
-     "color": "soft",
-     "at": "0.1",
-     "size": 0.9,
-     "lines": [
-      "write weights",
-      "from the right"
-     ]
-    },
-    {
-     "big": "1",
-     "color": "bin",
-     "at": "0.2",
-     "size": 1.3,
-     "lines": [
-      "take the weight",
-      "0 = leave it"
-     ]
-    },
-    {
-     "big": "+",
-     "color": "dec",
-     "at": "0.3",
-     "size": 1.3,
-     "lines": [
-      "add them",
-      "that is your answer"
-     ]
-    },
-    {
-     "big": "0.5",
-     "color": "hex",
-     "at": "0.4",
-     "size": 1.0,
-     "lines": [
-      "after the point:",
-      "0.5, 0.25, 0.125"
-     ]
-    }
-   ]
+   "type": "weights",
+   "acc": "bin",
+   "digits": "1011.1",
+   "base": 2,
+   "show": "0.1",
+   "weights": "0.2",
+   "take": [
+    "0.3",
+    "0.3",
+    "0.3",
+    "0.3",
+    "0.3"
+   ],
+   "products": [
+    "8",
+    "",
+    "2",
+    "1",
+    "0.5"
+   ],
+   "sum": "8 + 2 + 1 + 0.5",
+   "sumAt": "0.4",
+   "total": "11.5",
+   "totalAt": "0.4"
   },
   "home": {
    "type": "home",
@@ -501,17 +380,17 @@
   },
   {
    "scene": "fast",
-   "say": "Now let me show you a faster way, without writing any weights. Take |one one zero one zero one. This time, start from the left. The rule is, double what you have, and add the next bit.",
+   "say": "Now let me show you a much easier way. No weights at all. Take |one one zero one zero one. We start from the left, and we use real balls. There is only one rule. Double what you have, and add the next bit.",
    "cap": ""
   },
   {
    "scene": "fast",
-   "say": "Start with |one. Double it, and add one. |Three. Double it, add zero. |Six. Double it, add one. |Thirteen. Double, add zero. |Twenty six. Double, add one. |Fifty three. So the answer is |fifty three. You can do this in your head, and also this is how a program does it.",
+   "say": "The first bit is |one. So, one ball. The next bit is one. |Double it, two balls, and add one. Three. Next is zero. |Double it. Six, and nothing to add. Next is one. |Double, twelve, and one more. Thirteen. Then zero. |Just double. Twenty six. And the last bit is one. |Double, fifty two, and one more. Fifty three balls. That is the answer.",
    "cap": ""
   },
   {
    "scene": "fast",
-   "say": "Why does it work? Because when a new bit comes, every old bit moves one place to the left. And moving one place left, means double.",
+   "say": "Why does it work? Because when a new bit comes, every old bit moves one place to the left. And moving one place left means double. You can do this in your head, and you never have to remember a weight.",
    "cap": "One place to the left = double"
   },
   {
@@ -550,28 +429,8 @@
    "cap": "8 bits: never more than 255"
   },
   {
-   "scene": "doubts",
-   "say": "Now let me clear a few doubts that students usually get in this topic. |First, zeros. |A zero at the front changes nothing. Zero zero one one is still three. |But a zero at the end does change it. One one zero is six.",
-   "cap": ""
-  },
-  {
-   "scene": "doubts",
-   "say": "|Next, how to recognise a binary number. |Only zero and one are allowed. So one zero two one is not binary, because it has a two. This is a favourite trick in exams.",
-   "cap": ""
-  },
-  {
-   "scene": "doubts",
-   "say": "|You can also see at a glance if a number is odd or even. Just look at |the last bit. Every other weight is an even number. Only the last weight is one. So if it ends with one, it is odd.",
-   "cap": ""
-  },
-  {
-   "scene": "doubts",
-   "say": "|And when all the bits are one, you do not have to add anything. |Take the next weight, and subtract one. |Four ones. The next weight is sixteen. So fifteen. |Eight ones. Two hundred and fifty six, minus one. Two hundred and fifty five.",
-   "cap": ""
-  },
-  {
    "scene": "recap",
-   "say": "So, three steps. |Write the weights from the right, doubling each time. |Take the weights where you see a one. |And add. After the point, |the weights become half, and half again.",
+   "say": "Let us see the whole lesson once more, on |one number. |Write the weights. To the left they double, and after the point they become half. |Take only the weights where you see a one. |And add them. Eleven and a half. That is everything.",
    "cap": ""
   },
   {

@@ -243,18 +243,6 @@ const Device: Set = {
     </>; },
 };
 /* 9 ---- questions */
-const Q: React.FC<{ T: Clock; b: number; q: string; children?: any }> = ({ T, b, q, children }) => <><Box size={[0.07, 1.0, 0.07]} pos={[-7.0, 3.3, 0]} color={DEC} glow={0.8} r={0.01} s={T.p(b, 0, 16)} /><Lbl t={q} pos={[-6.7, 3.3, 0]} h={0.86} o={T.p(b, 1)} left />{children}</>;
-const Faq: Set = {
-  acc: DEC, cam: [["0.0", 0, 0.9, 15.5, 0, 0.7, 0]],
-  C: ({ T }) => { const b = T.b;
-    if (b === 0) return <Q T={T} b={0} q="Inside the chip, there are only bits">
-      <group position={[-3.8, -0.8, 0]}><Row s="11010110" w={0.78} gap={0.08} dim0 pops={() => T.p(0, 1)} /><Lbl t="inside the chip" pos={[0, -1.0, 0.2]} h={0.55} color={BIN} o={T.p(0, 1)} /></group>
-      <group position={[4.4, -0.7, 0]}><Box size={[3.8, 2.3, 0.2]} color="#0f1a2b" r={0.12} s={pop(T.p(0, 2, 20))} /><D3 t="D6" pos={[0, 0, 0.2]} size={1.1} color={HEX} s={pop(T.p(0, 2, 26))} /><Lbl t="on your screen" pos={[0, -1.55, 0.2]} h={0.55} color={HEX} o={T.p(0, 2, 30)} /></group></Q>;
-    if (b === 1) return <Q T={T} b={1} q="Hex is shorter, not more accurate"><Row s="11010110" x={-3.8} y={-0.7} w={0.78} gap={0.08} dim0 pops={() => T.p(1, 1)} /><D3 t="=" pos={[1.1, -0.7, 0]} size={1.1} s={pop(T.p(1, 2))} /><D3 t="D6" pos={[3.0, -0.7, 0]} size={1.3} color={HEX} s={pop(T.p(1, 1))} /><D3 t="=" pos={[4.9, -0.7, 0]} size={1.1} s={pop(T.p(1, 2, 24))} /><D3 t="214" pos={[6.9, -0.7, 0]} size={1.0} color={DEC} s={pop(T.p(1, 2, 24))} /></Q>;
-    if (b === 2) return <Q T={T} b={2} q="10 does not always mean ten">{[["10", "decimal", "10", DEC, 2], ["2", "binary", "2", BIN, 3], ["8", "octal", "8", OCT, 4], ["16", "hex", "16", HEX, 5]].map(([sub, n, v, c, q]: any, i) => { const x = (i - 1.5) * 3.9; return <group key={i}><D3 t="10" pos={[x - 0.25, 1.1, 0]} size={1.35} color={c} s={pop(T.p(2, 1, 12 + i * 4))} /><Lbl t={sub} pos={[x + (sub.length > 1 ? 1.2 : 0.95), 0.45, 0.3]} h={0.72} o={T.p(2, q)} /><Lbl t="=" pos={[x, -0.35, 0.3]} h={0.8} o={T.p(2, q)} /><D3 t={v} pos={[x, -1.6, 0.3]} size={1.2} s={pop(T.p(2, q))} /></group>; })}</Q>;
-    if (b === 3) return <Q T={T} b={3} q="129 is not an octal number">{"129".split("").map((d, i) => <Tile key={i} t={d} w={2.0} color={d === "9" && T.p(3, 2) > 0.5 ? RED : OCT} pos={[(i - 1) * 2.4, 0.3, 0]} s={pop(T.p(3, 1, 12 + i * 5))} />)}<Lbl t="octal digits: 0 to 7" pos={[0, -1.8, 0.4]} h={0.75} color={OCT} o={T.p(3, 2, 30)} /></Q>;
-    return <Q T={T} b={4} q="Why two levels, and not three">{range(3).map((i) => <Box key={i} size={[5, 0.95, 0.4]} pos={[-3.4, -1.7 + i * 1.3, 0]} color={["#465466", DEC, BIN][i]} glow={0.12} s={pop(T.p(4, 1, 14 + i * 6))} />)}{range(3).map((i) => <Lbl key={i} t={["level 0", "level 1", "level 2"][i]} pos={[-3.4, -1.7 + i * 1.3, 0.3]} h={0.55} color="#0d1a2c" o={T.p(4, 1, 20 + i * 6)} />)}<D3 t="1958" pos={[3.9, 0.5, 0]} size={1.4} color={DEC} s={pop(T.p(4, 2))} /><Lbl t="Setun, Moscow: a real base-3 computer" pos={[3.9, -0.9, 0.2]} h={0.44} o={T.p(4, 2, 30)} /></Q>; },
-};
 /* 10 --- recap */
 const Recap: Set = {
   acc: BIN, cam: [["0.0", 0, 1.6, 16.5, 0, 0.5, 0], ["1.0", 0, 1.0, 14, 0, 0.5, 0], ["2.0", 0, 1.4, 15, 0, 0.5, 0]],
@@ -264,4 +252,4 @@ const Recap: Set = {
     if (T.b === 1) return <><Row s="101101" w={1.8} gap={0.2} y={2.1} dim0 pops={(i) => T.p(1, 1, 12 + i * 8)} />{[["octal", OCT], ["hex", HEX], ["decimal", DEC]].map(([n, c], i) => <group key={i} position={[(i - 1) * 4.2, -0.9, 0]}><Tile t="?" w={1.6} color={c} pos={[0, 0, 0]} s={pop(T.p(1, 1, 60 + i * 14))} /><Lbl t={n} pos={[0, 1.35, 0.3]} h={0.55} color={c} o={T.p(1, 1, 60 + i * 14)} /></group>)}</>;
     return <><D3 t="GetYr" pos={[0, 1.6, 0]} size={2.0} color="#e6eefb" glow={0.03} s={pop(T.p(2, 0, 20))} /><Lbl t="Get Your Roots" pos={[0, -0.1, 0.3]} h={0.95} color={BIN} o={T.p(2, 0, 40)} /></>; },
 };
-export const SETS: Record<string, Set> = { hook: Hook, title: Title, quantity: Quantity, decimal: Decimal, place: Place, switch: Switch, binary: Binary, octal: Octal, hex: Hex, device: Device, faq: Faq, recap: Recap };
+export const SETS: Record<string, Set> = { hook: Hook, title: Title, quantity: Quantity, decimal: Decimal, place: Place, switch: Switch, binary: Binary, octal: Octal, hex: Hex, device: Device, recap: Recap };

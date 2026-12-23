@@ -10,7 +10,7 @@ class Lesson:
         for r in refs:  # every cue used by the 3D set must exist in the script
             b, c = (r.split(".") + ["0"])[:2]; assert int(b) < len(n) and int(c) <= n[int(b)], f"{name}: no cue {r} (beats have {n})"
     def save(s): s.p.write_text(json.dumps(s.ep, indent=1, ensure_ascii=False)); print(s.ep["id"], len(s.ep["beats"]), "beats", sum(len(b["say"].split()) for b in s.ep["beats"]), "words")
-TIMES = {"at", "show", "weights_at", "powers", "sumAt", "totalAt", "read", "result", "set", "add", "on", "textAt", "until", "coins", "lcdOut", "out", "lsb", "mix", "bits_at", "change", "off", "avg", "press", "short", "long", "blink", "split", "pad", "resultAt", "drop", "namesAt", "wordsAt", "digitsAt", "focus", "dial", "reply", "tagAt", "alarm", "alarmAt", "first", "bytes", "tap", "field", "card", "hex", "noteAt", "pinsAt", "warm", "tempAt", "needle", "hot", "move", "three", "four", "divide", "weightsAt"}
+TIMES = {"at", "show", "weights_at", "powers", "sumAt", "totalAt", "read", "result", "set", "add", "on", "textAt", "until", "coins", "lcdOut", "out", "lsb", "mix", "bits_at", "change", "off", "avg", "press", "short", "long", "blink", "split", "pad", "resultAt", "drop", "namesAt", "wordsAt", "digitsAt", "focus", "dial", "reply", "tagAt", "alarm", "alarmAt", "first", "bytes", "tap", "field", "card", "hex", "noteAt", "pinsAt", "warm", "tempAt", "needle", "hot", "move", "three", "four", "divide", "weightsAt", "lineAt", "fill", "count", "second", "leftAt", "rightAt", "vAt", "level"}
 def _refs(o, key=""):
     if isinstance(o, dict):
         for k, v in o.items():

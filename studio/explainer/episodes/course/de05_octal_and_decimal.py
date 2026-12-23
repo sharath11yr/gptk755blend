@@ -44,13 +44,6 @@ L.scene("chmod", "Real example 3: a famous Python mistake", dict(type="code", ac
   "The third example. In the last lesson, we used the file code seven five five. Now somebody writes the same thing in Python. |Change mode, seven five five. No error. But look at |the permissions. This is completely wrong. The owner cannot even read the file.",
   ("What happened? Linux needs seven five five in octal. But Python saw a normal decimal number. Seven hundred and fifty five. And in octal, that is |one three six three. So totally different switches were turned on.", "755 ÷ 8 = 94 r 3,   94 ÷ 8 = 11 r 6,   11 ÷ 8 = 1 r 3"),
   "The correct way is |zero, letter o, seven five five. It tells Python, this is octal. And its decimal value is |four hundred and ninety three. Now |everything is right. The same three digits, in two number systems, are two different numbers.")
-L.scene("doubts", "Clearing common doubts", dict(type="doubt", acc="dec", items=[
-    dict(h="What to divide by", a="the new base", asize=0.9, lines=["to octal: divide by 8", "to binary: divide by 2"], at=["0.3", "0.4"]),
-    dict(h="What can be left over", a="only 0 to 7", color="oct", lines=["8 left over = one more group fits"]),
-    dict(h="144 and 100 can be equal", a="same number", asize=0.9, lines=["144 in octal = 100 in decimal", "always write the base"])]),
-  "Now let me clear a few doubts. |First, what to divide by. |Always the base that you want to reach. |Going to octal, divide by eight. |Going to binary, divide by two.",
-  "|Second, the left over. |It can only be zero to seven. If eight balls are left, you can make one more full column. So if you ever get an eight or a nine, go back, and check your division.",
-  "|And third. One four four in octal, and one hundred in decimal, |are the same number. In octal, every place is worth less, so the number looks bigger. That is why we always write the base with the number.")
 L.scene("home", "Your turn", dict(type="home", items=[dict(t="245", color="oct", to="dec", label="decimal", at="0.1"), dict(t="83", color="dec", to="oct", label="octal", at="0.2"), dict(t="12.5", color="dec", to="oct", label="octal", at="0.3")]),
   "Your turn. |Two four five in octal, into decimal. |Eighty three, into octal. And |twelve point five, into octal. Try all three, check them, and write your answers in the comments.")
 L.scene("end", "", dict(type="end"), ("In the next lesson, we meet the system that every engineer uses every day. Binary and hexadecimal. This is Get Your Roots. See you there.", "Next: Binary and Hexadecimal"))

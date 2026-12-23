@@ -1,7 +1,7 @@
 """Digital Electronics 01 - Number systems. Writes de01_number_systems.json.  "|" = animation cue on the next word."""
 import json, pathlib
 E, CH = [], {"title": "", "hook": "", "quantity": "What is a number system?", "decimal": "Decimal: base 10", "place": "Place value", "switch": "Why computers use binary",
-  "binary": "Binary: base 2", "octal": "Octal: base 8", "hex": "Hexadecimal: base 16", "device": "Real example 1: a temperature sensor", "colour": "Real example 2: every colour on your screen", "faq": "Clearing common doubts", "recap": "Recap"}
+  "binary": "Binary: base 2", "octal": "Octal: base 8", "hex": "Hexadecimal: base 16", "base": "Why we write the base", "device": "Real example 1: a temperature sensor", "colour": "Real example 2: every colour on your screen", "recap": "Recap"}
 def B(scene, say, cap=""): E.append(dict(scene=scene, say=" ".join(say.split()), cap=cap))
 B("hook", "Look at this little display. |It says twenty five degrees. But here is something strange. |Open the chip that sent this number, and you will not find a two anywhere. You will not find a five either.")
 B("hook", "What you will find |is this. One, zero, zero, one, one, zero, one, one, zero. Only ones and zeros.")
@@ -45,6 +45,8 @@ B("hex", "So if octal is good, why do we need hexadecimal? Because of |the byte.
 B("hex", "Four bits make |sixteen patterns, so we need sixteen symbols. But we only have ten digits. After nine, what do we write? We cannot write ten, because ten is two digits. So we borrow letters. |The letter A is ten. |B is eleven. |C is twelve. |D is thirteen. |E is fourteen. And |F is fifteen.")
 B("hex", "Now take this byte. |One one zero one. That is |eight, plus four, plus one. Thirteen. And thirteen is |D. Then zero one one zero. That is |four plus two. |Six. So the full byte is just |D six.")
 B("hex", "Eight bits became two symbols. So |thirty two bits become only eight symbols. This is why memory addresses, colour codes, and chip registers are written in hex. And the |zero x in front? It has no value. It only says, what follows is hex.", "32 bits → 8 hex digits")
+B("base", "One more thing, before the real examples. Look at this. |One, zero. How much is it? You cannot say it yet, because it depends on the system. |In decimal, it is ten balls. |In binary, the same one zero is only two balls. |In octal, it is eight. |And in hex, it is sixteen.", "Same writing, different quantity")
+B("base", "So we write |the base, as a small number at the bottom. Now nobody can make a mistake. In code, you cannot write small numbers at the bottom. So there, |zero b in front means binary, and zero x means hex.", "Always write the base")
 B("device", "Now let us see all of this in a real circuit. This is an |L M thirty five temperature sensor, connected to an E S P thirty two. The room is at |twenty five degrees.")
 B("device", "This sensor gives ten millivolts for every degree. So twenty five degrees becomes |zero point two five volts. This is still analog. The processor cannot store a voltage like this.", "LM35: 10 mV per °C → 0.25 V")
 B("device", "So the signal goes into the |ADC, the analog to digital converter. Take an ideal twelve bit ADC, with a three point three volt reference. Zero point two five, divided by three point three, multiplied by four thousand and ninety five. The answer is |three hundred and ten.", "0.25 ÷ 3.3 × 4095 = 310")
@@ -55,15 +57,10 @@ B("device", "So remember this. |Binary is for the machine. |Octal and hex are fo
 B("colour", "Here is a second real example, and you are looking at it right now. Your screen. Every single dot on it is made of three small lights. |Red, |green, and |blue.")
 B("colour", "The brightness of each light is stored in one byte. So it can go from zero, fully off, to two hundred and fifty five, fully on. Now let us mix them. |Red is full, two hundred and fifty five. |Green is about half, one hundred and twenty eight. |Blue is off, zero. And what your eye sees is |orange.", "One light = one byte = 0 to 255")
 B("colour", "Now, how does a designer write this orange? In binary, it is twenty four bits. Nobody wants to read that. So they write it in hex, two symbols for each light. |F F, for two hundred and fifty five. |Eight zero, for one hundred and twenty eight. And |zero zero. This is the colour code that you see in every design app. And now, you can read it.")
-B("faq", "Before we finish, let me clear a few doubts that students usually get in this topic. First. |The computer never converts binary into hex inside. There are only bits. |Hex is just how we show them on the screen.")
-B("faq", "Second. |Hex is not more accurate than binary. |It is the same number, only written with fewer symbols.")
-B("faq", "Third. |One zero does not always mean ten. |Only in decimal. In binary, it is |two. In octal, it is |eight. In hex, it is |sixteen. This is why we write the small base number below it.")
-B("faq", "Fourth. |One two nine cannot be an octal number. |Nine does not exist there. The biggest digit is always one less than the base.")
-B("faq", "And fifth. |Why do we use two levels, and not three? |Three was tried. In nineteen fifty eight, a computer in Moscow called Setun used three levels. It worked. But switches with two levels were easier to build, so binary won.")
 B("recap", "Let us put everything together. |Decimal, base ten. |Binary, base two. |Octal, base eight. Three bits for each symbol. |Hexadecimal, base sixteen. Four bits for each symbol. The same quantity, written in four ways.")
 B("recap", "And now, it is your turn. |One zero one one zero one. Tell me its value in octal, in hex, and in decimal. Pause here, and try. Then write your answer in the comments.", "Write it in octal, hex and decimal")
 B("recap", "In the next video, we will convert any number into any other system, step by step. And also, numbers with a point. This is Get Your Roots. See you there.", "Next: every conversion, step by step")
-SETS = {"colour": dict(type="rgb", acc="hex", hex="FF8000", name="orange", lights=["0.1", "0.2", "0.3"], levels=["1.1", "1.2", "1.3"], mix="1.4", codes=["2.1", "2.2", "2.3"])}
+SETS = {"base": dict(type="tens", acc="dec", show="0.1", steps=["0.2", "0.3", "0.4", "0.5"], base="1.1", code="1.2"), "colour": dict(type="rgb", acc="hex", hex="FF8000", name="orange", lights=["0.1", "0.2", "0.3"], levels=["1.1", "1.2", "1.3"], mix="1.4", codes=["2.1", "2.2", "2.3"])}
 ep = dict(id="de01", sets=SETS, title="Number Systems", chapters=CH, kokoro_voice="af_heart", speed=0.97, beats=E)
 p = pathlib.Path(__file__).with_suffix(".json"); p.write_text(json.dumps(ep, indent=1, ensure_ascii=False))
 print(len(E), "beats", sum(len(b["say"].split()) for b in E), "words")

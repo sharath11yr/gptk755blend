@@ -16,7 +16,6 @@
   "pwm": "Real example 1: motor speed",
   "remote": "Real example 2: the TV remote",
   "never": "Real example 3: why 0.1 + 0.2 is strange",
-  "doubts": "Clearing common doubts",
   "home": "Your turn",
   "end": ""
  },
@@ -222,47 +221,34 @@
    ]
   },
   "bits": {
-   "type": "cards",
-   "items": [
+   "type": "towers",
+   "acc": "bin",
+   "line": 1000,
+   "lineAt": "0.1",
+   "bars": [
     {
-     "big": "8",
-     "color": "bin",
-     "at": "0.1",
-     "size": 1.4,
-     "lines": [
-      "bits",
-      "up to 255"
-     ]
+     "n": 5,
+     "at": "0.2"
     },
     {
-     "big": "10",
-     "color": "dec",
-     "at": "0.2",
-     "size": 1.4,
-     "lines": [
-      "bits",
-      "up to 1023"
-     ]
+     "n": 6,
+     "at": "0.2"
     },
     {
-     "big": "12",
-     "color": "oct",
-     "at": "0.3",
-     "size": 1.4,
-     "lines": [
-      "bits",
-      "up to 4095"
-     ]
+     "n": 7,
+     "at": "0.2"
     },
     {
-     "big": "16",
-     "color": "hex",
-     "at": "0.4",
-     "size": 1.4,
-     "lines": [
-      "bits",
-      "up to 65535"
-     ]
+     "n": 8,
+     "at": "0.3"
+    },
+    {
+     "n": 9,
+     "at": "0.4"
+    },
+    {
+     "n": 10,
+     "at": "0.5"
     }
    ]
   },
@@ -342,47 +328,6 @@
    "result": "1.2",
    "asize": 0.72,
    "acc": "red"
-  },
-  "doubts": {
-   "type": "doubt",
-   "acc": "dec",
-   "items": [
-    {
-     "h": "Where exactly to stop",
-     "a": "at zero",
-     "lines": [
-      "1 ÷ 2 = 0, left over 1",
-      "forget it, and you lose the first bit"
-     ],
-     "at": [
-      "0.2",
-      "0.3"
-     ]
-    },
-    {
-     "h": "Four bits in an 8-bit register",
-     "a": "add zeros in front",
-     "asize": 0.8,
-     "lines": [
-      "1101 → 00001101",
-      "the value is still 13"
-     ]
-    },
-    {
-     "h": "Division or coins?",
-     "a": "division in exams",
-     "color": "dec",
-     "asize": 0.8,
-     "lines": [
-      "the steps give you marks",
-      "coins: a fast way to check"
-     ],
-     "at": [
-      "2.2",
-      "2.3"
-     ]
-    }
-   ]
   },
   "home": {
    "type": "home",
@@ -519,8 +464,8 @@
   },
   {
    "scene": "bits",
-   "say": "A very common interview question. How many bits do you need for the number one thousand? Keep doubling until you cross it. |Eight bits go up to two hundred and fifty five. Not enough. |Ten bits go up to one thousand and twenty three. Enough. So the answer is ten. |Twelve bits go up to four thousand and ninety five, that is a common A D C. And |sixteen bits go up to sixty five thousand, five hundred and thirty five.",
-   "cap": ""
+   "say": "A very common interview question. How many bits do you need for the number |one thousand? No formula. Just watch. Every new bit |doubles the tower. |With eight bits, we can count two hundred and fifty six values. Far too short. |Nine bits, five hundred and twelve. Still below the line. |Ten bits, one thousand and twenty four. Now we have crossed it. So the answer is ten bits.",
+   "cap": "Keep doubling until you cross the number"
   },
   {
    "scene": "led",
@@ -561,21 +506,6 @@
    "scene": "never",
    "say": "So in binary, |zero point one never ends. |The computer has to cut it somewhere, so it stores a value that is very, very close, but not exact. This is why, if you add zero point one and zero point two in Python, you get zero point three, followed by many zeros, and a four. It is not a bug. It is binary.",
    "cap": "0.1 + 0.2 = 0.30000000000000004"
-  },
-  {
-   "scene": "doubts",
-   "say": "Now let me clear the doubts that come up most often. |First, when to stop. Always |at zero, not at one. One divided by two is zero, and one is left over. |If you forget this last step, you lose the biggest bit, and the full answer is wrong. This is the most common mistake.",
-   "cap": ""
-  },
-  {
-   "scene": "doubts",
-   "say": "|Second. A register may have eight bits, while your answer has only four. |Then add zeros in front, until it is full. The value does not change.",
-   "cap": ""
-  },
-  {
-   "scene": "doubts",
-   "say": "|And third, which of the two methods to use. In an exam, |write the division, because the steps give you marks. |Then use the coins to check your answer.",
-   "cap": ""
   },
   {
    "scene": "home",
