@@ -39,7 +39,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 27. EBCDIC Code (written)
 28. Code Conversion by Hand (written)
 29. Parity and Error Detection (written)
-30. Hamming Code: Error Correction
+30. Hamming Code: Error Correction (written)
 31. Block Coding
 
 ## Logic gates

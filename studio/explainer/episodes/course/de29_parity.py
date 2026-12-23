@@ -14,7 +14,7 @@ L.scene("pair", "The idea: nobody stays alone", dict(type="pairbits", acc="bin",
   "The idea is very simple. Here is the letter C from the ASCII code, seven bits. |Imagine, every one is a person. This letter has three. |And everybody looks for a partner. Two of them are a pair, but one is alone.",
   ("|So we add one more bit, and it comes as the partner. Now nobody is alone. This extra bit is called the parity bit. And because the number of ones is now even, we call it even parity.", "Even parity: nobody stays alone"))
 L.scene("pair0", "When everybody has a partner", dict(type="pairbits", acc="bin", dgts="1010011", steps=["0.1", "0.2", "0.3"]),
-  ("The next letter is an S. |Four ones. |Two pairs, and nobody is alone. |So the parity bit has nothing to do. It is zero. And that is all, you don't need a formula. Somebody is alone, one. Nobody is alone, zero.", "Somebody alone: 1     nobody alone: 0"))
+  ("The next letter is an S. |Four ones. |Two pairs, and nobody is alone. |So the parity bit has nothing to do. It is zero. And that is all, you don't need a formula. Somebody is alone, one. Nobody is alone, zero.", "Somebody alone: 1, nobody alone: 0"))
 L.scene("send", "The receiver counts again", dict(type="paritysend", acc="bin", dgts="10111", go="0.1", count="0.2"),
   ("Now we send a word. Four bits, and at the end the parity bit. |They travel through the cable, from the left to the right. |And the receiver does the same as we did, it counts the ones. Four, everybody has a partner. The word is fine.", "Both sides count"))
 L.scene("send2", "One bit breaks on the way", dict(type="paritysend", acc="red", dgts="10111", flips=[1], go="0.1", count="0.2"),
