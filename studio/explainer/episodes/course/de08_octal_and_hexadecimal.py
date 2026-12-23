@@ -40,4 +40,7 @@ L.scene("plane2", "Real example 3: the address of an aeroplane", {"type": "regro
 L.scene("home", "Your turn", dict(type="home", items=[dict(t="365", color="oct", to="hex", label="hex", at="0.1"), dict(t="1B9", color="hex", to="oct", label="octal", at="0.2"), dict(t="57.4", color="oct", to="hex", label="hex", at="0.3")]),
   "Your turn. |Three, six, five, from octal into hex. |One, B, nine, from hex into octal. And |five, seven, point, four, from octal into hex. Be careful with the last one. Write your answers in the comments.")
 L.scene("end", "", dict(type="end"), ("With this, you know all the number conversions. In the next lesson, we go to a bigger question. What is really the difference between analog and digital? This is Get Your Roots. See you there.", "Next: Analog and Digital"))
+L.opening(early=["easy", "ex4", "stat"], pre=dict(
+  hook=dict(type="file", kind="text", names=[dict(t="café.txt", at="0")]),
+  git=dict(type="tilerows", rows=[dict(label="e", t=["1 byte"], color="white", at="+0.2"), dict(label="é", t=["1 byte", "1 byte"], color="dec", at="+6"), dict(label="git", t=["\\303", "\\251"], color="oct", at="+11"), dict(label="browser", t=["%C3", "%A9"], color="hex", at="+15.5")])))
 L.save()

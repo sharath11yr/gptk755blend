@@ -47,4 +47,9 @@ L.scene("chmod", "Real example 3: a famous Python mistake", dict(type="code", ac
 L.scene("home", "Your turn", dict(type="home", items=[dict(t="245", color="oct", to="dec", label="decimal", at="0.1"), dict(t="83", color="dec", to="oct", label="octal", at="0.2"), dict(t="12.5", color="dec", to="oct", label="octal", at="0.3")]),
   "Your turn. |Two four five in octal, into decimal. |Eighty three, into octal. And |twelve point five, into octal. Try all three, check them, and write your answers in the comments.")
 L.scene("end", "", dict(type="end"), ("In the next lesson, we meet the system that every engineer uses every day. Binary and hexadecimal. This is Get Your Roots. See you there.", "Next: Binary and Hexadecimal"))
+L.opening(early=["ex2", "eights", "chmod"], pre=dict(
+  ex1=dict(type="tilerows", rows=[dict(label="binary", t=["8", "4", "2", "1"], color="bin", at="+0.2"), dict(label="octal", t=["512", "64", "8", "1"], color="oct", at="+4.2")]),
+  chain=dict(type="tilerows", rows=[dict(label="weights", t=["512", "64", "8", "1"], color="grey", at="+0.2", step=20), dict(label="binary", t=["× 2", "+ bit"], color="bin", at="+9", step=20), dict(label="octal", t=["× 8", "+ digit"], color="oct", at="+14.5", step=20)]),
+  trick=dict(type="tilerows", y=1.4, rows=[dict(t=["500  =  ?  in binary"], w=6.4, color="dec", at="+0.1"), dict(t=["÷ 2"] * 9, w=1.35, color="bin", at="+6.5", step=8)]),
+  esc=dict(type="code", title="terminal", w=9, h=4.2, fs=0.8, lines=[dict(t="ERROR", at="+0.3", color="red"), dict(t="SUCCESS", at="+4", color="bin")])))
 L.save()

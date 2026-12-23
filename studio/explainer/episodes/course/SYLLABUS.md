@@ -12,7 +12,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 6. Binary and Hexadecimal (written)
 7. Hexadecimal and Decimal (written)
 8. Octal and Hexadecimal (written)
-9. Analog vs Digital: Types of Signals and Systems
+9. Analog vs Digital: Types of Signals and Systems (written)
 10. Logic Levels and Pulse Waveforms
 11. Digital System Components and Operations
 12. Advantages and Limits of Digital Systems

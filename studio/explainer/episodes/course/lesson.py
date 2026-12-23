@@ -1,7 +1,7 @@
 """Tiny helper for lesson files: scenes hold a 3D set (see src/course/kit.tsx) and beats of speech. "|" before a word = cue."""
 import json, pathlib, re
 class Lesson:
-    def __init__(s, file, id, title, yt): s.p = pathlib.Path(file).with_suffix(".json"); s.ep = dict(id=id, title=title, yt=yt, chapters={}, sets={}, kokoro_voice="af_heart", speed=0.95, beats=[])
+    def __init__(s, file, id, title, yt): s.p = pathlib.Path(file).with_suffix(".json"); s.ep = dict(id=id, title=title, yt=yt, chapters={}, sets={}, early=[], kokoro_voice="af_heart", speed=0.95, beats=[])
     def scene(s, name, chapter, set, *beats):
         s.ep["chapters"][name] = chapter; s.ep["sets"][name] = set
         for b in beats:
@@ -9,8 +9,13 @@ class Lesson:
         refs = [r for r in _refs(set)]; n = [b["say"].count("|") for b in s.ep["beats"] if b["scene"] == name]
         for r in refs:  # every cue used by the 3D set must exist in the script
             b, c = (r.split(".") + ["0"])[:2]; assert int(b) < len(n) and int(c) <= n[int(b)], f"{name}: no cue {r} (beats have {n})"
+    def opening(s, early=(), pre={}):
+        """No empty stage. early: the first cue of the scene happens at once. pre: an opening picture until the first cue (its times: "+seconds")."""
+        for n in [*early, *pre]: assert n in s.ep["sets"], f"no scene {n}"
+        s.ep["early"] = list(early)
+        for n, k in pre.items(): s.ep["sets"][n]["pre"] = k
     def save(s): s.p.write_text(json.dumps(s.ep, indent=1, ensure_ascii=False)); print(s.ep["id"], len(s.ep["beats"]), "beats", sum(len(b["say"].split()) for b in s.ep["beats"]), "words")
-TIMES = {"at", "show", "weights_at", "powers", "sumAt", "totalAt", "read", "result", "set", "add", "on", "textAt", "until", "coins", "lcdOut", "out", "lsb", "mix", "bits_at", "change", "off", "avg", "press", "short", "long", "blink", "split", "pad", "resultAt", "drop", "namesAt", "wordsAt", "digitsAt", "focus", "dial", "reply", "tagAt", "alarm", "alarmAt", "first", "bytes", "tap", "field", "card", "hex", "noteAt", "pinsAt", "warm", "tempAt", "needle", "hot", "move", "three", "four", "divide", "weightsAt", "lineAt", "fill", "count", "second", "leftAt", "rightAt", "vAt", "level"}
+TIMES = {"at", "show", "weights_at", "powers", "sumAt", "totalAt", "read", "result", "set", "add", "on", "textAt", "until", "coins", "lcdOut", "out", "lsb", "mix", "bits_at", "change", "off", "avg", "press", "short", "long", "blink", "split", "pad", "resultAt", "drop", "namesAt", "wordsAt", "digitsAt", "focus", "dial", "reply", "tagAt", "alarm", "alarmAt", "first", "bytes", "tap", "field", "card", "hex", "noteAt", "pinsAt", "warm", "tempAt", "needle", "hot", "move", "three", "four", "divide", "weightsAt", "lineAt", "fill", "count", "second", "leftAt", "rightAt", "vAt", "level", "ramp", "stairs", "roll", "stop", "push", "names", "nameA", "nameD", "knob", "open", "full", "real", "snap", "snap2", "lost", "more", "noise", "clean", "mid", "dig", "mag", "per", "freq", "fifty", "one", "ms", "comb", "comb2", "seq", "person", "dshow"}
 def _refs(o, key=""):
     if isinstance(o, dict):
         for k, v in o.items():
@@ -18,7 +23,7 @@ def _refs(o, key=""):
             elif k == "bits" and isinstance(v, str) and re.fullmatch(r"\d\.\d", v): yield v
             elif k == "read" and isinstance(v, list): yield from v
             elif k in TIMES and isinstance(v, str) and re.fullmatch(r"\d+(\.\d+)?", v): yield v
-            elif k in ("steps", "take", "ends", "lights", "levels", "codes", "d", "groups", "nodes", "open") or (k == "at" and isinstance(v, list)): yield from (x for x in v if x)
+            elif isinstance(v, list) and k in ("steps", "take", "ends", "lights", "levels", "codes", "a", "d", "dec", "groups", "nodes", "open", "at") and all(x is None or (isinstance(x, str) and re.fullmatch(r"\d+(\.\d+)?", x)) for x in v): yield from (x for x in v if x)
             else: yield from _refs(v)
     elif isinstance(o, list):
         for v in o: yield from _refs(v)

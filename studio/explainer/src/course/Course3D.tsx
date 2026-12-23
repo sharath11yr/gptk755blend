@@ -20,12 +20,15 @@ export const Course3D: React.FC<{ ep: any }> = ({ ep }) => {
   for (const b of ep.beats) { starts.push(at); let s = scenes[scenes.length - 1]; if (!s || s.id !== b.scene) { s = { id: b.scene, title: ep.chapters?.[b.scene] || "", beats: [], from: at, dur: 0 }; scenes.push(s); } s.beats.push(b); s.dur += b.frames; at += b.frames; }
   const si = Math.max(0, scenes.findIndex((s) => f < s.from + s.dur)), sc = scenes[si], sf = f - sc.from;
   const Set = useMemo(() => (ep.sets?.[sc.id] ? kitSet(ep.sets[sc.id]) : SETS[sc.id]), [sc.id]);
-  const T = makeClock(sc.beats, sf), beat = sc.beats[T.b];
+  const Pre = useMemo(() => (ep.sets?.[sc.id]?.pre ? kitSet(ep.sets[sc.id].pre) : null), [sc.id]);
+  const T = makeClock(sc.beats, sf, !!ep.early?.includes(sc.id)), beat = sc.beats[T.b];
+  // an opening picture stays until the first cue of the scene
+  const k0 = sc.beats.findIndex((b) => b.cues?.length), po = Pre && k0 >= 0 ? 1 - interpolate(sf, [T.at(k0, 1) - 12, T.at(k0, 1) - 1], [0, 1], clamp) : 0;
   const cut = Math.max(interpolate(sf, [0, 9], [si === 0 ? 0 : 1, 0], clamp), interpolate(sf, [sc.dur - 9, sc.dur - 1], [0, 1], clamp));
   const cp = interpolate(T.bf, [8, 20], [0, 1], clamp), S = width / 1920;
   return <AbsoluteFill style={{ background: BG, fontFamily: SANS }}>
     {ready && <ThreeCanvas key={sc.id} width={width} height={height} shadows={{ type: THREE.PCFSoftShadowMap } as any} camera={{ fov: 38, near: 0.1, far: 120 }} gl={{ antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.15 } as any}>
-      <Studio floor={Set.floor} acc={Set.acc} /><Rig keys={Set.cam} T={T} /><Set.C T={T} />
+      <Studio floor={Set.floor} acc={Set.acc} /><Rig keys={Set.cam} T={T} />{Pre && po > 0 && <group scale={Math.max(0.0001, po * po * (3 - 2 * po))}><Pre.C T={T} /></group>}{(!Pre || po < 0.35) && <Set.C T={T} />}
     </ThreeCanvas>}
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(3,5,8,.5) 100%)" }} />
     <AbsoluteFill style={{ background: BG, opacity: cut }} />

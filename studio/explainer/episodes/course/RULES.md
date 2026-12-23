@@ -17,3 +17,10 @@ Easy methods used so far:
 - decimal to binary: pay with coins (128, 64, 32 ... just doubling)
 - octal and hex digits: only 8, 4, 2, 1
 - octal to hex: same bits, new groups
+
+## 6. Never talk over an empty stage
+Every scene shows its picture from the first second. `L.opening(early=[...])` puts the first object on stage at once; `pre={...}` shows an opening picture while the topic is introduced. Before a lesson is rendered, `node course_openings.mjs <out> <props.json>` must report 0 empty.
+Pictures can be changed without recording again: the render takes the newest sets from the lesson file (`course_sync.py`). Only a changed script needs a new voice.
+
+## 7. Publishing pace
+One or two long lessons a day, plus 2 to 3 separate Shorts. Nothing is uploaded before the owner has seen and approved a full lesson.

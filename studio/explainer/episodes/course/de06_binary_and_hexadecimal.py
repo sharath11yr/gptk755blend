@@ -41,4 +41,7 @@ L.scene("file", "Real example 3: how a computer knows a photo", dict(type="code"
 L.scene("home", "Your turn", dict(type="home", items=[dict(t="111010101", color="bin", to="hex", label="hex", at="0.1"), dict(t="C4", color="hex", to="bin", label="binary", at="0.2"), dict(t="1011.01", color="bin", to="hex", label="hex", at="0.3")]),
   "Your turn. |One one one zero one, zero one zero one, into hex. |C four, into binary. And |one zero one one, point, zero one, into hex. Do not forget to fill the short groups. Write your answers in the comments.")
 L.scene("end", "", dict(type="end"), ("In the next lesson, hexadecimal to decimal, and decimal to hexadecimal. This is Get Your Roots. See you there.", "Next: Hexadecimal and Decimal"))
+L.opening(early=["ex4", "byte"], pre=dict(
+  codes=dict(type="tilerows", rows=[dict(label="octal", t=["4", "2", "1"], color="oct", at="+0.5"), dict(label="hex", t=["8", "4", "2", "1"], color="hex", at="+2.4")]),
+  file=dict(type="file", kind="photo", names=[dict(t="photo.png", at="0"), dict(t="photo.txt", at="+4.6")])))
 L.save()

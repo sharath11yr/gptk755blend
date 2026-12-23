@@ -41,6 +41,7 @@ jobs:
       - run: |
           npm ci || npm install
           gh release download "course-$EP" -p voice.tgz && tar xzf voice.tgz
+          python3 course_sync.py "episodes/course/$EP.json" props.json
           R=$(python3 -c "import json;n=sum(b['frames'] for b in json.load(open('props.json'))['ep']['beats']);k=${{ matrix.part }};print(f'{n*k//20}-{n*(k+1)//20-1}')")
           npx remotion render src/index.ts Course3D part.mp4 --props=props.json --frames=$R --muted --concurrency=4 --crf=17 --gl=swangle --timeout=180000 --log=error
       - uses: actions/upload-artifact@v4

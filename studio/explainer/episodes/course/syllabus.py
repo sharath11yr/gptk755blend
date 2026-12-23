@@ -11,7 +11,7 @@ U = [
  ("Binary and Hexadecimal", "t:binary-to-hexadecimal-conversion t:hexadecimal-to-binary-conversion", "de06_binary_and_hexadecimal"),
  ("Hexadecimal and Decimal", "t:hexadecimal-to-decimal-conversion t:decimal-to-hexadecimal-conversion", "de07_hexadecimal_and_decimal"),
  ("Octal and Hexadecimal", "t:octal-to-hexadecimal-conversion t:hexadecimal-to-octal-conversion", "de08_octal_and_hexadecimal"),
- ("Analog vs Digital: Types of Signals and Systems", "t:types-of-digital-systems t:types-of-signals t:index g:what-is-digital-logic"),
+ ("Analog vs Digital: Types of Signals and Systems", "t:types-of-digital-systems t:types-of-signals t:index g:what-is-digital-logic", "de09_analog_and_digital"),
  ("Logic Levels and Pulse Waveforms", "t:logic-levels-and-pulse-waveforms"),
  ("Digital System Components and Operations", "t:digital-system-components t:digital-logic-operations"),
  ("Advantages and Limits of Digital Systems", "t:advantages-and-limitations-of-digital-systems g:characteristics-and-benefits-of-digital-system")]),

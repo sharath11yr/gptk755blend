@@ -44,4 +44,5 @@ L.scene("recap", "The whole lesson in one picture", dict(type="weights", acc="bi
 L.scene("home", "Your turn", dict(type="home", items=[dict(t="10011", color="bin", to="dec", label="decimal", at="0.1"), dict(t="1110001", color="bin", to="dec", label="decimal", at="0.2"), dict(t="11.01", color="bin", to="dec", label="decimal", at="0.3")]),
   "Now it is your turn. |One zero zero one one. |One one one zero zero zero one. And |one one, point, zero one. Write all three answers in the comments..")
 L.scene("end", "", dict(type="end"), ("In the next lesson, we go the other way. Decimal to binary. And you will see why everyone tells you to read the remainders from bottom to top, but nobody tells you why. This is Get Your Roots. See you there.", "Next: Decimal to Binary"))
+L.opening(early=["ex1", "ex2", "ex3", "point", "fast", "recap"], pre=dict(ip=dict(type="wifi", router="+4.5")))
 L.save()

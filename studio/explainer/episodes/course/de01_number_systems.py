@@ -61,6 +61,8 @@ B("recap", "Let us put everything together. |Decimal, base ten. |Binary, base tw
 B("recap", "And now, it is your turn. |One zero one one zero one. Tell me its value in octal, in hex, and in decimal. Pause here, and try. Then write your answer in the comments.", "Write it in octal, hex and decimal")
 B("recap", "In the next video, we will convert any number into any other system, step by step. And also, numbers with a point. This is Get Your Roots. See you there.", "Next: every conversion, step by step")
 SETS = {"base": dict(type="tens", acc="dec", show="0.1", steps=["0.2", "0.3", "0.4", "0.5"], base="1.1", code="1.2"), "colour": dict(type="rgb", acc="hex", hex="FF8000", name="orange", lights=["0.1", "0.2", "0.3"], levels=["1.1", "1.2", "1.3"], mix="1.4", codes=["2.1", "2.2", "2.3"])}
-ep = dict(id="de01", sets=SETS, title="Number Systems", chapters=CH, kokoro_voice="af_heart", speed=0.97, beats=E)
+ep = dict(id="de01", sets=SETS, title="Number Systems", chapters=CH, kokoro_voice="af_heart", speed=0.97, beats=E,
+  early=["quantity", "decimal", "octal", "hex", "base", "recap"])  # the first picture is on stage at once
+SETS["colour"]["pre"] = dict(type="dots", dots="+4.6")
 p = pathlib.Path(__file__).with_suffix(".json"); p.write_text(json.dumps(ep, indent=1, ensure_ascii=False))
 print(len(E), "beats", sum(len(b["say"].split()) for b in E), "words")
