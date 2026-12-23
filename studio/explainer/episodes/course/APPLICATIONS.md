@@ -19,11 +19,11 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 9 Analog and digital | volume knob and volume button, voice in a phone call, TV with a weak signal |
 | 10 Logic levels, pulses | servo of a robot arm, ultrasonic parking sensor, 5 V sensor on a 3.3 V board, reset button of an ESP32 |
 | 11 Components, operations | lift (hook and all parts), one shop bill with a bar code, bank card with a computer under the gold square, washing machine after a power cut, microwave oven (practice) |
+| 12 Advantages, limits | repair of Voyager 1 from Earth, copies of a video tape, wheels that turn backwards in a film, stripes in the sky of a photo, iron with a two-metal strip, X-ray picture and lamp (practice) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
 |---|---|
-| advantages and limits | why a copied song never gets worse, old cassette against a phone, space probe pictures |
 | binary addition, subtraction | step counter, scoreboard, game score that jumps to a negative number |
 | complements, signed numbers | view counter that ran out of bits, temperature below zero in a freezer |
 | codes: BCD, Gray, ASCII, parity, Hamming | petrol pump display, volume wheel that never misreads, emoji in a message, barcode check digit, QR code with a torn corner, memory in a satellite |
@@ -33,7 +33,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | multiplexers, decoders | keyboard with 100 keys and few wires, LED name board, security camera screen, a name in a stadium screen |
 | flip-flops, latches | touch lamp that remembers, quiz buzzer that knows who was first, button bounce |
 | registers, shift registers | running LED sign, old game controller |
-| counters | quartz watch: 32768 beats to one second, parking garage counter, people counter in a shop |
+| counters | car key that sends a new code every time, quartz watch: 32768 beats to one second, parking garage counter, people counter in a shop |
 | memory | why a phone forgets RAM but keeps photos, SIM card |
 | ADC, DAC | weighing scale, ECG, music from a phone |
 | logic families, timers | why a phone gets warm, blinking indicator of a car, tone of a toy |
