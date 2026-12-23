@@ -24,7 +24,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 15. Octal Arithmetic (written)
 16. Hexadecimal Arithmetic (written)
 17. 1's and 2's Complement (written)
-18. 9's, 10's and (r-1)'s, r's Complement
+18. 9's, 10's and (r-1)'s, r's Complement (written)
 19. Signed Numbers
 20. Signed Arithmetic and Overflow
 21. Floating Point (IEEE 754)

@@ -25,13 +25,14 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 15 Octal arithmetic | silver coin of eight pieces, share prices in eighths until 1997, chess squares with octal numbers (a carry = over the edge), Yuki people counting the gaps between the fingers |
 | 16 Hexadecimal arithmetic | flag emoji = two numbers, check number of a program file, address of an item in the bag of a game |
 | 17 Complements | a clock that only goes forward, one switch for plus and minus in a processor, X-ray with inverted picture, noise-cancelling headphones, who chooses the check number of a program file |
+| 18 9's, 10's, r's complement | office calculator of 1887 with two digits on every key, change in a shop, last digit of a bar code |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
 |---|---|
 | multiplication, division, octal and hex arithmetic | zoom of a photo, brightness of a screen, area of a game map, memory address + 0x10 |
 | complements, signed numbers | game score that jumps to a negative number, view counter that ran out of bits, temperature below zero in a freezer |
-| codes: BCD, Gray, ASCII, parity, Hamming | petrol pump display, volume wheel that never misreads, emoji in a message, barcode check digit, QR code with a torn corner, memory in a satellite |
+| codes: BCD, Gray, ASCII, parity, Hamming | petrol pump display, volume wheel that never misreads, emoji in a message, QR code with a torn corner, memory in a satellite |
 | gates | two-hand safety switch of a press, seat belt warning, stairs light with two switches (XOR), hidden message with XOR, fire alarm |
 | Boolean algebra, K-map | fewer chips in a cheap toy, a simple door lock |
 | adders, comparators | thermostat, fastest runner timer, weighing machine |
