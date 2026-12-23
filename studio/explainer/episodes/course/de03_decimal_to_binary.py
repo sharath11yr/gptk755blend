@@ -56,5 +56,5 @@ L.scene("home", "Your turn", dict(type="home", items=[dict(t="25", color="dec", 
 L.scene("end", "", dict(type="end"), ("In the next lesson, we go from binary to octal, and from octal to binary, without any division at all. This is Get Your Roots. See you there.", "Next: Binary and Octal"))
 L.opening(early=["pack", "sub", "frac", "frac.1", "bits"], pre=dict(
   ex1=dict(type="pack", n=13, show="+0.1", steps=["+1.6"]),
-  never=dict(type="code", title="python", w=10.5, h=4.2, fs=0.72, lines=[dict(t=">>> 0.1 + 0.2", at="+0.8"), dict(t="0.30000000000000004", at="+2.6", color="red")])))
+  never=dict(type="code", title="python", w=10.5, h=4.2, fs=0.72, lines=[dict(t=">>> 0.1 + 0.2", at="+0.0"), dict(t="0.30000000000000004", at="+2.6", color="red")])))
 L.save()

@@ -52,5 +52,5 @@ L.doubts(
 L.scene("home", "Your turn", dict(type="home", items=[dict(t="1110101", color="bin", to="oct", label="octal", at="0.1"), dict(t="73", color="oct", to="bin", label="binary", at="0.2"), dict(t="1101.01", color="bin", to="oct", label="octal", at="0.3")]),
   "Your turn. |One one one, zero one zero one, into octal. |Seven three in octal, into binary. And |one one zero one, point, zero one, into octal. Watch the point in the last one. Write your answers in the comments.")
 L.scene("end", "", dict(type="end"), ("In the next lesson, octal to decimal, and decimal to octal. This is Get Your Roots. See you there.", "Next: Octal and Decimal"))
-L.opening(early=["codes", "ex4", "linux", "trap"])
+L.opening(early=["codes", "ex1", "ex2", "ex3", "ex4", "ex5", "linux", "trap"])
 L.save()
