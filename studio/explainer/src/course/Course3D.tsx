@@ -1,0 +1,37 @@
+// A long 3D lesson: 1920x1080 (or 1080x1920 when ep.portrait). Beats are grouped by scene; each scene is a 3D set.
+import React, { useEffect, useState } from "react";
+import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import * as THREE from "three";
+import { SANS } from "../theme";
+import { BG, Rig, Studio, makeClock } from "./engine";
+import { SETS } from "./numbersystems";
+
+export const courseTotal = (ep: any) => ep.beats.reduce((s: number, b: any) => s + (b.frames || 90), 0);
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
+export const Course3D: React.FC<{ ep: any }> = ({ ep }) => {
+  const f = useCurrentFrame(); const { width, height } = useVideoConfig();
+  const [ready, setReady] = useState(false); const [h] = useState(() => delayRender("fonts"));
+  useEffect(() => { Promise.all([500, 600, 700].map((w) => document.fonts.load(`${w} 96px Inter`))).then(() => { setReady(true); continueRender(h); }); }, [h]);
+  const scenes: { id: string; title: string; beats: any[]; from: number; dur: number }[] = []; let at = 0; const starts: number[] = [];
+  for (const b of ep.beats) { starts.push(at); let s = scenes[scenes.length - 1]; if (!s || s.id !== b.scene) { s = { id: b.scene, title: ep.chapters?.[b.scene] || "", beats: [], from: at, dur: 0 }; scenes.push(s); } s.beats.push(b); s.dur += b.frames; at += b.frames; }
+  const si = Math.max(0, scenes.findIndex((s) => f < s.from + s.dur)), sc = scenes[si], sf = f - sc.from;
+  const T = makeClock(sc.beats, sf), Set = SETS[sc.id], beat = sc.beats[T.b];
+  const cut = Math.max(interpolate(sf, [0, 9], [si === 0 ? 0 : 1, 0], clamp), interpolate(sf, [sc.dur - 9, sc.dur - 1], [0, 1], clamp));
+  const cp = interpolate(T.bf, [8, 20], [0, 1], clamp), S = width / 1920;
+  return <AbsoluteFill style={{ background: BG, fontFamily: SANS }}>
+    {ready && <ThreeCanvas key={sc.id} width={width} height={height} shadows={{ type: THREE.PCFSoftShadowMap } as any} camera={{ fov: 38, near: 0.1, far: 120 }} gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.12 } as any}>
+      <Studio floor={Set.floor} acc={Set.acc} /><Rig keys={Set.cam} T={T} /><Set.C T={T} />
+    </ThreeCanvas>}
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(4,9,18,.55) 100%)" }} />
+    <AbsoluteFill style={{ background: BG, opacity: cut }} />
+    {sc.title && <div style={{ position: "absolute", left: 64 * S, top: 46 * S, display: "flex", alignItems: "center", gap: 16, color: "#dfe9f8", fontSize: 30, fontWeight: 600 }}>
+      <span style={{ width: 8, height: 34, borderRadius: 4, background: Set.acc }} />{sc.title}</div>}
+    <div style={{ position: "absolute", right: 64 * S, top: 50 * S, color: "#a9bbd6", fontSize: 26, fontWeight: 700, letterSpacing: 3 }}>GETYR ECE</div>
+    {beat.cap && <div style={{ position: "absolute", left: 0, right: 0, bottom: 58, display: "flex", justifyContent: "center", opacity: cp * (1 - cut), transform: `translateY(${(1 - cp) * 16}px)` }}>
+      <div style={{ background: "rgba(9,18,33,.88)", color: "#f4f8ff", borderRadius: 18, padding: "18px 36px", fontSize: 40, fontWeight: 600, borderBottom: `4px solid ${Set.acc}`, maxWidth: "84%", textAlign: "center" }}>{beat.cap}</div></div>}
+    <div style={{ position: "absolute", left: 0, bottom: 0, height: 6, width: `${(100 * f) / Math.max(1, at)}%`, background: Set.acc }} />
+    {ep.beats.map((b: any, i: number) => b.audio && <Sequence key={i} from={starts[i]} durationInFrames={b.frames}><Audio src={staticFile(`audio/${b.audio}`)} /></Sequence>)}
+  </AbsoluteFill>;
+};
