@@ -41,6 +41,8 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 31 Block coding | a silent line (hook), alphabet of the pilots (Bravo, Delta), network cable that says 'free' all the time, 14 bits on a CD for 8 bits, Mariner 9 at Mars (32 bits for 6, repairs 7), speed of USB (doubt) |
 | 32 Logic gates | heavy bag on a car seat (hook), metal sheets of the Z1 in a living room in Berlin 1938, adding machine out of 10,000 dominoes, gate with living crabs, light gets 3 m far while a gate switches |
 | 33 AND gate | plant that counts two touches (hook), bank locker with two keys, press with two buttons, mask that cuts out a game figure, hand near an open input (doubt) |
+| 34 OR gate | linked smoke alarms (hook), red chain in every coach of a train, stop button of a bus, one lamp of eight with a mask (Arduino), tea or coffee (doubt), two door bells (practice) |
+| 35 NOT gate | train that breaks in two and stops itself (hook), street lamp with a light sensor, ring of three NOTs as clock and thermometer in a chip, USB cable that sends the bit and its opposite, fridge lamp (practice) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

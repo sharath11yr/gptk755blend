@@ -46,8 +46,8 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 
 32. Logic Gates: the Big Picture (written)
 33. AND Gate (written)
-34. OR Gate
-35. NOT Gate
+34. OR Gate (written)
+35. NOT Gate (written)
 36. NAND Gate
 37. NOR Gate
 38. XOR Gate
