@@ -5,7 +5,7 @@ L.scene("hook", "", dict(type="servo", acc="dec", marks="0", steps=[[1.5, "0.2"]
   "How can ones and zeros say forty five? The secret is not in the level. It is |in the time. After this lesson, you can read this wire yourself.")
 L.scene("title", "", dict(type="title", n=10, text="Logic Levels and Pulses", size=0.95),
   "Welcome back to Get Your Roots. This is lesson ten. |Logic levels, and pulses.")
-L.scene("levels", "How many volts is a one?", dict(type="zones", acc="bin", vs=[[4.2, "1.3"], [2.6, "1.4"], [0.3, "1.5"], [0.0, "2.1"]], loAt="0.1", hiAt="0.2", lowAt="1.1", highAt="1.2", gnd="2.1"),
+L.scene("levels", "How many volts is a one?", dict(type="zones", acc="bin", readAt="1.3", vs=[[0.2, "0"], [4.8, "+1.5"], [1.2, "+3.5"], [3.6, "+5.5"], [4.2, "1.3"], [2.6, "1.4"], [0.3, "1.5"], [0.0, "2.1"]], loAt="0.1", hiAt="0.2", lowAt="1.1", highAt="1.2", gnd="2.1"),
   "In the last lesson we said, high is one, and low is zero. But how high? Here is a wire that can have any voltage from zero to five volts. In many chips, the rule is this. |From zero to zero point eight volts, the chip reads a zero. |From two volts up to five volts, it reads a one.",
   ("These two ranges are called logic levels. |The low level, and |the high level. So a one is not one exact voltage. It is a whole range. |Four point two volts. A one. |Two point six volts. Also a one. |Zero point three. A zero.", "0 to 0.8 V = 0,   2 to 5 V = 1"),
   "And zero volts has its own name. |It is called ground. Every other voltage in the circuit is measured from there.")
@@ -55,5 +55,5 @@ L.scene("home", "Your turn", dict(type="turn10", acc="dec", steps=["0.1", "0.2",
   "Your turn. Three wires. |Zero point five volts. |One point two volts. And |three volts. Which one is a zero, which one is a one, and where does nobody know?",
   ("And one for the robot arm. |The pulse is one point seven five milliseconds wide. What is the angle? Write your answers in the comments, and also write how you found them.", "1.75 ms = how many degrees?"))
 L.scene("end", "", dict(type="end"), ("In the next lesson, we open a digital system, and look at the parts inside. Which part does which job, and how do they work together? This is Get Your Roots. See you there.", "Next: Components and Operations"))
-L.opening(early=["pulse", "train", "match", "home"])
+L.opening(early=["rise", "pulse", "train", "match", "home"])
 L.save()
