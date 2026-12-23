@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import * as THREE from "three";
+import "@fontsource/jetbrains-mono/500.css";
 import { SANS } from "../theme";
 import { BG, Rig, Studio, makeClock } from "./engine";
 import { SETS } from "./numbersystems";
@@ -14,7 +15,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const Course3D: React.FC<{ ep: any }> = ({ ep }) => {
   const f = useCurrentFrame(); const { width, height } = useVideoConfig();
   const [ready, setReady] = useState(false); const [h] = useState(() => delayRender("fonts"));
-  useEffect(() => { Promise.all([500, 600, 700].map((w) => document.fonts.load(`${w} 96px Inter`))).then(() => { setReady(true); continueRender(h); }); }, [h]);
+  useEffect(() => { Promise.all([...[500, 600, 700].map((w) => `${w} 96px Inter`), '500 96px "JetBrains Mono"'].map((f) => document.fonts.load(f))).then(() => { setReady(true); continueRender(h); }); }, [h]);
   const scenes: { id: string; title: string; beats: any[]; from: number; dur: number }[] = []; let at = 0; const starts: number[] = [];
   for (const b of ep.beats) { starts.push(at); let s = scenes[scenes.length - 1]; if (!s || s.id !== b.scene) { s = { id: b.scene, title: ep.chapters?.[b.scene] || "", beats: [], from: at, dur: 0 }; scenes.push(s); } s.beats.push(b); s.dur += b.frames; at += b.frames; }
   const si = Math.max(0, scenes.findIndex((s) => f < s.from + s.dur)), sc = scenes[si], sf = f - sc.from;

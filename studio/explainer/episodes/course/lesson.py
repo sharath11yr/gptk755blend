@@ -1,5 +1,5 @@
 """Tiny helper for lesson files: scenes hold a 3D set (see src/course/kit.tsx) and beats of speech. "|" before a word = cue."""
-import json, pathlib
+import json, pathlib, re
 class Lesson:
     def __init__(s, file, id, title, yt): s.p = pathlib.Path(file).with_suffix(".json"); s.ep = dict(id=id, title=title, yt=yt, chapters={}, sets={}, kokoro_voice="af_heart", speed=0.95, beats=[])
     def scene(s, name, chapter, set, *beats):
@@ -10,12 +10,12 @@ class Lesson:
         for r in refs:  # every cue used by the 3D set must exist in the script
             b, c = (r.split(".") + ["0"])[:2]; assert int(b) < len(n) and int(c) <= n[int(b)], f"{name}: no cue {r} (beats have {n})"
     def save(s): s.p.write_text(json.dumps(s.ep, indent=1, ensure_ascii=False)); print(s.ep["id"], len(s.ep["beats"]), "beats", sum(len(b["say"].split()) for b in s.ep["beats"]), "words")
-TIMES = {"at", "show", "weights_at", "powers", "sumAt", "totalAt", "read", "result", "set", "add", "on", "textAt", "until", "coins", "lcdOut", "out", "lsb", "mix", "bits_at", "change", "off", "avg", "press", "short", "long", "blink"}
+TIMES = {"at", "show", "weights_at", "powers", "sumAt", "totalAt", "read", "result", "set", "add", "on", "textAt", "until", "coins", "lcdOut", "out", "lsb", "mix", "bits_at", "change", "off", "avg", "press", "short", "long", "blink", "split", "pad", "resultAt", "drop", "namesAt", "wordsAt", "digitsAt", "focus", "dial", "reply", "tagAt", "alarm"}
 def _refs(o, key=""):
     if isinstance(o, dict):
         for k, v in o.items():
             if k == "weights" and isinstance(v, str): yield v
-            elif k == "bits" and isinstance(v, str) and "." in v: yield v
+            elif k == "bits" and isinstance(v, str) and re.fullmatch(r"\d\.\d", v): yield v
             elif k == "read" and isinstance(v, list): yield from v
             elif k in TIMES and isinstance(v, str): yield v
             elif k in ("steps", "take", "ends", "lights", "levels", "codes") or (k == "at" and isinstance(v, list)): yield from (x for x in v if x)

@@ -44,16 +44,16 @@ export const D3: React.FC<{ t: string; pos?: V3; size?: number; color?: string; 
     <meshStandardMaterial color={color} emissive={color} emissiveIntensity={glow} roughness={0.38} metalness={0.2} /></mesh>;
 
 const texs = new Map<string, { t: THREE.Texture; r: number }>();
-const textTex = (text: string, color: string, weight: number) => {
-  const k = `${text}|${color}|${weight}`; let e = texs.get(k); if (e) return e;
-  const c = document.createElement("canvas"), g = c.getContext("2d")!, F = `${weight} 96px Inter, Arial, sans-serif`;
+const textTex = (text: string, color: string, weight: number, mono = false) => {
+  const k = `${text}|${color}|${weight}|${mono}`; let e = texs.get(k); if (e) return e;
+  const c = document.createElement("canvas"), g = c.getContext("2d")!, F = mono ? `500 96px "JetBrains Mono", monospace` : `${weight} 96px Inter, Arial, sans-serif`;
   g.font = F; const w = Math.ceil(g.measureText(text).width) + 32; c.width = w; c.height = 136;
   g.font = F; g.fillStyle = color; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, w / 2, 70);
   const t = new THREE.CanvasTexture(c); t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace; e = { t, r: w / 136 }; texs.set(k, e); return e;
 };
 // flat sharp text; h = line height in scene units
-export const Lbl: React.FC<{ t: string; pos: V3; h?: number; color?: string; o?: number; rot?: V3; weight?: number; s?: number }> = ({ t, pos, h = 0.55, color = WHITE, o = 1, rot, weight = 700, s = 1 }) => {
-  if (o <= 0.01 || s <= 0.001) return null; const e = textTex(t, color, weight);
+export const Lbl: React.FC<{ t: string; pos: V3; h?: number; color?: string; o?: number; rot?: V3; weight?: number; s?: number; mono?: boolean; left?: boolean }> = ({ t, pos, h = 0.55, color = WHITE, o = 1, rot, weight = 700, s = 1, mono, left }) => {
+  if (o <= 0.01 || s <= 0.001) return null; const e = textTex(t, color, weight, mono); if (left) pos = [pos[0] + (h * e.r) / 2, pos[1], pos[2]];
   return <mesh position={pos} rotation={rot} scale={s} renderOrder={5}><planeGeometry args={[h * e.r, h]} /><meshBasicMaterial map={e.t} transparent opacity={o} toneMapped={false} depthWrite={false} fog={false} /></mesh>;
 };
 
