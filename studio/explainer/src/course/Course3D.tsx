@@ -21,7 +21,8 @@ export const Course3D: React.FC<{ ep: any }> = ({ ep }) => {
   const si = Math.max(0, scenes.findIndex((s) => f < s.from + s.dur)), sc = scenes[si], sf = f - sc.from;
   const Set = useMemo(() => (ep.sets?.[sc.id] ? kitSet(ep.sets[sc.id]) : SETS[sc.id]), [sc.id]);
   const Pre = useMemo(() => (ep.sets?.[sc.id]?.pre ? kitSet(ep.sets[sc.id].pre) : null), [sc.id]);
-  const T = makeClock(sc.beats, sf, !!ep.early?.includes(sc.id)), beat = sc.beats[T.b];
+  const eb = useMemo(() => (ep.early || []).filter((e: string) => e.startsWith(sc.id + ".")).map((e: string) => +e.split(".")[1]), [sc.id]);  // "scene.2": the first cue of beat 2 of this scene comes at once
+  const T = makeClock(sc.beats, sf, !!ep.early?.includes(sc.id), eb), beat = sc.beats[T.b];
   // an opening picture stays until the first cue of the scene
   const k0 = sc.beats.findIndex((b) => b.cues?.length), po = Pre && k0 >= 0 ? 1 - interpolate(sf, [T.at(k0, 1) - 12, T.at(k0, 1) - 1], [0, 1], clamp) : 0;
   const cut = Math.max(interpolate(sf, [0, 9], [si === 0 ? 0 : 1, 0], clamp), interpolate(sf, [sc.dur - 9, sc.dur - 1], [0, 1], clamp));

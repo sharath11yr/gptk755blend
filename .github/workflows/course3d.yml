@@ -76,6 +76,7 @@ jobs:
           P
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i voice.m4a -map 0:v -map 1:a -c copy -movflags +faststart "$EP.mp4"
           python3 course_queue.py check "$EP.mp4" props.json
+          pip install -q numpy && python3 course_empty.py "$EP.mp4" | tee -a $GITHUB_STEP_SUMMARY || true  # only a warning: course_openings.mjs finds empty stages before the render
           python3 course_queue.py info "$EP" props.json > info.json
           node course_thumb.mjs "$EP" thumb.jpg
           python3 course_queue.py videokey "$EP" > video.key

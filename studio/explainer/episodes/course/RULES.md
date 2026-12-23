@@ -22,7 +22,7 @@ Easy methods used so far:
 - octal to hex: same bits, new groups
 
 ## 6. Never talk over an empty stage
-Every scene shows its picture from the first second. `L.opening(early=[...])` puts the first object on stage at once; `pre={...}` shows an opening picture while the topic is introduced. Before a lesson is rendered, `node course_openings.mjs <out> <props.json>` must report 0 empty.
+Every scene shows its picture from the first second. `L.opening(early=[...])` puts the first object on stage at once; `pre={...}` shows an opening picture while the topic is introduced. Before a lesson is rendered, `node course_openings.mjs <out> <props.json>` must report 0 empty. It looks at every scene start and at every later sentence just before its first picture. `"scene.2"` in the early list brings the first picture of sentence 2 (counted from 0) at once. After the render, `course_empty.py` lists every second without a picture.
 Pictures can be changed without recording again: the render takes the newest sets from the lesson file (`course_sync.py`). Only a changed script needs a new voice.
 
 ## 7. Publishing (approved by the owner on 23 December 2026)

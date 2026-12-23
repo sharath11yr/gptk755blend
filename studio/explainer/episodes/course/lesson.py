@@ -15,7 +15,7 @@ class Lesson:
         for n, (h, st, *beats) in zip(s.d, items): s.scene(n, f"Common doubt: {h}", {"acc": "dec", **st}, *beats)
     def opening(s, early=(), pre={}):
         """No empty stage. early: the first cue of the scene happens at once. pre: an opening picture until the first cue (its times: "+seconds")."""
-        for n in [*early, *pre]: assert n in s.ep["sets"], f"no scene {n}"
+        for n in [*early, *pre]: assert n.split(".")[0] in s.ep["sets"], f"no scene {n}"  # "scene.2": beat 2 of the scene (from 0)
         s.ep["early"] = [*early, *getattr(s, "d", [])]
         for n, k in pre.items(): s.ep["sets"][n]["pre"] = k
     def save(s): s.p.write_text(json.dumps(s.ep, indent=1, ensure_ascii=False)); print(s.ep["id"], len(s.ep["beats"]), "beats", sum(len(b["say"].split()) for b in s.ep["beats"]), "words")

@@ -73,7 +73,7 @@ B("recap", "And now, it is your turn. |One zero one one zero one. Tell me its va
 B("recap", "In the next video, we will convert any number into any other system, step by step. And also, numbers with a point. This is Get Your Roots. See you there.", "Next: every conversion, step by step")
 SETS = {"base": dict(type="tens", acc="dec", show="0.1", steps=["0.2", "0.3", "0.4", "0.5"], base="1.1", code="1.2"), "colour": dict(type="rgb", acc="hex", hex="FF8000", name="orange", lights=["0.1", "0.2", "0.3"], levels=["1.1", "1.2", "1.3"], mix="1.4", codes=["2.1", "2.2", "2.3"])}
 ep = dict(id="de01", sets=SETS, title="Number Systems", chapters=CH, kokoro_voice="af_heart", speed=0.97, beats=E,
-  early=["quantity", "decimal", "octal", "hex", "base", "recap", *[f"d{i + 1}" for i in range(len(DOUBTS))]])  # the first picture is on stage at once
+  early=["quantity", "decimal", "octal", "hex", "base", "recap", "place", "place.5", "switch.2", "switch.4", "switch.5", "binary.2", "binary.4", "octal.2", "octal.3", "octal.5", "octal.7", "hex.1", "hex.2", "hex.3", "recap.1", *[f"d{i + 1}" for i in range(len(DOUBTS))]])  # the first picture is on stage at once
 SETS.update({f"d{i + 1}": x[1] for i, x in enumerate(DOUBTS)})
 SETS["colour"]["pre"] = dict(type="dots", dots="+4.6")
 p = pathlib.Path(__file__).with_suffix(".json"); p.write_text(json.dumps(ep, indent=1, ensure_ascii=False))
