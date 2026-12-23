@@ -17,11 +17,11 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 7 Hex and decimal | %20 in web addresses, digital thermometer registers, car engine speed |
 | 8 Octal and hex | git file names, one file and two answers, aeroplane address |
 | 9 Analog and digital | volume knob and volume button, voice in a phone call, TV with a weak signal |
+| 10 Logic levels, pulses | servo of a robot arm, ultrasonic parking sensor, 5 V sensor on a 3.3 V board, reset button of an ESP32 |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
 |---|---|
-| logic levels, pulses | servo motor angle from the pulse width, 5 V board with a 3.3 V sensor, heartbeat pulse in a hospital monitor, how a remote car key pulse looks |
 | components and operations | what happens inside a lift when you press 3, a vending machine, a washing machine controller |
 | advantages and limits | why a copied song never gets worse, old cassette against a phone, space probe pictures |
 | binary addition, subtraction | step counter, scoreboard, game score that jumps to a negative number |
