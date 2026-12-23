@@ -1,0 +1,9 @@
+"""Exact sounds for words that the voice would read wrong. Only the spoken text changes, not the text in the lesson file."""
+import re
+SOUND = {"Ramanujan": "ɹɑmˈɑnʊʤən", "Yuki": "jˈuki"}
+DIGIT_A = re.compile(r"\bA(?= (?:zero|one|two|three|four|five|six|seven|eight|nine|is ten|times|[B-F]\b))")
+def say_text(t, letter_a=False):
+    """letter_a: a lesson with hexadecimal numbers, where A before a digit is the letter and not the article"""
+    if letter_a: t = DIGIT_A.sub("[A](/ˈA/)", t)
+    for w, s in SOUND.items(): t = re.sub(rf"\b{w}\b", f"[{w}](/{s}/)", t)
+    return t

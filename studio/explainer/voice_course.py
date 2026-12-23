@@ -2,6 +2,7 @@
   python voice_course.py <ep.json> <public_dir> <props_out.json> [--estimate]   (--estimate: timing only, no audio)"""
 import json, subprocess, sys
 from pathlib import Path
+from say_text import say_text
 FPS = 30
 src, pub, out = sys.argv[1], Path(sys.argv[2]), sys.argv[3]; est = "--estimate" in sys.argv
 ep = json.load(open(src)); (pub / "audio").mkdir(parents=True, exist_ok=True)
@@ -20,7 +21,7 @@ for i, b in enumerate(ep["beats"]):
         d = len(text) / 14.0; times = [m / 14.0 for m in marks]; spans = [(m, m / 14.0) for m in range(len(text)) if m == 0 or text[m - 1] == " "]
     else:
         parts, spans, t0, pos = [], [], 0.0, 0
-        for r in kp(text, voice=ep["kokoro_voice"], speed=ep["speed"]):
+        for r in kp(say_text(text, ep.get("letterA")), voice=ep["kokoro_voice"], speed=ep["speed"]):
             a = r.audio.numpy()
             for tk in r.tokens or []:
                 w = tk.text.strip()

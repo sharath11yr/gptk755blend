@@ -22,6 +22,8 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 12 Advantages, limits | repair of Voyager 1 from Earth, copies of a video tape, wheels that turn backwards in a film, stripes in the sky of a photo, iron with a two-metal strip, X-ray picture and lamp (practice) |
 | 13 Binary addition, subtraction | last level of an old arcade game (255 + 1 = 0), three sounds in one speaker, camera that finds a person by subtracting two pictures, step counter with 8 bits (practice) |
 | 14 Multiplication, division | processor of 1994 that could not divide (five missing answers), how ancient Egypt multiplied, night mode of a phone camera (8 photos), which day is it in 100 days (practice) |
+| 15 Octal arithmetic | silver coin of eight pieces, share prices in eighths until 1997, chess squares with octal numbers (a carry = over the edge), Yuki people counting the gaps between the fingers |
+| 16 Hexadecimal arithmetic | flag emoji = two numbers, check number of a program file, address of an item in the bag of a game |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
