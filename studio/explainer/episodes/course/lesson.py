@@ -1,0 +1,22 @@
+"""Tiny helper for lesson files: scenes hold a 3D set (see src/course/kit.tsx) and beats of speech. "|" before a word = cue."""
+import json, pathlib
+class Lesson:
+    def __init__(s, file, id, title, yt): s.p = pathlib.Path(file).with_suffix(".json"); s.ep = dict(id=id, title=title, yt=yt, chapters={}, sets={}, kokoro_voice="af_heart", speed=0.95, beats=[])
+    def scene(s, name, chapter, set, *beats):
+        s.ep["chapters"][name] = chapter; s.ep["sets"][name] = set
+        for b in beats:
+            say, cap = b if isinstance(b, tuple) else (b, ""); s.ep["beats"].append(dict(scene=name, say=" ".join(say.split()), cap=cap))
+        refs = [r for r in _refs(set)]; n = [b["say"].count("|") for b in s.ep["beats"] if b["scene"] == name]
+        for r in refs:  # every cue used by the 3D set must exist in the script
+            b, c = (r.split(".") + ["0"])[:2]; assert int(b) < len(n) and int(c) <= n[int(b)], f"{name}: no cue {r} (beats have {n})"
+    def save(s): s.p.write_text(json.dumps(s.ep, indent=1, ensure_ascii=False)); print(s.ep["id"], len(s.ep["beats"]), "beats", sum(len(b["say"].split()) for b in s.ep["beats"]), "words")
+TIMES = {"at", "show", "weights_at", "powers", "sumAt", "totalAt", "read", "result", "set", "add", "on", "textAt", "until", "coins"}
+def _refs(o, key=""):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k == "weights" and isinstance(v, str): yield v
+            elif k in TIMES and isinstance(v, str): yield v
+            elif k in ("steps", "take") or (k == "at" and isinstance(v, list)): yield from (x for x in v if x)
+            else: yield from _refs(v)
+    elif isinstance(o, list):
+        for v in o: yield from _refs(v)

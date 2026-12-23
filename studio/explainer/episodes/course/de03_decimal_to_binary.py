@@ -1,0 +1,45 @@
+from lesson import Lesson
+L = Lesson(__file__, "de03", "Decimal to Binary", {})
+L.scene("hook", "", dict(type="leds", bits="11001000", on="1.2", text="200", textAt="0.1", acc="dec"),
+  "You write one line of code. Set the motor speed to |two hundred. But inside the chip there is no place to store the number two hundred. There are only eight tiny switches in a row.",
+  "So which switches must be on, and which must be off? |Somebody has to convert two hundred into |ones and zeros. Today, you will learn to do it by hand.")
+L.scene("title", "", dict(type="title", n=3, text="Decimal to Binary", size=1.1, floats=[["9", "dec"], ["1", "bin"], ["2", "dec"], ["0", "bin"], ["7", "dec"], ["1", "bin"]]),
+  "Welcome back to Get Your Roots. This is lesson three. |Decimal to binary.")
+L.scene("pack", "The idea: keep making pairs", dict(type="pack", n=13, show="0.1", steps=["1.1", "2.1", "3.1", "4.1"]),
+  "Everyone will tell you, divide by two and write the remainder. But first, let us see why. |Here are thirteen balls. In binary, we are allowed to have groups of one, two, four, and eight. And only one group of each.",
+  ("So let us make pairs. |We get six pairs, and one ball is left alone. That lonely ball cannot join anybody. So the ones place gets a one.", "13 → 6 pairs, 1 left over"),
+  ("Now join the pairs together. |Six pairs become three groups of four. Nobody is left. So the twos place gets a zero.", "6 pairs → 3 fours, 0 left over"),
+  ("Join them again. |Three fours become one group of eight, and one four is left alone. So the fours place gets a one.", "3 fours → 1 eight, 1 left over"),
+  ("And the last eight has no partner. |So the eights place gets a one. Now read it. One, one, zero, one. That is thirteen in binary. You have just understood the full method.", "13 = 1101"))
+L.scene("ex1", "Example 1: divide by two", dict(type="ladder", n=13, base=2, steps=["0.1", "0.2", "0.3", "0.4"], read="1.1", result="1.2", note="13 in binary"),
+  "Making pairs is nothing but dividing by two. And the ball left alone is the remainder. So. |Thirteen divided by two is six, and one is left over. |Six divided by two is three, nothing left. |Three divided by two is one, and one is left. |One divided by two is zero, and one is left. When you reach zero, stop.",
+  ("Now, why do we read |upwards? Think of the balls. The first ball that was left alone was the ones place, the smallest one. The last one was the eights place, the biggest. And we always write the biggest place first. So from bottom to top. |One one zero one.", "First remainder = smallest place"))
+L.scene("ex2", "Example 2: an even number", dict(type="ladder", n=50, base=2, steps=["0.1", "0.2", "0.3", "0.4", "0.5", "0.6"], read="1.1", result="1.2", note="50 in binary"),
+  "One more. Fifty. |Fifty by two, twenty five, remainder zero. |Twenty five by two, twelve, remainder one. |Twelve by two, six, zero. |Six by two, three, zero. |Three by two, one, and one. |One by two, zero, and one. Stop.",
+  "Read it |upwards. |One one zero zero one zero. And check it with the last lesson. Thirty two, plus sixteen, plus two. Fifty. Always check like this. It takes only five seconds.")
+L.scene("sub", "The fast way: pay with coins", dict(type="subtract", n=200, weights=[128, 64, 32, 16, 8, 4, 2, 1], bits="11001000", show="0.1", coins="0.2", steps=["1.1", "1.2", "1.3", "1.4", "1.5", "2.1", "2.1", "2.1"], cam=[["0.0", 0, 1.4, 16.5, 0, 0.9, 0]]),
+  "For big numbers, there is a faster way. Imagine you have to pay |two hundred rupees. And you have only these coins. |One hundred and twenty eight, sixty four, thirty two, and so on. Only one coin of each. Always try the biggest coin first.",
+  "Can I give |one hundred and twenty eight? Yes. Now seventy two is left. Can I give |sixty four? Yes. Eight is left. |Thirty two? No, too big. Write zero. |Sixteen? Too big. Zero. |Eight? Yes. Now nothing is left.",
+  ("So the remaining coins are |all zero. And two hundred is, one one zero zero, one zero zero zero. No division at all.", "200 = 11001000"))
+L.scene("led", "Real use: a chip register", dict(type="leds", bits="11001000", on="0.1", text="speed = 200", textAt="0"),
+  ("And this is our motor from the beginning. When the code says two hundred, the chip switches on |exactly these three bits in its register. One hundred and twenty eight, sixty four, and eight. The motor driver sees them, and gives about seventy eight percent speed. Two hundred out of two hundred and fifty five.", "200 ÷ 255 ≈ 78 % speed"))
+L.scene("frac", "Example 4: after the point", dict(type="frac", base=2, rows=[["0.625", "1.25", "1"], ["0.25", "0.5", "0"], ["0.5", "1.0", "1"]], steps=["1.1", "1.2", "1.3"], read="2.1", answer=".101", result="2.2", asize=1.3),
+  "Now, what about a number with a point? Say, ten point six two five. We do it in two parts. Ten is easy. Divide by two, and you get one zero one zero. But for the part after the point, we do the opposite. We multiply by two.",
+  ("Why multiply? Because we are asking, how many halves are inside? |Zero point six two five times two is one point two five. The one in front means, yes, there is one half. Keep the one, and continue with zero point two five. |Times two, zero point five. No one in front, so zero. |Times two, one point zero. One. And nothing is left. Stop.", "Keep the digit in front, continue with the rest"),
+  ("This time, read |downwards. Because the first answer was the half, the biggest place after the point. |Point one zero one. So ten point six two five is, one zero one zero, point, one zero one.", "10.625 = 1010.101"))
+L.scene("never", "The number that never ends", dict(type="frac", base=2, rows=[["0.1", "0.2", "0"], ["0.2", "0.4", "0"], ["0.4", "0.8", "0"], ["0.8", "1.6", "1"], ["0.6", "1.2", "1"], ["0.2", "0.4", "0"]], steps=["0.1", "0.2", "0.3", "0.4", "0.5", "0.6"], read="1.1", answer="0.00011...", result="1.2", asize=0.72, acc="red"),
+  "Now something interesting. Try zero point one. A very simple number for you. |Zero point two. |Zero point four. |Zero point eight. |One point six. |One point two. And now |zero point two again. We were already here. It will go round and round, forever.",
+  ("So in binary, |zero point one never ends. |The computer has to cut it somewhere, so it stores a value that is very, very close, but not exact. This is why, if you add zero point one and zero point two in Python, you get zero point three, followed by many zeros, and a four. It is not a bug. It is binary.", "0.1 + 0.2 = 0.30000000000000004"))
+L.scene("bits", "How many bits do I need?", dict(type="cards", items=[dict(big="8", color="bin", at="0.1", size=1.4, lines=["bits", "up to 255"]), dict(big="10", color="dec", at="0.2", size=1.4, lines=["bits", "up to 1023"]), dict(big="12", color="oct", at="0.3", size=1.4, lines=["bits", "up to 4095"]), dict(big="16", color="hex", at="0.4", size=1.4, lines=["bits", "up to 65535"])]),
+  "A very common interview question. How many bits do you need for the number one thousand? Keep doubling until you cross it. |Eight bits go up to two hundred and fifty five. Not enough. |Ten bits go up to one thousand and twenty three. Enough. So the answer is ten. |Twelve bits go up to four thousand and ninety five, that is a common A D C. And |sixteen bits go up to sixty five thousand, five hundred and thirty five.")
+L.scene("ask", "Questions you feel shy to ask", dict(type="ask", acc="dec", items=[
+    dict(q="Do I stop at one, or at zero?", a="at zero", color="bin", lines=["1 ÷ 2 = 0, left over 1", "forget it, and you lose the first bit"], at=["0.2", "0.3"]),
+    dict(q="My register has 8 bits, my answer has 4?", a="add zeros in front", color="bin", asize=0.8, lines=["1101 → 00001101", "the value is still 13"]),
+    dict(q="Which method is better in an exam?", a="division", color="dec", lines=["coins are faster for checking", "both give the same answer"], at=["2.2", "2.3"])]),
+  "Now the shy questions. |Do I stop when I get one, or when I get zero? Always |at zero. One divided by two is zero, and one is left over. |If you forget this last step, you lose the biggest bit, and the full answer is wrong. This is the most common mistake.",
+  "|My register has eight bits, but my answer has only four. What do I do? |Add zeros in front, until it is full. The value does not change.",
+  "|Which method should I use in an exam? |Division, because the steps give you marks. |And use the coins to check the answer.")
+L.scene("home", "Your turn", dict(type="home", items=[dict(t="25", color="dec", to="bin", label="binary", at="0.1"), dict(t="100", color="dec", to="bin", label="binary", at="0.2"), dict(t="0.375", color="dec", to="bin", label="binary", at="0.3")]),
+  "Your turn. |Twenty five. |One hundred. And |zero point three seven five. Convert all three into binary, and write them in the comments. And please check each one before you post it.")
+L.scene("end", "", dict(type="end"), ("In the next lesson, we go from binary to octal, and from octal to binary, without any division at all. This is Get Your Roots. See you there.", "Next: Binary and Octal"))
+L.save()

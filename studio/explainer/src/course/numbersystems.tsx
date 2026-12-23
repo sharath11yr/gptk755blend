@@ -55,12 +55,11 @@ const Hook: Set = {
     </>; },
 };
 const Title: Set = {
-  acc: BIN, cam: [["0.0", -5, 1.5, 15, 0, 0.6, 0], ["0.1", 0, 1.4, 15.5, 0, 0.6, 0]],
-  C: ({ T }) => { const syms: [string, string, V3][] = [["7", DEC, [-6.6, 3.4, -3]], ["1", BIN, [6.4, 3.6, -3]], ["0", BIN, [-7.2, -2.0, -1]], ["A", HEX, [7.2, -1.9, -1]], ["5", OCT, [-3.2, 4.4, -5]], ["F", HEX, [3.1, 4.6, -5]]];
-    return <>{syms.map(([t, c, p], i) => <D3 key={i} t={t} pos={[p[0], p[1] + Math.sin(T.f / 40 + i) * 0.25, p[2]]} rot={[0, Math.sin(T.f / 55 + i * 2) * 0.5, 0]} size={1.5} color={c} s={pop(T.p(0, 0, 20 + i * 6))} />)}
-      <D3 t="DIGITAL ELECTRONICS" pos={[0, 2.0, 0]} size={0.55} depth={0.07} color="#b9cbe6" glow={0.1} s={pop(T.p(0, 0, 40))} />
-      <D3 t="Number Systems" pos={[0, 0.2, 0]} size={1.4} depth={0.2} color="#e6eefb" glow={0.03} s={pop(T.p(0, 1, 18))} />
-      <Lbl t="Lesson 1" pos={[0, -1.4, 0.4]} h={0.75} color={BIN} o={T.p(0, 1, 40)} /></>; },
+  acc: BIN, cam: [["0.0", -2.2, 1.3, 14.5, 0, 0.6, 0], ["0.1", 0, 1.3, 14.5, 0, 0.6, 0]],
+  C: ({ T }) => <><Lbl t="DIGITAL ELECTRONICS" pos={[0, 2.35, 0]} h={0.62} weight={600} color="#8d9bad" o={T.p(0, 0, 30)} />
+    <D3 t="Number Systems" pos={[0, 0.75, 0]} size={1.35} depth={0.16} color="#eef2f7" glow={0.12} s={T.p(0, 0, 30) > 0.2 ? 1 : 0} />
+    <Box size={[mix(0.01, 9.6, T.p(0, 1, 26)), 0.045, 0.05]} pos={[0, -0.55, 0.1]} color={BIN} glow={0.9} r={0.01} />
+    <Lbl t="Lesson 1" pos={[0, -1.25, 0.2]} h={0.62} weight={500} color="#b9c4d2" o={T.p(0, 1, 30)} /></>,
 };
 /* 1 ---- twelve balls */
 const Quantity: Set = {
@@ -68,18 +67,14 @@ const Quantity: Set = {
   C: ({ T }) => { const a = T.p(2, 1, 24);
     const W: [string, string, string, number, number][] = [["12", "decimal", DEC, 1, 1], ["1100", "binary", BIN, 2, 1], ["14", "octal", OCT, 2, 2], ["C", "hexadecimal", HEX, 2, 3]]; const xs = [-6, -1.7, 2.6, 6.1];
     return <>
-      <Box size={[9.6, 0.3, 4.4]} pos={[0, -2.85, 0.4]} color="#33507c" r={0.14} />
-      {range(12).map((i) => { const p = Math.max(0, Math.min(1, (T.f - T.at(0, 1) - i * 5) / 16)); return <Ball key={i} r={0.55} color={DEC} s={p > 0 ? 1 : 0} pos={[(i % 6 - 2.5) * 1.42, -2.15 + (1 - p) * (1 - p) * 6 + Math.abs(Math.sin(p * 9)) * (1 - p) * 0.8, i < 6 ? -0.5 : 1.2]} />; })}
+      <Box size={[9.6, 0.3, 4.4]} pos={[0, -2.85, 0.4]} color="#222b37" metal={0.5} r={0.06} />
+      {range(12).map((i) => { const p = Math.max(0, Math.min(1, (T.f - T.at(0, 1) - i * 5) / 16)); return <Ball key={i} r={0.55} color="#c9d2de" glow={0} s={p > 0 ? 1 : 0} pos={[(i % 6 - 2.5) * 1.42, -2.15 + (1 - p) * (1 - p) * 6 + Math.abs(Math.sin(p * 9)) * (1 - p) * 0.8, i < 6 ? -0.5 : 1.2]} />; })}
       {W.map(([t, n, c, b, q], i) => { const p = T.p(b, q); const x = i === 0 ? mix(0, xs[0], a) : xs[i]; return <group key={i}><D3 t={t} pos={[x, 2.1, 0]} size={i === 0 ? mix(2, 1.45, a) >= 1.99 ? 2 : 1.45 : 1.45} color={c} s={pop(p)} /><Tag base={n} pos={[x, 0.75, 0.2]} color={c} o={i === 0 ? a : p} h={0.58} /></group>; })}
     </>; },
 };
 /* 2 ---- decimal */
-const Hand: React.FC<{ x: number; m: number; p: (i: number) => number }> = ({ x, m, p }) => { const L = [1.15, 1.5, 1.65, 1.5, 0], skin = "#e9b48c";
-  return <group position={[x, -1.9, 0]}>
-    <Box size={[2.1, 1.9, 0.62]} pos={[0, 0, 0]} color={skin} r={0.3} rough={0.6} />
-    {range(4).map((i) => { const u = p(m > 0 ? 3 - i : i); return <group key={i} position={[(i - 1.5) * 0.52, 0.8 + (L[i] * u) / 2, 0]}><mesh castShadow><capsuleGeometry args={[0.225, Math.max(0.05, L[i] * u), 8, 16]} /><meshStandardMaterial color={skin} emissive={DEC} emissiveIntensity={0.18 * u} roughness={0.6} /></mesh></group>; })}
-    <group position={[m * -1.15, 0.1, 0.1]} rotation={[0, 0, m * 0.75]}><mesh castShadow position={[0, 0.45, 0]}><capsuleGeometry args={[0.25, 0.85, 8, 16]} /><meshStandardMaterial color={skin} emissive={DEC} emissiveIntensity={0.18 * p(4)} roughness={0.6} /></mesh></group>
-  </group>; };
+const Hand: React.FC<{ x: number; m: number; p: (i: number) => number }> = ({ x, m, p }) => { const L = [1.7, 2.35, 2.6, 2.3, 1.35];
+  return <group position={[x, -2.4, 0]}><Box size={[4.0, 0.1, 1.0]} pos={[0, -0.05, 0]} color="#2a3441" metal={0.5} r={0.03} />{range(5).map((i) => { const u = p(i), h = L[m > 0 ? 4 - i : i] * u; const X = (i - 2) * 0.76; return u <= 0.01 ? null : <group key={i}><mesh castShadow position={[X, h / 2, 0]}><capsuleGeometry args={[0.24, Math.max(0.02, h - 0.4), 10, 24]} /><meshPhysicalMaterial color="#d3dae3" roughness={0.3} metalness={0.3} clearcoat={0.4} /></mesh><Lbl t={String(m > 0 ? 6 + i : 1 + i)} pos={[X, -0.42, 0.55]} h={0.4} weight={600} color={DEC} o={u} /></group>; })}</group>; };
 const Decimal: Set = {
   acc: DEC, cam: [["0.0", 0, 1.2, 15.5, 0, 0.2, 0], ["1.0", 0, 0.8, 15.5, 0, 0.1, 0], ["2.0", 2.6, 1.5, 11.5, 0, 0, 0], ["3.0", 0, 1.0, 12.5, 0, -0.1, 0]],
   C: ({ T }) => { const hands = T.p(1, 2, 20), meter = T.b >= 2;
@@ -100,7 +95,7 @@ const Cubes: React.FC<{ n: V3; pos: V3; c?: number; color: string; s?: number }>
   return <group position={pos} scale={Math.max(s, 0.0001)}><instancedMesh ref={ref} args={[undefined as any, undefined as any, N]} castShadow receiveShadow frustumCulled={false}><boxGeometry args={[c * 0.9, c * 0.9, c * 0.9]} /><meshStandardMaterial color={color} roughness={0.35} emissive={color} emissiveIntensity={0.08} /></instancedMesh></group>; };
 const Place: Set = {
   acc: DEC, cam: [["0.0", 0, 1.4, 14, 0, 0.8, 0], ["1.1", 2.4, 2.2, 14.5, 2.2, 0.2, 0], ["1.2", 0.6, 2.2, 14.5, 0.5, 0.2, 0], ["1.3", -1.2, 2.6, 15.5, -0.8, 0.3, 0], ["2.0", 0, 2.0, 16, 0, 0.4, 0], ["3.1", 1.6, 1.7, 15.5, 1.4, 0.0, 0], ["4.0", 0, 2.0, 17.5, 0, 0.1, 0]],
-  C: ({ T }) => { const X = [-4.6, 0, 4.6], c3 = ["#ff8f5a", DEC, "#ffd98a"], S = 0.21;
+  C: ({ T }) => { const X = [-4.6, 0, 4.6], c3 = ["#e58a5a", DEC, "#d8dee7"], S = 0.21;
     return <>
       {"345".split("").map((d, i) => <D3 key={i} t={d} pos={[mix((i - 1) * 1.5, X[i], T.p(1, 0, 30)), 2.6, 0]} size={1.7} color={c3[i]} s={pop(T.p(0, 1))} />)}
       {range(5).map((i) => <Cubes key={i} n={[1, 1, 1]} c={S * 1.6} color={c3[2]} pos={[X[2] - 1.2 + i * 0.6, -3, 0.6]} s={pop(T.p(1, 1, 10 + i * 6))} />)}
@@ -108,8 +103,8 @@ const Place: Set = {
       {range(3).map((i) => <Cubes key={i} n={[10, 10, 1]} c={S} color={c3[0]} pos={[X[0] - 0.5 + i * 0.55, -3, 0.9 - i * 0.65]} s={pop(T.p(1, 3, 10 + i * 8))} />)}
       {[["hundreds", 1, 3], ["tens", 1, 2], ["units", 1, 1]].map(([t, b, q]: any, i) => <Lbl key={i} t={t} pos={[X[i], 1.25, 0.2]} h={0.62} color={c3[i]} o={T.p(b, q) * (1 - T.p(2, 1))} />)}
       {["100", "10", "1"].map((t, i) => <Lbl key={i} t={`× ${t}`} pos={[X[i], 1.3, 0.2]} h={0.8} color={WHITE} o={T.p(2, 1, 20 + (2 - i) * 14)} />)}
-      {["10²", "10¹", "10⁰"].map((t, i) => <Lbl key={i} t={t} pos={[X[i] + 1.75, 3.55, 0.2]} h={0.85} color="#9fd0ff" o={T.p(2, 2, 16 + (2 - i) * 24)} />)}
-      <Lbl t="10⁰ = 1" pos={[X[2], 0.2, 0.6]} h={0.95} color="#9fd0ff" o={T.p(3, 2) * (1 - T.p(4, 0))} />
+      {["10²", "10¹", "10⁰"].map((t, i) => <Lbl key={i} t={t} pos={[X[i] + 1.75, 3.55, 0.2]} h={0.85} color="#9fb0c4" o={T.p(2, 2, 16 + (2 - i) * 24)} />)}
+      <Lbl t="10⁰ = 1" pos={[X[2], 0.2, 0.6]} h={0.95} color="#9fb0c4" o={T.p(3, 2) * (1 - T.p(4, 0))} />
       <Lbl t="base 10" pos={[0, 4.75, 0]} h={0.95} color={DEC} o={T.p(4, 1)} />
     </>; },
 };
@@ -143,14 +138,14 @@ const Switch: Set = {
       <Tile t="0" w={2.3} color={BIN} pos={[-2.0, 0.7, 0]} s={pop(T.p(5, 1, 14))} rot={[0, 0.25, 0]} /><Tile t="1" w={2.3} color={BIN} pos={[2.0, 0.7, 0]} s={pop(T.p(5, 1, 26))} rot={[0, -0.25, 0]} />
       <Lbl t="1 bit = one 0 or one 1" pos={[0, -1.6, 0.6]} h={0.85} color={BIN} o={T.p(5, 2)} /></>;
     return <>
-      <Box size={[9.6, H + 0.5, 0.2]} pos={[-1.2, y0 + H / 2, -0.25]} color="#1c2f4d" r={0.1} />
-      {range(10).map((i) => { const p = Math.max(0, Math.min(1, (T.f - T.at(2, 1) - i * 5) / 10)) * (1 - two); return <group key={i}><Box size={[9.2, H / 10 - 0.06, 0.16]} pos={[-1.2, y0 + (i + 0.5) * H / 10, 0]} color={i === 5 ? DEC : i === 6 && wrong ? RED : i % 2 ? "#3a5f94" : "#2d4c7a"} o={p} glow={i === 5 ? 0.25 : 0.05} r={0.03} /><Lbl t={String(i)} pos={[-6.35, y0 + (i + 0.5) * H / 10, 0.2]} h={0.52} o={p} color={i === 5 ? DEC : WHITE} /></group>; })}
-      <Box size={[9.2, H * 0.25, 0.16]} pos={[-1.2, y0 + H * 0.125, 0]} color="#4f6f9c" o={T.p(4, 1)} /><Lbl t="0" pos={[-6.5, y0 + H * 0.125, 0.2]} h={1.1} o={T.p(4, 1)} />
+      <Box size={[9.6, H + 0.5, 0.2]} pos={[-1.2, y0 + H / 2, -0.25]} color="#151b24" r={0.1} />
+      {range(10).map((i) => { const p = Math.max(0, Math.min(1, (T.f - T.at(2, 1) - i * 5) / 10)) * (1 - two); return <group key={i}><Box size={[9.2, H / 10 - 0.06, 0.16]} pos={[-1.2, y0 + (i + 0.5) * H / 10, 0]} color={i === 5 ? DEC : i === 6 && wrong ? RED : i % 2 ? "#2b3644" : "#232d39"} o={p} glow={i === 5 ? 0.25 : 0.05} r={0.03} /><Lbl t={String(i)} pos={[-6.35, y0 + (i + 0.5) * H / 10, 0.2]} h={0.52} o={p} color={i === 5 ? DEC : WHITE} /></group>; })}
+      <Box size={[9.2, H * 0.25, 0.16]} pos={[-1.2, y0 + H * 0.125, 0]} color="#465466" o={T.p(4, 1)} /><Lbl t="0" pos={[-6.5, y0 + H * 0.125, 0.2]} h={1.1} o={T.p(4, 1)} />
       <Box size={[9.2, H * 0.25, 0.16]} pos={[-1.2, y0 + H * 0.875, 0]} color={BIN} glow={0.15} o={T.p(4, 2)} /><Lbl t="1" pos={[-6.5, y0 + H * 0.875, 0.2]} h={1.1} o={T.p(4, 2)} color={BIN} />
-      <Lbl t="empty gap" pos={[-1.2, y0 + H * 0.5, 0.2]} h={0.6} o={T.p(4, 2, 40) * 0.8} color="#9fb4d2" />
-      <Lbl t="3.3 V" pos={[4.35, y0 + H, 0.2]} h={0.5} color="#9fd0ff" /><Lbl t="0 V" pos={[4.2, y0, 0.2]} h={0.5} color="#9fd0ff" />
+      <Lbl t="empty gap" pos={[-1.2, y0 + H * 0.5, 0.2]} h={0.6} o={T.p(4, 2, 40) * 0.8} color="#8896a8" />
+      <Lbl t="3.3 V" pos={[4.35, y0 + H, 0.2]} h={0.5} color="#9fb0c4" /><Lbl t="0 V" pos={[4.2, y0, 0.2]} h={0.5} color="#9fb0c4" />
       {(T.b === 2 ? T.p(2, 1) > 0.9 : T.b === 3 || T.p(4, 2) > 0.5) && <Trace y={val} x0={-5.7} x1={3.3} color={wrong ? "#ff9a9a" : "#ffffff"} />}
-      <Lbl t="chip reads" pos={[6.2, 2.4, 0.2]} h={0.56} color="#b9cbe6" o={T.b === 4 ? T.p(4, 2) : T.p(2, 1, 60)} />
+      <Lbl t="chip reads" pos={[6.2, 2.4, 0.2]} h={0.56} color="#a9b6c6" o={T.b === 4 ? T.p(4, 2) : T.p(2, 1, 60)} />
       <D3 t={shown} pos={[6.2, 0.9, 0]} size={1.8} color={wrong && shown !== "5" ? RED : T.b === 4 ? BIN : DEC} s={T.b === 4 ? pop(T.p(4, 2)) : pop(T.p(2, 1, 60))} />
     </>; },
 };
@@ -162,11 +157,11 @@ const Binary: Set = {
     if (T.b < 2) { const v = T.p(0, 2, 22) + T.p(1, 1, 26) + T.p(1, 3, 22) + T.p(1, 4, 34); const means = T.p(1, 4) > 0.5 ? "= 4" : T.p(1, 3) > 0.5 ? "= 3" : T.p(1, 2) > 0 ? "= 2" : "";
       return <><Meter total={v} symbols="01" n={3} color={BIN} pos={[-1.0, 0.3, 0]} />{means && <D3 t={means} pos={[3.9, 0.3, 0.8]} size={1.2} color={DEC} s={pop(means === "= 2" ? T.p(1, 2) : 1)} />}</>; }
     if (T.b === 4) return <><Row s="11111111" w={1.25} gap={0.2} y={1.0} pops={(i) => Math.max(0, Math.min(1, (T.f - T.at(4, 1) - i * 5) / 12))} />
-      <Weights vals={["128", "64", "32", "16", "8", "4", "2", "1"]} x={0} w={1.45} y={2.35} o={(i) => T.p(4, 1, 40 + i * 4)} h={0.55} color="#9fd0ff" /><D3 t="255" pos={[0, -1.3, 0.4]} size={1.5} color={DEC} s={pop(T.p(4, 2))} /></>;
+      <Weights vals={["128", "64", "32", "16", "8", "4", "2", "1"]} x={0} w={1.45} y={2.35} o={(i) => T.p(4, 1, 40 + i * 4)} h={0.55} color="#9fb0c4" /><D3 t="255" pos={[0, -1.3, 0.4]} size={1.5} color={DEC} s={pop(T.p(4, 2))} /></>;
     const X = [-4.2, -1.4, 1.4, 4.2], W = ["8", "4", "2", "1"], order = [4, 3, 2, 1], bits = "1101", q = [2, 3, 0, 4];
     return <>{X.map((x, i) => { const shown = T.p(2, order[i]), on = T.b === 3 && bits[i] === "1" ? T.p(3, q[i]) : 0; return <group key={i}>
-        <Bulb pos={[x, 1.0, 0]} on={on} s={pop(shown)} /><Lbl t={W[i]} pos={[x, 2.9, 0.2]} h={1.15} color={on > 0.5 ? DEC : "#9fd0ff"} o={shown} />
-        <Lbl t={["2³", "2²", "2¹", "2⁰"][i]} pos={[x, 4.0, 0]} h={0.6} color="#9fb4d2" o={shown} /><Tile t={bits[i]} w={1.05} pos={[x, -0.95, 0.5]} color={BIN} on={bits[i] === "1" ? 1 : 0} s={pop(T.p(3, 1, 12 + i * 8))} /></group>; })}
+        <Bulb pos={[x, 1.0, 0]} on={on} s={pop(shown)} /><Lbl t={W[i]} pos={[x, 2.9, 0.2]} h={1.15} color={on > 0.5 ? DEC : "#9fb0c4"} o={shown} />
+        <Lbl t={["2³", "2²", "2¹", "2⁰"][i]} pos={[x, 4.0, 0]} h={0.6} color="#8896a8" o={shown} /><Tile t={bits[i]} w={1.05} pos={[x, -0.95, 0.5]} color={BIN} on={bits[i] === "1" ? 1 : 0} s={pop(T.p(3, 1, 12 + i * 8))} /></group>; })}
       <D3 t="8 + 4 + 1" pos={[-1.2, -2.35, 1.4]} size={0.7} color={WHITE} s={pop(T.p(3, 4, 20))} /><D3 t="= 13" pos={[2.7, -2.35, 1.4]} size={0.8} color={DEC} s={pop(T.p(3, 5))} /></>; },
 };
 /* 6 ---- octal */
@@ -179,14 +174,14 @@ const Octal: Set = {
       {[0, 1, 2].map((k) => <Frame3 key={k} x={(k - 1) * (3 * 1.29 + 0.75)} y={0.9} w={4.2} h={1.75} color={OCT} o={T.p(1, 1, 30 + k * 10)} />)}
       <Lbl t="groups of 3" pos={[0, -1.1, 0.3]} h={0.95} color={OCT} o={T.p(1, 1, 50)} /></>;
     if (T.b === 2) return <>{range(8).map((i) => { const x = (i % 4 - 1.5) * 3.9, y = i < 4 ? 2.3 : -0.9; const p = Math.max(0, Math.min(1, (T.f - T.at(2, 1) - i * 9) / 12)); return <group key={i}><Row s={i.toString(2).padStart(3, "0")} w={0.86} gap={0.08} x={x} y={y} dim0 pops={() => p} /><D3 t={String(i)} pos={[x, y - 1.25, 0.3]} size={0.95} color={OCT} s={pop(T.p(2, 2, 14 + i * 3))} /></group>; })}</>;
-    if (T.b === 3) { const s = T.p(3, 1); return <><group position={[0, 1.0, 0]}>
-        <mesh scale={[1, 1.12, 0.95]} position={[0, 1.2, -0.6]} castShadow><sphereGeometry args={[1.35, 40, 30]} /><meshPhysicalMaterial color="#ff8a6b" roughness={0.35} clearcoat={0.6} /></mesh>
-        {[-1, 1].map((q) => <group key={q}><Ball pos={[q * 0.48, 1.35, 0.62]} r={0.27} color="#ffffff" glow={0} /><Ball pos={[q * 0.48, 1.35, 0.85]} r={0.12} color="#14202f" glow={0} /></group>)}
-        {range(8).map((i) => { const x = (i - 3.5) * 1.75, w = Math.sin(T.f / 14 + i) * 0.25; const pts: V3[] = [[(i - 3.5) * 0.28, 0.2, -0.4], [x * 0.6, -0.7, 0.1 + w * 0.3], [x, -1.35 + w * 0.4, 0.4]]; return <group key={i}><Wire pts={pts.map((v) => v.map((n) => Math.round(n * 100) / 100) as V3)} color="#ff8a6b" r={0.2} glow={0.05} /><Tile t={String(i)} w={1.05} color={OCT} pos={[x, -2.1 + w * 0.4, 0.6]} s={pop(Math.max(0, Math.min(1, s * 1.8 - i * 0.1)))} /></group>; })}</group>
-        {["8", "9"].map((t, i) => <group key={t}><D3 t={t} pos={[i ? 6.0 : -6.0, 2.9, 0]} size={1.4} color="#8294ae" s={pop(T.p(3, 2))} /><Box size={[2.2, 0.16, 0.16]} rot={[0, 0, 0.75]} pos={[i ? 6.0 : -6.0, 2.9, 0.5]} color={RED} glow={0.6} s={T.p(3, 2, 24)} /></group>)}</>; }
+    if (T.b === 3) { const R = 2.55; return <><group position={[0, 0.75, 0]}>
+        <mesh rotation={[Math.PI / 2, Math.PI / 8, 0]} castShadow><cylinderGeometry args={[1.95, 1.95, 0.35, 8]} /><meshStandardMaterial color="#1c242f" metalness={0.6} roughness={0.35} flatShading /></mesh>
+        {range(8).map((i) => { const a = Math.PI / 2 - (i * Math.PI) / 4, p = T.p(3, 1, 14 + i * 6), ap = 1.95 * Math.cos(Math.PI / 8), side = 2 * 1.95 * Math.sin(Math.PI / 8); return <group key={i}><Box size={[side * p + 0.01, 0.07, 0.4]} pos={[Math.cos(a) * ap, Math.sin(a) * ap, 0]} rot={[0, 0, a + Math.PI / 2]} color={OCT} glow={0.8} r={0.01} /><Tile t={String(i)} w={0.92} color={OCT} pos={[Math.cos(a) * (R + 0.12), Math.sin(a) * (R + 0.02), 0.1]} s={pop(p)} /></group>; })}
+        <Lbl t="8 sides" pos={[0, 0.3, 0.2]} h={0.55} weight={600} o={T.p(3, 1)} /><Lbl t="8 symbols" pos={[0, -0.35, 0.2]} h={0.55} weight={600} color={OCT} o={T.p(3, 1, 50)} /></group>
+        {["8", "9"].map((t, i) => <group key={t}><Tile t={t} w={1.5} on={0} pos={[i ? 6.0 : -6.0, 0.9, 0]} s={pop(T.p(3, 2))} /><Box size={[2.1, 0.07, 0.07]} rot={[0, 0, 0.88]} pos={[i ? 6.0 : -6.0, 0.9, 0.35]} color={RED} glow={0.8} r={0.01} s={T.p(3, 2, 24)} /></group>)}</>; }
     if (T.b === 4) { const GX = 4.75, res: any = [["6", 2, 3], ["7", 4, 5], ["5", 6, 7]]; const sums = ["4 + 2", "4 + 2 + 1", "4 + 1"]; return <>
       <Row s="110111101" w={1.15} gap={0.14} y={1.5} dx={(i) => (Math.floor(i / 3) - 1) * 0.88} dim0 />
-      {res.map((r: any, k: number) => <group key={k}><Frame3 x={(k - 1) * GX} y={1.5} w={4.2} h={1.75} color={OCT} o={Math.max(0.25, T.p(4, r[1]))} /><Weights x={(k - 1) * GX} w={1.29} y={2.95} o={(i) => T.p(4, 1, 12 + i * 16)} color={"#9fd0ff"} />
+      {res.map((r: any, k: number) => <group key={k}><Frame3 x={(k - 1) * GX} y={1.5} w={4.2} h={1.75} color={OCT} o={Math.max(0.25, T.p(4, r[1]))} /><Weights x={(k - 1) * GX} w={1.29} y={2.95} o={(i) => T.p(4, 1, 12 + i * 16)} color={"#9fb0c4"} />
         <Lbl t={sums[k]} pos={[(k - 1) * GX, 0.15, 0.3]} h={0.72} o={T.p(4, r[1] )} /><D3 t={["6", "7", "5"][k]} pos={[mix((k - 1) * GX, (k - 1) * 1.35, T.p(4, 8, 24)), -1.45, 0.5]} size={1.5} color={OCT} s={pop(T.p(4, [3, 5, 7][k] === 3 ? 3 : [3, 5, 7][k]))} /></group>)}</>; }
     if (T.b === 5) return <>{["2", "6"].map((d, k) => { const x = k ? 2.7 : -2.7; return <group key={k}><D3 t={d} pos={[x, 2.5, 0]} size={1.7} color={OCT} s={pop(T.p(5, 1, 14 + k * 8))} /><Wire pts={[[x, 1.4, 0], [x, 0.9, 0], [x, 0.45, 0]]} color={OCT} r={0.07} p={T.p(5, 2 + k)} glow={0.6} /><Row s={k ? "110" : "010"} x={x} y={-0.65} w={1.45} gap={0.12} dim0 pops={(i) => T.p(5, 2 + k, 14 + i * 10)} /></group>; })}</>;
     if (T.b === 6) { const bad = T.p(6, 3, 14) , ok = T.p(6, 1); const w = 1.2, st = w + 0.14;
@@ -198,7 +193,7 @@ const Octal: Set = {
           <D3 t="5" pos={[-st - 0.35, -0.8, 0.3]} size={1.4} color={RED} s={bad} /><D3 t="2" pos={[1.5 * st + 0.35, -0.8, 0.3]} size={1.4} color={RED} s={bad} /><Lbl t="wrong" pos={[0, -2.1, 0.6]} h={0.8} color={RED} o={bad} /></group>}
       </group>; }
     const names = ["owner", "group", "others"], pat = ["111", "101", "101"]; return <>{"755".split("").map((d, k) => { const x = (k - 1) * 4.6, q = k === 0 ? 2 : 3; return <group key={k}>
-      <Lbl t={names[k]} pos={[x, 4.0, 0]} h={0.62} color="#b9cbe6" o={T.p(7, 1)} /><D3 t={d} pos={[x, 2.6, 0]} size={1.5} color={OCT} s={pop(T.p(7, 1, 14 + k * 6))} /><Row s={pat[k]} x={x} y={0.45} w={1.2} gap={0.1} dim0 pops={(i) => T.p(7, q, 12 + i * 8)} />
+      <Lbl t={names[k]} pos={[x, 4.0, 0]} h={0.62} color="#a9b6c6" o={T.p(7, 1)} /><D3 t={d} pos={[x, 2.6, 0]} size={1.5} color={OCT} s={pop(T.p(7, 1, 14 + k * 6))} /><Row s={pat[k]} x={x} y={0.45} w={1.2} gap={0.1} dim0 pops={(i) => T.p(7, q, 12 + i * 8)} />
       <Weights vals={["read", "write", "run"]} x={x} w={1.3} y={-0.75} h={0.44} o={(i) => T.p(7, q, 20 + i * 8) * (pat[k][i] === "1" ? 1 : 0.35)} color={BIN} /></group>; })}</>; },
 };
 /* 7 ---- hex */
@@ -208,14 +203,14 @@ const Hex: Set = {
     if (T.b === 0) { const a = T.p(0, 2, 20) * (1 - T.p(0, 3, 16)), b = T.p(0, 3, 24); const dx = (i: number) => a * (i < 3 ? -0.5 : i < 6 ? 0 : 0.5) + b * (i < 4 ? -0.4 : 0.4); const X = (c: number) => (c - 3.5) * st;
       return <><Row s={byte} w={1.2} gap={0.14} y={1.0} dim0 dx={dx} pops={(i) => T.p(0, 1, 12 + i * 5)} /><Frame3 x={X(1) - 0.5 * a} y={1} w={3 * st + 0.1} h={1.85} color={OCT} o={a} /><Frame3 x={X(4)} y={1} w={3 * st + 0.1} h={1.85} color={OCT} o={a} /><Frame3 x={X(6.5) + 0.5 * a} y={1} w={2 * st + 0.1} h={1.85} color={RED} o={a} />
         <Lbl t="only 2 bits" pos={[X(6.5) + 0.5, -0.5, 0.3]} h={0.7} color={RED} o={a} />{[1.5, 5.5].map((c, k) => <Frame3 key={k} x={X(c) + (k ? 0.4 : -0.4)} y={1} w={4 * st + 0.1} h={1.85} color={HEX} o={b} />)}<Lbl t="4 + 4" pos={[0, -0.8, 0.3]} h={1.1} color={HEX} o={b} /></>; }
-    if (T.b === 1) return <>{range(16).map((i) => { const x = (i % 8 - 3.5) * 1.95, y = i < 8 ? 2.9 : 0.1, L = i > 9, p = L ? T.p(1, i - 8 ) : i < 10 ? Math.max(0, Math.min(1, (T.f - T.at(1, 1) - i * 6) / 12)) : 0; return <group key={i}><Tile t={i.toString(16).toUpperCase()} w={1.4} color={L ? HEX : DEC} pos={[x, y, 0]} s={pop(p)} /><Lbl t={String(i)} pos={[x, y - 1.2, 0.3]} h={0.55} color={L ? WHITE : "#8fa5c4"} o={p} /></group>; })}</>;
+    if (T.b === 1) return <>{range(16).map((i) => { const x = (i % 8 - 3.5) * 1.95, y = i < 8 ? 2.9 : 0.1, L = i > 9, p = L ? T.p(1, i - 8 ) : i < 10 ? Math.max(0, Math.min(1, (T.f - T.at(1, 1) - i * 6) / 12)) : 0; return <group key={i}><Tile t={i.toString(16).toUpperCase()} w={1.4} color={L ? HEX : DEC} pos={[x, y, 0]} s={pop(p)} /><Lbl t={String(i)} pos={[x, y - 1.2, 0.3]} h={0.55} color={L ? WHITE : "#8896a8"} o={p} /></group>; })}</>;
     if (T.b === 2) { const X = 3.35; return <>{["1101", "0110"].map((s, k) => { const x = k ? X : -X, open = k ? T.p(2, 5) : T.p(2, 1); return <group key={k}><Row s={s} x={x} y={1.6} w={1.25} gap={0.12} dim0 pops={(i) => T.p(2, k ? 1 : 1, 12 + (i + k * 4) * 3)} /><Frame3 x={x} y={1.6} w={5.65} h={1.85} color={HEX} o={Math.max(0.25, open)} />
-        <Weights vals={["8", "4", "2", "1"]} x={x} w={1.37} y={3.1} o={() => k ? T.p(2, 5) : T.p(2, 2)} color="#9fd0ff" /><Lbl t={k ? "4 + 2 = 6" : "8 + 4 + 1 = 13"} pos={[x, 0.2, 0.3]} h={0.72} o={k ? T.p(2, 5, 24) : T.p(2, 3, 24)} />
+        <Weights vals={["8", "4", "2", "1"]} x={x} w={1.37} y={3.1} o={() => k ? T.p(2, 5) : T.p(2, 2)} color="#9fb0c4" /><Lbl t={k ? "4 + 2 = 6" : "8 + 4 + 1 = 13"} pos={[x, 0.2, 0.3]} h={0.72} o={k ? T.p(2, 5, 24) : T.p(2, 3, 24)} />
         <D3 t={k ? "6" : "D"} pos={[mix(x, k ? 0.75 : -0.75, T.p(2, 7, 24)), -1.4, 0.5]} size={1.6} color={HEX} s={pop(k ? T.p(2, 6) : T.p(2, 4))} /></group>; })}</>; }
     const bits = "00111111111101000100000000000100", hx = "3FF44004"; // ESP32 GPIO_OUT_REG address
     return <>{bits.split("").map((c, i) => <Tile key={i} t={c} w={0.42} color={BIN} on={+c} pos={[(i - 15.5) * 0.475 + (Math.floor(i / 4) - 3.5) * 0.1, 2.6, 0]} s={pop(T.p(3, 1, 10 + i))} />)}
       {hx.split("").map((c, i) => <Tile key={i} t={c} w={1.35} color={HEX} pos={[(i - 3.5) * 2.0, 0.5, 0]} s={pop(T.p(3, 1, 40 + i * 5))} />)}<D3 t="0x" pos={[-8.6, 0.5, 0.2]} size={0.95} color="#8ea0bd" s={pop(T.p(3, 2))} />
-      <Lbl t="an ESP32 register address (GPIO output)" pos={[0, -1.0, 0.3]} h={0.62} color="#b9cbe6" o={T.p(3, 1, 80)} /></>; },
+      <Lbl t="an ESP32 register address (GPIO output)" pos={[0, -1.0, 0.3]} h={0.62} color="#a9b6c6" o={T.p(3, 1, 80)} /></>; },
 };
 /* 8 ---- real circuit: LM35 -> ESP32 (D34) -> LCD over I2C */
 const Device: Set = {
@@ -239,7 +234,7 @@ const Device: Set = {
       {T.b >= 5 && T.p(5, 1) > 0.5 && range(5).map((i) => <Ball key={i} pos={along(bus(sda, 1), ((T.f / 60 + i / 5) % 1))} r={0.09} color="#d5ecff" glow={1.5} />)}
       {!all && <>{T.b < 1 && <Lbl t="LM35" pos={[S[0], 2.75, S[2] - 0.2]} h={0.5} color={WHITE} o={T.p(0, 1) * (1 - T.p(0, 2))} rot={[-0.3, 0, 0]} />}
       {T.b < 2 && <V t="25 °C" p={[S[0], 2.55, S[2] - 0.2]} b={0} c={2} col={DEC} s={0.5} />}{T.b < 3 && <V t="0.25 V" p={[-2.4, 2.6, -2.6]} b={1} c={1} col={DEC} s={0.5} />}
-      <Lbl t="12-bit ADC" pos={[0.9, 2.1, -1.2]} h={0.42} color="#b9cbe6" o={T.p(2, 1) * (1 - T.p(3, 0))} rot={[-0.35, 0, 0]} />{T.b < 5 && <V t="310" p={[0.9, 2.95, -1.7]} b={2} c={2} col={DEC} s={0.8} />}
+      <Lbl t="12-bit ADC" pos={[0.9, 2.1, -1.2]} h={0.42} color="#a9b6c6" o={T.p(2, 1) * (1 - T.p(3, 0))} rot={[-0.35, 0, 0]} />{T.b < 5 && <V t="310" p={[0.9, 2.95, -1.7]} b={2} c={2} col={DEC} s={0.8} />}
       {T.b >= 3 && T.b < 5 && <group rotation={[0, 0, 0]}>{"000100110110".split("").map((c, i) => <Tile key={i} t={c} w={0.5} color={BIN} on={+c} rot={[-0.3, 0, 0]} pos={[(i - 5.5) * 0.56 + (Math.floor(i / 4) - 1) * 0.16 * T.p(4, 0), 1.95, -0.9]} s={pop(i < 3 ? T.p(3, 1, 10) : T.p(3, 1, 14 + (i - 3) * 9))} />)}</group>}
       {T.b === 4 && <><V t="0x136" p={[-2.3, 4.05, -2.0]} b={4} c={1} col={HEX} s={0.62} /><V t="466" p={[3.6, 4.05, -2.0]} b={4} c={2} col={OCT} s={0.62} /></>}
       {T.b === 5 && <Lbl t="310 × 3.3 ÷ 4095 × 100 = 25 °C" pos={[1.9, 3.7, -2.0]} h={0.56} color={DEC} o={T.p(5, 1)} rot={[-0.35, 0, 0]} />}</>}
@@ -247,7 +242,7 @@ const Device: Set = {
     </>; },
 };
 /* 9 ---- questions */
-const Q: React.FC<{ T: Clock; b: number; q: string; children?: any }> = ({ T, b, q, children }) => <><D3 t="?" pos={[-6.6, 3.3, 0]} size={1.6} color={DEC} rot={[0, Math.sin(T.f / 25) * 0.4, 0]} s={pop(T.p(b, 0, 16))} /><Lbl t={q} pos={[0.9, 3.3, 0]} h={q.length > 38 ? 0.78 : 0.92} o={T.p(b, 1)} />{children}</>;
+const Q: React.FC<{ T: Clock; b: number; q: string; children?: any }> = ({ T, b, q, children }) => <><Box size={[0.07, 1.0, 0.07]} pos={[-7.0, 3.3, 0]} color={DEC} glow={0.8} r={0.01} s={T.p(b, 0, 16)} /><Lbl t={`Question ${b + 1}`} pos={[-5.75, 3.3, 0]} h={0.5} weight={500} color="#8896a8" o={T.p(b, 0, 16)} /><Lbl t={q} pos={[1.0, 3.3, 0]} h={q.length > 38 ? 0.68 : 0.82} o={T.p(b, 1)} />{children}</>;
 const No: React.FC<{ p: number; t?: string; pos?: V3; color?: string }> = ({ p, t = "NO", pos = [0.9, 1.8, 0.4], color = RED }) => <D3 t={t} pos={pos} size={0.95} color={color} s={pop(p)} />;
 const Faq: Set = {
   acc: DEC, cam: [["0.0", 0, 0.9, 15.5, 0, 0.7, 0]],
@@ -258,14 +253,14 @@ const Faq: Set = {
     if (b === 1) return <Q T={T} b={1} q="Is hex more accurate than binary?"><No p={T.p(1, 2)} /><Row s="11010110" x={-3.8} y={-0.7} w={0.78} gap={0.08} dim0 pops={() => T.p(1, 1)} /><D3 t="=" pos={[1.1, -0.7, 0]} size={1.1} s={pop(T.p(1, 2))} /><D3 t="D6" pos={[3.0, -0.7, 0]} size={1.3} color={HEX} s={pop(T.p(1, 1))} /><D3 t="=" pos={[4.9, -0.7, 0]} size={1.1} s={pop(T.p(1, 2, 24))} /><D3 t="214" pos={[6.9, -0.7, 0]} size={1.0} color={DEC} s={pop(T.p(1, 2, 24))} /></Q>;
     if (b === 2) return <Q T={T} b={2} q="Is 10 always ten?">{[["10", "decimal", "10", DEC, 2], ["2", "binary", "2", BIN, 3], ["8", "octal", "8", OCT, 4], ["16", "hex", "16", HEX, 5]].map(([sub, n, v, c, q]: any, i) => { const x = (i - 1.5) * 3.9; return <group key={i}><D3 t="10" pos={[x - 0.25, 1.1, 0]} size={1.35} color={c} s={pop(T.p(2, 1, 12 + i * 4))} /><Lbl t={sub} pos={[x + (sub.length > 1 ? 1.2 : 0.95), 0.45, 0.3]} h={0.72} o={T.p(2, q)} /><Lbl t="=" pos={[x, -0.35, 0.3]} h={0.8} o={T.p(2, q)} /><D3 t={v} pos={[x, -1.6, 0.3]} size={1.2} s={pop(T.p(2, q))} /></group>; })}</Q>;
     if (b === 3) return <Q T={T} b={3} q="Can I write 129 in octal?"><No p={T.p(3, 2)} pos={[4.8, 0.3, 0.4]} />{"129".split("").map((d, i) => <Tile key={i} t={d} w={2.0} color={d === "9" && T.p(3, 2) > 0.5 ? RED : OCT} pos={[(i - 1) * 2.4 - 1.6, 0.3, 0]} s={pop(T.p(3, 1, 12 + i * 5))} />)}<Lbl t="octal digits: 0 to 7" pos={[0, -1.8, 0.4]} h={0.75} color={OCT} o={T.p(3, 2, 30)} /></Q>;
-    return <Q T={T} b={4} q="Why not base 3?">{range(3).map((i) => <Box key={i} size={[5, 0.95, 0.4]} pos={[-3.4, -1.7 + i * 1.3, 0]} color={["#4f6f9c", DEC, BIN][i]} glow={0.12} s={pop(T.p(4, 1, 14 + i * 6))} />)}{range(3).map((i) => <Lbl key={i} t={["level 0", "level 1", "level 2"][i]} pos={[-3.4, -1.7 + i * 1.3, 0.3]} h={0.55} color="#0d1a2c" o={T.p(4, 1, 20 + i * 6)} />)}<D3 t="1958" pos={[3.9, 0.5, 0]} size={1.4} color={DEC} s={pop(T.p(4, 2))} /><Lbl t="Setun, Moscow: a real base-3 computer" pos={[3.9, -0.9, 0.2]} h={0.44} o={T.p(4, 2, 30)} /></Q>; },
+    return <Q T={T} b={4} q="Why not base 3?">{range(3).map((i) => <Box key={i} size={[5, 0.95, 0.4]} pos={[-3.4, -1.7 + i * 1.3, 0]} color={["#465466", DEC, BIN][i]} glow={0.12} s={pop(T.p(4, 1, 14 + i * 6))} />)}{range(3).map((i) => <Lbl key={i} t={["level 0", "level 1", "level 2"][i]} pos={[-3.4, -1.7 + i * 1.3, 0.3]} h={0.55} color="#0d1a2c" o={T.p(4, 1, 20 + i * 6)} />)}<D3 t="1958" pos={[3.9, 0.5, 0]} size={1.4} color={DEC} s={pop(T.p(4, 2))} /><Lbl t="Setun, Moscow: a real base-3 computer" pos={[3.9, -0.9, 0.2]} h={0.44} o={T.p(4, 2, 30)} /></Q>; },
 };
 /* 10 --- recap */
 const Recap: Set = {
   acc: BIN, cam: [["0.0", 0, 1.6, 16.5, 0, 0.5, 0], ["1.0", 0, 1.0, 14, 0, 0.5, 0], ["2.0", 0, 1.4, 15, 0, 0.5, 0]],
   C: ({ T }) => {
-    if (T.b === 0) return <>{[["310", "decimal", "base 10", DEC, "0 to 9"], ["100110110", "binary", "base 2", BIN, "0 and 1"], ["466", "octal", "base 8", OCT, "3 bits per digit"], ["136", "hexadecimal", "base 16", HEX, "4 bits per digit"]].map(([v, n, b, c, d], i) => { const x = (i - 1.5) * 4.25, p = pop(T.p(0, i + 1, 18)); return <group key={i} position={[x, 0, 0]} scale={p}><Box size={[3.9, 6.0, 0.4]} pos={[0, 0.4, -0.3]} color="#22385a" r={0.18} /><Box size={[3.9, 0.16, 0.44]} pos={[0, 3.3, -0.28]} color={c} glow={0.6} />
-      <Lbl t={n} pos={[0, 2.6, 0.1]} h={0.62} color={c} /><D3 t={v} pos={[0, 1.15, 0.1]} size={v.length > 5 ? 0.52 : 1.15} color={c} /><Lbl t={b} pos={[0, -0.55, 0.1]} h={0.68} /><Lbl t={d} pos={[0, -1.55, 0.1]} h={0.5} color="#b9cbe6" /></group>; })}</>;
+    if (T.b === 0) return <>{[["310", "decimal", "base 10", DEC, "0 to 9"], ["100110110", "binary", "base 2", BIN, "0 and 1"], ["466", "octal", "base 8", OCT, "3 bits per digit"], ["136", "hexadecimal", "base 16", HEX, "4 bits per digit"]].map(([v, n, b, c, d], i) => { const x = (i - 1.5) * 4.25, p = pop(T.p(0, i + 1, 18)); return <group key={i} position={[x, 0, 0]} scale={p}><Box size={[3.9, 6.0, 0.4]} pos={[0, 0.4, -0.3]} color="#19202a" r={0.06} metal={0.5} /><Box size={[3.9, 0.05, 0.44]} pos={[0, 3.3, -0.28]} color={c} glow={0.6} />
+      <Lbl t={n} pos={[0, 2.6, 0.1]} h={0.62} color={c} /><D3 t={v} pos={[0, 1.15, 0.1]} size={v.length > 5 ? 0.52 : 1.15} color={c} /><Lbl t={b} pos={[0, -0.55, 0.1]} h={0.68} /><Lbl t={d} pos={[0, -1.55, 0.1]} h={0.5} color="#a9b6c6" /></group>; })}</>;
     if (T.b === 1) return <><Row s="101101" w={1.8} gap={0.2} y={2.1} dim0 pops={(i) => T.p(1, 1, 12 + i * 8)} />{[["octal", OCT], ["hex", HEX], ["decimal", DEC]].map(([n, c], i) => <group key={i} position={[(i - 1) * 4.2, -0.9, 0]}><Tile t="?" w={1.6} color={c} pos={[0, 0, 0]} s={pop(T.p(1, 1, 60 + i * 14))} /><Lbl t={n} pos={[0, 1.35, 0.3]} h={0.55} color={c} o={T.p(1, 1, 60 + i * 14)} /></group>)}</>;
     return <><D3 t="GetYr" pos={[0, 1.6, 0]} size={2.0} color="#e6eefb" glow={0.03} s={pop(T.p(2, 0, 20))} /><Lbl t="Get Your Roots" pos={[0, -0.1, 0.3]} h={0.95} color={BIN} o={T.p(2, 0, 40)} /></>; },
 };
