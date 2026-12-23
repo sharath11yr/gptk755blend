@@ -1,0 +1,72 @@
+name: 3D course - Shorts
+run-name: "shorts ${{ inputs.ep }}"
+# Voices and renders the new or changed Shorts of one lesson (episodes/course/shorts/<deNN>.json), checks them, saves them in the release shorts-<ep>.
+on:
+  workflow_dispatch:
+    inputs:
+      ep: {description: "lesson name, like de02_binary_to_decimal", required: true}
+permissions: {contents: write}
+concurrency: {group: "shorts-${{ inputs.ep }}", cancel-in-progress: true}
+env: {GH_TOKEN: "${{ github.token }}", EP: "${{ inputs.ep }}"}
+defaults: {run: {working-directory: studio/explainer}}
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs: {jobs: "${{ steps.v.outputs.jobs }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - id: v
+        run: |
+          python3 course_queue.py newshorts "$EP" > new.json
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          pip install -q "torch<2.9" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9.4" soundfile "torch<2.9"
+          python3 -u voice_shorts.py new.json public shorts_props.json
+          python3 course_queue.py shortjobs shorts_props.json | tee -a $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: {name: voice, path: "studio/explainer/shorts_props.json\nstudio/explainer/public/audio", retention-days: 3}
+  render:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 17
+      matrix: {job: "${{ fromJSON(needs.voice.outputs.jobs) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: studio/explainer}
+      - run: |
+          npm ci || npm install
+          R=$(python3 course_queue.py shortpart shorts_props.json "${{ matrix.job }}" props.json)
+          for try in 1 2 3; do npx remotion render src/index.ts TallShort part.mp4 --props=props.json --frames=$R --muted --concurrency=4 --crf=17 --gl=swangle --timeout=180000 --log=error && break; [ $try = 3 ] && exit 1; done
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.job }}", path: studio/explainer/part.mp4, retention-days: 3, overwrite: true}
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: studio/explainer}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-*", path: studio/explainer/parts}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          gh release view "shorts-$EP" >/dev/null 2>&1 || gh release create "shorts-$EP" --title "Shorts: $EP" --notes "Digital Electronics Shorts"
+          python3 course_queue.py joinshorts "$EP" shorts_props.json
+  next:   # start the next piece of work at once
+    needs: [voice, render, join]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {contents: read, actions: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: python3 course_queue.py next | tee -a $GITHUB_STEP_SUMMARY

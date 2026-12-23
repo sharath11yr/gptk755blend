@@ -1,0 +1,25 @@
+"""Shorts of a lesson. One Short = one example: the question is on top from the first second, the answer replaces it at the end.
+Stage: x -4..4, y -3.4..3.6 (see src/course/tall.tsx). "|" before a word = cue "beat.cue"."""
+import json, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+from lesson import _refs
+CUE = re.compile(r"\d+\.\d+$")
+def cues(o, nested=False):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k == "set": yield from (r for r in _refs(v) if "." in r)
+            elif k in ("t", "v", "over", "under", "parts", "items") and isinstance(v, list):
+                for q in v:
+                    if isinstance(q, dict): yield from cues(q)
+                    elif isinstance(q, list) and len(q) > 1 and isinstance(q[1], str): yield q[1]
+            elif k in ("lit", "ptr"): yield from (x for x in v if x)
+            elif isinstance(v, str) and (k in ("at", "off", "rat", "ansAt", "noise", "on", "at2") or k.endswith("At") or k == "ptrOff"): yield v
+class Shorts:
+    def __init__(s, file, lesson): s.p, s.lesson, s.L = pathlib.Path(file).with_suffix(".json"), lesson, []
+    def add(s, name, small, ask, ans, ansAt, title, desc, blocks, *say, tags=(), acc="bin"):
+        id = f"{s.lesson[:4]}s_{name}"; beats = [dict(scene="s", say=" ".join(b.split()), cap="") for b in say]; n = [b["say"].count("|") for b in beats]; w = sum(len(b["say"].replace("|", "").split()) for b in beats)
+        for r in [ansAt, *cues({"items": blocks})]:
+            assert CUE.match(r), f"{id}: cue {r!r}"; b, c = map(int, r.split(".")); assert b < len(n) and c <= n[b], f"{id}: no cue {r}, beats have {n}"
+        assert w <= 140, f"{id}: {w} words is too long for 60 seconds"; assert len(title) <= 100 and not any(x["id"] == id for x in s.L)
+        s.L.append(dict(id=id, title=title, desc=desc, tags=list(tags), ep=dict(id=id, small=small, ask=ask, ans=ans, ansAt=ansAt, acc=acc, kokoro_voice="af_heart", speed=1.0, blocks=blocks, beats=beats))); print(f"{id:34} {w:4} words")
+    def save(s): s.p.write_text(json.dumps(dict(lesson=s.lesson, shorts=s.L), indent=1, ensure_ascii=False)); print(len(s.L), "Shorts")

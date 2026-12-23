@@ -3,8 +3,9 @@ next                      start what is missing: voices (up to 4 at once) and on
 voicekey/videokey EP      fingerprint of the script / of the script and the pictures
 cues LESSON PROPS         every cue of the script must have its time in the voice
 check VIDEO PROPS         length, size, frames, loudness, black or silent stretches; stops the release if something is wrong
+newshorts / shortjobs / shortpart / joinshorts    the steps of course_shorts.yml
 info EP PROPS             what the uploader needs: title, description with chapter times, tags"""
-import hashlib, json, pathlib, re, subprocess, sys
+import datetime as dt, hashlib, json, os, pathlib, re, subprocess, sys
 C = pathlib.Path(__file__).parent / "episodes/course"; WF = "course3d.yml"
 J = lambda p: json.loads(pathlib.Path(p).read_text())
 H = lambda o: hashlib.sha1(json.dumps(o, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
@@ -26,22 +27,62 @@ def released(ep):
     return out
 
 
+SH = lambda ep: C / "shorts" / f"{ep.split('_')[0]}.json"
+def shortkeys(ep): return {s["id"]: H(s["ep"]) for s in J(SH(ep))["shorts"]} if SH(ep).exists() else {}
+def shortsdone(ep):
+    r = run("gh", "release", "download", f"shorts-{ep}", "-p", "shorts.json", "-O", "-"); return json.loads(r.stdout) if r.returncode == 0 and r.stdout else []
+
+
 def next_():
-    r = run("gh", "run", "list", "-w", WF, "-L", "40", "--json", "displayTitle,status"); assert r.returncode == 0, r.stderr
-    busy = {x["displayTitle"] for x in json.loads(r.stdout) if x["status"] != "completed"}; voices = sum(t.startswith("voice") for t in busy); render = any(t.startswith("render") for t in busy)
+    R = []
+    for wf in (WF, "course_shorts.yml"):
+        r = run("gh", "run", "list", "-w", wf, "-L", "60", "--json", "databaseId,displayTitle,status,conclusion,createdAt"); assert r.returncode == 0, r.stderr; R += json.loads(r.stdout)
+    R = [x for x in R if str(x["databaseId"]) != os.getenv("GITHUB_RUN_ID")]
+    busy = {x["displayTitle"] for x in R if x["status"] != "completed"}; voices = sum(t.startswith("voice") for t in busy); render = any(t.startswith(("render", "shorts")) for t in busy)
+    lim = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=18)).strftime("%Y-%m-%dT%H:%M:%SZ"); fails = lambda t: sum(x["displayTitle"] == t and x["conclusion"] == "failure" and x["createdAt"] > lim for x in R)
     todo = []
+    def want(stage, ep):
+        t = f"{stage} {ep}"
+        if fails(t) >= 2: print(f"::error::{t} failed twice, somebody has to look at it"); return False
+        if t not in busy: todo.append((stage, ep))
+        return True
     for L in J(C / "publish.json"):
         ep = L["ep"]
         if not L.get("ready"): continue
         if voices >= 4 and render: break
         k = released(ep)
         if k["voice"] != voicekey(ep):
-            if f"voice {ep}" not in busy and voices < 4: todo.append(("voice", ep)); voices += 1
-            render = render or f"render {ep}" in busy  # keep the order: a later lesson may render meanwhile
-        elif k["video"] != videokey(ep) and not render: todo.append(("render", ep)); render = True
+            if voices < 4 and want("voice", ep): voices += 1
+        elif k["video"] != videokey(ep) and not render: render = want("render", ep)
+        if not render and shortkeys(ep) and k["video"] == videokey(ep):  # the Shorts of a lesson follow its video
+            done = {s["id"]: s["key"] for s in shortsdone(ep)}
+            if any(done.get(i) != q for i, q in shortkeys(ep).items()): render = want("shorts", ep)
     for stage, ep in todo:
-        r = run("gh", "workflow", "run", WF, "-f", f"ep={ep}", "-f", f"stage={stage}"); print(f"started {stage} {ep}" if r.returncode == 0 else f"could not start {stage} {ep}: {r.stderr}")
+        r = run("gh", "workflow", "run", *(("course_shorts.yml", "-f", f"ep={ep}") if stage == "shorts" else (WF, "-f", f"ep={ep}", "-f", f"stage={stage}"))); print(f"started {stage} {ep}" if r.returncode == 0 else f"could not start {stage} {ep}: {r.stderr}")
     print("busy:", sorted(busy) or "nothing")
+
+
+def newshorts(ep):
+    d = J(SH(ep)); done = {s["id"]: s["key"] for s in shortsdone(ep)}; d["shorts"] = [s for s in d["shorts"] if done.get(s["id"]) != H(s["ep"])]; assert d["shorts"], "nothing new"
+    for s in d["shorts"]: s["key"] = H(s["ep"])
+    print(json.dumps(d, ensure_ascii=False))
+PARTS = 3
+def shortjobs(props): print("jobs=" + json.dumps([f"{s['id']}.{k}" for s in J(props)["shorts"] for k in range(PARTS)]))
+def shortpart(props, job, out):
+    i, k = job.rsplit(".", 1); s = next(s for s in J(props)["shorts"] if s["id"] == i); n = sum(b["frames"] for b in s["ep"]["beats"]); k = int(k); pathlib.Path(out).write_text(json.dumps({"ep": s["ep"]}, ensure_ascii=False)); print(f"{n * k // PARTS}-{n * (k + 1) // PARTS - 1}")
+def joinshorts(ep, props):
+    old = {s["id"]: s for s in shortsdone(ep)}; bad = []; order = [s["id"] for s in J(SH(ep))["shorts"]]
+    for s in J(props)["shorts"]:
+        i = s["id"]; f = [f"parts/part-{i}.{k}/part.mp4" for k in range(PARTS)]; out = f"{i}.mp4"
+        try:
+            pathlib.Path("list.txt").write_text("".join(f"file '{x}'\n" for x in f)); ins, fl = [], []
+            for n, b in enumerate(s["ep"]["beats"]): ins += ["-i", "public/audio/" + b["audio"]]; fl.append(f"[{n}:a]aresample=48000,apad,atrim=0:{b['frames'] / 30}[a{n}]")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(fl) + ";" + "".join(f"[a{n}]" for n in range(len(fl))) + f"concat=n={len(fl)}:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11[o]", "-map", "[o]", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "v.m4a"], check=True)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "list.txt", "-i", "v.m4a", "-map", "0:v", "-map", "1:a", "-c", "copy", "-movflags", "+faststart", out], check=True)
+            pathlib.Path("p.json").write_text(json.dumps({"ep": s["ep"]})); check(out, "p.json"); assert s["seconds"] <= 59.6, s["seconds"]
+            subprocess.run(["gh", "release", "upload", f"shorts-{ep}", out, "--clobber"], check=True); old[i] = {k: s[k] for k in ("id", "title", "desc", "tags", "seconds", "key")}; print("done", i)
+        except Exception as e: bad.append(i); print(f"::error::{i}: {e}")  # noqa: BLE001 - the others still go out
+    pathlib.Path("shorts.json").write_text(json.dumps([old[i] for i in order if i in old], ensure_ascii=False, indent=1)); subprocess.run(["gh", "release", "upload", f"shorts-{ep}", "shorts.json", "--clobber"], check=True); sys.exit(bool(bad))
 
 
 def cues(lesson, props):
@@ -54,7 +95,7 @@ def cues(lesson, props):
 def check(video, props):
     want = sum(b["frames"] for b in J(props)["ep"]["beats"])
     st = json.loads(run("ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,duration,nb_frames", "-of", "json", video).stdout)["streams"]; v = next(s for s in st if s["codec_type"] == "video"); a = next(s for s in st if s["codec_type"] == "audio")
-    size = (1080, 1920) if J(props)["ep"].get("portrait") else (1920, 1080)
+    size = (1080, 1920) if J(props)["ep"].get("small") else (1920, 1080)
     assert (v["width"], v["height"]) == size, v; assert abs(int(v["nb_frames"]) - want) <= 2, (v["nb_frames"], want); assert abs(float(a["duration"]) - want / 30) < 1.0, a
     log = run("ffmpeg", "-nostdin", "-hide_banner", "-i", video, "-vf", "scale=160:-2,blackdetect=d=1.2:pix_th=0.02:pic_th=0.999", "-af", "volumedetect,silencedetect=n=-45dB:d=4", "-f", "null", "-").stderr
     mean = float(re.search(r"mean_volume: (-?[\d.]+)", log).group(1)); bad = re.findall(r"black_start:[\d.]+ black_end:[\d.]+", log) + re.findall(r"silence_start: [\d.]+", log)
@@ -77,4 +118,4 @@ def info(ep, props):
 if __name__ == "__main__":
     c, *a = sys.argv[1:]
     if c in ("voicekey", "videokey"): print(globals()[c](*a))
-    else: {"next": next_, "cues": cues, "check": check, "info": info}[c](*a)
+    else: {"next": next_, "cues": cues, "check": check, "info": info, "newshorts": newshorts, "shortjobs": shortjobs, "shortpart": shortpart, "joinshorts": joinshorts}[c](*a)

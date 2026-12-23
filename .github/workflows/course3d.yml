@@ -80,3 +80,12 @@ jobs:
           node course_thumb.mjs "$EP" thumb.jpg
           python3 course_queue.py videokey "$EP" > video.key
           gh release upload "course-$EP" "$EP.mp4" info.json thumb.jpg --clobber && gh release upload "course-$EP" video.key --clobber
+  next:   # start the next piece of work at once
+    needs: [voice, join]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {contents: read, actions: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: python3 course_queue.py next | tee -a $GITHUB_STEP_SUMMARY

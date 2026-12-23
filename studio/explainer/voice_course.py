@@ -17,7 +17,7 @@ for i, b in enumerate(ep["beats"]):
         else: text += ch
     last = i + 1 == len(ep["beats"]) or ep["beats"][i + 1]["scene"] != b["scene"]; pad = 1.1 if last else 0.55
     if est:
-        d = len(text) / 14.0; times = [m / 14.0 for m in marks]
+        d = len(text) / 14.0; times = [m / 14.0 for m in marks]; spans = [(m, m / 14.0) for m in range(len(text)) if m == 0 or text[m - 1] == " "]
     else:
         parts, spans, t0, pos = [], [], 0.0, 0
         for r in kp(text, voice=ep["kokoro_voice"], speed=ep["speed"]):
@@ -37,5 +37,6 @@ for i, b in enumerate(ep["beats"]):
             times.append(after[0])
         wav = pub / "audio" / f"{ep['id']}_{i}.wav"; sf.write(str(wav), a, 24000)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-b:a", "192k", str(wav.with_suffix(".mp3"))], check=True); wav.unlink(); b["audio"] = f"{ep['id']}_{i}.mp3"
+    if ep.get("small"): b["words"] = [[j, max(0, round(t * FPS) - 2)] for j, t in spans]  # Shorts show the spoken words
     b["cues"] = [max(0, round(t * FPS) - 3) for t in times]; b["frames"] = round((d + pad) * FPS); tot += b["frames"]
 print(f"total {tot} frames = {tot/FPS/60:.1f} min"); json.dump({"ep": ep}, open(out, "w"), ensure_ascii=False)

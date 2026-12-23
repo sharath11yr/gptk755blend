@@ -1,9 +1,9 @@
 name: 3D course - queue
+# (Every render also starts the next one when it ends; this is the hourly safety net.)
 # Keeps the Digital Electronics playlist moving, day and night: records the voice of every new or changed lesson,
 # and renders the next ready lesson of episodes/course/publish.json, one lesson at a time.
 on:
   schedule: [{cron: "17 * * * *"}]
-  workflow_run: {workflows: ["3D course - voice and render"], types: [completed]}
   workflow_dispatch:
 permissions: {contents: read, actions: write}
 concurrency: {group: course-queue, cancel-in-progress: false}
