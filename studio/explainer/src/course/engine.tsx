@@ -6,13 +6,14 @@ import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
 import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import fontJson from "three/examples/fonts/helvetiker_bold.typeface.json";
 
 export type V3 = [number, number, number];
 // one colour per number system, in every episode
-export const DEC = "#ffb238", BIN = "#a8f03c", OCT = "#35c8ff", HEX = "#c08bff", RED = "#ff5a5a", WHITE = "#f4f8ff", GREY = "#51617a", BG = "#13233b";
+export const DEC = "#ffa51f", BIN = "#8fe81c", OCT = "#16b8ff", HEX = "#ab66ff", RED = "#ff3f3f", WHITE = "#f4f8ff", GREY = "#51617a", BG = "#13233b";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const sm = (x: number) => x * x * (3 - 2 * x);
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -30,13 +31,17 @@ const font = new FontLoader().parse(fontJson as any);
 const geos = new Map<string, THREE.BufferGeometry>();
 const digitGeo = (t: string, size: number, depth: number) => {
   const k = `${t}|${size}|${depth}`; let g = geos.get(k);
-  if (!g) { g = new TextGeometry(t, { font, size, depth, curveSegments: 10, bevelEnabled: true, bevelThickness: size * 0.05, bevelSize: size * 0.025, bevelSegments: 3 } as any);
+  if (!g) { // laid out letter by letter with a little tracking, so bevels never touch
+    const parts: THREE.BufferGeometry[] = []; let x = 0; const D: any = (font as any).data;
+    for (const ch of t) { if (ch !== " ") { const q = new TextGeometry(ch, { font, size, depth, curveSegments: 10, bevelEnabled: true, bevelThickness: size * 0.05, bevelSize: size * 0.022, bevelSegments: 3 } as any); q.translate(x, 0, 0); parts.push(q); }
+      x += ((D.glyphs[ch] || D.glyphs["?"]).ha * size) / D.resolution + size * 0.055; }
+    g = mergeGeometries(parts)!;
     g.computeBoundingBox(); const b = g.boundingBox!; g.translate(-(b.max.x + b.min.x) / 2, -size / 2, -depth / 2); geos.set(k, g); }
   return g;
 };
 export const D3: React.FC<{ t: string; pos?: V3; size?: number; color?: string; glow?: number; s?: number; depth?: number; rot?: V3 }> = ({ t, pos = [0, 0, 0], size = 1, color = WHITE, glow = 0.25, s = 1, depth, rot }) =>
-  s <= 0.001 ? null : <mesh geometry={digitGeo(t, size, depth ?? size * 0.28)} position={pos} rotation={rot} scale={s} castShadow>
-    <meshStandardMaterial color={color} emissive={color} emissiveIntensity={glow} roughness={0.28} metalness={0.15} /></mesh>;
+  s <= 0.001 ? null : <mesh geometry={digitGeo(t, size, depth ?? size * 0.2)} position={pos} rotation={rot} scale={s} castShadow>
+    <meshStandardMaterial color={color} emissive={color} emissiveIntensity={glow} roughness={0.32} metalness={0} /></mesh>;
 
 const texs = new Map<string, { t: THREE.Texture; r: number }>();
 const textTex = (text: string, color: string, weight: number) => {
@@ -85,7 +90,7 @@ export const along = (pts: V3[], u: number): V3 => { const v = new THREE.Catmull
 export const Drum: React.FC<{ v: number; symbols: string; pos: V3; color: string; r?: number; w?: number }> = ({ v, symbols, pos, color, r = 1.45, w = 1.35 }) => {
   const n = symbols.length < 8 ? 10 : symbols.length, a = (Math.PI * 2) / n, ap = r * Math.cos(a / 2), side = 2 * r * Math.sin(a / 2);
   return <group position={pos}><group rotation={[v * a, 0, 0]}>
-    <mesh rotation={[a / 2 + Math.PI / 2, 0, Math.PI / 2]} castShadow receiveShadow><cylinderGeometry args={[r, r, w, n]} /><meshStandardMaterial color="#e9eef7" roughness={0.35} flatShading /></mesh>
+    <mesh rotation={[a / 2, 0, Math.PI / 2]} castShadow receiveShadow><cylinderGeometry args={[r, r, w, n]} /><meshStandardMaterial color="#e9eef7" roughness={0.35} flatShading /></mesh>
     {Array.from({ length: n }, (_, k) => { const t = -k * a; return <group key={k} rotation={[t, 0, 0]}><Lbl t={symbols[k % symbols.length]} pos={[0, 0, ap + 0.012]} h={side * 1.12} color="#152238" weight={700} /></group>; })}
   </group>
     {[-1, 1].map((q) => <mesh key={q} position={[q * (w / 2 + 0.03), 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[r * 1.02, r * 1.02, 0.07, 40]} /><meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.3} roughness={0.3} /></mesh>)}
@@ -116,14 +121,14 @@ export const Rig: React.FC<{ keys: Cam[]; T: Clock }> = ({ keys, T }) => {
 
 export const Studio: React.FC<{ floor?: number; acc?: string }> = ({ floor = -3, acc = OCT }) => {
   const { gl, scene } = useThree();
-  useMemo(() => { const p = new THREE.PMREMGenerator(gl); scene.environment = p.fromScene(new RoomEnvironment(), 0.04).texture; (scene as any).environmentIntensity = 0.55;
+  useMemo(() => { const p = new THREE.PMREMGenerator(gl); scene.environment = p.fromScene(new RoomEnvironment(), 0.04).texture; (scene as any).environmentIntensity = 0.38;
     scene.background = new THREE.Color(BG); scene.fog = new THREE.Fog(BG, 20, 46); }, [gl, scene]);
   return <>
-    <hemisphereLight args={["#cfe3ff", "#1a2a44", 0.9]} />
-    <directionalLight position={[5, 11, 9]} intensity={2.3} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0004} shadow-normalBias={0.03}
+    <hemisphereLight args={["#cfe3ff", "#1a2a44", 0.5]} />
+    <directionalLight position={[5, 11, 9]} intensity={1.75} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0004} shadow-normalBias={0.03}
       shadow-camera-left={-14} shadow-camera-right={14} shadow-camera-top={12} shadow-camera-bottom={-12} shadow-camera-far={40} />
     <pointLight position={[-9, 4, -4]} intensity={90} color={acc} distance={26} />
     <pointLight position={[9, 5, -5]} intensity={70} color="#ff9d5c" distance={26} />
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, floor, 0]} receiveShadow><planeGeometry args={[140, 140]} /><meshStandardMaterial color="#1b2f4e" roughness={0.42} metalness={0.25} /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, floor, 0]} receiveShadow><planeGeometry args={[140, 140]} /><meshStandardMaterial color="#162844" roughness={0.38} metalness={0.3} /></mesh>
   </>;
 };

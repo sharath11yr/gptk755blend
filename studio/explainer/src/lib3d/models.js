@@ -39,7 +39,7 @@ function espDevkit({ wrover = false } = {}) {
   const ph = []; for (let i = 0; i < 15; i++) for (const s of [-1, 1]) ph.push([x0 + i * PITCH, s * 11.43]);
   A.root.add(pcb({ w, d, mask: '#10161f', pinHoles: ph, holes: [[-w / 2 + 2.5, -11.6, .8], [-w / 2 + 2.5, 11.6, .8], [w / 2 - 2.5, -11.6, .8], [w / 2 - 2.5, 11.6, .8]],
     silk: (c, t) => { pinNames(ESP_L, x0, -9.3)(c, t); pinNames(ESP_R, x0, 9.3)(c, t); c.save(); c.translate(t.px(-w / 2 + 2.2), t.pz(0)); c.rotate(-Math.PI / 2); t.font(1.4, 700); c.fillText(wrover ? 'ESP32-WROVER-E' : 'ESP32 DEVKIT V1', 0, 0); c.restore(); t.font(1); c.fillText('EN', t.px(-w / 2 + 4.6), t.pz(-6.5)); c.fillText('BOOT', t.px(-w / 2 + 4.8), t.pz(6.6)); } }));
-  A.add(wroomModule(wrover ? { len: 31.4, can: 23, text: ['ESPRESSIF', 'ESP32-WROVER-E'] } : {}), w / 2 - (wrover ? 15.5 : 12.3), 0, 22, undefined, Math.PI / 2);
+  A.add(wroomModule(wrover ? { len: 31.4, can: 23, text: ['ESPRESSIF', 'ESP32-WROVER-E'] } : {}), w / 2 - (wrover ? 15.5 : 12.3), 0, 22, undefined, -Math.PI / 2); // antenna at the edge away from USB, as on the real board
   A.add(K.microUSB(), -w / 2 + 2.2, 0, 14, undefined, Math.PI / 2);
   A.add(K.tactSwitch(), -w / 2 + 5, -6.6, 11); A.add(K.tactSwitch(), -w / 2 + 5, 6.6, 11);
   A.add(K.qfn(5, wrover ? ['WCH', 'CH340C'] : ['SILABS', 'CP2102', '2041+']), -11.5, -1.5, 16);
@@ -399,4 +399,4 @@ function gpsNeo6m() {
   A.add(K.qfn(4, ['u-blox', 'NEO-6M']), 7.5, -6, 12);
   return A;
 }
-export { espDevkit, gpsNeo6m, ESP_R };
+export { espDevkit, gpsNeo6m, lcd1602, ESP_R };
