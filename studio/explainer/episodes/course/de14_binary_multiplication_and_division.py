@@ -60,5 +60,5 @@ L.doubts(
 L.scene("home", "Your turn", dict(type="week", acc="dec", steps=["0.1", "0.2", "0.3"], jump="0.4"),
   ("Your turn. |Number one. One zero one one, times one one zero. |Number two. One zero zero zero one one, divided by one zero one. And |number three. Today is Monday. Which day is it |in one hundred days? Here is a hint. A week has seven days, and you only need the remainder. Write your answers in the comments.", "3 questions for you"))
 L.scene("end", "", dict(type="end"), ("In the next lesson, we calculate with octal numbers. And you will see, you know the method already. This is Get Your Roots. See you there.", "Next: Octal Arithmetic"))
-L.opening(early=["times", "stamp", "shift", "ex1", "ex2", "ex3", "fit", "ex5", "half", "egypt", "night"])
+L.opening(early=["hook", "times", "stamp", "shift", "ex1", "ex2", "ex3", "fit", "ex5", "half", "egypt", "night"])
 L.save()
