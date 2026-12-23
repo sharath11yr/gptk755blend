@@ -18,7 +18,7 @@ import { FlowIntro2, FlowOutro2 } from "./flow2";
 import sample from "../episodes/titanic.json";
 import { EceShort, shortTotal } from "./eceshort";
 import { StoryShort, storyTotal } from "./storyshort";
-import { Course3D, courseTotal } from "./course/Course3D";
+import { Course3D, CourseThumb, courseTotal } from "./course/Course3D";
 import { Story3D, story3dTotal } from "./story3d";
 import { PhotoShort, photoTotal } from "./photoshort";
 const ECE_SAMPLE = { subject: "digital", topic: "sample", beats: [{ role: "hook", show: "ECE Short", frames: 60 }], visual: { kind: "chain", n: 10 } };
@@ -104,6 +104,7 @@ export const Root: React.FC = () => (
       defaultProps={{ ep: ECE_SAMPLE }} calculateMetadata={({ props }: any) => ({ durationInFrames: shortTotal(props.ep) })} />
     <Composition id="Course3D" component={Course3D as any} fps={30} width={1920} height={1080} durationInFrames={60}
       defaultProps={{ ep: { beats: [{ scene: "title", say: "", cues: [], frames: 60 }] } }} calculateMetadata={({ props }: any) => ({ durationInFrames: courseTotal(props.ep) })} />
+    <Composition id="CourseThumb" component={CourseThumb as any} fps={30} width={1280} height={720} durationInFrames={1} defaultProps={{ ep: { beats: [{ scene: "title", say: "", cues: [], frames: 60 }] }, t: { lines: ["TITLE"], n: 1 } }} calculateMetadata={({ props }: any) => ({ durationInFrames: courseTotal(props.ep) })} />
     <Composition id="PhotoShort" component={PhotoShort as any} fps={30} width={1080} height={1920} durationInFrames={60}
       defaultProps={{ ep: { visual: "uart", beats: [{ step: 0, frames: 60 }] } }} calculateMetadata={({ props }: any) => ({ durationInFrames: photoTotal(props.ep) })} />
     <Composition id="Story3D" component={Story3D as any} fps={30} width={1080} height={1920} durationInFrames={60}

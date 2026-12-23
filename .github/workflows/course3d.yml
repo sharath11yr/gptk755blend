@@ -1,6 +1,8 @@
 name: 3D course - voice and render
-# stage=voice : narrate + time the lesson, save to release course-<ep>.   stage=render : render in parallel parts, join, attach the MP4.
-# Nothing is uploaded to YouTube from here.
+run-name: "${{ inputs.stage }} ${{ inputs.ep }}"
+# stage=voice : narrate + time the lesson, save to release course-<ep>.
+# stage=render: render in parallel parts, join, check, make the thumbnail, attach everything to the release.
+# course_queue.yml starts these by itself; the ECE repository schedules the finished videos.
 on:
   workflow_dispatch:
     inputs:
@@ -8,7 +10,7 @@ on:
       stage: {description: "voice or render", default: "render"}
 permissions: {contents: write}
 concurrency: {group: "course-${{ inputs.ep }}-${{ inputs.stage }}", cancel-in-progress: true}
-env: {GH_TOKEN: "${{ github.token }}", EP: "${{ inputs.ep }}"}
+env: {GH_TOKEN: "${{ github.token }}", EP: "${{ inputs.ep }}", PARTS: "40"}
 defaults: {run: {working-directory: studio/explainer}}
 jobs:
   voice:
@@ -24,16 +26,18 @@ jobs:
           pip install -q "torch<2.9" --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9.4" soundfile "torch<2.9"
           python3 -u voice_course.py "episodes/course/$EP.json" public props.json
-          tar czf voice.tgz props.json public/audio
-          gh release view "course-$EP" >/dev/null 2>&1 || gh release create "course-$EP" --title "3D course: $EP" --notes "For review"
-          gh release upload "course-$EP" voice.tgz --clobber
+          python3 course_queue.py cues "episodes/course/$EP.json" props.json
+          tar czf voice.tgz props.json public/audio; python3 course_queue.py voicekey "$EP" > voice.key
+          gh release view "course-$EP" >/dev/null 2>&1 || gh release create "course-$EP" --title "3D course: $EP" --notes "Digital Electronics playlist"
+          gh release upload "course-$EP" voice.tgz voice.key --clobber
   render:
     if: inputs.stage == 'render'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+      max-parallel: 17   # leaves room for the other channels
+      matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,25 +46,28 @@ jobs:
           npm ci || npm install
           gh release download "course-$EP" -p voice.tgz && tar xzf voice.tgz
           python3 course_sync.py "episodes/course/$EP.json" props.json
-          R=$(python3 -c "import json;n=sum(b['frames'] for b in json.load(open('props.json'))['ep']['beats']);k=${{ matrix.part }};print(f'{n*k//20}-{n*(k+1)//20-1}')")
-          npx remotion render src/index.ts Course3D part.mp4 --props=props.json --frames=$R --muted --concurrency=4 --crf=17 --gl=swangle --timeout=180000 --log=error
+          R=$(python3 -c "import json;n=sum(b['frames'] for b in json.load(open('props.json'))['ep']['beats']);k=${{ matrix.part }};P=$PARTS;print(f'{n*k//P}-{n*(k+1)//P-1}')")
+          for try in 1 2 3; do npx remotion render src/index.ts Course3D part.mp4 --props=props.json --frames=$R --muted --concurrency=4 --crf=17 --gl=swangle --timeout=180000 --log=error && break; [ $try = 3 ] && exit 1; done
       - uses: actions/upload-artifact@v4
-        with: {name: "part-${{ matrix.part }}", path: studio/explainer/part.mp4, retention-days: 3}
+        with: {name: "part-${{ matrix.part }}", path: studio/explainer/part.mp4, retention-days: 3, overwrite: true}
   join:
     needs: render
     if: inputs.stage == 'render'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
       - uses: actions/download-artifact@v4
         with: {path: studio/explainer/parts}
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; (npm ci || npm install) >/dev/null 2>&1
           gh release download "course-$EP" -p voice.tgz && tar xzf voice.tgz
-          for i in $(seq 0 19); do echo "file 'parts/part-$i/part.mp4'"; done > list.txt
+          python3 course_sync.py "episodes/course/$EP.json" props.json
+          for i in $(seq 0 $((PARTS-1))); do echo "file 'parts/part-$i/part.mp4'"; done > list.txt
           python3 - <<'P'
           import json, subprocess
-          bs = json.load(open("props.json"))["ep"]["beats"]; t = 0; ins = []; fl = []
+          bs = json.load(open("props.json"))["ep"]["beats"]; ins = []; fl = []
           for b in bs:
               n = len(fl); ins += ["-i", "public/audio/" + b["audio"]]
               fl.append(f"[{n}:a]aresample=48000,apad,atrim=0:{b['frames']/30}[a{n}]")
@@ -68,5 +75,8 @@ jobs:
           subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", g, "-map", "[o]", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "voice.m4a"], check=True)
           P
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i voice.m4a -map 0:v -map 1:a -c copy -movflags +faststart "$EP.mp4"
-          ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 "$EP.mp4"
-          gh release upload "course-$EP" "$EP.mp4" --clobber
+          python3 course_queue.py check "$EP.mp4" props.json
+          python3 course_queue.py info "$EP" props.json > info.json
+          node course_thumb.mjs "$EP" thumb.jpg
+          python3 course_queue.py videokey "$EP" > video.key
+          gh release upload "course-$EP" "$EP.mp4" info.json thumb.jpg --clobber && gh release upload "course-$EP" video.key --clobber

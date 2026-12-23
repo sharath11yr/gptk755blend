@@ -32,12 +32,20 @@ export const Course3D: React.FC<{ ep: any }> = ({ ep }) => {
     </ThreeCanvas>}
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(3,5,8,.5) 100%)" }} />
     <AbsoluteFill style={{ background: BG, opacity: cut }} />
-    {sc.title && <div style={{ position: "absolute", left: 64 * S, top: 46 * S, display: "flex", alignItems: "center", gap: 16, color: "#dfe9f8", fontSize: 28, fontWeight: 500 }}>
+    {sc.title && !ep.bare && <div style={{ position: "absolute", left: 64 * S, top: 46 * S, display: "flex", alignItems: "center", gap: 16, color: "#dfe9f8", fontSize: 28, fontWeight: 500 }}>
       <span style={{ width: 8, height: 34, borderRadius: 4, background: Set.acc }} />{sc.title}</div>}
-    <div style={{ position: "absolute", right: 64 * S, top: 50 * S, color: "#a9bbd6", fontSize: 26, fontWeight: 700, letterSpacing: 3 }}>GETYR ECE</div>
-    {beat.cap && <div style={{ position: "absolute", left: 0, right: 0, bottom: 58, display: "flex", justifyContent: "center", opacity: cp * (1 - cut), transform: `translateY(${(1 - cp) * 16}px)` }}>
+    {!ep.bare && <div style={{ position: "absolute", right: 64 * S, top: 50 * S, color: "#a9bbd6", fontSize: 26, fontWeight: 700, letterSpacing: 3 }}>GETYR ECE</div>}
+    {beat.cap && !ep.bare && <div style={{ position: "absolute", left: 0, right: 0, bottom: 58, display: "flex", justifyContent: "center", opacity: cp * (1 - cut), transform: `translateY(${(1 - cp) * 16}px)` }}>
       <div style={{ background: "rgba(16,21,29,.92)", color: "#eef2f7", borderRadius: 8, padding: "16px 34px", fontSize: 36, fontWeight: 500, border: "1px solid rgba(255,255,255,.10)", borderLeft: `4px solid ${Set.acc}`, maxWidth: "84%", textAlign: "center" }}>{beat.cap}</div></div>}
-    <div style={{ position: "absolute", left: 0, bottom: 0, height: 4, width: `${(100 * f) / Math.max(1, at)}%`, background: Set.acc }} />
-    {ep.beats.map((b: any, i: number) => b.audio && <Sequence key={i} from={starts[i]} durationInFrames={b.frames}><Audio src={staticFile(`audio/${b.audio}`)} /></Sequence>)}
+    <div style={{ position: "absolute", left: 0, bottom: 0, height: ep.bare ? 0 : 4, width: `${(100 * f) / Math.max(1, at)}%`, background: Set.acc }} />
+    {ep.beats.map((b: any, i: number) => b.audio && !ep.bare && <Sequence key={i} from={starts[i]} durationInFrames={b.frames}><Audio src={staticFile(`audio/${b.audio}`)} /></Sequence>)}
   </AbsoluteFill>;
 };
+
+// The thumbnail of a lesson: one frame of the lesson itself, with the topic in one big line above it.
+export const CourseThumb: React.FC<{ ep: any; t: any }> = ({ ep, t }) => { const n = t.lines.join(" ").length; return <AbsoluteFill style={{ background: BG, fontFamily: SANS }}>
+  <AbsoluteFill style={{ transform: `translate(${t.x ?? 0}%, ${t.y ?? 13}%) scale(${t.scale ?? 0.94})` }}><Course3D ep={{ ...ep, bare: true }} /></AbsoluteFill>
+  <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 250, background: `linear-gradient(180deg, ${BG} 0%, ${BG} 72%, transparent 100%)` }} />
+  <div style={{ position: "absolute", left: 0, right: 0, top: 34, textAlign: "center", whiteSpace: "nowrap", fontWeight: 700, letterSpacing: -2, lineHeight: 1.1, fontSize: t.size ?? Math.min(138, 1190 / (n * 0.635)) }}><span style={{ color: "#fff" }}>{t.lines[0]} </span><span style={{ color: "#ffb547" }}>{t.lines[1]}</span></div>
+  <div style={{ position: "absolute", left: 40, bottom: 30, background: "#ffb547", color: "#0b0f16", borderRadius: 10, padding: "8px 22px", fontSize: 34, fontWeight: 700 }}>Lesson {t.n}</div>
+</AbsoluteFill>; };
