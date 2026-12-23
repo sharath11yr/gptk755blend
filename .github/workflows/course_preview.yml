@@ -1,0 +1,38 @@
+name: 3D course - early preview
+# Joins the parts of a render that are already finished (from..to, stops at the first missing one), with the real voice,
+# and saves <ep>_preview.mp4 to the release course-<ep>. Nothing is uploaded to YouTube.
+on:
+  workflow_dispatch:
+    inputs:
+      ep: {description: "lesson file name", required: true}
+      run_id: {description: "the render run", required: true}
+      from: {description: "first part", default: "0"}
+      to: {description: "last part", default: "19"}
+permissions: {contents: write, actions: read}
+env: {GH_TOKEN: "${{ github.token }}", EP: "${{ inputs.ep }}", RUN: "${{ inputs.run_id }}", A: "${{ inputs.from }}", B: "${{ inputs.to }}"}
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          gh release download "course-$EP" -R "$GITHUB_REPOSITORY" -p voice.tgz && tar xzf voice.tgz
+          : > list.txt; last=""
+          for i in $(seq "$A" "$B"); do
+            gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n "part-$i" -D "parts/part-$i" || break
+            echo "file 'parts/part-$i/part.mp4'" >> list.txt; last=$i
+          done
+          test -n "$last"; echo "parts $A to $last"
+          LAST=$last python3 - <<'P'
+          import json, os, subprocess
+          bs = json.load(open("props.json"))["ep"]["beats"]; n = sum(b["frames"] for b in bs); a, z = n * int(os.environ["A"]) // 20, n * (int(os.environ["LAST"]) + 1) // 20
+          ins = []; fl = []
+          for i, b in enumerate(bs):
+              ins += ["-i", "public/audio/" + b["audio"]]; fl.append(f"[{i}:a]aresample=48000,apad,atrim=0:{b['frames']/30}[a{i}]")
+          g = ";".join(fl) + ";" + "".join(f"[a{i}]" for i in range(len(bs))) + f"concat=n={len(bs)}:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11,atrim={a/30}:{z/30},asetpts=PTS-STARTPTS[o]"
+          subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", g, "-map", "[o]", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "voice.m4a"], check=True)
+          P
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i voice.m4a -map 0:v -map 1:a -c copy -movflags +faststart "${EP}_preview.mp4"
+          ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 "${EP}_preview.mp4"
+          gh release upload "course-$EP" "${EP}_preview.mp4" -R "$GITHUB_REPOSITORY" --clobber
