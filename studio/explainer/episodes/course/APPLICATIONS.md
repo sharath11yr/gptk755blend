@@ -35,6 +35,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 25 Gray code | robot arm that seems to jump from 7 to 15 (hook), weather vane with a wheel of six rings, 3D scanner with stripes of light, 16 points of a Wi-Fi signal, tower of Hanoi solved by the bit that changes |
 | 26 ASCII code | Shift key = one lamp (hook), old writing machine with a bell, paper tape and the Delete code, photo10 before photo2, one smiley makes 160 signs to 70, hidden message in the parachute on Mars |
 | 27 EBCDIC code | file of a bank computer with strange signs (hook), punched card, program that prints 41 letters, name with two dots before a court, 80 columns of a card = 80 letters on a screen, digits F1 F2 F5 F0 of a card payment |
+| 28 Code conversion | kitchen scale that shows 27 for 39 grams (hook), angle of the lens in an eye test (Gray, binary, BCD), QR code with 3 digits in 10 bits, frequency list of a satellite in BCD |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
