@@ -6,7 +6,7 @@ L.scene("hook", "", dict(type="weekend", acc="red", show="0.1", days="0.1", stop
   "|He was angry, and he asked himself a question. If the machine can find out that there is a mistake, why can it not find the place, and repair it? Three years later, he published the answer. And today it works in space, and inside the memory of new laptops.")
 L.scene("title", "", dict(type="title", n=30, text="Hamming Code", size=1.05),
   "Welcome back to Get Your Roots. This is lesson thirty. |The Hamming code. Three extra bits, that find a mistake, and repair it.")
-L.scene("seats", "Seven seats, three guards", dict(type="seats", acc="dec", dgts="1000000", num="0.2", grd="0.3", dat="0.4", calc=True),
+L.scene("seats", "Seven seats, three guards", dict(type="seats", acc="dec", dgts="1000000", num="0.1", grd="0.3", dat="0.4", calc=True),
   ("We want to protect four bits. So |we take a row with seven seats. |The numbers start at the right, like the places of a binary number. |Seat one, seat two and seat four are for the guards. These are the parity bits. |And the other four seats are for our data.", "Guards sit on 1, 2 and 4"))
 L.scene("who", "Who watches which seat?", dict(type="seats", acc="oct", dgts="0000000", blank=True, chip=[dict(at="0.1", q=[1, 2, 4]), dict(at="0.2", q=[3]), dict(at="0.3", q=[5]), dict(at="0.4", q=[6]), dict(at="0.5", q=[7])]),
   ("Now comes the most beautiful part. The guards of a seat always add up to the number of the seat. |One, two and four watch only themselves. |Three is two plus one, so guard two and guard one watch seat three. |Five is four plus one. |Six is four plus two. |And seven is four plus two plus one. You will never have to learn this.", "Guards of a seat add up to its number"))
@@ -50,5 +50,5 @@ L.doubts(
 L.scene("home", "Your turn", dict(type="quiz", acc="dec", cards=[["data 0101: all 7 bits?", "bin"], ["1011011: which seat?", "oct"], ["all three guards shout!", "red"]], steps=["0.1", "0.2", "0.3"], guardq=True),
   ("Your turn. |Number one. The data is zero one zero one. Write the whole Hamming code, with seven bits. |Number two. This word has arrived, and one bit is broken. Which seat? And |number three. All three guards shout at the same time. Which seat is it? Write your answers in the comments.", "3 questions for you"))
 L.scene("end", "", dict(type="end"), ("Parity only finds a mistake, and Hamming repairs it. But why? There is one single number, that tells you in advance what a code can do. It is a distance, and you can measure it with your fingers. That is the next lesson. This is Get Your Roots. See you there.", "Next: Block Coding"))
-L.opening(early=["hook", "make", "cass", "ram"])
+L.opening(early=["hook", "seats", "who", "make", "cass", "ram", "lie"])
 L.save()
