@@ -10,7 +10,7 @@ on:
       stage: {description: "voice or render", default: "render"}
 permissions: {contents: write}
 concurrency: {group: "course-${{ inputs.ep }}-${{ inputs.stage }}", cancel-in-progress: true}
-env: {GH_TOKEN: "${{ github.token }}", EP: "${{ inputs.ep }}", PARTS: "40"}
+env: {GH_TOKEN: "${{ github.token }}", EP: "${{ inputs.ep }}", PARTS: "24"}
 defaults: {run: {working-directory: studio/explainer}}
 jobs:
   voice:
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          bash ../../.github/apt.sh espeak-ng ffmpeg
           pip install -q "torch<2.9" --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9.4" soundfile "torch<2.9"
           python3 -u voice_course.py "episodes/course/$EP.json" public props.json
@@ -33,11 +33,11 @@ jobs:
   render:
     if: inputs.stage == 'render'
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       max-parallel: 17   # leaves room for the other channels
-      matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]}
+      matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -47,7 +47,7 @@ jobs:
           gh release download "course-$EP" -p voice.tgz && tar xzf voice.tgz
           python3 course_sync.py "episodes/course/$EP.json" props.json
           R=$(python3 -c "import json;n=sum(b['frames'] for b in json.load(open('props.json'))['ep']['beats']);k=${{ matrix.part }};P=$PARTS;print(f'{n*k//P}-{n*(k+1)//P-1}')")
-          for try in 1 2 3; do npx remotion render src/index.ts Course3D part.mp4 --props=props.json --frames=$R --muted --concurrency=4 --crf=17 --gl=swangle --timeout=180000 --log=error && break; [ $try = 3 ] && exit 1; done
+          bash ../../.github/draw.sh Course3D $R part.mp4
       - uses: actions/upload-artifact@v4
         with: {name: "part-${{ matrix.part }}", path: studio/explainer/part.mp4, retention-days: 3, overwrite: true}
   join:
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: studio/explainer/parts}
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; (npm ci || npm install) >/dev/null 2>&1
+          bash ../../.github/apt.sh ffmpeg; (npm ci || npm install) >/dev/null 2>&1
           gh release download "course-$EP" -p voice.tgz && tar xzf voice.tgz
           python3 course_sync.py "episodes/course/$EP.json" props.json
           for i in $(seq 0 $((PARTS-1))); do echo "file 'parts/part-$i/part.mp4'"; done > list.txt

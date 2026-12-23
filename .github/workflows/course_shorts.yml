@@ -21,7 +21,7 @@ jobs:
       - id: v
         run: |
           python3 course_queue.py newshorts "$EP" > new.json
-          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          bash ../../.github/apt.sh espeak-ng ffmpeg
           pip install -q "torch<2.9" --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9.4" soundfile "torch<2.9"
           python3 -u voice_shorts.py new.json public shorts_props.json
@@ -31,7 +31,7 @@ jobs:
   render:
     needs: voice
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       max-parallel: 17
@@ -45,7 +45,7 @@ jobs:
       - run: |
           npm ci || npm install
           R=$(python3 course_queue.py shortpart shorts_props.json "${{ matrix.job }}" props.json)
-          for try in 1 2 3; do npx remotion render src/index.ts TallShort part.mp4 --props=props.json --frames=$R --muted --concurrency=4 --crf=17 --gl=swangle --timeout=180000 --log=error && break; [ $try = 3 ] && exit 1; done
+          bash ../../.github/draw.sh TallShort $R part.mp4
       - uses: actions/upload-artifact@v4
         with: {name: "part-${{ matrix.job }}", path: studio/explainer/part.mp4, retention-days: 3, overwrite: true}
   join:
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "part-*", path: studio/explainer/parts}
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          bash ../../.github/apt.sh ffmpeg
           gh release view "shorts-$EP" >/dev/null 2>&1 || gh release create "shorts-$EP" --title "Shorts: $EP" --notes "Digital Electronics Shorts"
           python3 course_queue.py joinshorts "$EP" shorts_props.json
   next:   # start the next piece of work at once
