@@ -1,0 +1,589 @@
+{
+ "id": "de17",
+ "title": "1's and 2's Complement",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "round": "Every number has a partner",
+  "flip": "How to find the partner: flip, and add one",
+  "ex1": "Example 1: 1's complement of 101101",
+  "ex2": "Example 2: 2's complement of 1100111",
+  "fast": "Example 3: the fast way",
+  "fastwhy": "Why does the fast way work?",
+  "sub": "Example 4: 22 − 13 with the 2's complement",
+  "neg": "Example 5: 9 − 14, below zero",
+  "sub1": "Example 6: 22 − 13 with the 1's complement",
+  "machine": "One part for plus and minus",
+  "xray": "Real example 1: the X-ray that turns around",
+  "quiet": "Real example 2: how headphones make it quiet",
+  "check": "Real example 3: the secret of the check number",
+  "d1": "Common doubt: why can we throw the carry away?",
+  "d2": "Common doubt: must I write the zeros in front?",
+  "d3": "Common doubt: why are there two kinds?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "clock12",
+   "acc": "dec",
+   "from": 5,
+   "n": 3,
+   "show": "+0.0",
+   "back": "0.1",
+   "again": "1.1",
+   "fwd": "1.2",
+   "res": "1.3"
+  },
+  "title": {
+   "type": "title",
+   "n": 17,
+   "text": "1's and 2's Complement",
+   "size": 1.0
+  },
+  "round": {
+   "type": "ring16",
+   "acc": "bin",
+   "show": "0.1",
+   "from": 3,
+   "jumps": [
+    {
+     "at": "1.1",
+     "from": 3,
+     "n": 13
+    },
+    {
+     "at": "2.1",
+     "from": 5,
+     "n": 13
+    }
+   ],
+   "lines": [
+    {
+     "at": "1.2",
+     "t": "3 + 13 = 16",
+     "c": "dec",
+     "off": "2.1"
+    },
+    {
+     "at": "1.2",
+     "t": "one full round",
+     "c": "soft",
+     "h": 0.6,
+     "y": 2.4,
+     "off": "2.1"
+    },
+    {
+     "at": "2.1",
+     "t": "5 − 3",
+     "c": "white",
+     "y": 3.3,
+     "h": 1.0
+    },
+    {
+     "at": "2.1",
+     "t": "= 5 + 13",
+     "c": "bin",
+     "y": 2.1,
+     "h": 1.0
+    },
+    {
+     "at": "2.2",
+     "t": "= 2",
+     "c": "dec",
+     "y": 0.9,
+     "h": 1.0
+    }
+   ]
+  },
+  "flip": {
+   "type": "flipbits",
+   "acc": "dec",
+   "a": "0011",
+   "why": true,
+   "show": "0.1",
+   "flip": "0.2",
+   "sumUp": "1.1",
+   "plus": "1.2",
+   "lines": [
+    {
+     "at": "0.1",
+     "t": "3",
+     "c": "dec",
+     "h": 1.0
+    },
+    {
+     "at": "2.1",
+     "t": "1100 + 1",
+     "c": "white",
+     "y": 1.95,
+     "h": 0.9
+    },
+    {
+     "at": "2.2",
+     "t": "= 1101 = 13",
+     "c": "dec",
+     "y": 0.85,
+     "h": 0.9
+    }
+   ]
+  },
+  "ex1": {
+   "type": "flipbits",
+   "acc": "dec",
+   "a": "101101",
+   "show": "0.1",
+   "flip": "0.2"
+  },
+  "ex2": {
+   "type": "flipbits",
+   "acc": "dec",
+   "a": "1100111",
+   "show": "0.1",
+   "flip": "0.2",
+   "plus": "0.3",
+   "res": "0.4",
+   "lines": [
+    {
+     "at": "1.1",
+     "t": "103",
+     "c": "dec"
+    },
+    {
+     "at": "1.2",
+     "t": "+ 25",
+     "c": "dec",
+     "y": 0.15
+    },
+    {
+     "at": "1.3",
+     "t": "= 128",
+     "c": "bin",
+     "y": -0.95
+    }
+   ]
+  },
+  "fast": {
+   "type": "fastcomp",
+   "acc": "bin",
+   "a": "11001100",
+   "show": "0.1",
+   "dirAt": "0.2",
+   "copy": "0.3",
+   "one": "0.4",
+   "flip": "0.5"
+  },
+  "fastwhy": {
+   "type": "column",
+   "acc": "bin",
+   "op": "+",
+   "base": 2,
+   "rows": [
+    "00110011",
+    "1"
+   ],
+   "show": "0.1",
+   "steps": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.4",
+    "1.4",
+    "1.4",
+    "1.4"
+   ],
+   "x": 0
+  },
+  "sub": {
+   "type": "csub",
+   "acc": "bin",
+   "a": "10110",
+   "b": "01101",
+   "kind": 2,
+   "show": "0.1",
+   "comp": "0.2",
+   "sumUp": "1.1",
+   "carryAt": "1.2",
+   "res": "1.3",
+   "lines": [
+    {
+     "at": "1.2",
+     "t": "full round: out",
+     "c": "red",
+     "h": 0.62
+    },
+    {
+     "at": "1.3",
+     "t": "22 − 13 = 9",
+     "c": "dec",
+     "h": 0.9
+    }
+   ]
+  },
+  "neg": {
+   "type": "csub",
+   "acc": "dec",
+   "a": "01001",
+   "b": "01110",
+   "kind": 2,
+   "show": "0.1",
+   "comp": "0.2",
+   "sumUp": "0.3",
+   "carryAt": "0.4",
+   "res": "1.1",
+   "lines": [
+    {
+     "at": "0.4",
+     "t": "no carry",
+     "c": "red",
+     "h": 0.7
+    },
+    {
+     "at": "1.2",
+     "t": "9 − 14 = −5",
+     "c": "dec",
+     "h": 0.9
+    }
+   ]
+  },
+  "sub1": {
+   "type": "csub",
+   "acc": "hex",
+   "a": "10110",
+   "b": "01101",
+   "kind": 1,
+   "show": "0.1",
+   "comp": "0.2",
+   "sumUp": "1.1",
+   "carryAt": "1.2",
+   "res": "1.3",
+   "lines": [
+    {
+     "at": "1.2",
+     "t": "+ 1 at the end",
+     "c": "dec",
+     "h": 0.62,
+     "x": 5.4
+    },
+    {
+     "at": "1.3",
+     "t": "22 − 13 = 9",
+     "c": "dec",
+     "h": 0.9
+    }
+   ]
+  },
+  "machine": {
+   "type": "addsub",
+   "acc": "dec",
+   "show": "0.1",
+   "first": "0.2",
+   "minus": "1.1",
+   "flip": "1.2",
+   "plus": "1.3",
+   "res": "1.4"
+  },
+  "xray": {
+   "type": "xray",
+   "acc": "dec",
+   "show": "0.1",
+   "pixel": "0.2",
+   "flip": "1.1",
+   "res": "1.2"
+  },
+  "quiet": {
+   "type": "quiet",
+   "acc": "oct",
+   "show": "0.1",
+   "noise": "0.2",
+   "anti": "1.1",
+   "res": "1.2"
+  },
+  "check": {
+   "type": "flipbits",
+   "acc": "bin",
+   "a": "11100010",
+   "show": "0.1",
+   "flip": "0.2",
+   "plus": "0.3",
+   "res": "0.4",
+   "x": -1.4,
+   "lines": [
+    {
+     "at": "0.1",
+     "t": "E2",
+     "c": "hex",
+     "h": 1.1
+    },
+    {
+     "at": "0.4",
+     "t": "1E",
+     "c": "bin",
+     "y": 0.15,
+     "h": 1.1
+    }
+   ]
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "clock12",
+   "from": 5,
+   "n": 3,
+   "show": "+0.0",
+   "fwd": "0.1",
+   "res": "0.2",
+   "text": "14 = 12 + 2"
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "padzero",
+   "show": "+0.0",
+   "wrong": "0.1",
+   "okAt": "0.2"
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "flipbits",
+   "a": "0000",
+   "show": "+0.0",
+   "flip": "0.1",
+   "plus": "0.2",
+   "res": "0.3",
+   "lines": [
+    {
+     "at": "+0.0",
+     "t": "zero",
+     "c": "white"
+    },
+    {
+     "at": "0.1",
+     "t": "also zero?",
+     "c": "red",
+     "y": 1.95
+    },
+    {
+     "at": "0.3",
+     "t": "only one zero",
+     "c": "bin",
+     "y": 0.15
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "2's compl. of 10100",
+     "bin"
+    ],
+    [
+     "11001 − 01010 = ?",
+     "oct"
+    ],
+    [
+     "− 5 h = + ? h",
+     "dec"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "clock": 2
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "round",
+  "flip",
+  "ex1",
+  "ex2",
+  "fast",
+  "fastwhy",
+  "sub",
+  "neg",
+  "sub1",
+  "machine",
+  "xray",
+  "quiet",
+  "check",
+  "d1",
+  "d2",
+  "d3"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "It is five o'clock. Take away three hours. So you |turn the hand back, and it stands at two. Easy.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "But now imagine, the hand |can not go back any more. It can only go forward. Can you still take away three? |Yes. Go nine hours forward. And |it stands at two again. You took away, by going forward. And this is exactly, how a computer takes away.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson seventeen. |One's complement, and two's complement. Two names that sound difficult. But they only answer one question. How far must I go forward, instead of back?",
+   "cap": ""
+  },
+  {
+   "scene": "round",
+   "say": "On the clock, nine was the partner of three. Because together they are twelve, one full round. Now here is |a clock for four bits. It has sixteen places, from zero to fifteen. And after fifteen, it begins with zero again.",
+   "cap": ""
+  },
+  {
+   "scene": "round",
+   "say": "Who is the partner of three here? |Start at three, and go forward, until the round is full. That is thirteen steps. |Three and thirteen. Together they are sixteen.",
+   "cap": ""
+  },
+  {
+   "scene": "round",
+   "say": "Now take three away from five. We do not go back. We |start at five, and go thirteen steps forward. We cross the zero, and |land on two. Five minus three is two. And this partner has a name. It is called the two's complement.",
+   "cap": "2's complement = the partner to one full round"
+  },
+  {
+   "scene": "flip",
+   "say": "But how does a computer find the partner? It can not take away, that is our problem. Here is |three. Zero zero one one. Now |flip every bit. Every zero becomes a one, and every one becomes a zero. One one zero zero. This is called the one's complement.",
+   "cap": ""
+  },
+  {
+   "scene": "flip",
+   "say": "And now put both together. |In every column, there is exactly one one. So the sum is always, one one one one. All ones. That is the biggest number, one step before the full round. |So add one more. And the round is full.",
+   "cap": ""
+  },
+  {
+   "scene": "flip",
+   "say": "That is the whole secret. |Flip all bits, and add one. |One one zero one. Thirteen. The partner of three. And we did not take away anything.",
+   "cap": "2's complement = flip + 1"
+  },
+  {
+   "scene": "ex1",
+   "say": "First, only the one's complement. The number is |one zero one one zero one. |Flip every bit. Zero one zero zero one zero. And you are ready. No calculation at all.",
+   "cap": "1's complement: only flip"
+  },
+  {
+   "scene": "ex2",
+   "say": "And now the two's complement. |One one zero zero, one one one. |First flip. Zero zero one one, zero zero zero. |Then add one. |Zero zero one one, zero zero one.",
+   "cap": ""
+  },
+  {
+   "scene": "ex2",
+   "say": "Is it the partner? Let us check. The number is |one hundred and three. The other one is |twenty five. Together, |one hundred and twenty eight. That is the full round for seven bits. It fits.",
+   "cap": "7 bits: one full round = 128"
+  },
+  {
+   "scene": "fast",
+   "say": "And there is a faster way. You only look, and write. |One one zero zero, one one zero zero. We start |on the right side. |Copy every zero. |Copy the first one, too. And then |flip everything that is left. Zero zero one one, zero one zero zero. That is the two's complement.",
+   "cap": "Copy up to the first 1, flip the rest"
+  },
+  {
+   "scene": "fastwhy",
+   "say": "But never believe a trick, that you do not understand. So look at the long way. |This is the same number, after the flip. The zeros at the end have become ones. And now we add one.",
+   "cap": ""
+  },
+  {
+   "scene": "fastwhy",
+   "say": "|One plus one is zero, and carry one. |Again zero, and carry one. |But here is a zero. So the carry stops here. |And everything on the left side is only flipped. Nothing else happens there. So the end looks like before, and the rest is flipped. That is all.",
+   "cap": "The carry stops at the first 0"
+  },
+  {
+   "scene": "sub",
+   "say": "Now we take away. |Twenty two minus thirteen. The first number stays as it is. We only need the partner of the second number. |Flip, and add one. One zero zero one one. And the minus becomes a plus.",
+   "cap": ""
+  },
+  {
+   "scene": "sub",
+   "say": "|Add. Zero one zero zero one. And a carry comes out on the left side. |This carry is the full round. We do not need it. So throw it away. |Zero one zero zero one is nine. Twenty two minus thirteen is nine.",
+   "cap": "Carry = full round, throw it away"
+  },
+  {
+   "scene": "neg",
+   "say": "And what happens, if the second number is bigger? |Nine minus fourteen. The partner of fourteen is |one zero zero one zero. |Add. One one zero one one. But this time, |there is no carry.",
+   "cap": ""
+  },
+  {
+   "scene": "neg",
+   "say": "No carry means, the round is not full. We did not reach the zero. So the answer is below zero. But how far? |Take the partner again. Zero zero one zero one. |Five. So the answer is minus five.",
+   "cap": "No carry: below zero, take the partner"
+  },
+  {
+   "scene": "sub1",
+   "say": "In the exam, they also ask for the one's complement. It is almost the same. |Twenty two minus thirteen. But now we |only flip. One zero zero one zero. So we are one step short. Remember this.",
+   "cap": ""
+  },
+  {
+   "scene": "sub1",
+   "say": "|Add. Zero one zero zero zero, and a carry. Now, here is the missing step. |Do not throw the carry away. Bring it around, and add it at the end. |Zero one zero zero one. Nine. The same answer.",
+   "cap": "1's complement: add the carry at the end"
+  },
+  {
+   "scene": "machine",
+   "say": "Why do engineers love this so much? Look inside a processor. Here is |one part, and it can only add. Seven and three go in. |Ten comes out.",
+   "cap": ""
+  },
+  {
+   "scene": "machine",
+   "say": "Now we want seven minus three. Do we need a second part, that can take away? No. We only need |one switch. When it stands on minus, |it flips the bits of the second number. And the same switch |gives a one to the last column. Flip, and add one. |Four comes out. One part does both jobs. That saves space, and money, in every chip.",
+   "cap": "One switch: flip + 1"
+  },
+  {
+   "scene": "xray",
+   "say": "This is |an X-ray picture of a hand. Every point has a number, from zero to two hundred and fifty five. Zero is black, and two hundred and fifty five is white. |This point on a bone has the number two hundred. Quite bright.",
+   "cap": ""
+  },
+  {
+   "scene": "xray",
+   "say": "Some doctors like to look at both, the picture and its opposite. So they press one button. And the computer |flips every bit. Two hundred becomes |fifty five. Dark. Black becomes white, and white becomes black. This is only the one's complement, for every point of the picture. Your phone does the same, when you switch on inverted colours.",
+   "cap": "1's complement of a picture"
+  },
+  {
+   "scene": "quiet",
+   "say": "You sit in a bus. You switch on |your headphones, and the engine is almost gone. How? A small microphone |listens to the noise, and makes numbers. Three, five, three, zero, minus three, minus five, and so on.",
+   "cap": ""
+  },
+  {
+   "scene": "quiet",
+   "say": "The chip in the headphones makes |the partner of every number. Where the noise goes up, the new sound goes down. Then it plays this new sound. In your ear, both come together. |Three and minus three, zero. Five and minus five, zero. Your ear hears almost nothing. It works best with a deep sound, that does not change much, like an engine. Voices change too fast, so you still hear them a little.",
+   "cap": "Noise + its partner = silence"
+  },
+  {
+   "scene": "check",
+   "say": "Do you remember the program file from the last lesson? Every line ends with a check number, so that the sum is always zero zero. But who chooses this number? Now you can do it. The other numbers of the line give |E two. |Flip every bit. |Add one. |Zero zero zero one, one one one zero. That is one E. Exactly our check number. A number and its partner always make a full round.",
+   "cap": "E2 + 1E = 100"
+  },
+  {
+   "scene": "d1",
+   "say": "Look at the clock again. It is five. |Now go nine hours forward. Five plus nine is fourteen. But there is no fourteen on this clock. The hand made one full round, that is twelve. And |two are left. The carry is only this full round. The answer is the place, where the hand stands.",
+   "cap": "Carry = one full round"
+  },
+  {
+   "scene": "d2",
+   "say": "Yes, and this is the most common mistake. Take twenty two minus five. Five is one zero one. |On the left side, somebody flipped only these three bits. The answer is twenty five. That can not be right. |On the right side, both numbers have five bits. Zero zero one zero one. Now flip, and add one. The answer is seventeen. Correct. The zeros in front must flip, too.",
+   "cap": "First the same length, then flip"
+  },
+  {
+   "scene": "d3",
+   "say": "Take the number zero. |Flip it. One one one one. So in the one's complement, zero has two faces. A computer must always check both. That is not nice. |Now add one. The carry falls out, and |we have zero again. Only one zero. That is why nearly all computers today use the two's complement. The one's complement is half of the way.",
+   "cap": "2's complement: only one zero"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Find the two's complement of one zero one zero zero. Try the fast way. |Number two. One one zero zero one, minus zero one zero one zero. Do it by adding. And |number three. It is two o'clock. Take away five hours, but only go forward. How many hours? And where does the hand stand? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "In the next lesson, we do the same with normal decimal numbers. And you will see an old calculator, that had the partners printed on its keys. This is Get Your Roots. See you there.",
+   "cap": "Next: 9's and 10's Complement"
+  }
+ ]
+}

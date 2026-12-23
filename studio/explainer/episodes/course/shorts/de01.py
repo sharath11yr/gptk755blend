@@ -40,7 +40,7 @@ S.add("same", "Which one is bigger?", "1111 or F?", "1111 = F = 15", "3.1", "Whi
  "On this side, |one one one one in binary. And on this side, |the letter F in hex. Which one is bigger?",
  "Let us count. Four bits. |Eight, plus four, plus two, plus one. That is fifteen.",
  "And F? Hex needs sixteen symbols, but we have only ten digits. So after nine it borrows letters. |A is ten. B is eleven. C, twelve. |D, thirteen. |E, fourteen. And F |is fifteen.",
- "|They are exactly equal. Fifteen and fifteen. The quantity is the same, only the writing changed. Hex is just shorter.", tags=("binary to hex", *T), acc="hex")
+ "|They are exactly equal. Fifteen and fifteen. The quantity is the same, only the writing changed. Hex is just shorter.", tags=("binary to hex", *T), acc="hex", letterA=True)
 S.add("nodigit", "0 1 2 3 4 5 6 7 8 9", "Where is the digit for 10?", "10 = one full round", "3.1", "Why Is There No Digit for Ten? #shorts", "After nine, the wheel starts again and pushes the next wheel by one.",
  [dict(k="meter", y=1.4, s=0.98, at="0.1", symbols="0123456789", n=2, c="dec", v=[[7, "1.1"], [8, "1.2"], [9, "1.3"], [10, "2.1"]], len=14, off="3.2"), dict(k="meter", y=1.4, s=0.98, at="3.2", symbols="01", n=2, c="bin", v=[[1, "3.3"], [2, "3.4"]], len=14),
   dict(k="txt", y=-1.6, h=0.72, v=[["one symbol for each number", "0.1", "soft"], ["no symbol left", "1.4", "red"], ["back to 0, and push the next wheel", "2.1", "dec"], ["1 round, 0 extra", "2.2", "dec"], ["binary: only two symbols", "3.2", "bin"], ["10 in binary is 2", "3.4", "bin"]])],
@@ -54,7 +54,7 @@ S.add("byte2hex", "Eight bits, two symbols", "11010110 = ?", "11010110 = D6", "3
  "Eight bits. |This is hard to read, and easy to copy wrong. Engineers write it with only two symbols. First, |cut it in the middle. Four, and four.",
  "The left group. |Eight, plus four, plus one. Thirteen. But thirteen is two digits, and we want one symbol. So hex uses letters. |A is ten, B is eleven, C is twelve. |And thirteen |is D.",
  "The right group. |Four, plus two. |Six. This one stays a six.",
- "So our byte is just |D six. That is hex. Same bits, only shorter for your eyes.", tags=("binary to hex", "hexadecimal"), acc="hex")
+ "So our byte is just |D six. That is hex. Same bits, only shorter for your eyes.", tags=("binary to hex", "hexadecimal"), acc="hex", letterA=True)
 S.add("sensor", "25 degrees, inside the chip", "25 °C = 0x136 ?", "25 °C = 310 = 0x136", "4.1", "What a Chip Really Sees at 25 Degrees #shorts", "From a warm room to a number in the debugger, in four steps.",
  [dict(k="lcd", y=1.5, s=0.95, at="0.1", off="2.1", line=["Temp: 25 C", "Sensor OK"]), dict(k="num", y=-1.0, size=1.3, v=[["25 °C", "0.1", "dec"], ["0.25 V", "1.2", "#ff8f6b"]], off="2.1"), dict(k="txt", y=-2.2, h=0.62, v=[["10 millivolts for every degree", "1.1", "soft"]], off="2.1"),
   dict(k="num", y=2.95, size=1.0, v=[["0.25 V", "2.1", "#ff8f6b"]]), dict(k="strip", y=1.6, u=2.28, h=0.9, parts=[[0.25, "2.1", "#ff8f6b", " "], [3.05, "2.1", "#2b3a50", "3.3 V"]]), dict(k="txt", y=0.6, h=0.62, v=[["cut into 4095 steps", "2.2", "soft"]]),

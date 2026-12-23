@@ -1,0 +1,50 @@
+from tallkit import Shorts
+S = Shorts(__file__, "de03_decimal_to_binary"); T = ("decimal to binary", "binary number")
+S.add("half", "Decimal to binary", "13 = ? in binary", "13 = 1101", "3.1", "Decimal to Binary: Why We Divide by 2 #shorts", "Make pairs. What is left alone becomes the next bit.",
+ [dict(k="balls", pair=True, y=2.6, cols=7, r=0.33, v=[[13, "0.1", "bin"]], off="2.2"),
+  dict(k="rows", y=1.0, gap=0.98, h=0.78, w=0.78, rx=2.5, items=[dict(t="13 ÷ 2 = 6", r="1", at="1.1", rat="1.2", rc="dec"), dict(t="6 ÷ 2 = 3", r="0", at="2.1", rc="dec"), dict(t="3 ÷ 2 = 1", r="1", at="2.2", rc="dec"), dict(t="1 ÷ 2 = 0", r="1", at="2.3", rc="dec")]),
+  dict(k="arrow", a=[3.45, -2.3], b=[3.45, 1.3], at="3.1", c="dec"), dict(k="txt", x=3.05, y=-2.85, h=0.52, t="start", at="3.1", c="dec")],
+ "Here are |thirteen balls. How do you write thirteen in binary?",
+ "Make pairs. |Six pairs, and |one ball is alone. That one is the last bit.",
+ "Again. |Six are three pairs, and nothing is left. So zero. |Three is one pair, and one is left. |And the last one stays alone. One.",
+ "Now read it |from the bottom to the top. One, one, zero, one. Why from the bottom? The first ball that was alone, is the smallest place. So it must stand on the right side.", tags=T, acc="dec")
+S.add("coins", "No division", "100 = ? in binary", "100 = 1100100", "3.1", "100 in Binary Without Division #shorts", "Pay with the coins 64, 32, 16, 8, 4, 2, 1. Every coin only once.",
+ [dict(k="tiles", t="1100100", y=2.1, at="0.2", dim=True, lit=["1.2", "1.4", "2.1", "2.1", "2.3", "2.4", "2.4"], over=[[str(2 ** (6 - i)), "0.2", "dec" if b == "1" else "soft"] for i, b in enumerate("1100100")], ptr=["1.1", "1.3", "2.1", None, "2.2", "2.4", None], ptrOff="3.1"),
+  dict(k="num", y=-0.35, size=1.7, v=[["100", "0.1", "dec"], ["36", "1.2", "dec"], ["4", "1.4", "dec"], ["0", "2.3", "bin"]]),
+  dict(k="txt", y=-1.9, h=0.75, v=[["pay it with these coins", "0.2", "soft"], ["100 − 64 = 36", "1.2"], ["36 − 32 = 4", "1.4"], ["16 and 8: too big for 4", "2.1", "red"], ["4 − 4 = 0", "2.3"], ["64 + 32 + 4 = 100", "3.1", "bin"]])],
+ "Write |one hundred in binary, without any division. Imagine, you must pay it with |these coins. And you have every coin only once.",
+ "Start with the biggest. |Sixty four fits. |Thirty six is left. |Thirty two fits, too. |Four is left.",
+ "|Sixteen is too big. Eight is too big. So two zeros. |Four fits. |Nothing is left. |So the last two are zero.",
+ "One, one, zero, zero, |one, zero, zero. A coin that you use is a one. A coin that you do not use is a zero.", tags=T, acc="dec")
+S.add("bits500", "A favourite interview question", "500 students: how many bits?", "500 students: 9 bits", "3.1", "How Many Bits Do You Need for 500? #shorts", "Keep doubling until it is enough. The number of steps is the number of bits.",
+ [dict(k="num", y=1.55, size=1.9, v=[["500", "0.1", "dec"], ["2", "1.1", "bin"], ["4", "1.2", "bin"], ["8", "1.3", "bin"], ["16", "1.4", "bin"], ["32", "1.5", "bin"], ["64", "1.6", "bin"], ["128", "1.7", "bin"], ["256", "2.1", "red"], ["512", "2.3", "dec"]]),
+  dict(k="txt", y=2.95, h=0.7, v=[["every student gets a number", "0.1", "soft"], ["different numbers", "1.1", "soft"]]),
+  dict(k="txt", y=0.05, h=0.95, v=[["1 bit", "1.1"], ["2 bits", "1.2"], ["3 bits", "1.3"], ["4 bits", "1.4"], ["5 bits", "1.5"], ["6 bits", "1.6"], ["7 bits", "1.7"], ["8 bits", "2.1"], ["9 bits", "2.3", "dec"]]),
+  dict(k="tiles", t="111111111", y=-1.7, at="1.1", w=0.72, lit=["2.3", "2.1", "1.7", "1.6", "1.5", "1.4", "1.3", "1.2", "1.1"], dim=False), dict(k="mark", ok=False, x=2.9, y=1.55, at="2.2", off="2.3", big=1.1), dict(k="mark", ok=True, x=2.9, y=1.55, at="3.1", big=1.1)],
+ "A college has five hundred students. |Every student gets a binary number. How many bits do you need?",
+ "Do not search for a formula. Just double. One bit gives |two numbers. |Two bits, four. |Three, eight. |Four, sixteen. |Five, thirty two. |Six, sixty four. |Seven, one hundred and twenty eight.",
+ "|Eight bits, two hundred and fifty six. |Not enough. |Nine bits, five hundred and twelve. That is enough for everybody.",
+ "So the answer is |nine bits. And twelve numbers are still free. Double, until it is enough. That is all.", tags=("how many bits", "interview question", *T))
+S.add("point", "Binary after the point", "0.375 = ? in binary", "0.375 = 0.011", "2.1", "Decimal Fraction to Binary in 3 Steps #shorts", "Times two, and look at the number before the point.",
+ [dict(k="rows", y=2.35, gap=1.25, h=0.85, w=0.95, x=-0.95, rx=2.75, items=[dict(t="0.375 × 2 = 0.75", r="0", at="1.1", rat="1.2", rc="dec"), dict(t="0.75 × 2 = 1.5", r="1", at="1.3", rat="1.4", rc="dec"), dict(t="0.5 × 2 = 1.0", r="1", at="1.5", rat="1.6", rc="dec")]),
+  dict(k="arrow", a=[3.6, 2.6], b=[3.6, -0.5], at="2.1", c="dec"), dict(k="txt", x=3.35, y=3.15, h=0.5, t="start", at="2.1", c="dec"), dict(k="num", y=1.1, size=1.5, v=[["0.375", "0.1", "dec"]], off="1.1"),
+  dict(k="strip", y=-1.75, u=9.6, h=0.95, parts=[[0.25, "3.1", "oct", "0.25"], [0.125, "3.2", "hex", "0.125"]]), dict(k="txt", y=-2.85, h=0.7, t="0.25 + 0.125 = 0.375", at="3.2", c="bin")],
+ "How do you write |zero point three seven five in binary?",
+ "Do not divide. After the point, you multiply. |Times two. |The number before the point is zero. So write zero. |Take the rest, times two. |Now there is a one. Write one, and take it away. |Point five, times two, is exactly one. |Write one. Nothing is left.",
+ "Now read |from the top to the bottom. Zero point, zero one one.",
+ "Is it true? The second place after the point is |a quarter. The third place is |an eighth. Together, exactly zero point three seven five.", tags=("decimal fraction to binary", *T), acc="dec")
+S.add("pow64", "Do not divide seven times", "64 = ? in binary", "64 = 1000000", "2.1", "64 to Binary in 3 Seconds #shorts", "2, 4, 8, 16, 32, 64: a one, and only zeros behind it.",
+ [dict(k="rows", y=2.7, gap=0.88, h=0.8, items=[dict(t="2   =   10", at="1.1"), dict(t="4   =   100", at="1.2"), dict(t="8   =   1000", at="1.3"), dict(t="16   =   10000", at="1.4"), dict(t="32   =   100000", at="1.5")]),
+  dict(k="num", y=0.8, size=1.9, v=[["64", "0.1", "dec"]], off="1.1"), dict(k="tiles", t="1000000", y=-2.35, at="2.1", colors=["dec"] + [None] * 6, over=[["64", "2.1", "dec"]] + [None] * 6)],
+ "How do you write |sixty four in binary? You can divide by two, again and again. But there is a much faster way.",
+ "Look at this. |Two is one zero. |Four is one zero zero. |Eight, one and three zeros. |Sixteen, one and four zeros. |Every time you double, you get one more zero.",
+ "So |sixty four is a one, and six zeros. Because two, doubled again and again, is sixty four after six steps.",
+ "And now it is easy to go on. Sixty five is the same number, with a one at the end. No division.", tags=T, acc="dec")
+S.add("strange", "Every computer does this", "0.1 + 0.2 = 0.3 ?", "0.1 + 0.2 ≠ 0.3", "3.1", "Why 0.1 + 0.2 Is Not 0.3 in a Computer #shorts", "One tenth never ends in binary. So the computer has to cut it.",
+ [dict(k="rows", y=2.75, gap=0.86, h=0.7, w=0.7, x=-0.8, rx=2.6, items=[dict(t="0.1 × 2 = 0.2", r="0", at="1.1"), dict(t="0.2 × 2 = 0.4", r="0", at="1.2"), dict(t="0.4 × 2 = 0.8", r="0", at="1.3"), dict(t="0.8 × 2 = 1.6", r="1", at="1.4", rc="dec"), dict(t="0.6 × 2 = 1.2", r="1", at="1.5", rc="dec"), dict(t="0.2 × 2 = 0.4", r="0", at="2.1", c="red")]),
+  dict(k="num", y=1.0, size=1.15, v=[["0.1 + 0.2", "0.1", "dec"]], off="1.1"), dict(k="arrow", a=[-3.6, -1.5], b=[-3.6, 1.85], at="2.2", c="red"), dict(k="txt", y=-2.65, h=0.62, v=[["0.000110011001100…", "2.3", "red"], ["cut after 53 bits", "3.1", "dec"], ["0.30000000000000004", "3.2", "dec"]])],
+ "Ask a programming language for |zero point one, plus zero point two. You will not get exactly zero point three. Why?",
+ "Write zero point one in binary. Times two. |Zero. |Again, zero. |Zero. |Now a one. Take it away. |Another one.",
+ "And look. |Zero point two. We had this already. So |everything starts again. |It never ends. Like one divided by three in decimal.",
+ "But a computer has only a limited number of bits. |So it must cut the number, |and a tiny error stays. It is not a bug. That is why banks do not count money this way.", tags=("0.1 + 0.2", "floating point", *T), acc="dec")
+S.save()

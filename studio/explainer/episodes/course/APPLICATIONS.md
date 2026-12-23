@@ -24,6 +24,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 14 Multiplication, division | processor of 1994 that could not divide (five missing answers), how ancient Egypt multiplied, night mode of a phone camera (8 photos), which day is it in 100 days (practice) |
 | 15 Octal arithmetic | silver coin of eight pieces, share prices in eighths until 1997, chess squares with octal numbers (a carry = over the edge), Yuki people counting the gaps between the fingers |
 | 16 Hexadecimal arithmetic | flag emoji = two numbers, check number of a program file, address of an item in the bag of a game |
+| 17 Complements | a clock that only goes forward, one switch for plus and minus in a processor, X-ray with inverted picture, noise-cancelling headphones, who chooses the check number of a program file |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
