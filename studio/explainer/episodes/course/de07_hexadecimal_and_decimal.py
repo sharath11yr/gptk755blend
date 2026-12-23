@@ -52,7 +52,7 @@ L.doubts(
 L.scene("home", "Your turn", dict(type="home", items=[dict(t="3F", color="hex", to="dec", label="decimal", at="0.1"), dict(t="180", color="dec", to="hex", label="hex", at="0.2"), dict(t="2A.8", color="hex", to="dec", label="decimal", at="0.3")]),
   "Your turn. |Three F, into decimal. |One hundred and eighty, into hex. Try this one without paper. And |two, A, point, eight, into decimal. Write your answers in the comments.")
 L.scene("end", "", dict(type="end"), ("In the next lesson, octal to hexadecimal, and back. And after that, you can convert anything into anything. This is Get Your Roots. See you there.", "Next: Octal and Hexadecimal"))
-L.opening(early=["quick", "ex5", "url"], pre=dict(
+L.opening(early=["ex2", "quick", "ex5", "url"], pre=dict(
   ex1=dict(type="tilerows", rows=[dict(label="binary", t=["8", "4", "2", "1"], color="bin", at="+0.6"), dict(label="octal", t=["512", "64", "8", "1"], color="oct", at="+3"), dict(label="hex", t=["4096", "256", "16", "1"], color="hex", at="+5.2")]),
   chain=dict(type="tilerows", rows=[dict(label="weights", t=["4096", "256", "16", "1"], color="grey", at="+0.3", step=10), dict(label="easy way", t=["× 16", "+ digit"], color="hex", at="+6", step=20)])))
 L.save()

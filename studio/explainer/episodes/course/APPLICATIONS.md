@@ -28,6 +28,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 18 9's, 10's, r's complement | office calculator of 1887 with two digits on every key, change in a shop, last digit of a bar code |
 | 19 Signed numbers | a mouse that moves to the left, a phone game that feels the tilt, dates before 1970 are negative seconds |
 | 20 Signed arithmetic, overflow | rocket of 1996 with one number too big, view counter of a music video, clocks that are full in 2038, a plane that must be switched off after 248 days, too loud sound, coins in an old game (practice) |
+| 21 Floating point | mass of the sun and of an ant (hook), a GPS car that jumps 80 cm, a game figure that shakes 1,000 km from the start, 16-bit numbers in AI chips, truck of 4096 kg (practice) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

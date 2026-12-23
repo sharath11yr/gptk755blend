@@ -1,0 +1,905 @@
+{
+ "id": "de21",
+ "title": "Floating Point (IEEE 754)",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "fixed": "The simple idea: a fixed point",
+  "fixbits": "Example 1: −43.625 with a fixed point",
+  "sci": "Let the point float",
+  "sci2": "And the ant?",
+  "norm": "The same in binary",
+  "word": "32 bits, three fields",
+  "lift": "How do we save minus six hops?",
+  "ex1": "Example 2: 85.125 in 32 bits",
+  "ex2": "Example 3: −53.5",
+  "ex3": "Example 4: a small number, 0.15625",
+  "steps": "The whole method in one picture",
+  "back": "Example 5: from 32 bits back to a number",
+  "gap": "The price: the steps get bigger",
+  "sizes": "Half, single, double, quadruple",
+  "special": "Four special patterns",
+  "gps": "Real example 1: the GPS car that jumps",
+  "world": "Real example 2: why a game shakes far away",
+  "ai": "Real example 3: fewer bits for AI",
+  "d1": "Common doubt: how can 32 bits suddenly hold more?",
+  "d2": "Common doubt: the first 1 is hidden. So how do we write zero?",
+  "d3": "Common doubt: why + 127, and not two's complement?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "sunant",
+   "acc": "dec",
+   "sun": "0.1",
+   "sunkg": "0.2",
+   "ant": "0.3",
+   "antkg": "0.4",
+   "show": "1.1"
+  },
+  "title": {
+   "type": "title",
+   "n": 21,
+   "text": "Floating Point",
+   "size": 1.0
+  },
+  "fixed": {
+   "type": "fixedpt",
+   "acc": "oct",
+   "show": "0.1",
+   "nail": "0.2",
+   "cards": [
+    {
+     "at": "0.3",
+     "d": "0043.6250",
+     "t": "43.625",
+     "n": "fits"
+    },
+    {
+     "at": "1.1",
+     "d": "9999.9999",
+     "t": "the sun",
+     "n": "too big",
+     "bad": true
+    },
+    {
+     "at": "1.2",
+     "d": "0000.0000",
+     "t": "the ant",
+     "n": "only zeros left",
+     "bad": true
+    }
+   ]
+  },
+  "fixbits": {
+   "type": "fword",
+   "acc": "oct",
+   "show": "0.1",
+   "y": 1.3,
+   "fbits": "10000000001010111010000000000000",
+   "fields": [
+    {
+     "n": 1,
+     "t": "sign",
+     "c": "red"
+    },
+    {
+     "n": 15,
+     "t": "15 bits: the whole part",
+     "c": "dec",
+     "v": "43"
+    },
+    {
+     "n": 16,
+     "t": "16 bits: after the point",
+     "c": "oct",
+     "v": ".625"
+    }
+   ],
+   "steps": [
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "sci": {
+   "type": "hoppoint",
+   "acc": "dec",
+   "base": 10,
+   "digits": "300000000",
+   "pt": 9,
+   "to": 1,
+   "x": -0.9,
+   "head": "300,000,000 metres per second",
+   "show": "0.1",
+   "hop": "0.2",
+   "expo": "0.3",
+   "pace": 11,
+   "parts": [
+    {
+     "at": "1.1",
+     "v": "+",
+     "t": "sign",
+     "c": "red"
+    },
+    {
+     "at": "1.2",
+     "v": "3",
+     "t": "the digits",
+     "c": "bin"
+    },
+    {
+     "at": "1.3",
+     "v": "8",
+     "t": "how many hops",
+     "c": "dec"
+    }
+   ]
+  },
+  "sci2": {
+   "type": "hoppoint",
+   "acc": "bin",
+   "base": 10,
+   "digits": "0000003",
+   "pt": 1,
+   "to": 7,
+   "x": -0.9,
+   "head": "0.000003 kg",
+   "show": "0.1",
+   "hop": "0.2",
+   "expo": "0.3",
+   "pace": 13,
+   "lines": [
+    {
+     "at": "0.4",
+     "t": "− = hop to the right",
+     "c": "soft",
+     "h": 0.7
+    }
+   ]
+  },
+  "norm": {
+   "type": "hoppoint",
+   "acc": "bin",
+   "digits": "110101",
+   "pt": 4,
+   "to": 1,
+   "head": "13.25 = 1101.01",
+   "show": "0.1",
+   "hop": "0.2",
+   "expo": "0.3",
+   "first": "1.1",
+   "pace": 20
+  },
+  "word": {
+   "type": "fword",
+   "acc": "dec",
+   "show": "0.1",
+   "y": 1.3,
+   "fbits": "",
+   "fields": [
+    {
+     "n": 1,
+     "t": "sign",
+     "c": "red",
+     "name": "0.2"
+    },
+    {
+     "n": 8,
+     "t": "exponent, 8 bits",
+     "c": "dec",
+     "name": "0.3"
+    },
+    {
+     "n": 23,
+     "t": "mantissa, 23 bits",
+     "c": "bin",
+     "name": "0.4"
+    }
+   ],
+   "steps": [
+    null,
+    null,
+    null
+   ],
+   "rivals": "1.0",
+   "same": "1.1",
+   "lines": [
+    {
+     "at": "1.1",
+     "t": "IEEE 754",
+     "c": "white",
+     "h": 1.0
+    }
+   ]
+  },
+  "lift": {
+   "type": "liftfloor",
+   "acc": "dec",
+   "show": "0.1",
+   "names": "0.2",
+   "count": "1.1",
+   "go": "1.2",
+   "f1": 2,
+   "go2": "1.4",
+   "f2": -3,
+   "lines": [
+    {
+     "at": "1.2",
+     "t": "floor 2",
+     "c": "white",
+     "h": 0.75,
+     "off": "1.4",
+     "y": 2.9
+    },
+    {
+     "at": "1.3",
+     "t": "2 + 3 = 5",
+     "c": "dec",
+     "h": 1.0,
+     "off": "1.4",
+     "y": 1.7
+    },
+    {
+     "at": "1.4",
+     "t": "floor −3",
+     "c": "white",
+     "h": 0.75,
+     "off": "2.1",
+     "y": 2.9
+    },
+    {
+     "at": "1.4",
+     "t": "−3 + 3 = 0",
+     "c": "dec",
+     "h": 1.0,
+     "off": "2.1",
+     "y": 1.7
+    },
+    {
+     "at": "2.1",
+     "t": "127 floors",
+     "c": "white",
+     "h": 0.8,
+     "y": 2.9
+    },
+    {
+     "at": "2.1",
+     "t": "under the ground",
+     "c": "soft",
+     "h": 0.6,
+     "y": 2.1
+    },
+    {
+     "at": "2.2",
+     "t": "hops + 127",
+     "c": "dec",
+     "h": 1.15,
+     "y": 0.7
+    }
+   ]
+  },
+  "ex1": {
+   "type": "tofloat",
+   "acc": "bin",
+   "v": 85.125,
+   "digits": "1010101001",
+   "pt": 7,
+   "to": 1,
+   "head": "85.125 = 1010101.001",
+   "show": "0.1",
+   "hop": "0.2",
+   "expo": "0.3",
+   "sign": "1.1",
+   "calc": "1.2",
+   "field": "1.3",
+   "first": "2.1",
+   "mant": "2.2",
+   "zeros": "2.3",
+   "hexAt": "2.4",
+   "pace": 16
+  },
+  "ex2": {
+   "type": "tofloat",
+   "acc": "red",
+   "v": -53.5,
+   "digits": "1101011",
+   "pt": 6,
+   "to": 1,
+   "head": "−53.5 = −110101.1",
+   "show": "0.1",
+   "hop": "0.2",
+   "expo": "0.2",
+   "sign": "0.3",
+   "calc": "0.4",
+   "field": "0.5",
+   "first": "1.1",
+   "mant": "1.2",
+   "zeros": "1.3",
+   "hexAt": "1.4",
+   "pace": 16
+  },
+  "ex3": {
+   "type": "tofloat",
+   "acc": "dec",
+   "v": 0.15625,
+   "digits": "000101",
+   "pt": 1,
+   "to": 4,
+   "head": "0.15625 = 0.00101",
+   "show": "0.1",
+   "hop": "0.2",
+   "expo": "0.3",
+   "sign": "0.4",
+   "calc": "0.5",
+   "field": "0.6",
+   "first": "1.1",
+   "mant": "1.2",
+   "zeros": "1.3",
+   "pace": 20
+  },
+  "steps": {
+   "type": "fword",
+   "acc": "bin",
+   "show": "+0.0",
+   "y": 1.6,
+   "fbits": "",
+   "fields": [
+    {
+     "n": 1,
+     "t": "1",
+     "c": "red",
+     "h": 0.9,
+     "dy": 0.15,
+     "name": "0.1"
+    },
+    {
+     "n": 8,
+     "t": "2",
+     "c": "dec",
+     "h": 0.9,
+     "dy": 0.15,
+     "name": "0.2"
+    },
+    {
+     "n": 23,
+     "t": "3",
+     "c": "bin",
+     "h": 0.9,
+     "dy": 0.15,
+     "name": "0.3"
+    }
+   ],
+   "steps": [
+    null,
+    null,
+    null
+   ],
+   "lines": [
+    {
+     "at": "0.1",
+     "t": "+ is 0, − is 1",
+     "c": "red",
+     "h": 0.55,
+     "x": -5.9,
+     "y": 3.3
+    },
+    {
+     "at": "0.2",
+     "t": "hops + 127",
+     "c": "dec",
+     "h": 0.75,
+     "x": -3.0,
+     "y": 2.5,
+     "off": "1.1"
+    },
+    {
+     "at": "0.3",
+     "t": "the digits after the point",
+     "c": "bin",
+     "h": 0.75,
+     "x": 3.2,
+     "y": 2.5,
+     "off": "1.1"
+    },
+    {
+     "at": "1.1",
+     "t": "(−1)",
+     "c": "red",
+     "h": 1.0,
+     "x": -3.6,
+     "y": -1.0
+    },
+    {
+     "at": "1.1",
+     "t": "S",
+     "c": "red",
+     "h": 0.55,
+     "x": -2.8,
+     "y": -0.6
+    },
+    {
+     "at": "1.2",
+     "t": "× 1.M",
+     "c": "bin",
+     "h": 1.0,
+     "x": -1.0,
+     "y": -1.0
+    },
+    {
+     "at": "1.3",
+     "t": "× 2",
+     "c": "dec",
+     "h": 1.0,
+     "x": 1.0,
+     "y": -1.0
+    },
+    {
+     "at": "1.3",
+     "t": "E − 127",
+     "c": "dec",
+     "h": 0.55,
+     "x": 2.42,
+     "y": -0.6
+    }
+   ]
+  },
+  "back": {
+   "type": "fromfloat",
+   "acc": "oct",
+   "v": 6.5,
+   "show": "0.1",
+   "sign": "0.2",
+   "calc": "0.3",
+   "one": "1.1",
+   "mant": "1.2",
+   "hop": "1.3",
+   "val": "1.4"
+  },
+  "gap": {
+   "type": "gapline",
+   "acc": "oct",
+   "show": "0.1",
+   "steps": [
+    "0.2",
+    "0.3",
+    "0.4"
+   ],
+   "lines": [
+    {
+     "at": "1.1",
+     "t": "3.14  →  3.1400001",
+     "c": "bin",
+     "h": 0.95,
+     "y": 3.9,
+     "off": "1.2"
+    },
+    {
+     "at": "1.2",
+     "t": "16,777,216 + 1 = 16,777,216",
+     "c": "red",
+     "h": 0.95,
+     "y": 3.9
+    }
+   ]
+  },
+  "sizes": {
+   "type": "formats",
+   "acc": "bin",
+   "steps": [
+    "0.2",
+    "0.1",
+    "0.3",
+    "0.4"
+   ],
+   "digitsAt": "1.1"
+  },
+  "special": {
+   "type": "specials",
+   "acc": "red",
+   "show": "+0.0",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "gps": {
+   "type": "gpsmap",
+   "acc": "dec",
+   "show": "+0.0",
+   "snap": "0.2",
+   "fix": "1.2",
+   "lines": [
+    {
+     "at": "0.1",
+     "t": "longitude 78.486712°",
+     "c": "white",
+     "h": 0.8,
+     "off": "1.2"
+    },
+    {
+     "at": "1.2",
+     "t": "784867123: a whole number, 1 cm steps",
+     "c": "bin",
+     "h": 0.75,
+     "y": 4.1
+    }
+   ]
+  },
+  "world": {
+   "type": "farworld",
+   "acc": "bin",
+   "show": "+0.0",
+   "stages": [
+    {
+     "at": "+0.0",
+     "t": "at the start",
+     "g": 0,
+     "n": "step: far below 1 mm"
+    },
+    {
+     "at": "0.2",
+     "t": "after 8 km",
+     "g": 0.001,
+     "n": "step: 1 mm"
+    },
+    {
+     "at": "0.3",
+     "t": "after 1,000 km",
+     "g": 0.0625,
+     "n": "step: 6 cm"
+    },
+    {
+     "at": "1.1",
+     "t": "place = 0 again",
+     "g": 0,
+     "n": "now the world moves"
+    }
+   ]
+  },
+  "ai": {
+   "type": "aibits",
+   "acc": "oct",
+   "show": "+0.0",
+   "bitsAt": "0.1",
+   "cut": "0.2",
+   "half": "1.1"
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "dots32",
+   "even": "+0.0",
+   "spread": "0.2",
+   "lines": [
+    {
+     "at": "0.3",
+     "t": "17 balls, and 17 balls",
+     "c": "dec",
+     "h": 0.85
+    }
+   ]
+  },
+  "d2": {
+   "acc": "red",
+   "type": "fword",
+   "show": "+0.0",
+   "y": 1.6,
+   "headAt": "0.3",
+   "head": "= 0",
+   "fbits": "00000000000000000000000000000000",
+   "fields": [
+    {
+     "n": 1,
+     "t": "sign",
+     "c": "red"
+    },
+    {
+     "n": 8,
+     "t": "exponent",
+     "c": "dec"
+    },
+    {
+     "n": 23,
+     "t": "mantissa",
+     "c": "bin"
+    }
+   ],
+   "steps": [
+    "+0.2",
+    "+0.2",
+    "+0.2"
+   ],
+   "pow": "0.1",
+   "powOff": "0.3",
+   "lines": [
+    {
+     "at": "0.3",
+     "t": "a promise in the rule",
+     "c": "bin",
+     "h": 0.8
+    }
+   ]
+  },
+  "d3": {
+   "acc": "oct",
+   "type": "sortbits",
+   "left": "+0.0",
+   "leftSum": "0.1",
+   "right": "0.2",
+   "rightSum": "0.3"
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "6.75 = ? in 32 bits",
+     "bin"
+    ],
+    [
+     "0 10000010 0100… = ?",
+     "oct"
+    ],
+    [
+     "exponent field?",
+     "dec"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "truckq": true
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "hook",
+  "fixed",
+  "fixbits",
+  "sci",
+  "sci2",
+  "norm",
+  "word",
+  "lift",
+  "ex1",
+  "ex2",
+  "ex3",
+  "back",
+  "steps",
+  "gap",
+  "sizes",
+  "special",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "|The sun has a mass of about two, |with thirty zeros behind it, in kilograms. |And a small ant? |Only zero point zero, zero, zero, zero, zero three kilograms.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "Now the strange part. The computer saves both numbers in |the same thirty two bits. But with thirty two bits, you can only count to about four billion. That is ten digits, not thirty one. So how does the sun fit in there? The trick is older than your phone, and it is beautiful. The point is allowed to move.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson twenty one. |Floating point numbers. Until now, all our signed numbers were whole numbers. Today, the point comes in.",
+   "cap": ""
+  },
+  {
+   "scene": "fixed",
+   "say": "Let us start with the simple idea. |Here are eight places for digits. Four before the point, four behind it. |And the point is nailed down. It can never move. |Forty three point six two five fits very well. This is called a fixed point number.",
+   "cap": "Fixed point: the point never moves"
+  },
+  {
+   "scene": "fixed",
+   "say": "But now |the sun comes. Thirty one digits, and only four places. Too big. |And the ant? Zero point zero, zero, zero, zero. The three is so far behind the point, that nothing is left. So a fixed point is simple and fast, but only for numbers of a similar size. Like money.",
+   "cap": ""
+  },
+  {
+   "scene": "fixbits",
+   "say": "In binary, it works the same way. |Thirty two bits, and we divide them once and for all. Take minus forty three point six two five. |One bit for the sign. Minus is a one. |Fifteen bits for forty three. |And sixteen bits for the part behind the point. Zero point five, and zero point one two five. This is one common way. The point has its fixed place, between these two groups.",
+   "cap": "1 bit sign, 15 bits before, 16 bits after the point"
+  },
+  {
+   "scene": "sci",
+   "say": "Now we pull out the nail. |This is the speed of light. Three hundred million metres in one second. So many zeros, and they are boring. So the point may hop. |It hops to the left, until only one digit stands in front of it. Eight hops. |We write it like this. Three, times ten to the power eight.",
+   "cap": ""
+  },
+  {
+   "scene": "sci",
+   "say": "Look, what we really need to save. |The sign. |The digits, that is only a three. |And the number of hops, eight. Three small pieces, and we can build the big number again at any time. This is a floating point number.",
+   "cap": "Save three things: sign, digits, hops"
+  },
+  {
+   "scene": "sci2",
+   "say": "Does it also work for the ant? |Zero point zero, zero, zero, zero, zero three. This time |the point hops to the right. Six hops, until it stands behind the three. |We write minus six. |The minus only says, the hops go in the other direction. So the number is very small.",
+   "cap": "Big number: plus. Small number: minus"
+  },
+  {
+   "scene": "norm",
+   "say": "The computer does the same with bits. |Thirteen point two five is one one zero one, point, zero one. |The point hops to the left, until exactly one digit is in front of it. One, two, three hops. |And in binary, one hop is worth two, not ten. So we write, times two to the power three.",
+   "cap": ""
+  },
+  {
+   "scene": "norm",
+   "say": "And now a very clever detail. In binary, the first digit of a number is always |a one. It cannot be a zero, because we would hop over it. And if it is always a one, why should we save it? So the computer simply does not save it. The books call it the hidden bit. One bit more for free.",
+   "cap": "The first 1 is always there, so it is not saved"
+  },
+  {
+   "scene": "word",
+   "say": "So this is the plan for our |thirty two bits. |One bit for the sign. |Eight bits for the hops. The books call them the exponent. |And twenty three bits for the digits behind the point. That is the mantissa.",
+   "cap": ""
+  },
+  {
+   "scene": "word",
+   "say": "In the early days, every company did it in its own way, and the same program gave different answers on different machines. So in nineteen eighty five, the engineers made one rule for the whole world. |I triple E, seven five four. Your phone uses it, your laptop, and almost every computer you know.",
+   "cap": "IEEE 754: one rule for all computers"
+  },
+  {
+   "scene": "lift",
+   "say": "One question is open. The hops can be plus or minus. But where do we put the minus sign? Think of |a tall house. It has floors above the ground, and floors under the ground. |Ground floor is zero. Then plus one, plus two. And down here, minus one, minus two, minus three.",
+   "cap": ""
+  },
+  {
+   "scene": "lift",
+   "say": "Now we want buttons without any minus. So |we simply count from the lowest floor. Zero, one, two, three. |You want to go to floor two? |Add three, because three floors are under the ground. Press button five. |And the lowest floor, minus three, plus three, is button zero. No minus sign anywhere.",
+   "cap": ""
+  },
+  {
+   "scene": "lift",
+   "say": "The exponent does exactly this. Only the house is bigger. |It has one hundred and twenty seven floors under the ground. So the rule is, |take the hops, and add one hundred and twenty seven. The books call it the bias.",
+   "cap": "Exponent field = hops + 127"
+  },
+  {
+   "scene": "ex1",
+   "say": "Let us do a complete example. |Eighty five point one two five. In binary, it is one zero one zero one zero one, point, zero zero one. |Start at the point, and hop to the left. One, two, three, four, five, six. |Times two to the power six.",
+   "cap": ""
+  },
+  {
+   "scene": "ex1",
+   "say": "Now fill the boxes from left to right. |The number is plus, so the sign is a zero. |Six hops, plus one hundred and twenty seven, is one hundred and thirty three. |In binary, one zero zero zero zero one zero one.",
+   "cap": ""
+  },
+  {
+   "scene": "ex1",
+   "say": "And the mantissa. |Do not save the first one. |Copy all digits behind the point. |And fill up the rest with zeros. Done. |In hex, the computer shows it as four two A A, four zero zero zero. This example is in many exam books.",
+   "cap": "sign, hops + 127, then the digits after the point"
+  },
+  {
+   "scene": "ex2",
+   "say": "Now a minus number. |Minus fifty three point five. In binary, one one zero one zero one, point, one. |The point hops five times. |The sign is a one. That is the only difference. No two's complement here. |Five plus one hundred twenty seven is one hundred thirty two. |Write it into the exponent.",
+   "cap": ""
+  },
+  {
+   "scene": "ex2",
+   "say": "|Leave out the first one. |Copy the rest. One zero one zero one one. |And zeros until the end. |C two five six, and four zeros. So to change plus into minus, you change only one single bit.",
+   "cap": "Minus: only the sign bit changes"
+  },
+  {
+   "scene": "ex3",
+   "say": "And a small one. |Zero point one five six two five. In binary, zero point zero zero one zero one. |Now the point hops to the right, behind the first one. Three hops. |So it is minus three. |The number is plus. |Minus three, plus one hundred twenty seven, is one hundred twenty four. |No minus sign needed. That was the idea with the house.",
+   "cap": ""
+  },
+  {
+   "scene": "ex3",
+   "say": "|The first one goes away. |Zero one is left. |And the rest is zeros. The same method, for big numbers and for small numbers.",
+   "cap": "Hop to the right: minus"
+  },
+  {
+   "scene": "steps",
+   "say": "So the whole method has three steps. |One, the sign. |Two, count the hops, and add one hundred twenty seven. |Three, the digits behind the point, without the first one.",
+   "cap": ""
+  },
+  {
+   "scene": "steps",
+   "say": "In your book, you find this formula. Do not learn it. Read it. |Minus one to the power S. That is only the sign. |One point M. That is the hidden one, and the mantissa behind it. |And two to the power E, minus one hundred twenty seven. That is the number of hops. You know all of it already.",
+   "cap": "The formula in the book says the same"
+  },
+  {
+   "scene": "back",
+   "say": "And now backwards. |Somebody gives you these thirty two bits. Which number is it? |The sign is a zero. Plus. |The exponent is one zero zero zero zero zero zero one, one hundred twenty nine. Now take one hundred twenty seven away. Two hops.",
+   "cap": ""
+  },
+  {
+   "scene": "back",
+   "say": "|Bring back the hidden one, and the point. |Behind it, write the mantissa. The zeros at the end are not important. |Two hops to the right. |One one zero, point, one. That is six point five.",
+   "cap": "Back: exponent − 127, and the 1 comes back"
+  },
+  {
+   "scene": "gap",
+   "say": "Such a big range is not for free. What is the price? |Here is a line with numbers. For the picture, we take a mantissa with only three bits. |Between one and two, there are eight steps. |Between two and four, there are again eight steps. But the way is twice as long. |And between four and eight, again only eight. So the bigger the number, the bigger the steps.",
+   "cap": ""
+  },
+  {
+   "scene": "gap",
+   "say": "If a number falls between two steps, the computer takes the nearest one. |Three point one four becomes three point one four, and a tiny bit more. With twenty three bits, about seven digits are correct. |And after sixteen million, seven hundred seventy seven thousand, two hundred sixteen, the step is two. You add one, and nothing happens. The answer is the same number.",
+   "cap": "32 bits: about 7 correct digits"
+  },
+  {
+   "scene": "sizes",
+   "say": "What do you do, if seven digits are not enough? You take more bits. |Our thirty two bits are called single precision. In a program, this is a float. |There is a half one, with sixteen bits. |Double precision has sixty four bits. Eleven for the exponent, and fifty two for the mantissa. |And quadruple has one hundred twenty eight.",
+   "cap": ""
+  },
+  {
+   "scene": "sizes",
+   "say": "|Half gives you about three correct digits. Single, seven. Double, sixteen. And quadruple, thirty four. The method is always the same. Only the house changes. For double, you add one thousand and twenty three.",
+   "cap": "Double: hops + 1023"
+  },
+  {
+   "scene": "special",
+   "say": "Two exponents are special. All zeros, and all ones. |All bits zero, this is simply the number zero. |The exponent full of ones, and the mantissa zero, this is infinity. You get it, when you divide one by zero. |The exponent full of ones, and something in the mantissa. This means, not a number. For example, zero divided by zero. If a program shows you N A N, now you know, where it comes from. |And the exponent zero, with something in the mantissa, is for extremely small numbers. There, the hidden one is not added.",
+   "cap": "Exponent all 0 or all 1: special meaning"
+  },
+  {
+   "scene": "gps",
+   "say": "One student builds a small car, that drives with GPS. In the middle of India, |the longitude is about seventy eight degrees. The student saves it in a float. And the car goes crazy. |On the map, it stands still, and then it jumps to the side. Still, and jump. Almost one metre.",
+   "cap": ""
+  },
+  {
+   "scene": "gps",
+   "say": "Why? Two digits are used for the seventy eight. |So only five are left behind the point. One step is then about eighty centimetres on the ground. On an Arduino Uno, even double does not help, because there it is the same thirty two bits. |The easy solution, use a whole number. Multiply by ten million. Now one step is about one centimetre. Many GPS modules send it exactly like this.",
+   "cap": "Float: 80 cm steps. Whole number: 1 cm steps"
+  },
+  {
+   "scene": "world",
+   "say": "In many games, every place is also a float. Metres from the start. |Near the start, everything is smooth. |After eight kilometres, one step is one millimetre. You cannot see it. |But after one thousand kilometres, one step is six centimetres. The hand, the foot, the head, each one jumps to its nearest step. The whole figure begins to shake.",
+   "cap": ""
+  },
+  {
+   "scene": "world",
+   "say": "How do the engineers repair it? They turn the idea around. |The player stays near zero, and the whole world moves around the player. You press forward, and in truth, the ground comes to you. Many big games do it like this. And you never notice it.",
+   "cap": "The player stays at zero, the world moves"
+  },
+  {
+   "scene": "ai",
+   "say": "And the newest use. An AI, that talks with you, is made of billions of numbers. |Each one is a float with thirty two bits. That needs a lot of memory. So the engineers did something, that sounds crazy. |They cut the number in the middle, and throw away the last sixteen bits.",
+   "cap": ""
+  },
+  {
+   "scene": "ai",
+   "say": "The sign is still there. The eight bits of the exponent are still there. So the range is as big as before. Only the mantissa is short, seven bits. And an AI does not need seven correct digits. |So the same model needs only half of the memory, and the chip works faster. This number is called B float sixteen. And now you understand every bit of it.",
+   "cap": "Same range, fewer digits"
+  },
+  {
+   "scene": "d1",
+   "say": "They do not hold more. Count the balls. |On top are the whole numbers. Each ball stands one step after the other. |Below are the same balls, but we put them in a different way. Close together near zero, and far apart at the end. |It is still the same number of balls. You did not get more numbers. You only put them in better places.",
+   "cap": "Not more numbers, only other places"
+  },
+  {
+   "scene": "d2",
+   "say": "Good question. All bits are zero. But with the hidden one, |this would be one point zero, times two to the power minus one hundred twenty seven. That is very, very small. But it is not zero. |So the rule makes a promise. |If all bits are zero, everybody reads it as zero. No hidden one. That is why the exponent zero is special.",
+   "cap": "All 32 bits zero = the number zero"
+  },
+  {
+   "scene": "d3",
+   "say": "Because of the order. Here are minus one, zero, and plus one, in two's complement. |Read them as normal numbers. Two hundred fifty five, zero, one. Minus one looks like the biggest. That is bad. |Now with plus one hundred twenty seven. |One hundred twenty six, one hundred twenty seven, one hundred twenty eight. The right order. So a processor can compare two floats very fast, almost like whole numbers.",
+   "cap": "+ 127 keeps the right order"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Write six point seven five in thirty two bits. |Number two. Sign zero. Exponent one zero zero zero zero zero one zero. Mantissa zero one, and then only zeros. Which number is it? And |number three. This truck has four thousand and ninety six kilograms. That is exactly two to the power twelve. Which number stands in the exponent field? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "And with this, the first chapter is finished. You can now write every number in bits. Whole numbers, minus numbers, and numbers with a point. But what about a letter, a key on your keyboard, or the angle of a robot arm? For this, we need codes. That is the next chapter. This is Get Your Roots. See you there.",
+   "cap": "Next: Binary Codes"
+  }
+ ],
+ "letterA": true
+}
