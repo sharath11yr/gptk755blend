@@ -64,13 +64,13 @@ export const Box: React.FC<{ pos?: V3; size: V3; color?: string; r?: number; rou
       <meshStandardMaterial color={color} emissive={color} emissiveIntensity={glow} roughness={rough} metalness={metal} transparent={o < 1} opacity={o} /></mesh>;
 
 // a cube carrying a digit. on = lit
-export const Tile: React.FC<{ t: string; pos: V3; w?: number; color?: string; on?: number; s?: number; rot?: V3 }> = ({ t, pos, w = 1.1, color = BIN, on = 1, s = 1, rot }) => {
+export const Tile: React.FC<{ t: string; pos: V3; w?: number; color?: string; on?: number; s?: number; rot?: V3; tc?: string }> = ({ t, pos, w = 1.1, color = BIN, on = 1, s = 1, rot, tc }) => {
   if (s <= 0.001) return null; const lit = on > 0.5;
   return <group position={pos} scale={s} rotation={rot}>
     <Box size={[w, w * 1.22, w * 0.2]} color="#1a212b" r={w * 0.055} rough={0.34} metal={0.55} />
     <Box size={[w * 0.985, w * 1.205, w * 0.02]} pos={[0, 0, w * 0.105]} color="#202935" r={w * 0.05} rough={0.5} metal={0.3} />
     <Box size={[w * 0.5, w * 0.028, w * 0.03]} pos={[0, -w * 0.47, w * 0.118]} color={lit ? color : "#3a4553"} glow={lit ? 0.9 : 0} r={0.01} />
-    <D3 t={t} pos={[0, w * 0.045, w * 0.135]} size={w * 0.5} depth={w * 0.03} color={lit ? "#f5f8fc" : "#6c7a8c"} glow={lit ? 0.4 : 0.08} />
+    <D3 t={t} pos={[0, w * 0.045, w * 0.135]} size={w * 0.5} depth={w * 0.03} color={lit ? tc || "#f5f8fc" : "#6c7a8c"} glow={lit ? 0.4 : 0.08} />
   </group>;
 };
 export const Row: React.FC<{ s: string; y?: number; z?: number; x?: number; w?: number; gap?: number; color?: string; pops?: (i: number) => number; dim0?: boolean; dx?: (i: number) => number }> =

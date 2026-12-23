@@ -7,11 +7,11 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 1. Number Systems (written)
 2. Binary to Decimal (written)
 3. Decimal to Binary (written)
-4. Binary and Octal
-5. Octal and Decimal
-6. Binary and Hexadecimal
-7. Hexadecimal and Decimal
-8. Octal and Hexadecimal
+4. Binary and Octal (written)
+5. Octal and Decimal (written)
+6. Binary and Hexadecimal (written)
+7. Hexadecimal and Decimal (written)
+8. Octal and Hexadecimal (written)
 9. Analog vs Digital: Types of Signals and Systems
 10. Logic Levels and Pulse Waveforms
 11. Digital System Components and Operations
