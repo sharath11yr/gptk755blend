@@ -63,5 +63,5 @@ L.doubts(
 L.scene("home", "Your turn", dict(type="micro", acc="dec", steps=["0.1", "0.2", "0.3", "0.4"]),
   ("Your turn. Here is a microwave oven. What is its |input? What is its |output? What is written in the |ROM? And what is in the |RAM? And one more. Which of the nine operations tells it, that the time is over? Write your answers in the comments.", "Find the parts in a microwave oven"))
 L.scene("end", "", dict(type="end"), ("In the next lesson, we ask a harder question. Is digital always better than analog? Where does it win, and where does it lose? This is Get Your Roots. See you there.", "Next: Advantages and Limits"))
-L.opening(early=["inout", "bus", "power", "shop", "mux", "washer", "home"])
+L.opening(early=["inout", "mem", "bus", "power", "parts", "shop", "codes", "mux", "home"])
 L.save()

@@ -42,7 +42,7 @@ const digitGeo = (t: string, size: number, depth: number) => {
   return g;
 };
 export const D3: React.FC<{ t: string; pos?: V3; size?: number; color?: string; glow?: number; s?: number; depth?: number; rot?: V3 }> = ({ t, pos = [0, 0, 0], size = 1, color = WHITE, glow = 0.35, s = 1, depth, rot }) =>
-  s <= 0.001 ? null : <mesh geometry={digitGeo(t, size, depth ?? size * 0.12)} position={pos} rotation={rot} scale={s} castShadow>
+  s <= 0.001 || !t.trim() ? null : <mesh geometry={digitGeo(t, size, depth ?? size * 0.12)} position={pos} rotation={rot} scale={s} castShadow>
     <meshStandardMaterial color={color} emissive={color} emissiveIntensity={glow} roughness={0.38} metalness={0.2} /></mesh>;
 
 const texs = new Map<string, { t: THREE.Texture; r: number }>();
