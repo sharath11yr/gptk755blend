@@ -23,13 +23,13 @@ jobs:
           python3 course_sync.py "episodes/course/$EP.json" props.json
           curl -fsSL --retry 5 -o /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-headless-shell-linux64.zip
           unzip -q /tmp/c.zip -d /tmp/chrome; B=/tmp/chrome/chrome-headless-shell-linux64/chrome-headless-shell; "$B" --version; nproc
-          npx remotion bundle src/index.ts --out-dir=build --log=error; npx remotion browser ensure
-          o="--props=props.json --muted --crf=17 --timeout=180000 --log=error"; k=0
+          npx remotion bundle src/index.ts --out-dir=build --log=error; npx remotion browser ensure > /dev/null
+          dpkg -l | awk '/libgl1-mesa-dri|libegl-mesa0/{print $2,$3}'; o="--props=props.json --muted --crf=17 --timeout=180000 --log=error"; k=0
           for r in $FR; do k=$((k+1))
+            s=$(date +%s); python3 course_render.py build Course3D props.json $r new$k.mp4 "$B"; e=$(date +%s); echo "frames $r new: $((e-s)) s" | tee -a $GITHUB_STEP_SUMMARY
             s=$(date +%s); npx remotion render build Course3D old$k.mp4 $o --frames=$r --concurrency=4 --gl=swangle; e=$(date +%s); echo "frames $r old: $((e-s)) s" | tee -a $GITHUB_STEP_SUMMARY
-            s=$(date +%s); LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1 python3 course_render.py build Course3D props.json $r new$k.mp4 "$B"; e=$(date +%s); echo "frames $r new: $((e-s)) s" | tee -a $GITHUB_STEP_SUMMARY
-            ffmpeg -hide_banner -i old$k.mp4 -i new$k.mp4 -lavfi "ssim;[0:v][1:v]psnr" -f null - 2>&1 | grep -i "ssim\|psnr" | tee -a $GITHUB_STEP_SUMMARY
-            ffmpeg -y -loglevel error -i old$k.mp4 -i new$k.mp4 -filter_complex "[0:v]select='eq(n,40)'[a];[1:v]select='eq(n,40)'[b];[a][b]hstack" -frames:v 1 cmp$k.png
+            ffmpeg -hide_banner -i old$k.mp4 -i new$k.mp4 -lavfi "[0:v][1:v]ssim" -f null - 2>&1 | grep -i "ssim" | tee -a $GITHUB_STEP_SUMMARY
+            for n in 5 40 75; do ffmpeg -y -loglevel error -i old$k.mp4 -i new$k.mp4 -filter_complex "[0:v]select='eq(n,$n)'[a];[1:v]select='eq(n,$n)'[b];[a][b]hstack" -frames:v 1 cmp${k}_$n.png; done
           done
       - uses: actions/upload-artifact@v4
         with: {name: bench, path: "studio/explainer/cmp*.png", retention-days: 3}

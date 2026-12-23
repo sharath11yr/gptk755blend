@@ -4,6 +4,7 @@ Mesa (--gl=angle-egl) draws the 3D many times faster on these machines than the 
 import os, pathlib, subprocess, sys, time
 bundle, comp, props, fr, out, browser = sys.argv[1:]; a, b = map(int, fr.split("-")); n = b - a + 1; K = min(4, n)
 env = {**os.environ, "LIBGL_ALWAYS_SOFTWARE": "1", "LP_NUM_THREADS": "1"}; stem = out.removesuffix(".mp4")
+FF = "node_modules/@remotion/compositor-linux-x64-gnu"; FE = {**os.environ, "LD_LIBRARY_PATH": FF}   # the ffmpeg that comes with Remotion, nothing to install
 
 
 def start(j):
@@ -22,6 +23,6 @@ while P:
         if t == 3: [q.kill() for q, _ in P.values()]; sys.exit(1)
         P[j] = (start(j), t + 1)   # only the broken slice is drawn again
 pathlib.Path(f"{stem}.txt").write_text("".join(f"file '{pathlib.Path(f'{stem}.s{j}.mp4').resolve()}'\n" for j in range(K)))
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{stem}.txt", "-c", "copy", out], check=True)
-got = int(subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", out], capture_output=True, text=True).stdout.strip().strip(","))
+subprocess.run([FF + "/ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{stem}.txt", "-c", "copy", out], check=True, env=FE)
+got = int(subprocess.run([FF + "/ffprobe", "-v", "error", "-count_packets", "-select_streams", "v", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", out], capture_output=True, text=True, env=FE).stdout.strip().strip(","))
 assert got == n, f"{got} frames, {n} wanted"; print("drawn", n, "frames")
