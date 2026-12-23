@@ -34,6 +34,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 24 Excess-3 | computer of the election night 1952 (hook), Stibitz and the calculation over a telephone line in 1940, engine temperature of a car = byte − 40, cut cable that must not look like a zero |
 | 25 Gray code | robot arm that seems to jump from 7 to 15 (hook), weather vane with a wheel of six rings, 3D scanner with stripes of light, 16 points of a Wi-Fi signal, tower of Hanoi solved by the bit that changes |
 | 26 ASCII code | Shift key = one lamp (hook), old writing machine with a bell, paper tape and the Delete code, photo10 before photo2, one smiley makes 160 signs to 70, hidden message in the parachute on Mars |
+| 27 EBCDIC code | file of a bank computer with strange signs (hook), punched card, program that prints 41 letters, name with two dots before a court, 80 columns of a card = 80 letters on a screen, digits F1 F2 F5 F0 of a card payment |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

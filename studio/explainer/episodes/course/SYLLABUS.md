@@ -36,7 +36,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 24. Excess-3 Code (written)
 25. Gray Code (written)
 26. ASCII Code (written)
-27. EBCDIC Code
+27. EBCDIC Code (written)
 28. Code Conversion by Hand
 29. Parity and Error Detection
 30. Hamming Code: Error Correction
