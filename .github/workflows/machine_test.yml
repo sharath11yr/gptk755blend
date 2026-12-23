@@ -1,22 +1,15 @@
 name: Machine test
-# What is already installed on a GitHub machine, and how fast are the package servers today?
+# Why does the installation of packages hang on some GitHub machines?
 on: {workflow_dispatch: {}}
 permissions: {contents: read}
 jobs:
   look:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, ubuntu-24.04], what: ["libegl1 libgles2 libgl1-mesa-dri", "ffmpeg"]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
     steps:
       - run: |
-          cat /etc/os-release | head -2; which ffmpeg ffprobe espeak-ng google-chrome || true
-          dpkg -l | awk '/libegl|mesa|libgles|libglvnd|libgl1|libglx|espeak/{print $2,$3}'; ldconfig -p | grep -i "libEGL\|libGLES\|gallium" || true; ls /usr/lib/x86_64-linux-gnu/dri 2>/dev/null | head -4; ls /usr/share/glvnd/egl_vendor.d 2>/dev/null || true
-          cat /etc/apt/sources.list.d/ubuntu.sources /etc/apt/apt-mirrors.txt 2>/dev/null | head -20
-          t() { s=$(date +%s.%N); timeout 40 curl -sSL -o /tmp/x -w "%{http_code} %{size_download} bytes %{speed_download} B/s %{time_total} s  $1\n" "$1" || echo "too slow: $1"; }
-          t http://azure.archive.ubuntu.com/ubuntu/dists/noble/main/binary-amd64/Packages.gz
-          t http://archive.ubuntu.com/ubuntu/dists/noble/main/binary-amd64/Packages.gz
-          t https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n7.1-latest-linux64-gpl-7.1.tar.xz
-          t https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-headless-shell-linux64.zip
-      - run: ( time sudo timeout 60 apt-get update ) 2>&1 | tail -12; ps aux | grep -i "apt\|dpkg\|unattended" | grep -v grep | head
-        if: always()
-      - run: ( time sudo timeout 100 apt-get install -y --no-install-recommends --print-uris libegl1 libgl1-mesa-dri libgles2 ) 2>&1 | tail -30
-        if: always()
+          head -1 /etc/os-release; sudo apt-get update -qq; export DEBIAN_FRONTEND=noninteractive
+          (sudo -E timeout 150 apt-get install -y --no-install-recommends ${{ matrix.what }} 2>&1 | while IFS= read -r l; do echo "$(date +%T) $l"; done) > /tmp/log 2>&1 &
+          p=$!; for i in $(seq 1 16); do sleep 5; kill -0 $p 2>/dev/null || break; done
+          echo "after $((i*5)) s"; tail -n 14 /tmp/log | cut -c1-160; kill -0 $p 2>/dev/null && { echo STILL RUNNING; ps -ef --forest | grep -v "ps -ef\|\[" | tail -22 | cut -c1-200; } || echo finished
