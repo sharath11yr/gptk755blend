@@ -5,6 +5,7 @@ import os, pathlib, subprocess, sys, time
 bundle, comp, props, fr, out, browser = sys.argv[1:]; a, b = map(int, fr.split("-")); n = b - a + 1; K = min(4, n)
 env = {**os.environ, "LIBGL_ALWAYS_SOFTWARE": "1", "LP_NUM_THREADS": "1"}; stem = out.removesuffix(".mp4")
 FF = "node_modules/@remotion/compositor-linux-x64-gnu"; FE = {**os.environ, "LD_LIBRARY_PATH": FF}   # the ffmpeg that comes with Remotion, nothing to install
+for x in ("ffmpeg", "ffprobe"): os.chmod(f"{FF}/{x}", 0o755)
 
 
 def start(j):
