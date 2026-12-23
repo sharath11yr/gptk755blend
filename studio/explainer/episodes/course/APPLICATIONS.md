@@ -21,6 +21,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 11 Components, operations | lift (hook and all parts), one shop bill with a bar code, bank card with a computer under the gold square, washing machine after a power cut, microwave oven (practice) |
 | 12 Advantages, limits | repair of Voyager 1 from Earth, copies of a video tape, wheels that turn backwards in a film, stripes in the sky of a photo, iron with a two-metal strip, X-ray picture and lamp (practice) |
 | 13 Binary addition, subtraction | last level of an old arcade game (255 + 1 = 0), three sounds in one speaker, camera that finds a person by subtracting two pictures, step counter with 8 bits (practice) |
+| 14 Multiplication, division | processor of 1994 that could not divide (five missing answers), how ancient Egypt multiplied, night mode of a phone camera (8 photos), which day is it in 100 days (practice) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

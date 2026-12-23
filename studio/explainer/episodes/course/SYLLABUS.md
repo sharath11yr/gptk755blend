@@ -20,7 +20,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 ## Arithmetic
 
 13. Binary Addition and Subtraction (written)
-14. Binary Multiplication and Division
+14. Binary Multiplication and Division (written)
 15. Octal Arithmetic
 16. Hexadecimal Arithmetic
 17. 1's and 2's Complement
