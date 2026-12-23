@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: |
-          for t in 1 2 3 4; do sudo timeout -k 5 150 sh -c 'apt-get update -qq && apt-get install -y -qq libegl1 libgl1-mesa-dri libgles2 ffmpeg > /dev/null' && break; [ $t = 4 ] && exit 1; sleep 5; done
+          bash ../../.github/apt.sh libegl1 libgl1-mesa-dri libgles2 ffmpeg
           npm ci || npm install
           gh release download "course-$EP" -p voice.tgz && tar xzf voice.tgz
           python3 course_sync.py "episodes/course/$EP.json" props.json
