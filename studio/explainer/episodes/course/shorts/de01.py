@@ -1,0 +1,67 @@
+from tallkit import Shorts
+S = Shorts(__file__, "de01_number_systems"); T = ("number systems", "binary")
+S.add("why01", "Why does a computer use only", "0 and 1?", "2 levels are safe", "3.1", "Why Computers Use Only 0 and 1 #shorts", "Ten levels break with a little noise. Two levels do not.",
+ [dict(k="levels", n=10, v=5, hit=6, hitAt="1.4", at="0.1", noise="1.3", amp=0.62, off="2.1", y=0.75, w=6.2, h=5.2, x=0.3), dict(k="levels", n=2, v=1, names=["0", "1"], at="2.1", noise="2.2", amp=0.62, y=0.75, w=6.2, h=5.2, x=0.3),
+  dict(k="txt", y=-2.55, h=0.75, v=[["ten levels, one for each digit", "0.1", "soft"], ["the digit 5", "1.2", "bin"], ["noise: 5 became 6", "1.4", "red"], ["only two levels", "2.1", "soft"], ["same noise, still a 1", "2.3", "bin"]])],
+ "We have ten digits. So why does a computer use |only zero and one?",
+ "Inside a chip, a number is a voltage. Let us try |ten levels, one for each digit. This is |a five. Now a motor starts nearby, and |noise comes into the wire. The signal touches the next level. |The five became a six. Imagine that in your bank balance.",
+ "Now let us use |only two levels. High means one, low means zero. |The same noise comes again. And |nothing happens. It is still a one.",
+ "So a computer does not use zero and one because it is clever. It uses them |because they are safe.", tags=T, acc="dec")
+S.add("ten", "How many balls is this?", "10 = ?", "10, 2, 8 or 16", "4.1", "10 Is Not Always Ten #shorts", "One zero means one full round and nothing extra. How big is the round? That depends on the number system.",
+ [dict(k="num", y=1.0, size=2.6, v=[["10", "0.1"]], off="1.1"),
+  *[x for (cx, cy, n, name, c, cue, cols) in [(-2.05, 3.05, 10, "decimal", "dec", "1.1", 5), (2.05, 3.05, 2, "binary", "bin", "2.1", 5), (-2.05, 0.2, 8, "octal", "oct", "2.2", 4), (2.05, 0.2, 16, "hex", "hex", "2.3", 4)] for x in (
+     dict(k="txt", x=cx, y=cy, h=0.8, v=[[f"10 in {name}", cue, c]]), dict(k="balls", x=cx, y=cy - 0.85, cols=cols, r=0.255, c=c, v=[[n, cue]]))],
+  dict(k="txt", y=-3.25, h=0.68, v=[["10  =  one full round, nothing extra", "3.1", "dec"]])],
+ "How many balls is |this? One, zero. Most people say ten. But that is not always true.",
+ "In decimal, yes. |Ten balls, because decimal has ten digits.",
+ "But in binary, the same one zero is |only two balls. In octal, it is |eight. And in hex, it is |sixteen.",
+ "Why? Because one zero always says the same thing. |One full round, and nothing extra. Only the size of the round changes.",
+ "So it can be |ten, two, eight, or sixteen. That is why engineers write a small number next to it. It tells you the system.", tags=("10 in binary", *T), acc="dec")
+S.add("colour", "Can you read this colour code?", "#FF8000 = ?", "#FF8000 = orange", "3.1", "Read Any Colour Code Yourself #shorts", "Three lights, two symbols for each one. That is every colour on your screen.",
+ [dict(k="tiles", t=["FF", "80", "00"], y=2.6, at="0.1", w=1.75, colors=["red", "bin", "oct"]), dict(k="txt", y=3.75, h=0.55, v=[["", "0.1"]]),
+  dict(k="lamp", x=-2.3, y=0.05, r=0.85, c="#ff2a2a", v=1, at="0.2", on="1.1"), dict(k="lamp", x=0, y=0.05, r=0.85, c="#22d95a", v=0.45, at="0.3", on="1.2"), dict(k="lamp", x=2.3, y=0.05, r=0.85, c="#2f7bff", v=0, at="0.4", on="1.3"),
+  dict(k="txt", x=-2.3, y=-1.35, h=0.8, v=[["red", "0.2", "red"], ["255", "1.1", "red"]]), dict(k="txt", x=0, y=-1.35, h=0.8, v=[["green", "0.3", "bin"], ["128", "1.2", "bin"]]), dict(k="txt", x=2.3, y=-1.35, h=0.8, v=[["blue", "0.4", "oct"], ["0", "1.3", "oct"]]),
+  dict(k="txt", y=-2.35, h=0.62, v=[["FF = full      80 = half      00 = off", "1.3", "soft"], ["", "2.1"]]), dict(k="plate", y=-2.7, w=5.6, h=1.3, at="2.1", c="#ff8000"), dict(k="txt", y=-2.7, h=0.9, v=[["orange", "2.1", "#1a1006"]])],
+ "Can you read |this colour code? Every dot on your screen has three small lights. |Red, |green, and |blue. And each light gets two symbols.",
+ "The first two are for red. |F F is two hundred and fifty five. Full. The next two are for green. |Eight zero is one hundred and twenty eight. About half. And the last two are for blue. |Zero zero. Off.",
+ "Full red, half green, and no blue. Your eye sees |orange.",
+ "So |this code is orange. It is only three numbers, written in hex.", tags=("hex colour code", "hexadecimal"), acc="hex")
+S.add("octal129", "An exam trick", "Is 129 an octal number?", "129 is not octal", "3.1", "Can 129 Be an Octal Number? #shorts", "The biggest digit of a number system is always one less than its base.",
+ [dict(k="tiles", t="129", y=2.5, at="0.1", w=1.35, c="oct", colors=[None, None, "red"], off="1.1"), dict(k="txt", y=2.95, h=0.65, v=[["all the digits of octal", "1.1", "oct"]]),
+  dict(k="tiles", t="0123", y=1.85, at="1.1", w=1.15, c="oct"), dict(k="tiles", t="4567", y=0.35, at="1.1", w=1.15, c="oct"), dict(k="tiles", t="89", y=-1.15, at="1.2", w=1.15, c="red", colors=["red", "red"]), dict(k="mark", x=2.4, y=-1.15, at="1.2", big=1.3),
+  dict(k="txt", y=-2.55, h=0.68, v=[["1 yes,  2 yes,  9 does not exist", "2.1", "red"], ["biggest digit  =  base − 1", "3.2", "dec"]]), dict(k="txt", y=0.6, h=0.68, v=[["1,  2,  9 ?", "0.2", "soft"]], off="1.1")],
+ "Can |this number be octal? One, two, nine. |Look at every digit before you answer.",
+ "Octal has only eight digits. |Zero, one, two, three, four, five, six, seven. There is |no eight, and no nine.",
+ "Now check our number. One is there. Two is there. But |nine does not exist in octal.",
+ "So |this can never be an octal number. And here is the rule for every system. |The biggest digit is always one less than the base. Binary, one. Octal, seven. Decimal, nine.", tags=("octal number system", *T), acc="oct")
+S.add("same", "Which one is bigger?", "1111 or F?", "1111 = F = 15", "3.1", "Which Is Bigger: 1111 or F? #shorts", "Same quantity, different writing. Put them on a balance and see.",
+ [dict(k="set", y=0.9, s=0.62, at="0.1", set=dict(type="balance", left=dict(t="1111", sys="binary", color="bin"), right=dict(t="F", sys="hex", color="hex"), leftAt="0.1", rightAt="0.2", level="2.4")),
+  dict(k="txt", y=-1.75, h=0.75, v=[["8 + 4 + 2 + 1 = 15", "1.1", "bin"]]), dict(k="txt", y=-2.75, h=0.75, v=[["9,  A = 10,  B = 11 ...  F = 15", "2.1", "hex"]])],
+ "On this side, |one one one one in binary. And on this side, |the letter F in hex. Which one is bigger?",
+ "Let us count. Four bits. |Eight, plus four, plus two, plus one. That is fifteen.",
+ "And F? Hex needs sixteen symbols, but we have only ten digits. So after nine it borrows letters. |A is ten. B is eleven. C, twelve. |D, thirteen. |E, fourteen. And F |is fifteen.",
+ "|They are exactly equal. Fifteen and fifteen. The quantity is the same, only the writing changed. Hex is just shorter.", tags=("binary to hex", *T), acc="hex")
+S.add("nodigit", "0 1 2 3 4 5 6 7 8 9", "Where is the digit for 10?", "10 = one full round", "3.1", "Why Is There No Digit for Ten? #shorts", "After nine, the wheel starts again and pushes the next wheel by one.",
+ [dict(k="meter", y=1.4, s=0.98, at="0.1", symbols="0123456789", n=2, c="dec", v=[[7, "1.1"], [8, "1.2"], [9, "1.3"], [10, "2.1"]], len=14, off="3.2"), dict(k="meter", y=1.4, s=0.98, at="3.2", symbols="01", n=2, c="bin", v=[[1, "3.3"], [2, "3.4"]], len=14),
+  dict(k="txt", y=-1.6, h=0.72, v=[["one symbol for each number", "0.1", "soft"], ["no symbol left", "1.4", "red"], ["back to 0, and push the next wheel", "2.1", "dec"], ["1 round, 0 extra", "2.2", "dec"], ["binary: only two symbols", "3.2", "bin"], ["10 in binary is 2", "3.4", "bin"]])],
+ "We have |one symbol for every number up to nine. So why is there no symbol for ten?",
+ "Watch this wheel. It has ten symbols. |Seven. |Eight. |Nine. And now |every symbol is used. Nothing is left.",
+ "So the wheel goes |back to zero, and it pushes the next wheel by one. One, zero. |One full round, and zero extra.",
+ "So |that is what ten really is. And every number system works like this. |Binary has only two symbols. Zero. |One. And already the next wheel moves. |One zero, which is two.", tags=T, acc="dec")
+S.add("byte2hex", "Eight bits, two symbols", "11010110 = ?", "11010110 = D6", "3.1", "8 Bits Become 2 Symbols #shorts", "Cut the byte into two groups of four. Each group is one hex symbol.",
+ [dict(k="tiles", t="11010110", y=2.4, at="0.1", group=4, groupAt="0.2", w=0.83), dict(k="txt", x=-2.15, y=1.0, h=0.7, v=[["8 + 4 + 1 = 13", "1.1", "soft"]]), dict(k="txt", x=2.15, y=1.0, h=0.7, v=[["4 + 2 = 6", "2.1", "soft"]]),
+  dict(k="num", x=-2.15, y=-0.45, size=1.7, v=[["13", "1.1"], ["D", "1.4", "hex"]]), dict(k="num", x=2.15, y=-0.45, size=1.7, v=[["6", "2.2", "hex"]]), dict(k="txt", y=-2.0, h=0.66, v=[["10=A   11=B   12=C   13=D", "1.2", "hex"], ["", "3.1"]]), dict(k="num", y=-2.5, size=1.5, v=[["D6", "3.1", "bin"]])],
+ "Eight bits. |This is hard to read, and easy to copy wrong. Engineers write it with only two symbols. First, |cut it in the middle. Four, and four.",
+ "The left group. |Eight, plus four, plus one. Thirteen. But thirteen is two digits, and we want one symbol. So hex uses letters. |A is ten, B is eleven, C is twelve. |And thirteen |is D.",
+ "The right group. |Four, plus two. |Six. This one stays a six.",
+ "So our byte is just |D six. That is hex. Same bits, only shorter for your eyes.", tags=("binary to hex", "hexadecimal"), acc="hex")
+S.add("sensor", "25 degrees, inside the chip", "25 °C = 0x136 ?", "25 °C = 310 = 0x136", "4.1", "What a Chip Really Sees at 25 Degrees #shorts", "From a warm room to a number in the debugger, in four steps.",
+ [dict(k="lcd", y=1.5, s=0.95, at="0.1", off="2.1", line=["Temp: 25 C", "Sensor OK"]), dict(k="num", y=-1.0, size=1.3, v=[["25 °C", "0.1", "dec"], ["0.25 V", "1.2", "#ff8f6b"]], off="2.1"), dict(k="txt", y=-2.2, h=0.62, v=[["10 millivolts for every degree", "1.1", "soft"]], off="2.1"),
+  dict(k="num", y=2.95, size=1.0, v=[["0.25 V", "2.1", "#ff8f6b"]]), dict(k="strip", y=1.6, u=2.28, h=0.9, parts=[[0.25, "2.1", "#ff8f6b", " "], [3.05, "2.1", "#2b3a50", "3.3 V"]]), dict(k="txt", y=0.6, h=0.62, v=[["cut into 4095 steps", "2.2", "soft"]]),
+  dict(k="num", y=-0.5, size=1.2, v=[["310", "2.3"]]), dict(k="tiles", t="100110110", y=-1.75, at="3.1", w=0.72, group=4, groupAt="3.2"), dict(k="num", y=-2.8, size=0.78, v=[["0x136", "3.2", "hex"]])],
+ "This display says |twenty five degrees. But open the chip, and you will not find |a twenty five anywhere. So where is it?",
+ "The sensor gives |ten millivolts for every degree. So twenty five degrees becomes |zero point two five volts.",
+ "Now the chip has to turn this voltage into a number. It |divides the range from zero to three point three volts into |four thousand and ninety five steps. Our voltage reaches step |three hundred and ten.",
+ "The chip stores this number |in bits. And the engineer reads the same bits as |zero x, one three six.",
+ "So |twenty five degrees, three hundred and ten, and one three six in hex. One temperature, written in three ways.", tags=("esp32 adc", "temperature sensor", "lm35"), acc="dec")
+S.save()
