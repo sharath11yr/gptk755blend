@@ -36,5 +36,5 @@ L.doubts(
 L.scene("home", "Your turn", dict(type="quiz", acc="dec", cards=[["A = 1, B = 1: G? P?", "bin"], ["0111 + 0001: who passes?", "oct"], ["C5 = ?", "red"]], steps=["0.1", "0.2", "0.3"], haq=dict(a="A", b="B", S="G?", C="P?", t="one column")),
   ("Your turn. |Number one. A and B are both one. What are G and P? |Number two. Zero one one one, plus one. Which columns make a carry, and which ones pass it? |Number three. Build the next step of the stairs. How does the formula of C five begin, and how does it end? Write your answers in the comments.", "3 questions for you"))
 L.scene("end", "", dict(type="end"), ("This adder is very fast, but it needs many gates. In the next lesson, we go to the other side. One single full adder, and it can add numbers of any length. This is Get Your Roots. See you there.", "Next: the serial adder"))
-L.opening(early=["ask", "ex1"])
+L.opening(early=["ask", "stairs", "ex1"])
 L.save()
