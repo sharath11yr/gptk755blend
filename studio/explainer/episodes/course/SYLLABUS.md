@@ -182,6 +182,6 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 149. Line Coding: Unipolar, Polar, Bipolar (written)
 150. Scrambling (written)
 151. Baseband and Broadband (written)
-152. Transmission Impairment
-153. Modulation
-154. GATE and Placement Questions: Full Revision
+152. Transmission Impairment (written)
+153. Modulation (written)
+154. GATE and Placement Questions: Full Revision (written)

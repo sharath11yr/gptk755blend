@@ -17,7 +17,7 @@ const SeaCable: React.FC<P> = ({ T, s }) => {
     {o[0] > 0 && range(n).map((k) => { const u = (k + 0.5) / n; return u > o[0] ? null : <Ball key={k} pos={[mix(5.5, -5.5, u), dep(u), 0]} r={0.1} color="#c98a4b" glow={0.15} />; })}{o[0] > 0.6 && <Lbl t="3,200 km" pos={[0, -0.05, 0.2]} h={0.42} color="#c9dcef" />}
     {f >= q[1] && <Ball pos={[mix(5.5, -5.5, run), dep(run), 0.15]} r={0.2} color={DEC} glow={1.4} />}
     {o[1] > 0 && <><Lbl t="sent" pos={[5.0, 4.35, 0]} h={0.4} color={DEC} /><Ribbon fx="uni:1010011010:1" x={2.6} y={2.3} w={4.8} a={1.4} c={DEC} u={o[1]} /></>}
-    {o[2] > 0 && <><Lbl t="arrives" pos={[-5.0, 4.35, 0]} h={0.4} color={RED} /><Ribbon fx="rc:1010011010:0.28:1" x={-7.4} y={2.3} w={4.8} a={1.4} c={RED} u={o[2]} /></>}
+    {o[2] > 0 && <><Lbl t="arrives" pos={[-5.0, 4.35, 0]} h={0.4} color={RED} /><Ribbon fx="soft:1010011010:0.36:1.3" x={-7.4} y={2.3} w={4.8} a={1.4} c={RED} u={o[2]} /></>}
     {o[3] > 0 && <group position={[0, 2.9, 0]} scale={o[3]}><Box size={[3.6, 1.9, 0.25]} pos={[0, 0, -0.1]} color="#1c2733" r={0.12} /><Lbl t={`${hrs} hours`} pos={[0, 0.38, 0.1]} h={0.62} color="#ffffff" mono /><Lbl t="for 98 words" pos={[0, -0.45, 0.1]} h={0.42} color={SOFT} /></group>}<Rows T={T} s={s} /></group><Lines T={T} s={s} x={0} y={-2.1} /></>;
 };
 
@@ -47,7 +47,7 @@ const GsmBuzz: React.FC<P> = ({ T, s }) => {
     {bz && range(4).map((k) => <Lbl key={k} t=")" pos={[-4.0 + k * 0.75, 2.5, 0]} h={1.1 + k * 0.35} color={RED} o={1 - k * 0.2} />)}
     <group position={[0.4 + shake, 2.5, 0]}><Box size={[2.1, 3.2, 1.2]} pos={[0, 0, -0.3]} color="#3a2c20" r={0.12} /><Box size={[1.5, 1.5, 0.1]} pos={[0, -0.55, 0.33]} color="#14181c" r={0.7} /><Ball pos={[0, -0.55, 0.35 + shake * 2]} r={0.32} color="#59636e" /><Ball pos={[0, 0.95, 0.3]} r={0.24} color="#59636e" /></group>
     {f >= q[1] && <Lbl t="tick-tick-tick" pos={[4.6, 2.5 + shake, 0]} h={0.6} color={DEC} o={o[1]} />}
-    {on && <><Lbl t="radio" pos={[-6.7, -0.15, 0]} h={0.4} color={RED} />{range(5).map((k) => <group key={k}>{range(8).map((j) => <Box key={j} size={[0.26, j === 2 ? 0.9 : 0.12, 0.2]} pos={[-5.6 + k * 2.45 + j * 0.3, j === 2 ? 0.05 : -0.34, 0]} color={j === 2 ? RED : "#3a4d61"} r={0.03} glow={j === 2 ? 0.7 : 0} />)}</group>)}</>}{o[2] > 0 && <><Bar x={-3.78} y={0.75} w={2.4} h={0.05} c="#ffffff" /><Lbl t="4.615 ms" pos={[-3.78, 1.0, 0.1]} h={0.34} color="#ffffff" o={o[2]} /><Lbl t="1 ÷ 0.004615 s = 217 a second" pos={[2.8, 0.85, 0.3]} h={0.42} color={BIN} o={o[2]} /></>}<Rows T={T} s={s} /></group><Lines T={T} s={s} x={0} y={-2.1} /></>;
+    {on && <><Lbl t="radio" pos={[-6.7, -0.15, 0]} h={0.4} color={RED} />{range(5).map((k) => <group key={k}>{range(8).map((j) => <Box key={j} size={[0.26, j === 2 ? 0.9 : 0.12, 0.2]} pos={[-5.6 + k * 2.45 + j * 0.3, j === 2 ? 0.05 : -0.34, 0]} color={j === 2 ? RED : "#3a4d61"} r={0.03} glow={j === 2 ? 0.7 : 0} />)}</group>)}</>}{o[2] > 0 && <><Bar x={-3.78} y={0.75} w={2.4} h={0.05} c="#ffffff" /><Lbl t="4.615 ms" pos={[-3.78, 1.0, 0.1]} h={0.34} color="#ffffff" o={o[2]} /><Lbl t="1 ÷ 0.004615 s = 217 a second" pos={[4.85, 0.95, 0.3]} h={0.42} color={BIN} o={o[2]} /></>}<Rows T={T} s={s} /></group><Lines T={T} s={s} x={0} y={-2.1} /></>;
 };
 const K = cam(15.8, 1.6, 1.4);
 export const IMK: Record<string, [React.FC<P>, Cam[]]> = { seacable: [SeaCable, K], dbchain: [DbChain, K], twistpair: [TwistPair, K], gsmbuzz: [GsmBuzz, K] };

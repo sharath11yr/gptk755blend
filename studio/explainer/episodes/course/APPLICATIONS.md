@@ -159,6 +159,9 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 149 Line coding | flashes of a TV remote seen by a phone camera (hook, and command 17 read from the wave), USB mouse with a stuffed zero after six ones, network socket from 10 to 1,000 Mbit/s |
 | 150 Scrambling | black photo of a space probe mixed with a pattern (hook), E1 and T1 lines between telephone exchanges, shift registers in USB 3, PCIe and 10 Gbit network, counter of bipolar violations (doubt) |
 | 151 Baseband and broadband | telephone and internet in one old copper wire with the white box (hook), lanes of the TV cable, BASE on the network card and 10BROAD36, 80 colors in a sea fiber |
+| 152 Transmission impairment | Atlantic cable of 1858 (hook, solved), dBm number in your phone, light in a sea fiber, twisted pairs in a network cable, tick-tick-tick of a 2G phone in a loudspeaker |
+| 153 Modulation | antenna higher than Mount Everest (hook, calculated), clouds of points in your Wi-Fi, bank card that answers by eating the field, number of the caller between two rings (FSK), satellite and cable TV with the same 55 Mbit/s |
+| 154 GATE and placement revision | the letter A from your thumb to a friend's screen through twelve stations (hook), real GATE questions of 2014, 2015 and 2025, interview question of Texas Instruments, power-of-two trick, curve of forgetting |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

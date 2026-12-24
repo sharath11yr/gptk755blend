@@ -23,6 +23,9 @@ export const wv = (fx: string, t: number): number => fx.split("+").reduce((sum, 
     case "ask": return sum + n(2, 1) * (b ? s(n(1, 16)) : 0);
     case "fsk": return sum + n(3, 1) * s(b ? n(2, 24) : n(1, 8));
     case "psk": return sum + n(2, 1) * s(n(1, 16), b ? 0 : 0.5);
+    case "soft": { const w = n(1, 0.3); let y = 0; for (let j = 0; j < L; j++) { const d = (B[j] === "1" ? 1 : 0) - (j && B[j - 1] === "1" ? 1 : 0); if (d) y += d / (1 + Math.exp(-(((t - j / L) / w) * 9 - 4.5))); } return sum + n(2, 1) * y; }
+    case "mem": { const dd = B.split(",").map(Number), day = t * 30; let k = 0; dd.forEach((q, j) => { if (day >= q) k = j; }); return sum + n(1, 1) * Math.exp(-(day - dd[k]) / (1.6 * 2.7 ** k)); }
+    case "det": return sum + n(2, 1) * (b ? 1 : -1) * s(n(1, 16)) ** 2;
     case "qpsk": { const m = L / 2, j = Math.min(m - 1, Math.floor(t * m)), ph: Record<string, number> = { "11": 0.125, "01": 0.375, "00": 0.625, "10": 0.875 }; return sum + n(2, 1) * s(n(1, 16), ph[B.slice(j * 2, j * 2 + 2)] || 0); }
     case "am": return sum + (n(3, 1) * (1 + n(2, 0.6) * s(n(1, 2))) * s(n(0, 24))) / (1 + n(2, 0.6));
     case "fm": return sum + n(3, 1) * Math.sin(TAU * n(0, 24) * t - n(2, 6) * Math.cos(TAU * n(1, 2) * t));
@@ -41,7 +44,7 @@ export const Ribbon: React.FC<{ fx: string; x: number; y: number; w: number; a: 
 // up to five waves under each other. its = [{ at, n, fx, c, a?, dur? }], raw + cells = bits above, says = [{ at, r, t }]
 const WaveBox: React.FC<P> = ({ T, s }) => {
   const p = at(T), f = T.f, sh = pop(p("+0.0", 16)), I = s.its as { at: string; n: string; fx: string; c: string; a?: number; dur?: number; base?: number }[], R = I.length, b = s.raw as string | undefined, top = b ? 3.45 : 4.2, H = top + 1.35, dy = H / R, A = Math.min(1.35, dy * 0.4), X0 = -4.7, W = 12.0, g = (s.per as number) || (b ? b.length : 0), hi = (s.hi || []) as { at: string; a: number; b: number }[], h = hi.reduce((q, z, k) => (f >= cue(T, z.at) ? k : q), -1);
-  return <><group scale={sh}>{b && b.split("").map((q, k) => <Tile key={k} t={q} pos={[X0 + ((k + 0.5) * W) / b.length, 4.2, 0]} w={Math.min(0.85, (W / b.length) * 0.8)} on={q === "1" ? 0.9 : 0.15} color={q === "1" ? DEC : OFF} />)}{g > 0 && range(g + 1).map((k) => <Bar key={k} x={X0 + (k * W) / g} y={(top - 1.35) / 2 + 0.05} w={0.025} h={H} c="#34465a" glow={0} z={-0.3} />)}{h >= 0 && <Box size={[(hi[h].b - hi[h].a) * W, H, 0.05]} pos={[X0 + ((hi[h].a + hi[h].b) / 2) * W, (top - 1.35) / 2 + 0.05, -0.4]} color="#2b4f72" r={0.06} glow={0.3} />}
+  return <><group scale={sh}>{b && b.split("").map((q0, k) => [s.show && f < cue(T, s.show as string) + k * 3 ? "?" : q0, k] as [string, number]).map(([q, k]) => <Tile key={k} t={q} pos={[X0 + ((k + 0.5) * W) / b.length, 4.2, 0]} w={Math.min(0.85, (W / b.length) * 0.8)} on={q === "1" ? 0.9 : 0.15} color={q === "1" ? DEC : OFF} />)}{g > 0 && range(g + 1).map((k) => <Bar key={k} x={X0 + (k * W) / g} y={(top - 1.35) / 2 + 0.05} w={0.025} h={H} c="#34465a" glow={0} z={-0.3} />)}{h >= 0 && <Box size={[(hi[h].b - hi[h].a) * W, H, 0.05]} pos={[X0 + ((hi[h].a + hi[h].b) / 2) * W, (top - 1.35) / 2 + 0.05, -0.4]} color="#2b4f72" r={0.06} glow={0.3} />}
     {I.map((z, r) => { const y = top - (r + 0.5) * dy + (z.base || 0) * A, u = (f - cue(T, z.at)) / (z.dur || 70); return <group key={r}><Lbl t={z.n} pos={[-6.4, top - (r + 0.5) * dy, 0]} h={Math.min(0.46, 5.4 / Math.max(8, z.n.length))} color={u > 0 ? CC[z.c] : OFF} /><Bar x={X0 + W / 2} y={y} w={W} h={0.022} c="#5a6b7d" glow={0} z={-0.2} /><Ribbon fx={z.fx} x={X0} y={y} w={W} a={A * (z.a || 1)} c={CC[z.c]} u={u} n={1500} /></group>; })}<Rows T={T} s={s} /></group><Lines T={T} s={s} x={0} y={-2.1} /></>;
 };
 
