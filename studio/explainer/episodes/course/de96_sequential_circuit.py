@@ -38,5 +38,5 @@ L.doubts(
 L.scene("home", "Your turn", dict(type="quiz", acc="dec", cards=[["coins 2, 1, 1, 1: the states?", "bin"], ["7 states: how many bits?", "oct"], ["stairs light, 2 switches: memory?", "red"]], steps=["0.1", "0.2", "0.3"], haq=dict(a="IN", b="ST", S="Q", C="", t="memory?")),
   ("Your turn. |Number one. A customer throws in two, one, one, one. Write down the state after every coin. When does the drink come? |Number two. A machine has seven states, one for every day of the week. How many bits does it need? |Number three is a trap. A light on the stairs has a switch on every floor. Does it need a memory, or is it only gates? Write your answers in the comments.", "3 questions for you"))
 L.scene("end", "", dict(type="end"), ("One OR gate with a loop can remember a one. But then it can never forget it again! How do you build a memory, that you can switch on, and off? You need two gates, that hold each other, like two people who lean back to back. This is Get Your Roots. See you in the next lesson.", "Next: the one-bit memory cell"))
-L.opening(early=["bit", "sync", "count", "table"])
+L.opening(early=["bit", "block", "sync", "count", "table"])
 L.save()

@@ -34,5 +34,5 @@ L.doubts(
 L.scene("home", "Your turn", dict(type="quiz", acc="dec", cards=[["7 NOT gates in a loop: hold or blink?", "bin"], ["how many transistors for 32 bits?", "oct"], ["Q = 0: what is Q'?", "hex"]], steps=["0.1", "0.2", "0.3"], haq=dict(a="Q", b="", S="Q'", C="", t="NOT")),
   ("Your turn. |Number one. Somebody makes a loop of seven NOT gates. Does it hold a bit, or does it blink? |Number two. A small memory has thirty two bits, and each cell needs six transistors. How many transistors is that? |And number three. Q is zero. What is on the other side, and how do we call this state? Write your answers in the comments.", "3 questions for you"))
 L.scene("end", "", dict(type="end"), ("Our cell has one problem. To write into it, we have to push against the gate, with force. That is not nice. A good memory has buttons: one for set, one for reset. For that, we only have to change the NOT gates a little. That is the famous latch. This is Get Your Roots. See you in the next lesson.", "Next: latches"))
-L.opening(early=["cell", "rule", "ring2", "zero"])
+L.opening(early=["cell", "chip", "rule", "ring2", "zero"])
 L.save()

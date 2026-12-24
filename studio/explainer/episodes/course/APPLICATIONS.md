@@ -107,6 +107,11 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 97 One-Bit Memory Cell | two playing cards that hold each other (hook), 50 million transistors for one megabyte in a processor, bacteria that remember one bit (two genes), slap bracelet, fingerprint of a memory chip after power on (doubt), leaking water tank (doubt) |
 | 98 Latches | workshop saw that must not start by itself after a power cut (hook and example), eight D latches beside the 8085 that keep the address (ALE) |
 | 99 Clock and Triggering | bullet through an apple, photographed with one flash in 1964 (hook), RAM with the label 3200 and a clock of 1600, the 23 beats of a small 8085 program |
+| 100 Latch vs Flip-Flop | jeweller's shop with one door and with two doors (hook), the twin chips 74LS373 and 74LS374 beside an 8085, clock gating cell of a processor, Verilog line that builds a latch by mistake |
+| 101 SR Flip-Flop | fridge with two limits (hook), flip-flop inside the 555 timer with 9, 12 and 5 volts, control chip of a charger or power supply where the beat sets and the current resets |
+| 102 D Flip-Flop | game that looks at the button once per picture (hook), the preset and clear legs of a 74LS74, pipeline of an STM32 with four real codes, synchronizer for a button at the wrong moment |
+| 103 JK Flip-Flop | ball of the 1972 game Pong that turns at the edge (hook, 74107), the 1 in front of the score, the four output commands of an STM32 timer (frozen, active, inactive, toggle) |
+| 104 Race Around Condition | school bell that cuts its own current (hook), pulse latches of the Itanium 2, a program that flips an LED 20,000 times for one push |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

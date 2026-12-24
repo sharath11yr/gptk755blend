@@ -124,11 +124,11 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 97. One-Bit Memory Cell (written)
 98. Latches (written)
 99. Clock and Triggering (written)
-100. Latch vs Flip-Flop: the Big Picture (GfG "Difference between Flip-flop and Latch": same input into both, side by side, what each one does; level or edge; table; when to use which)
-101. SR Flip-Flop
-102. D Flip-Flop
-103. JK Flip-Flop
-104. Race-Around Condition
+100. Latch vs Flip-Flop: the Big Picture (GfG "Difference between Flip-flop and Latch": same input into both, side by side, what each one does; level or edge; table; when to use which) (written)
+101. SR Flip-Flop (written)
+102. D Flip-Flop (written)
+103. JK Flip-Flop (written)
+104. Race-Around Condition (written)
 105. Master-Slave JK Flip-Flop
 106. T Flip-Flop
 107. Flip-Flop Conversion: the Method
