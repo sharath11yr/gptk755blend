@@ -1,0 +1,664 @@
+{
+ "id": "de99",
+ "title": "Clock and Triggering",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "clock": "What is a clock?",
+  "freq": "Worked examples: how long is one beat?",
+  "duty": "Worked example: ON and OFF are different",
+  "ring": "Where does the beat come from?",
+  "ring2": "And with 7 slow gates?",
+  "level": "Look while it is up: level triggering",
+  "edge": "Look only at the step: edge triggering",
+  "signs": "How do you see it in a drawing?",
+  "ex1": "Worked example: level against edge",
+  "ex2": "Worked example: rising against falling",
+  "two": "How do you build an edge? Two doors!",
+  "spike": "Or with a trick you already know",
+  "ddr": "Real example 1: exactly here in your RAM",
+  "t85": "Real example 2: exactly here in the 8085",
+  "d1": "Common doubt: is a faster clock always better?",
+  "d2": "Common doubt: what if D changes exactly at the edge?",
+  "d3": "Common doubt: must ON and OFF be equally long?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "appleshot",
+   "acc": "red",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 99,
+   "text": "Clock and Triggering",
+   "size": 1.05
+  },
+  "clock": {
+   "type": "clkline",
+   "acc": "oct",
+   "st": [
+    {
+     "at": "+0.0",
+     "m": "run"
+    },
+    {
+     "at": "0.1",
+     "m": "T"
+    },
+    {
+     "at": "0.2",
+     "m": "onoff"
+    }
+   ]
+  },
+  "freq": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "clock",
+    "share it",
+    "one beat"
+   ],
+   "cds": [
+    "oct",
+    "hex",
+    "dec"
+   ],
+   "ws": [
+    3.4,
+    5.4,
+    3.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "50 Hz",
+     "1000 ms ÷ 50",
+     "20 ms"
+    ],
+    [
+     "250 kHz",
+     "1000 µs ÷ 250",
+     "4 µs"
+    ],
+    [
+     "4 MHz",
+     "1000 ns ÷ 4",
+     "250 ns"
+    ],
+    [
+     "20 ns",
+     "1000 ÷ 20",
+     "50 MHz"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "duty": {
+   "type": "clkline",
+   "acc": "bin",
+   "duty": 0.75,
+   "txt": [
+    "T = 4 ms",
+    "3 ms",
+    "1 ms"
+   ],
+   "st": [
+    {
+     "at": "+0.0",
+     "m": "run"
+    },
+    {
+     "at": "0.1",
+     "m": "onoff"
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.2",
+     "t": "1000 ÷ 4 = 250 Hz",
+     "x": -2.6,
+     "y": -0.9,
+     "h": 0.5,
+     "c": "dec"
+    },
+    {
+     "at": "0.3",
+     "t": "3 of 4 = 75 % ON",
+     "x": 3.6,
+     "y": -0.9,
+     "h": 0.5,
+     "c": "bin"
+    }
+   ]
+  },
+  "ring": {
+   "type": "ringbeat",
+   "acc": "hex",
+   "n": 5,
+   "dl": 2,
+   "D": 11,
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "ring2": {
+   "type": "ringbeat",
+   "acc": "oct",
+   "n": 7,
+   "dl": 4,
+   "D": 8,
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "level": {
+   "type": "clkline",
+   "acc": "bin",
+   "st": [
+    {
+     "at": "+0.0",
+     "m": "run"
+    },
+    {
+     "at": "0.1",
+     "m": "high"
+    },
+    {
+     "at": "0.2",
+     "m": "low"
+    }
+   ]
+  },
+  "edge": {
+   "type": "clkline",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "+0.0",
+     "m": "run"
+    },
+    {
+     "at": "0.1",
+     "m": "rise"
+    },
+    {
+     "at": "0.2",
+     "m": "fall"
+    }
+   ]
+  },
+  "signs": {
+   "type": "clksym",
+   "acc": "hex",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "ex1": {
+   "type": "seqwave",
+   "acc": "dec",
+   "grp": 4,
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "sigs": [
+    {
+     "n": "clock",
+     "v": "001100110011",
+     "c": "oct"
+    },
+    {
+     "n": "D",
+     "v": "011001111001",
+     "c": "bin"
+    },
+    {
+     "n": "Q level",
+     "v": "001000111101",
+     "c": "hex",
+     "ask": 1
+    },
+    {
+     "n": "Q edge",
+     "v": "001111111100",
+     "c": "dec",
+     "ask": 1
+    }
+   ]
+  },
+  "ex2": {
+   "type": "seqwave",
+   "acc": "red",
+   "grp": 4,
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ],
+   "marks": [
+    2,
+    6,
+    10,
+    14
+   ],
+   "sigs": [
+    {
+     "n": "clock",
+     "v": "0011001100110011",
+     "c": "oct"
+    },
+    {
+     "n": "D",
+     "v": "1001100001111001",
+     "c": "bin"
+    },
+    {
+     "n": "Q rise",
+     "v": "0000000000111100",
+     "c": "dec",
+     "ask": 1
+    },
+    {
+     "n": "Q fall",
+     "v": "0000111100001111",
+     "c": "red",
+     "ask": 1
+    }
+   ]
+  },
+  "two": {
+   "type": "twodoor",
+   "acc": "hex",
+   "q0": 0,
+   "st": [
+    {
+     "at": "+0.0",
+     "d": 0,
+     "c": 0
+    },
+    {
+     "at": "0.1",
+     "d": 1,
+     "c": 0
+    },
+    {
+     "at": "0.2",
+     "d": 1,
+     "c": 1
+    },
+    {
+     "at": "0.3",
+     "d": 0,
+     "c": 1
+    },
+    {
+     "at": "0.4",
+     "d": 0,
+     "c": 0
+    },
+    {
+     "at": "0.5",
+     "d": 0,
+     "c": 1
+    }
+   ]
+  },
+  "spike": {
+   "type": "seqwave",
+   "acc": "red",
+   "grp": 4,
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "sigs": [
+    {
+     "n": "clock",
+     "v": "000011110000",
+     "c": "oct"
+    },
+    {
+     "n": "late NOT",
+     "v": "111110000111",
+     "c": "hex"
+    },
+    {
+     "n": "AND",
+     "v": "000010000000",
+     "c": "dec",
+     "ask": 1
+    }
+   ]
+  },
+  "ddr": {
+   "type": "ddrram",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "t85": {
+   "type": "stab",
+   "acc": "hex",
+   "X": -2.6,
+   "hd": [
+    "command",
+    "code",
+    "beats"
+   ],
+   "cds": [
+    "bin",
+    "oct",
+    "dec"
+   ],
+   "ws": [
+    3.4,
+    3.0,
+    2.4
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "A = 5",
+     "3E 05",
+     "7"
+    ],
+    [
+     "B = 3",
+     "06 03",
+     "7"
+    ],
+    [
+     "A + B",
+     "80",
+     "4"
+    ],
+    [
+     "stop",
+     "76",
+     "5"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ],
+   "rows": [
+    {
+     "at": "+0.0",
+     "t": "3 MHz",
+     "x": 5.3,
+     "y": 3.6,
+     "h": 0.62,
+     "c": "oct"
+    },
+    {
+     "at": "+0.0",
+     "t": "1 beat = 333 ns",
+     "x": 5.3,
+     "y": 2.7,
+     "h": 0.4,
+     "c": "oct"
+    },
+    {
+     "at": "0.5",
+     "t": "23 beats",
+     "x": 5.3,
+     "y": 1.3,
+     "h": 0.62,
+     "c": "dec"
+    },
+    {
+     "at": "0.5",
+     "t": "23 × 333 ns",
+     "x": 5.3,
+     "y": 0.45,
+     "h": 0.4,
+     "c": "dec"
+    },
+    {
+     "at": "0.6",
+     "t": "7.7 µs",
+     "x": 5.3,
+     "y": -0.6,
+     "h": 0.75,
+     "c": "bin"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "glitchadd",
+   "A": 7,
+   "B": 1,
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "valley",
+   "st": [
+    {
+     "at": "+0.0",
+     "x": -1
+    },
+    {
+     "at": "0.1",
+     "x": 0,
+     "D": 16
+    },
+    {
+     "at": "0.2",
+     "x": 1,
+     "D": 26
+    }
+   ]
+  },
+  "d3": {
+   "acc": "oct",
+   "type": "clkline",
+   "duty": 0.2,
+   "st": [
+    {
+     "at": "+0.0",
+     "m": "run"
+    },
+    {
+     "at": "0.1",
+     "m": "high"
+    },
+    {
+     "at": "0.2",
+     "m": "rise"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "clock 2 MHz: how long is one beat?",
+     "bin"
+    ],
+    [
+     "ON 2 ms, OFF 3 ms: how many Hz?",
+     "oct"
+    ],
+    [
+     "RAM label 5600: the real clock?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "D",
+    "b": "CK",
+    "S": "Q",
+    "C": "",
+    "t": "edge"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "freq",
+  "signs",
+  "ex1",
+  "ex2",
+  "spike",
+  "t85",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A bullet flies through an apple. How do you take a photo of that? |If the camera looks all the time, the bullet is only a smear. |In nineteen sixty four, the engineer Harold Edgerton did it in another way. The room is completely dark, and the camera is already open. |Then one flash, shorter than a millionth of a second. And the bullet stands still in the air! The memories in a computer need exactly this: not a long look, but one flash.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson ninety nine. |Today you meet the heart of every computer, the clock. And you learn the difference between a level, and an edge.",
+   "cap": ""
+  },
+  {
+   "scene": "clock",
+   "say": "The clock of a computer doesn't show the time. It is only a wire, that goes up and down. One, zero, one, zero, always with the same beat, like a drum in a rowing boat. |From one step up, to the next step up, that is one period. We call it T. |It has an ON time, and an OFF time. Here both are the same, and this is called a square wave. How many periods fit into one second, that's the frequency.",
+   "cap": "Period T = ON + OFF"
+  },
+  {
+   "scene": "freq",
+   "say": "Your book says, T is one divided by f. But with so many zeros, everybody makes mistakes. Here is an easier way. One second has one thousand milliseconds, and all beats must share them. |Fifty beats in a second. A thousand milliseconds, shared by fifty. Twenty milliseconds. |Kilohertz means, a thousand times more beats, so take the next smaller unit. A thousand microseconds, shared by two hundred and fifty. Four. |Megahertz, the next smaller unit. A thousand nanoseconds, shared by four. Two hundred and fifty nanoseconds. |And it works backwards, too. One beat takes twenty nanoseconds. A thousand divided by twenty is fifty. Fifty megahertz.",
+   "cap": "Always: 1000 ÷ the number"
+  },
+  {
+   "scene": "duty",
+   "say": "A clock doesn't need equal halves. Such a line is called a train of pulses. |ON for three milliseconds, OFF for one. Together, that is a period of four milliseconds. |A thousand divided by four, two hundred and fifty hertz. |And it is ON for three of four parts, seventy five percent. This is called the duty cycle.",
+   "cap": "T = 3 ms + 1 ms"
+  },
+  {
+   "scene": "ring",
+   "say": "In lesson ninety seven, I promised you something. Five NOT gates in a loop can't hold a bit, because five is odd. The bit comes back turned over, and it runs on and on. That's a clock! |Every gate needs two nanoseconds. One round takes five times two, ten nanoseconds. |After one round the line is up, and after the second round it is down. So one period is two rounds, twenty nanoseconds. |And you know already, how to go on. A thousand divided by twenty. Fifty megahertz.",
+   "cap": "Period = 2 rounds"
+  },
+  {
+   "scene": "ring2",
+   "say": "Now seven gates, and each needs four nanoseconds. Do it in your head first. |One round, seven times four. Twenty eight. |Two rounds, fifty six nanoseconds. |A thousand divided by fifty six, about eighteen megahertz. More gates, or slower gates, make a slower beat. In a real computer, a small crystal gives the beat, because a crystal is much more exact.",
+   "cap": "1000 ÷ 56 = about 18"
+  },
+  {
+   "scene": "level",
+   "say": "Now, when should a memory look at its input? There are two ways. The first way is, to look at the level. |As long as the clock is one, the door is open, and everything runs through. That is the D latch from the last lesson. This is called positive level triggering. |Others are open, as long as the clock is zero. Negative level triggering. In both cases, the door is open for a long time, like a camera, that looks all the time.",
+   "cap": "Level = a long look"
+  },
+  {
+   "scene": "edge",
+   "say": "The second way is, to look only at the step. |At the moment, when the clock goes from zero to one, the memory takes its photo. And then it doesn't look any more, until the next step up. This is the rising edge, or positive edge. |Others take the photo, when the clock goes from one to zero. The falling edge, or negative edge. An edge is the flash of the computer.",
+   "cap": "Edge = one flash"
+  },
+  {
+   "scene": "signs",
+   "say": "In every circuit drawing, a small sign tells you, when the memory looks. |No triangle. It looks at the level, and it is open at one. |With a small circle, it is open at zero. The circle means NOT, like always. |A small triangle, like an arrow. It looks at the edge, the rising one. |And a triangle with a circle. The falling edge. Remember only two things: the triangle means edge, and the circle means the other way round.",
+   "cap": "Triangle = edge. Circle = turned over"
+  },
+  {
+   "scene": "ex1",
+   "say": "Two memories, the same clock, and the same D. One looks at the high level, one at the rising edge. |At the step up, D is one. Both get a one. But then D falls, while the clock is still up. The level one follows, down to zero. The edge one doesn't care, it already has its photo. |Next step up. D is one, and both have a one. |And here, D is zero at the step. Both go to zero. But look, D jumps up again, and the open door lets it through. The edge memory changes only three times at most, once for each beat. You can count on it.",
+   "cap": "Edge: once per beat"
+  },
+  {
+   "scene": "ex2",
+   "say": "And now two edge memories. The arrows below show you the rising edges. Go from arrow to arrow, and look only there. |At the first step up, D is zero. The upper one stays at zero. |The clock falls, and D is one. The lower one takes it. At the next step up, D is zero. |Falls again, D is zero, so the lower one goes down. Then a step up, and D is one. Now the upper one goes up. |The clock falls, D is still one, and the lower one goes up. At the last step up, D is zero. The same D, and two completely different lines!",
+   "cap": "Look only at the steps"
+  },
+  {
+   "scene": "two",
+   "say": "But a latch only knows levels. How do we get an edge? With two latches in a row, and one rule: never both doors open. The clock is zero. The first door is open, and the second one is shut. |D becomes one. Latch one follows, but the one can't go on. |Now the clock goes up. The first door shuts, the second one opens, and the one jumps to Q. |D changes? It stands before a shut door. |The clock goes down. Latch one gets the new zero, but Q still holds. |And only with the next step up, the zero comes out. So Q changes only at the rising edge. This is called master and slave, and you will meet it again.",
+   "cap": "First door shuts, second opens = edge"
+  },
+  {
+   "scene": "spike",
+   "say": "There is a second way, and you met it in lesson ninety five. Do you remember the glitch? Here it is useful! Take the clock, turn it with a NOT that is a little late, and put both into an AND. |The clock is zero, so the AND is zero. |The clock goes up, but the NOT is late, and still says one. So for a tiny moment, both are one. A short spike! |When the clock goes down, nothing happens. One spike for every rising edge. This is called pulse triggering.",
+   "cap": "A glitch, made on purpose"
+  },
+  {
+   "scene": "ddr",
+   "say": "Look at the memory stick of a laptop or a PC. The label says DDR four, thirty two hundred. |Old memory sent one piece of data for every beat, at the rising edge. |Then the engineers had an idea. Why not use the falling edge, too? Now it sends two pieces for every beat, and the clock doesn't have to be faster. |So the clock of this stick has only sixteen hundred million beats in a second. Two edges, that makes thirty two hundred million pieces of data. DDR means double data rate. Now you can read this label!",
+   "cap": "DDR = both edges"
+  },
+  {
+   "scene": "t85",
+   "say": "And here is our small program for the eighty eighty five again. On many boards, this processor runs with three megahertz. A thousand divided by three, so one beat is three hundred and thirty three nanoseconds. How long does the program need? You can find the beats of every command in the book. |Put five into A. Seven beats. |Put three into B. Seven beats again. |Add. Only four beats, because everything is already inside. |And stop, five beats. |Together, twenty three beats. |Times three hundred and thirty three nanoseconds. That's less than eight millionths of a second, for the whole program!",
+   "cap": "Time = beats × time of one beat"
+  },
+  {
+   "scene": "d1",
+   "say": "Only as long as the gates are ready. Think of the adder with seven plus one. |After the first moment, it shows six. |Then four. |Then zero. |And only then eight. If the tick comes too early, the memory takes a photo of a wrong number! So the slowest way through the gates decides, how fast the clock may be.",
+   "cap": "First the last carry, then the tick"
+  },
+  {
+   "scene": "d2",
+   "say": "Then you get a bad photo. Do you remember the ball? |It can stop on the top of the hill, not zero and not one. |And nobody knows, to which side it falls. So every memory chip has a rule. D must be calm for a short time before the edge, this is the setup time. And for a short time after it, the hold time. For a photo you also say: don't move!",
+   "cap": "Calm before and after the edge"
+  },
+  {
+   "scene": "d3",
+   "say": "Look at this clock. It is ON for a very short time only. |For a level memory, this is important. Its door is open for a shorter time. |But for an edge memory, it makes no difference. The steps up come with the same beat as before. It counts the flashes, and not how long the lamp is on.",
+   "cap": "The edge doesn't care"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. A clock has two megahertz. How long is one beat? |Number two. ON for two milliseconds, and OFF for three. What is the frequency, and what is the duty cycle? |Number three. On a new memory stick, you read fifty six hundred. What is the real clock? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now you know two kinds of memory. One looks as long as the door is open, that is the latch. And one takes a photo at the edge, that is the flip-flop. In the exam, almost everybody mixes them up. So in the next lesson, we give both the same input, and watch them side by side. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: latch or flip-flop?"
+  }
+ ]
+}

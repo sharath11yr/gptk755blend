@@ -4,5 +4,5 @@ const [name, out, props = "props.json"] = process.argv.slice(2); const ep = JSON
 const h = L.thumb, idx = ep.beats.map((b, i) => [b, i]).filter(([b]) => b.scene === h.scene).map(([, i]) => i), k = idx[h.beat === undefined ? idx.length - 1 : h.beat]; if (k === undefined) throw new Error(`no scene ${h.scene}`);
 const frame = ep.beats.slice(0, k).reduce((s, b) => s + b.frames, 0) + Math.round(ep.beats[k].frames * (h.at ?? 0.93));
 const inputProps = { ep, t: { ...h, n: L.n } }, o = { chromiumOptions: { gl: "swangle" }, timeoutInMilliseconds: 180000, browserExecutable: process.env.BROWSER };
-const serveUrl = await bundle({ entryPoint: "src/index.ts" }), composition = await selectComposition({ serveUrl, id: "CourseThumb", inputProps, ...o });
+const serveUrl = (process.env.SERVE || await bundle({ entryPoint: "src/index.ts" })), composition = await selectComposition({ serveUrl, id: "CourseThumb", inputProps, ...o });
 await renderStill({ composition, serveUrl, frame, inputProps, output: out, imageFormat: "jpeg", jpegQuality: 92, ...o }); console.log("thumbnail", out); process.exit(0);

@@ -54,28 +54,28 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 44 Diode gates | clock of a PC with plug and coin cell (hook and example), door in a water pipe, SEAC of 1950 with 10,500 diodes and the scanned photo of a baby |
 | 45 CMOS inverter | clock on two potatoes (hook), phone that gets 22.5 times hotter in a game, spark that burns a hole into the thin glass and the antistatic bag, counting 10 billion switches (doubt) |
 | 46 CMOS NAND and NOR | chip under the microscope with six traps (hook and example), rain alarm for the washing, library of 750 ready cells, long straw (doubt) |
-| 47 Threshold logic | first exam of a baby with points (hook), locker of a boss and two workers, nerve cell with -55 millivolts, Security Council as 39 points, learning machine of 1958 with 400 light sensors, exam with 35 points (doubt) |
+| 47 Threshold logic | first exam of a baby with points (hook), locker of a boss and two workers, nerve cell with -55 millivolts, Security Council as 39 points, learning machine of 1958 with 400 light sensors, exam with 35 points (doubt), adding cells of an AI chip (65,536 in a square) |
 | 48 Boolean algebra | letters of a name that follow rules, like the Google page of 2015 (hook), hall ticket with attendance and fee, two water taps and a glass, Shannon and the telephone exchange, filter of an online shop, apples and a lamp (doubt) |
 | 49 Laws of Boolean algebra | silly sign of a museum with a red balloon (hook), taps and barriers with a fixed value, house with locks, friend who takes the bus, translator of phone apps, bank search in ten million customers |
 | 50 De Morgan | sign at a swimming pool: no dogs and cats (hook), coffee without sugar or milk, choosing the background of a photo, cash machine that asks for the PIN again |
 | 51 Consensus theorem | treasure with two guards and three rules (hook), lamp that goes dark for a few nanoseconds, detective with two clues, numbers in two colours and a proof of 200 terabytes |
 | 52 Boolean functions, truth tables | pattern on a sea shell and on a railway station out of 8 lines (hook, example), three judges of a talent show, FPGA chip that got new tables on Mars |
 | 53 Simplifying | game Breakout with 44 chips instead of 100 (hook, example), heart pacemaker that runs ten years with one battery |
-| 54 Functional completeness | two billiard balls as AND and NOT gate (hook, example), robot that walks with air and seven rubber valves |
+| 54 Functional completeness | two billiard balls as AND and NOT gate (hook, example), robot that walks with air and seven rubber valves, spare NAND gates that repair a finished chip |
 | 55 Minterms and maxterms | firefly that answers only one flash code (hook), hunter firefly that knows two codes, display segment that only the 2 leaves dark, black keys of a piano |
-| 56 Sum of products | blood groups as 3 bits and the danger circuit (hook, 64 pairs), shopping bill, line following robot, leg before wicket |
-| 57 Product of sums | pizza for three friends and the million dollar question (hook, example), water tank that finds its broken sensor, papers for a bank account |
+| 56 Sum of products | blood groups as 3 bits and the danger circuit (hook, 64 pairs), shopping bill, line following robot, leg before wicket, two products that read the codes of the 8085 |
+| 57 Product of sums | pizza for three friends and the million dollar question (hook, example), water tank that finds its broken sensor, papers for a bank account, the one stop code of the 8085 |
 | 58 Canonical and standard forms | exam answer that is not in the list (hook), Pentium division table with five missing numbers, router rules with gaps (TCAM) |
 | 59 Two-level logic | the longest tennis match, won with fewer points (hook), AND-OR-invert cell with 8 transistors, nerve cell with branches and body |
 | 60 K-map: the idea | John Snow's cholera map of 1854 (hook), Mendel's purple and white peas, side stand sensor of a motorbike |
 | 61 3-variable K-map | Russia and America on a rolled world map (hook), black or white text on 8 screen colours, airbag beside a child seat |
-| 62 4-variable K-map | snake game on a donut (hook), the turn rule of the snake, a rain cloud drawn from 16 small pictures (marching squares) |
+| 62 4-variable K-map | snake game on a donut (hook), the turn rule of the snake, a rain cloud drawn from 16 small pictures (marching squares), clock chip that knows the months with 31 days |
 | 63 Don't care conditions | 105 unplanned commands of the 6502 chip (hook, example with two last bits), joker card, electronic dice with 2 gates, rounding a number |
 | 64 5-variable K-map | road under a flyover and a flat phone map (hook), phone that is quiet from 22 to 6, vowel finder for 26 letters |
-| 65 6-variable K-map | genetic code with 64 words as a map (hook, stop word finder, ring of four for one building block), 64 signs that Leibniz numbered |
-| 66 Quine-McCluskey | typewriter without a question mark (hook), fewest radio towers for six villages, method for people of Charles Ragin (school projects) |
+| 65 6-variable K-map | genetic code with 64 words as a map (hook, stop word finder, ring of four for one building block), 64 signs that Leibniz numbered, the 64 copy commands of the 8085 and why halt sits there |
+| 66 Quine-McCluskey | typewriter without a question mark (hook), fewest radio towers for six villages, method for people of Charles Ragin (school projects), program that melts lists into gates for every chip |
 | 67 Variable Entrant Map | football on Saturday depends on the rain (hook), fan of a laptop, electric car with solar panels and cheap power |
-| 68 Combinational Circuit | bicycle lock and phone PIN (hook), voter for three computers in the Saturn V, fairground organ with a hole card, who remembers: mirror, photo, doorbell, step counter |
+| 68 Combinational Circuit | bicycle lock and phone PIN (hook), voter for three computers in the Saturn V, fairground organ with a hole card, who remembers: mirror, photo, doorbell, step counter, ALU between the small memories of a processor |
 | 69 Half Adder | Model K of George Stibitz on a kitchen table 1937 (hook), living cells that add (Zurich 2012), one more like with a row of half adders |
 | 70 Full Adder | computer out of blocks inside of a block game (hook), iris recognition counts different bits (2,048), three rows become two in chips for artificial intelligence |
 | 71 Half Subtractor | tea for one rupee with an empty purse (hook), hero of a game jumps only once per press, traffic light with countdown |
@@ -100,6 +100,13 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 90 Parity Generator and Checker | seven people with hats in a row (hook, solved), black stripe of a bank card with parity in two directions, Nimatron of 1940: game with matches won by even columns |
 | 91 Code Converters: Binary and BCD | Excel 2007 showing 100,000 instead of 65,535 (hook, solved), radio clock that hears the time as BCD (Germany), pi with 5 trillion digits: 8 of 90 days only for translating |
 | 92 Binary and Gray Code Converter | sixteen group photos of four friends where only one person moves (hook, solved), Beckett's play with four actors, wind turbine that knows its direction after a power cut, height of a plane sent in steps of 100 feet |
+| 93 BCD and Excess-3 Converter | secret letter of Julius Caesar (hook, solved), official clock page that showed the year 19100, black is 16 on a TV and 0 on a computer |
+| 94 Arithmetic Logic Unit | mouse arrow cut out with AND and OR (hook, solved), battery warning below 20 percent (IF is a minus), ALU built from blocks in a computer game in 2010, first computer with windows with four ALU chips, computer that adds in four steps with one chip (doubt) |
+| 95 Hazards | trapeze artist between two swings, with a safety rope (hook), useless flips that eat the battery of a chip (5 + 11: 7 flips for 1), memory that writes into three wrong rows, dark second in the old New York subway, power cut in a hospital, counter that counts people who never came (doubt) |
+| 96 Sequential Circuit | ballpoint pen (hook), drinks machine with price 5, rowing boat with a drum, real 8085 program and its program counter, call button in a plane, gate in the metro, first loop of an OR (doubt) |
+| 97 One-Bit Memory Cell | two playing cards that hold each other (hook), 50 million transistors for one megabyte in a processor, bacteria that remember one bit (two genes), slap bracelet, fingerprint of a memory chip after power on (doubt), leaking water tank (doubt) |
+| 98 Latches | workshop saw that must not start by itself after a power cut (hook and example), eight D latches beside the 8085 that keep the address (ALE) |
+| 99 Clock and Triggering | bullet through an apple, photographed with one flash in 1964 (hook), RAM with the label 3200 and a clock of 1600, the 23 beats of a small 8085 program |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

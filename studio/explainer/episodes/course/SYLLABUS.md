@@ -114,16 +114,16 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 90. Parity Generator and Checker (written)
 91. Code Converters: Binary and BCD (written)
 92. Binary and Gray Code Converter (written)
-93. BCD and Excess-3 Converter
-94. Arithmetic Logic Unit (ALU)
-95. Hazards
+93. BCD and Excess-3 Converter (written)
+94. Arithmetic Logic Unit (ALU) (written)
+95. Hazards (written)
 
 ## Sequential circuits
 
-96. What is a Sequential Circuit?
-97. One-Bit Memory Cell
-98. Latches
-99. Clock and Triggering
+96. What is a Sequential Circuit? (written)
+97. One-Bit Memory Cell (written)
+98. Latches (written)
+99. Clock and Triggering (written)
 100. Latch vs Flip-Flop: the Big Picture (GfG "Difference between Flip-flop and Latch": same input into both, side by side, what each one does; level or edge; table; when to use which)
 101. SR Flip-Flop
 102. D Flip-Flop
