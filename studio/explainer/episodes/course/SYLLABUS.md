@@ -70,7 +70,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 52. Boolean Functions and Truth Tables (written)
 53. Simplifying with Boolean Algebra (written)
 54. Functional Completeness (written)
-55. Minterms and Maxterms
+55. Minterms and Maxterms (written)
 56. SOP Form
 57. POS Form
 58. Canonical and Standard Forms
