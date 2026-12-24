@@ -71,6 +71,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 61 3-variable K-map | Russia and America on a rolled world map (hook), black or white text on 8 screen colours, airbag beside a child seat |
 | 62 4-variable K-map | snake game on a donut (hook), the turn rule of the snake, a rain cloud drawn from 16 small pictures (marching squares) |
 | 63 Don't care conditions | 105 unplanned commands of the 6502 chip (hook, example with two last bits), joker card, electronic dice with 2 gates, rounding a number |
+| 64 5-variable K-map | road under a flyover and a flat phone map (hook), phone that is quiet from 22 to 6, vowel finder for 26 letters |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
