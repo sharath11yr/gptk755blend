@@ -105,8 +105,8 @@ import { OVF } from "./overflow";
 type S = any;
 
 // opening title of a lesson
-const Title: React.FC<P> = ({ T, s }) => { const p = at(T), k = s.at || "0.1"; return <><Lbl t="DIGITAL ELECTRONICS" pos={[0, 2.35, 0]} h={0.62} weight={600} color="#8d9bad" o={p("0", 30)} />
-    <D3 t={s.text} pos={[0, 0.75, 0]} size={s.size || 1.2} depth={0.15} color="#eef2f7" glow={0.12} /><Box size={[mix(0.01, 9.6, p(k, 26)), 0.045, 0.05]} pos={[0, -0.55, 0.1]} color={BIN} glow={0.9} r={0.01} /><Lbl t={`Lesson ${s.n}`} pos={[0, -1.25, 0.2]} h={0.62} weight={500} color="#b9c4d2" o={p(k, 30)} /></>; };
+const Title: React.FC<P> = ({ T, s }) => { const p = at(T), k = s.at || "0.1"; return <><Lbl t={s.over || "DIGITAL ELECTRONICS"} pos={[0, 2.35, 0]} h={0.62} weight={600} color="#8d9bad" o={p("0", 30)} />
+    <D3 t={s.text} pos={[0, 0.75, 0]} size={s.size || 1.2} depth={0.15} color="#eef2f7" glow={0.12} /><Box size={[mix(0.01, 9.6, p(k, 26)), 0.045, 0.05]} pos={[0, -0.55, 0.1]} color={BIN} glow={0.9} r={0.01} /><Lbl t={s.sub || `Lesson ${s.n}`} pos={[0, -1.25, 0.2]} h={0.62} weight={500} color="#b9c4d2" o={p(k, 30)} /></>; };
 
 export const LcdShow: React.FC<{ o: number; line: string[] }> = ({ o, line }) => { const { lcd, write } = useBoards(); write(line[0], line[1]); return o <= 0.01 ? null : <group position={[0, -2.0, 1.2]} rotation={[0.75, 0, 0]} scale={0.82 * o}><primitive object={lcd.root} /></group>; };
 // digits with their weights, the products, and the sum. take[i] = when digit i is added

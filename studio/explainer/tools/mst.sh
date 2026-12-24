@@ -1,0 +1,3 @@
+# mst.sh out frac "lesson:scenes" ...   stills of several lessons from one bundle, 3 browsers at a time, log out.1.log
+S=${WORK:-/tmp/getyr}; B=$(cd $(dirname $0) && pwd); mkdir -p $S/est; o=$1; f=$2; shift 2; cd $B/..; rm -rf $o; mkdir -p $o; export SERVE=$(bash $B/bun.sh); [ -z "$SERVE" ] && { echo bundle failed; exit 1; }
+export o f S; (printf '%s\n' "$@" | nohup xargs -P3 -I{} bash -c 'x={}; l=${x%%:*}; s=${x#*:}; mkdir -p $o/$l; timeout -k 5 400 node course_stills.mjs $S/est/$l.json $o/$l $s $f; for i in $o/$l/*.jpg; do mv $i $o/${l:0:4}_$(basename $i); done; rmdir $o/$l' > $o.1.log 2>&1; echo end >> $o.1.log) &
