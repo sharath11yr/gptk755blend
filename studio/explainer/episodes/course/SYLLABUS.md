@@ -66,7 +66,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 48. Boolean Algebra: the Idea (written)
 49. Laws of Boolean Algebra (written)
 50. De Morgan's Theorem (written)
-51. Consensus Theorem
+51. Consensus Theorem (written)
 52. Boolean Functions and Truth Tables
 53. Simplifying with Boolean Algebra
 54. Functional Completeness

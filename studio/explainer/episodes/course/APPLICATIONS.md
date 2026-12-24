@@ -58,6 +58,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 48 Boolean algebra | letters of a name that follow rules, like the Google page of 2015 (hook), hall ticket with attendance and fee, two water taps and a glass, Shannon and the telephone exchange, filter of an online shop, apples and a lamp (doubt) |
 | 49 Laws of Boolean algebra | silly sign of a museum with a red balloon (hook), taps and barriers with a fixed value, house with locks, friend who takes the bus, translator of phone apps, bank search in ten million customers |
 | 50 De Morgan | sign at a swimming pool: no dogs and cats (hook), coffee without sugar or milk, choosing the background of a photo, cash machine that asks for the PIN again |
+| 51 Consensus theorem | treasure with two guards and three rules (hook), lamp that goes dark for a few nanoseconds, detective with two clues, numbers in two colours and a proof of 200 terabytes |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
