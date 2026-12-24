@@ -1,0 +1,579 @@
+{
+ "id": "de105",
+ "title": "Master Slave JK Flip-Flop",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "build": "Two latches and one NOT",
+  "why": "Why does it not race any more?",
+  "ex1": "Worked example 1: hold, set, reset",
+  "ex2": "Worked example 2: draw both lines",
+  "ex3": "Worked example 3: always flip",
+  "catch": "Worked example 4: the weak point",
+  "lab": "Real example 1: two chips in your lab",
+  "cpu": "Real example 2: exactly here in the Intel 8080",
+  "d1": "Common doubt: is Q changed at the step up or at the step down?",
+  "d2": "Common doubt: what if both doors are open for a moment?",
+  "d3": "Common doubt: does anybody still use this today?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "heartvalves",
+   "acc": "red",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 105,
+   "text": "Master Slave JK Flip-Flop",
+   "size": 0.91
+  },
+  "build": {
+   "type": "msff",
+   "acc": "hex",
+   "q0": 0,
+   "st": [
+    {
+     "at": "+0.0",
+     "J": 1,
+     "K": 1,
+     "C": 0
+    },
+    {
+     "at": "0.1",
+     "J": 1,
+     "K": 1,
+     "C": 1
+    },
+    {
+     "at": "0.2",
+     "J": 1,
+     "K": 1,
+     "C": 0
+    },
+    {
+     "at": "0.3",
+     "J": 1,
+     "K": 1,
+     "C": 1
+    },
+    {
+     "at": "0.4",
+     "J": 1,
+     "K": 1,
+     "C": 0
+    }
+   ]
+  },
+  "why": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.0,
+   "hd": [
+    "clock",
+    "master",
+    "slave",
+    "Q"
+   ],
+   "cds": [
+    "oct",
+    "hex",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    2.4,
+    3.8,
+    3.8,
+    3.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "1",
+     "open: listens",
+     "shut",
+     "stands still"
+    ],
+    [
+     "0",
+     "shut: blind",
+     "open: copies",
+     "may change"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2"
+   ],
+   "rows": [
+    {
+     "at": "0.3",
+     "t": "when Q moves, nobody listens",
+     "x": 0,
+     "y": 0.2,
+     "h": 0.6,
+     "c": "dec"
+    }
+   ]
+  },
+  "ex1": {
+   "type": "msff",
+   "acc": "oct",
+   "q0": 0,
+   "st": [
+    {
+     "at": "+0.0",
+     "J": 1,
+     "K": 0,
+     "C": 0
+    },
+    {
+     "at": "0.1",
+     "J": 1,
+     "K": 0,
+     "C": 1
+    },
+    {
+     "at": "0.2",
+     "J": 1,
+     "K": 0,
+     "C": 0
+    },
+    {
+     "at": "0.3",
+     "J": 0,
+     "K": 0,
+     "C": 1
+    },
+    {
+     "at": "0.4",
+     "J": 0,
+     "K": 0,
+     "C": 0
+    },
+    {
+     "at": "0.5",
+     "J": 0,
+     "K": 1,
+     "C": 1
+    },
+    {
+     "at": "0.6",
+     "J": 0,
+     "K": 1,
+     "C": 0
+    }
+   ]
+  },
+  "ex2": {
+   "type": "seqwave",
+   "acc": "hex",
+   "grp": 8,
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "marks": [
+    6,
+    14,
+    22
+   ],
+   "sigs": [
+    {
+     "n": "clock",
+     "v": "001111000011110000111100",
+     "c": "oct"
+    },
+    {
+     "n": "J",
+     "v": "011111110000000000111111",
+     "c": "bin"
+    },
+    {
+     "n": "K",
+     "v": "000000000111111111111111",
+     "c": "red"
+    },
+    {
+     "n": "master",
+     "v": "001111111100000000111111",
+     "c": "hex",
+     "ask": 1
+    },
+    {
+     "n": "Q",
+     "v": "000000111111110000000011",
+     "c": "dec",
+     "ask": 1
+    }
+   ]
+  },
+  "ex3": {
+   "type": "seqwave",
+   "acc": "dec",
+   "grp": 8,
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "marks": [
+    6,
+    14,
+    22
+   ],
+   "sigs": [
+    {
+     "n": "clock",
+     "v": "001111000011110000111100",
+     "c": "oct"
+    },
+    {
+     "n": "J = K",
+     "v": "111111111111111111111111",
+     "c": "bin"
+    },
+    {
+     "n": "master",
+     "v": "001111111100000000111111",
+     "c": "hex",
+     "ask": 1
+    },
+    {
+     "n": "Q",
+     "v": "000000111111110000000011",
+     "c": "dec",
+     "ask": 1
+    }
+   ]
+  },
+  "catch": {
+   "type": "seqwave",
+   "acc": "red",
+   "grp": 8,
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "marks": [
+    6,
+    14,
+    22
+   ],
+   "sigs": [
+    {
+     "n": "clock",
+     "v": "001111000011110000111100",
+     "c": "oct"
+    },
+    {
+     "n": "J",
+     "v": "000100000000000000000000",
+     "c": "bin"
+    },
+    {
+     "n": "K",
+     "v": "000000000000100000000000",
+     "c": "red"
+    },
+    {
+     "n": "master",
+     "v": "000111111111000000000000",
+     "c": "hex",
+     "ask": 1
+    },
+    {
+     "n": "Q",
+     "v": "000000111111110000000000",
+     "c": "dec",
+     "ask": 1
+    }
+   ]
+  },
+  "lab": {
+   "type": "stab",
+   "acc": "oct",
+   "dy": 1.0,
+   "hd": [
+    "",
+    "7476",
+    "74LS76"
+   ],
+   "cds": [
+    "white",
+    "hex",
+    "bin"
+   ],
+   "ws": [
+    4.4,
+    4.8,
+    4.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "inside",
+     "master and slave",
+     "a real edge"
+    ],
+    [
+     "listens",
+     "while the clock is up",
+     "only at the step down"
+    ],
+    [
+     "a short 1 on J",
+     "is caught",
+     "is not seen"
+    ],
+    [
+     "legs",
+     "the same",
+     "the same"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "cpu": {
+   "type": "twophase",
+   "acc": "bin",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d1": {
+   "acc": "oct",
+   "type": "seqwave",
+   "grp": 4,
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "marks": [
+    6
+   ],
+   "sigs": [
+    {
+     "n": "clock",
+     "v": "001111000000",
+     "c": "oct"
+    },
+    {
+     "n": "J",
+     "v": "011111111111",
+     "c": "bin"
+    },
+    {
+     "n": "master",
+     "v": "001111111111",
+     "c": "hex",
+     "ask": 1
+    },
+    {
+     "n": "Q",
+     "v": "000000111111",
+     "c": "dec",
+     "ask": 1
+    }
+   ]
+  },
+  "d2": {
+   "acc": "red",
+   "type": "seqwave",
+   "grp": 4,
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "marks": [],
+   "sigs": [
+    {
+     "n": "master",
+     "v": "000011110000",
+     "c": "hex"
+    },
+    {
+     "n": "late NOT",
+     "v": "111111000011",
+     "c": "red"
+    },
+    {
+     "n": "both open",
+     "v": "000011000000",
+     "c": "dec",
+     "ask": 1
+    }
+   ]
+  },
+  "d3": {
+   "acc": "bin",
+   "type": "twodoor",
+   "q0": 0,
+   "st": [
+    {
+     "at": "+0.0",
+     "d": 1,
+     "c": 0
+    },
+    {
+     "at": "0.1",
+     "d": 1,
+     "c": 1
+    },
+    {
+     "at": "0.2",
+     "d": 0,
+     "c": 0
+    },
+    {
+     "at": "0.3",
+     "d": 0,
+     "c": 1
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "clock is 1: which door is open?",
+     "oct"
+    ],
+    [
+     "Q = 1, J K = 11, 3 beats: Q?",
+     "bin"
+    ],
+    [
+     "7476, short 1 on J: what happens?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "J",
+    "b": "K",
+    "S": "Q",
+    "C": "Q'",
+    "t": "M  S"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "why",
+  "ex2",
+  "ex3",
+  "catch",
+  "lab",
+  "cpu",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Put your hand on your heart. In there, you have a pump with two doors. |Door one opens, and the room fills with blood. Door two is shut. |Then door one shuts, door two opens, and the blood goes out. Never both at the same time! |About seventy times a minute, that makes a hundred thousand times a day. And if a door doesn't shut, the blood runs back. Does that sound familiar? Running back, that was our race around! So let's give the flip-flop a heart.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and five, |the master slave JK flip-flop. Two latches in a row, and never both doors open.",
+   "cap": ""
+  },
+  {
+   "scene": "build",
+   "say": "Here it is. The first latch is called the master, and the second one the slave. Look at the clock. The master gets it directly, the slave gets it through a NOT. So when one door is open, the other one is shut. J and K are both one: flip! |The clock goes up. The master listens, and becomes one. But Q can't move, because the slave is shut. |The clock goes down. Now the slave opens, and copies the one. Q comes back to the input, but the master is blind. No race! |Up. Now Q is one, so the master becomes zero. |Down. The slave copies the zero. One beat, one flip.",
+   "cap": "Clock up: master. Clock down: slave"
+  },
+  {
+   "scene": "why",
+   "say": "Let's say it slowly, because this is the whole lesson. |While the clock is up, the master listens. But Q stands still, so there's nothing new to hear. |While the clock is down, Q may change. But the master is blind. |When Q moves, nobody listens. When somebody listens, Q doesn't move. That's all!",
+   "cap": "Listen or move, never both"
+  },
+  {
+   "scene": "ex1",
+   "say": "Do the other commands work, too? J is one. Set! |Up. The master takes it. |Down. Q is one. |Now nobody speaks. Up, |and down. The slave copies the same one again, so Q holds. |Now K. Up, the master is zero, |down, Q is zero. The table is the same as for every JK flip-flop. Only the moment is new.",
+   "cap": "The same table, in two steps"
+  },
+  {
+   "scene": "ex2",
+   "say": "In the exam, you must draw it. Draw the master first, and then Q. The master moves while the clock is up, and Q moves, when it falls. |First beat. J is one, so the master goes up at once. Q follows, when the clock falls. |Second beat. K is one. The master goes down, and Q follows later. |Third beat. Both are one, flip. The master goes up, and Q follows. So Q is always the master, only half a beat later.",
+   "cap": "First the master, then Q at the fall"
+  },
+  {
+   "scene": "ex3",
+   "say": "And now the hard test from the last lesson. J and K are one all the time, and the clock is up for a long, long time. |One flip. |One flip. |And one flip. It doesn't matter how long the clock is up, and it doesn't matter, how fast the gates are. A nanosecond, or a whole day!",
+   "cap": "Long clock? Still only one flip"
+  },
+  {
+   "scene": "catch",
+   "say": "But it has one weak point, and good teachers ask for it. Look at J. It's one only for a moment, maybe a glitch. |The master is listening the whole time, so it catches this short one. And it can't let it go again! The clock falls, and Q is one, although J was zero at that moment. |The same happens with K. A short one, and Q is zero. |Then it's quiet. This is called ones catching. So J and K must stand still, as long as the clock is up. An edge doesn't have this problem, because it looks only once.",
+   "cap": "The master catches every short 1"
+  },
+  {
+   "scene": "lab",
+   "say": "This is not only theory. In your lab, there may be two chips in the same box, and only two letters are different. |The old seventy four seventy six has a master and a slave inside. The one with LS works with a real edge. |One listens as long as the clock is up, the other one only at the step down. |So a short one on J is caught by the first chip, and not seen by the second one. |And all sixteen legs are in the same place! If your circuit works with one of them, and not with the other one, now you know where to look.",
+   "cap": "Two letters, another inside"
+  },
+  {
+   "scene": "cpu",
+   "say": "And here is the same idea in a whole processor. The Intel eighty eighty, from nineteen seventy four, one of the first famous ones. It doesn't have one clock, it needs two! A special chip makes them, the eighty two twenty four. |Clock one opens the first group of latches. |Clock two opens the second group. They listen only to each other, so nothing can run in circles. |And look at the small gaps. For a moment, both doors are shut. That's a safety distance. In your heart, it's exactly the same: between filling and pumping, there's a short moment, when all doors are shut.",
+   "cap": "Two clocks, never both up"
+  },
+  {
+   "scene": "d1",
+   "say": "Many students get this wrong. |The input is read, while the clock is up, |but you see it outside only, when the clock falls. |So for the outside world, Q moves at the step down. But the answer was already decided before. That's why some books call it pulse triggered. It needs the whole pulse, up and down.",
+   "cap": "Reads at the top, shows at the fall"
+  },
+  {
+   "scene": "d2",
+   "say": "Then the blood runs back! It can really happen, if the NOT is slow. |The master is still shut. |The clock goes up, and the master opens. But the slave hears it a little later, so for a moment both of them are open. |Then it's fine again. In a small chip this gap is tiny, but on a long wire, it's a real danger. That's why the big processors took two clocks, with a gap between them.",
+   "cap": "A late NOT opens both doors"
+  },
+  {
+   "scene": "d3",
+   "say": "The JK with master and slave, almost never. But the idea? In every phone! You have seen this picture in lesson ninety nine. Two latches in a row, that's how a D flip-flop is built. |The first one shuts, the second one opens, and there's your edge. |With D, there's no wire coming back, and so nothing to catch. |So you carry millions of masters and slaves in your pocket. They only got a new name.",
+   "cap": "Every D flip-flop has two doors"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. The clock is one. Which door is open, the master, or the slave? |Number two. Q is one, J and K are both one, and three full beats come. What is Q at the end? |Number three. A seventy four seventy six, the clock is up, and J makes a short jump to one. What happens? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Very often we don't need J and K at all. We only want one thing: flip, or don't flip. For that, there's the smallest one of the family, with one single button. In the next lesson, you meet the T flip-flop. This is Get Your Roots. See you there.",
+   "cap": "Next: the T flip-flop"
+  }
+ ]
+}

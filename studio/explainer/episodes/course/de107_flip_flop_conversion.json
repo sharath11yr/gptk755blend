@@ -1,0 +1,913 @@
+{
+ "id": "de107",
+ "title": "Flip-Flop Conversion",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "What does convert mean?",
+  "steps": "Four steps, always the same",
+  "ex1": "Worked example 1: have D, want T",
+  "ex2": "Worked example 2: have D, want JK",
+  "ex2b": "Step 4: draw it and test it",
+  "ex3": "Worked example 3: have T, want D",
+  "ex3b": "Test it with three steps",
+  "all6": "All of them in one picture",
+  "fpga": "Real example 1: exactly here in an FPGA",
+  "en": "Real example 2: exactly here in a processor",
+  "d1": "Common doubt: which table comes first?",
+  "d2": "Common doubt: does the adapter cost something?",
+  "d3": "Common doubt: Q goes back to the gate. Does it race again?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "plugadapt",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 107,
+   "text": "Flip-Flop Conversion",
+   "size": 1.1
+  },
+  "idea": {
+   "type": "conv",
+   "acc": "bin",
+   "q0": 0,
+   "want": "a T flip-flop",
+   "st": [
+    {
+     "at": "+0.0",
+     "C": 0,
+     "v": "1"
+    },
+    {
+     "at": "0.1",
+     "C": 1,
+     "v": "1"
+    },
+    {
+     "at": "0.2",
+     "C": 0,
+     "v": "1"
+    },
+    {
+     "at": "0.3",
+     "C": 1,
+     "v": "1"
+    }
+   ],
+   "its": [
+    [
+     "T",
+     "bin",
+     3.46
+    ]
+   ],
+   "gs": [
+    {
+     "k": "xor",
+     "i": [
+      "T",
+      "Q"
+     ],
+     "n": "D",
+     "x": -1.2,
+     "y": 3.1,
+     "c": "oct"
+    }
+   ],
+   "ff": "D",
+   "pins": [
+    "D"
+   ]
+  },
+  "steps": {
+   "type": "stab",
+   "acc": "dec",
+   "dy": 0.7,
+   "hd": [
+    "step",
+    "do this",
+    "the question"
+   ],
+   "cds": [
+    "dec",
+    "bin",
+    "oct"
+   ],
+   "ws": [
+    1.6,
+    5.4,
+    5.4
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "1",
+     "table of what you WANT",
+     "Q next = ?"
+    ],
+    [
+     "2",
+     "ask what you HAVE",
+     "what must I press?"
+    ],
+    [
+     "3",
+     "K-map",
+     "which formula?"
+    ],
+    [
+     "4",
+     "draw the gates",
+     "does it work?"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "ex1": {
+   "type": "stab",
+   "acc": "bin",
+   "hd": [
+    "T",
+    "Q now",
+    "Q next",
+    "D"
+   ],
+   "cds": [
+    "bin",
+    "dec",
+    "dec",
+    "oct"
+   ],
+   "ws": [
+    1.8,
+    2.6,
+    2.8,
+    1.8
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ],
+   "rows": [
+    {
+     "at": "0.5",
+     "t": "D = T XOR Q",
+     "x": 0,
+     "y": -1.05,
+     "h": 0.55,
+     "c": "oct"
+    }
+   ]
+  },
+  "ex2": {
+   "type": "kmap",
+   "acc": "bin",
+   "vars": "JKQ",
+   "ys": "01001110",
+   "X": -3.4,
+   "mark": "+0.0",
+   "fill": "+0.2",
+   "gap": 3,
+   "grs": [
+    {
+     "at": "0.2",
+     "m": [
+      4,
+      6
+     ],
+     "c": "bin"
+    },
+    {
+     "at": "0.3",
+     "m": [
+      1,
+      5
+     ],
+     "c": "dec"
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.2",
+     "t": "J · Q′",
+     "x": 4.9,
+     "y": 2.6,
+     "h": 0.7,
+     "c": "bin"
+    },
+    {
+     "at": "0.3",
+     "t": "K′ · Q",
+     "x": 4.9,
+     "y": 1.5,
+     "h": 0.7,
+     "c": "dec"
+    },
+    {
+     "at": "0.4",
+     "t": "D = J · Q′ + K′ · Q",
+     "x": 4.4,
+     "y": 0.1,
+     "h": 0.55,
+     "c": "oct"
+    }
+   ]
+  },
+  "ex2b": {
+   "type": "conv",
+   "acc": "oct",
+   "q0": 0,
+   "want": "a JK flip-flop",
+   "st": [
+    {
+     "at": "+0.0",
+     "C": 0,
+     "v": "10"
+    },
+    {
+     "at": "0.1",
+     "C": 1,
+     "v": "10"
+    },
+    {
+     "at": "0.2",
+     "C": 0,
+     "v": "00"
+    },
+    {
+     "at": "0.3",
+     "C": 1,
+     "v": "00"
+    },
+    {
+     "at": "0.4",
+     "C": 0,
+     "v": "11"
+    },
+    {
+     "at": "0.5",
+     "C": 1,
+     "v": "11"
+    }
+   ],
+   "its": [
+    [
+     "J",
+     "bin",
+     3.16
+    ],
+    [
+     "K",
+     "red",
+     1.36
+    ]
+   ],
+   "gs": [
+    {
+     "k": "and",
+     "i": [
+      "Q'",
+      "J"
+     ],
+     "n": "a",
+     "x": -1.9,
+     "y": 3.52,
+     "c": "bin"
+    },
+    {
+     "k": "not",
+     "i": [
+      "K"
+     ],
+     "n": "K'",
+     "x": -4.6,
+     "y": 1.36,
+     "c": "red"
+    },
+    {
+     "k": "and",
+     "i": [
+      "K'",
+      "Q"
+     ],
+     "n": "b",
+     "x": -1.9,
+     "y": 1.0,
+     "c": "dec"
+    },
+    {
+     "k": "or",
+     "i": [
+      "a",
+      "b"
+     ],
+     "n": "D",
+     "x": 0.4,
+     "y": 3.1,
+     "c": "oct"
+    }
+   ],
+   "ff": "D",
+   "pins": [
+    "D"
+   ],
+   "ch": {
+    "Q": -3.1,
+    "Q'": -3.1
+   }
+  },
+  "ex3": {
+   "type": "stab",
+   "acc": "hex",
+   "hd": [
+    "D",
+    "Q now",
+    "Q next",
+    "a change?",
+    "T"
+   ],
+   "cds": [
+    "bin",
+    "dec",
+    "dec",
+    "hex",
+    "oct"
+   ],
+   "ws": [
+    1.6,
+    2.4,
+    2.6,
+    3.0,
+    1.6
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "0",
+     "0",
+     "0",
+     "no",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "yes",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "1",
+     "yes",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "1",
+     "no",
+     "0"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ],
+   "rows": [
+    {
+     "at": "0.5",
+     "t": "T = D XOR Q",
+     "x": 0,
+     "y": -1.05,
+     "h": 0.55,
+     "c": "oct"
+    }
+   ]
+  },
+  "ex3b": {
+   "type": "conv",
+   "acc": "hex",
+   "q0": 0,
+   "want": "a D flip-flop",
+   "st": [
+    {
+     "at": "+0.0",
+     "C": 0,
+     "v": "1"
+    },
+    {
+     "at": "0.1",
+     "C": 1,
+     "v": "1"
+    },
+    {
+     "at": "0.2",
+     "C": 0,
+     "v": "1"
+    },
+    {
+     "at": "0.3",
+     "C": 1,
+     "v": "1"
+    },
+    {
+     "at": "0.4",
+     "C": 0,
+     "v": "0"
+    },
+    {
+     "at": "0.5",
+     "C": 1,
+     "v": "0"
+    }
+   ],
+   "its": [
+    [
+     "D",
+     "bin",
+     3.46
+    ]
+   ],
+   "gs": [
+    {
+     "k": "xor",
+     "i": [
+      "D",
+      "Q"
+     ],
+     "n": "T",
+     "x": -1.2,
+     "y": 3.1,
+     "c": "oct"
+    }
+   ],
+   "ff": "T",
+   "pins": [
+    "T"
+   ]
+  },
+  "all6": {
+   "type": "stab",
+   "acc": "oct",
+   "dy": 1.0,
+   "hd": [
+    "you want",
+    "D inside",
+    "T inside"
+   ],
+   "cds": [
+    "dec",
+    "bin",
+    "hex"
+   ],
+   "ws": [
+    2.8,
+    4.8,
+    5.0
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "T",
+     "T XOR Q",
+     "just a wire"
+    ],
+    [
+     "D",
+     "just a wire",
+     "D XOR Q"
+    ],
+    [
+     "JK",
+     "J · Q′ + K′ · Q",
+     "J · Q′ + K · Q"
+    ],
+    [
+     "SR",
+     "S + R′ · Q",
+     "S · Q′ + R · Q"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "fpga": {
+   "type": "lutff",
+   "acc": "bin",
+   "q0": 0,
+   "zcode": "01001110",
+   "st": [
+    {
+     "at": "+0.0",
+     "J": 1,
+     "K": 0,
+     "C": 0
+    },
+    {
+     "at": "0.1",
+     "J": 1,
+     "K": 0,
+     "C": 1
+    },
+    {
+     "at": "0.2",
+     "J": 1,
+     "K": 1,
+     "C": 0
+    },
+    {
+     "at": "0.3",
+     "J": 1,
+     "K": 1,
+     "C": 1
+    }
+   ]
+  },
+  "en": {
+   "type": "conv",
+   "acc": "red",
+   "q0": 0,
+   "want": "a D that can wait",
+   "st": [
+    {
+     "at": "+0.0",
+     "C": 0,
+     "v": "10"
+    },
+    {
+     "at": "0.1",
+     "C": 1,
+     "v": "10"
+    },
+    {
+     "at": "0.2",
+     "C": 0,
+     "v": "11"
+    },
+    {
+     "at": "0.3",
+     "C": 1,
+     "v": "11"
+    },
+    {
+     "at": "0.4",
+     "C": 0,
+     "v": "00"
+    },
+    {
+     "at": "0.5",
+     "C": 1,
+     "v": "00"
+    }
+   ],
+   "its": [
+    [
+     "new",
+     "bin",
+     2.9
+    ],
+    [
+     "write",
+     "red",
+     2.0
+    ]
+   ],
+   "gs": [
+    {
+     "k": "mux",
+     "i": [
+      "Q",
+      "new",
+      "write"
+     ],
+     "n": "D",
+     "x": -0.6,
+     "y": 2.9,
+     "c": "oct"
+    }
+   ],
+   "ff": "D",
+   "pins": [
+    "D"
+   ],
+   "ch": {
+    "Q": -2.4,
+    "new": -4.8,
+    "write": -4.2
+   }
+  },
+  "d1": {
+   "acc": "red",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "the task says",
+    "step 1: want",
+    "step 2: have"
+   ],
+   "cds": [
+    "white",
+    "bin",
+    "red"
+   ],
+   "ws": [
+    5.6,
+    3.6,
+    3.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "convert D to T",
+     "table of T",
+     "press D"
+    ],
+    [
+     "convert SR to JK",
+     "table of JK",
+     "press S, R"
+    ],
+    [
+     "make a D from a JK",
+     "table of D",
+     "press J, K"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "pathtime",
+   "mid": "XOR",
+   "parts": [
+    [
+     "clock to Q",
+     5,
+     "dec"
+    ],
+    [
+     "XOR",
+     4,
+     "hex"
+    ],
+    [
+     "setup",
+     1,
+     "bin"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "res": "0.4"
+  },
+  "d3": {
+   "acc": "hex",
+   "type": "conv",
+   "q0": 0,
+   "want": "a T flip-flop",
+   "st": [
+    {
+     "at": "+0.0",
+     "C": 0,
+     "v": "1"
+    },
+    {
+     "at": "0.1",
+     "C": 1,
+     "v": "1"
+    },
+    {
+     "at": "0.2",
+     "C": 1,
+     "v": "0"
+    },
+    {
+     "at": "0.3",
+     "C": 1,
+     "v": "1"
+    },
+    {
+     "at": "0.4",
+     "C": 0,
+     "v": "1"
+    }
+   ],
+   "its": [
+    [
+     "T",
+     "bin",
+     3.46
+    ]
+   ],
+   "gs": [
+    {
+     "k": "xor",
+     "i": [
+      "T",
+      "Q"
+     ],
+     "n": "D",
+     "x": -1.2,
+     "y": 3.1,
+     "c": "oct"
+    }
+   ],
+   "ff": "D",
+   "pins": [
+    "D"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "D to T: T = 1, Q = 1",
+     "bin"
+    ],
+    [
+     "T to D: D = 0, Q = 1",
+     "hex"
+    ],
+    [
+     "T to JK: J = K = 1",
+     "dec"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "IN",
+    "b": "CK",
+    "S": "Q",
+    "C": "Q'",
+    "t": "?"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "steps",
+  "ex1",
+  "ex2",
+  "ex3",
+  "all6",
+  "fpga",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You land in another country, your phone has one percent, and there's the wall. |Your charger doesn't fit! Do you buy a new phone? Of course not. |You take a small adapter, and put it between the two. |The wall is the same, the charger is the same, and it works. Today we do exactly this with flip-flops. You have one kind, you need another kind, and you build the adapter with gates.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and seven, |flip-flop conversion, the method.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "Look at this green frame. Inside, there's a D flip-flop, that's what you have. Outside, there's only one wire, T, that's what you want. And the gate between them is the adapter. |Let's test it. T is one. Step, and Q flips. |The clock goes back. |Step, and it flips again. From outside, nobody can see that there's a D inside. So the whole job is only one question: which gates go into the adapter?",
+   "cap": "Have inside, want outside, gates between"
+  },
+  {
+   "scene": "steps",
+   "say": "There's a recipe with four steps. |One. Write the table of the flip-flop that you want. Where does Q go? |Two. For every line, ask the flip-flop that you have: what must I press, to go there? That's its excitation table. |Three. Put this column into a K-map, and read the formula. |Four. Draw the gates, and test them.",
+   "cap": "Want first, then have"
+  },
+  {
+   "scene": "ex1",
+   "say": "You have a D, and you want a T. First write the T table, and then ask the D: what must I press? And a D is the easiest one in the world: you press what you want to get. |T is zero, Q stays zero. Press zero. |Q stays one. Press one. |T is one, zero becomes one. Press one. |One becomes zero. Press zero. |D is one, when T and Q are different. That's an XOR, and here's your adapter.",
+   "cap": "A D gets what you want next"
+  },
+  {
+   "scene": "ex2",
+   "say": "Now a bigger one. You have a D, and you want a JK. The table has eight lines, with J, K and Q. |What must D be? Exactly the next Q, so the K-map is filled with the next Q. Hold, reset, toggle, set. |The first pair is J and not Q. |The second pair is not K and Q. |Together: D is J and not Q, or, not K and Q. Do you know this formula? It's the one of the JK flip-flop itself! So here's the short way: if there's a D inside, just take the formula of the flip-flop that you want.",
+   "cap": "D inside: take the formula of the wanted one"
+  },
+  {
+   "scene": "ex2b",
+   "say": "Two ANDs, one OR, and one NOT. J is one, K is zero, that means set. The upper gate says one. |Step, and Q is one. |Now both are zero, that means hold. The lower gate gives the one back to D. |Step, and it stays one. |Now both are one, that means toggle. Both gates say zero. |Step, and Q flips to zero. Set, hold, toggle: it's really a JK, with a D inside!",
+   "cap": "Set, hold, toggle: all correct"
+  },
+  {
+   "scene": "ex3",
+   "say": "Now the other way round. You have a T, and you want a D. The T asks only one thing: do you want a change? |D is zero, and Q is zero. No change, zero. |Q is one, and has to become zero. Change! One. |Q is zero, and has to become one. Change! |One stays one. No. |It's XOR again! The same adapter works in both directions. That's a nice surprise in the exam.",
+   "cap": "A T gets a 1 for every change"
+  },
+  {
+   "scene": "ex3b",
+   "say": "D is one, Q is zero. They're different, so T is one. |Step. It flips to one. Correct. |D is still one, and so is Q. No difference, T is zero. |Step, and it stays one. Correct. |Now D is zero, |step, and it flips to zero. Q always becomes what D says.",
+   "cap": "Q follows D"
+  },
+  {
+   "scene": "all6",
+   "say": "Here they are together. Don't learn them, just say the sentence! D inside: what comes next? T inside: is there a change? |You want a T. |You want a D. |You want a JK. With a T inside, there's a change in two cases. J wants a one, and Q is zero. Or K wants a zero, and Q is one. |And SR is the same, only with S and R, and never both.",
+   "cap": "D: what comes next? T: is there a change?"
+  },
+  {
+   "scene": "fpga",
+   "say": "Do you remember the FPGA, the chip that becomes any circuit? This is one small cell of it. And behind every small memory, there are only D flip-flops, no JK, no T. So what happens, if you write a JK into your program? The software does today's lesson! It puts your K-map into the small memory, zero, one, zero, zero, one, one, one, zero. J is one, Q is zero, that's line one, zero, zero. There's a one, |and with the step, it goes to Q. |Now both are one, line one, one, one, there's a zero. |Step, and it toggles.",
+   "cap": "The K-map lies in the small memory"
+  },
+  {
+   "scene": "en",
+   "say": "A processor has many little stores, and each one must keep its number, until somebody writes a new one. But a D takes something new at every step! So the chip makers convert it, with a MUX as the adapter. Write is zero: the MUX gives Q back to D. |Step, and nothing changes. The one from outside doesn't get in. |Now write is one. The MUX takes the new bit, |step, and it's in. |Write is zero again, the bit outside goes away, |step, and the one is still there. You find this one ready made in the library of a chip factory, with the name: flip-flop with enable.",
+   "cap": "write = 0: keep. write = 1: take"
+  },
+  {
+   "scene": "d1",
+   "say": "This is the number one mistake. Use the picture from the airport: what you want is outside, what you have is inside. |Convert D to T. You want T, so its table comes first. |Convert SR to JK. The JK table comes first. |And if the sentence is turned around, make a D from a JK, then the D is what you want. Outside first, then inside.",
+   "cap": "Outside first, then inside"
+  },
+  {
+   "scene": "d2",
+   "say": "Yes, a little time. After a step, the new Q must travel through the adapter, before the next step comes. |Q needs, let's say, five nanoseconds, |the XOR needs four, |and D must be ready one nanosecond before. |Ten nanoseconds together, so not more than one hundred megahertz. A normal wire instead of the XOR would be faster. That's why the FPGA has this small memory directly in front of its flip-flop.",
+   "cap": "Every gate needs a little time"
+  },
+  {
+   "scene": "d3",
+   "say": "Good question! Q comes back to the XOR, like in the JK that raced. But look. |Step. Q is one now, and the XOR changes its mind at once. D is zero. And nothing happens! The step is over, and nobody listens. |Even if T goes down, |and up again, Q stands still. |It has to wait for the next step. With a latch inside, it would race. With a real flip-flop, never.",
+   "cap": "The step is over, nobody listens"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. There's a D inside, and you want a T. T is one, and Q is one. What must the adapter give to D? |Number two. There's a T inside, and you want a D. D is zero, and Q is one. What goes to T? |Number three. T inside, JK wanted, and both J and K are one. What goes to T, for Q zero, and for Q one? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Want outside, have inside, and gates between. With this one recipe you can turn every flip-flop into every other one. In the next lesson, we take the oldest one, the SR, and turn it into D, T and JK. And there, a forbidden combination is waiting for us. This is Get Your Roots. See you there.",
+   "cap": "Next: turn an SR into D, T and JK"
+  }
+ ]
+}

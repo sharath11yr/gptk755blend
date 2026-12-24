@@ -129,11 +129,11 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 102. D Flip-Flop (written)
 103. JK Flip-Flop (written)
 104. Race-Around Condition (written)
-105. Master-Slave JK Flip-Flop
-106. T Flip-Flop
-107. Flip-Flop Conversion: the Method
-108. Converting SR to D, T and JK
-109. Converting JK to D and T
+105. Master-Slave JK Flip-Flop (written)
+106. T Flip-Flop (written)
+107. Flip-Flop Conversion: the Method (written)
+108. Converting SR to D, T and JK (written)
+109. Converting JK to D and T (written)
 110. Registers
 111. Shift Registers
 112. SISO Shift Register

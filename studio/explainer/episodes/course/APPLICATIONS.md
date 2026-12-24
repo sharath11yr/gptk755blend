@@ -112,6 +112,11 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 102 D Flip-Flop | game that looks at the button once per picture (hook), the preset and clear legs of a 74LS74, pipeline of an STM32 with four real codes, synchronizer for a button at the wrong moment |
 | 103 JK Flip-Flop | ball of the 1972 game Pong that turns at the edge (hook, 74107), the 1 in front of the score, the four output commands of an STM32 timer (frozen, active, inactive, toggle) |
 | 104 Race Around Condition | school bell that cuts its own current (hook), pulse latches of the Itanium 2, a program that flips an LED 20,000 times for one push |
+| 105 Master Slave JK Flip-Flop | the two doors of your heart (hook), 7476 against 74LS76 on the lab table, Intel 8080 with two clocks from the 8224 |
+| 106 T Flip-Flop | laser that writes a CD and flips at every 1 (hook, NRZI), touch chip TTP223 with a leg TOG in a mirror, flip bit DATA0/DATA1 in USB that finds a copied packet |
+| 107 Flip-Flop Conversion: the Method | travel adapter in a hotel (hook), K-map in the small memory of an FPGA cell in front of a D, flip-flop with enable (MUX + D) from the library of a chip factory |
+| 108 SR to D, T and JK | drilling machine with two buttons against a lamp with one (hook), switch with set coil and reset coil in a smart electricity meter, the same relay in a smart wall switch, flip-flop of the StrongARM in the Apple Newton (balance + SR latch) |
+| 109 JK to D and T | one wire on two legs of a chip (hook), lab table with 74LS76 and 7404 and leg numbers, 74LS109 with the NOT for K inside, 74LS93 with J = K = 1 fixed in the factory |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
