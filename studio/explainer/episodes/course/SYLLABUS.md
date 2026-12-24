@@ -112,7 +112,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 88. 7-Segment Display and BCD Decoder (written)
 89. Comparator (written)
 90. Parity Generator and Checker (written)
-91. Code Converters: Binary and BCD
+91. Code Converters: Binary and BCD (written)
 92. Binary and Gray Code Converter
 93. BCD and Excess-3 Converter
 94. Arithmetic Logic Unit (ALU)
@@ -124,7 +124,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 97. One-Bit Memory Cell
 98. Latches
 99. Clock and Triggering
-100. Flip-Flops: the Big Picture
+100. Latch vs Flip-Flop: the Big Picture (GfG "Difference between Flip-flop and Latch": same input into both, side by side, what each one does; level or edge; table; when to use which)
 101. SR Flip-Flop
 102. D Flip-Flop
 103. JK Flip-Flop

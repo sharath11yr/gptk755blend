@@ -98,6 +98,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 88 7-Segment Display and BCD Decoder | calculator says hello upside down (hook), power station with digits of light bulbs in 1910, scale that starts with 888 (dead line turns 180 into 100), clock in a phone video with missing digits, zeros in front (doubt) |
 | 89 Comparator | price tags 999 and 1000 and the left digit (hook), solar panel that follows the sun, LED half bright with a counter and a comparison (PWM), minus 1 looks like 15 (doubt) |
 | 90 Parity Generator and Checker | seven people with hats in a row (hook, solved), black stripe of a bank card with parity in two directions, Nimatron of 1940: game with matches won by even columns |
+| 91 Code Converters: Binary and BCD | Excel 2007 showing 100,000 instead of 65,535 (hook, solved), radio clock that hears the time as BCD (Germany), pi with 5 trillion digits: 8 of 90 days only for translating |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
