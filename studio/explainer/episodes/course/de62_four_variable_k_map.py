@@ -42,5 +42,5 @@ L.doubts(
 L.scene("home", "Your turn", dict(type="quiz", acc="dec", cards=[["Σm(0, 2, 8, 10, 12, 14)", "bin"], ["Σm(4 to 7, 12 to 15)", "oct"], ["Shortest formula?", "red"]], steps=["0.1", "0.2", "0.3"], kmq=dict(vars="ABCD", ys="1111010111110000", w=1.05, h=0.85, X=0.45, Y=-0.25)),
   ("Your turn. Draw the map with sixteen rooms. |Number one. Think of the corners. And be careful, where do twelve and fourteen live? |Number two. Eight ones, and only one letter. |Number three. This map is already filled. Look for the biggest rings, also over the edge. Write your answers in the comments.", "3 questions for you"))
 L.scene("end", "", dict(type="end"), ("Now you know the most important map of digital electronics. But what if some rooms can never happen? There is no month number thirteen. In these rooms, you get a joker, and with a joker, every ring can grow. This is Get Your Roots. See you in the next lesson.", "Next: don't care"))
-L.opening(early=["sizes", "names"])
+L.opening(early=["sizes", "names", "rain"])
 L.save()
