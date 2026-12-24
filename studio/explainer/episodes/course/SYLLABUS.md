@@ -171,12 +171,12 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 141. FPGA (written)
 142. Types of Integrated Circuits (written)
 143. Logic Families: TTL, ECL, CMOS (written)
-144. CPU Architecture
+144. CPU Architecture (written)
 
 ## HDL and digital communication
 
-145. Hardware Description Language
-146. Verilog Data Types
+145. Hardware Description Language (written)
+146. Verilog Data Types (written)
 147. Combinational Circuits in Verilog
 148. Sequential Circuits in Verilog
 149. Line Coding: Unipolar, Polar, Bipolar

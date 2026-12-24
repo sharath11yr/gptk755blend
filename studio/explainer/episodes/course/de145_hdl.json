@@ -1,0 +1,1642 @@
+{
+ "id": "de145",
+ "title": "Hardware Description Language (HDL)",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "first": "Your first chip: one AND gate",
+  "half": "Worked example 1: a half adder",
+  "par": "Not a list of commands!",
+  "three": "Three levels: the same multiplexer in three ways",
+  "inst": "Worked example 2: boxes inside of boxes",
+  "test": "Worked example 3: ask the simulator",
+  "flow": "From the text to the chip",
+  "arm": "Real example 1: the processor in your phone began as a text",
+  "led": "Real example 2: exactly here, C meets Verilog",
+  "vhdl": "Verilog or VHDL?",
+  "d1": "Common doubt: does the order of the lines matter?",
+  "d2": "Common doubt: can every line become a gate?",
+  "d3": "Common doubt: if I write a + b, which adder do I get?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "bigplan",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "lns": [
+    "module adder(",
+    "  input  [7:0] a, b,",
+    "  output [8:0] s",
+    ");",
+    "  assign s = a + b;",
+    "endmodule"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 145,
+   "text": "Hardware Description Language",
+   "size": 0.72
+  },
+  "first": {
+   "type": "hdlview",
+   "cw": 6.4,
+   "lns": [
+    {
+     "t": "module and_gate("
+    },
+    {
+     "t": "  input  a,"
+    },
+    {
+     "t": "  input  b,"
+    },
+    {
+     "t": "  output y"
+    },
+    {
+     "t": ");"
+    },
+    {
+     "t": "  assign y = a & b;"
+    },
+    {
+     "t": "endmodule"
+    }
+   ],
+   "hi": [
+    {
+     "at": "0.1",
+     "k": 0
+    },
+    {
+     "at": "0.2",
+     "k": 1,
+     "m": 3
+    },
+    {
+     "at": "0.3",
+     "k": 5
+    },
+    {
+     "at": "0.4",
+     "k": 6
+    }
+   ],
+   "hw": [
+    {
+     "at": "0.1",
+     "kind": "frame",
+     "x": 3.6,
+     "y": 2.0,
+     "w": 4.4,
+     "h": 4.0,
+     "t": "and_gate",
+     "c": "oct"
+    },
+    {
+     "kind": "tile",
+     "x": 0.3,
+     "y": 2.6,
+     "n": "a",
+     "t": "",
+     "at": "0.2",
+     "c": "dec"
+    },
+    {
+     "kind": "tile",
+     "x": 0.3,
+     "y": 1.4,
+     "n": "b",
+     "t": "",
+     "at": "0.2",
+     "c": "oct"
+    },
+    {
+     "at": "0.2",
+     "kind": "txt",
+     "x": 0.3,
+     "y": 3.25,
+     "t": "a",
+     "c": "dec"
+    },
+    {
+     "at": "0.2",
+     "kind": "txt",
+     "x": 0.3,
+     "y": 0.75,
+     "t": "b",
+     "c": "oct"
+    },
+    {
+     "kind": "tile",
+     "x": 7.0,
+     "y": 2.0,
+     "n": "y",
+     "t": "",
+     "at": "0.2",
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "kind": "txt",
+     "x": 7.0,
+     "y": 2.65,
+     "t": "y",
+     "c": "bin"
+    },
+    {
+     "at": "0.3",
+     "kind": "gate",
+     "g": "and",
+     "x": 3.7,
+     "y": 2.0,
+     "s": 0.95,
+     "i": [
+      "a",
+      "b"
+     ],
+     "o": "y"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "a",
+     "q": [
+      [
+       0.7,
+       2.6
+      ],
+      [
+       2.0,
+       2.6
+      ],
+      [
+       2.0,
+       2.47
+      ],
+      [
+       2.5,
+       2.47
+      ]
+     ],
+     "at": "0.3",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "b",
+     "q": [
+      [
+       0.7,
+       1.4
+      ],
+      [
+       2.0,
+       1.4
+      ],
+      [
+       2.0,
+       1.53
+      ],
+      [
+       2.5,
+       1.53
+      ]
+     ],
+     "at": "0.3",
+     "c": "oct"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "y",
+     "q": [
+      [
+       4.9,
+       2.0
+      ],
+      [
+       6.6,
+       2.0
+      ]
+     ],
+     "at": "0.3",
+     "c": "bin"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.3",
+     "v": "a=1 b=0 y=0"
+    },
+    {
+     "at": "0.4",
+     "v": "a=1 b=1 y=1"
+    }
+   ]
+  },
+  "half": {
+   "type": "hdlview",
+   "cw": 6.4,
+   "lns": [
+    {
+     "t": "module half_adder("
+    },
+    {
+     "t": "  input  a, b,"
+    },
+    {
+     "t": "  output s, c"
+    },
+    {
+     "t": ");"
+    },
+    {
+     "t": "  assign s = a ^ b;"
+    },
+    {
+     "t": "  assign c = a & b;"
+    },
+    {
+     "t": "endmodule"
+    }
+   ],
+   "hi": [
+    {
+     "at": "+0.3",
+     "k": 0,
+     "m": 4
+    },
+    {
+     "at": "0.1",
+     "k": 4
+    },
+    {
+     "at": "0.2",
+     "k": 5
+    },
+    {
+     "at": "0.3",
+     "k": 4,
+     "m": 2
+    }
+   ],
+   "hw": [
+    {
+     "kind": "frame",
+     "x": 3.7,
+     "y": 1.8,
+     "w": 4.6,
+     "h": 5.0,
+     "t": "half_adder",
+     "c": "oct"
+    },
+    {
+     "kind": "tile",
+     "x": 0.3,
+     "y": 3.0,
+     "n": "a",
+     "t": "",
+     "at": "+0.0",
+     "c": "bin"
+    },
+    {
+     "kind": "tile",
+     "x": 0.3,
+     "y": 0.8,
+     "n": "b",
+     "t": "",
+     "at": "+0.0",
+     "c": "oct"
+    },
+    {
+     "kind": "txt",
+     "x": 0.3,
+     "y": 3.65,
+     "t": "a",
+     "c": "dec"
+    },
+    {
+     "kind": "txt",
+     "x": 0.3,
+     "y": 0.15,
+     "t": "b",
+     "c": "oct"
+    },
+    {
+     "kind": "tile",
+     "x": 7.1,
+     "y": 2.6,
+     "n": "s",
+     "t": "",
+     "at": "+0.0",
+     "c": "bin"
+    },
+    {
+     "kind": "tile",
+     "x": 7.1,
+     "y": 0.6,
+     "n": "c",
+     "t": "",
+     "at": "+0.0",
+     "c": "hex"
+    },
+    {
+     "kind": "txt",
+     "x": 7.1,
+     "y": 3.25,
+     "t": "s",
+     "c": "bin"
+    },
+    {
+     "kind": "txt",
+     "x": 7.1,
+     "y": 1.25,
+     "t": "c",
+     "c": "hex"
+    },
+    {
+     "at": "0.1",
+     "kind": "gate",
+     "g": "xor",
+     "x": 4.2,
+     "y": 2.6,
+     "s": 0.8,
+     "i": [
+      "a",
+      "b"
+     ],
+     "o": "s"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "a",
+     "q": [
+      [
+       0.7,
+       3.0
+      ],
+      [
+       3.1,
+       3.0
+      ]
+     ],
+     "at": "0.1",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "b",
+     "q": [
+      [
+       0.7,
+       0.8
+      ],
+      [
+       2.0,
+       0.8
+      ],
+      [
+       2.0,
+       2.2
+      ],
+      [
+       3.1,
+       2.2
+      ]
+     ],
+     "at": "0.1",
+     "c": "oct"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "s",
+     "q": [
+      [
+       5.2,
+       2.6
+      ],
+      [
+       6.7,
+       2.6
+      ]
+     ],
+     "at": "0.1",
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "kind": "gate",
+     "g": "and",
+     "x": 4.2,
+     "y": 0.6,
+     "s": 0.8,
+     "i": [
+      "a",
+      "b"
+     ],
+     "o": "c"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "a",
+     "q": [
+      [
+       2.5,
+       3.0
+      ],
+      [
+       2.5,
+       1.0
+      ],
+      [
+       3.1,
+       1.0
+      ]
+     ],
+     "at": "0.2",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "b",
+     "q": [
+      [
+       2.0,
+       0.8
+      ],
+      [
+       2.0,
+       0.2
+      ],
+      [
+       3.1,
+       0.2
+      ]
+     ],
+     "at": "0.2",
+     "c": "oct"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "c",
+     "q": [
+      [
+       5.2,
+       0.6
+      ],
+      [
+       6.7,
+       0.6
+      ]
+     ],
+     "at": "0.2",
+     "c": "hex"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.3",
+     "v": "a=0 b=1 s=1 c=0"
+    },
+    {
+     "at": "0.4",
+     "v": "a=1 b=1 s=0 c=1"
+    }
+   ]
+  },
+  "par": {
+   "type": "seqpar",
+   "steps": [
+    "0.1",
+    "0.2"
+   ],
+   "lnA": [
+    "s = a + b;",
+    "p = a * b;",
+    "g = a > b;"
+   ],
+   "lnB": [
+    "assign s = a + b;",
+    "assign p = a * b;",
+    "assign g = a > b;"
+   ],
+   "gs": []
+  },
+  "three": {
+   "type": "tricode",
+   "cols": [
+    {
+     "at": "0.1",
+     "hd": "gate level",
+     "c": "dec",
+     "lns": [
+      "not (n, s);",
+      "and (p, a, n);",
+      "and (q, b, s);",
+      "or  (y, p, q);"
+     ],
+     "ft": "every gate by hand"
+    },
+    {
+     "at": "0.2",
+     "hd": "register transfer (RTL)",
+     "c": "bin",
+     "lns": [
+      "assign y =",
+      "  s ? b : a;"
+     ],
+     "ft": "what flows where"
+    },
+    {
+     "at": "0.3",
+     "hd": "behavior",
+     "c": "oct",
+     "lns": [
+      "always @(*)",
+      "  if (s) y = b;",
+      "  else   y = a;"
+     ],
+     "ft": "what should happen"
+    }
+   ]
+  },
+  "inst": {
+   "type": "hdlview",
+   "cw": 6.7,
+   "lns": [
+    {
+     "t": "module full_adder("
+    },
+    {
+     "t": "  input a, b, ci,"
+    },
+    {
+     "t": "  output s, co);"
+    },
+    {
+     "t": "  wire s1, c1, c2;"
+    },
+    {
+     "t": "  half_adder h1(a, b, s1, c1);"
+    },
+    {
+     "t": "  half_adder h2(s1, ci, s, c2);"
+    },
+    {
+     "t": "  assign co = c1 | c2;"
+    },
+    {
+     "t": "endmodule"
+    }
+   ],
+   "hi": [
+    {
+     "at": "+0.3",
+     "k": 0,
+     "m": 3
+    },
+    {
+     "at": "0.1",
+     "k": 4
+    },
+    {
+     "at": "0.2",
+     "k": 5
+    },
+    {
+     "at": "0.3",
+     "k": 3
+    },
+    {
+     "at": "0.4",
+     "k": 6
+    }
+   ],
+   "hw": [
+    {
+     "kind": "tile",
+     "x": 0.2,
+     "y": 3.3,
+     "n": "a",
+     "t": "",
+     "at": "+0.0",
+     "c": "dec",
+     "w": 0.6
+    },
+    {
+     "kind": "tile",
+     "x": 0.2,
+     "y": 2.4,
+     "n": "b",
+     "t": "",
+     "at": "+0.0",
+     "c": "dec",
+     "w": 0.6
+    },
+    {
+     "kind": "tile",
+     "x": 0.2,
+     "y": 1.0,
+     "n": "ci",
+     "t": "",
+     "at": "+0.0",
+     "c": "hex",
+     "w": 0.6
+    },
+    {
+     "kind": "tile",
+     "x": 7.3,
+     "y": 3.3,
+     "n": "s",
+     "t": "",
+     "at": "+0.0",
+     "c": "bin",
+     "w": 0.6
+    },
+    {
+     "kind": "tile",
+     "x": 7.3,
+     "y": -0.3,
+     "n": "co",
+     "t": "",
+     "at": "+0.0",
+     "c": "red",
+     "w": 0.6
+    },
+    {
+     "kind": "txt",
+     "x": 0.2,
+     "y": 3.85,
+     "t": "a",
+     "h": 0.32,
+     "c": "dec"
+    },
+    {
+     "kind": "txt",
+     "x": 0.2,
+     "y": 1.9,
+     "t": "b",
+     "h": 0.32,
+     "c": "dec"
+    },
+    {
+     "kind": "txt",
+     "x": 0.2,
+     "y": 0.45,
+     "t": "ci",
+     "h": 0.32,
+     "c": "hex"
+    },
+    {
+     "kind": "txt",
+     "x": 7.3,
+     "y": 3.85,
+     "t": "s",
+     "h": 0.32,
+     "c": "bin"
+    },
+    {
+     "kind": "txt",
+     "x": 7.3,
+     "y": 0.25,
+     "t": "co",
+     "h": 0.32,
+     "c": "red"
+    },
+    {
+     "at": "0.1",
+     "kind": "box",
+     "x": 2.5,
+     "y": 2.85,
+     "w": 1.6,
+     "h": 1.5,
+     "t": "h1",
+     "sub": "half_adder"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "a",
+     "q": [
+      [
+       0.5,
+       3.3
+      ],
+      [
+       1.7,
+       3.3
+      ]
+     ],
+     "at": "0.1",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "b",
+     "q": [
+      [
+       0.5,
+       2.4
+      ],
+      [
+       1.7,
+       2.4
+      ]
+     ],
+     "at": "0.1",
+     "c": "dec"
+    },
+    {
+     "at": "0.2",
+     "kind": "box",
+     "x": 5.1,
+     "y": 2.85,
+     "w": 1.6,
+     "h": 1.5,
+     "t": "h2",
+     "sub": "half_adder"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "ci",
+     "q": [
+      [
+       0.5,
+       1.0
+      ],
+      [
+       4.0,
+       1.0
+      ],
+      [
+       4.0,
+       2.4
+      ],
+      [
+       4.3,
+       2.4
+      ]
+     ],
+     "at": "0.2",
+     "c": "hex"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "s",
+     "q": [
+      [
+       5.9,
+       3.3
+      ],
+      [
+       7.0,
+       3.3
+      ]
+     ],
+     "at": "0.2",
+     "c": "bin"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "s1",
+     "q": [
+      [
+       3.3,
+       3.3
+      ],
+      [
+       4.3,
+       3.3
+      ]
+     ],
+     "at": "0.3",
+     "c": "oct"
+    },
+    {
+     "at": "0.3",
+     "kind": "txt",
+     "x": 3.75,
+     "y": 3.6,
+     "t": "s1",
+     "h": 0.28,
+     "c": "oct"
+    },
+    {
+     "at": "0.4",
+     "kind": "gate",
+     "g": "or",
+     "x": 5.6,
+     "y": -0.3,
+     "s": 0.75,
+     "i": [
+      "c2",
+      "c1"
+     ],
+     "o": "co"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "c1",
+     "q": [
+      [
+       3.3,
+       2.4
+      ],
+      [
+       3.6,
+       2.4
+      ],
+      [
+       3.6,
+       -0.67
+      ],
+      [
+       4.7,
+       -0.67
+      ]
+     ],
+     "at": "0.4",
+     "c": "oct"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "c2",
+     "q": [
+      [
+       5.9,
+       2.4
+      ],
+      [
+       6.2,
+       2.4
+      ],
+      [
+       6.2,
+       0.6
+      ],
+      [
+       4.4,
+       0.6
+      ],
+      [
+       4.4,
+       0.07
+      ],
+      [
+       4.7,
+       0.07
+      ]
+     ],
+     "at": "0.4",
+     "c": "oct"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "co",
+     "q": [
+      [
+       6.4,
+       -0.3
+      ],
+      [
+       7.0,
+       -0.3
+      ]
+     ],
+     "at": "0.4",
+     "c": "red"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.5",
+     "v": "a=1 b=1 ci=0 s1=0 c1=1 s=0 c2=0 co=1"
+    },
+    {
+     "at": "0.6",
+     "v": "a=1 b=1 ci=1 s1=0 c1=1 s=1 c2=0 co=1"
+    },
+    {
+     "at": "0.7",
+     "v": "a=0 b=1 ci=1 s1=1 c1=0 s=0 c2=1 co=1"
+    }
+   ]
+  },
+  "test": {
+   "type": "tricode",
+   "cols": [
+    {
+     "at": "+0.0",
+     "hd": "the test, also Verilog",
+     "c": "dec",
+     "lns": [
+      "reg a, b, ci;",
+      "wire s, co;",
+      "full_adder d(a, b, ci, s, co);",
+      "initial",
+      "  for (i = 0; i < 8; i = i + 1)",
+      "  begin",
+      "    {a, b, ci} = i; #10;",
+      "    $display(a, b, ci, co, s);",
+      "  end"
+     ],
+     "ft": "all 8 inputs, one after the other"
+    },
+    {
+     "at": "0.1",
+     "hd": "what the simulator prints",
+     "c": "bin",
+     "lns": [
+      "0 0 0 -> 0 0",
+      "0 0 1 -> 0 1",
+      "0 1 0 -> 0 1",
+      "0 1 1 -> 1 0",
+      "1 0 0 -> 0 1",
+      "1 0 1 -> 1 0",
+      "1 1 0 -> 1 0",
+      "1 1 1 -> 1 1"
+     ],
+     "ft": "carry and sum: all right!"
+    }
+   ]
+  },
+  "flow": {
+   "type": "hdlflow",
+   "its": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ],
+   "labs": [
+    "write",
+    "simulate",
+    "synthesize",
+    "place + route",
+    "chip"
+   ],
+   "says": [
+    "Verilog text",
+    "is it right?",
+    "text → gates",
+    "where? which way?",
+    "FPGA or factory"
+   ]
+  },
+  "arm": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.0,
+   "hd": [
+    "1983 to 1985",
+    "what they had"
+   ],
+   "cds": [
+    "dec",
+    "white"
+   ],
+   "ws": [
+    4.6,
+    8.0
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "the team",
+     "a few people in Cambridge"
+    ],
+    [
+     "the text",
+     "808 lines of BASIC"
+    ],
+    [
+     "the chip",
+     "about 25,000 transistors"
+    ],
+    [
+     "26 April 1985",
+     "it worked at the first try"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "led": {
+   "type": "tricode",
+   "cols": [
+    {
+     "at": "0.1",
+     "hd": "your C program (STM32)",
+     "c": "dec",
+     "lns": [
+      "GPIOC->ODR = 0x2000;",
+      "",
+      "// a store command:",
+      "// address 0x4001100C",
+      "// data    0x00002000"
+     ],
+     "ft": "runs in the processor"
+    },
+    {
+     "at": "0.2",
+     "hd": "inside of the chip",
+     "c": "bin",
+     "lns": [
+      "always @(posedge clk)",
+      "  if (we && addr ==",
+      "      32'h4001_100C)",
+      "    odr <= wdata[15:0];",
+      "",
+      "assign leg13 = odr[13];"
+     ],
+     "ft": "this line was built"
+    }
+   ]
+  },
+  "vhdl": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "",
+    "Verilog",
+    "VHDL"
+   ],
+   "cds": [
+    "dec",
+    "bin",
+    "oct"
+   ],
+   "ws": [
+    3.2,
+    4.8,
+    5.4
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "born",
+     "1984, a small company",
+     "1980s, US military"
+    ],
+    [
+     "looks like",
+     "C",
+     "Ada"
+    ],
+    [
+     "an AND gate",
+     "assign y = a & b;",
+     "y <= a and b;"
+    ],
+    [
+     "types",
+     "relaxed",
+     "very strict"
+    ],
+    [
+     "often used",
+     "USA, India, Asia",
+     "Europe, aircraft, space"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "hdlview",
+   "cw": 6.4,
+   "lns": [
+    {
+     "t": "// version 1"
+    },
+    {
+     "t": "assign s = x ^ ci;"
+    },
+    {
+     "t": "assign x = a ^ b;"
+    },
+    {
+     "t": ""
+    },
+    {
+     "t": "// version 2",
+     "at": "0.1"
+    },
+    {
+     "t": "assign x = a ^ b;",
+     "at": "0.1"
+    },
+    {
+     "t": "assign s = x ^ ci;",
+     "at": "0.1"
+    }
+   ],
+   "hi": [
+    {
+     "at": "+0.3",
+     "k": 1,
+     "m": 2
+    },
+    {
+     "at": "0.1",
+     "k": 5,
+     "m": 2
+    }
+   ],
+   "hw": [
+    {
+     "kind": "tile",
+     "x": 0.0,
+     "y": 3.4,
+     "n": "a",
+     "t": "",
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "tile",
+     "x": 0.0,
+     "y": 2.2,
+     "n": "b",
+     "t": "",
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "tile",
+     "x": 0.0,
+     "y": 0.6,
+     "n": "ci",
+     "t": "",
+     "at": "+0.0",
+     "c": "hex"
+    },
+    {
+     "kind": "txt",
+     "x": 0.0,
+     "y": 4.05,
+     "t": "a",
+     "c": "dec"
+    },
+    {
+     "kind": "txt",
+     "x": 0.0,
+     "y": 1.55,
+     "t": "b",
+     "c": "dec"
+    },
+    {
+     "kind": "txt",
+     "x": 0.0,
+     "y": -0.05,
+     "t": "ci",
+     "c": "hex"
+    },
+    {
+     "kind": "tile",
+     "x": 7.4,
+     "y": 2.0,
+     "n": "s",
+     "t": "",
+     "at": "+0.0",
+     "c": "bin"
+    },
+    {
+     "kind": "txt",
+     "x": 7.4,
+     "y": 2.65,
+     "t": "s",
+     "c": "bin"
+    },
+    {
+     "kind": "gate",
+     "g": "xor",
+     "x": 2.5,
+     "y": 2.8,
+     "s": 0.8,
+     "i": [
+      "a",
+      "b"
+     ],
+     "o": "x"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "a",
+     "q": [
+      [
+       0.4,
+       3.4
+      ],
+      [
+       1.0,
+       3.4
+      ],
+      [
+       1.0,
+       3.2
+      ],
+      [
+       1.5,
+       3.2
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "b",
+     "q": [
+      [
+       0.4,
+       2.2
+      ],
+      [
+       1.0,
+       2.2
+      ],
+      [
+       1.0,
+       2.4
+      ],
+      [
+       1.5,
+       2.4
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "gate",
+     "g": "xor",
+     "x": 5.4,
+     "y": 2.0,
+     "s": 0.8,
+     "i": [
+      "x",
+      "ci"
+     ],
+     "o": "s"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "x",
+     "q": [
+      [
+       3.5,
+       2.8
+      ],
+      [
+       4.0,
+       2.8
+      ],
+      [
+       4.0,
+       2.4
+      ],
+      [
+       4.4,
+       2.4
+      ]
+     ],
+     "at": "+0.0",
+     "c": "oct"
+    },
+    {
+     "kind": "txt",
+     "x": 4.0,
+     "y": 3.15,
+     "t": "x",
+     "c": "oct"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "ci",
+     "q": [
+      [
+       0.4,
+       0.6
+      ],
+      [
+       3.6,
+       0.6
+      ],
+      [
+       3.6,
+       1.6
+      ],
+      [
+       4.4,
+       1.6
+      ]
+     ],
+     "at": "+0.0",
+     "c": "hex"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "s",
+     "q": [
+      [
+       6.4,
+       2.0
+      ],
+      [
+       7.0,
+       2.0
+      ]
+     ],
+     "at": "+0.0",
+     "c": "bin"
+    }
+   ],
+   "st": [
+    {
+     "at": "+1.0",
+     "v": "a=1 b=0 ci=0 x=1 s=1"
+    },
+    {
+     "at": "0.1",
+     "v": "a=1 b=0 ci=1 x=1 s=0"
+    },
+    {
+     "at": "0.2",
+     "v": "a=1 b=1 ci=1 x=0 s=1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "tricode",
+   "cols": [
+    {
+     "at": "+0.0",
+     "hd": "only for the simulator",
+     "c": "red",
+     "lns": [
+      "#10;",
+      "$display(s);",
+      "initial begin … end",
+      "real x;"
+     ],
+     "ft": "no hardware can do that"
+    },
+    {
+     "at": "0.1",
+     "hd": "becomes hardware",
+     "c": "bin",
+     "lns": [
+      "assign y = a & b;",
+      "always @(posedge clk)",
+      "if … else, case",
+      "a + b, a == b"
+     ],
+     "ft": "gates and flip-flops"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "hex",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "you ask for",
+    "the tool builds",
+    "from lesson"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    4.4,
+    5.6,
+    2.8
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "small, no hurry",
+     "ripple carry adder",
+     "73"
+    ],
+    [
+     "fast",
+     "carry look-ahead adder",
+     "75"
+    ],
+    [
+     "on an FPGA",
+     "ready carry chain",
+     "141"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "bin",
+   "cards": [
+    [
+     "assign y = ~(a & b);",
+     "oct"
+    ],
+    [
+     "3 inputs: is an odd number 1?",
+     "dec"
+    ],
+    [
+     "$display: in the chip?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "a",
+    "b": "b",
+    "S": "y",
+    "C": "",
+    "t": "HDL"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "first",
+  "half",
+  "par",
+  "three",
+  "inst",
+  "test",
+  "flow",
+  "arm",
+  "led",
+  "vhdl",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "About nineteen eighty, in a famous lab in America. On the floor lies a drawing of a chip, six meters wide and six meters long, glued together from many sheets. |And engineers with doctor titles crawl over it on their knees, with colored pencils, and check every single line. |If they miss one mistake, the chip is dead, and a year of work is lost. |Today, a phone chip has a hundred thousand times more transistors. Nobody crawls any more. We write! These six lines are a complete adder for eight bits. How can a text become a chip? Let's find out.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and forty five, |the hardware description language, H D L. From today on, you'll build circuits with your keyboard.",
+   "cap": ""
+  },
+  {
+   "scene": "first",
+   "say": "Let's write the smallest chip in the world, in the language Verilog. On the left the text, on the right what it means. |Module: here begins a new box, and its name is and gate. |In the brackets stand its legs. Two inputs, a and b, and one output, y. |And this is the only line that does something. Assign: the wire y always gets a and b. The sign with the two loops means: and. So a gate appears, and it's connected. |End module: the box is closed. One and one: one. That's a complete chip! Box, legs, content, end. Every design in the world has this form, from this gate up to a processor.",
+   "cap": "module → legs → content → endmodule"
+  },
+  {
+   "scene": "half",
+   "say": "Now a half adder. The box, two inputs, two outputs. You know it already. |First line: s is a exclusive or b. The little roof means exclusive or. A gate appears. |Second line: c is a and b. A second gate appears, beside the first one. |Test it: zero and one. The sum is one, no carry. |One and one: the sum is zero, and the carry is one. Look closely: both gates got the inputs at the same moment. The second line doesn't wait for the first one. That's the biggest difference to every language, that you know. Let's look at it more closely.",
+   "cap": "^ = XOR, & = AND, | = OR, ~ = NOT"
+  },
+  {
+   "scene": "par",
+   "say": "These two texts look like twins. But they mean something completely different! |On the left, C. The processor reads the first line, does it, then the second, then the third. One worker, one after the other. |On the right, Verilog. Every line is a piece of hardware: an adder, a multiplier, a comparator. All three stand there side by side, and all three work all the time, at once. If a changes, all of them answer immediately. So don't ask, what does this line do now? Ask: what does this line build? If you remember only one sentence of today, take this one.",
+   "cap": "C runs. Verilog builds"
+  },
+  {
+   "scene": "three",
+   "say": "You can describe the same circuit on three levels. Take the multiplexer from lesson seventy eight: if s is one, take b, else take a. |Gate level: you write down every gate. A not, two ands, one or. That's like describing a house by every single brick. |R T L, register transfer level: you say, what flows where. Is s one? Then b, else a. The question mark means exactly that. |Behavior: you say, what should happen. If s, then b, else a. That sounds like normal speech. The tool makes the same gates out of all three. In real life, engineers write the middle and the right way, and only the tool writes the left one.",
+   "cap": "Bricks, rooms, or wishes"
+  },
+  {
+   "scene": "inst",
+   "say": "You wrote the half adder once. Now use it like a chip out of a drawer! A full adder needs two of them. |Half adder, h one: take one, and call it h one. In the brackets, you connect its legs. |The second one, h two. It adds the incoming carry. |But between them, we need a wire inside of the box. That's why the line above says: wire s one. |And the last line: the carry comes from the first or from the second one. |Test: one, one, zero. Sum zero, carry one. That's two. |One, one, one: sum one, carry one. Three. |Zero, one, one: this time, the carry comes from the second box. That's how all big chips are made: small boxes, in bigger boxes, in even bigger ones.",
+   "cap": "Write once, use a thousand times"
+  },
+  {
+   "scene": "test",
+   "say": "Is it right? In the old days, you had to build the chip to know that. Now you write a second text, a test bench. It counts through all eight inputs, puts each one onto the full adder, waits ten time steps, and prints the answer. |And that's what my computer really printed. I ran exactly this text. Zero, one, one gives one zero, that's two. One, one, one gives one one, three. All eight are right! No wire, no solder, no money. For a big processor, companies let such tests run for months, on thousands of computers. More people write tests than design the chip itself.",
+   "cap": "Test it before you build it"
+  },
+  {
+   "scene": "flow",
+   "say": "And how does it go on? Five stations. |One: you write the text. |Two: you simulate, until every test is right. |Three: synthesis. A program reads your text, and turns it into gates and flip-flops. It also simplifies them. Do you remember the K maps? It does that for you, a million times. |Four: place and route. Every gate gets a place, every wire a way. You saw that in lesson one hundred and forty one, inside of the F P G A. |Five: load it into an F P G A, and it runs after some minutes. Or send it to a factory, then you get your own chip after some months.",
+   "cap": "Write → simulate → synthesize → place → chip"
+  },
+  {
+   "scene": "arm",
+   "say": "Does that really work, a processor out of a text? Here's a true story. |In nineteen eighty three, a small team in England wanted its own processor. They had no big money, and no big computers. |So one of them, Sophie Wilson, described the whole processor in a program: eight hundred and eight lines of BASIC. With that, they could try out every command, before there was any chip. |Then the chip was drawn, with only twenty five thousand transistors. |In April nineteen eighty five it came back from the factory, they switched it on, and it worked. It was the first A R M. Today, its grandchildren sit in nearly every phone in the world.",
+   "cap": "808 lines → the first ARM"
+  },
+  {
+   "scene": "led",
+   "say": "Now the place, where both worlds meet. |You program an S T M thirty two, and write this line of C, to switch on leg thirteen. The processor makes a store command out of it: this address, this number. The number goes out onto the bus. |And who's waiting there? Somewhere in the chip, somebody has written a few lines like these. If there's a write, and the address is exactly this one, then take the data into the register. And bit thirteen of the register goes out to the leg. So the mysterious registers from your data sheet are simply lines of Verilog, that somebody typed. Your line of C talks to the line of another engineer.",
+   "cap": "A register in the data sheet = a line of HDL"
+  },
+  {
+   "scene": "vhdl",
+   "say": "There are two big languages, and people love to fight about them. |Verilog was born in a small company in nineteen eighty four. V H D L comes from the American military, that wanted a clear description for every chip it bought. |Verilog looks like C. V H D L looks like Ada, with more words. |The AND gate is one line in both. |Verilog is relaxed, V H D L is strict, and complains about everything. That's annoying, but it finds mistakes early. |Which one should you learn? The thinking is the same. Start with Verilog, it's shorter. The other one then takes you two weeks.",
+   "cap": "Two languages, the same thinking"
+  },
+  {
+   "scene": "d1",
+   "say": "Look at version one. Here, x is used, before it's calculated! In C, that would be a mistake. |In version two, the lines are swapped. And both give exactly the same circuit, the one on the right. Why? Because each line is a gate, and it doesn't matter, which gate you put onto the table first. |Only the wires count: x goes from the first gate into the second one, in both versions. There's one exception, inside of an always block, and you'll meet it soon.",
+   "cap": "Gates on a table have no order"
+  },
+  {
+   "scene": "d2",
+   "say": "No. Verilog has two kinds of lines. On the left are lines for the simulator only: wait ten time steps, print something on the screen. How should a gate do that? A chip has no screen. |On the right are the lines, that can be built. They're called synthesizable. That's a long word, but every interview asks for it. So use the left side only in your test bench, and the right side for the chip.",
+   "cap": "Synthesizable = can be built"
+  },
+  {
+   "scene": "d3",
+   "say": "A wonderful question! In the text, there's only a plus. You tell the tool also, how quick it must be. |If there's plenty of time, it takes the small ripple adder. |If it's in a hurry, it takes the big one with carry look-ahead. |And in an F P G A, it uses a ready made carry chain. So was it useless to learn all those adders? No! If the tool says, too slow, you must know why, and what to change. The tool is quick, but it doesn't think. You do.",
+   "cap": "You say what, the tool chooses how"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Assign y is not, a and b. Which gate is that? |Number two. Write one line, that gives a one, if an odd number of the three inputs a, b, c is one. |Number three. You write display into your design. What happens to this line, when it becomes a chip? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "A text, that isn't executed, but built. That's an H D L. You've now seen wires and regs, a strange thirty two and an apostrophe, and brackets with numbers. What does all that mean? How wide is a wire, and what's an x? In the next lesson: the data types of Verilog. This is Get Your Roots. See you there.",
+   "cap": "Next: Verilog data types"
+  }
+ ]
+}

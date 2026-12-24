@@ -1,0 +1,2493 @@
+{
+ "id": "de147",
+ "title": "Combinational Circuits in Verilog",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "ops": "Your tools: the signs",
+  "addsub": "Worked example 1: plus and minus in one line",
+  "mux": "Worked example 2: a multiplexer with case",
+  "dec": "Worked example 3: a decoder in one line",
+  "seg": "Worked example 4: a digit with seven lamps",
+  "prio": "Worked example 5: who is most important?",
+  "latch": "The mistake that builds a memory",
+  "green": "Real example 1: exactly here, in the TV studio",
+  "alu": "Real example 2: exactly here, in the RISC-V processor",
+  "d1": "Common doubt: why is my enable ignored?",
+  "d2": "Common doubt: if … else if or case, is one quicker?",
+  "d3": "Common doubt: why the star in always @(*)?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "lifegrid",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 147,
+   "text": "Combinational Circuits in Verilog",
+   "size": 0.71
+  },
+  "ops": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 0.86,
+   "hd": [
+    "a = 1100, b = 1010",
+    "what it does",
+    "result"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    4.6,
+    6.0,
+    2.8
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "a & b",
+     "AND, bit by bit",
+     "1000"
+    ],
+    [
+     "a && b",
+     "both not zero?",
+     "1"
+    ],
+    [
+     "a ^ b",
+     "XOR, bit by bit",
+     "0110"
+    ],
+    [
+     "^a",
+     "XOR of all its bits",
+     "0"
+    ],
+    [
+     "a > b",
+     "compare",
+     "1"
+    ],
+    [
+     "a >> 1",
+     "push right: half",
+     "0110"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ]
+  },
+  "addsub": {
+   "type": "hdlview",
+   "cw": 6.9,
+   "lns": [
+    {
+     "t": "module addsub("
+    },
+    {
+     "t": "  input  [3:0] a, b,"
+    },
+    {
+     "t": "  input  m,"
+    },
+    {
+     "t": "  output [3:0] s,"
+    },
+    {
+     "t": "  output c);"
+    },
+    {
+     "t": "  assign {c, s} ="
+    },
+    {
+     "t": "    a + (b ^ {4{m}}) + m;"
+    },
+    {
+     "t": "endmodule"
+    }
+   ],
+   "hi": [
+    {
+     "at": "+0.3",
+     "k": 5,
+     "m": 2
+    }
+   ],
+   "hw": [
+    {
+     "kind": "box",
+     "x": 0.7,
+     "y": 3.4,
+     "w": 1.5,
+     "h": 1.3,
+     "t": "a",
+     "at": "+0.0",
+     "n": "a"
+    },
+    {
+     "kind": "box",
+     "x": 0.7,
+     "y": 1.2,
+     "w": 1.5,
+     "h": 1.3,
+     "t": "b",
+     "at": "+0.0",
+     "n": "b"
+    },
+    {
+     "kind": "tile",
+     "x": 0.7,
+     "y": -0.5,
+     "n": "m",
+     "t": "",
+     "at": "+0.0",
+     "c": "bin"
+    },
+    {
+     "kind": "txt",
+     "x": -0.15,
+     "y": -0.5,
+     "t": "m",
+     "c": "dec",
+     "at": "+0.0",
+     "h": 0.38
+    },
+    {
+     "kind": "box",
+     "x": 3.0,
+     "y": 1.2,
+     "w": 1.7,
+     "h": 1.3,
+     "t": "XOR",
+     "at": "+0.0",
+     "n": "x"
+    },
+    {
+     "kind": "box",
+     "x": 5.2,
+     "y": 2.3,
+     "w": 1.5,
+     "h": 3.4,
+     "t": "+",
+     "at": "+0.0",
+     "s": 0.9
+    },
+    {
+     "kind": "box",
+     "x": 7.15,
+     "y": 3.0,
+     "w": 1.2,
+     "h": 1.3,
+     "t": "s",
+     "at": "+0.0",
+     "n": "s"
+    },
+    {
+     "kind": "tile",
+     "x": 7.15,
+     "y": 1.3,
+     "n": "c",
+     "t": "",
+     "at": "+0.0",
+     "c": "bin",
+     "w": 0.7
+    },
+    {
+     "kind": "txt",
+     "x": 7.15,
+     "y": 0.65,
+     "t": "c",
+     "c": "red",
+     "at": "+0.0",
+     "h": 0.38
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "a",
+     "q": [
+      [
+       1.45,
+       3.4
+      ],
+      [
+       4.45,
+       3.4
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "b",
+     "q": [
+      [
+       1.45,
+       1.2
+      ],
+      [
+       2.15,
+       1.2
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "x",
+     "q": [
+      [
+       3.85,
+       1.2
+      ],
+      [
+       4.45,
+       1.2
+      ]
+     ],
+     "at": "+0.0",
+     "c": "oct"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "m",
+     "q": [
+      [
+       1.1,
+       -0.5
+      ],
+      [
+       3.0,
+       -0.5
+      ],
+      [
+       3.0,
+       0.55
+      ]
+     ],
+     "at": "+0.0",
+     "c": "hex"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "m",
+     "q": [
+      [
+       3.0,
+       -0.5
+      ],
+      [
+       5.2,
+       -0.5
+      ],
+      [
+       5.2,
+       0.6
+      ]
+     ],
+     "at": "+0.0",
+     "c": "hex"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "s",
+     "q": [
+      [
+       5.95,
+       3.0
+      ],
+      [
+       6.55,
+       3.0
+      ]
+     ],
+     "at": "+0.0",
+     "c": "bin"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "c",
+     "q": [
+      [
+       5.95,
+       1.3
+      ],
+      [
+       6.8,
+       1.3
+      ]
+     ],
+     "at": "+0.0",
+     "c": "red"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "a=9 b=5 m=0 x=5 s=14 c=0"
+    },
+    {
+     "at": "0.2",
+     "v": "m=1 x=10 s=4 c=1"
+    },
+    {
+     "at": "0.3",
+     "v": "a=3 b=7 m=1 x=8 s=12 c=0"
+    },
+    {
+     "at": "0.4",
+     "v": "a=12 b=7 m=0 x=7 s=3 c=1"
+    }
+   ]
+  },
+  "mux": {
+   "type": "hdlview",
+   "cw": 6.9,
+   "lns": [
+    {
+     "t": "always @(*)"
+    },
+    {
+     "t": "  case (s)"
+    },
+    {
+     "t": "    2'd0:    y = a;"
+    },
+    {
+     "t": "    2'd1:    y = b;"
+    },
+    {
+     "t": "    2'd2:    y = c;"
+    },
+    {
+     "t": "    default: y = d;"
+    },
+    {
+     "t": "  endcase"
+    }
+   ],
+   "hi": [
+    {
+     "at": "+0.3",
+     "k": 0
+    },
+    {
+     "at": "0.1",
+     "k": 2
+    },
+    {
+     "at": "0.2",
+     "k": 4
+    },
+    {
+     "at": "0.3",
+     "k": 5
+    }
+   ],
+   "hw": [
+    {
+     "kind": "box",
+     "x": 1.0,
+     "y": 3.9,
+     "w": 1.5,
+     "h": 1.0,
+     "t": "a",
+     "at": "+0.0",
+     "n": "a"
+    },
+    {
+     "kind": "box",
+     "x": 1.0,
+     "y": 2.75,
+     "w": 1.5,
+     "h": 1.0,
+     "t": "b",
+     "at": "+0.0",
+     "n": "b"
+    },
+    {
+     "kind": "box",
+     "x": 1.0,
+     "y": 1.6,
+     "w": 1.5,
+     "h": 1.0,
+     "t": "c",
+     "at": "+0.0",
+     "n": "c"
+    },
+    {
+     "kind": "box",
+     "x": 1.0,
+     "y": 0.45,
+     "w": 1.5,
+     "h": 1.0,
+     "t": "d",
+     "at": "+0.0",
+     "n": "d"
+    },
+    {
+     "kind": "mux",
+     "x": 4.0,
+     "y": 2.15,
+     "w": 1.5,
+     "h": 4.4,
+     "t": "case",
+     "s": 0.45
+    },
+    {
+     "kind": "box",
+     "x": 6.8,
+     "y": 2.15,
+     "w": 1.6,
+     "h": 1.3,
+     "t": "y",
+     "at": "+0.0",
+     "n": "y"
+    },
+    {
+     "kind": "tile",
+     "x": 4.0,
+     "y": -1.0,
+     "n": "s",
+     "t": "",
+     "at": "+0.0",
+     "c": "bin",
+     "w": 0.9
+    },
+    {
+     "kind": "txt",
+     "x": 3.1,
+     "y": -1.0,
+     "t": "s",
+     "c": "hex",
+     "at": "+0.0",
+     "h": 0.38
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "wa",
+     "q": [
+      [
+       1.75,
+       3.9
+      ],
+      [
+       3.25,
+       3.9
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "wb",
+     "q": [
+      [
+       1.75,
+       2.75
+      ],
+      [
+       3.25,
+       2.75
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "wc",
+     "q": [
+      [
+       1.75,
+       1.6
+      ],
+      [
+       3.25,
+       1.6
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "wd",
+     "q": [
+      [
+       1.75,
+       0.45
+      ],
+      [
+       3.25,
+       0.45
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "y",
+     "q": [
+      [
+       4.75,
+       2.15
+      ],
+      [
+       6.0,
+       2.15
+      ]
+     ],
+     "at": "+0.0",
+     "c": "bin"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "on",
+     "q": [
+      [
+       4.0,
+       -0.55
+      ],
+      [
+       4.0,
+       -0.05
+      ]
+     ],
+     "at": "+0.0",
+     "c": "hex"
+    }
+   ],
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "a=11 b=22 c=33 d=44 wa=0 wb=0 wc=0 wd=0"
+    },
+    {
+     "at": "0.1",
+     "v": "s=0 wa=1 y=11 on=1"
+    },
+    {
+     "at": "0.2",
+     "v": "s=2 wa=0 wc=1 y=33"
+    },
+    {
+     "at": "0.3",
+     "v": "s=3 wc=0 wd=1 y=44"
+    },
+    {
+     "at": "0.4",
+     "v": "b=55 s=1 wd=0 wb=1 y=55"
+    }
+   ]
+  },
+  "dec": {
+   "type": "hdlview",
+   "cw": 6.9,
+   "lns": [
+    {
+     "t": "module decoder("
+    },
+    {
+     "t": "  input  en,"
+    },
+    {
+     "t": "  input  [1:0] a,"
+    },
+    {
+     "t": "  output [3:0] y);"
+    },
+    {
+     "t": "  assign y = en ?"
+    },
+    {
+     "t": "    4'b0001 << a :"
+    },
+    {
+     "t": "    4'b0000;"
+    },
+    {
+     "t": "endmodule"
+    }
+   ],
+   "hi": [
+    {
+     "at": "+0.3",
+     "k": 4,
+     "m": 3
+    },
+    {
+     "at": "0.1",
+     "k": 5
+    },
+    {
+     "at": "0.4",
+     "k": 6
+    }
+   ],
+   "hw": [
+    {
+     "kind": "tile",
+     "x": 0.6,
+     "y": 2.8,
+     "n": "a",
+     "t": "",
+     "at": "+0.0",
+     "c": "bin",
+     "w": 0.95
+    },
+    {
+     "kind": "txt",
+     "x": 0.6,
+     "y": 3.6,
+     "t": "a",
+     "c": "dec",
+     "at": "+0.0",
+     "h": 0.38
+    },
+    {
+     "kind": "tile",
+     "x": 0.6,
+     "y": 0.6,
+     "n": "en",
+     "t": "",
+     "at": "+0.0",
+     "c": "hex",
+     "w": 0.95
+    },
+    {
+     "kind": "txt",
+     "x": 0.6,
+     "y": -0.2,
+     "t": "en",
+     "c": "hex",
+     "at": "+0.0",
+     "h": 0.38
+    },
+    {
+     "kind": "box",
+     "x": 3.2,
+     "y": 1.8,
+     "w": 2.2,
+     "h": 4.8,
+     "t": "1 << a",
+     "s": 0.45
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "a",
+     "q": [
+      [
+       1.1,
+       2.8
+      ],
+      [
+       2.1,
+       2.8
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "en",
+     "q": [
+      [
+       1.1,
+       0.6
+      ],
+      [
+       2.1,
+       0.6
+      ]
+     ],
+     "at": "+0.0",
+     "c": "hex"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "y0",
+     "q": [
+      [
+       4.3,
+       0.15
+      ],
+      [
+       5.6,
+       0.15
+      ]
+     ],
+     "at": "+0.0",
+     "c": "bin"
+    },
+    {
+     "kind": "lamp",
+     "x": 6.1,
+     "y": 0.15,
+     "w": 0.8,
+     "h": 0.8,
+     "n": "y0",
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "kind": "txt",
+     "x": 7.1,
+     "y": 0.15,
+     "t": "y[0]",
+     "c": "white",
+     "at": "+0.0",
+     "h": 0.34
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "y1",
+     "q": [
+      [
+       4.3,
+       1.25
+      ],
+      [
+       5.6,
+       1.25
+      ]
+     ],
+     "at": "+0.0",
+     "c": "bin"
+    },
+    {
+     "kind": "lamp",
+     "x": 6.1,
+     "y": 1.25,
+     "w": 0.8,
+     "h": 0.8,
+     "n": "y1",
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "kind": "txt",
+     "x": 7.1,
+     "y": 1.25,
+     "t": "y[1]",
+     "c": "white",
+     "at": "+0.0",
+     "h": 0.34
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "y2",
+     "q": [
+      [
+       4.3,
+       2.35
+      ],
+      [
+       5.6,
+       2.35
+      ]
+     ],
+     "at": "+0.0",
+     "c": "bin"
+    },
+    {
+     "kind": "lamp",
+     "x": 6.1,
+     "y": 2.35,
+     "w": 0.8,
+     "h": 0.8,
+     "n": "y2",
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "kind": "txt",
+     "x": 7.1,
+     "y": 2.35,
+     "t": "y[2]",
+     "c": "white",
+     "at": "+0.0",
+     "h": 0.34
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "y3",
+     "q": [
+      [
+       4.3,
+       3.45
+      ],
+      [
+       5.6,
+       3.45
+      ]
+     ],
+     "at": "+0.0",
+     "c": "bin"
+    },
+    {
+     "kind": "lamp",
+     "x": 6.1,
+     "y": 3.45,
+     "w": 0.8,
+     "h": 0.8,
+     "n": "y3",
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "kind": "txt",
+     "x": 7.1,
+     "y": 3.45,
+     "t": "y[3]",
+     "c": "white",
+     "at": "+0.0",
+     "h": 0.34
+    }
+   ],
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "a=0 en=1 y0=1 y1=0 y2=0 y3=0"
+    },
+    {
+     "at": "0.1",
+     "v": "a=0"
+    },
+    {
+     "at": "0.2",
+     "v": "a=2 y0=0 y2=1"
+    },
+    {
+     "at": "0.3",
+     "v": "a=3 y2=0 y3=1"
+    },
+    {
+     "at": "0.4",
+     "v": "en=0 y3=0"
+    }
+   ]
+  },
+  "seg": {
+   "type": "hdlview",
+   "cw": 7.0,
+   "lns": [
+    {
+     "t": "case (n)      // abcdefg"
+    },
+    {
+     "t": "  0: g = 7'b1111110;"
+    },
+    {
+     "t": "  1: g = 7'b0110000;"
+    },
+    {
+     "t": "  2: g = 7'b1101101;"
+    },
+    {
+     "t": "  3: g = 7'b1111001;"
+    },
+    {
+     "t": "  4: g = 7'b0110011;"
+    },
+    {
+     "t": "  5: g = 7'b1011011;"
+    },
+    {
+     "t": "  6: g = 7'b1011111;"
+    },
+    {
+     "t": "  7: g = 7'b1110000;"
+    },
+    {
+     "t": "  8: g = 7'b1111111;"
+    },
+    {
+     "t": "  9: g = 7'b1111011;"
+    },
+    {
+     "t": "  default: g = 7'b0;"
+    }
+   ],
+   "hi": [
+    {
+     "at": "+0.3",
+     "k": 0
+    },
+    {
+     "at": "0.1",
+     "k": 2
+    },
+    {
+     "at": "0.2",
+     "k": 5
+    },
+    {
+     "at": "0.3",
+     "k": 8
+    },
+    {
+     "at": "0.4",
+     "k": 9
+    },
+    {
+     "at": "0.5",
+     "k": 11
+    }
+   ],
+   "hw": [
+    {
+     "kind": "tile",
+     "x": 1.2,
+     "y": 2.0,
+     "n": "n",
+     "t": "",
+     "at": "+0.0",
+     "c": "bin",
+     "w": 1.1
+    },
+    {
+     "kind": "txt",
+     "x": 1.2,
+     "y": 2.9,
+     "t": "n",
+     "c": "dec",
+     "at": "+0.0",
+     "h": 0.38
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "q": [
+      [
+       1.8,
+       2.0
+      ],
+      [
+       3.3,
+       2.0
+      ]
+     ],
+     "c": "dec"
+    },
+    {
+     "kind": "seg7",
+     "x": 5.4,
+     "y": 2.0,
+     "n": "n",
+     "s": 2.0
+    },
+    {
+     "kind": "txt",
+     "x": 5.4,
+     "y": -1.0,
+     "n": "g",
+     "c": "bin",
+     "h": 0.8
+    }
+   ],
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "n=0 g=1111110"
+    },
+    {
+     "at": "0.1",
+     "v": "n=1 g=0110000"
+    },
+    {
+     "at": "0.2",
+     "v": "n=4 g=0110011"
+    },
+    {
+     "at": "0.3",
+     "v": "n=7 g=1110000"
+    },
+    {
+     "at": "0.4",
+     "v": "n=8 g=1111111"
+    },
+    {
+     "at": "0.5",
+     "v": "n=~ g=0000000"
+    }
+   ]
+  },
+  "prio": {
+   "type": "hdlview",
+   "cw": 7.0,
+   "lns": [
+    {
+     "t": "always @(*)"
+    },
+    {
+     "t": "  if      (r[3]) y = 3;"
+    },
+    {
+     "t": "  else if (r[2]) y = 2;"
+    },
+    {
+     "t": "  else if (r[1]) y = 1;"
+    },
+    {
+     "t": "  else           y = 0;"
+    },
+    {
+     "t": ""
+    },
+    {
+     "t": "assign valid = |r;"
+    }
+   ],
+   "hi": [
+    {
+     "at": "+0.3",
+     "k": 1,
+     "m": 4
+    },
+    {
+     "at": "0.1",
+     "k": 2
+    },
+    {
+     "at": "0.2",
+     "k": 1
+    },
+    {
+     "at": "0.3",
+     "k": 4
+    },
+    {
+     "at": "0.4",
+     "k": 6
+    }
+   ],
+   "hw": [
+    {
+     "kind": "lamp",
+     "x": 1.5,
+     "y": 0.2,
+     "w": 0.85,
+     "h": 0.85,
+     "n": "r0",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "kind": "txt",
+     "x": 0.35,
+     "y": 0.2,
+     "t": "r[0]",
+     "c": "white",
+     "at": "+0.0",
+     "h": 0.36
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "r0",
+     "q": [
+      [
+       1.95,
+       0.2
+      ],
+      [
+       3.2,
+       0.2
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "lamp",
+     "x": 1.5,
+     "y": 1.3499999999999999,
+     "w": 0.85,
+     "h": 0.85,
+     "n": "r1",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "kind": "txt",
+     "x": 0.35,
+     "y": 1.3499999999999999,
+     "t": "r[1]",
+     "c": "white",
+     "at": "+0.0",
+     "h": 0.36
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "r1",
+     "q": [
+      [
+       1.95,
+       1.3499999999999999
+      ],
+      [
+       3.2,
+       1.3499999999999999
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "lamp",
+     "x": 1.5,
+     "y": 2.5,
+     "w": 0.85,
+     "h": 0.85,
+     "n": "r2",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "kind": "txt",
+     "x": 0.35,
+     "y": 2.5,
+     "t": "r[2]",
+     "c": "white",
+     "at": "+0.0",
+     "h": 0.36
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "r2",
+     "q": [
+      [
+       1.95,
+       2.5
+      ],
+      [
+       3.2,
+       2.5
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "lamp",
+     "x": 1.5,
+     "y": 3.65,
+     "w": 0.85,
+     "h": 0.85,
+     "n": "r3",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "kind": "txt",
+     "x": 0.35,
+     "y": 3.65,
+     "t": "r[3]",
+     "c": "white",
+     "at": "+0.0",
+     "h": 0.36
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "r3",
+     "q": [
+      [
+       1.95,
+       3.65
+      ],
+      [
+       3.2,
+       3.65
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "box",
+     "x": 4.2,
+     "y": 1.9,
+     "w": 2.0,
+     "h": 4.6,
+     "t": "priority",
+     "s": 0.4
+    },
+    {
+     "kind": "box",
+     "x": 6.9,
+     "y": 2.9,
+     "w": 1.5,
+     "h": 1.4,
+     "t": "y",
+     "at": "+0.0",
+     "n": "y"
+    },
+    {
+     "kind": "tile",
+     "x": 6.9,
+     "y": 0.6,
+     "n": "v",
+     "t": "",
+     "at": "+0.0",
+     "c": "bin",
+     "w": 0.95
+    },
+    {
+     "kind": "txt",
+     "x": 6.9,
+     "y": -0.2,
+     "t": "valid",
+     "c": "bin",
+     "at": "+0.0",
+     "h": 0.34
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "q": [
+      [
+       5.2,
+       2.9
+      ],
+      [
+       6.15,
+       2.9
+      ]
+     ],
+     "c": "bin"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "v",
+     "q": [
+      [
+       5.2,
+       0.6
+      ],
+      [
+       6.4,
+       0.6
+      ]
+     ],
+     "at": "+0.0",
+     "c": "bin"
+    }
+   ],
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "r3=0 r2=0 r1=0 r0=0 y=0 v=0"
+    },
+    {
+     "at": "0.1",
+     "v": "r2=1 r1=1 y=2 v=1"
+    },
+    {
+     "at": "0.2",
+     "v": "r3=1 r2=0 r1=1 y=3"
+    },
+    {
+     "at": "0.3",
+     "v": "r3=0 r1=0 r0=1 y=0"
+    },
+    {
+     "at": "0.4",
+     "v": "r0=0 y=0 v=0"
+    }
+   ]
+  },
+  "latch": {
+   "type": "hdlview",
+   "cw": 6.6,
+   "lns": [
+    {
+     "t": "always @(*)"
+    },
+    {
+     "t": "  if (en) y = a;"
+    },
+    {
+     "t": ""
+    },
+    {
+     "t": "// better:",
+     "at": "0.4"
+    },
+    {
+     "t": "always @(*) begin",
+     "at": "0.4"
+    },
+    {
+     "t": "  y = 0;    // always",
+     "at": "0.4"
+    },
+    {
+     "t": "  if (en) y = a;",
+     "at": "0.4"
+    },
+    {
+     "t": "end",
+     "at": "0.4"
+    }
+   ],
+   "hi": [
+    {
+     "at": "+0.3",
+     "k": 1
+    },
+    {
+     "at": "0.4",
+     "k": 5
+    }
+   ],
+   "hw": [
+    {
+     "kind": "tile",
+     "x": 0.7,
+     "y": 3.0,
+     "n": "a",
+     "t": "",
+     "at": "+0.0",
+     "c": "bin",
+     "w": 0.95
+    },
+    {
+     "kind": "txt",
+     "x": 0.7,
+     "y": 3.8,
+     "t": "a",
+     "c": "dec",
+     "at": "+0.0",
+     "h": 0.38
+    },
+    {
+     "kind": "tile",
+     "x": 0.7,
+     "y": 0.8,
+     "n": "en",
+     "t": "",
+     "at": "+0.0",
+     "c": "hex",
+     "w": 0.95
+    },
+    {
+     "kind": "txt",
+     "x": 0.7,
+     "y": 0.0,
+     "t": "en",
+     "c": "hex",
+     "at": "+0.0",
+     "h": 0.38
+    },
+    {
+     "kind": "ff",
+     "x": 3.9,
+     "y": 1.9,
+     "w": 2.4,
+     "h": 3.6,
+     "t": "",
+     "n": "kind",
+     "at": "+0.0"
+    },
+    {
+     "kind": "tile",
+     "x": 7.0,
+     "y": 1.9,
+     "n": "y",
+     "t": "",
+     "at": "+0.0",
+     "c": "bin",
+     "w": 0.95
+    },
+    {
+     "kind": "txt",
+     "x": 7.0,
+     "y": 2.7,
+     "t": "y",
+     "c": "bin",
+     "at": "+0.0",
+     "h": 0.38
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "a",
+     "q": [
+      [
+       1.2,
+       3.0
+      ],
+      [
+       2.7,
+       3.0
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "en",
+     "q": [
+      [
+       1.2,
+       0.8
+      ],
+      [
+       2.7,
+       0.8
+      ]
+     ],
+     "at": "+0.0",
+     "c": "hex"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "y",
+     "q": [
+      [
+       5.1,
+       1.9
+      ],
+      [
+       6.5,
+       1.9
+      ]
+     ],
+     "at": "+0.0",
+     "c": "bin"
+    }
+   ],
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "kind=? a=0 en=1 y=0"
+    },
+    {
+     "at": "0.1",
+     "v": "a=1 en=1 y=1"
+    },
+    {
+     "at": "0.2",
+     "v": "a=0 en=0 y=1"
+    },
+    {
+     "at": "0.3",
+     "v": "kind=LATCH!"
+    },
+    {
+     "at": "0.4",
+     "v": "kind=AND y=0"
+    },
+    {
+     "at": "0.5",
+     "v": "kind=AND a=1 en=1 y=1"
+    }
+   ]
+  },
+  "green": {
+   "type": "greenkey",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "alu": {
+   "type": "hdlview",
+   "cw": 7.2,
+   "lns": [
+    {
+     "t": "// PicoRV32, shortened"
+    },
+    {
+     "t": "case (1'b1)"
+    },
+    {
+     "t": "  is_add: out = add_sub;"
+    },
+    {
+     "t": "  is_xor: out = op1 ^ op2;"
+    },
+    {
+     "t": "  is_or:  out = op1 | op2;"
+    },
+    {
+     "t": "  is_and: out = op1 & op2;"
+    },
+    {
+     "t": "  is_shl: out = shl;"
+    },
+    {
+     "t": "endcase"
+    }
+   ],
+   "hi": [
+    {
+     "at": "0.1",
+     "k": 2,
+     "m": 5
+    },
+    {
+     "at": "0.2",
+     "k": 2
+    },
+    {
+     "at": "0.3",
+     "k": 5
+    },
+    {
+     "at": "0.4",
+     "k": 6
+    }
+   ],
+   "hw": [
+    {
+     "kind": "box",
+     "x": 0.75,
+     "y": 3.3,
+     "w": 1.3,
+     "h": 1.2,
+     "t": "op1",
+     "at": "+0.0",
+     "n": "p"
+    },
+    {
+     "kind": "box",
+     "x": 0.75,
+     "y": 0.6,
+     "w": 1.3,
+     "h": 1.2,
+     "t": "op2",
+     "at": "+0.0",
+     "n": "q"
+    },
+    {
+     "kind": "box",
+     "x": 3.1,
+     "y": 4.1,
+     "w": 1.6,
+     "h": 0.98,
+     "t": "+",
+     "at": "+0.0",
+     "n": "r1"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "w1",
+     "q": [
+      [
+       3.9,
+       4.1
+      ],
+      [
+       5.0,
+       4.1
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "box",
+     "x": 3.1,
+     "y": 3.0199999999999996,
+     "w": 1.6,
+     "h": 0.98,
+     "t": "XOR",
+     "at": "+0.0",
+     "n": "r2"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "w2",
+     "q": [
+      [
+       3.9,
+       3.0199999999999996
+      ],
+      [
+       5.0,
+       3.0199999999999996
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "box",
+     "x": 3.1,
+     "y": 1.9399999999999995,
+     "w": 1.6,
+     "h": 0.98,
+     "t": "OR",
+     "at": "+0.0",
+     "n": "r3"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "w3",
+     "q": [
+      [
+       3.9,
+       1.9399999999999995
+      ],
+      [
+       5.0,
+       1.9399999999999995
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "box",
+     "x": 3.1,
+     "y": 0.8599999999999994,
+     "w": 1.6,
+     "h": 0.98,
+     "t": "AND",
+     "at": "+0.0",
+     "n": "r4"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "w4",
+     "q": [
+      [
+       3.9,
+       0.8599999999999994
+      ],
+      [
+       5.0,
+       0.8599999999999994
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "box",
+     "x": 3.1,
+     "y": -0.22000000000000064,
+     "w": 1.6,
+     "h": 0.98,
+     "t": "<<",
+     "at": "+0.0",
+     "n": "r5"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "w5",
+     "q": [
+      [
+       3.9,
+       -0.22000000000000064
+      ],
+      [
+       5.0,
+       -0.22000000000000064
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "q": [
+      [
+       1.4,
+       3.3
+      ],
+      [
+       1.85,
+       3.3
+      ],
+      [
+       1.85,
+       1.94
+      ],
+      [
+       2.3,
+       1.94
+      ]
+     ],
+     "c": "oct"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "q": [
+      [
+       1.4,
+       0.6
+      ],
+      [
+       1.85,
+       0.6
+      ],
+      [
+       1.85,
+       1.94
+      ]
+     ],
+     "c": "oct"
+    },
+    {
+     "kind": "mux",
+     "x": 5.4,
+     "y": 1.94,
+     "w": 0.85,
+     "h": 5.0,
+     "t": "",
+     "at": "+0.0"
+    },
+    {
+     "kind": "box",
+     "x": 7.0,
+     "y": 1.94,
+     "w": 1.4,
+     "h": 1.3,
+     "t": "out",
+     "at": "+0.0",
+     "n": "o"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "o",
+     "q": [
+      [
+       5.85,
+       1.94
+      ],
+      [
+       6.3,
+       1.94
+      ]
+     ],
+     "at": "+0.0",
+     "c": "bin"
+    }
+   ],
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "p=13 q=3 w1=0 w2=0 w3=0 w4=0 w5=0"
+    },
+    {
+     "at": "0.1",
+     "v": "r1=16 r2=14 r3=15 r4=1 r5=104"
+    },
+    {
+     "at": "0.2",
+     "v": "w1=1 o=16"
+    },
+    {
+     "at": "0.3",
+     "v": "w1=0 w4=1 o=1"
+    },
+    {
+     "at": "0.4",
+     "v": "w4=0 w5=1 o=104"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "hdlview",
+   "cw": 6.6,
+   "lns": [
+    {
+     "t": "assign y1 = a | b & en;"
+    },
+    {
+     "t": ""
+    },
+    {
+     "t": ""
+    },
+    {
+     "t": "assign y2 = (a | b) & en;",
+     "at": "0.2"
+    }
+   ],
+   "hi": [
+    {
+     "at": "+0.3",
+     "k": 0
+    },
+    {
+     "at": "0.2",
+     "k": 3
+    }
+   ],
+   "hw": [
+    {
+     "kind": "tile",
+     "x": -0.1,
+     "y": 3.9,
+     "n": "a",
+     "t": "",
+     "at": "+0.0",
+     "c": "dec",
+     "w": 0.7
+    },
+    {
+     "kind": "tile",
+     "x": -0.1,
+     "y": 3.0,
+     "n": "b",
+     "t": "",
+     "at": "+0.0",
+     "c": "dec",
+     "w": 0.7
+    },
+    {
+     "kind": "tile",
+     "x": -0.1,
+     "y": 2.1,
+     "n": "en",
+     "t": "",
+     "at": "+0.0",
+     "c": "hex",
+     "w": 0.7
+    },
+    {
+     "kind": "txt",
+     "x": -0.75,
+     "y": 3.9,
+     "t": "a",
+     "c": "dec",
+     "at": "+0.0",
+     "h": 0.38
+    },
+    {
+     "kind": "txt",
+     "x": -0.75,
+     "y": 3.0,
+     "t": "b",
+     "c": "dec",
+     "at": "+0.0",
+     "h": 0.38
+    },
+    {
+     "kind": "txt",
+     "x": -0.75,
+     "y": 2.1,
+     "t": "en",
+     "c": "hex",
+     "at": "+0.0",
+     "h": 0.38
+    },
+    {
+     "kind": "gate",
+     "g": "and",
+     "x": 2.6,
+     "y": 2.6,
+     "s": 0.6,
+     "i": [
+      "b",
+      "en"
+     ],
+     "o": "p",
+     "at": "+0.0"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "b",
+     "q": [
+      [
+       0.25,
+       3.0
+      ],
+      [
+       1.85,
+       3.0
+      ],
+      [
+       1.85,
+       2.9
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "en",
+     "q": [
+      [
+       0.25,
+       2.1
+      ],
+      [
+       1.85,
+       2.1
+      ],
+      [
+       1.85,
+       2.3
+      ]
+     ],
+     "at": "+0.0",
+     "c": "hex"
+    },
+    {
+     "kind": "gate",
+     "g": "or",
+     "x": 5.0,
+     "y": 3.4,
+     "s": 0.6,
+     "i": [
+      "a",
+      "p"
+     ],
+     "o": "y1",
+     "at": "+0.0"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "a",
+     "q": [
+      [
+       0.25,
+       3.9
+      ],
+      [
+       4.25,
+       3.9
+      ],
+      [
+       4.25,
+       3.7
+      ]
+     ],
+     "at": "+0.0",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "p",
+     "q": [
+      [
+       3.35,
+       2.6
+      ],
+      [
+       4.25,
+       2.6
+      ],
+      [
+       4.25,
+       3.1
+      ]
+     ],
+     "at": "+0.0",
+     "c": "oct"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "y1",
+     "q": [
+      [
+       5.75,
+       3.4
+      ],
+      [
+       6.8,
+       3.4
+      ]
+     ],
+     "at": "+0.0",
+     "c": "red"
+    },
+    {
+     "kind": "tile",
+     "x": 7.2,
+     "y": 3.4,
+     "n": "y1",
+     "t": "",
+     "at": "+0.0",
+     "c": "red",
+     "w": 0.8
+    },
+    {
+     "kind": "txt",
+     "x": 7.2,
+     "y": 4.1,
+     "t": "y1",
+     "c": "red",
+     "at": "+0.0",
+     "h": 0.38
+    },
+    {
+     "kind": "tile",
+     "x": -0.1,
+     "y": 0.9,
+     "n": "a",
+     "t": "",
+     "at": "0.2",
+     "c": "dec",
+     "w": 0.7
+    },
+    {
+     "kind": "tile",
+     "x": -0.1,
+     "y": 0.0,
+     "n": "b",
+     "t": "",
+     "at": "0.2",
+     "c": "dec",
+     "w": 0.7
+    },
+    {
+     "kind": "tile",
+     "x": -0.1,
+     "y": -0.9,
+     "n": "en",
+     "t": "",
+     "at": "0.2",
+     "c": "hex",
+     "w": 0.7
+    },
+    {
+     "kind": "gate",
+     "g": "or",
+     "x": 2.6,
+     "y": 0.45,
+     "s": 0.6,
+     "i": [
+      "a",
+      "b"
+     ],
+     "o": "q",
+     "at": "0.2"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "a",
+     "q": [
+      [
+       0.25,
+       0.9
+      ],
+      [
+       1.85,
+       0.9
+      ],
+      [
+       1.85,
+       0.75
+      ]
+     ],
+     "at": "0.2",
+     "c": "dec"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "b",
+     "q": [
+      [
+       0.25,
+       0.0
+      ],
+      [
+       1.85,
+       0.0
+      ],
+      [
+       1.85,
+       0.15
+      ]
+     ],
+     "at": "0.2",
+     "c": "dec"
+    },
+    {
+     "kind": "gate",
+     "g": "and",
+     "x": 5.0,
+     "y": -0.1,
+     "s": 0.6,
+     "i": [
+      "q",
+      "en"
+     ],
+     "o": "y2",
+     "at": "0.2"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "q",
+     "q": [
+      [
+       3.35,
+       0.45
+      ],
+      [
+       4.25,
+       0.45
+      ],
+      [
+       4.25,
+       0.2
+      ]
+     ],
+     "at": "0.2",
+     "c": "oct"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "en",
+     "q": [
+      [
+       0.25,
+       -0.9
+      ],
+      [
+       4.25,
+       -0.9
+      ],
+      [
+       4.25,
+       -0.4
+      ]
+     ],
+     "at": "0.2",
+     "c": "hex"
+    },
+    {
+     "kind": "wire",
+     "x": 0,
+     "y": 0,
+     "n": "y2",
+     "q": [
+      [
+       5.75,
+       -0.1
+      ],
+      [
+       6.8,
+       -0.1
+      ]
+     ],
+     "at": "0.2",
+     "c": "bin"
+    },
+    {
+     "kind": "tile",
+     "x": 7.2,
+     "y": -0.1,
+     "n": "y2",
+     "t": "",
+     "at": "0.2",
+     "c": "bin",
+     "w": 0.8
+    },
+    {
+     "kind": "txt",
+     "x": 7.2,
+     "y": 0.6,
+     "t": "y2",
+     "c": "bin",
+     "at": "0.2",
+     "h": 0.38
+    }
+   ],
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "a=1 b=0 en=0 p=0 y1=1 q=1 y2=0"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "muxchain",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d3": {
+   "acc": "red",
+   "type": "seqwave",
+   "grp": 2,
+   "go": [
+    "+0.2",
+    "+0.5",
+    "0.1",
+    "0.2",
+    "0.2",
+    "0.2"
+   ],
+   "sigs": [
+    {
+     "n": "a",
+     "v": "001111001111",
+     "c": "dec"
+    },
+    {
+     "n": "b",
+     "v": "000011111100",
+     "c": "oct"
+    },
+    {
+     "n": "chip",
+     "v": "000011001100",
+     "c": "bin"
+    },
+    {
+     "n": "screen",
+     "v": "000000001111",
+     "c": "red"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "bin",
+   "cards": [
+    [
+     "4'b1100 | 4'b1010 = ?",
+     "oct"
+    ],
+    [
+     "^4'b0111 = ?",
+     "dec"
+    ],
+    [
+     "2 of 4 cases, no default?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "a",
+    "b": "b",
+    "S": "y",
+    "C": "",
+    "t": "@(*)"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "ops",
+  "addsub",
+  "mux",
+  "dec",
+  "seg",
+  "prio",
+  "latch",
+  "green",
+  "alu",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Look at these dots. They crawl, they grow, they die. It looks alive! It's called the Game of Life, and a mathematician invented it in nineteen seventy. |Every dot looks only at its eight neighbors. |Three living neighbors: a new dot is born. |Two or three: a living dot lives on. |Everything else: it dies, alone, or because it's too crowded. |And that's the whole world, in one single line of Verilog! Copy it ten thousand times, and ten thousand dots decide at the same moment. No processor can do that. Today you learn to write such lines: circuits without memory, combinational circuits.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and forty seven, |combinational circuits in Verilog. You built them with gates in the lessons seventy to ninety. Now each one gets a few lines.",
+   "cap": ""
+  },
+  {
+   "scene": "ops",
+   "say": "First, your tools. Let a be twelve, and b be ten. |One and sign works bit by bit, like four and gates: one zero zero zero. |Two and signs ask only: are both not zero? Yes, so the answer is one single bit, a one. Mixing up these two is the most frequent mistake of beginners! |The roof is exclusive or, bit by bit: zero one one zero. |But a roof in front of only one number takes all its bits together: that's the parity, from the lesson on parity. Two ones, so zero. |Compare: is twelve bigger than ten? One. |And two arrows push the bits. One place to the right is half: six. That costs no gate at all, only wires.",
+   "cap": "& = bits, && = whole numbers"
+  },
+  {
+   "scene": "addsub",
+   "say": "Do you remember the adder that can also subtract? A row of exclusive ors in front of b, and the switch m. Here's the same in one line. Four times m makes four copies of the switch. |m is zero: b goes through unchanged. Nine plus five: fourteen, no carry. |m is one: all bits of b are turned. Five becomes ten, plus one more from m. The result is four, and the carry is one. Nine minus five is four! |Three minus seven: seven becomes eight, three plus eight plus one is twelve. Twelve? With a sign, one one zero zero is minus four. Right! |And twelve plus seven: nineteen doesn't fit into four bits. Three, and a carry of one: sixteen plus three. The curly brackets on the left catch both together, carry and sum.",
+   "cap": "{c, s} catches the carry, too"
+  },
+  {
+   "scene": "mux",
+   "say": "Bigger choices need an always block. At, star, in brackets means: whenever anything changes, calculate again. And case is like the switch in C, but it becomes a multiplexer. |s is zero: the first line is right, y is a, eleven. |s is two: y is c, thirty three. |s is three: that's the default, everything else. y is d, forty four. |And now b changes, and s is one: y shows the new b at once, fifty five. No clock, nobody has to call anything. It's only wires and gates!",
+   "cap": "always @(*) + case = multiplexer"
+  },
+  {
+   "scene": "dec",
+   "say": "A two to four decoder: one of four lamps shall be on. You could write a table with four rows. But there's a trick: take a one, and push it to the left, a times. |a is zero: don't push. Lamp zero is on. |a is two: push it two times. Zero one zero zero, lamp two. |a is three: lamp three. |And if enable is zero, take the other side of the colon: all off. A three to eight decoder? Just write eight bits instead of four. The line stays the same!",
+   "cap": "1 << a = a one walks to place a"
+  },
+  {
+   "scene": "seg",
+   "say": "Do you remember the seven K maps for the seven segment digit? In Verilog, you write only the table! Every line says, which of the lamps a to g are on. |One: only b and c. |Four: b, c, f and g. |Seven: a, b, c. |Eight: all seven. |And everything above nine: dark, that's the default line. You typed the truth table, and the tool does the seven K maps for you, in a blink.",
+   "cap": "Type the table, the tool does the K maps"
+  },
+  {
+   "scene": "prio",
+   "say": "If the order matters, use if and else if. The first true line wins. Four devices want something from the processor, and number three is the most important one. |Two and one call. Is it three? No. Is it two? Yes! So y is two, and one must wait. |Three and one: three wins. |Only zero calls: y is zero. |But if nobody calls, y is also zero! So how do you know the difference? With valid: a bar in front of r is the or of all bits. Now it's zero: nobody's there.",
+   "cap": "if … else if = the first one wins"
+  },
+  {
+   "scene": "latch",
+   "say": "I promised you a trap. If enable, then y is a. Looks fine, doesn't it? |Enable is one, a is one: y is one. |Now enable is zero. What shall y be? You never said it! So the tool thinks: keep the old value. |And for keeping, you need a memory. It builds a latch, that you never wanted. In a big chip, that's a mistake, that you search for weeks. |The easy way out: at the beginning, give every output a value. y is zero, always. Then the if may change it. Now it's only an and gate. |So the rule for circuits without memory: in every case, every output gets a value.",
+   "cap": "Every output needs a value, in every case"
+  },
+  {
+   "scene": "green",
+   "say": "The weather man on TV stands in front of a green wall. Who puts the map behind him? A chip, with a line that you can write now! |For each pixel, it asks: is green big, and are red and blue small? If yes, take the map, else take the camera. That's a comparator and a multiplexer. |A full HD picture sends one hundred forty eight million pixels every second. A processor with three gigahertz would have only twenty ticks for each one. The line of Verilog doesn't even notice. It just stands there, and the pixels rush through. |And if he puts on a green tie? Then the map shines through his chest! The circuit does exactly what you wrote, no more.",
+   "cap": "green > 200 and red, blue < 100 ? map : camera"
+  },
+  {
+   "scene": "alu",
+   "say": "And here's the heart of the open processor from the last lesson. This is its real A L U, only a bit shorter. Two numbers come in, thirteen and three. |All five answers are calculated at the same moment, always: sixteen, fourteen, fifteen, one, and one hundred and four. |The command says add: the case takes the sixteen. |The command says and: it takes the one. |And shift left by three places, thirteen times eight: one hundred and four. The other four results are thrown away. That sounds like waste, but it's quick. You wrote exactly this multiplexer five minutes ago. That's how close you are to a real processor!",
+   "cap": "Calculate everything, choose one"
+  },
+  {
+   "scene": "d1",
+   "say": "Enable is zero, everything should be off. But y one is one! |Why? In school, times comes before plus. Here, and comes before or. So only b goes through the enable, and a walks past it. You even find this mistake in priority encoders on well known learning websites. |With brackets, it's right: first a or b, and then the enable. If you're not sure, put brackets. They cost nothing.",
+   "cap": "AND before OR: use brackets"
+  },
+  {
+   "scene": "d2",
+   "say": "Yes, often! Eight inputs. |With a long chain of else if, the tool may build seven switches one behind the other. The last one waits for all the others. |With case, it builds a tree: only three switches on the way. So use the chain only, if somebody really has to come first. For a simple choice, use case. Modern tools can repair many of these, but they can't guess, what you meant.",
+   "cap": "Chain = priority, tree = choice"
+  },
+  {
+   "scene": "d3",
+   "say": "The star means: watch everything. In old books, you still see a list: always at a. Then the simulator only looks, when a changes. y should be a and b. |Here b goes to one, and nobody in the simulator notices it. The real chip shows a one, your screen shows a zero! |And at the end, b goes away, and the screen still shows a one. So your test says one thing, and the chip does another. That's the worst kind of mistake. With the star, it can't happen. Always write the star!",
+   "cap": "The star = watch all inputs"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. One one zero zero, or, one zero one zero, bit by bit. What's the result? |Number two. A roof in front of zero one one one. Which single bit comes out? |Number three. You write a case with two of the four values, and forget the default. What does the tool build? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Adders, multiplexers, decoders, priority, and an A L U: every one of them in a few lines. But all of them forget everything at once. Now we need the clock! In the next lesson: flip-flops, counters and state machines in Verilog, and why there are two different equal signs. This is Get Your Roots. See you there.",
+   "cap": "Next: sequential circuits in Verilog"
+  }
+ ]
+}

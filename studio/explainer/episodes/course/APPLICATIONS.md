@@ -151,6 +151,9 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 141 FPGA | Mars rover whose landing chip became a driving chip (hook), one chip that becomes three old game machines, the chip behind the converter in the oscilloscope of the lab, small one in a phone of 2016 |
 | 142 Types of ICs | engineer without holidays makes one of the first chips in 1958 (hook), black drop on the board of a calculator, all chips on the board of a phone, dust on the wafer and chiplets, what 3 nm means |
 | 143 Logic families | strip of lights that goes crazy on a 3.3 V board and the translator 74HCT (hook, example), current that changes the side in the TV cable (idea of ECL), phone made of TTL needs a power station, FT pins of an STM32 |
+| 144 CPU architecture | rover of 1997 on Mars with an 80C85 (hook), addressing modes in a C program (pointer = drawer number on a note), 8085 beside STM32F103 and a phone core, the byte 32H twice in one program, sleep command of a phone |
+| 145 Hardware Description Language | chip drawing of 6 × 6 meters with crawling engineers (hook, Bell Labs), first ARM as 808 lines of BASIC, GPIOC->ODR of an STM32 as Verilog lines, tool picks the adder for a + b |
+| 146 Verilog data types | freight train with 256 axles that becomes invisible (hook), pixel of a small color display from 24 to 16 bits, register file of an open RISC-V processor (PicoRV32), sum of 200 + 100 in 8 wires (doubt) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
