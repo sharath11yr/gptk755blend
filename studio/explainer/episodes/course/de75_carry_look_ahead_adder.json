@@ -1,0 +1,614 @@
+{
+ "id": "de75",
+ "title": "Carry Look-Ahead Adder",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "ask": "Ask every column at the same time",
+  "see": "Now you can see every carry",
+  "stairs": "The formulas are stairs",
+  "circ": "The circuit for C2",
+  "ex1": "Worked example 1: eleven plus six",
+  "time": "Worked example 2: how much faster?",
+  "count": "Worked example 3: how many gates does it cost?",
+  "train": "Real example 1: a train that brakes",
+  "babb": "Real example 2: a machine that can foresee",
+  "d1": "Common doubt: my book says P = A OR B. Who is right?",
+  "d2": "Common doubt: C2 needs C1. Where did the waiting go?",
+  "d3": "Common doubt: why not all 64 bits in one step?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "carqueue",
+   "acc": "bin",
+   "steps": [
+    "0.1",
+    "0.2"
+   ],
+   "D": 26
+  },
+  "title": {
+   "type": "title",
+   "n": 75,
+   "text": "Carry Look-Ahead Adder",
+   "size": 0.95
+  },
+  "ask": {
+   "type": "gproom",
+   "acc": "dec",
+   "A": 14,
+   "B": 2,
+   "ask": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.3"
+   ],
+   "rows": [
+    {
+     "at": "0.4",
+     "e": "G = A · B",
+     "x": -3.4,
+     "y": -0.95,
+     "h": 0.6
+    },
+    {
+     "at": "0.4",
+     "e": "P = A ⊕ B",
+     "x": 3.4,
+     "y": -0.95,
+     "h": 0.6
+    }
+   ]
+  },
+  "see": {
+   "type": "gproom",
+   "acc": "bin",
+   "A": 14,
+   "B": 2,
+   "ask": [
+    "+0.0",
+    "+0.0",
+    "+0.0",
+    "+0.0"
+   ],
+   "run": "0.1"
+  },
+  "stairs": {
+   "type": "cstairs",
+   "acc": "hex",
+   "h": 0.41,
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.5",
+    "0.6"
+   ],
+   "rds": [
+    {
+     "at": "0.2",
+     "r": 2,
+     "t": 0
+    },
+    {
+     "at": "0.3",
+     "r": 2,
+     "t": 1
+    },
+    {
+     "at": "0.4",
+     "r": 2,
+     "t": 2
+    },
+    {
+     "at": "0.5",
+     "r": 0,
+     "t": 0
+    }
+   ]
+  },
+  "circ": {
+   "type": "netlab",
+   "acc": "oct",
+   "v0": "10010",
+   "ins": [
+    {
+     "n": "G1",
+     "x": -6.9,
+     "y": 4.0
+    },
+    {
+     "n": "P1",
+     "x": -6.9,
+     "y": 2.9
+    },
+    {
+     "n": "G0",
+     "x": -6.9,
+     "y": 1.75
+    },
+    {
+     "n": "P0",
+     "x": -6.9,
+     "y": 0.35
+    },
+    {
+     "n": "C0",
+     "x": -6.9,
+     "y": -0.95
+    }
+   ],
+   "gs": [
+    {
+     "n": "U",
+     "k": "and",
+     "x": -1.6,
+     "y": 2.3,
+     "in": [
+      [
+       "P1",
+       -4.6
+      ],
+      [
+       "G0",
+       -3.7
+      ]
+     ],
+     "s": 0.8,
+     "L": 0.3,
+     "c": "bin"
+    },
+    {
+     "n": "W",
+     "k": "and",
+     "x": -1.6,
+     "y": 0.0,
+     "in": [
+      [
+       "P1",
+       -4.6
+      ],
+      [
+       "P0",
+       -3.7
+      ],
+      [
+       "C0",
+       -3.7
+      ]
+     ],
+     "s": 0.8,
+     "L": 0.3,
+     "c": "bin"
+    },
+    {
+     "n": "O",
+     "k": "or",
+     "x": 2.6,
+     "y": 2.3,
+     "in": [
+      [
+       "G1",
+       0.6
+      ],
+      [
+       "U",
+       0.6
+      ],
+      [
+       "W",
+       0.6
+      ]
+     ],
+     "s": 1.0,
+     "L": 0.35,
+     "c": "dec"
+    }
+   ],
+   "outs": [
+    {
+     "of": "O",
+     "n": "C2",
+     "x": 5.6,
+     "y": 2.3,
+     "c": "dec"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.2",
+     "v": "01100"
+    },
+    {
+     "at": "0.3",
+     "v": "01011"
+    }
+   ],
+   "labs": [
+    {
+     "at": "0.1",
+     "t": "first AND",
+     "x": -1.6,
+     "y": -1.3,
+     "h": 0.42,
+     "c": "bin"
+    },
+    {
+     "at": "0.1",
+     "t": "then OR",
+     "x": 2.6,
+     "y": 0.9,
+     "h": 0.42,
+     "c": "dec"
+    }
+   ]
+  },
+  "ex1": {
+   "type": "gproom",
+   "acc": "oct",
+   "A": 11,
+   "B": 6,
+   "nol": 1,
+   "ask": [
+    "0.1",
+    "0.1",
+    "0.1",
+    "0.1"
+   ],
+   "run": "0.2",
+   "sum": "0.3"
+  },
+  "time": {
+   "type": "racebars",
+   "acc": "red",
+   "it": [
+    {
+     "at": "+0.0",
+     "n": 4,
+     "a": 8,
+     "b": 4
+    },
+    {
+     "at": "0.2",
+     "n": 16,
+     "a": 32,
+     "b": 4
+    }
+   ]
+  },
+  "count": {
+   "type": "cstairs",
+   "acc": "dec",
+   "h": 0.41,
+   "steps": [
+    "+0.0",
+    "+0.0",
+    "+0.0",
+    "+0.0"
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "1 + 2 + 3 + 4 = 10 AND gates",
+     "x": 0,
+     "y": -0.95,
+     "h": 0.55,
+     "c": "bin",
+     "till": "0.2"
+    },
+    {
+     "at": "0.2",
+     "t": "8 bits: 1 + 2 + … + 8 = 36 AND gates",
+     "x": 0,
+     "y": -0.95,
+     "h": 0.55,
+     "c": "dec"
+    }
+   ]
+  },
+  "train": {
+   "type": "trainbrake",
+   "acc": "red",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "babb": {
+   "type": "foresee",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "netlab",
+   "v0": "00",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.9,
+     "y": 3.5
+    },
+    {
+     "n": "B",
+     "x": -6.9,
+     "y": 2.1
+    }
+   ],
+   "gs": [
+    {
+     "n": "G",
+     "k": "and",
+     "x": -1.4,
+     "y": 3.6,
+     "in": [
+      [
+       "A",
+       -5.0
+      ],
+      [
+       "B",
+       -4.3
+      ]
+     ],
+     "s": 0.72,
+     "L": 0.35,
+     "c": "dec"
+    },
+    {
+     "n": "X",
+     "k": "xor",
+     "x": -1.4,
+     "y": 1.7,
+     "in": [
+      [
+       "A",
+       -5.0
+      ],
+      [
+       "B",
+       -4.3
+      ]
+     ],
+     "s": 0.72,
+     "L": 0.35,
+     "c": "bin"
+    },
+    {
+     "n": "O",
+     "k": "or",
+     "x": -1.4,
+     "y": -0.2,
+     "in": [
+      [
+       "A",
+       -5.0
+      ],
+      [
+       "B",
+       -4.3
+      ]
+     ],
+     "s": 0.72,
+     "L": 0.35,
+     "c": "oct"
+    }
+   ],
+   "outs": [
+    {
+     "of": "G",
+     "n": "G",
+     "x": 1.6,
+     "y": 3.6,
+     "c": "dec"
+    },
+    {
+     "of": "X",
+     "n": "P1",
+     "t": "P",
+     "x": 1.6,
+     "y": 1.7,
+     "c": "bin"
+    },
+    {
+     "of": "O",
+     "n": "P2",
+     "t": "P in some books",
+     "x": 1.6,
+     "y": -0.2,
+     "c": "oct"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "10"
+    },
+    {
+     "at": "0.2",
+     "v": "11"
+    }
+   ],
+   "labs": [
+    {
+     "at": "0.2",
+     "t": "G is 1: P does not matter",
+     "x": 5.4,
+     "y": 3.6,
+     "h": 0.4,
+     "c": "dec"
+    },
+    {
+     "at": "0.3",
+     "t": "good for the sum, too",
+     "x": 5.4,
+     "y": 1.7,
+     "h": 0.4,
+     "c": "bin"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "cstairs",
+   "h": 0.5,
+   "dy": 3.2,
+   "x": -4.6,
+   "steps": [
+    "+0.0",
+    "0.2"
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "C2 = G1 + P1 · C1",
+     "x": -1.9,
+     "y": 2.5,
+     "h": 0.55,
+     "c": "red"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "cgroups",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "A = 1, B = 1: G? P?",
+     "bin"
+    ],
+    [
+     "0111 + 0001: who passes?",
+     "oct"
+    ],
+    [
+     "C5 = ?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "A",
+    "b": "B",
+    "S": "G?",
+    "C": "P?",
+    "t": "one column"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "ask",
+  "ex1",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Seven cars wait at a red light. |Green! But the last car doesn't move. The first one starts, then the second one, then the third. Everybody waits for the car in front. You know this already. It is the carry of our adder! |And now imagine, that every driver looks at the light, and not at the car in front. All seven start at the same moment. That is exactly how the fast adders of today work.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson seventy five. |The carry look ahead adder. Here, nobody waits for his neighbour.",
+   "cap": ""
+  },
+  {
+   "scene": "ask",
+   "say": "The trick is a question, that every column can answer alone. It only needs its own two bits. |Zero and zero. If a carry comes in, it is simply swallowed. This column stops it. |One and one. That is already two! This column makes a carry, always. We call it G, for generate. |One and zero. Alone, it makes nothing. But if a carry comes in, it hands it on. We call it P, for propagate. |So G is A and B. P is A XOR B. And all columns answer at the same time.",
+   "cap": "Makes, passes, or stops"
+  },
+  {
+   "scene": "see",
+   "say": "Fourteen plus two. The answers are here: stops, makes, passes, passes. |And now you see all the carries at one glance. The second column makes one, and all the others on the left pass it on. So C two, C three and C four are one. We didn't add anything yet! We only asked: who makes a carry, and do all the others behind him pass it?",
+   "cap": "Who makes it, and does everybody pass it?"
+  },
+  {
+   "scene": "stairs",
+   "say": "Now write this question as a formula. |C one. The first column makes it. Or it passes, and C zero comes in. |C two. Column one makes it. |Or column zero makes it, and one passes. |Or C zero comes in, and both of them pass. |C three. The same story, one step longer. |And C four. Do you see the stairs? You never have to learn these formulas. Who makes it, and does everybody after him pass it?",
+   "cap": "Yellow makes, green passes"
+  },
+  {
+   "scene": "circ",
+   "say": "As a circuit, it looks like this. Here, column one makes the carry alone. |And count the gates on the way. First AND, then OR. Never more than two! |Now column zero makes it, and column one passes it on. |And now C zero comes in, and both pass it. The carry doesn't walk from column to column any more. Every column has its own short way.",
+   "cap": "Every carry: one AND, one OR"
+  },
+  {
+   "scene": "ex1",
+   "say": "Eleven plus six. Ask all four columns. |From the right: passes, makes, passes, passes. |Now the carries. Nothing comes into the first one, so nothing goes out. The second one makes a carry, and the next two pass it. |And the sum? P is already A XOR B. So take it, and one more XOR with the carry that comes in. One, zero, zero, zero. And in front, the last carry. Seventeen!",
+   "cap": "Sum = P XOR the carry that comes in"
+  },
+  {
+   "scene": "time",
+   "say": "Count the gates on the longest way. Four bits. The ripple carry adder needs one gate for P, two for every carry, and one for the sum. Eight. |The look ahead adder needs one gate for G and P, AND and OR for all the carries together, and one XOR for the sum. Four. |And now sixteen bits. Ripple carry: thirty two gates! Look ahead: still four. At least on paper. In a moment, you will see why.",
+   "cap": "More bits, the same time"
+  },
+  {
+   "scene": "count",
+   "say": "In the exam, they ask: how many gates do you need for all the carries of four bits? Just count the stairs. Every dotted group is one AND gate. |One, two, three, four. Together ten. And one OR gate for every line, so four. |For eight bits, one plus two, and so on, up to eight. Thirty six. So the fast adder costs many more gates. Speed has a price!",
+   "cap": "Count the stairs"
+  },
+  {
+   "scene": "train",
+   "say": "A goods train can be longer than one kilometre. And now, the driver brakes. |In the classic system, the signal is air in a pipe. It runs from wagon to wagon, so the last one brakes some seconds later. And the wagons behind push the ones in front. |Some modern trains send an electric signal. Every wagon hears it at the same time, and all of them brake together. It is the same idea: don't wait for your neighbour.",
+   "cap": "One signal for everybody"
+  },
+  {
+   "scene": "babb",
+   "say": "Almost two hundred years ago, Charles Babbage planned a computer out of wheels, for numbers with about fifty digits. |Nine, nine, nine, plus one. Wheel after wheel! That was far too slow for him. |So he wrote, that he must teach the machine to foresee. To see a whole row of nines before, and turn all of them together. The big machine was never finished. But his idea is inside of every phone today.",
+   "cap": "A 9 passes the carry on, like our P"
+  },
+  {
+   "scene": "d1",
+   "say": "Both are right! |One and zero. XOR says one, OR says one. |They are only different for one and one. But then, G already makes the carry. So it doesn't matter, what P says. |I take the XOR, because we need it anyway for the sum. One gate, two jobs.",
+   "cap": "For the carry, both work"
+  },
+  {
+   "scene": "d2",
+   "say": "A good question. C one is this line. |And C two is really: column one makes it, or it passes, and C one comes in. So we would have to wait for C one. |But we know what C one is! Put the whole line in its place, and open the brackets. Now C one is gone, and only G, P and C zero are left. They are all there from the beginning. So nobody waits.",
+   "cap": "Put the formula of C1 inside"
+  },
+  {
+   "scene": "d3",
+   "say": "Because the stairs get too long. For the last carry of sixty four bits, you would need an AND gate with sixty five legs! Such a gate is slow. |So we make groups of four. |Every group answers the same two questions for all its columns. Do you make a carry? Do you pass one on? |And above them sits one more look ahead, that asks only the groups. Like a teacher, who asks the class leaders and not every single student. So even many bits need only a few steps.",
+   "cap": "Groups of four, and a boss above them"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. A and B are both one. What are G and P? |Number two. Zero one one one, plus one. Which columns make a carry, and which ones pass it? |Number three. Build the next step of the stairs. How does the formula of C five begin, and how does it end? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "This adder is very fast, but it needs many gates. In the next lesson, we go to the other side. One single full adder, and it can add numbers of any length. This is Get Your Roots. See you there.",
+   "cap": "Next: the serial adder"
+  }
+ ],
+ "letterA": "gate"
+}

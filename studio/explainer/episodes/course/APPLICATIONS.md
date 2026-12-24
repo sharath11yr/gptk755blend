@@ -82,6 +82,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 72 Full Subtractor | cleaning robot measures the room with light (hook), PULL UP warning in the cockpit, 600 coins on an 8-bit game computer |
 | 73 Parallel Adder | calculator of Blaise Pascal from 1642 (hook), last second of the year 2099, two adder chips in a row, 64 bits against one tick of a phone |
 | 74 Adder-Subtractor | Curta: calculator for one hand, pull the crank for minus (hook), remove the singer from a song (left minus right), scooter with two wheels that balances |
+| 75 Carry Look-Ahead Adder | seven cars at a green light (hook), goods train that brakes with an electric signal, Babbage teaches his machine to foresee, teacher asks the class leaders (doubt) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
