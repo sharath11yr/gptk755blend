@@ -1,0 +1,623 @@
+{
+ "id": "de120",
+ "title": "Ripple (Asynchronous) Counter",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "look": "First look, then build",
+  "build": "Now we build it",
+  "wave": "The same as a timing diagram",
+  "ex1": "Worked example 1: what is inside after many clocks?",
+  "slow": "The problem: it needs time",
+  "ex2": "Worked example 2: how fast may the clock be?",
+  "down": "Counting down",
+  "updown": "Both in one counter",
+  "rule": "The trap of the exam: which edge?",
+  "watch": "Real example 1: exactly here, in a quartz watch",
+  "stm": "Real example 2: exactly here in the clock of an STM32",
+  "power": "Because it saves the battery",
+  "chip": "Real example 3: the chip in the lab",
+  "d1": "Common doubt: does it count wrong, because of the wrong numbers?",
+  "d2": "Common doubt: in my book, A stands on the left side!",
+  "d3": "Common doubt: why not a slower quartz, then I need fewer flip-flops?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "marbletoy",
+   "go": "+0.6",
+   "per": 56,
+   "lim": 9
+  },
+  "title": {
+   "type": "title",
+   "n": 120,
+   "text": "Ripple Counter",
+   "size": 1.1
+  },
+  "look": {
+   "type": "falltab",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6",
+    "0.7",
+    "0.8"
+   ]
+  },
+  "build": {
+   "type": "ripcirc",
+   "acc": "oct",
+   "n": 3,
+   "st": [
+    {
+     "at": "0.1"
+    },
+    {
+     "at": "0.2"
+    },
+    {
+     "at": "0.3"
+    },
+    {
+     "at": "0.4"
+    }
+   ],
+   "dl": 12
+  },
+  "wave": {
+   "type": "seqwave",
+   "acc": "hex",
+   "grp": 4,
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "marks": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+   ],
+   "sigs": [
+    {
+     "n": "clock",
+     "v": "01010101010101010",
+     "c": "oct"
+    },
+    {
+     "n": "QA",
+     "v": "00110011001100110",
+     "c": "dec"
+    },
+    {
+     "n": "QB",
+     "v": "00001111000011110",
+     "c": "hex"
+    },
+    {
+     "n": "QC",
+     "v": "00000000111111110",
+     "c": "bin"
+    }
+   ]
+  },
+  "ex1": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.0,
+   "hd": [
+    "clocks",
+    "take away full rounds of 16",
+    "left",
+    "D C B A"
+   ],
+   "cds": [
+    "dec",
+    "oct",
+    "hex",
+    "bin"
+   ],
+   "ws": [
+    2.0,
+    5.2,
+    1.8,
+    3.2
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "11",
+     "no full round",
+     "11",
+     "1 0 1 1"
+    ],
+    [
+     "37",
+     "37 − 16 − 16",
+     "5",
+     "0 1 0 1"
+    ],
+    [
+     "100",
+     "100 − 96",
+     "4",
+     "0 1 0 0"
+    ],
+    [
+     "64",
+     "64 − 64",
+     "0",
+     "0 0 0 0"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "slow": {
+   "type": "ripcirc",
+   "acc": "red",
+   "n": 4,
+   "q0": 7,
+   "st": [
+    {
+     "at": "0.1"
+    }
+   ],
+   "dl": 48,
+   "ns": 10
+  },
+  "ex2": {
+   "type": "stab",
+   "acc": "oct",
+   "dy": 1.0,
+   "hd": [
+    "flip-flops",
+    "all delays together",
+    "fastest clock"
+   ],
+   "cds": [
+    "dec",
+    "red",
+    "bin"
+   ],
+   "ws": [
+    4.2,
+    4.6,
+    3.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "4 of 10 ns",
+     "4 × 10 = 40 ns",
+     "1000 ÷ 40 = 25 MHz"
+    ],
+    [
+     "8 of 10 ns",
+     "8 × 10 = 80 ns",
+     "1000 ÷ 80 = 12.5 MHz"
+    ],
+    [
+     "4 of 25 ns",
+     "4 × 25 = 100 ns",
+     "1000 ÷ 100 = 10 MHz"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "down": {
+   "type": "ripcirc",
+   "acc": "hex",
+   "n": 3,
+   "q0": 5,
+   "dn": 1,
+   "st": [
+    {
+     "at": "0.1"
+    },
+    {
+     "at": "0.2"
+    },
+    {
+     "at": "0.3"
+    }
+   ],
+   "dl": 12
+  },
+  "updown": {
+   "type": "ripcirc",
+   "acc": "dec",
+   "n": 3,
+   "q0": 2,
+   "sw": [
+    {
+     "at": "0.3",
+     "m": 1
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1"
+    },
+    {
+     "at": "0.2"
+    },
+    {
+     "at": "0.4"
+    },
+    {
+     "at": "0.5"
+    },
+    {
+     "at": "0.6"
+    }
+   ],
+   "dl": 11
+  },
+  "rule": {
+   "type": "stab",
+   "acc": "red",
+   "dy": 1.0,
+   "hd": [
+    "clock input",
+    "wire from",
+    "counts"
+   ],
+   "cds": [
+    "oct",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    4.6,
+    3.6,
+    4.0
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "falling edge (ball)",
+     "Q",
+     "up"
+    ],
+    [
+     "falling edge (ball)",
+     "Q̄",
+     "down"
+    ],
+    [
+     "rising edge (no ball)",
+     "Q",
+     "down"
+    ],
+    [
+     "rising edge (no ball)",
+     "Q̄",
+     "up"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "watch": {
+   "type": "quartzw",
+   "acc": "dec",
+   "go": "0.1",
+   "per": 17
+  },
+  "stm": {
+   "type": "divchain",
+   "acc": "bin",
+   "q": "32,768 Hz",
+   "its": [
+    {
+     "at": "0.1",
+     "h": "÷ 128",
+     "b": "asynchronous",
+     "o": "256 Hz"
+    },
+    {
+     "at": "0.2",
+     "h": "÷ 256",
+     "b": "synchronous",
+     "o": "1 Hz"
+    }
+   ]
+  },
+  "power": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.0,
+   "hd": [
+    "15 flip-flops",
+    "clocks per second",
+    ""
+   ],
+   "cds": [
+    "white",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    4.2,
+    5.8,
+    2.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "all get the clock",
+     "15 × 32,768 = 491,520",
+     "100 %"
+    ],
+    [
+     "one wakes the next",
+     "32,768 + 16,384 + … + 2",
+     "= 65,534"
+    ],
+    [
+     "ripple needs",
+     "65,534 ÷ 491,520",
+     "13 %"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "chip": {
+   "type": "ls93",
+   "acc": "oct",
+   "link": "0.1",
+   "go": "0.2",
+   "per": 22,
+   "says": "÷ 2 only"
+  },
+  "d1": {
+   "acc": "red",
+   "type": "ripcirc",
+   "n": 4,
+   "q0": 3,
+   "st": [
+    {
+     "at": "0.1"
+    },
+    {
+     "at": "0.2"
+    }
+   ],
+   "dl": 26,
+   "ns": 10
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "ripcirc",
+   "n": 3,
+   "q0": 3,
+   "mir": 1,
+   "st": [
+    {
+     "at": "0.1"
+    },
+    {
+     "at": "0.2"
+    }
+   ],
+   "dl": 13
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "quartz",
+    "flip-flops",
+    "problem"
+   ],
+   "cds": [
+    "dec",
+    "oct",
+    "white"
+   ],
+   "ws": [
+    3.4,
+    3.0,
+    6.0
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "1,024 Hz",
+     "10",
+     "crystal is too big for a watch"
+    ],
+    [
+     "32,768 Hz",
+     "15",
+     "small, and saves energy"
+    ],
+    [
+     "4,194,304 Hz",
+     "22",
+     "needs more energy"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "4 flip-flops, 21 clocks",
+     "oct"
+    ],
+    [
+     "5 of 8 ns: fastest?",
+     "dec"
+    ],
+    [
+     "rising edge, from Q?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "CLK",
+    "b": "M",
+    "S": "Q",
+    "C": "",
+    "t": "RIPPLE"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "ex1",
+  "rule",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is a wooden board with four small switches, and marbles. No battery, no wire, no chip. Every marble that falls in at the top turns the first switch. And sometimes, it rolls on, and turns the next one too. And now read the numbers below: one, two, three, four. The marbles are counting, in binary! A toy like this was sold in the nineteen sixties. And exactly the same idea is ticking in the watch on your wrist.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and twenty, |the ripple counter, also called asynchronous counter.",
+   "cap": ""
+  },
+  {
+   "scene": "look",
+   "say": "Before we build it, let's look at the numbers, one below the other. |Zero. |One. The right bit turns. |Two. It turns again, and it falls from one to zero. And exactly there, its left neighbour turns too! |Three. The right bit goes up, and the neighbour does nothing. |Four. The right one falls, so the middle one turns. It falls too, so the left one turns. |Five. |Six. |Seven. So there's only one rule: when your right neighbour falls from one to zero, you turn. That's all. Nothing to memorize.",
+   "cap": "Right neighbour falls 1 → 0: turn!"
+  },
+  {
+   "scene": "build",
+   "say": "Who can turn at every click? The T flip-flop, with T always at one. And who reacts, when something falls? A clock input with falling edge. The small ball in front of it says that. So we only need wires: the output Q of one flip-flop is the clock of the next one. |Click. A turns to one. Its output goes up, so B doesn't care. |Click. A falls! And that wakes up B. Two. |Click. A goes up. Three. |Click. A falls, B falls, and C turns. Four. Only the first flip-flop sees the real clock. All the others are woken up by their neighbour.",
+   "cap": "Q of one = clock of the next"
+  },
+  {
+   "scene": "wave",
+   "say": "In the exam, you have to draw it. The easy way: draw one line after the other, and always look only at the line above. |The clock falls, so Q A turns. Falls again, turns again. |Now forget the clock. Look only at Q A. Whenever it falls, Q B turns. |And whenever Q B falls, Q C turns. Finished! And if you read one column from the bottom to the top, you have the number.",
+   "cap": "Look only at the line above"
+  },
+  {
+   "scene": "ex1",
+   "say": "A favorite question: four flip-flops, all zero at the start. What do you read after so many clocks? Four flip-flops, so one round is sixteen. |Eleven clocks: no full round. Eleven is one, zero, one, one. |Thirty seven: take away sixteen, and sixteen again. Five is left, zero, one, zero, one. |One hundred: six full rounds are ninety six, so four is left. |Sixty four: exactly four rounds. Nothing is left, it stands at zero again.",
+   "cap": "Only the rest counts"
+  },
+  {
+   "scene": "slow",
+   "say": "Every flip-flop needs a little time to turn, let's say ten nanoseconds. That's no problem, if only one of them turns. But look at the step from seven to eight, in very slow motion. |A falls: we read six. Only then B hears it, and falls: four. Then C falls: zero. And then D goes up: eight. From seven to eight, over six, four, and zero! These wrong numbers live only for a few nanoseconds, but they're there. The change runs through the counter like a small wave on the water. That's called ripple, and that's where the name comes from.",
+   "cap": "7 → 6 → 4 → 0 → 8"
+  },
+  {
+   "scene": "ex2",
+   "say": "The next clock should come, only when the wave has arrived at the end. So we add all the delays. And here's a small trick for the calculation: one thousand, divided by the nanoseconds, gives you megahertz. |Four flip-flops of ten nanoseconds: forty. One thousand divided by forty is twenty five megahertz. |Eight of them: eighty nanoseconds, only twelve point five megahertz. |Four slower ones, with twenty five: one hundred nanoseconds, ten megahertz. Every flip-flop more makes the counter slower. Remember this, it's the reason for the next lesson.",
+   "cap": "1000 ÷ ns = MHz"
+  },
+  {
+   "scene": "down",
+   "say": "And how does it count backwards? Take the wire from the other output, Q bar. It always does the opposite: when Q goes up, Q bar falls. So now, the next one turns, when its neighbour goes up from zero to one. We start with five. |A falls from one to zero, nobody else turns. Four. |A goes up, so B turns. It goes up too, so C turns. Three! |A falls. Two. Only one wire is different, and it counts down.",
+   "cap": "From Q̄: it counts down"
+  },
+  {
+   "scene": "updown",
+   "say": "Now put a small two to one multiplexer into every wire. A line M decides, which output goes to the next flip-flop. M is zero, so it takes Q. |Click, three. |Click, four. |Now M is one, and it takes Q bar. |Click, three. |Click, two. |Click, one. That's an up-down ripple counter.",
+   "cap": "M chooses Q or Q̄"
+  },
+  {
+   "scene": "rule",
+   "say": "In the exam, they like to change the edge. You don't need to learn this table, because there's only one question: when does the next one turn? If it turns when Q falls, it counts up. If it turns when Q goes up, it counts down. |Falling edge and Q: it turns, when Q falls. Up. |Falling edge and Q bar: Q bar falls, when Q goes up. Down. |Rising edge and Q: it turns, when Q goes up. Down. |And rising edge with Q bar: Q bar rises, when Q falls. Up again.",
+   "cap": "Turns when Q falls = up"
+  },
+  {
+   "scene": "watch",
+   "say": "In nearly every watch, there's a small crystal of quartz, that swings thirty two thousand, seven hundred and sixty eight times in one second. Such a strange number! Why? |Because now, fifteen flip-flops stand in a row, and every one makes it half as fast. Sixteen thousand, eight thousand, four thousand, and so on. Thirty two, sixteen, eight, four, two, one! Two to the fifteen is exactly this number. At the end, there's one pulse per second. It goes to a tiny motor, and the hand makes one step. Tick.",
+   "cap": "32,768 = 2¹⁵ → 15 flip-flops"
+  },
+  {
+   "scene": "stm",
+   "say": "An STM32 also has a clock that goes on, when the rest is sleeping, for years, on a small battery. It has the same quartz, and two counters. |The first one divides by one hundred and twenty eight. And in the manual, it's written: asynchronous pre scaler. A ripple counter, with seven flip-flops! |The second one is synchronous, and divides by two hundred and fifty six. One hundred and twenty eight times two hundred and fifty six is thirty two thousand, seven hundred and sixty eight. But why do they take a slow ripple counter, in a modern chip? Look.",
+   "cap": "128 × 256 = 32,768"
+  },
+  {
+   "scene": "power",
+   "say": "Every time a clock knocks at a flip-flop, it costs a little bit of energy. |If all fifteen get the fast clock, that's nearly half a million knocks in every second. |In a ripple counter, only the first one gets the fast clock. The second one gets half of it, the third one a quarter. All together, sixty five thousand. |That's only thirteen percent! That's why the manual says: make the asynchronous part as big as possible, to save power. So the slow counter isn't bad. It's the right one, when nobody is in a hurry.",
+   "cap": "Slow, but it saves energy"
+  },
+  {
+   "scene": "chip",
+   "say": "In your lab, you'll probably meet the 74LS93. It has fourteen pins and four flip-flops. And many students are desperate, because only the first lamp blinks. The reason: inside, there are two separate parts, one flip-flop alone, and three in a row. You must connect them yourself! |One wire, from Q A to the input B. |And now all four count, from zero to fifteen. The two pins with R are for the reset, and they must be at zero. In the data sheet, the time until the last lamp is right is up to seventy nanoseconds. That's the ripple.",
+   "cap": "Don't forget the wire from QA to B"
+  },
+  {
+   "scene": "d1",
+   "say": "No! It never loses a clock, and at the end, the number is always right. |Look, from three to four: two, zero, four. It arrives. |And from four to five, there's no wrong number at all, because only one bit turns. The danger comes, if another circuit looks at the counter in the wrong moment. For example, a gate that opens a door at zero. It would open for a few nanoseconds. So either you wait, until the wave is over, or you take a synchronous counter.",
+   "cap": "Right at the end, wrong for a moment"
+  },
+  {
+   "scene": "d2",
+   "say": "Yes, most books draw it like this. The clock comes from the left, and then the signals go from left to right, as always in a circuit. |It's the same counter, and it does the same. But then the smallest bit is on the left side, and you must read the number from right to left. |So in the exam, first look for the flip-flop that gets the clock. That's always the one with the smallest value. Many points are lost, only because somebody reads it in the wrong direction.",
+   "cap": "The one with the clock = value 1"
+  },
+  {
+   "scene": "d3",
+   "say": "Good idea, but a quartz is like a guitar string: slow means big. |For one thousand and twenty four hertz, the crystal would be too big for your wrist. |With thirty two thousand, it's as small as a grain of rice, and the battery lives for years. |Faster is also possible, for example four million, with twenty two flip-flops. But fast means more energy. So this strange number is simply the best place in the middle.",
+   "cap": "Small enough, slow enough"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. A ripple counter with four flip-flops starts at zero, and gets twenty one clocks. Which number do you read? |Number two. Five flip-flops, and each of them needs eight nanoseconds. What's the fastest clock? |Number three. The flip-flops have no ball at the clock input, so they take the rising edge, and the wires come from Q. Does it count up or down? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "The ripple counter: one flip-flop wakes up the next one. Very simple, and it saves energy, but every place more makes it slower. In the next lesson, all flip-flops hear the same drum, and they turn at the same moment. For that, they must know before, if it's their turn, and you'll find the rule by yourself. This is Get Your Roots. See you there.",
+   "cap": "Next: the synchronous counter"
+  }
+ ]
+}
