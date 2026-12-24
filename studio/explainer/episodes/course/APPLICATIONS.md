@@ -75,6 +75,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 65 6-variable K-map | genetic code with 64 words as a map (hook, stop word finder, ring of four for one building block), 64 signs that Leibniz numbered |
 | 66 Quine-McCluskey | typewriter without a question mark (hook), fewest radio towers for six villages, method for people of Charles Ragin (school projects) |
 | 67 Variable Entrant Map | football on Saturday depends on the rain (hook), fan of a laptop, electric car with solar panels and cheap power |
+| 68 Combinational Circuit | bicycle lock and phone PIN (hook), voter for three computers in the Saturn V, fairground organ with a hole card, who remembers: mirror, photo, doorbell, step counter |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

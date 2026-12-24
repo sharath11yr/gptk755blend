@@ -89,7 +89,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 
 ## Combinational circuits
 
-68. What is a Combinational Circuit?
+68. What is a Combinational Circuit? (written)
 69. Half Adder
 70. Full Adder
 71. Half Subtractor
