@@ -1,0 +1,803 @@
+{
+ "id": "de72",
+ "title": "Full Subtractor",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "vals": "One plus, two minus",
+  "table": "The table writes itself",
+  "maps": "The formulas",
+  "two": "Two half subtractors make a full one",
+  "nand": "Worked example 1: only NAND gates",
+  "col": "Worked example 2: twelve minus five",
+  "plane": "Real example 1: pull up!",
+  "bytes": "Real example 2: big numbers on a small chip",
+  "d1": "Common doubt: minus two, but only one borrow?",
+  "d2": "Common doubt: can I swap B and Bin?",
+  "d3": "Common doubt: does my phone have such subtractors?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "lidarbot",
+   "acc": "red",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 72,
+   "text": "Full Subtractor",
+   "size": 1.1
+  },
+  "vals": {
+   "type": "valsub",
+   "acc": "red",
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "000"
+    },
+    {
+     "at": "0.1",
+     "v": "100"
+    },
+    {
+     "at": "0.2",
+     "v": "110"
+    },
+    {
+     "at": "0.3",
+     "v": "010"
+    },
+    {
+     "at": "0.4",
+     "v": "011"
+    }
+   ]
+  },
+  "table": {
+   "type": "valsub",
+   "acc": "bin",
+   "tab": 1,
+   "nonum": 1,
+   "full": "0.3",
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "000"
+    },
+    {
+     "at": "0.1",
+     "v": "001"
+    },
+    {
+     "at": "0.2",
+     "v": "011"
+    }
+   ]
+  },
+  "maps": {
+   "type": "kmap",
+   "acc": "hex",
+   "vars": "ABC",
+   "its": [
+    {
+     "at": "+0.0",
+     "X": -4.4,
+     "Y": 2.2,
+     "w": 1.25,
+     "h": 1.2,
+     "ys": "01101001"
+    },
+    {
+     "at": "0.2",
+     "X": 3.6,
+     "Y": 2.2,
+     "w": 1.25,
+     "h": 1.2,
+     "ys": "01110001",
+     "grs": [
+      {
+       "at": "0.2",
+       "m": [
+        1,
+        3
+       ],
+       "c": "dec"
+      },
+      {
+       "at": "0.2",
+       "m": [
+        2,
+        3
+       ],
+       "c": "oct"
+      },
+      {
+       "at": "0.2",
+       "m": [
+        3,
+        7
+       ],
+       "c": "hex"
+      }
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "e": "D = A ⊕ B ⊕ C",
+     "x": -4.2,
+     "y": -0.6,
+     "h": 0.65
+    },
+    {
+     "at": "0.2",
+     "e": "~A · C + ~A · B + B · C",
+     "x": 4.0,
+     "y": -0.6,
+     "h": 0.55
+    }
+   ]
+  },
+  "two": {
+   "type": "netlab",
+   "acc": "oct",
+   "v0": "000",
+   "ins": [
+    {
+     "n": "A",
+     "x": -7.2,
+     "y": 3.7
+    },
+    {
+     "n": "B",
+     "x": -7.2,
+     "y": 2.3
+    },
+    {
+     "n": "C",
+     "x": -7.2,
+     "y": -0.3,
+     "t": "Bin"
+    }
+   ],
+   "gs": [
+    {
+     "n": "X",
+     "k": "xor",
+     "x": -3.2,
+     "y": 3.4,
+     "in": [
+      [
+       "A",
+       -5.9
+      ],
+      [
+       "B",
+       -5.4
+      ]
+     ],
+     "s": 0.68,
+     "L": 0.3,
+     "at": "0.1",
+     "c": "bin"
+    },
+    {
+     "n": "NA",
+     "k": "not",
+     "x": -4.45,
+     "y": 1.94,
+     "in": [
+      [
+       "A",
+       -5.9
+      ]
+     ],
+     "s": 0.36,
+     "L": 0.25,
+     "at": "0.1",
+     "c": "red",
+     "t": false
+    },
+    {
+     "n": "G",
+     "k": "and",
+     "x": -3.0,
+     "y": 1.6,
+     "in": [
+      "NA",
+      [
+       "B",
+       -5.4
+      ]
+     ],
+     "s": 0.68,
+     "L": 0.3,
+     "at": "0.1",
+     "c": "red"
+    },
+    {
+     "n": "D",
+     "k": "xor",
+     "x": 1.4,
+     "y": 3.06,
+     "in": [
+      [
+       "X",
+       -1.3
+      ],
+      [
+       "C",
+       -0.8
+      ]
+     ],
+     "s": 0.68,
+     "L": 0.3,
+     "at": "0.2",
+     "c": "bin"
+    },
+    {
+     "n": "NX",
+     "k": "not",
+     "x": 0.15,
+     "y": 1.34,
+     "in": [
+      [
+       "X",
+       -1.3
+      ]
+     ],
+     "s": 0.36,
+     "L": 0.25,
+     "at": "0.2",
+     "c": "red",
+     "t": false
+    },
+    {
+     "n": "H",
+     "k": "and",
+     "x": 1.6,
+     "y": 1.0,
+     "in": [
+      "NX",
+      [
+       "C",
+       -0.8
+      ]
+     ],
+     "s": 0.68,
+     "L": 0.3,
+     "at": "0.2",
+     "c": "red"
+    },
+    {
+     "n": "Bo",
+     "k": "or",
+     "x": 4.5,
+     "y": -0.3,
+     "in": [
+      [
+       "H",
+       3.1
+      ],
+      [
+       "G",
+       -1.75
+      ]
+     ],
+     "s": 0.75,
+     "L": 0.3,
+     "at": "0.3",
+     "c": "red"
+    }
+   ],
+   "outs": [
+    {
+     "of": "D",
+     "n": "D",
+     "x": 6.8,
+     "y": 3.06,
+     "at": "0.2",
+     "c": "bin"
+    },
+    {
+     "of": "Bo",
+     "n": "Bout",
+     "x": 6.8,
+     "y": -0.3,
+     "at": "0.3",
+     "c": "red"
+    }
+   ],
+   "boxes": [
+    {
+     "at": "0.1",
+     "x": -3.6,
+     "y": 2.45,
+     "w": 3.2,
+     "h": 3.3,
+     "c": "red",
+     "t": "half subtractor 1"
+    },
+    {
+     "at": "0.2",
+     "x": 1.0,
+     "y": 2.05,
+     "w": 3.0,
+     "h": 3.3,
+     "c": "oct",
+     "t": "half subtractor 2"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.4",
+     "v": "010"
+    },
+    {
+     "at": "0.5",
+     "v": "011"
+    }
+   ]
+  },
+  "nand": {
+   "type": "netlab",
+   "acc": "hex",
+   "v0": "000",
+   "ins": [
+    {
+     "n": "A",
+     "x": -7.3,
+     "y": 3.9
+    },
+    {
+     "n": "B",
+     "x": -7.3,
+     "y": 1.7
+    },
+    {
+     "n": "C",
+     "x": -7.3,
+     "y": -0.6,
+     "t": "Bin"
+    }
+   ],
+   "gs": [
+    {
+     "n": "M",
+     "k": "nand",
+     "x": -5.0,
+     "y": 2.8,
+     "in": [
+      [
+       "A",
+       -6.2
+      ],
+      [
+       "B",
+       -6.2
+      ]
+     ],
+     "s": 0.52,
+     "L": 0.25,
+     "at": "0.1",
+     "c": "oct",
+     "t": false
+    },
+    {
+     "n": "P",
+     "k": "nand",
+     "x": -2.6,
+     "y": 3.64,
+     "in": [
+      [
+       "A",
+       -6.2
+      ],
+      [
+       "M",
+       -3.8
+      ]
+     ],
+     "s": 0.52,
+     "L": 0.25,
+     "at": "0.1",
+     "c": "oct",
+     "t": false
+    },
+    {
+     "n": "Q",
+     "k": "nand",
+     "x": -2.6,
+     "y": 1.96,
+     "in": [
+      [
+       "M",
+       -3.8
+      ],
+      [
+       "B",
+       -6.2
+      ]
+     ],
+     "s": 0.52,
+     "L": 0.25,
+     "at": "0.1",
+     "c": "dec",
+     "t": false
+    },
+    {
+     "n": "X",
+     "k": "nand",
+     "x": -0.4,
+     "y": 2.8,
+     "in": [
+      [
+       "P",
+       -1.5
+      ],
+      [
+       "Q",
+       -1.5
+      ]
+     ],
+     "s": 0.52,
+     "L": 0.25,
+     "at": "0.1",
+     "c": "oct",
+     "t": false
+    },
+    {
+     "n": "N",
+     "k": "nand",
+     "x": 1.6,
+     "y": 1.3,
+     "in": [
+      [
+       "X",
+       0.65
+      ],
+      [
+       "C",
+       0.4
+      ]
+     ],
+     "s": 0.52,
+     "L": 0.25,
+     "at": "0.2",
+     "c": "bin",
+     "t": false
+    },
+    {
+     "n": "U",
+     "k": "nand",
+     "x": 3.8,
+     "y": 2.54,
+     "in": [
+      [
+       "X",
+       0.65
+      ],
+      [
+       "N",
+       2.7
+      ]
+     ],
+     "s": 0.52,
+     "L": 0.25,
+     "at": "0.2",
+     "c": "bin",
+     "t": false
+    },
+    {
+     "n": "W",
+     "k": "nand",
+     "x": 3.8,
+     "y": 0.4,
+     "in": [
+      [
+       "N",
+       2.7
+      ],
+      [
+       "C",
+       0.4
+      ]
+     ],
+     "s": 0.52,
+     "L": 0.25,
+     "at": "0.2",
+     "c": "dec",
+     "t": false
+    },
+    {
+     "n": "D",
+     "k": "nand",
+     "x": 5.9,
+     "y": 1.5,
+     "in": [
+      [
+       "U",
+       4.9
+      ],
+      [
+       "W",
+       4.9
+      ]
+     ],
+     "s": 0.52,
+     "L": 0.25,
+     "at": "0.2",
+     "c": "bin",
+     "t": false
+    },
+    {
+     "n": "Bo",
+     "k": "nand",
+     "x": 6.0,
+     "y": -1.0,
+     "in": [
+      [
+       "W",
+       4.9
+      ],
+      [
+       "Q",
+       -1.5
+      ]
+     ],
+     "s": 0.52,
+     "L": 0.25,
+     "at": "0.3",
+     "c": "red",
+     "t": false
+    }
+   ],
+   "outs": [
+    {
+     "of": "D",
+     "n": "D",
+     "x": 7.7,
+     "y": 1.5,
+     "at": "0.2",
+     "c": "bin"
+    },
+    {
+     "of": "Bo",
+     "n": "Bout",
+     "x": 7.7,
+     "y": -1.0,
+     "at": "0.3",
+     "c": "red"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.4",
+     "v": "001"
+    },
+    {
+     "at": "0.5",
+     "v": "111"
+    }
+   ]
+  },
+  "col": {
+   "type": "colsub",
+   "acc": "bin",
+   "A": 12,
+   "B": 5,
+   "w": 4,
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ],
+   "end": "0.5"
+  },
+  "plane": {
+   "type": "planewarn",
+   "acc": "red",
+   "st": [
+    {
+     "at": "+0.0",
+     "h": 13,
+     "m": 9
+    },
+    {
+     "at": "0.2",
+     "h": 8,
+     "m": 9
+    }
+   ]
+  },
+  "bytes": {
+   "type": "bytes2",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "valsub",
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "011"
+    },
+    {
+     "at": "0.1",
+     "v": "010"
+    },
+    {
+     "at": "0.2",
+     "v": "011"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "valsub",
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "110"
+    },
+    {
+     "at": "0.1",
+     "v": "101"
+    },
+    {
+     "at": "0.2",
+     "v": "011"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "bin",
+   "type": "nosub",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "1 − 1 − 1: D? Bout?",
+     "bin"
+    ],
+    [
+     "1010 − 0011 = ?",
+     "oct"
+    ],
+    [
+     "9 − 12: last borrow?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "1",
+    "b": "1",
+    "d": "1",
+    "S": "D?",
+    "C": "Bo?",
+    "t": "subtractor"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "maps",
+  "two",
+  "nand",
+  "col",
+  "plane",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This robot finds its way through your room, even in the dark. How? |It sends out a flash of light, and looks at its clock. Five. |The light hits the wall, and comes back. The clock says twelve. |Twelve minus five. The light needed seven billionths of a second, there and back. So the wall is about one metre away! But for that, the robot needs a machine, that can subtract. And one column of it is a full subtractor.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson seventy two. |The full subtractor. It takes away two bits from one bit. Its own B, and one more, when the right neighbour has borrowed.",
+   "cap": ""
+  },
+  {
+   "scene": "vals",
+   "say": "Three wires come in. A is worth plus one. B is worth minus one. And the borrow of the neighbour, B in, is worth minus one, too. |Only A. The answer is one. |A and B. One minus one is zero. |Only B. Minus one! That is one minus two. Both lamps shine. |B, and the borrow. Zero minus one minus one is minus two. And now only the red lamp shines, because it is worth minus two. You see? Again, there is nothing to learn. Only calculate.",
+   "cap": "A counts + 1, B and Bin count − 1"
+  },
+  {
+   "scene": "table",
+   "say": "Now the table. Zero minus zero minus zero. Zero, zero. |Zero, zero, one. Minus one. So one, and borrow. |Zero, one, one. Minus two. Only the borrow. |And the rest. A is one: one, zero, zero, and at the end one minus two. Minus one again. Eight lines, and not one of them learned by heart.",
+   "cap": "Calculate the line, then write it with 1 and − 2"
+  },
+  {
+   "scene": "maps",
+   "say": "In the maps, C stands for B in. The map of D is the chess board again. |So D is the XOR of all three. Exactly the same as the sum of the full adder. |And the borrow out? Three rings. Not A and C, not A and B, B and C. Compare it with the full adder. There it was A, and here it is NOT A. That is the only change!",
+   "cap": "Like the full adder, but with NOT A"
+  },
+  {
+   "scene": "two",
+   "say": "And now build it, with things we have already. |The first half subtractor calculates A minus B. |The second one takes this answer, and takes away the borrow of the neighbour. Its D is our D. |If one of the two had to borrow, then we borrow. An OR gate. |Test it. Zero, one, zero. The first one borrows, and one is left. |Zero, one, one. The one, that was left, goes away, too. D is zero, and the borrow stays. Minus two. Right!",
+   "cap": "Half + half + OR"
+  },
+  {
+   "scene": "nand",
+   "say": "Only NAND gates. Think in blocks again. |Four gates for the first XOR. |Four gates for the second one. There is D. |And one more for the borrow. In the full adder, it was connected to the first gate of each block. Here, it takes the yellow ones. Nine NAND gates, for both machines! |Test it. Zero, zero, one. Minus one. Both are on. |One, one, one. One minus two is minus one. The same.",
+   "cap": "4 + 4 + 1 = 9, like the full adder"
+  },
+  {
+   "scene": "col",
+   "say": "And now help the robot. Twelve minus five. Four bits, so four full subtractors in a row. Always start on the right side. |Zero minus one is minus one. Write one, and borrow. |Zero minus zero, minus the borrow. Minus one again. Write one, and borrow. |One minus one, minus the borrow. Minus one once more! |One minus zero, minus one. Zero, and nobody has to borrow any more. |Zero, one, one, one. That is seven!",
+   "cap": "Start right, hand the borrow to the left"
+  },
+  {
+   "scene": "plane",
+   "say": "In the cockpit of a big plane, there is a box, that knows all the mountains of the world. It compares the height of the plane with the mountain in front. |Plane minus mountain. If the last borrow on the left side is zero, then the plane is higher. Safe. |But now the plane goes down. Eight minus nine. The last borrow is one! That means: the plane is lower than the mountain. And a loud voice says: pull up! The real box looks far ahead, and adds a big safety distance. But at the heart of it, there is a minus.",
+   "cap": "Last borrow = 1: the first number is smaller"
+  },
+  {
+   "scene": "bytes",
+   "say": "In old game computers, the chip could calculate with only eight bits. The biggest number is two hundred and fifty five. But you have six hundred coins, and a sword costs one hundred! |So it cuts the numbers into two halves. Six hundred is two times two hundred and fifty six, plus eighty eight. |First the right half. Eighty eight minus one hundred. Not enough! Borrow from the left half. Two hundred and forty four. |Then the left half. Two minus zero, minus the borrow. One. |Together, five hundred coins. The chip has a special command for that: subtract, with borrow. And it only works, because the first subtractor of the chip has a B in.",
+   "cap": "The borrow connects the two halves"
+  },
+  {
+   "scene": "d1",
+   "say": "Zero, minus one, minus one. How can one single borrow be enough? Because the borrow brings two! |If only one goes away, then one of the two is left. D is one. |If two go away, nothing is left. D is zero. So one borrow is always enough. The answer can never be smaller than minus two.",
+   "cap": "One borrow brings two"
+  },
+  {
+   "scene": "d2",
+   "say": "One minus one minus zero. That is zero. |One minus zero minus one. Zero, too. B and B in are worth the same, so you can swap them. |But never swap A! A is the only one with a plus. In the formula, you see it, because only A has the bar.",
+   "cap": "B and Bin may swap, A may not"
+  },
+  {
+   "scene": "d3",
+   "say": "A good question. And the honest answer is: |mostly not! Engineers are lazy, in a good way. They already have an adder. |So they turn A minus B into A plus minus B. You know the two's complement from lesson seventeen. Then one machine can do both jobs. How that works with only one XOR gate per bit, you will see very soon.",
+   "cap": "One machine for plus and minus"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. One minus one minus one. What do D and the borrow say? |Number two. Ten minus three, in binary, column by column. |Number three. Nine minus twelve, with four full subtractors. What does the last borrow say? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now you have a machine for one column. But who connects them, so that big numbers can be added? And why must the last one wait for all the others? This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: the parallel adder"
+  }
+ ],
+ "letterA": "gate"
+}

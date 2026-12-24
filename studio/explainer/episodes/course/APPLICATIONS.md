@@ -78,6 +78,8 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 68 Combinational Circuit | bicycle lock and phone PIN (hook), voter for three computers in the Saturn V, fairground organ with a hole card, who remembers: mirror, photo, doorbell, step counter |
 | 69 Half Adder | Model K of George Stibitz on a kitchen table 1937 (hook), living cells that add (Zurich 2012), one more like with a row of half adders |
 | 70 Full Adder | computer out of blocks inside of a block game (hook), iris recognition counts different bits (2,048), three rows become two in chips for artificial intelligence |
+| 71 Half Subtractor | tea for one rupee with an empty purse (hook), hero of a game jumps only once per press, traffic light with countdown |
+| 72 Full Subtractor | cleaning robot measures the room with light (hook), PULL UP warning in the cockpit, 600 coins on an 8-bit game computer |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

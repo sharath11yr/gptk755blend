@@ -92,8 +92,8 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 68. What is a Combinational Circuit? (written)
 69. Half Adder (written)
 70. Full Adder (written)
-71. Half Subtractor
-72. Full Subtractor
+71. Half Subtractor (written)
+72. Full Subtractor (written)
 73. Parallel Adder (Ripple Carry)
 74. Parallel Subtractor and Adder-Subtractor
 75. Carry Look-Ahead Adder

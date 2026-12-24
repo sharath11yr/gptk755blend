@@ -1,0 +1,735 @@
+{
+ "id": "de71",
+ "title": "Half Subtractor",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "lamps": "Two lamps, worth 1 and minus 2",
+  "circ": "From the table to the circuit",
+  "maps": "The same with maps",
+  "nand": "Worked example: only NAND gates",
+  "pad": "Real example 1: why the hero jumps only once",
+  "down": "Real example 2: a traffic light counts down",
+  "d1": "Common doubt: is A − B the same as B − A?",
+  "d2": "Common doubt: what is new compared to the half adder?",
+  "d3": "Common doubt: borrow is 1. What does that tell me?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "coinpay",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 71,
+   "text": "Half Subtractor",
+   "size": 1.1
+  },
+  "lamps": {
+   "type": "lampdebt",
+   "acc": "red",
+   "names": "0.4",
+   "st": [
+    {
+     "at": "+0.0",
+     "a": 0,
+     "b": 0
+    },
+    {
+     "at": "0.1",
+     "a": 1,
+     "b": 0
+    },
+    {
+     "at": "0.2",
+     "a": 1,
+     "b": 1
+    },
+    {
+     "at": "0.3",
+     "a": 0,
+     "b": 1
+    }
+   ]
+  },
+  "circ": {
+   "type": "netlab",
+   "acc": "oct",
+   "v0": "00",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.9,
+     "y": 3.1
+    },
+    {
+     "n": "B",
+     "x": -6.9,
+     "y": 1.5
+    }
+   ],
+   "gs": [
+    {
+     "n": "D",
+     "k": "xor",
+     "x": -1.6,
+     "y": 2.9,
+     "in": [
+      [
+       "A",
+       -5.2
+      ],
+      [
+       "B",
+       -4.5
+      ]
+     ],
+     "s": 0.95,
+     "L": 0.35,
+     "at": "0.1",
+     "c": "bin"
+    },
+    {
+     "n": "N",
+     "k": "not",
+     "x": -3.5,
+     "y": 0.48,
+     "in": [
+      [
+       "A",
+       -5.2
+      ]
+     ],
+     "s": 0.5,
+     "L": 0.3,
+     "at": "0.2",
+     "c": "red",
+     "t": false
+    },
+    {
+     "n": "Bo",
+     "k": "and",
+     "x": -1.2,
+     "y": 0.0,
+     "in": [
+      "N",
+      [
+       "B",
+       -4.5
+      ]
+     ],
+     "s": 0.95,
+     "L": 0.35,
+     "at": "0.2",
+     "c": "red"
+    }
+   ],
+   "outs": [
+    {
+     "of": "D",
+     "n": "D",
+     "x": 1.3,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "bin"
+    },
+    {
+     "of": "Bo",
+     "n": "borrow",
+     "x": 1.3,
+     "y": 0.0,
+     "at": "0.2",
+     "c": "red"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.3",
+     "v": "10"
+    },
+    {
+     "at": "0.4",
+     "v": "01"
+    }
+   ],
+   "full": "+0.6",
+   "tab": {
+    "at": "+0.2",
+    "x": 5.3,
+    "y": 2.7,
+    "heads": [
+     "A",
+     "B",
+     "Bo",
+     "D"
+    ],
+    "vals": [
+     "Bo",
+     "D"
+    ],
+    "oc": [
+     "red",
+     "bin"
+    ],
+    "w": 0.75,
+    "dy": 1.0
+   }
+  },
+  "maps": {
+   "type": "kmap",
+   "acc": "hex",
+   "vars": "AB",
+   "its": [
+    {
+     "at": "+0.0",
+     "X": -4.7,
+     "Y": 1.6,
+     "w": 1.7,
+     "h": 1.45,
+     "ys": "0110",
+     "grs": [
+      {
+       "at": "0.1",
+       "m": [
+        1
+       ],
+       "c": "oct"
+      },
+      {
+       "at": "0.1",
+       "m": [
+        2
+       ],
+       "c": "hex"
+      }
+     ]
+    },
+    {
+     "at": "0.2",
+     "X": 3.2,
+     "Y": 1.6,
+     "w": 1.7,
+     "h": 1.45,
+     "ys": "0100",
+     "grs": [
+      {
+       "at": "0.2",
+       "m": [
+        1
+       ],
+       "c": "red"
+      }
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "e": "D = ~A · B + A · ~B = A ⊕ B",
+     "x": -4.3,
+     "y": -0.9,
+     "h": 0.52
+    },
+    {
+     "at": "0.2",
+     "e": "~A · B",
+     "x": 3.6,
+     "y": -0.9,
+     "h": 0.7
+    }
+   ]
+  },
+  "nand": {
+   "type": "netlab",
+   "acc": "hex",
+   "v0": "00",
+   "ins": [
+    {
+     "n": "A",
+     "x": -7.0,
+     "y": 3.6
+    },
+    {
+     "n": "B",
+     "x": -7.0,
+     "y": 0.2
+    }
+   ],
+   "gs": [
+    {
+     "n": "M",
+     "k": "nand",
+     "x": -3.9,
+     "y": 1.9,
+     "in": [
+      [
+       "A",
+       -5.7
+      ],
+      [
+       "B",
+       -5.7
+      ]
+     ],
+     "s": 0.72,
+     "L": 0.3,
+     "at": "0.1",
+     "c": "oct"
+    },
+    {
+     "n": "P",
+     "k": "nand",
+     "x": 0.0,
+     "y": 3.24,
+     "in": [
+      [
+       "A",
+       -5.7
+      ],
+      [
+       "M",
+       -1.9
+      ]
+     ],
+     "s": 0.72,
+     "L": 0.3,
+     "at": "0.1",
+     "c": "oct"
+    },
+    {
+     "n": "Q",
+     "k": "nand",
+     "x": 0.0,
+     "y": 0.56,
+     "in": [
+      [
+       "M",
+       -1.9
+      ],
+      [
+       "B",
+       -5.7
+      ]
+     ],
+     "s": 0.72,
+     "L": 0.3,
+     "at": "0.1",
+     "c": "dec"
+    },
+    {
+     "n": "D",
+     "k": "nand",
+     "x": 3.6,
+     "y": 1.9,
+     "in": [
+      [
+       "P",
+       1.9
+      ],
+      [
+       "Q",
+       1.9
+      ]
+     ],
+     "s": 0.8,
+     "L": 0.3,
+     "at": "0.1",
+     "c": "bin"
+    },
+    {
+     "n": "Bo",
+     "k": "nand",
+     "x": 3.6,
+     "y": -0.7,
+     "in": [
+      [
+       "Q",
+       1.9
+      ],
+      [
+       "Q",
+       1.9
+      ]
+     ],
+     "s": 0.6,
+     "L": 0.3,
+     "at": "0.2",
+     "c": "red"
+    }
+   ],
+   "outs": [
+    {
+     "of": "D",
+     "n": "D",
+     "x": 6.2,
+     "y": 1.9,
+     "at": "0.1",
+     "c": "bin"
+    },
+    {
+     "of": "Bo",
+     "n": "borrow",
+     "x": 6.2,
+     "y": -0.7,
+     "at": "0.2",
+     "c": "red"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.3",
+     "v": "01"
+    },
+    {
+     "at": "0.4",
+     "v": "11"
+    }
+   ]
+  },
+  "pad": {
+   "type": "padjump",
+   "acc": "red",
+   "show": "0.2",
+   "st": [
+    {
+     "at": "+0.0",
+     "a": "0000",
+     "b": "0000"
+    },
+    {
+     "at": "0.1",
+     "a": "0000",
+     "b": "0100"
+    },
+    {
+     "at": "0.3",
+     "a": "0100",
+     "b": "0100"
+    },
+    {
+     "at": "0.4",
+     "a": "0100",
+     "b": "0110"
+    }
+   ]
+  },
+  "down": {
+   "type": "downrow",
+   "acc": "red",
+   "row": "0.1",
+   "st": [
+    {
+     "at": "0.2",
+     "n": 8
+    },
+    {
+     "at": "0.3",
+     "n": 7
+    }
+   ]
+  },
+  "d1": {
+   "acc": "oct",
+   "type": "lampdebt",
+   "cmp": 1,
+   "st": [
+    {
+     "at": "+0.0",
+     "a": 1,
+     "b": 0
+    },
+    {
+     "at": "0.1",
+     "a": 0,
+     "b": 1
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "netlab",
+   "v0": "01",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.9,
+     "y": 3.5
+    },
+    {
+     "n": "B",
+     "x": -6.9,
+     "y": 1.9
+    }
+   ],
+   "gs": [
+    {
+     "n": "D",
+     "k": "xor",
+     "x": -1.0,
+     "y": 3.3,
+     "in": [
+      [
+       "A",
+       -5.2
+      ],
+      [
+       "B",
+       -4.5
+      ]
+     ],
+     "s": 0.8,
+     "L": 0.35,
+     "c": "bin"
+    },
+    {
+     "n": "N",
+     "k": "not",
+     "x": -3.3,
+     "y": -0.4,
+     "in": [
+      [
+       "A",
+       -5.2
+      ]
+     ],
+     "s": 0.45,
+     "L": 0.3,
+     "c": "red",
+     "t": false,
+     "at": "0.1"
+    },
+    {
+     "n": "C",
+     "k": "and",
+     "x": -1.0,
+     "y": 1.3,
+     "in": [
+      [
+       "A",
+       -5.2
+      ],
+      [
+       "B",
+       -4.5
+      ]
+     ],
+     "s": 0.8,
+     "L": 0.35,
+     "c": "dec"
+    },
+    {
+     "n": "Bo",
+     "k": "and",
+     "x": -1.0,
+     "y": -0.8,
+     "in": [
+      "N",
+      [
+       "B",
+       -4.5
+      ]
+     ],
+     "s": 0.8,
+     "L": 0.35,
+     "c": "red",
+     "at": "0.1"
+    }
+   ],
+   "outs": [
+    {
+     "of": "D",
+     "n": "D",
+     "t": "S or D",
+     "x": 1.8,
+     "y": 3.3,
+     "c": "bin"
+    },
+    {
+     "of": "C",
+     "n": "carry",
+     "x": 1.8,
+     "y": 1.3
+    },
+    {
+     "of": "Bo",
+     "n": "borrow",
+     "x": 1.8,
+     "y": -0.8,
+     "c": "red",
+     "at": "0.1"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.2",
+     "v": "11"
+    },
+    {
+     "at": "0.3",
+     "v": "01"
+    }
+   ],
+   "labs": [
+    {
+     "at": "+0.3",
+     "t": "half adder",
+     "x": 5.2,
+     "y": 2.3,
+     "h": 0.55,
+     "c": "dec"
+    },
+    {
+     "at": "0.1",
+     "t": "only 1 NOT more",
+     "x": 5.2,
+     "y": -0.8,
+     "h": 0.5,
+     "c": "red"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "red",
+   "type": "lampdebt",
+   "cmp": 1,
+   "st": [
+    {
+     "at": "+0.0",
+     "a": 0,
+     "b": 1
+    },
+    {
+     "at": "0.1",
+     "a": 1,
+     "b": 1
+    },
+    {
+     "at": "0.2",
+     "a": 1,
+     "b": 0
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "1 − 1: D? borrow?",
+     "bin"
+    ],
+    [
+     "0100 − 1 = ?",
+     "oct"
+    ],
+    [
+     "borrow = A · NOT B?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "1",
+    "b": "1",
+    "S": "D?",
+    "C": "Bo?",
+    "t": "subtractor"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "maps",
+  "nand",
+  "down",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Zero minus one. Your purse is empty, but the tea costs one rupee. What now? |A friend gives you a coin of two. |You change it into two single coins. |You pay one, and one is left for you! |But there is a small note. You owe your friend two. So zero minus one is one, and a debt of two. And this sentence is already the whole machine of today.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson seventy one. |The half subtractor. It takes one bit away from another bit. And when it can't, it borrows.",
+   "cap": ""
+  },
+  {
+   "scene": "lamps",
+   "say": "A minus B. Again we have two lamps. Zero minus zero. Both are off. |One minus zero is one. The right lamp is worth one. |One minus one is zero. |Zero minus one! We borrow two, and one is left. So the red lamp shines, it is worth minus two. And the green one is worth one. One minus two is minus one. Right! |The green lamp is called difference, D. The red lamp is called borrow. If you know the values, then you can't go wrong.",
+   "cap": "D is worth 1, borrow is worth − 2"
+  },
+  {
+   "scene": "circ",
+   "say": "Here is the table. Zero zero, zero one, zero one, and in the line zero minus one, both are one. |Look at D. One, when the two are different. That is the XOR again! The same as in the half adder. |And the borrow is one only in one line. A is zero, and B is one. Not A, and B. So one NOT, and one AND. |Test it. One minus zero. D is one, no borrow. |Zero minus one. Both are one. One, and a debt of two. Right!",
+   "cap": "D = A XOR B, borrow = NOT A · B"
+  },
+  {
+   "scene": "maps",
+   "say": "Again, one map for every output. In the map of D, the two ones only touch at a corner. |Two single rings. That is the XOR. |In the map of the borrow, there is one single one. A is zero, B is one. Not A and B. Finished.",
+   "cap": "One map for every output"
+  },
+  {
+   "scene": "nand",
+   "say": "The favourite question comes again. Only NAND gates, please! |D is an XOR, and an XOR is four NAND gates. You know them already. |And the borrow? Look at the yellow gate. It says zero only for A zero and B one. That is the opposite of our borrow. So turn it around with one NAND more. Five NAND gates. |Test it. Zero minus one. Both are one. |One minus one. Both are zero. If you read nine gates in a book, that is the number for the FULL subtractor.",
+   "cap": "4 for the XOR, 1 for the borrow"
+  },
+  {
+   "scene": "pad",
+   "say": "You know this from games. |You press jump, and the hero jumps. You keep the button pressed, but the hero jumps only once! How does the game know, that the press is new? |It looks many times in a second at the buttons, and compares before and now. A half subtractor for every button! D says: something changed. And the borrow says: before zero, now one. That is a new press. Jump! |In the next moment, before and now are the same. No borrow. No second jump. |And now, right is new, too. Only this button gets a one. Zero, and then one. Our borrow finds everything, that is new.",
+   "cap": "Before 0, now 1: the borrow finds it"
+  },
+  {
+   "scene": "down",
+   "say": "Eight more seconds. And every second, the traffic light must calculate minus one. |So here is a row of half subtractors. One for every bit, and the start is on the right side. |Zero minus one. One, and borrow. The next one has the same problem. One, and borrow. And again! But the last one has a one. One minus one is zero, and no more borrow. Zero, one, one, one. Seven! |And seven minus one is easy. The first one can pay alone. Six.",
+   "cap": "− 1 = a row of half subtractors"
+  },
+  {
+   "scene": "d1",
+   "say": "The D is the same, because one and zero are different in both cases. |But look at the red lamp! One minus zero is plus one. Zero minus one is minus one. The borrow makes the difference. So always look, which number comes first. The bar belongs to the first one, to A.",
+   "cap": "The bar belongs to the first letter"
+  },
+  {
+   "scene": "d2",
+   "say": "Only one little NOT gate! The XOR is the same for both. |The carry needs A and B. The borrow needs NOT A and B. |With one and one, there is a carry, but no borrow. |With zero and one, there is a borrow, but no carry. That is why a real chip can use the same gates for plus and for minus.",
+   "cap": "One NOT gate more"
+  },
+  {
+   "scene": "d3",
+   "say": "It tells you, that the first number was too small. A is smaller than B. |If both are equal, there is no borrow. |If A is bigger, no borrow, too. So a subtractor can also compare two numbers! Remember this, because soon we build a machine, that does only that.",
+   "cap": "Borrow = 1: A is smaller than B"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. One minus one. What do D and the borrow say? |Number two. Zero, one, zero, zero goes through a row of half subtractors. What comes out? |Number three. A student writes: the borrow is A and not B. Is that right for A minus B? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "The half subtractor can borrow. But what, if its neighbour wants to borrow from it at the same time? Then it needs a third input. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: the full subtractor"
+  }
+ ],
+ "letterA": "gate"
+}
