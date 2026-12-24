@@ -39,6 +39,9 @@ def next_():
         r = run("gh", "run", "list", "-w", wf, "-L", "60", "--json", "databaseId,displayTitle,status,conclusion,createdAt"); assert r.returncode == 0, r.stderr; R += json.loads(r.stdout)
     R = [x for x in R if str(x["databaseId"]) != os.getenv("GITHUB_RUN_ID")]
     busy = {x["displayTitle"] for x in R if x["status"] != "completed"}; voices = sum(t.startswith("voice") for t in busy); render = any(t.startswith(("render", "shorts")) for t in busy)
+    for st in ("in_progress", "queued"):  # the STM32 course goes first (owner, 24 December 2026): both repositories share the same 20 machines
+        r = run("gh", "api", f"repos/sharath11yr/gptk753c/actions/workflows/stm32.yml/runs?status={st}&per_page=20", "-q", '[.workflow_runs[]|select(.display_title|startswith("stm32 render"))]|length')
+        if r.returncode == 0 and r.stdout.strip().isdigit() and int(r.stdout): render = True; print("an STM32 render is running, the lessons wait")
     lim = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=18)).strftime("%Y-%m-%dT%H:%M:%SZ"); fails = lambda t: sum(x["displayTitle"] == t and x["conclusion"] == "failure" and x["createdAt"] > lim for x in R)
     todo = []
     def want(stage, ep):
