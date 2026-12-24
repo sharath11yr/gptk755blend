@@ -1,0 +1,569 @@
+{
+ "id": "de48",
+ "title": "Boolean Algebra: the Idea",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "two": "An algebra with two numbers",
+  "and": "AND is written as a dot",
+  "or": "OR is written as a plus",
+  "not": "NOT is a line on top",
+  "rule": "From a sentence to a formula",
+  "order": "What comes first?",
+  "read": "From a circuit to a formula",
+  "draw": "And from a formula to a circuit",
+  "shannon": "Real example 1: the student who saw it",
+  "shop": "Real example 2: the filter in a shop",
+  "d1": "Common doubt: we learned that 1 + 1 is 10. Now it is 1?",
+  "d2": "Common doubt: can I subtract the same letter on both sides?",
+  "d3": "Common doubt: where is the dot? I only see A B.",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "ruleletters",
+   "acc": "dec",
+   "v0": "11",
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "11"
+    }
+   ],
+   "runs": "0.1"
+  },
+  "title": {
+   "type": "title",
+   "n": 48,
+   "text": "Boolean Algebra",
+   "size": 1.0
+  },
+  "two": {
+   "type": "twonumbers",
+   "acc": "bin",
+   "steps": [
+    "+0.0",
+    "0.1"
+   ]
+  },
+  "and": {
+   "type": "optable",
+   "acc": "bin",
+   "op": "and",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "or": {
+   "type": "optable",
+   "acc": "dec",
+   "op": "or",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "not": {
+   "type": "optable",
+   "acc": "red",
+   "op": "not",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "rule": {
+   "type": "wordrule",
+   "acc": "bin",
+   "vars": "AFS",
+   "fx": "A · (F + S)",
+   "res": [
+    "no hall ticket",
+    "you get your hall ticket!"
+   ],
+   "chips": [
+    {
+     "at": "0.1",
+     "w": "attendance is ok",
+     "sy": "A",
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "w": "and",
+     "sy": "·"
+    },
+    {
+     "at": "0.4",
+     "w": "",
+     "sy": "("
+    },
+    {
+     "at": "0.3",
+     "w": "fee is paid",
+     "sy": "F",
+     "c": "oct"
+    },
+    {
+     "at": "0.3",
+     "w": "or",
+     "sy": "+"
+    },
+    {
+     "at": "0.3",
+     "w": "scholarship",
+     "sy": "S",
+     "c": "dec"
+    },
+    {
+     "at": "0.4",
+     "w": "",
+     "sy": ")"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.5",
+     "v": "101"
+    },
+    {
+     "at": "0.6",
+     "v": "011"
+    }
+   ]
+  },
+  "order": {
+   "type": "boolcalc",
+   "acc": "dec",
+   "h": 1.05,
+   "y": 3.9,
+   "eq": -3.9,
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "Y = A + {B · C}"
+    },
+    {
+     "at": "0.1",
+     "y": 0,
+     "e": "",
+     "law": "A = 1, B = 1, C = 0"
+    },
+    {
+     "at": "0.2",
+     "y": 1.3,
+     "e": "= 1 + {1 · 0}",
+     "law": "first the dot"
+    },
+    {
+     "at": "0.3",
+     "y": 2.6,
+     "e": "= {1 + <0>}",
+     "law": "then the plus"
+    },
+    {
+     "at": "0.4",
+     "y": 3.9,
+     "e": "= <1>",
+     "law": "done",
+     "c": "bin"
+    }
+   ]
+  },
+  "read": {
+   "type": "netlab",
+   "acc": "oct",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.4,
+     "y": 3.3
+    },
+    {
+     "n": "B",
+     "x": -6.4,
+     "y": 2.1
+    },
+    {
+     "n": "C",
+     "x": -6.4,
+     "y": 0.0
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "and",
+     "x": -3.0,
+     "y": 2.7,
+     "s": 1.05,
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "not",
+     "x": -3.0,
+     "y": 0.0,
+     "s": 0.95,
+     "in": [
+      "C"
+     ]
+    },
+    {
+     "n": "g3",
+     "k": "or",
+     "x": 2.0,
+     "y": 1.4,
+     "s": 1.15,
+     "in": [
+      [
+       "g1",
+       -0.2
+      ],
+      [
+       "g2",
+       -0.2
+      ]
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g3",
+     "n": "Y",
+     "x": 5.2,
+     "y": 1.4
+    }
+   ],
+   "labs": [
+    {
+     "at": "0.1",
+     "e": "A · B",
+     "x": -0.7,
+     "y": 3.5,
+     "h": 0.62
+    },
+    {
+     "at": "0.2",
+     "e": "~C",
+     "x": -0.9,
+     "y": -0.8,
+     "h": 0.62
+    },
+    {
+     "at": "0.3",
+     "e": "Y = A · B + ~C",
+     "x": 3.2,
+     "y": 4.0,
+     "h": 0.85
+    }
+   ],
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "110"
+    }
+   ]
+  },
+  "draw": {
+   "type": "netlab",
+   "acc": "dec",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.4,
+     "y": 3.3
+    },
+    {
+     "n": "B",
+     "x": -6.4,
+     "y": 2.1
+    },
+    {
+     "n": "C",
+     "x": -6.4,
+     "y": 0.0
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "or",
+     "x": -2.6,
+     "y": 2.7,
+     "s": 1.05,
+     "at": "0.2",
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "not",
+     "x": -2.6,
+     "y": 0.0,
+     "s": 0.95,
+     "at": "0.3",
+     "in": [
+      "C"
+     ]
+    },
+    {
+     "n": "g3",
+     "k": "and",
+     "x": 2.0,
+     "y": 1.4,
+     "s": 1.15,
+     "at": "0.1",
+     "in": [
+      [
+       "g1",
+       -0.2
+      ],
+      [
+       "g2",
+       -0.2
+      ]
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g3",
+     "n": "Y",
+     "x": 5.2,
+     "y": 1.4,
+     "at": "0.1"
+    }
+   ],
+   "labs": [
+    {
+     "at": "+0.0",
+     "e": "Y = (A + B) · ~C",
+     "x": 0.6,
+     "y": 4.5,
+     "h": 0.85
+    }
+   ],
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "010"
+    }
+   ]
+  },
+  "shannon": {
+   "type": "contacts",
+   "acc": "bin",
+   "steps": [
+    "+0.0",
+    "0.3",
+    "0.4",
+    "0.4"
+   ],
+   "st": [
+    {
+     "at": "0.5",
+     "v": "101"
+    }
+   ]
+  },
+  "shop": {
+   "type": "shopfilter",
+   "acc": "oct",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "pluspair",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d2": {
+   "acc": "red",
+   "type": "boolcalc",
+   "h": 1.0,
+   "y": 3.6,
+   "eq": -1.0,
+   "al": "eq",
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "A + B = A + C"
+    },
+    {
+     "at": "0.1",
+     "e": "1 + 0 = 1 + 1",
+     "law": "A = 1, B = 0, C = 1"
+    },
+    {
+     "at": "0.2",
+     "e": "1 = 1",
+     "law": "true, but B ≠ C",
+     "c": "red"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "bin",
+   "type": "boolcalc",
+   "h": 1.1,
+   "y": 3.4,
+   "eq": -0.6,
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "A B = A · B"
+    },
+    {
+     "at": "0.1",
+     "e": "A B + C = (A · B) + C"
+    },
+    {
+     "at": "0.2",
+     "e": "A (B + C) = A · (B + C)"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "1 · 0 + 1 = ?",
+     "bin"
+    ],
+    [
+     "A + B · C with 0, 1, 1 = ?",
+     "oct"
+    ],
+    [
+     "Which rule has the letter R?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "letq": true
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "On the second of November twenty fifteen, many people thought that Google was broken. |The letters on the page went on and off, like crazy. We have built the same with our name. It is not broken! Every letter follows its own rule, made of x and y. It was a birthday card, for a man who was born two hundred years before. George Boole. Can you find the rules? At the end of this lesson, you can.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson forty eight. |You know all the gates. Now we learn to write them short, and to calculate with them. It is the easiest algebra in the world, because it has only two numbers.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "In school, x can be everything. Seven, minus three, a half, a million. |Here, everything falls away. Only zero and one are left! Zero means no, open or low. One means yes, closed or high. So a letter like A is a question with only two answers, and we can always try all of them. In normal mathematics, you can never do that.",
+   "cap": "A letter is only 0 or 1"
+  },
+  {
+   "scene": "and",
+   "say": "The AND is written like a multiplication, with a dot. Two barriers in a row. |Zero times zero is zero. |Zero times one, zero. |One times zero, zero. The car passes the first barrier, but not the second. |One times one is one. The car goes through! Nothing new to learn, it is exactly the multiplication you know.",
+   "cap": "A · B = A AND B"
+  },
+  {
+   "scene": "or",
+   "say": "The OR is written with a plus. Two water taps, one glass. |Zero plus zero, the glass stays empty. |Zero plus one. One tap is enough, the glass is full. |One plus zero, the same. |And now, one plus one. Both taps are open. Is the glass two times full? No. Full is full! So one plus one is one. There is nothing bigger than one here.",
+   "cap": "1 + 1 = 1, full is full"
+  },
+  {
+   "scene": "not",
+   "say": "And the NOT? We draw a line over the letter. We read it, A bar. It works like a seesaw. |A is zero, so A bar is one. |A is one, so A bar is zero. Some books write a small stroke behind the letter instead, or a wave in front of it. They all mean the same. Three signs, and you can write every circuit in the world.",
+   "cap": "Read: A bar"
+  },
+  {
+   "scene": "rule",
+   "say": "Now a sentence from your college. You get the hall ticket, if your attendance is enough, and the fee is paid, or you have a scholarship. |The attendance is a question with yes or no. We call it A. |And becomes a dot. |The fee is F, or becomes a plus, the scholarship is S. |Fee and scholarship belong together, so we put them in brackets. Finished! The long sentence is now five signs. |Test it. Attendance yes, no fee, but a scholarship. One. You are in! |Fee and scholarship yes, but the attendance is missing. Zero.",
+   "cap": "Every question becomes a letter"
+  },
+  {
+   "scene": "order",
+   "say": "In a longer formula, what do we calculate first? It is the same as in school. |Look at this one. A and B are one, C is zero. |First the dot. One times zero is zero. |Then the plus. One plus zero |is one. If you start with the plus, you get zero, and that is wrong! So remember: first brackets, then the NOT, then the dot, and at the end the plus.",
+   "cap": "Brackets, NOT, dot, plus"
+  },
+  {
+   "scene": "read",
+   "say": "How do we write a circuit as a formula? Go from the left to the right, and write on every wire, what it carries. |Behind the AND, there is A times B. |Behind the NOT, C bar. |And the last gate is an OR, so we put a plus between them. Y is A times B, plus C bar. The last gate always gives the last sign.",
+   "cap": "Write on every wire, left to right"
+  },
+  {
+   "scene": "draw",
+   "say": "Now the other direction, and here is a trick. Start at the end! The formula is, A plus B in brackets, times C bar. What do we calculate last? The dot. |So the last gate, at the output, is an AND. |Its first input is A plus B, that is an OR. |Its second input is C bar, a NOT. Finished. From the right to the left, and you never get lost.",
+   "cap": "Draw it from the output backwards"
+  },
+  {
+   "scene": "shannon",
+   "say": "For eighty years, nobody needed this algebra. Then, in nineteen thirty seven, a student of twenty one years looked at the circuits of a telephone exchange. |Thousands of contacts, and the engineers built them by trying. His name was Claude Shannon. |He saw: contacts in a row are a multiplication, contacts side by side are a plus. So a circuit is a formula, and you can calculate with it! |A times B, plus A times C. You know this from school. |Take the A out, and only three contacts are left. |Both do exactly the same. Some call it the most important master's thesis of the century.",
+   "cap": "A circuit is a formula"
+  },
+  {
+   "scene": "shop",
+   "say": "You search for shoes in an online shop. Every click on a filter writes a formula. |First click, shoes. The shirts disappear. |You click on size eight, and on size nine. Two boxes of the same kind make an OR. |And no red ones, that is a NOT. Two pairs are left. Different filters make an AND, boxes of the same filter make an OR. So you use Boolean algebra every time you go shopping.",
+   "cap": "Every filter is a formula"
+  },
+  {
+   "scene": "d1",
+   "say": "Both are right, because these are two different questions. |If we count, we ask, how many? One apple plus one apple, that is two, in binary one zero. |In logic, we ask, is there at least one? Two switches side by side, both are closed. Is the lamp on? Yes. One! So look, what is asked. In a formula with letters like A and B, the plus always means OR.",
+   "cap": "Counting asks how many, logic asks yes or no"
+  },
+  {
+   "scene": "d2",
+   "say": "In school, you would take the A away, and say, B is equal to C. Be careful! |Take A equal to one, B equal to zero, and C equal to one. |Both sides are one, so the line is true. But B and C are different! There is no minus and no division in this algebra. Full is full, and nobody can see, which tap has filled the glass.",
+   "cap": "No minus, no division here"
+  },
+  {
+   "scene": "d3",
+   "say": "People are lazy. If two letters stand next to each other, there is an invisible dot between them. |So A B plus C, that is, A times B, and then plus C. |The same with a letter before a bracket. You know it from school, two x means two times x.",
+   "cap": "A B means A · B"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. One times zero, plus one. |Number two. A plus B times C. A is zero, B is one, C is one. And |number three. Do you remember our name at the beginning? The letter R is only on, if x and y are both zero. Write its rule with x and y. The answers belong in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now you can write circuits as formulas. But why should we? Because a formula can become shorter. And a shorter formula means fewer gates, less money, and less energy. For this, we need some laws, and you will see them all with your own eyes. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: the laws"
+  }
+ ],
+ "letterA": "gate"
+}

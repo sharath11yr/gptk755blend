@@ -4,6 +4,7 @@ import { BIN, Ball, Box, Cam, DEC, HEX, Lbl, OCT, RED, Tile, V3, WHITE, mix, pop
 import { P, at, cam, col, cue, range } from "./helpers";
 import { Bar } from "./pulses";
 import { Lines } from "./signed";
+import { Expr } from "./boolx";
 import { Gate, ev, stateAt } from "./gates";
 const SOFT = "#9fb0c4", OFF = "#4a5665", cl = (x: number) => Math.max(0, Math.min(1, x));
 const ONE = (k: string) => k === "not" || k === "buf", INV = (k: string) => ["not", "nand", "nor", "xnor"].includes(k);
@@ -22,6 +23,6 @@ const NetLab: React.FC<P> = ({ T, s }) => { const p = at(T), I = s.ins as any[],
     {I.map((e) => <group key={e.n}><Tile t={String(V(e.n))} w={0.86} on={V(e.n)} color={e.fix != null ? RED : BIN} pos={[e.x, e.y, 0]} s={pop(vis[e.n])} /><Lbl t={e.t ?? e.n} pos={[e.x - 0.85, e.y, 0]} h={0.5} color={e.fix != null ? RED : BIN} o={vis[e.n]} /></group>)}
     {(s.outs || []).map((e: any) => { const o = Math.min(e.at ? p(e.at) : sh, vis[e.of]), v = V(e.of), C = col(e.c || "dec"); return <group key={e.n}>{wire(e.of, e.x - 0.5, e.y, e.mx, o, "o" + e.n)}<Tile t={String(v)} w={0.98} on={v} color={C} tc={v ? C : undefined} pos={[e.x, e.y, 0]} s={pop(o)} /><Lbl t={e.t ?? e.n} pos={[e.x, e.y + 0.85, 0]} h={0.5} color={C} o={o} /></group>; })}
     {tab && <TT x={tab.x} y={tab.y} heads={tab.heads} rows={rows} val={(r) => { const o = all(r); return (tab.vals || s.outs.map((e: any) => e.of)).map((k: string) => String(o[k])).join(""); }} act={act} seen={(r) => p(s.full) > 0.5 || (S0.i >= 0 && st.slice(0, S0.i + 1).some((e, k) => e.v === r && (k < S0.i || done)))} w={tab.w} dy={tab.dy} oc={tab.oc} s={pop(tab.at ? p(tab.at) : sh)} />}
-    {(s.labs || []).map((l: any, i: number) => <Lbl key={"l" + i} t={l.t} pos={[l.x, l.y, 0.25]} h={l.h || 0.5} color={col(l.c || "dec")} o={p(l.at, 14) * (1 - p(l.off, 12))} />)}<Lines T={T} s={s} x={0} y={-1.6} /></>; };
+    {(s.labs || []).map((l: any, i: number) => l.e ? <Expr key={"l" + i} e={l.e} pos={[l.x, l.y, 0.25]} h={l.h || 0.5} o={p(l.at, 14) * (1 - p(l.off, 12))} no={1} /> : <Lbl key={"l" + i} t={l.t} pos={[l.x, l.y, 0.25]} h={l.h || 0.5} color={col(l.c || "dec")} o={p(l.at, 14) * (1 - p(l.off, 12))} />)}<Lines T={T} s={s} x={0} y={-1.6} /></>; };
 export const NET: Record<string, [React.FC<P>, Cam[]]> = { netlab: [NetLab, cam(15.8, 1.4, 1.2)] };
 void HEX; void OCT; void WHITE; void SOFT; void mix; type _V = V3; export type { _V };
