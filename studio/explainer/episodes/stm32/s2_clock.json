@@ -1,0 +1,2302 @@
+{
+ "id": "s2",
+ "title": "The Clock: the Heartbeat of the Chip",
+ "yt": {},
+ "chapters": {
+  "title": "",
+  "beat": "Nothing happens without a tick",
+  "crystal": "Where does the beat come from? A dancing stone",
+  "pll": "How do you make 72 out of 8?",
+  "speeds": "Worked examples: which clock do I get?",
+  "ticks": "How much work fits into the time?",
+  "tree": "One heart, many streets",
+  "wait": "The memory is slower than the core",
+  "switch": "The most common mistake of beginners",
+  "power": "Why are the switches off? Your battery!",
+  "watch": "Real example: exactly here in your wrist watch",
+  "d1": "Common doubt: what if the crystal breaks?",
+  "d2": "Common doubt: can I simply set 100 MHz?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "title": {
+   "type": "title",
+   "over": "STM32 COMPLETE COURSE",
+   "sub": "Part 2 of 8",
+   "text": "The Clock",
+   "size": 1.3
+  },
+  "beat": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "wave",
+     "x": 0,
+     "y": 3.6,
+     "w": 13,
+     "h": 0.9,
+     "t": "0101010101010101",
+     "u": 0,
+     "c": "oct",
+     "mv": [
+      [
+       "+0.0",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       330
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.5,
+     "t": "clock",
+     "h": 0.4,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": -3.6,
+     "y": 0.9,
+     "w": 5.6,
+     "lines": [
+      "r0 = 5",
+      "r1 = 3",
+      "r0 = r0 + r1",
+      "write to the pin"
+     ],
+     "lh": 0.62,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 2
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "hl": 3
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "chip",
+     "x": 1.6,
+     "y": 0.9,
+     "w": 1.9,
+     "t": [
+      "STM32"
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "on": 1
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "on": 0
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "on": 1
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "on": 0
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "led",
+     "x": 5.2,
+     "y": 1.2,
+     "c": "bin",
+     "w": 0.55,
+     "on": 0,
+     "mv": [
+      [
+       "0.4",
+       {
+        "on": 1
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.0,
+       0.9
+      ],
+      [
+       4.3,
+       0.9
+      ]
+     ],
+     "w": 0.1,
+     "c": "#3a5068",
+     "glow": 0.2,
+     "mv": [
+      [
+       "0.4",
+       {
+        "c": "bin",
+        "glow": 0.8
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "crystal": {
+   "type": "stage",
+   "acc": "hex",
+   "o": [
+    {
+     "k": "xtal",
+     "x": -5.0,
+     "y": 2.6,
+     "s": 1.35,
+     "on": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "on": 1
+       },
+       4
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": -0.35,
+     "t": "quartz crystal",
+     "h": 0.42,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "ana",
+     "x": 2.2,
+     "y": 3.0,
+     "w": 8.6,
+     "h": 1.7,
+     "n": 8,
+     "c": "oct",
+     "u": 0,
+     "mv": [
+      [
+       "0.2",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       60
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "num",
+     "x": 2.2,
+     "y": 1.2,
+     "v": 8000000,
+     "b": " times in 1 second",
+     "h": 0.62,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 0.3,
+     "t": "8 MHz",
+     "h": 0.8,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": -0.9,
+     "t": "1 second ÷ 8 million = 125 ns",
+     "h": 0.55,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "pll": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 3.6,
+     "t": "crystal",
+     "h": 0.42,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "wave",
+     "x": 1.0,
+     "y": 3.6,
+     "w": 12.2,
+     "h": 0.9,
+     "t": "1010",
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 1.7,
+     "t": "PLL",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "wave",
+     "x": 1.0,
+     "y": 1.7,
+     "w": 12.2,
+     "h": 0.9,
+     "t": "101010101010101010101010101010101010",
+     "c": "dec",
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       90
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -5.1,
+       0.9
+      ],
+      [
+       -5.1,
+       4.3
+      ]
+     ],
+     "w": 0.06,
+     "c": "red",
+     "glow": 0.7,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.0,
+       0.9
+      ],
+      [
+       1.0,
+       4.3
+      ]
+     ],
+     "w": 0.06,
+     "c": "red",
+     "glow": 0.7,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       7.1,
+       0.9
+      ],
+      [
+       7.1,
+       4.3
+      ]
+     ],
+     "w": 0.06,
+     "c": "red",
+     "glow": 0.7,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.76,
+     "y": 0.75,
+     "t": "1",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -4.082,
+     "y": 0.75,
+     "t": "2",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -3.404,
+     "y": 0.75,
+     "t": "3",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -2.7259999999999995,
+     "y": 0.75,
+     "t": "4",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -2.0479999999999996,
+     "y": 0.75,
+     "t": "5",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -1.3699999999999997,
+     "y": 0.75,
+     "t": "6",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -0.6919999999999993,
+     "y": 0.75,
+     "t": "7",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -0.013999999999999346,
+     "y": 0.75,
+     "t": "8",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0.6640000000000006,
+     "y": 0.75,
+     "t": "9",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": -0.6,
+     "t": "8 MHz × 9",
+     "h": 0.8,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.2,
+       -0.6
+      ],
+      [
+       0.8,
+       -0.6
+      ]
+     ],
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 3.3,
+     "y": -0.6,
+     "t": "72 MHz",
+     "h": 1.0,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "speeds": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "source",
+    "multiply",
+    "clock",
+    "one tick"
+   ],
+   "cds": [
+    "oct",
+    "hex",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    4.2,
+    3.0,
+    3.2,
+    3.4
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "crystal 8 MHz",
+     "× 9",
+     "72 MHz",
+     "13.9 ns"
+    ],
+    [
+     "crystal 8 MHz",
+     "× 6",
+     "48 MHz",
+     "20.8 ns"
+    ],
+    [
+     "crystal 8 MHz",
+     "× 3",
+     "24 MHz",
+     "41.7 ns"
+    ],
+    [
+     "inside 8 ÷ 2 = 4",
+     "× 16",
+     "64 MHz",
+     "15.6 ns"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "ticks": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "drone",
+     "x": -5.4,
+     "y": 3.3,
+     "s": 0.95,
+     "bob": 0.15,
+     "v": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 2.1,
+     "t": "drone: 500 corrections in 1 s",
+     "h": 0.36,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 3.6,
+     "t": "72,000,000 ÷ 500",
+     "h": 0.62,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "num",
+     "x": 6.0,
+     "y": 3.6,
+     "v": 0,
+     "h": 0.8,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 144000
+       },
+       30
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "ana",
+     "x": -5.4,
+     "y": 0.8,
+     "w": 3.4,
+     "h": 0.9,
+     "n": 3,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": -0.15,
+     "t": "music: 44,100 values in 1 s",
+     "h": 0.36,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 0.95,
+     "t": "72,000,000 ÷ 44,100",
+     "h": 0.62,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "num",
+     "x": 6.0,
+     "y": 0.95,
+     "v": 0,
+     "h": 0.8,
+     "c": "bin",
+     "mv": [
+      [
+       "0.2",
+       {
+        "v": 1632
+       },
+       30
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -7.2,
+       -1.1
+      ],
+      [
+       -3.4,
+       -1.1
+      ]
+     ],
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": -1.65,
+     "t": "light in 1 tick",
+     "h": 0.36,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": -1.2,
+     "t": "300,000 km/s × 13.9 ns",
+     "h": 0.62,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 6.0,
+     "y": -1.2,
+     "t": "4.2 m",
+     "h": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "tree": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "box",
+     "x": -6.2,
+     "y": 1.5,
+     "w": 2.4,
+     "h": 1.5,
+     "t": [
+      "PLL",
+      "72 MHz"
+     ],
+     "c": "dec",
+     "th": 0.6,
+     "on": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.9,
+       1.5
+      ],
+      [
+       -4.0,
+       1.5
+      ]
+     ],
+     "w": 0.1,
+     "c": "dec",
+     "glow": 0.6,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.0,
+       4.15
+      ],
+      [
+       -4.0,
+       -1.35
+      ]
+     ],
+     "w": 0.1,
+     "c": "dec",
+     "glow": 0.6,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.0,
+       4.1
+      ],
+      [
+       0.9,
+       4.1
+      ]
+     ],
+     "w": 0.1,
+     "c": "oct",
+     "glow": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -2.3,
+     "y": 4.1,
+     "w": 1.7,
+     "h": 0.7,
+     "t": "÷ 1",
+     "c": "white",
+     "th": 0.42,
+     "at": "0.1"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.3,
+       4.1
+      ],
+      [
+       0.9,
+       4.1
+      ]
+     ],
+     "n": 3,
+     "sp": 52.8,
+     "c": "oct",
+     "w": 0.12,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 2.4,
+     "y": 4.1,
+     "w": 2.9,
+     "h": 0.86,
+     "t": "72 MHz",
+     "c": "oct",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.9,
+     "y": 4.1,
+     "t": "core, memory",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.0,
+       3.0199999999999996
+      ],
+      [
+       0.9,
+       3.0199999999999996
+      ]
+     ],
+     "w": 0.1,
+     "c": "dec",
+     "glow": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -2.3,
+     "y": 3.0199999999999996,
+     "w": 1.7,
+     "h": 0.7,
+     "t": "÷ 1",
+     "c": "white",
+     "th": 0.42,
+     "at": "0.2"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.3,
+       3.0199999999999996
+      ],
+      [
+       0.9,
+       3.0199999999999996
+      ]
+     ],
+     "n": 3,
+     "sp": 52.8,
+     "c": "dec",
+     "w": 0.12,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 2.4,
+     "y": 3.0199999999999996,
+     "w": 2.9,
+     "h": 0.86,
+     "t": "72 MHz",
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.9,
+     "y": 3.0199999999999996,
+     "t": "pins, ADC, TIM1",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.0,
+       1.9399999999999995
+      ],
+      [
+       0.9,
+       1.9399999999999995
+      ]
+     ],
+     "w": 0.1,
+     "c": "bin",
+     "glow": 0.5,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -2.3,
+     "y": 1.9399999999999995,
+     "w": 1.7,
+     "h": 0.7,
+     "t": "÷ 2",
+     "c": "white",
+     "th": 0.42,
+     "at": "0.3"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.3,
+       1.9399999999999995
+      ],
+      [
+       0.9,
+       1.9399999999999995
+      ]
+     ],
+     "n": 3,
+     "sp": 105.6,
+     "c": "bin",
+     "w": 0.12,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 2.4,
+     "y": 1.9399999999999995,
+     "w": 2.9,
+     "h": 0.86,
+     "t": "36 MHz",
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.9,
+     "y": 1.9399999999999995,
+     "t": "UART2, I2C, CAN",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.0,
+       0.8599999999999994
+      ],
+      [
+       0.9,
+       0.8599999999999994
+      ]
+     ],
+     "w": 0.1,
+     "c": "bin",
+     "glow": 0.5,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": -2.3,
+     "y": 0.8599999999999994,
+     "w": 1.7,
+     "h": 0.7,
+     "t": "36 × 2",
+     "c": "white",
+     "th": 0.42,
+     "at": "0.4"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.3,
+       0.8599999999999994
+      ],
+      [
+       0.9,
+       0.8599999999999994
+      ]
+     ],
+     "n": 3,
+     "sp": 52.8,
+     "c": "bin",
+     "w": 0.12,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 2.4,
+     "y": 0.8599999999999994,
+     "w": 2.9,
+     "h": 0.86,
+     "t": "72 MHz",
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 5.9,
+     "y": 0.8599999999999994,
+     "t": "TIM2, 3, 4",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.0,
+       -0.22000000000000064
+      ],
+      [
+       0.9,
+       -0.22000000000000064
+      ]
+     ],
+     "w": 0.1,
+     "c": "hex",
+     "glow": 0.5,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": -2.3,
+     "y": -0.22000000000000064,
+     "w": 1.7,
+     "h": 0.7,
+     "t": "÷ 1.5",
+     "c": "white",
+     "th": 0.42,
+     "at": "0.5"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.3,
+       -0.22000000000000064
+      ],
+      [
+       0.9,
+       -0.22000000000000064
+      ]
+     ],
+     "n": 3,
+     "sp": 79.2,
+     "c": "hex",
+     "w": 0.12,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 2.4,
+     "y": -0.22000000000000064,
+     "w": 2.9,
+     "h": 0.86,
+     "t": "48 MHz",
+     "c": "hex",
+     "th": 0.55,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 5.9,
+     "y": -0.22000000000000064,
+     "t": "USB",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.0,
+       -1.3000000000000007
+      ],
+      [
+       0.9,
+       -1.3000000000000007
+      ]
+     ],
+     "w": 0.1,
+     "c": "red",
+     "glow": 0.5,
+     "at": "0.6"
+    },
+    {
+     "k": "box",
+     "x": -2.3,
+     "y": -1.3000000000000007,
+     "w": 1.7,
+     "h": 0.7,
+     "t": "÷ 6",
+     "c": "white",
+     "th": 0.42,
+     "at": "0.6"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.3,
+       -1.3000000000000007
+      ],
+      [
+       0.9,
+       -1.3000000000000007
+      ]
+     ],
+     "n": 3,
+     "sp": 316.8,
+     "c": "red",
+     "w": 0.12,
+     "at": "0.6"
+    },
+    {
+     "k": "box",
+     "x": 2.4,
+     "y": -1.3000000000000007,
+     "w": 2.9,
+     "h": 0.86,
+     "t": "12 MHz",
+     "c": "red",
+     "th": 0.55,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.9,
+     "y": -1.3000000000000007,
+     "t": "measuring",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  },
+  "wait": {
+   "type": "stage",
+   "acc": "hex",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.4,
+     "y": 2.7,
+     "w": 3.4,
+     "h": 2.4,
+     "t": [
+      "core",
+      "13.9 ns"
+     ],
+     "c": "oct",
+     "th": 0.7,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 5.4,
+     "y": 2.7,
+     "w": 3.4,
+     "h": 2.4,
+     "t": [
+      "flash",
+      "slower"
+     ],
+     "c": "hex",
+     "th": 0.7,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.6,
+       2.7
+      ],
+      [
+       3.6,
+       2.7
+      ]
+     ],
+     "w": 0.14,
+     "c": "#3a5068",
+     "glow": 0.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "go",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.4,
+       3.3
+      ],
+      [
+       3.4,
+       3.3
+      ]
+     ],
+     "t": "give me!",
+     "w": 1.8,
+     "c": "oct",
+     "ln": 22,
+     "gone": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -1.4,
+     "y": 3.6,
+     "t": "wait 1",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 3.6,
+     "t": "wait 2",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "go",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.4,
+       2.2
+      ],
+      [
+       -3.4,
+       2.2
+      ]
+     ],
+     "t": "4 codes",
+     "w": 1.9,
+     "c": "hex",
+     "ln": 26,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -4.8,
+     "y": -0.3,
+     "w": 4.3,
+     "h": 1.0,
+     "t": [
+      "up to 24 MHz: 0 waits"
+     ],
+     "c": "bin",
+     "th": 0.46,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": -0.3,
+     "w": 4.3,
+     "h": 1.0,
+     "t": [
+      "up to 48 MHz: 1 wait"
+     ],
+     "c": "dec",
+     "th": 0.46,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 4.8,
+     "y": -0.3,
+     "w": 4.3,
+     "h": 1.0,
+     "t": [
+      "up to 72 MHz: 2 waits"
+     ],
+     "c": "red",
+     "th": 0.46,
+     "at": "0.4"
+    }
+   ]
+  },
+  "switch": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "house",
+     "x": -6.0,
+     "y": 3.0,
+     "t": [
+      "GPIOA",
+      ""
+     ],
+     "mv": [
+      [
+       "0.3",
+       {
+        "on": 1
+       },
+       4
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "house",
+     "x": -2.0,
+     "y": 3.0,
+     "t": [
+      "GPIOC",
+      ""
+     ],
+     "mv": [
+      [
+       "0.2",
+       {
+        "on": 1
+       },
+       4
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "house",
+     "x": 2.0,
+     "y": 3.0,
+     "t": [
+      "ADC1",
+      ""
+     ],
+     "mv": [
+      [
+       "0.4",
+       {
+        "on": 1
+       },
+       4
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "house",
+     "x": 6.0,
+     "y": 3.0,
+     "t": [
+      "USART1",
+      ""
+     ],
+     "mv": [
+      [
+       "0.5",
+       {
+        "on": 1
+       },
+       4
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "switch",
+     "x": -6,
+     "y": 1.6,
+     "on": 0,
+     "mv": [
+      [
+       "0.3",
+       {
+        "on": 1
+       },
+       6
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "switch",
+     "x": -2,
+     "y": 1.6,
+     "on": 0,
+     "mv": [
+      [
+       "0.2",
+       {
+        "on": 1
+       },
+       6
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "switch",
+     "x": 2,
+     "y": 1.6,
+     "on": 0,
+     "mv": [
+      [
+       "0.4",
+       {
+        "on": 1
+       },
+       6
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "switch",
+     "x": 6,
+     "y": 1.6,
+     "on": 0,
+     "mv": [
+      [
+       "0.5",
+       {
+        "on": 1
+       },
+       6
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "bits",
+     "x": 0,
+     "y": 0.2,
+     "w": 0.72,
+     "nm": 1,
+     "t": "0000000000000000",
+     "c": "dec",
+     "mv": [
+      [
+       "0.2",
+       {
+        "t": "0000000000010000"
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "t": "0000000000010100"
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "t": "0000001000010100"
+       },
+       1
+      ],
+      [
+       "0.5",
+       {
+        "t": "0100001000010100"
+       },
+       1
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.95,
+     "t": "RCC → APB2ENR: 16 switches",
+     "h": 0.36,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.45,
+     "t": "RCC->APB2ENR |= 1 << 4;",
+     "h": 0.6,
+     "c": "bin",
+     "mono": 1,
+     "till": "0.3",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.45,
+     "t": "RCC->APB2ENR |= 1 << 2;",
+     "h": 0.6,
+     "c": "bin",
+     "mono": 1,
+     "till": "0.4",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.45,
+     "t": "RCC->APB2ENR |= 1 << 9;",
+     "h": 0.6,
+     "c": "bin",
+     "mono": 1,
+     "till": "0.5",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.45,
+     "t": "RCC->APB2ENR |= 1 << 14;",
+     "h": 0.6,
+     "c": "bin",
+     "mono": 1,
+     "at": "0.5"
+    }
+   ]
+  },
+  "power": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "batt",
+     "x": -5.8,
+     "y": 2.4,
+     "v": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 0.12,
+        "lin": 1
+       },
+       150
+      ],
+      [
+       "0.2",
+       {
+        "v": 1
+       },
+       8
+      ],
+      [
+       "0.3",
+       {
+        "v": 0.3,
+        "lin": 1
+       },
+       110
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.8,
+     "y": 0.6,
+     "t": "500 mAh",
+     "h": 0.45,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 2.2,
+     "y": 3.7,
+     "w": 10.2,
+     "h": 1.35,
+     "t": "",
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -0.8,
+     "y": 3.7,
+     "t": "72 MHz, all switches on",
+     "h": 0.44,
+     "c": "white",
+     "z": 0.15,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 3.7,
+     "t": "36 mA",
+     "h": 0.6,
+     "c": "red",
+     "z": 0.15,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.9,
+     "y": 3.7,
+     "t": "14 hours",
+     "h": 0.6,
+     "c": "red",
+     "z": 0.15,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 2.2,
+     "y": 2.0500000000000003,
+     "w": 10.2,
+     "h": 1.35,
+     "t": "",
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -0.8,
+     "y": 2.0500000000000003,
+     "t": "72 MHz, switches off",
+     "h": 0.44,
+     "c": "white",
+     "z": 0.15,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 2.0500000000000003,
+     "t": "27 mA",
+     "h": 0.6,
+     "c": "dec",
+     "z": 0.15,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.9,
+     "y": 2.0500000000000003,
+     "t": "19 hours",
+     "h": 0.6,
+     "c": "dec",
+     "z": 0.15,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 2.2,
+     "y": 0.40000000000000036,
+     "w": 10.2,
+     "h": 1.35,
+     "t": "",
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -0.8,
+     "y": 0.40000000000000036,
+     "t": "8 MHz, all switches on",
+     "h": 0.44,
+     "c": "white",
+     "z": 0.15,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 0.40000000000000036,
+     "t": "5.5 mA",
+     "h": 0.6,
+     "c": "bin",
+     "z": 0.15,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.9,
+     "y": 0.40000000000000036,
+     "t": "91 hours",
+     "h": 0.6,
+     "c": "bin",
+     "z": 0.15,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": -1.25,
+     "t": "hours = 500 mAh ÷ current",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "watch": {
+   "type": "stage",
+   "acc": "hex",
+   "o": [
+    {
+     "k": "clock",
+     "x": -5.6,
+     "y": 2.2,
+     "w": 1.9,
+     "v": 0,
+     "mv": [
+      [
+       "0.3",
+       {
+        "v": 0.1047
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "xtal",
+     "x": -5.6,
+     "y": -0.5,
+     "s": 0.5,
+     "on": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 4.2,
+     "t": "32,768 ticks in 1 second",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -1.9,
+     "y": 3.0,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "16384",
+     "c": "oct",
+     "th": 0.5,
+     "len": 10,
+     "on": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 0.20000000000000018,
+     "y": 3.0,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "8192",
+     "c": "oct",
+     "th": 0.5,
+     "len": 20,
+     "on": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 2.3000000000000003,
+     "y": 3.0,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "4096",
+     "c": "oct",
+     "th": 0.5,
+     "len": 30,
+     "on": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": 3.0,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "2048",
+     "c": "oct",
+     "th": 0.5,
+     "len": 40,
+     "on": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 6.5,
+     "y": 3.0,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "1024",
+     "c": "oct",
+     "th": 0.5,
+     "len": 50,
+     "on": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -1.9,
+     "y": 1.95,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "512",
+     "c": "oct",
+     "th": 0.5,
+     "len": 60,
+     "on": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 0.20000000000000018,
+     "y": 1.95,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "256",
+     "c": "oct",
+     "th": 0.5,
+     "len": 70,
+     "on": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 2.3000000000000003,
+     "y": 1.95,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "128",
+     "c": "oct",
+     "th": 0.5,
+     "len": 80,
+     "on": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": 1.95,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "64",
+     "c": "oct",
+     "th": 0.5,
+     "len": 90,
+     "on": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 6.5,
+     "y": 1.95,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "32",
+     "c": "oct",
+     "th": 0.5,
+     "len": 100,
+     "on": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -1.9,
+     "y": 0.8999999999999999,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "16",
+     "c": "oct",
+     "th": 0.5,
+     "len": 110,
+     "on": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 0.20000000000000018,
+     "y": 0.8999999999999999,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "8",
+     "c": "oct",
+     "th": 0.5,
+     "len": 120,
+     "on": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 2.3000000000000003,
+     "y": 0.8999999999999999,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "4",
+     "c": "oct",
+     "th": 0.5,
+     "len": 130,
+     "on": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": 0.8999999999999999,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "2",
+     "c": "oct",
+     "th": 0.5,
+     "len": 140,
+     "on": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 6.5,
+     "y": 0.8999999999999999,
+     "w": 1.9,
+     "h": 0.85,
+     "t": "1",
+     "c": "bin",
+     "th": 0.5,
+     "len": 150,
+     "on": 1,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.3,
+     "y": -0.35,
+     "t": "15 times ÷ 2",
+     "h": 0.6,
+     "c": "hex",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.3,
+     "y": -1.3,
+     "t": "1 tick = 1 second",
+     "h": 0.7,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "stage",
+   "o": [
+    {
+     "k": "xtal",
+     "x": -4.6,
+     "y": 2.4,
+     "s": 1.2,
+     "on": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "on": 0,
+        "r": 0.5
+       },
+       10
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "wave",
+     "x": 2.6,
+     "y": 2.6,
+     "w": 9,
+     "h": 1.0,
+     "t": "10101010101010101010",
+     "c": "oct",
+     "mv": [
+      [
+       "0.1",
+       {
+        "c": "#46505c"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "c": "bin"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.0,
+     "t": "broken",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 2.6,
+     "y": 0.4,
+     "w": 6.4,
+     "h": 1.2,
+     "t": [
+      "clock inside the chip",
+      "8 MHz"
+     ],
+     "c": "bin",
+     "th": 0.52,
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "red",
+   "type": "stage",
+   "o": [
+    {
+     "k": "pill",
+     "x": -3.4,
+     "y": 2.2,
+     "s": 0.95,
+     "on": 1,
+     "bl": 10,
+     "mv": [
+      [
+       "0.2",
+       {
+        "sh": 1,
+        "bl": 3
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "tank",
+     "x": 4.6,
+     "y": 1.4,
+     "w": 1.4,
+     "h": 4.4,
+     "v": 0.6,
+     "c": "bin",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 0.72,
+        "c": "dec"
+       },
+       20
+      ],
+      [
+       "0.2",
+       {
+        "v": 1,
+        "c": "red"
+       },
+       24
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 6.6,
+     "y": 2.4,
+     "t": "72 MHz",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 6.7,
+     "y": 3.5,
+     "t": "100 MHz",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 0.0,
+     "t": "not guaranteed!",
+     "h": 0.6,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "xtal",
+     "x": -5.6,
+     "y": 2.8,
+     "on": 1,
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 1.6,
+     "y": 4.0,
+     "w": 9.6,
+     "h": 0.95,
+     "t": "crystal 8 MHz × 9 = 72 MHz",
+     "c": "dec",
+     "th": 0.48,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.6,
+     "y": 2.85,
+     "w": 9.6,
+     "h": 0.95,
+     "t": "one tick = 1000 ÷ 72 = 13.9 ns",
+     "c": "oct",
+     "th": 0.48,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 1.6,
+     "y": 1.7000000000000002,
+     "w": 9.6,
+     "h": 0.95,
+     "t": "slow streets get less, slow flash gets waits",
+     "c": "hex",
+     "th": 0.48,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 1.6,
+     "y": 0.5500000000000003,
+     "w": 9.6,
+     "h": 0.95,
+     "t": "first switch on the clock, then the rest",
+     "c": "bin",
+     "th": 0.48,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": -1.1,
+     "t": "Where are the numbers kept?",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.5"
+    }
+   ]
+  }
+ },
+ "early": [
+  "speeds",
+  "ticks",
+  "tree",
+  "power",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "title",
+   "say": "Imagine a rowing boat with eight strong people. If each of them pulls, when he likes, the boat only turns in circles. They need somebody with a drum. |In our chip there are millions of transistors, and they need a drum, too. This is the clock.",
+   "cap": ""
+  },
+  {
+   "scene": "beat",
+   "say": "The clock is a wire, that goes up and down, always with the same beat. One up and down is one tick. And nothing in the chip moves, without a tick. |Tick. Put five into register zero. |Tick. Put three into register one. |Tick. Add them. |Tick, and the lamp goes on. If the clock stops, the whole chip stands still. If it is faster, the chip works faster. So the first question for every project is: how fast is my clock?",
+   "cap": "One tick, one step"
+  },
+  {
+   "scene": "crystal",
+   "say": "On the Blue Pill, there is a small silver can. Inside is a thin piece of quartz, a real stone. |Quartz can do something special. If you give it a voltage, it bends a little. And when it springs back, it gives a voltage. So it begins to dance. |This stone dances eight million times in one second, and always equally fast. |Million times per second, we call megahertz. So this is an eight megahertz crystal. |One tick takes one second, shared by eight million. One hundred and twenty five nanoseconds.",
+   "cap": "The crystal gives 8 MHz"
+  },
+  {
+   "scene": "pll",
+   "say": "Our chip can work with seventy two megahertz. But the crystal gives only eight. A stone, that dances nine times faster, would be very thin, and easy to break. So the chip uses a trick. |Inside the chip is a second drummer. He is fast, but not exact. We call this part the PLL. |The rule is simple: when the crystal beats, he must beat exactly in the same moment. If he is late, he gets a little faster. If he is early, a little slower. |And between two beats of the crystal, he must fit in nine beats of his own. |Eight times nine. Seventy two megahertz, and still as exact as the stone.",
+   "cap": "PLL: a fast drummer who follows the stone"
+  },
+  {
+   "scene": "speeds",
+   "say": "You choose the multiplier in your program. Let's calculate. |Eight times nine, seventy two megahertz. And one tick? Take one thousand, and divide it by the megahertz. One thousand by seventy two, almost fourteen nanoseconds. |Eight times six, forty eight. A thousand by forty eight, about twenty one nanoseconds. |Eight times three, twenty four megahertz, and about forty two nanoseconds. |And here is a surprise. The chip has its own small clock inside, without any crystal. It gives eight, and before the PLL it is divided by two. Four times sixteen, sixty four megahertz. So the chip also works without a crystal, but its beat is not so exact.",
+   "cap": "One tick in ns = 1000 ÷ MHz"
+  },
+  {
+   "scene": "ticks",
+   "say": "Is this fast? Let's see with real jobs. A small drone corrects its position five hundred times in a second. |How many ticks does the chip have, for one correction? Seventy two million, shared by five hundred. One hundred and forty four thousand ticks! That is plenty of time to think. |And music? On a CD, there are forty four thousand one hundred values in every second. Seventy two million by forty four thousand one hundred, about sixteen hundred ticks for each value. That's still enough. |And the best picture: light is the fastest thing in the world. In one tick of our chip, light flies only four metres. About as far as from your table to the door.",
+   "cap": "Ticks per job = clock ÷ jobs per second"
+  },
+  {
+   "scene": "tree",
+   "say": "Not every house in the city can run so fast. So the seventy two megahertz go through small dividers. |The core and the memories get the full speed. |The fast street, APB two, too. |The slow street, APB one, allows only thirty six. So we divide by two. |But look, the timers in this street get their beat doubled again. That's a present from the engineers. So for our timers, we can always calculate with seventy two. |USB needs exactly forty eight. Seventy two, divided by one point five. |And the ADC, that measures voltages, allows fourteen at most. Seventy two by six is twelve. That fits.",
+   "cap": "Every street gets the speed it can take"
+  },
+  {
+   "scene": "wait",
+   "say": "One thing is good to know. The flash memory, where your program lies, is not as fast as the core. Think of a very fast cook, and a slow helper, who brings the things from the cellar. |The cook shouts: give me the next one! |At seventy two megahertz, he must wait for two ticks. These are called wait states. |But the helper is clever. He doesn't bring one code, he brings four at once. So the cook almost never stands still. |Up to twenty four megahertz, no waiting. Up to forty eight, one. And above that, two. You set this number in your program, before you make the clock faster. If you forget it, the core reads rubbish.",
+   "cap": "Fast core, slower flash → wait states"
+  },
+  {
+   "scene": "switch",
+   "say": "Now comes the mistake, that almost everybody makes in the first week. The program is right, the wires are right, and nothing happens. Why? Because every house in the city has its own clock switch. And after the start, all these switches are off! |The switches sit in one row, sixteen bits, in a register called APB two ENR. Every bit is one switch. |Do you want to use the pins of port C? Then switch on bit four. This line means: put a one at place four, and leave the others as they are. |For port A, it's bit two. |For the first ADC, bit nine. |And for the first serial port, bit fourteen. You don't have to learn these numbers. They are in a list from ST, and the tools fill them in. But never forget: first the clock, then the rest.",
+   "cap": "First switch on the clock of the peripheral"
+  },
+  {
+   "scene": "power",
+   "say": "But why did the engineers switch everything off? Because every tick costs energy, even in a house, where nobody works. Take a small battery with five hundred milliampere hours. |At seventy two megahertz, with all switches on, the chip needs about thirty six milliampere. Five hundred by thirty six, the battery is empty after fourteen hours. |With all switches off, twenty seven milliampere. That makes nineteen hours. |And with eight megahertz only, five point five. Now the same battery lives ninety one hours, almost four days. |So the rule is easy. Only as fast as you need, and only the houses that you use. In part five we go even further, and let the chip sleep.",
+   "cap": "Slower and less = a longer battery life"
+  },
+  {
+   "scene": "watch",
+   "say": "There is a second crystal on the board, a very small one. It is the same kind, that sits in almost every quartz watch. |It dances thirty two thousand seven hundred and sixty eight times in a second. What a strange number! Why not simply thirty thousand? |Because dividing by two is the easiest thing in electronics. Sixteen thousand, eight thousand, four thousand, and so on. After fifteen halves, exactly one is left. |One tick in one second, and the hand of the watch moves. In the STM thirty two, this crystal runs the calendar, even when the chip sleeps, and only a coin battery is left.",
+   "cap": "32,768 halved 15 times = 1"
+  },
+  {
+   "scene": "d1",
+   "say": "Think of a car, or a machine. The crystal falls out, |and the drum is silent. Now the chip would stand still, and that is dangerous. |But a watchman in the chip sees it. He switches to the small clock inside, and tells your program about it. So the machine can still stop safely.",
+   "cap": "The chip switches to its own clock"
+  },
+  {
+   "scene": "d2",
+   "say": "You can write such a number, and perhaps it even runs on your table. |But ST promises only seventy two for this chip, from minus forty to eighty five degrees. |Above that, the signals may not be ready, when the next tick comes. Then the chip makes mistakes, that nobody can find. If you need more speed, take a bigger STM thirty two. There are some with hundreds of megahertz.",
+   "cap": "First the signal, then the next tick"
+  },
+  {
+   "scene": "recap",
+   "say": "Four things to take with you. |A crystal gives eight megahertz, and the PLL makes seventy two. |One tick is almost fourteen nanoseconds. |Slow parts get a slower clock, or the core waits for them. |And every helper needs its clock switched on. |Now our chip is alive. But where does it keep all its numbers? And why has it only twenty kilobytes for them, when your phone has millions? Part three, the memory.",
+   "cap": ""
+  }
+ ]
+}
