@@ -177,11 +177,11 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 
 145. Hardware Description Language (written)
 146. Verilog Data Types (written)
-147. Combinational Circuits in Verilog
-148. Sequential Circuits in Verilog
-149. Line Coding: Unipolar, Polar, Bipolar
-150. Scrambling
-151. Baseband and Broadband
+147. Combinational Circuits in Verilog (written)
+148. Sequential Circuits in Verilog (written)
+149. Line Coding: Unipolar, Polar, Bipolar (written)
+150. Scrambling (written)
+151. Baseband and Broadband (written)
 152. Transmission Impairment
 153. Modulation
 154. GATE and Placement Questions: Full Revision

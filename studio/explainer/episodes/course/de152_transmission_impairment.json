@@ -1,0 +1,698 @@
+{
+ "id": "de152",
+ "title": "Transmission impairment: attenuation, distortion, noise",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "three": "Three enemies of every signal",
+  "db": "Attenuation, and the easy way to count it",
+  "ex1": "Worked example 1: a cable, an amplifier, a cable",
+  "ex2": "Worked example 2: light in a glass fiber",
+  "ex3": "Worked example 3: read it in your own phone",
+  "dist": "Distortion: the parts arrive late",
+  "isi": "Worked example 4: how fast may I send?",
+  "noise": "Noise: four guests that nobody has invited",
+  "snr": "Worked example 5: how many bits fit through?",
+  "rep": "Why digital wins: amplifier against repeater",
+  "real1": "Real example 1: exactly here, inside of your network cable",
+  "real2": "Real example 2: exactly here, a phone beside a loudspeaker",
+  "d1": "Common doubt: if the dB number is negative, is the power negative?",
+  "d2": "Common doubt: why can't we just send louder?",
+  "d3": "Common doubt: if noise hits the digital signal too, why is it better?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "seacable",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 152,
+   "text": "Transmission impairment",
+   "size": 0.92
+  },
+  "three": {
+   "type": "wavebox",
+   "its": [
+    {
+     "at": "0.0",
+     "n": "sent",
+     "fx": "nrz:10110010:1",
+     "c": "dec"
+    },
+    {
+     "at": "0.1",
+     "n": "attenuation",
+     "fx": "nrz:10110010:0.35",
+     "c": "oct"
+    },
+    {
+     "at": "0.2",
+     "n": "distortion",
+     "fx": "rc:10110010:0.09:2+sin:0.0001:1:0.75",
+     "c": "hex"
+    },
+    {
+     "at": "0.3",
+     "n": "noise",
+     "fx": "nrz:10110010:0.75+noise:0.4",
+     "c": "red"
+    }
+   ]
+  },
+  "db": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "decibel",
+    "power",
+    "how to see it"
+   ],
+   "cds": [
+    "dec",
+    "bin",
+    "white"
+   ],
+   "ws": [
+    3.4,
+    4.0,
+    5.6
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "+10 dB",
+     "× 10",
+     "learn only this"
+    ],
+    [
+     "+3 dB",
+     "× 2",
+     "and this"
+    ],
+    [
+     "−3 dB",
+     "÷ 2",
+     "minus = smaller"
+    ],
+    [
+     "20 dB",
+     "× 100",
+     "10 + 10"
+    ],
+    [
+     "7 dB",
+     "× 5",
+     "10 − 3: ×10 ÷2"
+    ],
+    [
+     "16 dB",
+     "× 40",
+     "10 + 3 + 3"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ]
+  },
+  "ex1": {
+   "type": "dbchain",
+   "p0": 10,
+   "w0": "10 mW",
+   "mx": 25,
+   "its": [
+    {
+     "at": "0.1",
+     "t": "cable",
+     "db": -3,
+     "pw": 5,
+     "w": "5 mW",
+     "k": "cab"
+    },
+    {
+     "at": "0.2",
+     "t": "amplifier",
+     "db": 7,
+     "pw": 25,
+     "w": "25 mW",
+     "k": "amp"
+    },
+    {
+     "at": "0.3",
+     "t": "cable",
+     "db": -3,
+     "pw": 12.5,
+     "w": "12.5 mW",
+     "k": "cab"
+    }
+   ],
+   "fin": {
+    "at": "0.4",
+    "t": "−3 + 7 − 3 = +1 dB"
+   }
+  },
+  "ex2": {
+   "type": "dbchain",
+   "p0": 1000,
+   "w0": "1 mW",
+   "mx": 1000,
+   "its": [
+    {
+     "at": "0.1",
+     "t": "80 km of glass",
+     "db": -16,
+     "pw": 25,
+     "w": "25 µW",
+     "k": "cab"
+    },
+    {
+     "at": "0.2",
+     "t": "amplifier",
+     "db": 16,
+     "pw": 1000,
+     "w": "1 mW",
+     "k": "amp"
+    },
+    {
+     "at": "0.3",
+     "t": "80 km of glass",
+     "db": -16,
+     "pw": 25,
+     "w": "25 µW",
+     "k": "cab"
+    }
+   ],
+   "fin": {
+    "at": "0.4",
+    "t": "6,000 km: 0.2 × 6,000 = 1,200 dB"
+   }
+  },
+  "ex3": {
+   "type": "stab",
+   "acc": "bin",
+   "hd": [
+    "your phone shows",
+    "bricks",
+    "power",
+    "that means"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin",
+    "hex"
+   ],
+   "ws": [
+    3.8,
+    3.6,
+    3.8,
+    3.4
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "0 dBm",
+     "",
+     "1 mW",
+     "the start"
+    ],
+    [
+     "−30 dBm",
+     "3 × (−10)",
+     "1 µW",
+     "beside the router"
+    ],
+    [
+     "−60 dBm",
+     "6 × (−10)",
+     "1 nW",
+     "next room"
+    ],
+    [
+     "−90 dBm",
+     "9 × (−10)",
+     "1 pW",
+     "far from the mast"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "dist": {
+   "type": "wavebox",
+   "per": 4,
+   "its": [
+    {
+     "at": "0.1",
+     "n": "slow part",
+     "fx": "sin:2:1",
+     "c": "dec",
+     "a": 0.95
+    },
+    {
+     "at": "0.2",
+     "n": "fast part",
+     "fx": "sin:6:0.34",
+     "c": "bin"
+    },
+    {
+     "at": "0.3",
+     "n": "together",
+     "fx": "sin:2:1+sin:6:0.34+sin:10:0.2",
+     "c": "white"
+    },
+    {
+     "at": "0.4",
+     "n": "after the cable",
+     "fx": "sin:2:1+sin:6:0.34:0.42+sin:10:0.2:0.7",
+     "c": "red",
+     "a": 0.85
+    }
+   ]
+  },
+  "isi": {
+   "type": "wavebox",
+   "raw": "10110010",
+   "its": [
+    {
+     "at": "0.1",
+     "n": "sent",
+     "fx": "uni:10110010:1.6+sin:0.0001:1:0.72",
+     "c": "dec"
+    },
+    {
+     "at": "0.2",
+     "n": "8 bits, slow",
+     "fx": "rc:10110010:0.02:1.6+sin:0.0001:1:0.72",
+     "c": "bin"
+    },
+    {
+     "at": "0.3",
+     "n": "8 bits, faster",
+     "fx": "rc:10110010:0.08:1.6+sin:0.0001:1:0.72",
+     "c": "oct"
+    },
+    {
+     "at": "0.4",
+     "n": "8 bits, too fast",
+     "fx": "rc:10110010:0.4:1.6+sin:0.0001:1:0.72",
+     "c": "red"
+    }
+   ]
+  },
+  "noise": {
+   "type": "wavebox",
+   "its": [
+    {
+     "at": "0.1",
+     "n": "thermal",
+     "fx": "noise:0.55",
+     "c": "red"
+    },
+    {
+     "at": "0.2",
+     "n": "induced",
+     "fx": "sin:4:0.8+noise:0.08",
+     "c": "dec"
+    },
+    {
+     "at": "0.3",
+     "n": "crosstalk",
+     "fx": "nrz:011010011101:0.55+noise:0.08",
+     "c": "hex"
+    },
+    {
+     "at": "0.4",
+     "n": "impulse",
+     "fx": "spike:0.3:1+spike:0.72:0.8+noise:0.08",
+     "c": "oct"
+    }
+   ]
+  },
+  "snr": {
+   "type": "stab",
+   "acc": "hex",
+   "hd": [
+    "line",
+    "width",
+    "S/N",
+    "bits",
+    "limit"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "oct",
+    "hex",
+    "bin"
+   ],
+   "ws": [
+    3.4,
+    2.6,
+    2.4,
+    2.4,
+    4.0
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "telephone",
+     "3,100 Hz",
+     "2,047",
+     "11",
+     "34,100 bit/s"
+    ],
+    [
+     "good Wi-Fi",
+     "20 MHz",
+     "1,023",
+     "10",
+     "200 Mbit/s"
+    ],
+    [
+     "bad Wi-Fi",
+     "20 MHz",
+     "1",
+     "1",
+     "20 Mbit/s"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "rep": {
+   "type": "wavebox",
+   "raw": "10110010",
+   "its": [
+    {
+     "at": "0.0",
+     "n": "sent",
+     "fx": "nrz:10110010:1",
+     "c": "dec"
+    },
+    {
+     "at": "0.1",
+     "n": "after 100 m",
+     "fx": "nrz:10110010:0.35+noise:0.16",
+     "c": "oct"
+    },
+    {
+     "at": "0.2",
+     "n": "amplifier",
+     "fx": "nrz:10110010:0.85+noise:0.4",
+     "c": "red"
+    },
+    {
+     "at": "0.3",
+     "n": "repeater",
+     "fx": "nrz:10110010:1",
+     "c": "bin"
+    }
+   ]
+  },
+  "real1": {
+   "type": "twistpair",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "real2": {
+   "type": "gsmbuzz",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "dbchain",
+   "p0": 8,
+   "w0": "8 mW",
+   "mx": 8,
+   "its": [
+    {
+     "at": "0.1",
+     "t": "cable",
+     "db": -3,
+     "pw": 4,
+     "w": "4 mW",
+     "k": "cab"
+    },
+    {
+     "at": "0.2",
+     "t": "cable",
+     "db": -3,
+     "pw": 2,
+     "w": "2 mW",
+     "k": "cab"
+    },
+    {
+     "at": "0.3",
+     "t": "cable",
+     "db": -3,
+     "pw": 1,
+     "w": "1 mW",
+     "k": "cab"
+    },
+    {
+     "at": "0.4",
+     "t": "cable",
+     "db": -3,
+     "pw": 0.5,
+     "w": "0.5 mW",
+     "k": "cab"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "wavebox",
+   "its": [
+    {
+     "at": "+0.2",
+     "n": "your wire",
+     "fx": "nrz:10110010:0.4+noise:0.1",
+     "c": "dec"
+    },
+    {
+     "at": "0.0",
+     "n": "the neighbor",
+     "fx": "noise:0.1+nrz:01011001:0.4",
+     "c": "bin"
+    },
+    {
+     "at": "0.1",
+     "n": "you: louder",
+     "fx": "nrz:10110010:1+noise:0.1",
+     "c": "dec"
+    },
+    {
+     "at": "0.2",
+     "n": "the neighbor now",
+     "fx": "nrz:01011001:0.4+nrz:10110010:0.38+noise:0.1",
+     "c": "red"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "wavebox",
+   "its": [
+    {
+     "at": "+0.2",
+     "n": "analog",
+     "fx": "sin:2:0.7+sin:5:0.3:0.2",
+     "c": "dec"
+    },
+    {
+     "at": "0.0",
+     "n": "analog + noise",
+     "fx": "sin:2:0.7+sin:5:0.3:0.2+noise:0.35",
+     "c": "red"
+    },
+    {
+     "at": "0.1",
+     "n": "digital + noise",
+     "fx": "nrz:10110010:0.75+noise:0.35",
+     "c": "oct"
+    },
+    {
+     "at": "0.2",
+     "n": "decided again",
+     "fx": "nrz:10110010:0.9",
+     "c": "bin"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "bin",
+   "cards": [
+    [
+     "20 mW, then −6 dB = ?",
+     "dec"
+    ],
+    [
+     "−10 + 13 − 3 = ? dB",
+     "oct"
+    ],
+    [
+     "10 MHz, S/N = 255: limit?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "S",
+    "b": "N",
+    "S": "S/N",
+    "C": "",
+    "t": "line"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "db",
+  "ex1",
+  "ex2",
+  "ex3",
+  "dist",
+  "isi",
+  "noise",
+  "snr",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "August eighteen fifty eight. For the first time, |a wire lies on the floor of the Atlantic ocean, from Ireland to America. The Queen sends a message to the president. |Short and sharp pulses go in. |But what comes out on the other side, three thousand kilometers later, is only a soft, sleepy hill. The operators must send slowly, terribly slowly. |Ninety eight words take sixteen hours. That's ten minutes for one single word! And after some weeks, the cable was dead. What did the sea do to the pulses? Nothing. It was the cable itself.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and fifty two: |transmission impairment. The three things that every cable does to your signal.",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "On top, you see what we send. Clean and strong. And now the three enemies. |Number one makes it smaller. Same shape, but weak. That's attenuation. |Number two changes the shape. The corners get round, and the bits flow into each other. That's distortion. |And number three adds something that nobody has sent. That's noise. Smaller, bent, dirty. In a real cable, all three come together. Let's take them one by one.",
+   "cap": "smaller · bent · dirty"
+  },
+  {
+   "scene": "db",
+   "say": "How much weaker? Engineers count that in decibel. The books give you a formula: ten times the logarithm of power out, divided by power in. But you can do it in your head, with only two numbers. |Plus ten decibel: ten times the power. |Plus three decibel: two times the power. |With a minus, you divide. Minus three is one half. And all the rest, you build like with bricks. |Twenty is ten plus ten, so times ten, times ten: a hundred. |Seven is ten minus three, so times ten, and divided by two: five. |Sixteen is ten plus three plus three: ten, twenty, forty. Try it: how much is thirteen decibel? Ten plus three, so twenty times!",
+   "cap": "+ in dB means × in power"
+  },
+  {
+   "scene": "ex1",
+   "say": "Now a whole way, from the left to the right. We begin with ten milliwatt. |First a cable, minus three decibel. That's one half: five milliwatt. |Then an amplifier, plus seven. Seven is times five: twenty five milliwatt. |Then again a cable, minus three: twelve and a half. |And now the beautiful part. Just add the numbers: minus three, plus seven, minus three, is plus one. At the end, we have a little more than at the beginning. That's why everybody uses decibel: you never have to multiply, you only add.",
+   "cap": "Way in dB: just add"
+  },
+  {
+   "scene": "ex2",
+   "say": "The best cable in the world is glass. Light loses only zero point two decibel in each kilometer. |After eighty kilometers: eighty times zero point two is sixteen decibel. We know sixteen: divide by forty. From one milliwatt, twenty five microwatt are left. |So an amplifier stands there, on the floor of the sea, and gives sixteen decibel back. |And then the next eighty kilometers. What would happen without amplifiers? |Six thousand kilometers times zero point two: one thousand two hundred decibel. That's a one with a hundred twenty zeros. If the sun itself would shine into the fiber, not one bit of light would come out at the other end.",
+   "cap": "0.2 dB per km × 80 km = 16 dB"
+  },
+  {
+   "scene": "ex3",
+   "say": "Now take your phone. In the settings, about phone, SIM status, there's a number with d B m. What does it mean? |The small m says: compared with one milliwatt. So zero d B m is one milliwatt. |Minus thirty: three times minus ten, so divided by a thousand. One microwatt. That's Wi-Fi, right beside the router. |Minus sixty: divided by a million. One nanowatt, one room further. |And minus ninety: divided by a billion. One picowatt! With this tiny bit of power, your phone still makes a clear call. So minus ninety doesn't mean negative power. It means: very, very small.",
+   "cap": "dBm = compared with 1 mW"
+  },
+  {
+   "scene": "dist",
+   "say": "Now the second enemy. Do you remember? Waves can be added. So a square pulse is also a sum. |Take a slow wave. |Add a fast one, three times as fast and a third as high, and then one more. |Look at the sum: it's nearly a square! So each bit that you send is really a family of waves. And in a cable, they don't run equally fast. |The fast ones come a little late. Now add them again: the same waves, the same size, but the shape is broken. That's distortion. Nothing is lost, nothing is added, only the timing is wrong.",
+   "cap": "Same waves, wrong timing"
+  },
+  {
+   "scene": "isi",
+   "say": "And now you can understand the sixteen hours. |These bits go into the cable. The cable needs some time to go up, and to go down. |If one bit is much longer than this time, everything is fine. |Send faster, and the corners get round. But you can still read it. |And too fast: before the cable is down, the next one comes already. Everything melts together into one hill. The bits disturb each other. In eighteen fifty eight, they had no other choice than to send slowly. Today, a chip in the receiver knows the bending of the cable, and bends it back. It's called an equalizer.",
+   "cap": "Bit much longer than the rise time = good"
+  },
+  {
+   "scene": "noise",
+   "say": "The third enemy is noise, and it has four faces. |Thermal noise: every wire is warm, and in a warm wire, the electrons dance. That's a soft hiss, everywhere, always. |Induced noise: a motor or a power line is near, and the wire works like an antenna. You hear it as a hum. |Crosstalk: the neighbor wire speaks into yours. That's why, in old telephones, you could hear a stranger. |And impulse noise: a lightning, a switch. Very short, very strong. With thermal noise you can calculate, and with impulses you can't. Those are what your check bits from lesson twenty nine are for.",
+   "cap": "hiss · hum · neighbor · crack"
+  },
+  {
+   "scene": "snr",
+   "say": "How bad is noise? Only the comparison counts: signal divided by noise. S over N. And from this, Claude Shannon found the speed limit of every line, in nineteen forty eight. Add one to S over N, and ask: how many bits does this number need? Then multiply by the width. |An old telephone line: S over N is two thousand forty seven. Plus one: two thousand forty eight, that's two to the power of eleven. Eleven bits, times three thousand one hundred: thirty four thousand one hundred bits a second. And the old modems? They ended at thirty three thousand six hundred. They had nearly touched the limit! |Good Wi-Fi: one thousand twenty four is two to the ten. Ten times twenty million: two hundred million. |And here, the noise is as strong as the signal. One plus one is two, so one bit. Still twenty million bits a second!",
+   "cap": "limit = width × log₂(1 + S/N)"
+  },
+  {
+   "scene": "rep",
+   "say": "And now the reason why the whole world became digital. |After the cable, our signal is small and dirty. |An amplifier makes it big again. But it makes the dirt big, too! After ten amplifiers, you have only dirt. |A repeater does something else. It asks only: high or low? Then it sends a new, fresh, perfect bit. All the noise is gone! That works only with digital signals, because there, only two answers are possible. So a copy of a copy of a copy is still perfect.",
+   "cap": "Repeater = decide, then send new"
+  },
+  {
+   "scene": "real1",
+   "say": "Cut an old network cable open. You find eight wires, and always two are twisted. Why? |Here they lie straight. Above them, a loud neighbor. |Wire one is closer, it catches nine. Wire two is further away, it catches only one. The receiver takes the difference: eight. That's the noise. |Now twist them. One moment, wire one is on top, the next moment, wire two. |Both catch the same: five and five. And the difference? Zero! The noise deletes itself, and only the real signal stays. And look closely: every pair in the cable is twisted differently, so that the pairs don't disturb each other.",
+   "cap": "Twisted: both catch the same"
+  },
+  {
+   "scene": "real2",
+   "say": "Perhaps you remember this from older phones. A phone lies beside a loudspeaker, and some seconds before it rings, the loudspeaker makes tick, tick, tick. How can it know? |In the second generation, eight phones share one lane by taking turns. You know that from the last lesson. So your phone sends a short, strong burst, then it waits for seven others, then the next burst. |The wire of the loudspeaker works like an antenna. Induced noise! |One round takes four point six milliseconds. One divided by this: two hundred seventeen bursts a second. And two hundred seventeen a second is a tone that you can hear. You were listening to time division multiplexing!",
+   "cap": "Induced noise, 217 times a second"
+  },
+  {
+   "scene": "d1",
+   "say": "No, power is never negative. Watch: eight milliwatt. |Minus three decibel: four. |Minus three: two. |One. |One half. You can go on forever, and it never reaches zero. The minus only says: it got smaller. Plus: it got bigger. And zero decibel means: nothing has changed.",
+   "cap": "− dB = smaller, never below zero"
+  },
+  {
+   "scene": "d2",
+   "say": "Because you're not alone. Here's your wire, and there's the wire of your neighbor. |Now you send three times louder. Wonderful, for you. |But a part of it jumps over to the neighbor, and now the neighbor can't read anything. So the neighbor gets louder, too, and then you have the noise. It's like in a restaurant: when everybody shouts, nobody understands anything. That's why the law says how loud each transmitter may be. With Wi-Fi, one tenth of a watt is usual.",
+   "cap": "Your louder signal = the neighbor's noise"
+  },
+  {
+   "scene": "d3",
+   "say": "Look at both. The analog wave gets noise. Now tell me: which little point belongs to the music, and which one to the noise? Nobody knows. Every value is possible. |The digital wave gets the same noise. But here, you know something: only high or low is allowed! |So you decide for each bit, and the noise is gone completely. Only when the noise is so strong that it jumps over the middle, a bit falls over. And for this, we have the codes that repair.",
+   "cap": "Only two answers: noise can be removed"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn, and use the bricks, not the calculator. |Number one. Twenty milliwatt go into a cable with minus six decibel. What comes out? |Number two. A cable with minus ten, an amplifier with plus thirteen, a cable with minus three. How many decibel all together, and is the signal stronger or weaker? |Number three. A line is ten megahertz wide, and S over N is two hundred fifty five. How many bits a second are possible? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Smaller, bent, dirty. And now you know a remedy for each of them. But one thing is still missing. Through the air, bits can't travel as they are at all. Your phone would need an antenna, twenty five kilometers high! In the next lesson, we put the bits on a wave: modulation. This is Get Your Roots. See you there.",
+   "cap": "Next: modulation"
+  }
+ ]
+}
