@@ -1,0 +1,605 @@
+{
+ "id": "de116",
+ "title": "Bidirectional Shift Register",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "Every flip-flop knows two neighbours",
+  "gates": "The circuit in front of every D",
+  "ex1": "Worked example 1: 1001, four steps",
+  "ex2": "Worked example 2: the same as a table",
+  "ex3": "Worked example 3: calculate in both directions",
+  "room": "Real example 1: a whole room in one byte",
+  "back": "And this is how you walk back",
+  "lcd": "Real example 2: exactly here, at the edge of a screen",
+  "run": "Real example 3: the light that runs to and fro",
+  "d1": "Common doubt: I go right and then left. Is the old number back?",
+  "d2": "Common doubt: what does the bar over the L mean?",
+  "d3": "Common doubt: can it walk in both directions at once?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "jungle",
+   "st": [
+    {
+     "at": "0.1",
+     "op": "r"
+    },
+    {
+     "at": "0.2",
+     "op": "r"
+    },
+    {
+     "at": "0.3",
+     "op": "r"
+    },
+    {
+     "at": "0.4",
+     "op": "l"
+    },
+    {
+     "at": "0.5",
+     "op": "l"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 116,
+   "text": "Bidirectional Shift Register",
+   "size": 0.88
+  },
+  "idea": {
+   "type": "bidircirc",
+   "acc": "dec",
+   "q0": "1000",
+   "m0": "R",
+   "inr": "000",
+   "inl": "000",
+   "st": [
+    {
+     "at": "0.1",
+     "C": 1
+    },
+    {
+     "at": "0.2",
+     "C": 1
+    },
+    {
+     "at": "0.3",
+     "m": "L"
+    },
+    {
+     "at": "0.4",
+     "C": 1
+    },
+    {
+     "at": "0.5",
+     "C": 1
+    }
+   ]
+  },
+  "gates": {
+   "type": "conv",
+   "acc": "bin",
+   "q0": 0,
+   "ff": "D",
+   "pins": [
+    "D"
+   ],
+   "says": "for flip-flop B: left = Q of A, right = Q of C",
+   "ch": {
+    "R/L": -5.4
+   },
+   "its": [
+    [
+     "left",
+     "dec",
+     3.9
+    ],
+    [
+     "R/L",
+     "oct",
+     2.2
+    ],
+    [
+     "right",
+     "hex",
+     0.74
+    ]
+   ],
+   "gs": [
+    {
+     "k": "and",
+     "i": [
+      "left",
+      "R/L"
+     ],
+     "n": "a",
+     "x": -1.9,
+     "y": 3.54,
+     "c": "dec"
+    },
+    {
+     "k": "not",
+     "i": [
+      "R/L"
+     ],
+     "n": "L",
+     "x": -3.9,
+     "y": 1.46,
+     "c": "oct"
+    },
+    {
+     "k": "and",
+     "i": [
+      "L",
+      "right"
+     ],
+     "n": "b",
+     "x": -1.9,
+     "y": 1.1,
+     "c": "hex"
+    },
+    {
+     "k": "or",
+     "i": [
+      "a",
+      "b"
+     ],
+     "n": "D",
+     "x": 0.4,
+     "y": 3.1,
+     "c": "bin"
+    }
+   ],
+   "st": [
+    {
+     "at": "+0.0",
+     "C": 0,
+     "v": "110"
+    },
+    {
+     "at": "0.1",
+     "C": 0,
+     "v": "110"
+    },
+    {
+     "at": "0.2",
+     "C": 1,
+     "v": "110"
+    },
+    {
+     "at": "0.3",
+     "C": 0,
+     "v": "100"
+    },
+    {
+     "at": "0.4",
+     "C": 1,
+     "v": "100"
+    }
+   ]
+  },
+  "ex1": {
+   "type": "bidircirc",
+   "acc": "hex",
+   "q0": "1001",
+   "m0": "R",
+   "inr": "10",
+   "inl": "10",
+   "st": [
+    {
+     "at": "0.1",
+     "C": 1
+    },
+    {
+     "at": "0.2",
+     "C": 1
+    },
+    {
+     "at": "0.3",
+     "m": "L"
+    },
+    {
+     "at": "0.4",
+     "C": 1
+    },
+    {
+     "at": "0.5",
+     "C": 1
+    }
+   ]
+  },
+  "ex2": {
+   "type": "stab",
+   "acc": "oct",
+   "dy": 1.2,
+   "hd": [
+    "step",
+    "R/L",
+    "new bit",
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "cds": [
+    "white",
+    "oct",
+    "hex",
+    "dec",
+    "dec",
+    "dec",
+    "dec"
+   ],
+   "ws": [
+    1.8,
+    1.8,
+    2.2,
+    1.6,
+    1.6,
+    1.6,
+    1.6
+   ],
+   "ink": 3,
+   "body": [
+    [
+     "start",
+     "-",
+     "-",
+     "0",
+     "1",
+     "1",
+     "0"
+    ],
+    [
+     "1",
+     "1",
+     "1",
+     "1",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "0"
+    ],
+    [
+     "3",
+     "0",
+     "1",
+     "1",
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "4",
+     "1",
+     "0",
+     "0",
+     "1",
+     "1",
+     "0"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "ex3": {
+   "type": "shreg",
+   "acc": "bin",
+   "q0": "00101100",
+   "wts": 1,
+   "val": 1,
+   "nq": 1,
+   "noout": 1,
+   "vy": 0.15,
+   "ops": [
+    {
+     "at": "0.1",
+     "op": "l",
+     "d": "0"
+    },
+    {
+     "at": "0.2",
+     "op": "l",
+     "d": "0"
+    },
+    {
+     "at": "0.3",
+     "op": "r",
+     "d": "0"
+    },
+    {
+     "at": "0.4",
+     "op": "r",
+     "d": "0"
+    },
+    {
+     "at": "0.5",
+     "op": "r",
+     "d": "0"
+    }
+   ]
+  },
+  "room": {
+   "type": "jungle",
+   "acc": "bin",
+   "st": [],
+   "groups": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "back": {
+   "type": "jungle",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "0.1",
+     "op": "r"
+    },
+    {
+     "at": "0.2",
+     "op": "r"
+    },
+    {
+     "at": "0.3",
+     "op": "l"
+    },
+    {
+     "at": "0.4",
+     "op": "l"
+    }
+   ]
+  },
+  "lcd": {
+   "type": "lcdscan",
+   "acc": "oct",
+   "go": "+0.6",
+   "turn": "0.1",
+   "per": 11,
+   "its": [
+    "0000033300000",
+    "0000333330000",
+    "0003333333000",
+    "0033333333300",
+    "0005555555000",
+    "0005115115000",
+    "0005555555000",
+    "0005552555000",
+    "4444442444444"
+   ]
+  },
+  "run": {
+   "type": "tofro",
+   "acc": "red",
+   "go": "+0.6",
+   "per": 13
+  },
+  "d1": {
+   "acc": "red",
+   "type": "shreg",
+   "q0": "1011",
+   "val": 1,
+   "vy": -0.9,
+   "ops": [
+    {
+     "at": "0.1",
+     "op": "r",
+     "d": "0"
+    },
+    {
+     "at": "0.2",
+     "op": "l",
+     "d": "0"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "the line R/L",
+    "R",
+    "L with a bar",
+    "it walks"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "hex",
+    "bin"
+   ],
+   "ws": [
+    3.2,
+    2.8,
+    3.4,
+    3.0
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "1",
+     "on",
+     "off",
+     "right"
+    ],
+    [
+     "0",
+     "off",
+     "on",
+     "left"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d3": {
+   "acc": "bin",
+   "type": "bidircirc",
+   "q0": "0110",
+   "m0": "R",
+   "inr": "11",
+   "inl": "00",
+   "st": [
+    {
+     "at": "0.1",
+     "m": "L"
+    },
+    {
+     "at": "0.2",
+     "m": "R"
+    },
+    {
+     "at": "0.3",
+     "C": 1
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "0110: right 1, left 0",
+     "oct"
+    ],
+    [
+     "100: left, left, right?",
+     "dec"
+    ],
+    [
+     "byte 37: next room left",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "IN",
+    "b": "R/L",
+    "S": "Q",
+    "C": "",
+    "t": "BIDIR"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "ex2",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "In the eighties, there was a jungle game with two hundred and fifty five different rooms. But there was no place to store them! |And still, you go to the right, and there's a new room. |And another one. |And another one, with crocodiles. |Now turn around, and go back. The same room as before! |How is that possible, if only one single byte is stored? The secret is a shift register, that can walk in both directions.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and sixteen, |the bidirectional shift register. Bidirectional means: both directions.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "In the old register, every flip-flop listened only to its left neighbour. Now it can also listen to the right one. The upper ways go to the right, the lower ways go to the left. One control line says, which ways are open. |Step, everybody takes the bit of his left neighbour. |Step again. |Now we turn the control line to zero. The upper ways are closed, the lower ones are open. |Step, and the one walks back. |Step, and it's home again.",
+   "cap": "One line decides the direction"
+  },
+  {
+   "scene": "gates",
+   "say": "It's the same trick as in lesson one hundred and fourteen: two AND gates, and one OR gate. |R L is one. The upper gate is open, and D gets the bit from the left, a one. |Click, Q takes it. |R L is zero. The NOT makes a one of it, so now the lower gate is open, and D gets the bit from the right, a zero. |Click, Q takes that one. With four flip-flops, you need eight AND gates and four OR gates. It looks big in the book, but it's four times the same thing.",
+   "cap": "Upper gate: right. Lower gate: left"
+  },
+  {
+   "scene": "ex1",
+   "say": "Let's calculate one. Inside is one, zero, zero, one. First two steps to the right, and at the left door, a one and then a zero are waiting. |Step: the new one comes in on the left. One, one, zero, zero. |Step: zero, one, one, zero. |Now turn. The left door is closed, and the right door is open, with a one and a zero. |Step: one, one, zero, one. |Step: one, zero, one, zero.",
+   "cap": "Right: door on the left. Left: door on the right"
+  },
+  {
+   "scene": "ex2",
+   "say": "In the exam, you get such a table. |The start: zero, one, one, zero. |R L is one, so to the right. The new bit goes to A: one, zero, one, one. |R L is zero, so to the left. The new bit goes to D: zero, one, one, zero. |Again to the left, with a one: one, one, zero, one. |And to the right, with a zero: zero, one, one, zero. First look at R L, then put the new bit at the right door, and copy the rest.",
+   "cap": "First the direction, then the new bit"
+  },
+  {
+   "scene": "ex3",
+   "say": "And you know what a step means for a number. Forty four. |To the left: times two, eighty eight. |Again: one hundred and seventy six. |Now to the right: divided by two, eighty eight. |Forty four, we're back. |And once more: twenty two. So with one register and one control line, a machine can double and halve.",
+   "cap": "Left × 2, right ÷ 2"
+  },
+  {
+   "scene": "room",
+   "say": "Now we can open the jungle game. The programmer had only four kilobytes for everything, the pictures, the sound and the rules. So one room is one byte. The first room is one hundred and ninety six. |The first two bits say, how the trees are standing. |The next three bits choose the ground: a hole, three holes, water with crocodiles, and so on. Zero, zero, zero is one hole. |And the last three choose the things: logs, a fire, a snake. One, zero, zero is one log that lies still.",
+   "cap": "2 bits trees, 3 bits ground, 3 bits things"
+  },
+  {
+   "scene": "back",
+   "say": "You walk to the right, and the byte is shifted by one place. The new bit isn't random. It's the XOR of four old bits. |One hundred and thirty seven! Three holes, and two logs. |Next room, eighteen. |Now you turn around. The byte is shifted back, and the bit that was lost is calculated again, also with an XOR of four bits. One hundred and thirty seven. |And one hundred and ninety six, the room where you started. Two hundred and fifty five rooms, and not one of them is stored!",
+   "cap": "The lost bit is calculated again"
+  },
+  {
+   "scene": "lcd",
+   "say": "A screen draws its picture line by line. On its edge, there's a long shift register, and only one single one is walking in it. Where the one is, this line is open, and takes its colours. Then the one goes to the next line. |And now, the screen is mounted upside down, for example in a car. Do you need a new screen? No! Many of them have a pin for the direction. Turn it, and the one walks from the bottom to the top. The whole picture is turned over, with one bit.",
+   "cap": "One bit turns the picture"
+  },
+  {
+   "scene": "run",
+   "say": "You know this light from an old series with a talking car, and from many shops. It's one single one in a register for both directions. And who turns it around? The last lamp itself! When the one arrives at the end, it sets a flip-flop, and this flip-flop is the direction line. At the other end, it resets it. So the light runs to and fro for ever, without any processor.",
+   "cap": ""
+  },
+  {
+   "scene": "d1",
+   "say": "Not always! Eleven is inside. |One step to the right. The one at the end falls out, and it's gone. |One step to the left, and a zero comes in. Ten, and not eleven! The register has no memory for bits that left the row. If you want them back, you must bring in the right bit again. That's exactly what the game does with its XOR.",
+   "cap": "What falls out, is gone"
+  },
+  {
+   "scene": "d2",
+   "say": "Many people think that these are two lines. No, it's only one wire, with two names on it. |If there's a one on it, the name without the bar is active: R, to the right. |If there's a zero on it, the name with the bar is active: L, to the left. So the bar means: works with zero. You'll see the same on the pins of many chips.",
+   "cap": "Bar = active with 0"
+  },
+  {
+   "scene": "d3",
+   "say": "No. The control line is one wire, and it's either one or zero. |Zero: only the lower ways are open. |One: only the upper ways are open. You can turn it as often as you like, nothing happens to the bits. |They walk only at the click of the clock, and only in the direction that is open at this moment.",
+   "cap": "One wire, one direction"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Inside is zero, one, one, zero. First one step to the right with a new one, then one step to the left with a new zero. What's inside now? |Number two. One hundred, in eight bits. Two steps to the left, and one to the right. Is it really two hundred? Careful! |Number three, for detectives. The jungle byte is thirty seven, and you go one room to the left. Which byte is it, and what do you see there? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "One register, two directions, one control line. And now imagine a chip that can do everything: walk right, walk left, load all bits at once, and hold still. You only tell it with two bits, what you want. That's the universal shift register, and it's the next lesson. This is Get Your Roots. See you there.",
+   "cap": "Next: one chip that can do it all"
+  }
+ ]
+}

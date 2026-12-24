@@ -134,15 +134,15 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 107. Flip-Flop Conversion: the Method (written)
 108. Converting SR to D, T and JK (written)
 109. Converting JK to D and T (written)
-110. Registers
-111. Shift Registers
-112. SISO Shift Register
-113. SIPO Shift Register
-114. PISO Shift Register
-115. PIPO Register
-116. Bidirectional Shift Register
-117. Universal Shift Register
-118. Uses of Shift Registers
+110. Registers (written)
+111. Shift Registers (written)
+112. SISO Shift Register (written)
+113. SIPO Shift Register (written)
+114. PISO Shift Register (written)
+115. PIPO Register (written)
+116. Bidirectional Shift Register (written)
+117. Universal Shift Register (written)
+118. Uses of Shift Registers (written)
 119. Counters: the Big Picture
 120. Ripple (Asynchronous) Counter
 121. Synchronous Counter

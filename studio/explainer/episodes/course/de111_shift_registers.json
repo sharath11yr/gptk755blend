@@ -1,0 +1,469 @@
+{
+ "id": "de111",
+ "title": "Shift Registers",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "build": "Q of one goes to D of the next",
+  "ex1": "Worked example 1: 1011 walks in",
+  "half": "Worked example 2: walk right = divide by 2",
+  "dbl": "Worked example 3: walk left = times 2",
+  "over": "Careful: the row has an end",
+  "rot": "Real example 1: one command of the 8085",
+  "calc": "Real example 2: exactly here in your calculator",
+  "key": "Real example 3: one line in many programs",
+  "d1": "Common doubt: why doesn't the bit run through all of them at once?",
+  "d2": "Common doubt: which bit must go in first?",
+  "d3": "Common doubt: is right always divide?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "bucketchain",
+   "fills": "1101111",
+   "beats": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6",
+    "0.7"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 111,
+   "text": "Shift Registers",
+   "size": 1.3
+  },
+  "build": {
+   "type": "shreg",
+   "acc": "dec",
+   "q0": "1000",
+   "ops": [
+    {
+     "at": "0.1",
+     "op": "r",
+     "d": "0"
+    },
+    {
+     "at": "0.2",
+     "op": "r",
+     "d": "0"
+    },
+    {
+     "at": "0.3",
+     "op": "r",
+     "d": "0"
+    },
+    {
+     "at": "0.4",
+     "op": "r",
+     "d": "0"
+    }
+   ]
+  },
+  "ex1": {
+   "type": "shreg",
+   "acc": "hex",
+   "q0": "0000",
+   "val": 1,
+   "vy": -0.9,
+   "ops": [
+    {
+     "at": "0.2",
+     "op": "r",
+     "d": "1"
+    },
+    {
+     "at": "0.3",
+     "op": "r",
+     "d": "1"
+    },
+    {
+     "at": "0.4",
+     "op": "r",
+     "d": "0"
+    },
+    {
+     "at": "0.5",
+     "op": "r",
+     "d": "1"
+    }
+   ]
+  },
+  "half": {
+   "type": "shreg",
+   "acc": "bin",
+   "q0": "10010110",
+   "wts": 1,
+   "val": 1,
+   "nq": 1,
+   "noout": 1,
+   "vy": 0.15,
+   "ops": [
+    {
+     "at": "0.1",
+     "op": "r",
+     "d": "0"
+    },
+    {
+     "at": "0.2",
+     "op": "r",
+     "d": "0"
+    },
+    {
+     "at": "0.3",
+     "op": "r",
+     "d": "0"
+    }
+   ]
+  },
+  "dbl": {
+   "type": "shreg",
+   "acc": "dec",
+   "q0": "00001101",
+   "dir": "l",
+   "wts": 1,
+   "val": 1,
+   "nq": 1,
+   "noout": 1,
+   "vy": 0.15,
+   "ops": [
+    {
+     "at": "0.1",
+     "op": "l",
+     "d": "0"
+    },
+    {
+     "at": "0.2",
+     "op": "l",
+     "d": "0"
+    },
+    {
+     "at": "0.3",
+     "op": "l",
+     "d": "0"
+    },
+    {
+     "at": "0.4",
+     "op": "l",
+     "d": "0"
+    }
+   ]
+  },
+  "over": {
+   "type": "shreg",
+   "acc": "red",
+   "q0": "11001000",
+   "dir": "l",
+   "wts": 1,
+   "val": 1,
+   "nq": 1,
+   "vy": 0.15,
+   "ops": [
+    {
+     "at": "0.1",
+     "op": "l",
+     "d": "0"
+    }
+   ]
+  },
+  "rot": {
+   "type": "shreg",
+   "acc": "oct",
+   "q0": "10000101",
+   "fb": "ring",
+   "wts": 1,
+   "val": 1,
+   "vy": -0.5,
+   "ops": [
+    {
+     "at": "0.1",
+     "op": "r"
+    },
+    {
+     "at": "0.2",
+     "op": "r"
+    },
+    {
+     "at": "0.3",
+     "op": "r"
+    }
+   ]
+  },
+  "calc": {
+   "type": "calcshift",
+   "acc": "bin",
+   "keys": [
+    [
+     "5",
+     "0.1"
+    ],
+    [
+     "2",
+     "0.2"
+    ],
+    [
+     "7",
+     "0.3"
+    ],
+    [
+     "9",
+     "0.4"
+    ]
+   ]
+  },
+  "key": {
+   "type": "samples",
+   "acc": "red",
+   "raw": "000101101111111111101001000000000",
+   "n": 8,
+   "go": "0.1",
+   "per": 20
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "",
+    "1st",
+    "2nd",
+    "3rd",
+    "4th"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "dec",
+    "dec",
+    "dec"
+   ],
+   "ws": [
+    5.0,
+    1.8,
+    1.8,
+    1.8,
+    1.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "Q before",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "what its D sees",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "Q after the step",
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d2": {
+   "acc": "red",
+   "type": "shreg",
+   "q0": "0000",
+   "val": 1,
+   "vy": -0.9,
+   "ops": [
+    {
+     "at": "0.1",
+     "op": "r",
+     "d": "1"
+    },
+    {
+     "at": "0.2",
+     "op": "r",
+     "d": "0"
+    },
+    {
+     "at": "0.3",
+     "op": "r",
+     "d": "1"
+    },
+    {
+     "at": "0.4",
+     "op": "r",
+     "d": "1"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "oct",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "the biggest place is",
+    "walk right",
+    "walk left"
+   ],
+   "cds": [
+    "white",
+    "bin",
+    "dec"
+   ],
+   "ws": [
+    5.2,
+    3.8,
+    3.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "on the left (normal)",
+     "÷ 2",
+     "× 2"
+    ],
+    [
+     "on the right",
+     "× 2",
+     "÷ 2"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "0000, in: 1, 1, 0",
+     "hex"
+    ],
+    [
+     "44, two steps right",
+     "bin"
+    ],
+    [
+     "150, one step left, 8 bits",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "IN",
+    "b": "CK",
+    "S": "Q",
+    "C": "",
+    "t": "SHIFT"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "rot",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A house is burning, and the water is far away. Before there were fire engines, people stood in a row, and nobody walked. |Now! Everybody gives his bucket to the next one. |Now, |now, |now, |now. The people stay, and the water walks! |Now, the first bucket is there, |and the next one comes right behind it. If you replace the people by flip-flops, and the buckets by bits, you have today's circuit.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and eleven, |shift registers.",
+   "cap": ""
+  },
+  {
+   "scene": "build",
+   "say": "Take the register from the last lesson. Four D flip-flops, one clock. But now, don't bring four wires from outside. Connect the Q of each one to the D of its neighbour. A one sits in the first place. |Step, and it moves one place to the right. |Step. |Step, now it's in the last one. |And with the next step, it falls out of the row. That's all: with every step, every bit walks one place.",
+   "cap": "One step = one place"
+  },
+  {
+   "scene": "ex1",
+   "say": "Now new bits come in from the left. I want to bring in eleven, one, zero, one, one. |The last bit goes first, because it has the longest way. |Step: a one. The register shows one, zero, zero, zero. |Step: another one. |Step: a zero. |Step: a one. Now it's complete: one, zero, one, one. Eleven! Four bits, four steps, and only one wire.",
+   "cap": "The rightmost bit goes first"
+  },
+  {
+   "scene": "half",
+   "say": "Here comes the best part. Above every place, you see its value. One hundred and fifty is inside. |Every bit walks one place to the right, so every bit is worth half. Seventy five! |Again. The half would be thirty seven and a half. The last one falls out, and thirty seven is left. |Again: eighteen. You divide by two, and the circuit does nothing, only a step to the side.",
+   "cap": "÷ 2, the rest falls out"
+  },
+  {
+   "scene": "dbl",
+   "say": "And to the left? Thirteen is inside, and a zero comes in from the right. |Twenty six. |Fifty two. |One hundred and four. |Two hundred and eight. Times two, with every step. You do the same in decimal: thirteen, one hundred and thirty. There, one place is times ten.",
+   "cap": "× 2 with every step"
+  },
+  {
+   "scene": "over",
+   "say": "Two hundred, times two. It should be four hundred. |But look, one hundred and forty four! The left one had the value one hundred and twenty eight, and it needs a place with two hundred and fifty six. There's no such place, so it falls out. Four hundred minus two hundred and fifty six is one hundred and forty four. So always look, if a one is falling out on the left.",
+   "cap": "400 − 256 = 144"
+  },
+  {
+   "scene": "rot",
+   "say": "Remember the processor eighty eighty five? It has a command with the name RRC. It means rotate right. The accumulator holds one hundred and thirty three. |Everybody walks one place, and the bit that falls out on the right comes in again on the left. So nothing is lost. |Once more, |and once more. After eight of them, the old number is back. Programs use it, to look at one bit after the other: is this lamp on, is this door closed?",
+   "cap": "Out on the right, in on the left"
+  },
+  {
+   "scene": "calc",
+   "say": "Did you ever ask yourself, what happens when you type a number? You want five thousand two hundred and seventy nine. |You press five, and it's at the right end. |You press two. The five walks to the left, and makes room! |Seven, and everybody walks again. |Nine. Inside, every digit has four bits. So with one key, all of them walk four places to the left. You've used a shift register a thousand times, and never noticed it.",
+   "cap": "One key = 4 bits to the left"
+  },
+  {
+   "scene": "key",
+   "say": "A button is made of metal, and metal jumps. One press can look like five! So the program looks at the button again and again, |and puts every look into a shift register. The new one comes in on the left, the old ones walk to the right. Are there zeros and ones together? Then the button is still jumping, and nothing happens. Only when all eight are one, it's really pressed. And only when all eight are zero, it's free again. In C, this is one short line: shift by one, and add the new bit.",
+   "cap": "8 times the same = believe it"
+  },
+  {
+   "scene": "d1",
+   "say": "Because of the group photo! |Before the step, only the first one has a one. |Now look at every D. The second one sees the one of its left neighbour. But the third one sees the second one, and that's still a zero. |Click, all take the photo at the same moment, of the old picture. So the one moves only one place. With latches instead of flip-flops, the doors would all be open, and the bit would really run through.",
+   "cap": "All of them look at the old picture"
+  },
+  {
+   "scene": "d2",
+   "say": "That's the most common mistake. I want to bring in one, zero, one, one again, but this time I start with the left bit. |One, |zero, |one, |one. Read it: one, one, zero, one. That's thirteen, and not eleven! The number is in a mirror. Both ways are used in real machines. So the sender and the receiver must agree: right bit first, or left bit first.",
+   "cap": "Wrong order = the number in a mirror"
+  },
+  {
+   "scene": "d3",
+   "say": "Only if you write the number in the normal way. |The biggest place is on the left. Then right means smaller, and left means bigger. |But some drawings put the smallest bit on the left, and then it's the other way round. So don't learn right or left. Ask: does the bit walk to a bigger place, or to a smaller one?",
+   "cap": "To a bigger place? Then × 2"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Four flip-flops, all zero. A one comes in from the left, then a one, then a zero. What do you see after three steps? |Number two. Forty four is inside, with the big place on the left. Two steps to the right. Which number is it? |Number three. One hundred and fifty, eight bits, and one step to the left. Careful with the end of the row! Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "The flip-flops stay, and the bits walk: that's a shift register. There are four kinds of it, and each one has its own job. In the next lesson, we take the simplest one: one door in, one door out. And I'll show you a computer, whose whole screen was running in a circle. This is Get Your Roots. See you there.",
+   "cap": "Next: serial in, serial out"
+  }
+ ]
+}

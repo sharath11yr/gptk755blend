@@ -1,0 +1,489 @@
+{
+ "id": "de115",
+ "title": "PIPO Shift Register",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "build": "All in at once, all out at once",
+  "ex1": "Worked example 1: what does Q show?",
+  "cmp": "The four ways together",
+  "snap": "Real example 1: exactly here in the clock of an STM32",
+  "pwmbad": "The problem: a new value in the middle",
+  "pwm": "Real example 2: exactly here in the timer of an STM32",
+  "two": "Real example 3: exactly here in a processor",
+  "fast": "How much faster is it?",
+  "d1": "Common doubt: nothing shifts here. Why is it called shift register?",
+  "d2": "Common doubt: isn't it the same as eight simple wires?",
+  "d3": "Common doubt: why must c go through the register too?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "clockread",
+   "ta": "09:59:59",
+   "tb": "10:00:00",
+   "rh": "0.1",
+   "jump": "0.2",
+   "rm": "0.3",
+   "res": "0.4",
+   "how": "1 hour too early!"
+  },
+  "title": {
+   "type": "title",
+   "n": 115,
+   "text": "PIPO Shift Register",
+   "size": 1.15
+  },
+  "build": {
+   "type": "shreg",
+   "acc": "dec",
+   "q0": "0000",
+   "solo": 1,
+   "pin": 1,
+   "pout": 1,
+   "ops": [
+    {
+     "at": "0.1",
+     "op": "p",
+     "v": "1011"
+    },
+    {
+     "at": "0.2",
+     "op": "p",
+     "v": "0110"
+    },
+    {
+     "at": "0.3",
+     "op": "p",
+     "v": "1100"
+    }
+   ]
+  },
+  "ex1": {
+   "type": "stab",
+   "acc": "hex",
+   "dy": 1.2,
+   "hd": [
+    "moment",
+    "at the inputs D",
+    "at the outputs Q"
+   ],
+   "cds": [
+    "oct",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    4.0,
+    4.2,
+    4.2
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "1st arrow",
+     "0101 = 5",
+     "0101 = 5"
+    ],
+    [
+     "between",
+     "1111 = 15",
+     "0101 = 5"
+    ],
+    [
+     "between",
+     "0010 = 2",
+     "0101 = 5"
+    ],
+    [
+     "2nd arrow",
+     "0010 = 2",
+     "0010 = 2"
+    ],
+    [
+     "between",
+     "1001 = 9",
+     "0010 = 2"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "cmp": {
+   "type": "stab",
+   "acc": "dec",
+   "dy": 1.0,
+   "hd": [
+    "8 bits",
+    "steps in",
+    "more steps to read",
+    "together"
+   ],
+   "cds": [
+    "white",
+    "hex",
+    "oct",
+    "dec"
+   ],
+   "ws": [
+    2.8,
+    2.6,
+    4.6,
+    2.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "SISO",
+     "8",
+     "7",
+     "15"
+    ],
+    [
+     "SIPO",
+     "8",
+     "0",
+     "8"
+    ],
+    [
+     "PISO",
+     "1",
+     "7",
+     "8"
+    ],
+    [
+     "PIPO",
+     "1",
+     "0",
+     "1"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "snap": {
+   "type": "clockread",
+   "acc": "bin",
+   "ta": "09:59:59",
+   "tb": "10:00:00",
+   "photo": "0.1",
+   "rh": "0.2",
+   "jump": "0.3",
+   "rm": "0.4",
+   "res": "0.5"
+  },
+  "pwmbad": {
+   "type": "pwmpre",
+   "acc": "red",
+   "va": 3,
+   "vb": 8,
+   "cnt": 5,
+   "go": "0.1",
+   "per": 7,
+   "ex": "0.2"
+  },
+  "pwm": {
+   "type": "pwmpre",
+   "acc": "bin",
+   "va": 3,
+   "vb": 8,
+   "cnt": 5,
+   "twin": 1,
+   "go": "0.1",
+   "per": 9
+  },
+  "two": {
+   "type": "twostage",
+   "acc": "hex",
+   "numA": [
+    "2,3,4",
+    "1,6,5",
+    "9,1,3",
+    "4,4,3"
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "fast": {
+   "type": "stab",
+   "acc": "dec",
+   "dy": 1.0,
+   "hd": [
+    "",
+    "longest way",
+    "clock"
+   ],
+   "cds": [
+    "white",
+    "oct",
+    "dec"
+   ],
+   "ws": [
+    4.6,
+    5.0,
+    3.4
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "no register",
+     "1 + 4 + 6 + 1 = 12 ns",
+     "83 MHz"
+    ],
+    [
+     "one in the middle",
+     "1 + 6 + 1 = 8 ns",
+     "125 MHz"
+    ],
+    [
+     "× cut into 2 parts",
+     "1 + 4 + 1 = 6 ns",
+     "167 MHz"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d1": {
+   "acc": "oct",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "",
+    "wire to the neighbour",
+    "bits walk"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    3.0,
+    5.0,
+    3.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "SISO",
+     "yes",
+     "yes"
+    ],
+    [
+     "SIPO",
+     "yes",
+     "yes"
+    ],
+    [
+     "PISO",
+     "yes",
+     "yes"
+    ],
+    [
+     "PIPO",
+     "no",
+     "no"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "seqwave",
+   "grp": 4,
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "marks": [
+    2,
+    6,
+    10
+   ],
+   "sigs": [
+    {
+     "n": "clock",
+     "v": "00110011001100",
+     "c": "oct"
+    },
+    {
+     "n": "D",
+     "v": "01110101011100",
+     "c": "dec"
+    },
+    {
+     "n": "wire",
+     "v": "01110101011100",
+     "c": "red",
+     "ask": 1
+    },
+    {
+     "n": "Q",
+     "v": "00111100001111",
+     "c": "bin",
+     "ask": 1
+    }
+   ]
+  },
+  "d3": {
+   "acc": "red",
+   "type": "twostage",
+   "noc": 1,
+   "numA": [
+    "2,3,4",
+    "1,6,5",
+    "9,1,2"
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "16 bits: steps for all 4",
+     "oct"
+    ],
+    [
+     "12:59:59, no photo?",
+     "dec"
+    ],
+    [
+     "(3+4)×2, then (5+5)×3",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "D",
+    "b": "CK",
+    "S": "Q",
+    "C": "",
+    "t": "PIPO"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "cmp",
+  "fast",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A small computer wants to know the time. It's one second before ten. |First, it reads the hours: nine. |And exactly now, the clock jumps to ten! |Then it reads the minutes: zero, zero. |So it believes, it's nine o'clock. One whole hour wrong! And nobody made a mistake. The clock was right, and the program was right too. How can we stop this?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and fifteen, |parallel in, parallel out. Short, PIPO.",
+   "cap": ""
+  },
+  {
+   "scene": "build",
+   "say": "This is the simplest circuit of the four. Every flip-flop has its own wire in, and its own wire out. There's no connection to the neighbour at all! |Click, one, zero, one, one is inside, and at the same moment, you see it at the outputs. |The next number: zero, one, one, zero. |And the next one: one, one, zero, zero. One step for the whole number. Nobody has to walk.",
+   "cap": "One step for the whole number"
+  },
+  {
+   "scene": "ex1",
+   "say": "Let's follow the numbers. |At the first arrow of the clock, a five is waiting at the inputs. So the outputs show five. |Now the inputs jump to fifteen. The outputs don't care, still five. |The inputs change again, to two. Still five. |Now comes the second arrow. The two is waiting, so the outputs show two. |And the nine after it is not seen. Only the moment of the arrow counts, like in every group photo.",
+   "cap": "Only the moment of the arrow counts"
+  },
+  {
+   "scene": "cmp",
+   "say": "Now we have all four. Take eight bits, and count the steps. Serial in costs one step for every bit, parallel in costs only one. And for reading, the first bit is already there. |SISO: eight, and seven, fifteen. |SIPO: eight steps in, and then all windows are open. |PISO: one to load, seven more to walk out. |PIPO: one. That's it! It's the fastest one, but it also needs the most wires. Sixteen for the bits, while SISO needs only two.",
+   "cap": "Fewer steps = more wires"
+  },
+  {
+   "scene": "snap",
+   "say": "Back to our clock. The solution is a second register, as big as the whole time. |Click! Hours, minutes and seconds go into it, in one single step. |Now the program reads the hours from the photo: nine. |The real clock jumps, but the photo doesn't change. |The minutes from the photo: fifty nine. |Nine fifty nine, right! The clock inside many STM32 chips has exactly this second row. In the manual, it's called shadow registers.",
+   "cap": "Copy everything at once, then read slowly"
+  },
+  {
+   "scene": "pwmbad",
+   "say": "A second place in the same chip. A timer makes pulses, for a lamp or for a motor. A counter runs from zero to nine, and the output is on, while the counter is smaller than a value. |The value is three, so it's on for three of ten steps. Then, in the middle of a round, the program writes an eight. |And look at the second round. It was on, it went off, and it goes on again. Two pulses instead of one! A motor feels that as a small kick.",
+   "cap": "A change in the middle makes a wrong pulse"
+  },
+  {
+   "scene": "pwm",
+   "say": "Now with two registers, one behind the other. The program writes into the first one, whenever it wants. The timer only looks at the second one. |The program writes the eight, but this round goes on with three. Only when the counter starts again from zero, the whole value moves over, in one step. Three, three, eight, eight. No wrong pulse! In the manual, the first one is called preload register, and you switch it on with one bit.",
+   "cap": "Write any time, copy at the start"
+  },
+  {
+   "scene": "two",
+   "say": "The processor has to calculate a plus b, times c, again and again. First the adder, then the multiplier. We put a register between them. Two plus three is five. |Step. The five and the four are stored in the middle. Now the multiplier works on them, five times four, and the adder is already free for the next numbers! |Step. The first result is there, twenty. |Step. The second one, seven times five, thirty five. |Step. Ten times three, thirty. From now on, every step gives one result.",
+   "cap": "Both machines work all the time"
+  },
+  {
+   "scene": "fast",
+   "say": "Let's calculate it. The adder needs four nanoseconds, the multiplier six, and the flip-flops need one before and one after. |Without a register in the middle, everything must fit into one step: twelve nanoseconds, eighty three megahertz. |With the register, only the longest part counts: one plus six plus one, eight. One hundred and twenty five megahertz! |And if you cut the multiplier into two halves too, the longest part is the adder. Six nanoseconds. That's how processors became so fast.",
+   "cap": "Only the longest part counts"
+  },
+  {
+   "scene": "d1",
+   "say": "You're right, and it's good that you noticed! |SISO, the bits walk. |SIPO, they walk. |PISO, they walk too. |In PIPO, there's no wire to the neighbour, and nothing walks. It's just the normal register from lesson one hundred and ten. Books put it into the same list, because the list has two questions: how do the bits get in, and how do they get out? So there must be four answers.",
+   "cap": "Two questions, four answers"
+  },
+  {
+   "scene": "d2",
+   "say": "Look at only one of the eight. |A wire shows everything. Every small jump of D arrives on the other side. |The flip-flop looks only at the arrow. So Q stays quiet for one whole step, |and changes only at the next arrow. A wire can't remember, and a register can. And that's why the next part of the machine has time to work.",
+   "cap": "A wire repeats, a register holds"
+  },
+  {
+   "scene": "d3",
+   "say": "Let's forget it once, and see. Two plus three is five, and it should be multiplied by four. |Step. The five is in the middle, but the inputs already show the next numbers, one, six, and five! So the multiplier takes the wrong c: five times five. |Step. Twenty five, and not twenty. The friends were separated! |So everything that belongs together must travel together, through the same register.",
+   "cap": "What belongs together, travels together"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Sixteen bits. How many steps do SISO, SIPO, PISO and PIPO need, to bring them in and to read them? |Number two. It's one second before one o'clock. The program reads the hours, then the clock jumps, then it reads the minutes. Which time does it believe? |Number three. Our two machines get three, four, two, and then five, five, three. What stands in the result after two steps, and after three? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "All in, all out, in one step: that's how a number stays whole, while the world around it is changing. Until now, our bits walked only to the right. Can one register walk in both directions? Yes, and an old game used exactly that, to hide two hundred and fifty five pictures in only eight bits. That's the next lesson. This is Get Your Roots. See you there.",
+   "cap": "Next: a register that walks both ways"
+  }
+ ]
+}

@@ -117,6 +117,15 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 107 Flip-Flop Conversion: the Method | travel adapter in a hotel (hook), K-map in the small memory of an FPGA cell in front of a D, flip-flop with enable (MUX + D) from the library of a chip factory |
 | 108 SR to D, T and JK | drilling machine with two buttons against a lamp with one (hook), switch with set coil and reset coil in a smart electricity meter, the same relay in a smart wall switch, flip-flop of the StrongARM in the Apple Newton (balance + SR latch) |
 | 109 JK to D and T | one wire on two legs of a chip (hook), lab table with 74LS76 and 7404 and leg numbers, 74LS109 with the NOT for K inside, 74LS93 with J = K = 1 fixed in the factory |
+| 110 Registers | group photo of jumping children (hook), output register ODR of an STM32 with the lamp at PC13, r0 = r1 + r2 in a processor, line register at the edge of a screen |
+| 111 Shift Registers | bucket chain at a fire (hook), RRC command of the 8085, digits that walk left in a calculator when you type, last eight looks at a jumping button in a program |
+| 112 SISO | letters of the Apple-1 screen that run in a circle (hook), numbers of that memory (6 × 1024), test chain through all flip-flops of a chip, broken flip-flop in the chain, EDSAC memory as sound in mercury |
+| 113 SIPO | sign of a bus with hundreds of lamps (hook), the same sign line by line in slow motion, receive shift register of an STM32 (letter A), start word of a GPS satellite in a phone |
+| 114 PISO | controller of a game console with the chip 4021 (hook and real example), letter K leaves an STM32 (start bit, stop bit), light sensor of the Hubble telescope that is emptied row by row, printer cable and USB (doubt) |
+| 115 PIPO | small computer that reads the clock at the wrong moment (hook), shadow registers of the STM32 clock, preload register of the STM32 timer and a motor kick, register between adder and multiplier (83 to 167 MHz) |
+| 116 Bidirectional | jungle game with 255 rooms made from one byte (hook, one room bit by bit, way back with XOR), gate driver at the edge of a screen that turns the picture, light that runs to and fro with a direction flip-flop |
+| 117 Universal | motor of a printer: right, hold, left, hold (hook and real example), STM32 and memory card that swap bytes over SPI (0x40, 0xFF, 0x01) |
+| 118 Uses of shift registers | explosion sound of the Game Boy (hook), CRC unit of an STM32 and the network cable, guitar echo with a bucket brigade chip of 1024 buckets |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
