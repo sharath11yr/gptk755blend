@@ -36,5 +36,5 @@ L.doubts(
 L.scene("home", "Your turn", dict(type="quiz", acc="dec", cards=[["A·B + A·B·C + A·NOT B = ?", "bin"], ["(A + B) · (A + NOT B) = ?", "oct"], ["All four together = ?", "red"]], steps=["0.1", "0.2", "0.3"], smq=True),
   ("Your turn. Use the recipe. |Number one. A B, plus A B C, plus A B bar. |Number two. A plus B, times A plus B bar. |Number three is a funny one. All four possible parts of A and B are added together. What is left? Write your answers in the comments.", "3 questions for you"))
 L.scene("end", "", dict(type="end"), ("You know, that you can build everything with NAND gates. But why exactly NAND? Is there a test, that tells you for any gate, if it can build the whole world? Yes, five simple questions. This is Get Your Roots. See you in the next lesson.", "Next: functional completeness"))
-L.opening(early=[])
+L.opening(early=["recipe"])
 L.save()

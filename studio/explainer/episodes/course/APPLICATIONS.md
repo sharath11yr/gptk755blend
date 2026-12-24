@@ -61,6 +61,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 51 Consensus theorem | treasure with two guards and three rules (hook), lamp that goes dark for a few nanoseconds, detective with two clues, numbers in two colours and a proof of 200 terabytes |
 | 52 Boolean functions, truth tables | pattern on a sea shell and on a railway station out of 8 lines (hook, example), three judges of a talent show, FPGA chip that got new tables on Mars |
 | 53 Simplifying | game Breakout with 44 chips instead of 100 (hook, example), heart pacemaker that runs ten years with one battery |
+| 54 Functional completeness | two billiard balls as AND and NOT gate (hook, example), robot that walks with air and seven rubber valves |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

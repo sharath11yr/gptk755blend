@@ -1,0 +1,492 @@
+{
+ "id": "de54",
+ "title": "Functional Completeness",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "andor": "Only AND and OR: how far do we get?",
+  "why0": "Why are we stuck?",
+  "andnot": "Now with a NOT",
+  "easy": "The easy test",
+  "ex1": "Worked example: an exam question",
+  "xor": "But what if you find no NOT and no AND?",
+  "five": "The five habits",
+  "rule": "The full test",
+  "ball": "Real example 1: back to the balls",
+  "air": "Real example 2: a robot without electronics",
+  "d1": "Common doubt: is XOR not enough? It can make a NOT!",
+  "d2": "Common doubt: where do I get a fixed 0 or 1?",
+  "d3": "Common doubt: must I learn the five habits by heart?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "billiard",
+   "acc": "bin",
+   "show": "0.4",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "10"
+    },
+    {
+     "at": "0.2",
+     "v": "01"
+    },
+    {
+     "at": "0.3",
+     "v": "11"
+    }
+   ],
+   "mark": "ab"
+  },
+  "title": {
+   "type": "title",
+   "n": 54,
+   "text": "Functional Completeness",
+   "size": 1.0
+  },
+  "andor": {
+   "type": "reach",
+   "acc": "red",
+   "gts": [
+    "and",
+    "or"
+   ],
+   "steps": [
+    "+0.0",
+    "0.1",
+    "0.2"
+   ]
+  },
+  "why0": {
+   "type": "netlab",
+   "acc": "red",
+   "v0": "11",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.4,
+     "y": 2.9
+    },
+    {
+     "n": "B",
+     "x": -6.4,
+     "y": 0.3
+    }
+   ],
+   "gs": [
+    {
+     "n": "P",
+     "k": "and",
+     "x": -2.6,
+     "y": 2.9,
+     "s": 0.8,
+     "L": 0.3,
+     "in": [
+      "A",
+      [
+       "B",
+       -4.6
+      ]
+     ]
+    },
+    {
+     "n": "Q",
+     "k": "or",
+     "x": -2.6,
+     "y": 0.3,
+     "s": 0.8,
+     "L": 0.3,
+     "c": "dec",
+     "in": [
+      [
+       "A",
+       -4.1
+      ],
+      "B"
+     ]
+    },
+    {
+     "n": "R",
+     "k": "or",
+     "x": 1.0,
+     "y": 2.4,
+     "s": 0.8,
+     "L": 0.3,
+     "c": "dec",
+     "in": [
+      "P",
+      [
+       "Q",
+       -0.7
+      ]
+     ]
+    },
+    {
+     "n": "S",
+     "k": "and",
+     "x": 3.8,
+     "y": 1.2,
+     "s": 0.8,
+     "L": 0.4,
+     "in": [
+      "R",
+      [
+       "Q",
+       1.9
+      ]
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "S",
+     "n": "Y",
+     "x": 6.6,
+     "y": 1.2
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "00"
+    }
+   ],
+   "labs": [
+    {
+     "at": "0.2",
+     "t": "0 in: always 0 out",
+     "x": 0.6,
+     "y": 4.3,
+     "c": "red",
+     "h": 0.6
+    }
+   ]
+  },
+  "andnot": {
+   "type": "reach",
+   "acc": "bin",
+   "gts": [
+    "and",
+    "not"
+   ],
+   "per": 46,
+   "steps": [
+    "+0.0",
+    "0.1",
+    "0.2"
+   ]
+  },
+  "easy": {
+   "type": "recipec",
+   "acc": "dec",
+   "dy": 1.6,
+   "y": 3.6,
+   "cards": [
+    {
+     "at": "0.1",
+     "t": "can I make a NOT?",
+     "e": "~A",
+     "c": "red"
+    },
+    {
+     "at": "0.2",
+     "t": "can I make an AND or an OR?",
+     "e": "A · B , A + B",
+     "c": "bin"
+    },
+    {
+     "at": "0.3",
+     "t": "then De Morgan makes the other",
+     "e": "A + B = ~[~A · ~B]",
+     "c": "dec"
+    }
+   ]
+  },
+  "ex1": {
+   "type": "boolcalc",
+   "acc": "oct",
+   "h": 1.0,
+   "eq": -2.6,
+   "y": 3.6,
+   "dy": 1.75,
+   "lx": 5.6,
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "F(A, B) = ~A + B"
+    },
+    {
+     "at": "0.1",
+     "e": "F(A, {0}) = ~A + 0 = <~A>",
+     "law": "a NOT!",
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "e": "F({~A}, B) = ~~A + B = <A + B>",
+     "law": "an OR!",
+     "c": "bin"
+    }
+   ]
+  },
+  "xor": {
+   "type": "reach",
+   "acc": "hex",
+   "gts": [
+    "xor",
+    "not"
+   ],
+   "per": 46,
+   "steps": [
+    "+0.0",
+    "0.1",
+    "0.2"
+   ]
+  },
+  "five": {
+   "type": "habits",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ],
+   "mark": "0.6"
+  },
+  "rule": {
+   "type": "habits",
+   "acc": "bin",
+   "cols": [
+    {
+     "n": "XOR",
+     "v": "10001"
+    },
+    {
+     "n": "AND",
+     "v": "11100"
+    },
+    {
+     "n": "fixed 1",
+     "v": "01101"
+    }
+   ],
+   "steps": [
+    "+0.0",
+    "0.1",
+    "0.1",
+    "0.1",
+    "0.1"
+   ],
+   "sum": "0.2"
+  },
+  "ball": {
+   "type": "billiard",
+   "acc": "oct",
+   "one": true,
+   "show": "+0.0",
+   "mark": "anb",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "10"
+    },
+    {
+     "at": "0.2",
+     "v": "11"
+    }
+   ]
+  },
+  "air": {
+   "type": "airbot",
+   "acc": "dec",
+   "steps": [
+    "+0.0",
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "reach",
+   "gts": [
+    "xor"
+   ],
+   "con": [
+    15
+   ],
+   "per": 40,
+   "steps": [
+    "+0.0",
+    "+0.5",
+    "0.1"
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "reach",
+   "gts": [
+    "xor",
+    "and"
+   ],
+   "con": [
+    15
+   ],
+   "per": 46,
+   "steps": [
+    "+0.0",
+    "+0.8",
+    "0.1"
+   ]
+  },
+  "d3": {
+   "acc": "oct",
+   "type": "recipec",
+   "dy": 1.9,
+   "y": 2.7,
+   "cards": [
+    {
+     "at": "0.1",
+     "t": "first: the easy test",
+     "e": "~A , A · B",
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "t": "stuck? all 0 in, all 1 in",
+     "e": "0 → 0 ? 1 → 1 ?",
+     "c": "dec"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "OR and NOT: complete?",
+     "bin"
+    ],
+    [
+     "AND and XNOR: complete?",
+     "oct"
+    ],
+    [
+     "This gate and a fixed 1?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "fcq": true
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "easy",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is a computer. You don't believe me? |Ball A rolls alone. It goes straight, into this hole. |Ball B rolls alone. Straight, into that hole. |Now both of them. They hit each other, and suddenly, they fall into two other holes! |A ball only gets there, if both were rolling. That is an AND gate. In nineteen eighty two, two scientists showed, that you can calculate everything with balls. But how can they know that? They only had to answer one question.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson fifty four. |The question is: can this set of gates build every circuit in the world? If yes, the set is called functionally complete. And you will learn, how to test it in less than a minute.",
+   "cap": ""
+  },
+  {
+   "scene": "andor",
+   "say": "With two inputs, there are sixteen functions. You know this table. At the beginning, we only have A and B themselves. |Now we use AND and OR, as often as we want. A AND B. A OR B. And then? We combine the results again, and again. But nothing new comes out! |We are stuck. Four of sixteen. You can buy a million of these gates, and you will never get a NOT.",
+   "cap": "AND + OR: only 4 of 16"
+  },
+  {
+   "scene": "why0",
+   "say": "Build any circuit, only with AND and OR. |Now give it zero at all the inputs. The first gates give zero. So the next ones get zero, and they give zero, too. |At the end, there must be a zero, no matter how big the circuit is. But a NOT has to make a one out of a zero! So it is impossible. This is a habit of AND and OR, and a circuit made of them can never lose this habit.",
+   "cap": "A habit that they never lose"
+  },
+  {
+   "scene": "andnot",
+   "say": "Let us take AND and NOT. |Look at this! One after the other. NOT A, NOT B, the NAND, then NOR, OR, and at the end even XOR. |Sixteen of sixteen. So two kinds of gates are enough for everything.",
+   "cap": "AND + NOT: all 16"
+  },
+  {
+   "scene": "easy",
+   "say": "So here is the easy test, for your exam. Two questions. |One. Can I make a NOT, with these gates? |Two. Can I make an AND, or an OR? One of them is enough. |Because with a NOT, De Morgan makes the other one. And from the lesson about truth tables, you know, that every table can be written with NOT, AND and OR. So if both answers are yes, the set is complete. NAND can do both, and NOR can do both. That is why they are called universal.",
+   "cap": "NOT + AND, or NOT + OR"
+  },
+  {
+   "scene": "ex1",
+   "say": "A famous exam question. A new gate calculates A bar plus B, and you may use a fixed zero. Is it complete? |Question one, a NOT. Put zero at the input B. Then A bar plus zero is A bar. Yes! |Question two. We have a NOT now, so put A bar into the first input. Two bars disappear, and we get A plus B. An OR! Both answers are yes, so it is complete. Always try zero, one, and the same letter twice.",
+   "cap": "Try 0, 1, and the same letter"
+  },
+  {
+   "scene": "xor",
+   "say": "How do you prove, that something is impossible? Take XOR and NOT. |XOR of A and B, then the opposites, and the constants zero and one. Eight. |And now it is stuck. Do you see why? Count the ones in every green column. Zero, two, or four. Never one, and never three! But AND needs exactly one. So XOR and NOT have a habit, too. It is another one.",
+   "cap": "XOR + NOT: only 8 of 16"
+  },
+  {
+   "scene": "five",
+   "say": "About one hundred years ago, the mathematician Emil Post found out, that there are only five habits, not one more. |One. All inputs zero, and the output is zero. |Two. All inputs one, and the output is one. |Three. If you switch on one more input, the output never goes off. |Four. If you turn all inputs around, the output turns around, too. |Five. It is made only of XOR and NOT. |And now look at NAND and NOR. They have none of these habits! That is their secret.",
+   "cap": "NAND and NOR: no habit at all"
+  },
+  {
+   "scene": "rule",
+   "say": "The rule is simple. A set is complete, if every habit is broken by at least one of its members. Here we have XOR, AND, and a fixed one. |Go line by line, and look for a cross. In every line, one is enough. |Broken, broken, broken, all five. So this set is complete. If only one habit stays, the set can never build everything. It is the test for hard questions.",
+   "cap": "One cross in every line"
+  },
+  {
+   "scene": "ball",
+   "say": "So can the balls do everything? We already have an AND. We need a NOT. The trick: ball A always rolls. It is our fixed one. And we look at the lower hole. |If B does not come, the ball falls into it. Zero in, one out. |If B comes, it hits our ball, and the hole stays empty. One in, zero out. That is a NOT! AND plus NOT, so it is complete. You could build your phone out of balls. It would only be a bit bigger than your city.",
+   "cap": "A fixed 1 makes the NOT"
+  },
+  {
+   "scene": "air",
+   "say": "In twenty twenty one, researchers built a robot that walks on four soft legs. No battery, no wire, no chip! It only works with air. |Its brain is made of seven soft valves, out of rubber. |When air presses from below, the rubber jumps up, and closes the tube above it. One in, zero out. A NOT gate, made of rubber! And other researchers built AND and OR with the same valve. So the set is complete. Such robots can work, where a spark would be dangerous.",
+   "cap": "Air and rubber can calculate"
+  },
+  {
+   "scene": "d1",
+   "say": "Right, XOR with a fixed one is a NOT. So question one is yes. |But question two? You never get an AND or an OR. All columns have an even number of ones. NOT alone is not enough, you always need both answers.",
+   "cap": "NOT alone is not enough"
+  },
+  {
+   "scene": "d2",
+   "say": "In a circuit, that is easy. Connect the pin to the ground for a zero, and to five volts for a one. |But in the exam, read the question exactly. XOR and AND alone keep habit one, so they are not complete. With a fixed one, they reach all sixteen! If the question doesn't mention constants, you may not use them.",
+   "cap": "5 V is a 1, ground is a 0"
+  },
+  {
+   "scene": "d3",
+   "say": "No. First, do the easy test. |In most questions, you find a NOT and an AND in one minute. |If you find nothing, then put zero everywhere, and then one everywhere. If zero always gives zero, or if one always gives one, there will never be a NOT. This solves almost every question.",
+   "cap": "Two tests are enough"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. OR and NOT. Are they complete? |Number two. AND and XNOR. A little tip: give one to all the inputs. |Number three. This gate, A and not B, together with a fixed one. You have seen it today, with balls! Write your answers in the comments, with a reason.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "You know, that every line with a one gives one part of the formula. Next time, these parts get a number and a name, and suddenly, a whole formula fits into one short line. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: minterms and maxterms"
+  }
+ ],
+ "letterA": "gate"
+}

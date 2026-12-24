@@ -69,7 +69,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 51. Consensus Theorem (written)
 52. Boolean Functions and Truth Tables (written)
 53. Simplifying with Boolean Algebra (written)
-54. Functional Completeness
+54. Functional Completeness (written)
 55. Minterms and Maxterms
 56. SOP Form
 57. POS Form
