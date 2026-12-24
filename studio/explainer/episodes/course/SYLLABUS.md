@@ -80,7 +80,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 
 60. K-Map: the Idea and 2 Variables (written)
 61. 3-Variable K-Map (written)
-62. 4-Variable K-Map
+62. 4-Variable K-Map (written)
 63. Don't Care Conditions
 64. 5-Variable K-Map
 65. 6-Variable K-Map
