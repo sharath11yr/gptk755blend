@@ -68,6 +68,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 58 Canonical and standard forms | exam answer that is not in the list (hook), Pentium division table with five missing numbers, router rules with gaps (TCAM) |
 | 59 Two-level logic | the longest tennis match, won with fewer points (hook), AND-OR-invert cell with 8 transistors, nerve cell with branches and body |
 | 60 K-map: the idea | John Snow's cholera map of 1854 (hook), Mendel's purple and white peas, side stand sensor of a motorbike |
+| 61 3-variable K-map | Russia and America on a rolled world map (hook), black or white text on 8 screen colours, airbag beside a child seat |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
