@@ -84,6 +84,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 74 Adder-Subtractor | Curta: calculator for one hand, pull the crank for minus (hook), remove the singer from a song (left minus right), scooter with two wheels that balances |
 | 75 Carry Look-Ahead Adder | seven cars at a green light (hook), goods train that brakes with an electric signal, Babbage teaches his machine to foresee, teacher asks the class leaders (doubt) |
 | 76 Serial Adder | zip of a jacket (hook), pocket calculator of 1972 with one wire, space probe Voyager with four bits at a time, 6,000 computers on one chip (doubt) |
+| 77 BCD Adder | cricket board without a card for fourteen (hook), game chip without five transistors, decimal commands of bank computers |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

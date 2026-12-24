@@ -1,0 +1,488 @@
+{
+ "id": "de77",
+ "title": "BCD Adder",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Why plus six?",
+  "build": "Two adders, and one question",
+  "quest": "How does it see 'more than nine'?",
+  "circ": "The question as a circuit",
+  "three": "Worked example 1: three kinds of sums",
+  "chain": "Worked example 2: more digits",
+  "chip": "Real example 1: the game chip without a six",
+  "bank": "Real example 2: money wants ten",
+  "d1": "Common doubt: can the answer be so big, that one repair is not enough?",
+  "d2": "Common doubt: is plus six the same as minus ten?",
+  "d3": "Common doubt: why not calculate in binary, and change it at the end?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "cricket",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 77,
+   "text": "BCD Adder",
+   "size": 1.1
+  },
+  "why": {
+   "type": "skip6",
+   "acc": "red",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "build": {
+   "type": "bcdadd",
+   "acc": "oct",
+   "st": [
+    {
+     "at": "+0.0",
+     "A": 8,
+     "B": 7,
+     "z": "0.1",
+     "k": "0.2",
+     "r": "0.3"
+    }
+   ]
+  },
+  "quest": {
+   "type": "kmap",
+   "acc": "hex",
+   "vars": "WXYZ",
+   "its": [
+    {
+     "at": "+0.0",
+     "X": -3.6,
+     "Y": 1.55,
+     "w": 1.15,
+     "h": 1.05,
+     "ys": "0000000000111111",
+     "grs": [
+      {
+       "at": "0.2",
+       "m": [
+        12,
+        13,
+        15,
+        14
+       ],
+       "c": "dec"
+      },
+      {
+       "at": "0.3",
+       "m": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "c": "oct"
+      }
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "W = 8,  X = 4,  Y = 2,  Z = 1",
+     "x": 4.6,
+     "y": 3.9,
+     "h": 0.4,
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "e": "W · X",
+     "x": 4.6,
+     "y": 2.7,
+     "h": 0.6
+    },
+    {
+     "at": "0.2",
+     "t": "8 and 4: at least 12",
+     "x": 4.6,
+     "y": 2.0,
+     "h": 0.4,
+     "c": "dec"
+    },
+    {
+     "at": "0.3",
+     "e": "W · Y",
+     "x": 4.6,
+     "y": 1.0,
+     "h": 0.6
+    },
+    {
+     "at": "0.3",
+     "t": "8 and 2: at least 10",
+     "x": 4.6,
+     "y": 0.3,
+     "h": 0.4,
+     "c": "oct"
+    },
+    {
+     "at": "0.4",
+     "t": "or the carry K of the adder",
+     "x": 4.6,
+     "y": -0.8,
+     "h": 0.42,
+     "c": "red"
+    }
+   ]
+  },
+  "circ": {
+   "type": "netlab",
+   "acc": "red",
+   "v0": "01001",
+   "ins": [
+    {
+     "n": "K",
+     "x": -6.9,
+     "y": 4.0
+    },
+    {
+     "n": "W",
+     "x": -6.9,
+     "y": 2.7
+    },
+    {
+     "n": "X",
+     "x": -6.9,
+     "y": 1.4
+    },
+    {
+     "n": "Y",
+     "x": -6.9,
+     "y": 0.1
+    },
+    {
+     "n": "Z",
+     "x": -6.9,
+     "y": -1.0
+    }
+   ],
+   "gs": [
+    {
+     "n": "M",
+     "k": "and",
+     "x": -1.6,
+     "y": 2.2,
+     "in": [
+      [
+       "W",
+       -4.5
+      ],
+      [
+       "X",
+       -3.6
+      ]
+     ],
+     "s": 0.8,
+     "L": 0.3,
+     "c": "dec"
+    },
+    {
+     "n": "N",
+     "k": "and",
+     "x": -1.6,
+     "y": 0.4,
+     "in": [
+      [
+       "W",
+       -4.5
+      ],
+      [
+       "Y",
+       -3.6
+      ]
+     ],
+     "s": 0.8,
+     "L": 0.3,
+     "c": "oct"
+    },
+    {
+     "n": "O",
+     "k": "or",
+     "x": 2.6,
+     "y": 2.2,
+     "in": [
+      [
+       "K",
+       0.6
+      ],
+      [
+       "M",
+       0.6
+      ],
+      [
+       "N",
+       0.6
+      ]
+     ],
+     "s": 1.0,
+     "L": 0.35,
+     "c": "red"
+    }
+   ],
+   "outs": [
+    {
+     "of": "O",
+     "n": "C",
+     "x": 5.6,
+     "y": 2.2,
+     "c": "red"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "01101"
+    },
+    {
+     "at": "0.2",
+     "v": "01010"
+    },
+    {
+     "at": "0.3",
+     "v": "10001"
+    }
+   ],
+   "labs": [
+    {
+     "at": "+0.3",
+     "t": "Z is not needed",
+     "x": -3.6,
+     "y": -1.0,
+     "h": 0.36,
+     "c": "dec"
+    }
+   ]
+  },
+  "three": {
+   "type": "bcdadd",
+   "acc": "bin",
+   "st": [
+    {
+     "at": "+0.0",
+     "A": 3,
+     "B": 4
+    },
+    {
+     "at": "0.1",
+     "A": 6,
+     "B": 5
+    },
+    {
+     "at": "0.2",
+     "A": 9,
+     "B": 8
+    }
+   ]
+  },
+  "chain": {
+   "type": "bcdchain",
+   "acc": "dec",
+   "numA": "257",
+   "numB": "168",
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "end": "0.4"
+  },
+  "chip": {
+   "type": "gamechip",
+   "acc": "red",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "bank": {
+   "type": "bcdchain",
+   "acc": "bin",
+   "numA": "1999",
+   "numB": "0001",
+   "go": [
+    "0.1",
+    "0.1",
+    "0.1",
+    "0.1"
+   ],
+   "end": "0.2"
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "bcdadd",
+   "st": [
+    {
+     "at": "+0.0",
+     "A": 9,
+     "B": 9
+    },
+    {
+     "at": "0.1",
+     "A": 9,
+     "B": 9,
+     "C": 1
+    }
+   ]
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "skip6",
+   "steps": [
+    "+0.0",
+    "0.1",
+    "0.2"
+   ],
+   "A": 9,
+   "B": 4
+  },
+  "d3": {
+   "acc": "bin",
+   "type": "showten",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "0110 + 0111 in BCD = ?",
+     "bin"
+    ],
+    [
+     "sum 1001: repair?",
+     "oct"
+    ],
+    [
+     "27 + 35: how many repairs?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "6",
+    "b": "7",
+    "S": "S?",
+    "C": "C?",
+    "t": "BCD adder"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "quest",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Thirty eight runs on the board. |And the batter hits a six! So eight plus six. |The adder of the last lessons says: one, one, one, zero. But there is no card with such a number. A digit can only go up to nine! |So the chip does something strange. It adds one more six. And out comes a four, and a one for the neighbour. Forty four. Right! Why does that work? That is our topic today.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson seventy seven. |The BCD adder. It adds normal digits, from zero to nine, and it knows, when a digit is full.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "Remember BCD. Every digit has its own four bits. But four bits have sixteen rooms, and we need only ten. |So the last six rooms are locked. |Eight plus seven. We walk seven rooms, and stop in room fifteen. It is locked! |So we jump over all the six locked rooms. Plus six. We fall out on the right side, come in again on the left, and land in room five. And going once around is the carry. One and five, fifteen. You see, the six is no magic. It is only the number of the locked rooms.",
+   "cap": "16 rooms − 10 digits = 6 locked rooms"
+  },
+  {
+   "scene": "build",
+   "say": "Now build it. Eight and seven, in BCD. |The first adder is the normal one. It says one, one, one, one. |Then comes one question. Is it more than nine? Yes! So C is one. |And the second adder adds six, which is zero, one, one, zero. Look at these four wires. The two outer ones are always zero, and the two in the middle are simply C. The answer is one and five.",
+   "cap": "Add, ask, repair"
+  },
+  {
+   "scene": "quest",
+   "say": "The question is a small circuit. Here are all the sums from zero to fifteen. The ones are the locked rooms, ten to fifteen. |The four bits are worth eight, four, two and one. |Eight and four together are twelve already. More than nine! |Eight and two are ten. Also more than nine. The last bit doesn't matter. |And from sixteen on, the first adder has a carry, K. So: K, or eight and four, or eight and two. You don't have to learn it. You can calculate it.",
+   "cap": "C = K + W · X + W · Y"
+  },
+  {
+   "scene": "circ",
+   "say": "Two AND gates and one OR gate. Now the sum is nine. No repair. |Thirteen. Eight and four are on. Repair! |Ten. Eight and two are on. Repair! |And here it was seventeen. The four bits only show one, but the carry K is on. Repair, too.",
+   "cap": "2 AND, 1 OR"
+  },
+  {
+   "scene": "three",
+   "say": "Three plus four. Seven is a normal digit. So the second adder adds zero, and nothing changes. |Six plus five. Eleven is too big. Plus six, and we get one and one. |Nine plus eight. Seventeen. The first adder shows one, and a carry. K is one, so repair. One plus six is seven. One and seven! These are the only three kinds. Small, locked, or with a carry.",
+   "cap": "Small, locked, or with a carry"
+  },
+  {
+   "scene": "chain",
+   "say": "And bigger numbers? One BCD adder for every digit. Two hundred and fifty seven, plus one hundred and sixty eight. Start on the right. |Seven plus eight is fifteen. Write five, and hand the one to the neighbour. |Five plus six plus one is twelve. Two, and one. |Two plus one plus one is four. |Four hundred and twenty five. It works exactly like you do it on paper!",
+   "cap": "One BCD adder for every digit"
+  },
+  {
+   "scene": "chip",
+   "say": "A famous chip of old home computers, the sixty five oh two, had a special switch for decimal numbers. Perfect for the score in a game. |With the switch on, the chip adds the six alone. The secret is only a few transistors. |The first Nintendo console has nearly the same chip. But five transistors were taken out! Nobody knows for sure why. Maybe because of a patent. |Without them, twenty eight plus five is two D. So every programmer had to repair the score with his own program. Five small transistors, and you feel, how useful the plus six is.",
+   "cap": "Without the + 6, the score is wrong"
+  },
+  {
+   "scene": "bank",
+   "say": "Nineteen rupees and ninety nine paise, plus one paisa. A bank doesn't like it, when a number like zero point one is only almost right. |So the big computers of banks still have their own commands for decimal plus today. Digit by digit, with the repair inside. |Two thousand paise. Exactly, and not almost. When it is about your money, engineers take the machine, that counts like you.",
+   "cap": "Digit by digit, exact to the last paisa"
+  },
+  {
+   "scene": "d1",
+   "say": "Let us take the biggest digits. Nine plus nine is eighteen. One and eight. |And with a carry from the neighbour, nineteen. One and nine. More is not possible! So the front digit is never more than one, and one repair is always enough.",
+   "cap": "9 + 9 + 1 = 19 is the biggest"
+  },
+  {
+   "scene": "d2",
+   "say": "Very good idea! Nine plus four. |We land in room thirteen. Thirteen minus ten would be three. |And plus six, we walk out on the right, and land in room three, too! With sixteen rooms in a circle, ten steps back and six steps forward end in the same room. But the way forward goes over the end. And so you get the carry for free.",
+   "cap": "6 forward = 10 back, plus a carry"
+  },
+  {
+   "scene": "d3",
+   "say": "Many machines do exactly that. But look at the price. |To show a binary number, you divide by ten, and the rest is a five. |Again by ten, again five. |And again, two. |With BCD, the digits are ready at every moment. So if you calculate a lot, and show little, take binary. But a score, a petrol pump or a clock adds a little, and shows it all the time. There, BCD is easier.",
+   "cap": "Much showing, little calculating: BCD"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Six plus seven in BCD. What does the first adder say, and what comes out at the end? |Number two. The first adder says one zero zero one. Must we repair? |Number three. Twenty seven plus thirty five. How many digits need the plus six? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now our machines can calculate. But who chooses, which number goes in? In the next lesson, we build a railway switch for bits. This is Get Your Roots. See you there.",
+   "cap": "Next: the multiplexer"
+  }
+ ],
+ "letterA": "gate"
+}

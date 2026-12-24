@@ -98,7 +98,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 74. Parallel Subtractor and Adder-Subtractor (written)
 75. Carry Look-Ahead Adder (written)
 76. Serial Adder (written)
-77. BCD Adder
+77. BCD Adder (written)
 78. Multiplexer
 79. Building Bigger Multiplexers
 80. Boolean Functions with a Multiplexer
