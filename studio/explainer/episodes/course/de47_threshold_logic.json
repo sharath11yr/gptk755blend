@@ -1,0 +1,476 @@
+{
+ "id": "de47",
+ "title": "Threshold Logic",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "Weights and a limit",
+  "andor": "One number turns AND into OR",
+  "neg": "A weight can be negative",
+  "table": "Worked example: a gate from the textbook",
+  "find": "Now find the weights yourself",
+  "plane": "What one gate can never do",
+  "two": "But two of them can",
+  "nerve": "Real example 1: the gate in your head",
+  "council": "Real example 2: 39 points for the world",
+  "learn": "Real example 3: the machine that learned",
+  "d1": "Common doubt: can a weight be a half?",
+  "d2": "Common doubt: what happens exactly on the limit?",
+  "d3": "Common doubt: one such gate can replace many. Why isn't every chip full of them?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "babyexam",
+   "acc": "bin",
+   "vals": "22121",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 47,
+   "text": "Threshold Logic",
+   "size": 1.0
+  },
+  "idea": {
+   "type": "thgate",
+   "acc": "dec",
+   "nms": [
+    "A",
+    "B",
+    "C"
+   ],
+   "wts": [
+    3,
+    2,
+    1
+   ],
+   "th": 4,
+   "st": [
+    {
+     "at": "0.1",
+     "v": "100"
+    },
+    {
+     "at": "0.2",
+     "v": "101"
+    },
+    {
+     "at": "0.3",
+     "v": "011"
+    }
+   ]
+  },
+  "andor": {
+   "type": "thgate",
+   "acc": "bin",
+   "nms": [
+    "A",
+    "B"
+   ],
+   "wts": [
+    1,
+    1
+   ],
+   "th": 2,
+   "ths": [
+    {
+     "at": "0.3",
+     "v": 1
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "10"
+    },
+    {
+     "at": "0.2",
+     "v": "11"
+    },
+    {
+     "at": "0.4",
+     "v": "10"
+    }
+   ]
+  },
+  "neg": {
+   "type": "thgate",
+   "acc": "red",
+   "nms": [
+    "A"
+   ],
+   "wts": [
+    -1
+   ],
+   "th": 0,
+   "v0": "0",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "0"
+    },
+    {
+     "at": "0.2",
+     "v": "1"
+    }
+   ]
+  },
+  "table": {
+   "type": "thgate",
+   "acc": "dec",
+   "tab": true,
+   "nms": [
+    "X1",
+    "X2",
+    "X3"
+   ],
+   "wts": [
+    2,
+    1,
+    -4
+   ],
+   "th": -1,
+   "st": [
+    {
+     "at": "0.1",
+     "v": "000"
+    },
+    {
+     "at": "0.2",
+     "v": "001"
+    },
+    {
+     "at": "0.3",
+     "v": "110"
+    },
+    {
+     "at": "0.4",
+     "v": "111"
+    }
+   ],
+   "allrows": "0.5"
+  },
+  "find": {
+   "type": "thgate",
+   "acc": "oct",
+   "nms": [
+    "A",
+    "B",
+    "C"
+   ],
+   "wts": [
+    2,
+    1,
+    1
+   ],
+   "th": 3,
+   "known": "0.2",
+   "st": [
+    {
+     "at": "0.3",
+     "v": "110"
+    },
+    {
+     "at": "0.4",
+     "v": "011"
+    }
+   ],
+   "lines": [
+    {
+     "at": "0.1",
+     "t": "B + C = 2 must not be enough: T = 3",
+     "c": "oct",
+     "x": -2.6,
+     "y": 4.75,
+     "h": 0.42
+    },
+    {
+     "at": "0.2",
+     "t": "A + 1 = 3, so A = 2",
+     "c": "bin",
+     "x": -2.6,
+     "y": -1.35,
+     "h": 0.46
+    }
+   ]
+  },
+  "plane": {
+   "type": "lineplane",
+   "acc": "red",
+   "kind0": "and",
+   "st": [
+    {
+     "at": "0.1",
+     "kind": "or"
+    },
+    {
+     "at": "0.2",
+     "kind": "xor"
+    }
+   ]
+  },
+  "two": {
+   "type": "twothr",
+   "acc": "bin",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "10"
+    },
+    {
+     "at": "0.2",
+     "v": "11"
+    }
+   ]
+  },
+  "nerve": {
+   "type": "nervecell",
+   "acc": "bin",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "council": {
+   "type": "council",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "learn": {
+   "type": "perceptron",
+   "acc": "bin",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "thgate",
+   "nms": [
+    "A",
+    "B"
+   ],
+   "wts": [
+    0.5,
+    0.5
+   ],
+   "th": 1,
+   "v0": "11",
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "11"
+    }
+   ],
+   "lines": [
+    {
+     "at": "0.1",
+     "t": "× 2: weights 1 and 1, T = 2",
+     "c": "bin",
+     "x": -2.6,
+     "y": 4.6,
+     "h": 0.48
+    }
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "thgate",
+   "nms": [
+    "A",
+    "B",
+    "C"
+   ],
+   "wts": [
+    20,
+    10,
+    5
+   ],
+   "th": 35,
+   "v0": "111",
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "111"
+    },
+    {
+     "at": "0.1",
+     "v": "110"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "red",
+   "type": "thgate",
+   "nms": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "wts": [
+    4,
+    3,
+    2,
+    1
+   ],
+   "th": 6,
+   "v0": "1010",
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "1010"
+    }
+   ],
+   "noise": "0.1",
+   "lines": [
+    {
+     "at": "0.1",
+     "t": "a little noise, and it flips",
+     "c": "red",
+     "x": -2.0,
+     "y": -1.2,
+     "h": 0.44
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "Weights 1, 1, 1, T = 2: 1 0 1 → ?",
+     "bin"
+    ],
+    [
+     "Weights −1, −1, T = 0: which gate?",
+     "red"
+    ],
+    [
+     "When is this output 1?",
+     "dec"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "thq": true
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "idea",
+  "learn",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Every baby gets its first exam, one minute after birth! The doctor looks at five signs, |and gives zero, one or two points for each. The heartbeat, the breathing, the muscles, the reaction, and the colour of the skin. |Seven points or more, and everything is normal. This baby has eight. Welcome to the world! No AND, no OR. Only points, and a limit. And exactly this can be a gate.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson forty seven. |Until now, all inputs of a gate had the same right to speak. Today, some of them count more. This gate works like a cell in your brain.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "Here it is, a threshold gate. Every input has a weight, three, two and one. And there is a limit, T, the threshold. Here it is four. |A is one, so we get three. That is below the limit, so the output stays zero. |Now C comes with one more. Three plus one is four. The limit is reached, and the output is one! |B and C together are only three. Not enough. So we add the weights of all the ones, and compare the sum with the limit. That is all.",
+   "cap": "Sum of the weights ≥ T: output 1"
+  },
+  {
+   "scene": "andor",
+   "say": "Now something surprising. Two inputs, both with the weight one, and the limit is two. |One input alone is not enough. |Both together reach the limit. You know this gate, it is an AND! |And now I only turn the limit down, from two to one. |Suddenly, one input alone is enough. The same gate is an OR! No new wire, no new switch. Only one number has changed.",
+   "cap": "T = 2: AND, T = 1: OR"
+  },
+  {
+   "scene": "neg",
+   "say": "How do we get a NOT? With a negative weight. Such an input does not push up, it pulls down. The limit is zero. |A is zero. The sum is zero, that reaches the limit. The output is one. |A is one. The sum falls to minus one, below the limit. The output is zero. AND, OR and NOT, all with the same kind of gate. So the threshold gate is universal too.",
+   "cap": "Weight −1 and T = 0: a NOT"
+  },
+  {
+   "scene": "table",
+   "say": "The weights are two, one and minus four. The limit is minus one. What does this gate do? We go line by line. |Nothing is on. The sum is zero, and zero is more than minus one. So the output is one. |Only X three is on. Minus four, that is too low. Zero. |X one and X two. Three. One. |All three. Two plus one minus four, that is minus one. Exactly the limit, so it counts. One! |And now the other lines. Do you see it? The output is one, if X three is zero, or if all three are one.",
+   "cap": "Exactly on the limit counts as 1"
+  },
+  {
+   "scene": "find",
+   "say": "Now the other way round. A locker shall open, if the boss A turns his key, and at least one of the two workers, B or C. Which weights do we need? |Start with the small ones. Each worker gets a one. Both together are two, and that must not be enough. So the limit is three. |The boss and one worker must reach three. So the boss gets two. Finished! |Test it. Boss and one worker, three. It opens. |Both workers without the boss, two. It stays closed. With normal gates, you need two of them. Here it is only one.",
+   "cap": "Start with the smallest weight 1"
+  },
+  {
+   "scene": "plane",
+   "say": "Can one threshold gate do everything? Look at the four pairs as points. The limit is a straight line. For the AND, it separates one, one from the others. |For the OR, we move the line down. It still works. |But now the XOR. The two ones are in opposite corners. Turn the line as you like, there is always a point on the wrong side. So one threshold gate alone can never be an XOR.",
+   "cap": "One straight line cannot split XOR"
+  },
+  {
+   "scene": "two",
+   "say": "The solution is a second gate, that looks for the forbidden case. The left gate asks: are both on? If yes, it pulls the right gate down, with the weight minus two. |Only A is on. The left gate is silent, the right one gets a one. The output is one. |Both are on. The left gate fires. One plus one minus two, that is zero. The output is zero. That is an XOR! Remember this picture. Several layers of such gates, that is a neural network.",
+   "cap": "A second gate solves it"
+  },
+  {
+   "scene": "nerve",
+   "say": "In your head, there are billions of nerve cells. Each one listens to hundreds or thousands of others. At rest, it has minus seventy millivolts. |One signal comes. It lifts the voltage only a little. Nothing happens. |But if many signals come at the same time, the voltage reaches minus fifty five. The threshold! The cell fires, always with full strength. |And some inputs are brakes. They have a negative weight. The voltage falls, and the cell is silent again.",
+   "cap": "Threshold of a nerve cell: about −55 mV"
+  },
+  {
+   "scene": "council",
+   "say": "The Security Council of the United Nations has fifteen members. Nine must say yes. But if one of the five permanent members says no, the decision is dead. Complicated? |It is only one threshold gate. The five have the weight seven, the other ten have the weight one. The limit is thirty nine. |Fourteen say yes, but one of the five says no. Four times seven, plus ten, is thirty eight. Rejected, by one single point! |All five, and only four of the others. Thirty five plus four, thirty nine. Accepted.",
+   "cap": "5 × 7 + 4 × 1 = 39"
+  },
+  {
+   "scene": "learn",
+   "say": "In nineteen fifty eight, the researcher Frank Rosenblatt had a crazy idea. What if nobody chooses the weights, and the machine finds them alone? |It gets cards with a mark on the left, or on the right. At the beginning, it only guesses. |After every mistake, it changes its weights a little. After about fifty cards, it knows left from right, and nobody told it the rule! |Later, he built it with four hundred light sensors. The artificial intelligence of today still works with sums and weights. Only it has billions of them.",
+   "cap": "Learning = changing the weights"
+  },
+  {
+   "scene": "d1",
+   "say": "Yes, every number is allowed. A half plus a half is one, and that reaches the limit of one. |But you can multiply all the weights and the limit by the same number, and the gate does not change. Times two, and we have one, one, and the limit two. That is our AND from before! So you can always work with nice whole numbers.",
+   "cap": "Multiply everything, nothing changes"
+  },
+  {
+   "scene": "d2",
+   "say": "Think of an exam. You need thirty five points to pass, and you have exactly thirty five. Did you pass? Of course! The limit belongs to the good side. |With thirty, you did not. So always write, greater than or equal to T. In an exam question, this is the line where most students lose a mark.",
+   "cap": "Equal to T counts as 1"
+  },
+  {
+   "scene": "d3",
+   "say": "Because it must add exactly. A normal gate only decides between a clear zero and a clear one. |But here, the sum is exactly at the limit. A little noise, a little heat, and the output jumps. The more inputs you have, the more exact it must be. So normal chips use normal gates, and count the points with adders. How an adder works, you will see soon.",
+   "cap": "Normal gates are safer"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Three inputs, all with the weight one, and the limit is two. The inputs are one, zero, one. What comes out? |Number two. Two inputs, both with the weight minus one, and the limit is zero. Which gate is it? And |number three. The weights are two, one, one, and the limit is two. When is the output one? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now you know all the gates. But the drawings are getting bigger and bigger. How can we write them short, and calculate with them, like in mathematics? For this, there is an algebra with only two numbers. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: Boolean algebra"
+  }
+ ],
+ "letterA": "gate"
+}

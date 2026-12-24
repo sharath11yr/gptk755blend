@@ -54,6 +54,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 44 Diode gates | clock of a PC with plug and coin cell (hook and example), door in a water pipe, SEAC of 1950 with 10,500 diodes and the scanned photo of a baby |
 | 45 CMOS inverter | clock on two potatoes (hook), phone that gets 22.5 times hotter in a game, spark that burns a hole into the thin glass and the antistatic bag, counting 10 billion switches (doubt) |
 | 46 CMOS NAND and NOR | chip under the microscope with six traps (hook and example), rain alarm for the washing, library of 750 ready cells, long straw (doubt) |
+| 47 Threshold logic | first exam of a baby with points (hook), locker of a boss and two workers, nerve cell with -55 millivolts, Security Council as 39 points, learning machine of 1958 with 400 light sensors, exam with 35 points (doubt) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
