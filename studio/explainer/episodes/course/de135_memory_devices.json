@@ -1,0 +1,768 @@
+{
+ "id": "de135",
+ "title": "Memory Devices",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "rack": "A memory is a rack with house numbers",
+  "legs": "Four kinds of legs",
+  "ex1": "Worked example 1: how much fits in?",
+  "time": "Reading takes time",
+  "ex2": "Worked example 2: a big memory from small chips",
+  "ex3": "Which chip answers? Three addresses",
+  "stick": "Real example 1: exactly here, on the memory stick of a PC",
+  "modes": "Three ways to reach a place",
+  "tape": "Worked example 3: how long does it take to load?",
+  "power": "Who forgets, and who doesn't?",
+  "phone": "Real example 2: exactly here, on the box of your phone",
+  "stm": "Real example 3: exactly here, inside an STM32",
+  "d1": "Common doubt: why don't we build everything from the fastest memory?",
+  "d2": "Common doubt: why does my 64 GB stick show only 59.6 GB?",
+  "d3": "Common doubt: two chips hang on the same data wires. Why don't they fight?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "memtower",
+   "hd": [
+    "real time",
+    "if 1 tick were 1 second"
+   ],
+   "its": [
+    {
+     "at": "0.1",
+     "nm": "register",
+     "l": "0.3 ns",
+     "r": "1 second"
+    },
+    {
+     "at": "0.2",
+     "nm": "cache",
+     "l": "1 ns",
+     "r": "3 seconds"
+    },
+    {
+     "at": "0.3",
+     "nm": "RAM",
+     "l": "100 ns",
+     "r": "5 minutes"
+    },
+    {
+     "at": "0.4",
+     "nm": "flash, SSD",
+     "l": "0.1 ms",
+     "r": "4 days"
+    },
+    {
+     "at": "0.5",
+     "nm": "hard disk",
+     "l": "10 ms",
+     "r": "1 year"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 135,
+   "text": "Memory Devices",
+   "size": 1.35
+  },
+  "rack": {
+   "type": "memgrid",
+   "acc": "dec",
+   "ini": [
+    "01001000",
+    "01101001",
+    "00000000",
+    "11110000",
+    "00001111",
+    "10101010",
+    "00000000",
+    "11111111"
+   ],
+   "ops": [
+    {
+     "at": "0.2",
+     "a": 5,
+     "op": "r"
+    },
+    {
+     "at": "0.3",
+     "a": 2,
+     "op": "w",
+     "d": "01000001"
+    },
+    {
+     "at": "0.4",
+     "a": 1,
+     "op": "r"
+    }
+   ]
+  },
+  "legs": {
+   "type": "stab",
+   "acc": "hex",
+   "dy": 1.0,
+   "hd": [
+    "legs",
+    "their job",
+    "like a library"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    3.0,
+    5.0,
+    5.0
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "address",
+     "which row?",
+     "the shelf number"
+    ],
+    [
+     "data",
+     "the byte, in or out",
+     "the book"
+    ],
+    [
+     "R/W",
+     "read or write?",
+     "borrow or give back"
+    ],
+    [
+     "CS",
+     "0 = this chip is meant",
+     "this library, please"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "ex1": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "address legs",
+    "rows = 2ⁿ",
+    "data legs",
+    "bits",
+    "bytes"
+   ],
+   "cds": [
+    "dec",
+    "oct",
+    "white",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    2.8,
+    2.9,
+    2.1,
+    2.9,
+    2.3
+   ],
+   "ink": 4,
+   "body": [
+    [
+     "3",
+     "8",
+     "8",
+     "64",
+     "8"
+    ],
+    [
+     "10",
+     "1,024",
+     "8",
+     "8,192",
+     "1 KB"
+    ],
+    [
+     "12",
+     "4,096",
+     "4",
+     "16,384",
+     "2 KB"
+    ],
+    [
+     "15",
+     "32,768",
+     "8",
+     "262,144",
+     "32 KB"
+    ],
+    [
+     "20",
+     "1,048,576",
+     "16",
+     "16,777,216",
+     "2 MB"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "time": {
+   "type": "readtime",
+   "acc": "red",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "ex2": {
+   "type": "chipbank",
+   "acc": "bin",
+   "nr": 4,
+   "nc": 2,
+   "lab": "1K × 4",
+   "cols": [
+    "D7–D4",
+    "D3–D0"
+   ],
+   "rws": [
+    "0 – 1023",
+    "1024 – 2047",
+    "2048 – 3071",
+    "3072 – 4095"
+   ],
+   "steps": [
+    "+0.0",
+    "0.2",
+    "0.3",
+    "0.4"
+   ],
+   "rows": [
+    {
+     "at": "+0.1",
+     "t": "wanted: 4K × 8",
+     "x": -4.6,
+     "y": -1.3,
+     "h": 0.5,
+     "c": "dec"
+    },
+    {
+     "at": "0.3",
+     "t": "8 chips",
+     "x": -6.0,
+     "y": 4.6,
+     "h": 0.5,
+     "c": "bin"
+    }
+   ]
+  },
+  "ex3": {
+   "type": "chipbank",
+   "acc": "dec",
+   "nr": 4,
+   "nc": 2,
+   "lab": "1K × 4",
+   "cols": [
+    "D7–D4",
+    "D3–D0"
+   ],
+   "rws": [
+    "0 – 1023",
+    "1024 – 2047",
+    "2048 – 3071",
+    "3072 – 4095"
+   ],
+   "steps": [
+    "+0.0",
+    "+0.0",
+    "+0.0",
+    "+0.0"
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "row": 0,
+     "txt": "500 = 00 01 1111 0100 → row 500"
+    },
+    {
+     "at": "0.2",
+     "row": 2,
+     "txt": "2900 = 10 11 0101 0100 → row 852"
+    },
+    {
+     "at": "0.3",
+     "row": 3,
+     "txt": "3999 = 11 11 1001 1111 → row 927"
+    }
+   ]
+  },
+  "stick": {
+   "type": "dimmstick",
+   "acc": "bin",
+   "steps": [
+    "0.1",
+    "0.2"
+   ],
+   "rows": [
+    {
+     "at": "0.2",
+     "t": "8 chips × 8 bits = 64 bits at once",
+     "x": 0,
+     "y": -1.1,
+     "h": 0.46,
+     "c": "bin"
+    }
+   ]
+  },
+  "modes": {
+   "type": "accmode",
+   "acc": "oct",
+   "its": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "tape": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "memory",
+    "how much",
+    "speed",
+    "time"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    3.6,
+    3.0,
+    3.6,
+    3.0
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "cassette, 1982",
+     "48 KB",
+     "1,500 bit/s",
+     "4.4 minutes"
+    ],
+    [
+     "USB 2 stick",
+     "1 GB",
+     "30 MB/s",
+     "33 seconds"
+    ],
+    [
+     "SSD",
+     "1 GB",
+     "3 GB/s",
+     "0.33 seconds"
+    ],
+    [
+     "DDR4 stick",
+     "1 GB",
+     "25.6 GB/s",
+     "0.04 seconds"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "power": {
+   "type": "powercut",
+   "acc": "red",
+   "cut": "0.1",
+   "back": "0.2",
+   "msg": "SEE YOU"
+  },
+  "phone": {
+   "type": "stab",
+   "acc": "oct",
+   "dy": 1.0,
+   "hd": [
+    "on the box",
+    "which memory",
+    "holds",
+    "without power"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin",
+    "red"
+   ],
+   "ws": [
+    2.8,
+    3.4,
+    4.8,
+    3.0
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "8 GB",
+     "RAM",
+     "apps that are open",
+     "forgets"
+    ],
+    [
+     "128 GB",
+     "flash",
+     "photos, apps, system",
+     "keeps"
+    ],
+    [
+     "not on it",
+     "cache, SRAM",
+     "the newest bytes",
+     "forgets"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "stm": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.05,
+   "hd": [
+    "address",
+    "memory",
+    "size",
+    "what lives there"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    4.0,
+    2.4,
+    2.2,
+    5.0
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "0x0800 0000",
+     "flash",
+     "64 KB",
+     "your program"
+    ],
+    [
+     "0x2000 0000",
+     "SRAM",
+     "20 KB",
+     "int x = 5;"
+    ],
+    [
+     "0x4001 0C0C",
+     "a register",
+     "4 bytes",
+     "8 pins with lamps"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "memory",
+    "per bit",
+    "transistors for 8 GB"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "red"
+   ],
+   "ws": [
+    3.2,
+    5.4,
+    5.0
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "SRAM",
+     "6 transistors",
+     "412 billion"
+    ],
+    [
+     "DRAM",
+     "1 + a capacitor",
+     "69 billion"
+    ],
+    [
+     "flash",
+     "1 transistor for 3 bits",
+     "23 billion"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "on the packet",
+    "bytes",
+    "÷ 1,073,741,824"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    3.4,
+    5.0,
+    4.4
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "64 GB",
+     "64,000,000,000",
+     "59.6"
+    ],
+    [
+     "128 GB",
+     "128,000,000,000",
+     "119.2"
+    ],
+    [
+     "1 TB",
+     "1,000,000,000,000",
+     "931.3"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d3": {
+   "acc": "hex",
+   "type": "chipbank",
+   "nr": 2,
+   "nc": 1,
+   "lab": "8K × 8",
+   "up": "A13",
+   "cols": [
+    "D7–D0"
+   ],
+   "rws": [
+    "CS",
+    "CS"
+   ],
+   "steps": [
+    "+0.0",
+    "+0.0",
+    "+0.0",
+    "+0.0"
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "row": 0,
+     "txt": "A13 = 0: the upper chip talks"
+    },
+    {
+     "at": "0.2",
+     "row": 1,
+     "txt": "A13 = 1: the lower chip talks"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "14 address, 8 data legs",
+     "oct"
+    ],
+    [
+     "8K × 8 from 2K × 4",
+     "dec"
+    ],
+    [
+     "address 3000: which pair?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "A",
+    "b": "CS",
+    "S": "D",
+    "C": "",
+    "t": "RAM"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "rack",
+  "legs",
+  "ex1",
+  "phone",
+  "stm",
+  "tape",
+  "modes",
+  "ex2",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A processor makes about three billion ticks in one second. We can't feel that. So let's slow it down: one tick is now one whole second. |A number in a register: it's there after one second. |In the cache: three seconds. |In the R A M: five minutes. The processor could make a tea! |In the flash memory of your phone: four days. |And on an old hard disk, the processor waits for one whole year! That's why no computer has only one memory. It has a whole family. Today you get to know it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and thirty five, |memory devices. We begin with what's inside a memory chip, then we build a big memory from small chips, and at the end you'll understand every number on a phone box.",
+   "cap": ""
+  },
+  {
+   "scene": "rack",
+   "say": "Look at this rack. It has eight rows, and in every row there's space for eight bits: one byte. |Every row has a number, like a house in a street. That's the address. Three address bits go into a decoder, and it switches on exactly one row. You know it from lesson eighty three. |We put one, zero, one on the address legs: row five. We read, and its byte comes down to the data legs. |Now address two, and we write: sixty five, the letter A. The byte goes up, into the row. |And address one: read again. The other rows sleep, and nothing happens to them. This is every memory in the world: an address goes in, and one row answers.",
+   "cap": "Address in → one row answers"
+  },
+  {
+   "scene": "legs",
+   "say": "Every memory chip has only four kinds of legs. Think of a library. |The address: which shelf? |The data: that's the book itself. It goes in or out through the same door. |Read or write: do I borrow a book, or give one back? |And chip select: which library do I mean? It's on, when it's zero. Only the chip with a zero answers, all others keep quiet. This little leg becomes very important in a few minutes.",
+   "cap": "Which? What? In or out? Who?"
+  },
+  {
+   "scene": "ex1",
+   "say": "How much fits into a chip? You only need to count the legs. |Our rack: three address legs, that's two to the power of three, so eight rows. Times eight bits makes sixty four bits, or eight bytes. |Ten address legs: one thousand and twenty four rows. With eight data legs that's one kilobyte. In some books you read eight thousand bytes here. But those are bits! |Twelve and four: four thousand and ninety six rows, each with only half a byte. Two kilobytes. |Fifteen and eight: that's a famous chip, number six two two five six. Thirty two kilobytes. |Twenty and sixteen: one million rows with two bytes each. Two megabytes. One more address leg always doubles the memory!",
+   "cap": "2ⁿ rows × data legs, ÷ 8 = bytes"
+  },
+  {
+   "scene": "time",
+   "say": "How fast does the row answer? Let's look at one reading step in slow motion. |First, the processor puts the address on its legs. |Then it wakes up the right chip: C S goes to zero. |Output enable goes to zero, too: open the door. |For some time, there's only nonsense on the data legs. Then the byte is there. From the address to the right byte, that's the access time. On this small chip, seventy nanoseconds. |And from one address to the next one, that's the read cycle. If the processor looks too early, it gets nonsense. So it has to wait, or it needs a faster memory.",
+   "cap": "Address → wait → data"
+  },
+  {
+   "scene": "ex2",
+   "say": "Now the most popular exam question. You need a memory with four kilobytes, so four thousand and ninety six rows with eight bits. |But your box has only small chips: one thousand and twenty four rows, with four bits. How many do you need? |First the width. Four bits are too narrow, so put two chips side by side. One gives the upper half of the byte, the other one the lower half. |Now the depth: we need four times as many rows. So four of these pairs below each other. Two times four: eight chips! |But only one pair may answer. So ten address legs go to all chips, and the two highest bits go into a decoder. It pulls the C S leg of exactly one pair.",
+   "cap": "Width: side by side. Depth: one below the other"
+  },
+  {
+   "scene": "ex3",
+   "say": "Let's try it with three addresses. We write them in binary, with twelve bits, and cut off the first two. |Five hundred: the first two bits are zero, zero. So pair zero answers, and inside it's row five hundred. |Two thousand nine hundred begins with one, zero. Pair two. The rest is eight hundred and fifty two. And check it: two thousand and forty eight, plus eight hundred and fifty two, makes two thousand nine hundred. |Three thousand nine hundred and ninety nine: one, one. Pair three, and inside row nine hundred and twenty seven. The upper bits choose the chip, the lower bits choose the row.",
+   "cap": "Upper bits: chip. Lower bits: row"
+  },
+  {
+   "scene": "stick",
+   "say": "Take the memory stick out of a computer, and count the black chips. Very often, there are eight. Why eight? |Now you know it! The processor wants sixty four bits at the same time, but one chip has only eight data legs. So eight chips stand side by side. That's exactly our width trick. |Here lies the word Hello, with a space, an exclamation mark, and a new line. Eight letters, and every letter lives in another chip! All eight get the same address, and answer together. Three thousand two hundred million times in a second, eight bytes. That's more than twenty five gigabytes per second.",
+   "cap": "Side by side = 64 bits wide"
+  },
+  {
+   "scene": "modes",
+   "say": "Not every memory is a rack. How do you get to place number nine? There are three ways. |Sequential: a tape. You have to pass everything before it. Place one, two, three, until nine comes. |Random access: our rack. You say nine, and you're there. Every place takes the same time. Random doesn't mean by chance, it means: any place you like. |And direct access: a disk. First the arm jumps to the right ring, and then it waits, until the place comes around. A little of both.",
+   "cap": "Tape, rack, disk"
+  },
+  {
+   "scene": "tape",
+   "say": "How long does it take? Amount, divided by speed. |In nineteen eighty two, children loaded games from a music cassette. Forty eight kilobytes, that's three hundred and ninety three thousand bits, with fifteen hundred bits per second. Over four minutes of whistling, for one game! |One gigabyte from a simple U S B stick, with thirty megabytes per second: thirty three seconds. |From a good S S D: a third of a second. |And from the memory stick of before: four hundredths of a second. By the way, tapes aren't dead at all. Big data centers still use them, because they're cheap, and need no power on the shelf.",
+   "cap": "Time = amount ÷ speed"
+  },
+  {
+   "scene": "power",
+   "say": "And now the most important difference. On the left, the R A M. You're writing a message, but you haven't sent it yet. On the right, the flash memory, with a photo. |The battery is empty! In the R A M, the letters are gone. The photo stays. |Power comes back, but the message doesn't. A memory, that forgets without power, is called volatile. A memory, that keeps everything, is non volatile. R A M is volatile: quick, but forgetful. Flash, hard disks and tapes are non volatile: slower, but faithful. How they do that, you'll see in the next lesson.",
+   "cap": "Volatile forgets, non-volatile keeps"
+  },
+  {
+   "scene": "phone",
+   "say": "On the box of a phone stand two numbers: eight plus one hundred and twenty eight. |Eight gigabytes of R A M. That's the desk, where all open apps lie. If it's full, the phone closes an old app, and it starts again when you come back. Now you know why! |One hundred and twenty eight gigabytes of flash. That's the cupboard. Here are your photos, and all apps that sleep. |And a third one isn't on the box at all: a few megabytes of cache, directly in the processor. When you tap on an app, it travels from the cupboard to the desk. That's the short moment, in which you see only the logo.",
+   "cap": "RAM = desk, flash = cupboard"
+  },
+  {
+   "scene": "stm",
+   "say": "The small chip on a blue pill board has both memories inside, and one long street of addresses. |At zero x zero eight, and six zeros, begins the flash. Sixty four kilobytes. Your program lives here, and it's still there tomorrow. |At zero x two, and seven zeros, begins the S R A M. Twenty kilobytes. If you write int x equals five, your five gets a house number here. |And even the lamps have an address! Here sits a register, whose bits go directly to the pins. The processor doesn't know any lamps. It only writes a number to an address, and light comes out.",
+   "cap": "Everything has an address"
+  },
+  {
+   "scene": "d1",
+   "say": "Good question! Then we would have only one memory, and no waiting. Let's calculate it for eight gigabytes. That's sixty nine billion bits. |Cache is made from S R A M, with six transistors for every bit. That makes four hundred and twelve billion transistors. The whole processor of a phone has about twenty billion! |R A M needs only one transistor and a tiny capacitor. |And flash stores even three bits in one transistor. So: a little of the fast one, and much of the cheap one. That's the whole art.",
+   "cap": "Fast needs space, and space costs"
+  },
+  {
+   "scene": "d2",
+   "say": "Nobody has stolen anything! Two people only count differently. |The factory says: giga is one billion. Sixty four billion bytes. But Windows counts in powers of two. Its giga is one thousand and twenty four, times one thousand and twenty four, times one thousand and twenty four. That's seven percent more. So it divides, and shows fifty nine point six. |One hundred and twenty eight becomes one hundred and nineteen. |And a terabyte becomes nine hundred and thirty one. The bytes are all there. In reality, some more are used up by the file system.",
+   "cap": "1000 or 1024? Both are called giga"
+  },
+  {
+   "scene": "d3",
+   "say": "Because only one of them may talk. |If the address bit thirteen is zero, the upper chip gets its zero at C S. It puts its byte on the wires. |If it's one, the lower chip talks. And the other one? It doesn't send a zero, and it doesn't send a one. It lets go of the wires, as if it was unplugged. That's the third state, high impedance. If both talked at the same time, one would pull up, and one would pull down, and that would be a short circuit.",
+   "cap": "CS = 1: let go of the wires"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. A chip has fourteen address legs, and eight data legs. How many kilobytes is that? |Number two. You need eight K times eight, but you've got only chips with two K times four. How many, and how do you arrange them? |Number three. In our bank with the four pairs, the processor asks for address three thousand. Which pair answers, and which row inside? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "An address goes in, and one row answers. That's every memory. Fast ones are small, big ones are slow, and some forget. But how can a tiny piece of silicon remember a one? In the next lesson, we look into the cells: a bucket with a hole, a fuse that burns, and a memory that women wove by hand, for the flight to the Moon. This is Get Your Roots. See you there.",
+   "cap": "Next: RAM and ROM"
+  }
+ ]
+}

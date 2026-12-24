@@ -1,0 +1,668 @@
+{
+ "id": "de138",
+ "title": "Programmable Logic Devices",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "The idea: every circuit has the same shape",
+  "fam": "Three brothers",
+  "prom": "Worked example 1: a PROM as logic",
+  "count": "Worked example 2: how many crossings?",
+  "fuse": "How does a chip keep its crosses?",
+  "sizes": "From small to huge",
+  "cpld": "Real example 1: exactly here, the first chip that's awake",
+  "hdl": "Real example 2: how do you tell the chip?",
+  "table": "Which chip for which job?",
+  "d1": "Common doubt: is a PLD the same as a microcontroller? Both are programmed!",
+  "d2": "Common doubt: what does the chip do with the crosses that I don't use?",
+  "d3": "Common doubt: can somebody copy my circuit out of the chip?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "boardswap",
+   "steps": [
+    "0.1",
+    "0.2"
+   ],
+   "nm": "PLD"
+  },
+  "title": {
+   "type": "title",
+   "n": 138,
+   "text": "Programmable Logic Devices",
+   "size": 0.8
+  },
+  "idea": {
+   "type": "pldgrid",
+   "acc": "bin",
+   "vars": "ABC",
+   "hd": [
+    "AND plane",
+    "OR plane"
+   ],
+   "terms": [
+    {
+     "at": "0.2",
+     "t": "11-"
+    },
+    {
+     "at": "0.2",
+     "t": "-01"
+    },
+    {
+     "at": "0.2",
+     "t": "0-0"
+    }
+   ],
+   "fn": [
+    {
+     "at": "0.3",
+     "nm": "F",
+     "use": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "st": [
+    {
+     "at": "0.4",
+     "b": "110"
+    }
+   ]
+  },
+  "fam": {
+   "type": "andorfam",
+   "acc": "dec",
+   "its": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "prom": {
+   "type": "pldgrid",
+   "acc": "dec",
+   "vars": "ABC",
+   "fixA": 1,
+   "showt": 1,
+   "hd": [
+    "fixed: all 8 rows",
+    "you choose"
+   ],
+   "terms": [
+    {
+     "at": "+0.2",
+     "t": "000"
+    },
+    {
+     "at": "+0.2",
+     "t": "001"
+    },
+    {
+     "at": "+0.2",
+     "t": "010"
+    },
+    {
+     "at": "+0.2",
+     "t": "011"
+    },
+    {
+     "at": "+0.2",
+     "t": "100"
+    },
+    {
+     "at": "+0.2",
+     "t": "101"
+    },
+    {
+     "at": "+0.2",
+     "t": "110"
+    },
+    {
+     "at": "+0.2",
+     "t": "111"
+    }
+   ],
+   "fn": [
+    {
+     "at": "0.2",
+     "nm": "X",
+     "use": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "at": "0.3",
+     "nm": "Y",
+     "use": [
+      3,
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   "st": [
+    {
+     "at": "0.4",
+     "b": "101"
+    },
+    {
+     "at": "0.5",
+     "b": "011"
+    },
+    {
+     "at": "0.6",
+     "b": "010"
+    }
+   ]
+  },
+  "count": {
+   "type": "stab",
+   "acc": "red",
+   "dy": 1.0,
+   "hd": [
+    "inputs",
+    "outputs",
+    "PROM: 2ⁿ × m",
+    "PAL: 2n × rows"
+   ],
+   "cds": [
+    "white",
+    "white",
+    "red",
+    "bin"
+   ],
+   "ws": [
+    2.0,
+    2.2,
+    4.4,
+    4.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "3",
+     "2",
+     "8 × 2 = 16",
+     "6 × 7 = 42"
+    ],
+    [
+     "8",
+     "8",
+     "256 × 8 = 2,048",
+     "16 × 64 = 1,024"
+    ],
+    [
+     "16",
+     "8",
+     "524,288",
+     "32 × 64 = 2,048"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "fuse": {
+   "type": "stab",
+   "acc": "hex",
+   "dy": 1.0,
+   "hd": [
+    "technique",
+    "change it?",
+    "without power",
+    "found in"
+   ],
+   "cds": [
+    "dec",
+    "bin",
+    "oct",
+    "white"
+   ],
+   "ws": [
+    3.4,
+    3.6,
+    3.0,
+    3.6
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "fuse",
+     "once",
+     "stays",
+     "first PALs"
+    ],
+    [
+     "EEPROM, flash",
+     "1,000 times",
+     "stays",
+     "GAL, CPLD"
+    ],
+    [
+     "SRAM bit",
+     "always",
+     "is lost",
+     "most FPGAs"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "sizes": {
+   "type": "memtower",
+   "acc": "oct",
+   "hd": [
+    "about",
+    "what fits in"
+   ],
+   "its": [
+    {
+     "at": "0.1",
+     "nm": "PROM, PLA, PAL",
+     "l": "a few chips",
+     "r": "address decoder"
+    },
+    {
+     "at": "0.2",
+     "nm": "CPLD",
+     "l": "1,000s of gates",
+     "r": "buttons, bus, start"
+    },
+    {
+     "at": "0.3",
+     "nm": "FPGA",
+     "l": "millions of gates",
+     "r": "a whole computer"
+    }
+   ]
+  },
+  "cpld": {
+   "type": "stab",
+   "acc": "bin",
+   "hd": [
+    "time",
+    "what the small chip does"
+   ],
+   "cds": [
+    "dec",
+    "white"
+   ],
+   "ws": [
+    3.0,
+    8.4
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "0 ms",
+     "you press the button"
+    ],
+    [
+     "2 ms",
+     "5 V on. Is it stable? yes"
+    ],
+    [
+     "10 ms",
+     "3.3 V on. Is it stable? yes"
+    ],
+    [
+     "20 ms",
+     "voltage for the processor on"
+    ],
+    [
+     "100 ms",
+     "let go of RESET: now start!"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "hdl": {
+   "type": "codescreen",
+   "acc": "oct",
+   "lns": [
+    {
+     "t": "module lamp(input a, b, c, output f);",
+     "c": "oct"
+    },
+    {
+     "t": " ",
+     "c": "soft"
+    },
+    {
+     "t": "  assign f = (a & b) | (~b & c) | (~a & ~c);",
+     "c": "white"
+    },
+    {
+     "t": " ",
+     "c": "soft"
+    },
+    {
+     "t": "endmodule",
+     "c": "oct"
+    }
+   ],
+   "hi": [
+    {
+     "at": "+1.0",
+     "k": 0
+    },
+    {
+     "at": "0.1",
+     "k": 2
+    },
+    {
+     "at": "0.2",
+     "k": 4
+    }
+   ]
+  },
+  "table": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "job",
+    "good choice",
+    "because"
+   ],
+   "cds": [
+    "white",
+    "bin",
+    "dec"
+   ],
+   "ws": [
+    5.0,
+    3.4,
+    5.0
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "100 gates, fast",
+     "PAL, GAL",
+     "ready in 10 ns"
+    ],
+    [
+     "awake at once",
+     "CPLD",
+     "keeps its crosses"
+    ],
+    [
+     "new ideas every day",
+     "FPGA",
+     "load it again"
+    ],
+    [
+     "10 million phones",
+     "own chip (ASIC)",
+     "cheap per piece"
+    ],
+    [
+     "slow, much to decide",
+     "microcontroller",
+     "write a program"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "",
+    "microcontroller",
+    "PLD"
+   ],
+   "cds": [
+    "dec",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    3.6,
+    4.8,
+    4.8
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "you change",
+     "a list of commands",
+     "the wires"
+    ],
+    [
+     "it works",
+     "one after the other",
+     "all at the same time"
+    ],
+    [
+     "one function",
+     "about 10 ticks",
+     "about 10 ns"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d2": {
+   "acc": "hex",
+   "type": "pldgrid",
+   "vars": "ABC",
+   "hd": [
+    "AND plane",
+    "OR plane"
+   ],
+   "terms": [
+    {
+     "at": "+0.0",
+     "t": "11-"
+    },
+    {
+     "at": "+0.0",
+     "t": "-01"
+    },
+    {
+     "at": "+0.2",
+     "t": "---"
+    },
+    {
+     "at": "+0.2",
+     "t": "---"
+    }
+   ],
+   "fn": [
+    {
+     "at": "+0.1",
+     "nm": "F",
+     "use": [
+      0,
+      1
+     ]
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "b": "110"
+    },
+    {
+     "at": "0.2",
+     "b": "010"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "red",
+   "type": "uvlamp",
+   "steps": [
+    "0.2",
+    "0.3"
+   ],
+   "raw": [
+    "10110010",
+    "01101100",
+    "11010001",
+    "00111010"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "oct",
+   "cards": [
+    [
+     "AND fixed, OR free: who?",
+     "oct"
+    ],
+    [
+     "PROM: 10 in, 4 out",
+     "dec"
+    ],
+    [
+     "X = m(0,2,7): crosses?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "A",
+    "b": "B",
+    "S": "X",
+    "C": "Y",
+    "t": "PLD"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "idea",
+  "prom",
+  "count",
+  "fuse",
+  "cpld",
+  "table",
+  "fam",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Look at this board. Twenty four chips, hundreds of legs, and all of them soldered. Then you find a mistake: one single gate is wrong. What now? A new board, new holes, and some weeks of waiting. |In the seventies, engineers were tired of that. And they had a crazy idea: a chip, that can do nothing. Absolutely nothing! You buy it empty. |And then you tell it, what it should be. One chip instead of twenty four. And if there's a mistake, you don't change the board. You change the chip's mind. How does that work?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and thirty eight, |programmable logic devices, P L D. We begin with the big picture. Then every family member gets its own lesson.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "You know it since lesson fifty six: every truth table can be written as a sum of products. First some ANDs, then one OR. Always the same shape! |So let's build this shape once, as a grid. On the left, all inputs come in, also their opposites. |Each row is an AND. Where I make a cross, this input belongs to it. A and B. Not B and C. Not A, and not C. |On the right, the column is an OR. It collects the rows. So F is ready. |Try it: A and B are one, C is zero. The first row says yes, F is one. The chip has all wires already. You only choose, where a cross is.",
+   "cap": "All wires are there, you choose the crosses"
+  },
+  {
+   "scene": "fam",
+   "say": "There are two planes: the ANDs, and the ORs. Which one may you choose yourself? That gives three brothers. |The P ROM: the ANDs are fixed, there's one for every row of the truth table. You choose only the ORs. |The P L A: you may choose both. The most freedom, but it costs time and money. |And the P A L: you choose the ANDs, but the ORs are fixed. Less freedom, but quick and cheap. If you remember only one picture from this lesson, then this one. It's the favorite question in the exam.",
+   "cap": "Which plane is free?"
+  },
+  {
+   "scene": "prom",
+   "say": "Let's take the P ROM. Three inputs, so eight rows are fixed. |That's nothing else than a decoder: for every input, exactly one row is on. We want two functions. |X is one for five, six and seven. So make three crosses in the column X. |Y is one for three, five, six and seven. Four crosses. Finished! No K map, no thinking. |Test it: one, zero, one is five. Row five is on, X is one, and Y is one. |Zero, one, one is three: only Y. |Zero, one, zero is two: no cross, both are zero. The truth table goes directly into the chip.",
+   "cap": "PROM = truth table, written as crosses"
+  },
+  {
+   "scene": "count",
+   "say": "If the P ROM is so simple, why do we need the others? Count the crossings! |Three inputs and two outputs: eight rows, times two. Sixteen. With separate rows, it would even be more. The P ROM wins. |Eight inputs, eight outputs: two thousand and forty eight, against about one thousand, with sixty four rows. |And sixteen inputs: more than half a million, against two thousand! Every new input doubles the P ROM. But most functions don't need all rows, only a few. So a chip with sixty four free rows is enough, and it's small and fast.",
+   "cap": "Each new input doubles a PROM"
+  },
+  {
+   "scene": "fuse",
+   "say": "And how does the chip remember the crosses? You know all three ways from the lesson about memories. |With a fuse: in the beginning, there's a cross everywhere, and you burn away what you don't need. Once, and never again. |With electrons in a cage, like in flash. You can erase it, and write it again, hundreds of times. Even without power, it stays. |Or with a small S RAM bit behind every switch. Then you can change it as often as you like, but after power off, the chip is empty. It has to load its circuit again at every start. So a programmable chip is really a memory, that switches wires.",
+   "cap": "A memory that switches wires"
+  },
+  {
+   "scene": "sizes",
+   "say": "The brothers have grown up. |The small ones, P ROM, P L A and P A L, replace a handful of gate chips. Together, they're called simple P L D. |Put several of these on one chip, with a big switchboard between them, and you get a C P L D, a complex one. Some thousand gates. |And the biggest is the F P G A: a sea of small cells, up to millions of gates. A whole computer fits inside. It gets its own lesson, very soon.",
+   "cap": "Simple → complex → sea of cells"
+  },
+  {
+   "scene": "cpld",
+   "say": "When you switch on a big server, the processor sleeps, and all voltages are off. So who begins? Somebody has to be awake first. |On most server boards, that's a small C P L D. It needs no program from outside, its crosses are always there. |It switches on five volts, and waits until they're stable. |Then three point three volts. |Then the voltage for the processor, always in the right order, because the wrong order can kill the chip. |And after about a tenth of a second, it lets go of the reset line. Only now the big processor wakes up. It thinks that it's the boss. But a little P L D has pressed its button.",
+   "cap": "The small PLD wakes the big processor"
+  },
+  {
+   "scene": "hdl",
+   "say": "Nobody makes thousands of crosses by hand. You write down what you want, in a language for hardware. That's called H D L, and the most famous ones are Verilog and V H D L. |This line is our function from the beginning: a and b, or not b and c, or not a and not c. It looks like a program. But it isn't one! Nothing runs here, line after line. |A tool reads it, simplifies it, and makes the list of crosses. Then a cable writes them into the chip. In lesson one hundred and forty five, you'll write your first one yourself.",
+   "cap": "Describe it, the tool makes the crosses"
+  },
+  {
+   "scene": "table",
+   "say": "So which one do you take? |A few gates, but very fast: a P A L, or its successor, the G A L. |If it has to work from the first moment on: a C P L D. |If you want to try out new ideas every day: an F P G A. |If you build ten million phones, you let a factory make your own chip. That costs millions in the beginning, but then only cents for every piece. |And if there's enough time, and a lot to decide, then take a simple microcontroller. It isn't always the biggest chip, that's the best.",
+   "cap": "Speed, start, change, number of pieces"
+  },
+  {
+   "scene": "d1",
+   "say": "No, and that's the most important doubt today. The word is the same, but the thing isn't. |In a microcontroller, you write a list of commands. The hardware stays as it is. In a P L D, you change the wires themselves. |The controller does one command after the other. In the P L D, all gates work at the same time. |Our small function needs about ten commands on a controller. In the P L D, the signal just runs through two gates. One is a cook with a recipe, the other one is a machine, that you've built yourself.",
+   "cap": "Commands or wires?"
+  },
+  {
+   "scene": "d2",
+   "say": "They're simply left over. Rows without a cross to the OR don't matter to anybody. |The first row works, F is one. |And with another input, F is zero, whatever the empty rows do. It's like a keyboard: you've got one hundred keys, but you need only some of them for a word. Unused inputs of the chip, though, should get a fixed zero or one from outside. Otherwise they catch noise, and cost power.",
+   "cap": "Unused rows don't matter"
+  },
+  {
+   "scene": "d3",
+   "say": "A good question, if you want to sell something! The crosses are a memory, so in principle, you could read them out. |That's why these chips have a special bit: the security bit. If it's set, the chip answers nobody any more. |And if you want to use it again, you have to erase everything. |Then all crosses are gone, your secret too. It isn't perfect. With a microscope and a lot of money, some people have broken it. But for a normal competitor, your circuit is closed.",
+   "cap": "Security bit: read no more"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. The AND plane is fixed, and you choose the OR plane. Which of the three brothers is that? |Number two. A P ROM has ten inputs and four outputs. How many crossings does it have? |Number three. X is one for zero, two and seven. In which rows do you make a cross in the P ROM? And how many rows would a P L A need, if you simplify first? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "A chip that can do nothing, and becomes everything. Two planes, and you choose the crosses. In the next lesson, we take the brother with the most freedom: the P L A. We'll build a full adder in it, and we'll look at a famous home computer, whose screen stayed black, because of exactly this one chip. This is Get Your Roots. See you there.",
+   "cap": "Next: programmable logic array"
+  }
+ ]
+}

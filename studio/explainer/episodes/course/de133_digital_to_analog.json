@@ -1,0 +1,698 @@
+{
+ "id": "de133",
+ "title": "Digital to Analog Converter (DAC)",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "taps": "The idea: four water taps",
+  "weight": "Way 1: resistors are the taps",
+  "ex1": "Worked example 1: 1011, 0110, 1001",
+  "prob": "The problem with this way",
+  "ladder": "Way 2: a ladder that halves",
+  "why": "Why exactly one half?",
+  "ex2": "Worked example 2: the ladder with three numbers",
+  "formula": "The only formula you need",
+  "wave": "From numbers to a smooth wave",
+  "covox": "Real example 1: exactly here, in the printer plug",
+  "vga": "Real example 2: exactly here, in the blue plug of a projector",
+  "stm": "Real example 3: exactly here, at pin PA4 of an STM32",
+  "words": "What makes a good DAC?",
+  "d1": "Common doubt: why isn't 1111 1111 exactly 5 volts?",
+  "d2": "Common doubt: Arduino has no DAC. So what does analogWrite do?",
+  "d3": "Common doubt: must the resistors be exactly 10 kΩ?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "printplug",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 133,
+   "text": "Digital to Analog Converter",
+   "size": 0.86
+  },
+  "taps": {
+   "type": "tapfill",
+   "acc": "oct",
+   "st": [
+    {
+     "at": "0.1",
+     "b": "1000"
+    },
+    {
+     "at": "0.2",
+     "b": "0100"
+    },
+    {
+     "at": "0.3",
+     "b": "0001"
+    },
+    {
+     "at": "0.4",
+     "b": "1011"
+    }
+   ]
+  },
+  "weight": {
+   "type": "wresist",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "0.2",
+     "b": "1000"
+    },
+    {
+     "at": "0.3",
+     "b": "0100"
+    },
+    {
+     "at": "0.4",
+     "b": "1111"
+    }
+   ]
+  },
+  "ex1": {
+   "type": "wresist",
+   "acc": "bin",
+   "rf": "0.5k",
+   "rfk": 0.5,
+   "st": [
+    {
+     "at": "0.1",
+     "b": "1011"
+    },
+    {
+     "at": "0.2",
+     "b": "0110"
+    },
+    {
+     "at": "0.3",
+     "b": "1001"
+    }
+   ]
+  },
+  "prob": {
+   "type": "stab",
+   "acc": "red",
+   "dy": 1.0,
+   "hd": [
+    "bits",
+    "smallest",
+    "biggest resistor",
+    "the first must be right to"
+   ],
+   "cds": [
+    "white",
+    "oct",
+    "red",
+    "dec"
+   ],
+   "ws": [
+    1.8,
+    2.4,
+    4.0,
+    5.2
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "4",
+     "1 kΩ",
+     "8 kΩ",
+     "about 6 %"
+    ],
+    [
+     "8",
+     "1 kΩ",
+     "128 kΩ",
+     "about 0.4 %"
+    ],
+    [
+     "12",
+     "1 kΩ",
+     "2,048 kΩ",
+     "about 0.02 %"
+    ],
+    [
+     "16",
+     "1 kΩ",
+     "32,768 kΩ",
+     "about 0.002 %"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "ladder": {
+   "type": "rladder",
+   "acc": "bin",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "why": {
+   "type": "rladder",
+   "acc": "hex",
+   "steps": [
+    "+0.0",
+    "+0.0",
+    "+0.0",
+    "+0.0"
+   ],
+   "hi": "0.1",
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "2R beside 2R = R",
+     "x": -3.4,
+     "y": 0.6,
+     "h": 0.5,
+     "c": "hex"
+    },
+    {
+     "at": "0.2",
+     "t": "R + R = 2R",
+     "x": 1.4,
+     "y": 0.6,
+     "h": 0.5,
+     "c": "dec"
+    },
+    {
+     "at": "0.3",
+     "t": "so every knot sees: 2R down, 2R to the right",
+     "x": 0,
+     "y": -0.6,
+     "h": 0.5,
+     "c": "bin"
+    }
+   ]
+  },
+  "ex2": {
+   "type": "rladder",
+   "acc": "dec",
+   "steps": [
+    "+0.0",
+    "+0.0",
+    "+0.0",
+    "+0.0"
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "b": "1010"
+    },
+    {
+     "at": "0.2",
+     "b": "0111"
+    },
+    {
+     "at": "0.3",
+     "b": "1101"
+    }
+   ]
+  },
+  "formula": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "8 bits, 5 V",
+    "N",
+    "N × 5 ÷ 256",
+    "output"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    3.4,
+    1.8,
+    4.4,
+    2.4
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "0000 0000",
+     "0",
+     "0 × 19.5 mV",
+     "0 V"
+    ],
+    [
+     "0110 0100",
+     "100",
+     "100 × 19.5 mV",
+     "1.95 V"
+    ],
+    [
+     "1000 0000",
+     "128",
+     "128 × 19.5 mV",
+     "2.50 V"
+    ],
+    [
+     "1010 1000",
+     "168",
+     "168 × 19.5 mV",
+     "3.28 V"
+    ],
+    [
+     "1111 1111",
+     "255",
+     "255 × 19.5 mV",
+     "4.98 V"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "wave": {
+   "type": "stairwave",
+   "acc": "oct",
+   "vals": [
+    8,
+    11,
+    14,
+    15,
+    14,
+    11,
+    8,
+    4,
+    1,
+    0,
+    1,
+    4,
+    8,
+    12
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "covox": {
+   "type": "printplug",
+   "steps": [
+    "+0.3",
+    "0.1"
+   ],
+   "rows": [
+    {
+     "at": "0.2",
+     "t": "8 wires, 16 resistors, 1 ladder",
+     "x": 0.6,
+     "y": -1.2,
+     "h": 0.48,
+     "c": "bin"
+    }
+   ]
+  },
+  "vga": {
+   "type": "vgaplug",
+   "acc": "oct",
+   "st": [
+    {
+     "at": "0.1",
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "nm": "white"
+    },
+    {
+     "at": "0.2",
+     "rgb": [
+      255,
+      165,
+      0
+     ],
+     "nm": "orange"
+    },
+    {
+     "at": "0.3",
+     "rgb": [
+      75,
+      0,
+      130
+     ],
+     "nm": "indigo"
+    }
+   ]
+  },
+  "stm": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.0,
+   "hd": [
+    "number in DAC_DHR12R1",
+    "calculation",
+    "voltage at PA4"
+   ],
+   "cds": [
+    "dec",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    4.6,
+    4.6,
+    3.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "0",
+     "0 × 0.806 mV",
+     "0 V"
+    ],
+    [
+     "1024",
+     "1024 × 0.806 mV",
+     "0.825 V"
+    ],
+    [
+     "2048",
+     "2048 × 0.806 mV",
+     "1.65 V"
+    ],
+    [
+     "4095",
+     "4095 × 0.806 mV",
+     "3.299 V"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "words": {
+   "type": "stab",
+   "acc": "hex",
+   "dy": 1.0,
+   "hd": [
+    "word",
+    "question",
+    "example"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    3.2,
+    5.6,
+    4.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "resolution",
+     "how fine is one stair?",
+     "16 bits: 65,536 stairs"
+    ],
+    [
+     "accuracy",
+     "is it the right voltage?",
+     "± ½ stair"
+    ],
+    [
+     "monotonic",
+     "never down when N goes up?",
+     "127 → 128 is critical"
+    ],
+    [
+     "settling time",
+     "how long until it's calm?",
+     "about 1 µs"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "tapfill",
+   "st": [
+    {
+     "at": "+0.3",
+     "b": "1111"
+    },
+    {
+     "at": "0.1",
+     "b": "0000"
+    },
+    {
+     "at": "0.2",
+     "b": "1111"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "pwmavg",
+   "st": [
+    {
+     "at": "+0.3",
+     "d": 0.25
+    },
+    {
+     "at": "0.2",
+     "d": 0.5
+    },
+    {
+     "at": "0.3",
+     "d": 0.9
+    }
+   ]
+  },
+  "d3": {
+   "acc": "bin",
+   "type": "stab",
+   "dy": 1.05,
+   "hd": [
+    "R",
+    "2R",
+    "how it splits",
+    "result"
+   ],
+   "cds": [
+    "white",
+    "white",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    2.4,
+    2.4,
+    4.0,
+    4.0
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "10 k",
+     "20 k",
+     "½ and ½",
+     "8, 4, 2, 1"
+    ],
+    [
+     "11 k",
+     "22 k",
+     "½ and ½",
+     "8, 4, 2, 1 parts"
+    ],
+    [
+     "10 k",
+     "22 k",
+     "not equal!",
+     "wrong stairs"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "1101: how many mA?",
+     "oct"
+    ],
+    [
+     "8 bits, 5 V, N = 51",
+     "dec"
+    ],
+    [
+     "10 bits, first 1 kΩ",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "N",
+    "b": "CLK",
+    "S": "V",
+    "C": "",
+    "t": "DAC"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "prob",
+  "formula",
+  "stm",
+  "words",
+  "ladder",
+  "taps",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Nineteen eighty seven. The normal office computer can write letters, and print them. But it can't speak. Only a small beep. |Then somebody takes a plug for the printer, and puts nothing inside, but a handful of resistors. A few cents. |And suddenly, the computer talks, and plays music! No chip, no program inside the plug. Only resistors. How can a few resistors make a voice out of ones and zeros? At the end of this lesson, you can build it yourself.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and thirty three, |the digital to analog converter. D A C, in short. The way back, from the number to the voltage.",
+   "cap": ""
+  },
+  {
+   "scene": "taps",
+   "say": "Forget electronics for a moment. Here are four water taps. The first one is so wide, that it lets eight liters through. The next one half of that: four. Then two, and one. |The bits open the taps. One, zero, zero, zero: eight. |Zero, one, zero, zero: four. |Zero, zero, zero, one: only one. |And one, zero, one, one? Three taps together: eight, plus two, plus one. Eleven! The water adds itself, and nobody has to calculate. That's a D A C. Every bit opens a tap, and every tap is half as wide as the one before.",
+   "cap": "Each bit opens a tap: 8, 4, 2, 1"
+  },
+  {
+   "scene": "weight",
+   "say": "In electronics, the water is the current, and the taps are resistors. |A small resistor lets much current through, a big one only little. So take one, two, four and eight kilo ohms. Always double. |Eight volts at one kilo ohm gives eight milliamps. |At two kilo ohms: four milliamps. |All switches closed: eight, four, two and one, together fifteen milliamps. They meet in one wire. And the triangle, an operational amplifier, makes a voltage out of the current: one volt for every milliamp. Fifteen volts. This is called the weighted resistor D A C.",
+   "cap": "Half the current = double the resistor"
+  },
+  {
+   "scene": "ex1",
+   "say": "Now calculate with me. I've changed one thing: the resistor at the top is only half a kilo ohm. So one milliamp gives half a volt. |One, zero, one, one: eight, plus two, plus one. Eleven milliamps, times one half: five point five volts. |Zero, one, one, zero: four plus two. Six milliamps: three volts. |One, zero, zero, one: nine milliamps, four point five volts. In your book stands a long formula, with a minus sign, because this amplifier turns plus into minus. But the idea is only this: add the open taps, and multiply by one resistor.",
+   "cap": "Add the currents × top resistor"
+  },
+  {
+   "scene": "prob",
+   "say": "It's simple, but it has a big problem. |With four bits, everything is fine. |With eight bits, the last resistor is one hundred and twenty eight times bigger than the first. And the first one must be right to less than half a percent. Otherwise its mistake is bigger than half of the smallest tap! |With twelve bits, two thousand and forty eight kilo ohms. |With sixteen bits, more than thirty two million ohms. Nobody can build such different resistors so exactly, on one chip. So clever people looked for another way.",
+   "cap": "Too many different resistors"
+  },
+  {
+   "scene": "ladder",
+   "say": "Here's the clever way. It needs only two sizes: R, and two R. Sixteen milliamps come in from the left. |At the first knot, they split into two equal halves: eight go down, and eight go on. |At the next knot, again one half: four down, four go on. |Two down, two go on. |One, and one. Look, what we've got: eight, four, two, one! The same four taps, but made only by halving. This is the R two R ladder.",
+   "cap": "Only R and 2R: 8, 4, 2, 1"
+  },
+  {
+   "scene": "why",
+   "say": "But why is it always exactly one half? Begin at the right end, and fold the ladder together. |There are two resistors side by side, both two R. Two equal ways, so it's twice as easy for the current: together only R. |In front of them sits one R. R plus R is two R again! |So the knot before sees the same picture: two R down, and two R to the right. Two equal ways, so the current splits into equal halves. And this goes on, up to the first knot. You can make the ladder as long as you like. It always looks the same.",
+   "cap": "Fold it from the right: always 2R"
+  },
+  {
+   "scene": "ex2",
+   "say": "Now the bits. Under every leg sits a switch. With a one, the current goes to the sum wire. With a zero, it goes to the ground. The current in the ladder never changes, only its way. |One, zero, one, zero: eight plus two. Ten. |Zero, one, one, one: four, two and one. Seven. |One, one, zero, one: eight, four and one. Thirteen. The number goes in at the bottom, and as a current, it comes out.",
+   "cap": "1 → to the sum, 0 → to ground"
+  },
+  {
+   "scene": "formula",
+   "say": "For the exam, and for your projects, you need only one line: the number, times the height of one stair. Take eight bits and five volts. One stair is nineteen point five millivolts. |Zero gives zero. |One hundred gives one point nine five volts. |One hundred and twenty eight: only the first bit is one. Exactly the half. |One hundred and sixty eight: three point two eight. Do you remember? That's the number, that our balance found in the last lesson, for three point three volts. |And the biggest number gives four point nine eight. Not five! We'll talk about that in a moment.",
+   "cap": "Output = number × one stair"
+  },
+  {
+   "scene": "wave",
+   "say": "And how does a list of numbers become a sound? |The numbers come one after the other, always at the same distance. |The D A C holds every voltage, until the next number comes. That gives stairs. If you listen to that, it sounds rough. |So behind it sits a small filter, one resistor and one capacitor. The capacitor can't jump, so it makes the stairs round. There's your wave again!",
+   "cap": "Numbers → stairs → filter → wave"
+  },
+  {
+   "scene": "covox",
+   "say": "Now you know the secret of the plug. It was sold under the name Covox Speech Thing. |The printer cable has eight wires for data, always one byte. Normally, the byte is a letter for the printer. But the plug sends it into a ladder. So the byte becomes a voltage, many thousand times in a second, and the loudspeaker moves. |Eight legs with two R, seven R between them, and one at the end. Sixteen resistors! You can build it on a breadboard with an Arduino: eight pins, a ladder, and a small loudspeaker with an amplifier.",
+   "cap": "A byte becomes a voltage"
+  },
+  {
+   "scene": "vga",
+   "say": "In many classrooms, there's still this blue plug for the projector: V G A. A computer knows a color as three numbers: red, green and blue. But this cable carries voltages. So three converters sit in the computer, one for every color. |White: all three at two hundred and fifty five. On all three pins, zero point seven volts. |Orange: red two hundred and fifty five, green one hundred and sixty five, blue zero. So zero point seven, zero point four five, and zero volts. |Indigo: seventy five, zero, one hundred and thirty. And this changes for every single dot of the picture, more than sixty million times in a second!",
+   "cap": "3 numbers → 3 voltages → 1 color"
+  },
+  {
+   "scene": "stm",
+   "say": "And if you don't want to solder a ladder: many of the bigger STM thirty two chips have a D A C inside, with twelve bits. Your program writes a number into a register with a long name, and at pin P A four, a voltage comes out. |Zero: zero volts. |One thousand and twenty four: a quarter of three point three volts. |Two thousand and forty eight: one half. |Four thousand and ninety five: nearly everything. Write a list of numbers from a sine table, and the pin gives a smooth tone.",
+   "cap": "One register = one voltage"
+  },
+  {
+   "scene": "words",
+   "say": "In a data sheet, you find four words. Behind each one hides a simple question. |Resolution: how fine is one stair? |Accuracy: is it really the right voltage? Fine stairs can also stand in the wrong place! |Monotonic: when the number goes up, does the voltage go up, too? The dangerous place is from one hundred and twenty seven to one hundred and twenty eight. There, seven taps close, and one big tap opens. If this one is a little too narrow, the voltage falls. |And settling time: how long do you have to wait, until the voltage is calm?",
+   "cap": "Fine, right, always up, quick"
+  },
+  {
+   "scene": "d1",
+   "say": "Look at our four taps. All open: eight, four, two, one. That's fifteen, not sixteen! |There are sixteen numbers, but the first one is the zero. |So the last one is fifteen, and always one stair is missing. With four bits and sixteen volts, you get fifteen. With eight bits and five volts, four point nine eight. The more bits you have, the smaller is the missing stair. With twelve bits, you don't see it any more.",
+   "cap": "The zero also needs a number"
+  },
+  {
+   "scene": "d2",
+   "say": "A very good question! An Arduino Uno can't make two volts at its pins. It can only do zero, or five. |But it can do this very fast: on, off, on, off. If it's on for a quarter of the time, the middle is one point two five volts. |Half of the time: two point five. |Ninety percent: four point five. A lamp and a motor are too slow to follow, so they feel only the middle. It's called P W M. It isn't a real D A C, but with a filter behind it, it nearly becomes one.",
+   "cap": "Fast on and off: only the middle counts"
+  },
+  {
+   "scene": "d3",
+   "say": "No, and that's the beauty of the ladder. |With ten and twenty, it splits into halves. |If all resistors are ten percent too big, eleven and twenty two, it still splits into halves! All taps get smaller together, and the relation stays. |Only if they don't fit to each other, it goes wrong. On a chip, all resistors are made in the same moment, side by side. So they may all be wrong, but they are all equally wrong. And that's enough.",
+   "cap": "Only the relation counts"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Our four taps, eight, four, two and one milliamps. The number is one, one, zero, one. How much current flows, and how many volts is it with half a kilo ohm? |Number two. A D A C with eight bits and five volts gets the number fifty one. Which voltage comes out? |Number three. A weighted resistor D A C with ten bits begins with one kilo ohm. How big is the last resistor? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Eight, four, two, one. Four taps, a ladder of two sizes, and a number becomes a voice. Now you know the way in, and the way out. In the next lesson, we take the real chips into our hands: which pin does what, how does a processor talk to them, and how do you read a sensor, step by step. This is Get Your Roots. See you there.",
+   "cap": "Next: ADC and DAC chips"
+  }
+ ]
+}

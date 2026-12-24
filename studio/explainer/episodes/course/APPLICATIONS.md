@@ -138,6 +138,15 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 128 State Reduction | tic tac toe: 5,478 boards, only 765 real ones (hook), program Vivado that chooses one hot or Gray when it builds a chip, magic cube: 48 twins and never more than 20 moves |
 | 129 ASM Charts | blood pressure meter: pump, let air out, show (hook), charger chip with four states (slow, fast, hold, full), memory chip that writes a photo with pulse and look |
 | 130 Asynchronous Circuits | wave in a stadium, 20 seats a second (hook), ferry for two friends, ARM processor AMULET without a clock, card without a battery with a quarter of the power, button and lamp without a flip-flop |
+| 131 Sequential Multiplier | Intel 8086 with 133 ticks against 1 (hook), Cortex-M0 with the small 32-tick multiplier to order, thief who reads secret bits from the current of a bank card |
+| 132 ADC | guess a number with ten questions (hook), room thermometer LM35 with an Arduino: 51 → 24.9 °C, bird tone that nobody sang (aliasing), yellow multimeter with two slopes, one-bit microphone of a phone |
+| 133 DAC | printer plug of 1987 that makes a computer speak (hook, example), four water taps, blue VGA plug of a projector (orange = 0.7, 0.45, 0 V), sine table at pin PA4 of an STM32, PWM lamp of an Arduino (doubt) |
+| 134 ADC and DAC Chips | laser that paints a star with two mirrors (hook) and a house with five points, one ADC0809 for eight flower pots, HX711 in a kitchen scale (100 g = 100 µV), converter that reads too early, legs A1 to A8 the wrong way round |
+| 135 Memory Devices | one tick stretched to one second: RAM 5 minutes, hard disk 1 year (hook), 8 chips on a memory stick with the word Hello, the two numbers on a phone box (desk and cupboard), STM32 addresses 0x0800 0000 and 0x2000 0000, game loaded from a cassette in 1982, 64 GB stick that shows 59.6 |
+| 136 RAM and ROM | Moon software woven by hand through rings (hook), bucket with a hole and 64 ms, frozen memory that remembers after one minute, dice with seven lamps from a small ROM, kilometers of a car in an EEPROM (300,000 writes), changing one letter in a flash page of an STM32 |
+| 137 Cache Memory | two loops with swapped letters, measured: 0.1 against 1.4 seconds (hook, solved), books on a desk, processor with a second floor of 64 MB on top (2022), small cache in front of the flash of an STM32F407 |
+| 138 Programmable Logic Devices | board with 24 chips and one wrong gate becomes one chip (hook), small CPLD that switches on a server in the right order, one line of Verilog as crosses, keyboard with unused keys, security bit |
+| 139 PLA | home computer of 1982 with a black screen (hook), the policeman of addresses in it (RAM, BASIC, picture, start address 0xFFFC), 130 rows that translate commands inside its processor |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

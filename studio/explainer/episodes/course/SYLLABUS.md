@@ -155,18 +155,18 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 128. State Reduction and Assignment (written)
 129. Algorithmic State Machine Charts (written)
 130. Asynchronous Sequential Circuits (written)
-131. Sequential Binary Multiplier
+131. Sequential Binary Multiplier (written)
 
 ## Converters, memory and hardware
 
-132. Analog to Digital Converter (ADC)
-133. Digital to Analog Converter (DAC)
-134. ADC and DAC Chips
-135. Memory Devices
-136. RAM and ROM
-137. Cache Memory
-138. Programmable Logic Devices
-139. PLA
+132. Analog to Digital Converter (ADC) (written)
+133. Digital to Analog Converter (DAC) (written)
+134. ADC and DAC Chips (written)
+135. Memory Devices (written)
+136. RAM and ROM (written)
+137. Cache Memory (written)
+138. Programmable Logic Devices (written)
+139. PLA (written)
 140. PAL
 141. FPGA
 142. Types of Integrated Circuits

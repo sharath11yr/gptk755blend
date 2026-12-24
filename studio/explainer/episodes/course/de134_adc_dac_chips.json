@@ -1,0 +1,776 @@
+{
+ "id": "de134",
+ "title": "ADC and DAC Chips",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "four": "Three classics",
+  "pins": "ADC0809: 28 legs, only 6 groups",
+  "talk": "How you talk to the chip",
+  "ex1": "Worked example 1: voltage to number, and back",
+  "pots": "Real example 1: exactly here, between eight flower pots",
+  "early": "The most frequent mistake",
+  "icl": "ICL7109: slow, but exact",
+  "dac": "Worked example 2: DAC0808",
+  "laser": "Real example 2: exactly here, in the laser projector",
+  "scale": "Real example 3: exactly here, in the kitchen scale",
+  "wires": "28 legs or only 2 wires?",
+  "choose": "Which chip for my project?",
+  "d1": "Common doubt: can the ADC0809 measure all eight inputs at the same moment?",
+  "d2": "Common doubt: I wired the DAC0808, but the voltages jump wildly. Why?",
+  "d3": "Common doubt: where does the reference voltage come from, and does it matter?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "laser2",
+   "go": "0.1",
+   "fast": "0.2",
+   "per": 22
+  },
+  "title": {
+   "type": "title",
+   "n": 134,
+   "text": "ADC and DAC Chips",
+   "size": 1.16
+  },
+  "four": {
+   "type": "stab",
+   "acc": "dec",
+   "dy": 1.0,
+   "hd": [
+    "chip",
+    "direction",
+    "bits",
+    "how it works",
+    "time",
+    "legs"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "oct",
+    "bin",
+    "hex",
+    "white"
+   ],
+   "ws": [
+    2.4,
+    3.2,
+    1.3,
+    2.9,
+    1.9,
+    1.3
+   ],
+   "ink": 3,
+   "body": [
+    [
+     "ADC0809",
+     "V → number",
+     "8",
+     "balance",
+     "0.1 ms",
+     "28"
+    ],
+    [
+     "ICL7109",
+     "V → number",
+     "12",
+     "dual slope",
+     "33 ms",
+     "40"
+    ],
+    [
+     "DAC0808",
+     "number → V",
+     "8",
+     "ladder",
+     "150 ns",
+     "16"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "pins": {
+   "type": "adcchip",
+   "acc": "oct",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ]
+  },
+  "talk": {
+   "type": "adctime",
+   "acc": "bin",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ]
+  },
+  "ex1": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "voltage",
+    "÷ 19.53 mV",
+    "number",
+    "binary",
+    "and back"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "oct",
+    "bin",
+    "hex"
+   ],
+   "ws": [
+    2.0,
+    2.9,
+    2.0,
+    3.0,
+    2.3
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "2.00 V",
+     "102.4",
+     "102",
+     "0110 0110",
+     "1.99 V"
+    ],
+    [
+     "0.60 V",
+     "30.7",
+     "31",
+     "0001 1111",
+     "0.61 V"
+    ],
+    [
+     "3.70 V",
+     "189.4",
+     "189",
+     "1011 1101",
+     "3.69 V"
+    ],
+    [
+     "4.95 V",
+     "253.4",
+     "253",
+     "1111 1101",
+     "4.94 V"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "pots": {
+   "type": "flower8",
+   "acc": "bin",
+   "st": [
+    {
+     "at": "0.1",
+     "ch": 0,
+     "n": 96
+    },
+    {
+     "at": "0.2",
+     "ch": 1,
+     "n": 171
+    },
+    {
+     "at": "0.3",
+     "ch": 2,
+     "n": 120
+    },
+    {
+     "at": "0.4",
+     "ch": 5,
+     "n": 188
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.5",
+     "t": "> 150 = dry → water",
+     "x": 0,
+     "y": 4.9,
+     "h": 0.4,
+     "c": "red"
+    }
+   ]
+  },
+  "early": {
+   "type": "adctime",
+   "acc": "red",
+   "early": 1,
+   "steps": [
+    "+0.3",
+    "+0.9",
+    "0.1",
+    "0.2",
+    "0.3",
+    "+99.0"
+   ],
+   "rows": [
+    {
+     "at": "0.4",
+     "t": "wait for EOC = 1, then read",
+     "x": 0.5,
+     "y": 4.75,
+     "h": 0.45,
+     "c": "bin"
+    }
+   ]
+  },
+  "icl": {
+   "type": "stab",
+   "acc": "hex",
+   "dy": 1.05,
+   "hd": [
+    "input",
+    "counted",
+    "what you read",
+    "a stair is"
+   ],
+   "cds": [
+    "dec",
+    "oct",
+    "bin",
+    "white"
+   ],
+   "ws": [
+    2.8,
+    2.6,
+    3.8,
+    2.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "123.4 mV",
+     "1234",
+     "+ 0100 1101 0010",
+     "0.1 mV"
+    ],
+    [
+     "7.5 mV",
+     "75",
+     "+ 0000 0100 1011",
+     "0.1 mV"
+    ],
+    [
+     "−300.0 mV",
+     "3000",
+     "− 1011 1011 1000",
+     "0.1 mV"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "dac": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "number",
+    "part of 2 mA",
+    "current",
+    "× 5 kΩ"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    2.4,
+    3.4,
+    2.8,
+    2.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "64",
+     "64 ÷ 256",
+     "0.5 mA",
+     "2.5 V"
+    ],
+    [
+     "128",
+     "128 ÷ 256",
+     "1 mA",
+     "5 V"
+    ],
+    [
+     "200",
+     "200 ÷ 256",
+     "1.56 mA",
+     "7.8 V"
+    ],
+    [
+     "255",
+     "255 ÷ 256",
+     "1.99 mA",
+     "9.96 V"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "laser": {
+   "type": "laser2",
+   "acc": "bin",
+   "go": "0.1",
+   "per": 95,
+   "fig": [
+    [
+     40,
+     40
+    ],
+    [
+     216,
+     40
+    ],
+    [
+     216,
+     150
+    ],
+    [
+     128,
+     230
+    ],
+    [
+     40,
+     150
+    ]
+   ]
+  },
+  "scale": {
+   "type": "cellscale",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "0.1",
+     "g": 100
+    },
+    {
+     "at": "0.2",
+     "g": 250
+    },
+    {
+     "at": "0.3",
+     "g": 5000
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.4",
+     "t": "10 bits, 5 V: one stair = 4.9 mV = almost 5 kg!",
+     "x": 1.6,
+     "y": 4.4,
+     "h": 0.44,
+     "c": "red"
+    }
+   ]
+  },
+  "wires": {
+   "type": "stab",
+   "acc": "hex",
+   "dy": 1.0,
+   "hd": [
+    "chip",
+    "job",
+    "bits",
+    "wires to the processor"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    2.8,
+    3.8,
+    1.4,
+    4.6
+   ],
+   "ink": 3,
+   "body": [
+    [
+     "ADC0809",
+     "ADC, 8 inputs",
+     "8",
+     "8 + 3 + 4 = 15"
+    ],
+    [
+     "MCP3008",
+     "ADC, 8 inputs",
+     "10",
+     "4 (SPI)"
+    ],
+    [
+     "HX711",
+     "ADC for scales",
+     "24",
+     "2 (clock, data)"
+    ],
+    [
+     "MCP4725",
+     "DAC, 1 output",
+     "12",
+     "2 (I2C)"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "choose": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.0,
+   "hd": [
+    "I want to measure",
+    "so I need",
+    "good choice"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    4.4,
+    5.0,
+    4.6
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "8 slow sensors, 1 %",
+     "8 bits, 8 inputs",
+     "ADC0809, STM32"
+    ],
+    [
+     "0.5 g out of 5 kg",
+     "10,000 stairs",
+     "HX711"
+    ],
+    [
+     "sound, 20 kHz",
+     "over 40,000 a second",
+     "audio chip, 16 bits"
+    ],
+    [
+     "a scope picture",
+     "millions a second",
+     "flash ADC"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "flower8",
+   "st": [
+    {
+     "at": "0.1",
+     "ch": 0,
+     "n": 96
+    },
+    {
+     "at": "0.2",
+     "ch": 1,
+     "n": 98
+    },
+    {
+     "at": "0.3",
+     "ch": 2,
+     "n": 120
+    },
+    {
+     "at": "0.4",
+     "ch": 3,
+     "n": 101
+    }
+   ]
+  },
+  "d2": {
+   "acc": "red",
+   "type": "stab",
+   "dy": 1.05,
+   "hd": [
+    "I send",
+    "wired right (A1 = biggest)",
+    "wired backwards"
+   ],
+   "cds": [
+    "dec",
+    "bin",
+    "red"
+   ],
+   "ws": [
+    3.6,
+    4.8,
+    4.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "0000 0001 = 1",
+     "0000 0001 = 1",
+     "1000 0000 = 128"
+    ],
+    [
+     "0000 0010 = 2",
+     "0000 0010 = 2",
+     "0100 0000 = 64"
+    ],
+    [
+     "0000 0011 = 3",
+     "0000 0011 = 3",
+     "1100 0000 = 192"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d3": {
+   "acc": "oct",
+   "type": "stab",
+   "dy": 1.05,
+   "hd": [
+    "reference",
+    "one stair",
+    "2.00 V gives",
+    "my program shows"
+   ],
+   "cds": [
+    "dec",
+    "oct",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    2.8,
+    2.8,
+    2.8,
+    3.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "5.00 V",
+     "19.5 mV",
+     "102",
+     "1.99 V"
+    ],
+    [
+     "4.75 V",
+     "18.6 mV",
+     "108",
+     "2.11 V"
+    ],
+    [
+     "5.25 V",
+     "20.5 mV",
+     "98",
+     "1.91 V"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "oct",
+   "cards": [
+    [
+     "ADC0809: 1.25 V of 5 V",
+     "oct"
+    ],
+    [
+     "DAC0808: N = 96, 5 kΩ",
+     "dec"
+    ],
+    [
+     "input 6: A, B, C = ?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "IN6",
+    "b": "ALE",
+    "S": "D",
+    "C": "EOC",
+    "t": "ADC"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "four",
+  "ex1",
+  "icl",
+  "dac",
+  "wires",
+  "choose",
+  "pins",
+  "talk",
+  "pots",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You've surely seen it at a concert: a laser writes stars and names into the smoke. But a laser can only make one single dot. So how does it draw? |Here's the secret. Two little mirrors. One moves the dot left and right, the other one up and down. And two chips tell them where to go, number after number. |Now fast, many thousand points in a second. And your eye sees a standing star! Two D A C chips paint in the air. Today we take such chips into our hands. Which leg does what, and how does a processor talk to them?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and thirty four, |the converter chips. After this lesson, you can read their data sheets, and use them in your own projects.",
+   "cap": ""
+  },
+  {
+   "scene": "four",
+   "say": "Three chips stand in nearly every laboratory, and you know already, what's inside. |The A D C zero eight zero nine. Eight bits. It works with the balance, one weight after the other. A tenth of a millisecond, for one measurement. |The I C L seven one zero nine. Twelve bits. It works with the two slopes: fill, and empty. That's slow, thirty times in a second. But it's very calm and exact. |And the way back: the D A C zero eight zero eight. A ladder with eight bits, and it's finished in one hundred and fifty nanoseconds.",
+   "cap": "You already know what's inside"
+  },
+  {
+   "scene": "pins",
+   "say": "Twenty eight legs! That looks terrible. But don't learn them by heart. They are only six groups, and each one has a job. |Eight inputs. Eight different sensors can sit here. |A, B and C: three bits, that say which of the eight you want. And A L E means: take this address now. That's a multiplexer, you know it from lesson seventy eight. |START: begin to measure. And a clock, that gives the tick for the balance. |E O C, end of conversion. The chip says: I'm ready! |Output enable, and the eight data legs. Here comes the number. |And two legs for the reference. They say, how many volts the full scale has.",
+   "cap": "Which one? Go! Ready! Here's the number"
+  },
+  {
+   "scene": "talk",
+   "say": "Now the conversation. It's like ordering in a restaurant. |First, you put the address on A, B and C. Zero, one, one: input three, please. |A short pulse at A L E: the chip has noted it. |A short pulse at START: now cook! |E O C goes low. That means, please wait. Eight weights, with eight ticks each, make sixty four ticks. At six hundred and forty kilohertz, that's exactly one hundred microseconds. |E O C goes high again. The food is ready! |Now you give output enable a one, and the number stands on the eight legs. One hundred and two.",
+   "cap": "Address → ALE → START → wait → read"
+  },
+  {
+   "scene": "ex1",
+   "say": "Let's calculate it. Eight bits and five volts: one stair is nineteen point five three millivolts. |Two volts, divided by one stair, gives one hundred and two point four. So the chip says one hundred and two. And back: one point nine nine volts. |Zero point six volts: thirty point seven. This chip rounds to the nearest stair, so it's thirty one. |Three point seven volts: one hundred and eighty nine. |And four point nine five: two hundred and fifty three. You're never wrong by more than about one stair, twenty millivolts.",
+   "cap": "Voltage ÷ stair = number"
+  },
+  {
+   "scene": "pots",
+   "say": "A project that you can build. Eight flower pots, in each one a sensor for the soil. The drier it is, the higher the voltage. But you have only one A D C. No problem! |Address zero, zero, zero. Pot zero gives ninety six. Wet enough. |Zero, zero, one: one hundred and seventy one. Too dry! The pump gives water. |Zero, one, zero: one hundred and twenty. Fine. |And one, zero, one, that's pot five: one hundred and eighty eight. Water, please! |The program needs only one line: if the number is bigger than one hundred and fifty, open the valve. One chip looks after eight pots.",
+   "cap": "3 address bits choose 1 of 8"
+  },
+  {
+   "scene": "early",
+   "say": "Here's the mistake, that nearly everybody makes once. |The program gives the start pulse. |And then it reads at once, without waiting. What does it get? The old number, from the last measurement! |The program runs, there's no error message. But the thermometer is always one step behind, or it shows the value of the neighbor. |The cure is simple: look at E O C, and read only when it's one. The processor can also be woken up by this leg. Then it doesn't have to wait at all.",
+   "cap": "Too early = the old number"
+  },
+  {
+   "scene": "icl",
+   "say": "The second chip has twelve bits, and one extra leg for the sign. With a clever reference, one stair is exactly a tenth of a millivolt. Then the counted number is already the result! |One hundred and twenty three point four millivolts: it counts one thousand two hundred and thirty four. |Seven point five millivolts: seventy five. |And minus three hundred millivolts? It counts three thousand, and the sign leg says minus. Twelve bits are more than one byte, so an eight bit processor fetches them in two bytes. And the chip can even send them alone over a serial line, to a U A R T.",
+   "cap": "12 bits + sign, read in 2 bytes"
+  },
+  {
+   "scene": "dac",
+   "say": "Now the way back, the D A C zero eight zero eight. One thing is special: it doesn't give a voltage, but a current. Its ladder is fed with two milliamps. |Number sixty four: a quarter of two milliamps, one half. An amplifier with five kilo ohms makes two and a half volts out of it. |One hundred and twenty eight: one milliamp, five volts. |Two hundred: seven point eight volts. |And two hundred and fifty five: nearly ten. Again one stair is missing, because the zero needs a number, too.",
+   "cap": "Current out, an amplifier makes volts"
+  },
+  {
+   "scene": "laser",
+   "say": "Back to the laser. Let's draw a house with only five points. One D A C for X, one for Y. |Forty and forty: the corner at the bottom left. Then two hundred and sixteen for X, and Y stays: the dot runs to the right. Now only Y goes up. Then to the top of the roof, one hundred and twenty eight and two hundred and thirty. And down again. Five pairs of numbers, and a house stands on the wall. Real projectors use converters with more bits, so that the lines get finer, and they work through twenty or thirty thousand points in a second. An oscilloscope with two inputs can do the same, try it in your laboratory!",
+   "cap": "2 DACs = a picture"
+  },
+  {
+   "scene": "scale",
+   "say": "Open a cheap electronic scale, and you'll find a metal bar with holes. It bends a tiny little bit, and four thin strips on it change their resistance. |One hundred grams give only about one hundred microvolts. |Two hundred and fifty grams: two hundred and fifty microvolts. |Even five kilograms are only five millivolts. |An Arduino alone sees one single stair for that! So nobody could weigh sugar with it. That's why there's this small chip, H X seven eleven. It makes the signal one hundred and twenty eight times bigger, and measures with twenty four bits. That's over sixteen million stairs. The last ones only show noise, but enough stay for half a gram.",
+   "cap": "Tiny signal: amplifier + 24 bits"
+  },
+  {
+   "scene": "wires",
+   "say": "If you buy a chip today, it often looks much smaller. |The old one gives all eight bits at once. With address and control, that's about fifteen wires. |The M C P three thousand and eight can do the same job with four wires. The bits come one after the other, out of a shift register, like in lesson one hundred and fourteen. |The chip of the scale needs two. |And this small D A C needs also two, and other chips may even share them. Fewer wires, but one after the other. You remember: series or parallel, it's always the same bargain.",
+   "cap": "Bits one after the other save wires"
+  },
+  {
+   "scene": "choose",
+   "say": "How do you choose the right chip? Ask three questions: How many stairs? How often? How big is the signal? |Eight slow sensors, exact to one percent: eight bits are enough. An STM thirty two has this already inside. |A scale, that shows half a gram out of five kilograms, needs ten thousand real stairs, and an amplifier. |Sound needs more than forty thousand measurements in a second, and sixteen bits. |And an oscilloscope needs many millions in a second. Only flash, or a mixture of ways, can do that.",
+   "cap": "How fine? How often? How small?"
+  },
+  {
+   "scene": "d1",
+   "say": "No! Look closely: there's a switch in front, and only one converter. |First pot zero, |then pot one, |then pot two, |and so on. Every one takes a tenth of a millisecond. For all eight, nearly one millisecond. For flowers, that's nothing. But for three phases of a motor, it would matter. For that, there are chips with several converters, that all look in the same moment.",
+   "cap": "One after the other, 0.1 ms each"
+  },
+  {
+   "scene": "d2",
+   "say": "Then you probably stepped into a famous trap. On this chip, the legs are called A one to A eight. And A one is the biggest bit, not the smallest! |If you connect it the wrong way round, a one becomes one hundred and twenty eight. |A two becomes sixty four. |And a three becomes one hundred and ninety two. The voltage jumps up and down. So before you solder, always look into the data sheet: which leg is the M S B?",
+   "cap": "A1 is the biggest bit here"
+  },
+  {
+   "scene": "d3",
+   "say": "It matters a lot! The reference is the ruler, and every number is only a comparison with this ruler. |With exactly five volts, two volts give one hundred and two. |But if your U S B port gives only four point seven five volts, the same two volts give one hundred and eight. And your program shows two point one one. |With five point two five volts, it's too small. The chip has done nothing wrong, the ruler was wrong. So for exact work, take a special reference chip, and not the supply voltage.",
+   "cap": "The reference is your ruler"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. The A D C zero eight zero nine works with five volts. The input has one point two five volts. Which number comes out? |Number two. The D A C zero eight zero eight gets ninety six, with two milliamps, and an amplifier with five kilo ohms. Which voltage comes out? |Number three. You want to measure input six. Which bits do you put on C, B and A? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now you can take a chip with twenty eight legs, and you see only six groups. Address, start, wait, read. In the next lesson, a new chapter begins: memory. Where do the photos stay, when the phone is switched off, and why does a computer need five different memories at the same time? This is Get Your Roots. See you there.",
+   "cap": "Next: memory devices"
+  }
+ ]
+}

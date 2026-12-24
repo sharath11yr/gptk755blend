@@ -1,0 +1,653 @@
+{
+ "id": "de136",
+ "title": "RAM and ROM",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "sram": "SRAM: two that hold each other",
+  "dram": "DRAM: a bucket with a hole",
+  "refresh": "Worked example 1: refresh in numbers",
+  "read": "Reading empties the bucket!",
+  "sd": "SRAM and DRAM side by side",
+  "rom": "ROM: the bits are built in",
+  "prom": "PROM: burn it yourself, once",
+  "eprom": "EPROM: a window for light",
+  "eeprom": "EEPROM and flash: erase with electricity",
+  "flash": "Worked example 2: change one letter in flash",
+  "dice": "Real example 1: a ROM can replace gates",
+  "car": "Real example 2: exactly here, behind the speedometer of a car",
+  "cold": "Real example 3: a frozen memory remembers",
+  "d1": "Common doubt: is ROM also random access?",
+  "d2": "Common doubt: why does a computer need a ROM, if it has a hard disk?",
+  "d3": "Common doubt: my phone was off for a week. Why are the photos still there?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "ropemem",
+   "pat": [
+    "10110010",
+    "01101100",
+    "11010001"
+   ],
+   "steps": [
+    "+0.4",
+    "0.1",
+    "0.2"
+   ],
+   "rds": [
+    {
+     "at": "0.3",
+     "w": 0
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 136,
+   "text": "RAM and ROM",
+   "size": 1.6
+  },
+  "sram": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.05,
+   "hd": [
+    "SRAM cell",
+    "what it means"
+   ],
+   "cds": [
+    "dec",
+    "white"
+   ],
+   "ws": [
+    4.6,
+    8.0
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "6 transistors",
+     "2 inverters hold each other, 2 are doors"
+    ],
+    [
+     "no refresh",
+     "it holds, as long as power is on"
+    ],
+    [
+     "very fast",
+     "it pushes its bit out by itself"
+    ],
+    [
+     "big and expensive",
+     "cache, registers, STM32 memory"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "dram": {
+   "type": "bucketcell",
+   "acc": "oct",
+   "st": [
+    {
+     "at": "0.1",
+     "op": "fill"
+    },
+    {
+     "at": "0.4",
+     "op": "refresh"
+    }
+   ],
+   "v0": 0.0017
+  },
+  "refresh": {
+   "type": "refreshrow",
+   "acc": "dec",
+   "go": "+0.4",
+   "per": 200
+  },
+  "read": {
+   "type": "bucketcell",
+   "acc": "red",
+   "v0": 0.0006,
+   "st": [
+    {
+     "at": "+0.3",
+     "op": "fill"
+    },
+    {
+     "at": "0.1",
+     "op": "look"
+    },
+    {
+     "at": "0.2",
+     "op": "refresh"
+    },
+    {
+     "at": "0.3",
+     "op": "zero"
+    }
+   ]
+  },
+  "sd": {
+   "type": "stab",
+   "acc": "hex",
+   "hd": [
+    "",
+    "SRAM",
+    "DRAM"
+   ],
+   "cds": [
+    "dec",
+    "bin",
+    "oct"
+   ],
+   "ws": [
+    3.4,
+    4.6,
+    4.8
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "one bit",
+     "6 transistors",
+     "1 + a capacitor"
+    ],
+    [
+     "refresh",
+     "no",
+     "every 64 ms"
+    ],
+    [
+     "time",
+     "about 1 ns",
+     "about 50 – 100 ns"
+    ],
+    [
+     "on one chip",
+     "megabytes",
+     "gigabytes"
+    ],
+    [
+     "where?",
+     "cache, STM32",
+     "memory of PC, phone"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "rom": {
+   "type": "fusegrid",
+   "acc": "dec",
+   "kd": "diode",
+   "lab": "bin",
+   "raw": [
+    "10110",
+    "01011",
+    "11100",
+    "00101"
+   ],
+   "rds": [
+    {
+     "at": "0.2",
+     "r": 0
+    },
+    {
+     "at": "0.3",
+     "r": 1
+    },
+    {
+     "at": "0.4",
+     "r": 2
+    }
+   ]
+  },
+  "prom": {
+   "type": "fusegrid",
+   "acc": "red",
+   "kd": "fuse",
+   "lab": "bin",
+   "raw": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ],
+   "burn": [
+    {
+     "at": "0.1",
+     "r": 1,
+     "c": 1
+    },
+    {
+     "at": "0.2",
+     "r": 1,
+     "c": 3
+    },
+    {
+     "at": "0.2",
+     "r": 1,
+     "c": 4
+    }
+   ],
+   "rds": [
+    {
+     "at": "0.3",
+     "r": 1
+    },
+    {
+     "at": "0.4",
+     "r": 0
+    }
+   ]
+  },
+  "eprom": {
+   "type": "uvlamp",
+   "acc": "hex",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "eeprom": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "memory",
+    "write",
+    "erase",
+    "how often"
+   ],
+   "cds": [
+    "dec",
+    "oct",
+    "red",
+    "white"
+   ],
+   "ws": [
+    2.6,
+    3.6,
+    4.4,
+    3.0
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "mask ROM",
+     "in the factory",
+     "never",
+     "0"
+    ],
+    [
+     "PROM",
+     "burn a fuse",
+     "never",
+     "1"
+    ],
+    [
+     "EPROM",
+     "high voltage",
+     "UV light, 20 min",
+     "about 100"
+    ],
+    [
+     "EEPROM",
+     "electric",
+     "each byte alone",
+     "100,000 +"
+    ],
+    [
+     "flash",
+     "electric",
+     "a whole block",
+     "1,000 – 100,000"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "flash": {
+   "type": "pageflash",
+   "acc": "bin",
+   "cds": [
+    "48",
+    "45",
+    "4C",
+    "4C",
+    "4F",
+    "20",
+    "31",
+    "32"
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "dice": {
+   "type": "dicerom",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "0.2",
+     "a": 3
+    },
+    {
+     "at": "0.3",
+     "a": 5
+    },
+    {
+     "at": "0.4",
+     "a": 6
+    }
+   ]
+  },
+  "car": {
+   "type": "stab",
+   "acc": "dec",
+   "dy": 1.0,
+   "hd": [
+    "how you save",
+    "writes for 300,000 km",
+    "one cell gets",
+    "result"
+   ],
+   "cds": [
+    "white",
+    "oct",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    4.6,
+    3.8,
+    3.0,
+    2.8
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "every km, always here",
+     "300,000",
+     "300,000",
+     "worn out"
+    ],
+    [
+     "every km, 16 places",
+     "300,000",
+     "18,750",
+     "fine"
+    ],
+    [
+     "every 10 km, 1 place",
+     "30,000",
+     "30,000",
+     "fine"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "cold": {
+   "type": "bitfade",
+   "acc": "oct",
+   "go": "0.1",
+   "dur": 230
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "fusegrid",
+   "kd": "diode",
+   "lab": "bin",
+   "raw": [
+    "10110",
+    "01011",
+    "11100",
+    "00101"
+   ],
+   "rds": [
+    {
+     "at": "0.1",
+     "r": 3
+    },
+    {
+     "at": "0.2",
+     "r": 0
+    },
+    {
+     "at": "0.3",
+     "r": 2
+    }
+   ]
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "after power on",
+    "where is it?",
+    "why there?"
+   ],
+   "cds": [
+    "dec",
+    "oct",
+    "white"
+   ],
+   "ws": [
+    4.4,
+    3.8,
+    5.2
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "1. first steps",
+     "ROM or flash",
+     "RAM is still empty"
+    ],
+    [
+     "2. find the disk",
+     "ROM or flash",
+     "somebody must know how"
+    ],
+    [
+     "3. load the system",
+     "disk → RAM",
+     "now there's space"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d3": {
+   "acc": "bin",
+   "type": "bucketcell",
+   "v0": 0.0,
+   "st": [
+    {
+     "at": "0.1",
+     "op": "fill"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "hex",
+   "cards": [
+    [
+     "4096 rows in 64 ms",
+     "oct"
+    ],
+    [
+     "flash: 0x3C → 0x18?",
+     "dec"
+    ],
+    [
+     "dice: address 100?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "A",
+    "b": "OE",
+    "S": "D",
+    "C": "",
+    "t": "ROM"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "sram",
+  "sd",
+  "eeprom",
+  "car",
+  "rom",
+  "dice",
+  "flash",
+  "eprom",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is the program, that flew to the Moon. No joke! In nineteen sixty nine, software was woven by hand, with needle and wire. |If the wire goes through a ring, that's a one. If it goes around, that's a zero. |Women in a factory wove for weeks, for one single program. Every wrong stitch was a wrong bit. |But this memory couldn't forget. No lightning, and no power cut could delete it. You would have to cut it apart with scissors. Today we look into the cells: how can a thing remember a one?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and thirty six, |RAM and ROM. R A M: you can write in it, but it forgets. R O M: it keeps everything, but writing is hard. We go through the whole family, and you'll see every cell from the inside.",
+   "cap": ""
+  },
+  {
+   "scene": "sram",
+   "say": "We begin with R A M, and there are two kinds. The first one you know already, from lesson ninety seven: two inverters, that hold each other. |Four transistors for them, and two more as doors. Six altogether. |As long as there's power, it holds its bit. That's why it's called static R A M, S RAM. |And it's very fast, because the cell pushes its bit out with its own power. |But six transistors need a lot of space. So it's used only where speed counts: in the cache, in registers, and as the memory of small chips.",
+   "cap": "6 transistors, fast, big"
+  },
+  {
+   "scene": "dram",
+   "say": "For the big memory, engineers wanted the smallest cell possible. So they took only one transistor, and a tiny capacitor. That's a bucket for electrons, with a tap. |Bucket full: that's a one. Bucket empty: a zero. Finished! |But every bucket has a little hole. The charge leaks out, and nobody can prevent it. Look, how the level falls! |If it falls under the half, the one becomes a zero, and your data is broken. |So before that happens, somebody has to come, look, and fill it up again. That's called refresh. And because it always has to move, it's called dynamic R A M, D RAM.",
+   "cap": "1 transistor + 1 bucket, but it leaks"
+  },
+  {
+   "scene": "refresh",
+   "say": "How often do we have to fill up? The rule says: every bucket within sixty four milliseconds. |But one by one would take much too long, with billions of buckets. The trick: a whole row at once. The memory has eight thousand one hundred and ninety two rows. Sixty four milliseconds, divided by this number, makes seven point eight microseconds. So every seven point eight microseconds, one row gets its turn. |In one second, every bucket is filled about sixteen times. |And if the chip gets very hot, more than eighty five degrees, it leaks faster. Then the time is halved: thirty two milliseconds, and three point nine microseconds for each row. All this happens in your phone right now, even when you only read a text.",
+   "cap": "64 ms ÷ 8192 rows = 7.8 µs"
+  },
+  {
+   "scene": "read",
+   "say": "And here's something strange. How do you find out, if the bucket is full? |You open the tap, and look if water comes out. But then a part of it is gone! Reading destroys the bit. |So after every reading, the chip has to write it back immediately. A very sensitive amplifier does that: it sees a tiny little bit more than the half, and makes a full one out of it. |And a tiny little bit less, and it makes an empty zero. This writing back needs time. That's why D RAM is slower than S RAM. By the way: refresh is nothing else than reading, and throwing the result away.",
+   "cap": "Read → write back"
+  },
+  {
+   "scene": "sd",
+   "say": "Let's put them side by side. This table comes in nearly every exam, and now you don't have to learn it by heart, because you know the cells. |Six transistors, against one with a bucket. |So one needs no refresh, the other one does. |One pushes its bit out, the other one has to be asked carefully. |A small cell means, that much fits on a chip. |And so everybody has a place: the quick one near the processor, the big one next to it.",
+   "cap": "Know the cell, know the table"
+  },
+  {
+   "scene": "rom",
+   "say": "Now the memories, that don't forget. The simplest one has no bucket at all. |It's only a grid. Where a diode connects the row with the column, there's a one. Where nothing is, there's a zero. |Switch on row zero, zero, and you read: one, zero, one, one, zero. |Row zero, one: zero, one, zero, one, one. |Row one, zero: one, one, one, zero, zero. In a real chip, there are transistors instead of diodes. The pattern is made in the factory, with a mask, like a stamp. So it's called mask R O M. Very cheap, if you need a million of them. But if there's one mistake inside, you can throw away the million!",
+   "cap": "A connection = 1, no connection = 0"
+  },
+  {
+   "scene": "prom",
+   "say": "What if you need only ten pieces? Then you buy an empty one, and write it yourself. At every crossing sits a tiny fuse, so in the beginning, there are ones everywhere. |Where you want a zero, you send a strong current. The fuse burns through. |And two more. |Now row zero, one says: one, zero, one, zero, zero. |And row zero, zero still says only ones. This is a P ROM, a programmable R O M. But a burnt fuse never becomes whole again. One chance, and that's it.",
+   "cap": "A burnt fuse = 0, for ever"
+  },
+  {
+   "scene": "eprom",
+   "say": "Then came a wonderful idea: chips with a window! In an E P ROM, a one or a zero isn't a fuse, but a few electrons in a cage, with glass all around. They can't get out, for ten years and more. |But ultraviolet light gives them so much energy, that they jump out through the glass. You put the chip under a lamp. |After about twenty minutes, all cages are empty, and every bit is a one. Now you can write it again. After programming, people stuck a label over the window, so that the sun couldn't slowly erase the program. If you ever find an old computer: look for the chips with a sticker!",
+   "cap": "20 minutes of UV light = empty"
+  },
+  {
+   "scene": "eeprom",
+   "say": "Twenty minutes under a lamp, that's not practical for a phone. So the family grew. |Mask R O M: written in the factory. |P ROM: written once. |E P ROM: erased with light, always the whole chip. |E E P ROM: erased with electricity, and every byte on its own. Wonderful, but the cells are bigger. |And flash: the erasing works for a whole block at once, in a flash, so to speak. That makes the cells tiny, and your photos cheap. But every erasing hurts the glass a little. After some thousand times, a cell is worn out.",
+   "cap": "From never to a whole block"
+  },
+  {
+   "scene": "flash",
+   "say": "This is the point, where most beginners stumble. In a flash page stands the word Hello, then a space, a one and a two. You want to change the one into a five. |Writing directly? A five needs a new one, where a zero is. But writing can only make zeros out of ones! It doesn't work. |So first copy the whole page into the R A M, and change it there. |Then erase the page. Everything becomes F F, only ones. |And now write everything back. For one letter! On a small STM thirty two, a page has one thousand and twenty four bytes. So never save something every second in the same page. Ten thousand times, and after three hours it's worn out!",
+   "cap": "Write: only 1 → 0. Erase: a whole page → 1"
+  },
+  {
+   "scene": "dice",
+   "say": "A R O M can do more than store. Let's build an electronic dice, with seven lamps. You could draw seven K maps now. Or you simply write the truth table into a R O M! |Three address bits for the number, seven data bits for the lamps. |Three: zero, one, one. The row says, which lamps are on: two corners, and the middle. |Five: one, zero, one. Four corners and the middle. |Six: one, one, zero. No gate, no map, no mistake. Every combinational circuit fits into a R O M, if you've got enough rows. In the chapter about programmable chips, we'll meet exactly this trick again.",
+   "cap": "Inputs = address, truth table = content"
+  },
+  {
+   "scene": "car",
+   "say": "If you change the battery of a car, does it forget how far it has driven? No. In many cars, a small E E P ROM sits behind the speedometer, with eight little legs. It stores the kilometers. But let's calculate, if that works. One byte survives about one hundred thousand writings. |Every kilometer into the same place: after three hundred thousand kilometers, the cell would be dead long ago. |But if you use sixteen places in turns, every one gets only eighteen thousand seven hundred and fifty. |Or you save only every ten kilometers. This trick, to spread the work, is called wear leveling. Every memory card and every S S D does it, day and night.",
+   "cap": "Spread the writing = wear leveling"
+  },
+  {
+   "scene": "cold",
+   "say": "I've told you, that R A M forgets without power. But how quickly? Researchers from Princeton tried it in two thousand and eight, with a picture in a D RAM. |Power off! At room temperature, the buckets leak out. After some seconds, the first mistakes come, and after about a minute, there's only noise. But then they sprayed the chip with cold from a can, down to minus fifty degrees. And look: after one minute, nearly everything is still there! Cold buckets leak very slowly. For a spy that's a gift: freeze the memory stick, pull it out, and read the passwords in another computer. That's why many modern processors can encrypt even their R A M.",
+   "cap": "Cold buckets leak slowly"
+  },
+  {
+   "scene": "d1",
+   "say": "Yes! The names are a little unlucky. Random access only means: every row takes the same time. |Row three, |row zero, |row two, in any order you like. A R O M can do that just as well. So the opposite of R O M isn't really random access, but read and write. The names are simply old, and everybody kept them.",
+   "cap": "Any row, same time: ROM too"
+  },
+  {
+   "scene": "d2",
+   "say": "Think of the first moment after you press the button. |The R A M is empty, there's only garbage inside. So what should the processor do? It needs a first page, that's always there. That's the R O M. |There it reads: test the memory, look for the disk, and this is how you talk to it. |Only then it loads Windows or Android into the R A M. It pulls itself up by its own boots. That's why it's called booting!",
+   "cap": "The first page must never be empty"
+  },
+  {
+   "scene": "d3",
+   "say": "In flash, too, a photo is made of electrons in buckets. |But here the bucket has no hole! It's a cage with glass on all sides, and no wire goes in. The electrons get in only with a high voltage, right through the glass. And without voltage, they stay. For years! Not for ever: a U S B stick, that lies in a drawer for ten or twenty years, can lose bits. So photos that are really important should always live in two places.",
+   "cap": "A cage without a wire"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. A D RAM has four thousand and ninety six rows, and sixty four milliseconds. How much time is there from row to row? |Number two. In a flash byte stands three C, hexadecimal. Can you write one eight into it, without erasing? Look at every bit! |Number three. Our dice R O M gets the address one, zero, zero. Which lamps are on? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Two that hold each other, a bucket with a hole, a burnt fuse, and a cage of glass. Now you know, how silicon remembers. But the R A M is so slow for the processor: five minutes, you remember? In the next lesson, we put a small notebook in between, and suddenly the computer is ten times faster. It's called cache. This is Get Your Roots. See you there.",
+   "cap": "Next: cache memory"
+  }
+ ]
+}

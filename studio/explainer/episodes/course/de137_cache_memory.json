@@ -1,0 +1,760 @@
+{
+ "id": "de137",
+ "title": "Cache Memory",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "The idea: a notebook on your desk",
+  "why": "Why does this work at all?",
+  "amat": "Worked example 1: how fast is it in the middle?",
+  "direct": "Where does a block go? Way 1: direct mapping",
+  "full": "Way 2: any place you like",
+  "set": "Way 3: the clever middle",
+  "split": "Worked example 2: cut the address into three parts",
+  "split2": "Three caches, the same knife",
+  "lru": "Worked example 3: who has to go? LRU",
+  "fifo": "The same list with FIFO",
+  "levels": "Real example 1: exactly here, L1, L2, L3 in a processor",
+  "x3d": "Real example 2: a processor with a second floor",
+  "solve": "The hook, solved",
+  "d1": "Common doubt: what happens, when the processor writes?",
+  "d2": "Common doubt: can I make the cache bigger, as I do with RAM?",
+  "d3": "Common doubt: does a small STM32 also have a cache?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "matwalk",
+   "go": "0.1",
+   "v0": 1.5
+  },
+  "title": {
+   "type": "title",
+   "n": 137,
+   "text": "Cache Memory",
+   "size": 1.5
+  },
+  "idea": {
+   "type": "cachebox",
+   "acc": "dec",
+   "map": "full",
+   "lnn": 4,
+   "st": [
+    {
+     "at": "0.2",
+     "a": 6
+    },
+    {
+     "at": "0.3",
+     "a": 6
+    },
+    {
+     "at": "0.4",
+     "a": 9
+    },
+    {
+     "at": "0.5",
+     "a": 6
+    }
+   ]
+  },
+  "why": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.0,
+   "hd": [
+    "what programs do",
+    "example",
+    "name"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    5.6,
+    4.2,
+    4.4
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "use the same thing again",
+     "i in a loop",
+     "temporal locality"
+    ],
+    [
+     "use the neighbor next",
+     "a[0], a[1], a[2] …",
+     "spatial locality"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "amat": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "hits",
+    "1 ns always",
+    "misses × 100 ns",
+    "together"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "red",
+    "bin"
+   ],
+   "ws": [
+    2.4,
+    3.0,
+    4.2,
+    2.8
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "0 %",
+     "0",
+     "100",
+     "100 ns"
+    ],
+    [
+     "80 %",
+     "1",
+     "0.20 × 100 = 20",
+     "21 ns"
+    ],
+    [
+     "90 %",
+     "1",
+     "0.10 × 100 = 10",
+     "11 ns"
+    ],
+    [
+     "95 %",
+     "1",
+     "0.05 × 100 = 5",
+     "6 ns"
+    ],
+    [
+     "99 %",
+     "1",
+     "0.01 × 100 = 1",
+     "2 ns"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "direct": {
+   "type": "cachebox",
+   "acc": "dec",
+   "map": "direct",
+   "lnn": 4,
+   "st": [
+    {
+     "at": "0.2",
+     "a": 5
+    },
+    {
+     "at": "0.3",
+     "a": 2
+    },
+    {
+     "at": "0.4",
+     "a": 9
+    },
+    {
+     "at": "0.5",
+     "a": 5
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "rest of block ÷ 4 = line",
+     "x": 1.4,
+     "y": 4.75,
+     "h": 0.44,
+     "c": "dec"
+    }
+   ]
+  },
+  "full": {
+   "type": "cachebox",
+   "acc": "oct",
+   "map": "full",
+   "lnn": 4,
+   "st": [
+    {
+     "at": "0.1",
+     "a": 5
+    },
+    {
+     "at": "0.1",
+     "a": 2
+    },
+    {
+     "at": "0.2",
+     "a": 9
+    },
+    {
+     "at": "0.3",
+     "a": 5
+    }
+   ]
+  },
+  "set": {
+   "type": "cachebox",
+   "acc": "bin",
+   "map": "set2",
+   "lnn": 4,
+   "st": [
+    {
+     "at": "0.1",
+     "a": 5
+    },
+    {
+     "at": "0.2",
+     "a": 9
+    },
+    {
+     "at": "0.3",
+     "a": 5
+    },
+    {
+     "at": "0.3",
+     "a": 9
+    }
+   ]
+  },
+  "split": {
+   "type": "bitsplit",
+   "acc": "hex",
+   "grp": [
+    6,
+    6,
+    4
+   ],
+   "labs": [
+    "tag: who?",
+    "index: which line?",
+    "offset: which byte?"
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "b": "0001001000110100",
+     "nm": "0x1234",
+     "say": "miss",
+     "sat": "0.2",
+     "c": "red"
+    },
+    {
+     "at": "0.3",
+     "b": "0001001000111000",
+     "nm": "0x1238",
+     "say": "hit",
+     "c": "bin"
+    },
+    {
+     "at": "0.4",
+     "b": "0101001000110100",
+     "nm": "0x5234",
+     "say": "miss",
+     "c": "red"
+    }
+   ]
+  },
+  "split2": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "cache",
+    "lines",
+    "sets",
+    "offset",
+    "index",
+    "tag (32 bits)"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "oct",
+    "hex",
+    "bin",
+    "dec"
+   ],
+   "ws": [
+    4.9,
+    1.6,
+    1.5,
+    1.7,
+    1.7,
+    2.8
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "1 KB, 16 B, direct",
+     "64",
+     "64",
+     "4",
+     "6",
+     "22"
+    ],
+    [
+     "32 KB, 64 B, 8 ways",
+     "512",
+     "64",
+     "6",
+     "6",
+     "20"
+    ],
+    [
+     "4 KB, 32 B, 4 ways",
+     "128",
+     "32",
+     "5",
+     "5",
+     "22"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "lru": {
+   "type": "cachebox",
+   "acc": "bin",
+   "map": "full",
+   "lnn": 3,
+   "pol": "lru",
+   "st": [
+    {
+     "at": "0.1",
+     "a": 1
+    },
+    {
+     "at": "0.2",
+     "a": 2
+    },
+    {
+     "at": "0.3",
+     "a": 3
+    },
+    {
+     "at": "0.4",
+     "a": 1
+    },
+    {
+     "at": "0.5",
+     "a": 4
+    },
+    {
+     "at": "0.6",
+     "a": 1
+    },
+    {
+     "at": "0.7",
+     "a": 2
+    }
+   ],
+   "rows": [
+    {
+     "at": "+2.0",
+     "t": "full! who has to go?",
+     "x": 1.4,
+     "y": 4.75,
+     "h": 0.44,
+     "c": "red"
+    }
+   ]
+  },
+  "fifo": {
+   "type": "cachebox",
+   "acc": "red",
+   "map": "full",
+   "lnn": 3,
+   "pol": "fifo",
+   "st": [
+    {
+     "at": "0.1",
+     "a": 1
+    },
+    {
+     "at": "0.1",
+     "a": 2
+    },
+    {
+     "at": "0.1",
+     "a": 3
+    },
+    {
+     "at": "0.2",
+     "a": 1
+    },
+    {
+     "at": "0.3",
+     "a": 4
+    },
+    {
+     "at": "0.4",
+     "a": 1
+    },
+    {
+     "at": "0.5",
+     "a": 2
+    }
+   ]
+  },
+  "levels": {
+   "type": "memtower",
+   "acc": "dec",
+   "hd": [
+    "size",
+    "time"
+   ],
+   "its": [
+    {
+     "at": "0.1",
+     "nm": "L1, in each core",
+     "l": "32 – 48 KB",
+     "r": "about 1 ns"
+    },
+    {
+     "at": "0.2",
+     "nm": "L2, in each core",
+     "l": "1 – 2 MB",
+     "r": "about 4 ns"
+    },
+    {
+     "at": "0.3",
+     "nm": "L3, for all cores",
+     "l": "30 MB and more",
+     "r": "about 15 ns"
+    },
+    {
+     "at": "0.4",
+     "nm": "RAM",
+     "l": "16 GB",
+     "r": "about 100 ns"
+    }
+   ]
+  },
+  "x3d": {
+   "type": "x3dchip",
+   "acc": "hex",
+   "steps": [
+    "+0.2",
+    "0.1"
+   ]
+  },
+  "solve": {
+   "type": "matwalk",
+   "go": "+0.6",
+   "v0": 1.3,
+   "rows": [
+    {
+     "at": "0.2",
+     "t": "16",
+     "x": 0,
+     "y": 1.9,
+     "h": 0.5,
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "t": "against 64",
+     "x": 0,
+     "y": 1.2,
+     "h": 0.4,
+     "c": "red"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "stab",
+   "dy": 1.05,
+   "hd": [
+    "rule",
+    "cache",
+    "RAM",
+    "good / bad"
+   ],
+   "cds": [
+    "dec",
+    "bin",
+    "oct",
+    "white"
+   ],
+   "ws": [
+    3.0,
+    1.9,
+    4.6,
+    5.0
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "write through",
+     "at once",
+     "at once, too",
+     "simple, but slow"
+    ],
+    [
+     "write back",
+     "at once",
+     "only when it leaves",
+     "fast, needs a dirty bit"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "memtower",
+   "hd": [
+    "size",
+    "time"
+   ],
+   "its": [
+    {
+     "at": "+0.2",
+     "nm": "desk",
+     "l": "3 books",
+     "r": "1 second"
+    },
+    {
+     "at": "0.1",
+     "nm": "shelf",
+     "l": "50 books",
+     "r": "10 seconds"
+    },
+    {
+     "at": "0.2",
+     "nm": "library",
+     "l": "100,000 books",
+     "r": "1 hour"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "bin",
+   "type": "stab",
+   "dy": 1.05,
+   "hd": [
+    "chip",
+    "clock",
+    "flash needs",
+    "help"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "red",
+    "bin"
+   ],
+   "ws": [
+    2.9,
+    2.2,
+    3.2,
+    5.6
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "STM32F103",
+     "72 MHz",
+     "2 extra ticks",
+     "small prefetch buffer"
+    ],
+    [
+     "STM32F407",
+     "168 MHz",
+     "5 extra ticks",
+     "small cache for the flash"
+    ],
+    [
+     "STM32F7, H7",
+     "216 MHz +",
+     "more",
+     "real L1 cache"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "oct",
+   "cards": [
+    [
+     "98 % hits, 1 and 100 ns",
+     "oct"
+    ],
+    [
+     "8 KB, 32 B, 2 ways",
+     "dec"
+    ],
+    [
+     "LRU, 3: 7 8 9 7 5 8",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "A",
+    "b": "CLK",
+    "S": "HIT",
+    "C": "",
+    "t": "L1"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "why",
+  "amat",
+  "split",
+  "split2",
+  "levels",
+  "solve",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Here are two programs. Both add up the same table with one hundred million numbers. Same computer, same result. Only two letters are swapped. |The left one goes row by row, the right one goes column by column. I've really measured it, on a real computer. The left one: about a tenth of a second. The right one: one point four seconds. More than ten times slower! Not one more addition, not one more number. So what does the processor do in all that time? It waits. And the reason is a tiny memory, that nobody sees: the cache.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and thirty seven, |cache memory. At the end, you'll understand exactly, why the left program wins, and you can write such programs yourself.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "Think of an exam week. The big library is far away, and every way takes time. So you borrow a book, and keep it on your desk. |The desk is the cache. Small, but near. The library is the R A M. |The processor wants block six. The desk is empty: that's a miss. So it has to go to the R A M, one hundred nanoseconds, and a copy stays on the desk. |It wants block six again. There it is: a hit! One nanosecond. |Block nine: a miss, a new trip. |And block six once more: hit. The first time costs much, every further time is nearly for free.",
+   "cap": "Hit = it's here. Miss = fetch it"
+  },
+  {
+   "scene": "why",
+   "say": "The cache is a thousand times smaller than the R A M. So why does it have the right thing nearly every time? Because programs have habits, just like you. |First: what you've just used, you'll soon use again. The counter of a loop is needed in every round. That's called locality in time. |And second: if you use one thing, you'll soon use its neighbor. After a zero comes a one, then a two. That's locality in space. So the cache never fetches a single byte, but always a whole block, mostly sixty four bytes. The neighbors come along for free!",
+   "cap": "Again, and next door"
+  },
+  {
+   "scene": "amat",
+   "say": "What does it bring? Let's calculate the middle. One nanosecond for looking into the cache, that's always needed. And for every miss, one hundred nanoseconds more. |Without a cache: one hundred. |With eighty percent hits: one, plus twenty. Twenty one nanoseconds. |Ninety percent: eleven. |Ninety five: six. |Ninety nine: only two! Do you see something? From ninety to ninety nine, it doesn't sound like much. But the computer waits five times less. In a cache, the last few percent decide everything.",
+   "cap": "1 + misses × 100"
+  },
+  {
+   "scene": "direct",
+   "say": "Now the important question. If a new block comes, where do we put it? And how do we find it again quickly? The simplest way: every block has exactly one place. |With four lines: block number, divided by four, and the rest is the line. The colors show it. That's called direct mapping. |Block five: five divided by four, rest one. Line one. A miss, it's fetched. |Block two: line two. |Block nine: rest one, too! So line one again, and block five has to go. |Block five again: miss! Although two lines are completely empty. It's quick, because there's only one place to look. But two blocks can fight for one line.",
+   "cap": "Line = block mod 4"
+  },
+  {
+   "scene": "full",
+   "say": "The other extreme: a block may lie anywhere. That's called fully associative. |The same blocks again: five and two. Two misses. |Block nine: there's still a free line. |And now block five: hit! No more fighting. But there's a price. The processor doesn't know, where the block lies. So it has to look into all lines at the same moment, with one comparator for each line. For four lines that's fine. For five hundred lines, it's much too big and too slow.",
+   "cap": "Anywhere, but compare everywhere"
+  },
+  {
+   "scene": "set",
+   "say": "So engineers took the middle: set associative. The lines are put together in small groups, here two sets with two places each. A block has a fixed set, but inside the set, it may sit where it wants. |Block five is odd, so it goes to set one. |Block nine is odd, too: the same set, but there's a second chair! |Five again: hit. Nine again: hit. Both live side by side in peace. And the processor has to compare only two places. Real processors use four, eight, or sixteen chairs in every set. This is what works in your phone right now.",
+   "cap": "Fixed set, free place inside"
+  },
+  {
+   "scene": "split",
+   "say": "Now the exam question that everybody fears. But it's only cutting! A cache with sixty four lines, and sixteen bytes in every line. The address has sixteen bits. |We cut from the right. Sixteen bytes in a line need four bits: which byte? Sixty four lines need six bits: which line? And the rest is the tag. That's the name on the label, so that we know, whose block is lying there. |Address one two three four: line thirty five, tag four. The line is empty, so it's a miss. |One two three eight: the same line, the same tag, only another byte. Hit! That's the neighbor, that came along. |Five two three four: line thirty five again, but the tag is twenty. Somebody else's name! Miss, and the old block has to go.",
+   "cap": "Byte, line, and the rest is the name"
+  },
+  {
+   "scene": "split2",
+   "say": "Let's do that with three caches, and an address with thirty two bits. |One kilobyte, sixteen bytes in a line: sixty four lines. Four bits and six bits. Thirty two minus ten: the tag has twenty two. |Now a real one, as it sits in many processors: thirty two kilobytes, sixty four bytes in a line, eight ways. That's five hundred and twelve lines, divided by eight makes sixty four sets. Six bits, six bits, and twenty for the tag. |Four kilobytes, thirty two bytes, four ways: one hundred and twenty eight lines, thirty two sets. Five, five, and twenty two. Always the same: size, divided by line, divided by ways.",
+   "cap": "Sets = size ÷ line ÷ ways"
+  },
+  {
+   "scene": "lru",
+   "say": "The cache is full, and a new block comes. Who has to go? There are three rules. We begin with the best one: throw out the one, that nobody has used for the longest time. In short, L R U, least recently used. Three places. |One: miss. |Two: miss. |Three: miss. Now it's full. |One: hit! So one is fresh again. |Now four. Who was unused for the longest time? Two! So two has to go. |One again: hit. |And two: miss, unlucky. Two hits, five misses.",
+   "cap": "LRU: the longest unused one goes"
+  },
+  {
+   "scene": "fifo",
+   "say": "The second rule is simpler: first in, first out. Who came first, has to go first. No matter, how popular he is. |The same list again: one, two, three. |One: hit. |Now four: the oldest one is number one. Out! |But the program wants one again. Miss! It threw away the most popular block. |And two: gone as well! When one came back, two was the oldest, and had to leave. So one hit, and six misses. The third rule is to roll a dice. That sounds silly, but with many places, it's surprisingly good, and it needs hardly any hardware.",
+   "cap": "FIFO: the oldest one goes"
+  },
+  {
+   "scene": "levels",
+   "say": "One desk isn't enough. Open the task manager of Windows, tab performance, and you'll find them yourself: L one, L two, L three. |L one: in every core, tiny, but as fast as the processor. |L two: the shelf behind you. Bigger, a bit slower. |L three: the cupboard in the corridor, that all cores share. |And only then the long way to the R A M. The processor looks first into L one, then L two, then L three. In most programs, more than nine of ten questions are already answered at the first desk.",
+   "cap": "Small and near → big and far"
+  },
+  {
+   "scene": "x3d",
+   "say": "Is more cache really worth it? In two thousand and twenty two, a company tried something crazy. It took a finished processor with thirty two megabytes of L three cache. |And it put a second chip with sixty four megabytes on top of it! Like a second floor, connected with thousands of tiny copper connections. The clock even became a bit slower. And still, many games ran about fifteen percent faster. Only because the processor had to wait less. It's called Ryzen seven, fifty eight hundred X three D. So the question isn't only, how fast can you calculate? But also: how long do you wait?",
+   "cap": "32 + 64 MB: less waiting"
+  },
+  {
+   "scene": "solve",
+   "say": "Now you can solve the puzzle. In the memory, a table lies row by row, one number after the other. |The left program walks along the row. First number: miss, red. But a whole block came along! So the next three are hits, green. |The right program jumps from row to row. Every jump lands in another block. And when it comes back, its block has already been thrown out. Red, red, red. Sixteen trips to the R A M against sixty four. In reality, even sixteen numbers fit into a block, so the difference is bigger. If you write a loop over a picture or a table: the inner loop has to go along the row. That's all!",
+   "cap": "Walk along the row, not down"
+  },
+  {
+   "scene": "d1",
+   "say": "Then there are suddenly two versions: the new one in the cache, and an old one in the R A M. |Way one, write through: always write both. Simple, but every writing waits for the R A M. |Way two, write back: write only into the cache, and make a little mark: dirty. Only when the block has to leave, it's written back. If you write into the same place a thousand times, that's only one trip instead of a thousand. Nearly all fast processors do it this way.",
+   "cap": "Both at once, or only at the end"
+  },
+  {
+   "scene": "d2",
+   "say": "No, the cache is built into the processor. You choose it, when you buy the computer. |And why don't they simply make the first one bigger? Because then it wouldn't be fast any more! On a desk with three books, you find everything at once. On a shelf with fifty, you have to search. |And signals need time, too. In a third of a nanosecond, even light comes only ten centimeters far, and signals on a chip are much slower. Small isn't a mistake here. Small is the reason why it's fast.",
+   "cap": "Small is why it's fast"
+  },
+  {
+   "scene": "d3",
+   "say": "A little one! The program lies in the flash, and flash is slow. |The small F one zero three has seventy two megahertz. The flash needs two extra ticks, and a small buffer fetches the next commands in advance. |The F four runs with one hundred and sixty eight megahertz, and would have to wait five ticks for every new line. So there's a small cache in front of the flash, and in most programs, you don't feel the waiting any more. |And the biggest ones have a real L one cache, like a P C. Then you even have to think about it in your program, when another part of the chip writes into the memory.",
+   "cap": "Even small chips hide the slow flash"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Ninety eight percent hits, one nanosecond for the cache, and one hundred for the R A M. How long does it take in the middle? |Number two. A cache with eight kilobytes, thirty two bytes in a line, and two ways. How many sets, and how many bits for offset and index? |Number three. Three places, L R U: seven, eight, nine, seven, five, eight. How many hits? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Again, and next door: that's the whole secret of the cache. Byte, line, name, and the longest unused one goes. Do you remember the dice from the last lesson? A memory replaced all the gates. In the next lesson, we make a whole family of chips out of this idea: chips, that are empty when you buy them, and become what you want. This is Get Your Roots. See you there.",
+   "cap": "Next: programmable logic devices"
+  }
+ ]
+}
