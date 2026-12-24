@@ -3,6 +3,7 @@
 0. The student: starts from zero, and we take them up to the advanced level. Diploma and engineering students both. Never use a word that no earlier lesson (or this one) has explained. Follow the order of the websites, from the base up.
 1. One topic, one video. The topic list comes from both websites; nothing is left out.
 2. Order: hook, topic step by step, worked examples, 2 to 3 real-world examples of how the thing really works, common doubts, practice.
+   - **Several numbers for every method (owner, 24 December 2026).** One example is not enough. Every method and every circuit that calculates is shown with at least three different numbers, and each one is worked through bit by bit, with the start, the direction and every carry visible: an easy one, one with a special case (a carry that runs through, a borrow, a zero), and a bigger or surprising one. The student must be able to say what happens next before the picture shows it.
    - **Every lesson has new applications** that make the student say "I did not know that". Never the same one twice: APPLICATIONS.md lists the used ones and the ideas.
    - **Common doubts are part of every lesson** (3 to 4 of them, `L.doubts(...)`). Heading "Common doubt: ...", never "shy". Every doubt is shown with something to count, stack, weigh or see breaking (src/course/doubts.tsx), never answered with text.
    - **Always show the direction.** When a method runs over digits, the student must see where it starts, which way it goes, and which digit is being used now (start: MSB, arrow, pointer). Say it too.

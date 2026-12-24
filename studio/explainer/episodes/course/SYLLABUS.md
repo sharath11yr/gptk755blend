@@ -113,7 +113,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 89. Comparator (written)
 90. Parity Generator and Checker (written)
 91. Code Converters: Binary and BCD (written)
-92. Binary and Gray Code Converter
+92. Binary and Gray Code Converter (written)
 93. BCD and Excess-3 Converter
 94. Arithmetic Logic Unit (ALU)
 95. Hazards

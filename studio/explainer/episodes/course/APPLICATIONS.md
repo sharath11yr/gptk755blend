@@ -99,6 +99,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 89 Comparator | price tags 999 and 1000 and the left digit (hook), solar panel that follows the sun, LED half bright with a counter and a comparison (PWM), minus 1 looks like 15 (doubt) |
 | 90 Parity Generator and Checker | seven people with hats in a row (hook, solved), black stripe of a bank card with parity in two directions, Nimatron of 1940: game with matches won by even columns |
 | 91 Code Converters: Binary and BCD | Excel 2007 showing 100,000 instead of 65,535 (hook, solved), radio clock that hears the time as BCD (Germany), pi with 5 trillion digits: 8 of 90 days only for translating |
+| 92 Binary and Gray Code Converter | sixteen group photos of four friends where only one person moves (hook, solved), Beckett's play with four actors, wind turbine that knows its direction after a power cut, height of a plane sent in steps of 100 feet |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

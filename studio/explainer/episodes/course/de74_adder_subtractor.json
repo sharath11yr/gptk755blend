@@ -10,7 +10,9 @@
   "switch": "XOR: a NOT gate with a switch",
   "both": "One wire: plus or minus",
   "neg": "Worked example 1: three minus five",
-  "over": "Worked example 2: the alarm lamp",
+  "sub2": "Worked example 2: seven minus four",
+  "sub3": "Worked example 3: two minus seven",
+  "over": "Worked example 4: the alarm lamp",
   "song": "Real example 1: remove the singer from a song",
   "scoot": "Real example 2: a scooter that never falls",
   "d1": "Common doubt: minus, and the last carry is 1. Is that a mistake?",
@@ -190,6 +192,58 @@
      "M": 1,
      "D": 24,
      "t": "1110 = − 2"
+    }
+   ]
+  },
+  "sub2": {
+   "type": "asrow",
+   "acc": "bin",
+   "st": [
+    {
+     "at": "+0.0",
+     "A": 7,
+     "B": 4,
+     "M": 1,
+     "idle": 1
+    },
+    {
+     "at": "0.1",
+     "A": 7,
+     "B": 4,
+     "M": 1,
+     "go": [
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.5"
+     ],
+     "t": "0011 = 3"
+    }
+   ]
+  },
+  "sub3": {
+   "type": "asrow",
+   "acc": "oct",
+   "st": [
+    {
+     "at": "+0.0",
+     "A": 2,
+     "B": 7,
+     "M": 1,
+     "idle": 1
+    },
+    {
+     "at": "0.1",
+     "A": 2,
+     "B": 7,
+     "M": 1,
+     "go": [
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.5"
+     ],
+     "t": "1011 = − 5"
     }
    ]
   },
@@ -376,6 +430,16 @@
    "scene": "neg",
    "say": "What, if the first number is smaller? Three minus five. |Five is zero one zero one. Flipped, it is one zero one zero. Plus three, and plus one. One, one, one, zero. |Now look at the last carry on the left. It is zero! In the example before, it was one. So for minus, the last carry says: one, everything is fine. Zero, the answer is below zero. |And one one one zero is minus two, in two's complement. So the machine is right, again.",
    "cap": "Minus and last carry 0: the answer is negative"
+  },
+  {
+   "scene": "sub2",
+   "say": "Slowly now, column by column. Seven minus four. |Four is zero, one, zero, zero. Flipped, it is one, zero, one, one. And the first carry in is one. |One, one, and the carry. Three! Write one, carry one. |One, one, and the carry. Again one, carry one. |One, zero, and the carry. Zero, carry one. |Zero, one, and the carry. Zero, carry one. The last carry is one, so the answer is not negative. Zero, zero, one, one. Three!",
+   "cap": "Flip B, start with carry 1"
+  },
+  {
+   "scene": "sub3",
+   "say": "And two minus seven? |Seven is zero, one, one, one. Flipped: one, zero, zero, zero. The first carry in is one. |Zero, zero, and the carry. One, no carry. |One and zero. One. |Zero and zero. Zero. |Zero and one. One, and no carry. The last carry is zero, so the answer is negative. One, zero, one, one is minus five. Correct!",
+   "cap": "Last carry 0: negative"
   },
   {
    "scene": "over",
