@@ -88,6 +88,9 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 78 Multiplexer | four trains and one track out (hook), game pad with 8 buttons on 6 wires, plug that fits both ways, Arduino with 6 pins and one measuring part (doubt), two songs mixed or chosen (doubt) |
 | 79 Building Bigger Multiplexers | knockout cup with 7 matches (hook), 96 cells in the battery of an electric car, needle with 960 points and 384 channels in the brain |
 | 80 Boolean Functions with a Multiplexer | exam answers in eight boxes (hook), drum machine with 8 switches, mystery chip in a phone with 3,520 small tables |
+| 81 Multiplexer as a Universal Gate | umbrella or sunglasses (hook), dark mode of a phone, step 'choose' of SHA-256 behind the lock in the browser |
+| 82 Demultiplexer | suitcase on the airport belt (hook), 24 calls on one telephone line (T1), bar code out of DNA for four patients, taxi and cash swapped by one place (doubt) |
+| 83 Decoder | glowing number tube of the 1960s (hook, and the number 12 as a doubt), one row of 65,536 in a memory chip, buzzer in the food court, cable with 65,536 wires (doubt) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

@@ -1,0 +1,586 @@
+{
+ "id": "de81",
+ "title": "Multiplexer as a Universal Gate",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "nt": "The NOT: if A, then 0, else 1",
+  "and": "The AND: if A, then B, else 0",
+  "or": "The OR: if A, then 1, else B",
+  "xor": "Worked example 1: XOR needs a second one",
+  "all": "Worked example 2: how many for each gate?",
+  "nand": "Worked example 3: the NAND",
+  "shan": "Worked example 4: take a function apart",
+  "dark": "Real example 1: dark mode",
+  "sha": "Real example 2: the lock in your browser",
+  "d1": "Common doubt: then why do we still use normal gates?",
+  "d2": "Common doubt: must A go to the select line?",
+  "d3": "Common doubt: what if I swap the two inputs by mistake?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "rainif",
+   "acc": "oct",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 81,
+   "text": "Multiplexer as a Universal Gate",
+   "size": 0.75
+  },
+  "nt": {
+   "type": "muxnet",
+   "acc": "hex",
+   "out": "M",
+   "k": 1.5,
+   "boxes": [
+    {
+     "n": "M",
+     "x": -0.9,
+     "y": 1.4,
+     "a": "1",
+     "b": "0",
+     "s": "A"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.2",
+     "vl": {
+      "A": 0
+     }
+    },
+    {
+     "at": "0.3",
+     "vl": {
+      "A": 1
+     }
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "if A: 0",
+     "x": 5.7,
+     "y": 4.0,
+     "h": 0.5,
+     "c": "dec"
+    },
+    {
+     "at": "0.1",
+     "t": "else: 1",
+     "x": 5.7,
+     "y": 3.2,
+     "h": 0.5,
+     "c": "dec"
+    }
+   ]
+  },
+  "and": {
+   "type": "tabmux",
+   "acc": "bin",
+   "fold": 1,
+   "vars": "AB",
+   "F": "0001",
+   "name": "Y",
+   "go": [
+    "0.1",
+    "0.2"
+   ],
+   "st": [
+    {
+     "at": "0.3",
+     "s": 3
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "A = 0:  always 0",
+     "x": -5.4,
+     "y": -0.55,
+     "h": 0.5,
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "t": "A = 1:  Y = B",
+     "x": -5.4,
+     "y": -1.3,
+     "h": 0.5,
+     "c": "oct"
+    }
+   ]
+  },
+  "or": {
+   "type": "tabmux",
+   "acc": "dec",
+   "fold": 1,
+   "vars": "AB",
+   "F": "0111",
+   "name": "Y",
+   "go": [
+    "0.1",
+    "0.2"
+   ],
+   "st": [
+    {
+     "at": "0.3",
+     "s": 1
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "A = 0:  Y = B",
+     "x": -5.4,
+     "y": -0.55,
+     "h": 0.5,
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "t": "A = 1:  always 1",
+     "x": -5.4,
+     "y": -1.3,
+     "h": 0.5,
+     "c": "oct"
+    }
+   ]
+  },
+  "xor": {
+   "type": "muxnet",
+   "acc": "hex",
+   "out": "M",
+   "boxes": [
+    {
+     "n": "N",
+     "x": -3.4,
+     "y": 0.6,
+     "a": "1",
+     "b": "0",
+     "s": "B",
+     "at": "0.3",
+     "t": "NOT"
+    },
+    {
+     "n": "M",
+     "x": 3.2,
+     "y": 2.3,
+     "a": "B",
+     "b": "#N",
+     "s": "A",
+     "nt": "B̄"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.4",
+     "vl": {
+      "A": 1,
+      "B": 0
+     }
+    },
+    {
+     "at": "0.5",
+     "vl": {
+      "A": 1,
+      "B": 1
+     }
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "till": "0.4",
+     "t": "A = 0:  Y = B",
+     "x": -4.6,
+     "y": 4.4,
+     "h": 0.5,
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "till": "0.4",
+     "t": "A = 1:  Y = not B",
+     "x": -4.6,
+     "y": 3.6,
+     "h": 0.5,
+     "c": "oct"
+    }
+   ]
+  },
+  "all": {
+   "type": "recipec",
+   "acc": "dec",
+   "dy": 0.98,
+   "y": 4.2,
+   "cards": [
+    {
+     "at": "0.1",
+     "t": "NOT",
+     "e": "1",
+     "c": "hex"
+    },
+    {
+     "at": "0.1",
+     "t": "AND",
+     "e": "1",
+     "c": "bin"
+    },
+    {
+     "at": "0.1",
+     "t": "OR",
+     "e": "1",
+     "c": "oct"
+    },
+    {
+     "at": "0.2",
+     "t": "NAND",
+     "e": "2",
+     "c": "red"
+    },
+    {
+     "at": "0.2",
+     "t": "NOR",
+     "e": "2",
+     "c": "red"
+    },
+    {
+     "at": "0.2",
+     "t": "XOR, XNOR",
+     "e": "2",
+     "c": "red"
+    }
+   ]
+  },
+  "nand": {
+   "type": "tabmux",
+   "acc": "red",
+   "fold": 1,
+   "vars": "AB",
+   "F": "1110",
+   "name": "Y",
+   "go": [
+    "0.1",
+    "0.2"
+   ],
+   "st": [
+    {
+     "at": "0.3",
+     "s": 3
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "A = 0:  always 1",
+     "x": -5.4,
+     "y": -0.55,
+     "h": 0.5,
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "t": "A = 1:  not B",
+     "x": -5.4,
+     "y": -1.3,
+     "h": 0.5,
+     "c": "oct"
+    }
+   ]
+  },
+  "shan": {
+   "type": "muxnet",
+   "acc": "oct",
+   "out": "M",
+   "boxes": [
+    {
+     "n": "N",
+     "x": -3.4,
+     "y": 0.7,
+     "a": "C",
+     "b": "1",
+     "s": "B",
+     "at": "0.3",
+     "t": "B + C"
+    },
+    {
+     "n": "M",
+     "x": 3.2,
+     "y": 2.3,
+     "a": "C",
+     "b": "#N",
+     "s": "A"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.4",
+     "vl": {
+      "A": 1,
+      "B": 1,
+      "C": 0
+     }
+    }
+   ],
+   "rows": [
+    {
+     "at": "+0.3",
+     "till": "0.4",
+     "t": "Y = A · B + C",
+     "x": -4.6,
+     "y": 4.6,
+     "h": 0.55
+    },
+    {
+     "at": "0.1",
+     "till": "0.4",
+     "t": "A = 0:  Y = C",
+     "x": -4.6,
+     "y": 3.8,
+     "h": 0.46,
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "till": "0.4",
+     "t": "A = 1:  Y = B + C",
+     "x": -4.6,
+     "y": 3.1,
+     "h": 0.46,
+     "c": "oct"
+    }
+   ]
+  },
+  "dark": {
+   "type": "darkmode",
+   "acc": "hex",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "sha": {
+   "type": "choosebits",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "trprice",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "tabmux",
+   "fold": 1,
+   "vars": "BA",
+   "F": "0111",
+   "name": "Y",
+   "go": [
+    "0.1"
+   ],
+   "rows": [
+    {
+     "at": "0.2",
+     "t": "if B: 1",
+     "x": -5.4,
+     "y": -0.55,
+     "h": 0.5,
+     "c": "dec"
+    },
+    {
+     "at": "0.2",
+     "t": "else: A",
+     "x": -5.4,
+     "y": -1.3,
+     "h": 0.5,
+     "c": "dec"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "red",
+   "type": "muxnet",
+   "out": "M",
+   "k": 1.5,
+   "boxes": [
+    {
+     "n": "M",
+     "x": -0.9,
+     "y": 1.4,
+     "a": "B",
+     "b": "0",
+     "s": "A"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "vl": {
+      "A": 1,
+      "B": 1
+     }
+    },
+    {
+     "at": "0.2",
+     "vl": {
+      "A": 0,
+      "B": 1
+     }
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.2",
+     "t": "A′ · B",
+     "x": 5.7,
+     "y": 4.0,
+     "h": 0.55,
+     "c": "red"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "I0 = B, I1 = 1: which gate?",
+     "bin"
+    ],
+    [
+     "NOR: I0 = ?, I1 = ?",
+     "oct"
+    ],
+    [
+     "XNOR: how many 2:1?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "I0",
+    "b": "I1",
+    "d": "A",
+    "S": "Y?",
+    "C": "",
+    "t": "2:1 MUX"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "all",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You leave the house, and look at the sky. |If it rains, you take the umbrella. |Else, you take the sunglasses. If, else. You do this a hundred times a day. |And it is a multiplexer! The rain is the select line. Today I show you, that every gate in the world is only such a sentence: if, and else.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson eighty one. |The multiplexer as a universal gate. One small part, and it can be all the others.",
+   "cap": ""
+  },
+  {
+   "scene": "nt",
+   "say": "We begin with the NOT. Say it as a sentence. |If A is one, then zero. Else, one. So input zero gets a one, and input one gets a zero. |A is zero. One comes out. |A is one. Zero comes out. That is a NOT, and we have used only a constant one and a constant zero.",
+   "cap": "NOT: write 1 and 0 on the inputs"
+  },
+  {
+   "scene": "and",
+   "say": "The AND. Let A go to the select line, and ask two questions. |First. What is the answer, if A is zero? Always zero. So input zero is a zero. |Second. What is the answer, if A is one? Then only B decides. So input one is B. |Both are one. B walks through, and the answer is one. If A, then B, else zero. Do you hear it? That is exactly what AND means.",
+   "cap": "Ask twice: A = 0? A = 1?"
+  },
+  {
+   "scene": "or",
+   "say": "Now the OR, with the same two questions. |A is zero. Then B must do it alone. Input zero is B. |A is one. Then everything is clear already. Input one is a one. |And test it. A is zero, and B is one. One! AND and OR are the same part. Only the wires on the left are different.",
+   "cap": "Same part, other wires"
+  },
+  {
+   "scene": "xor",
+   "say": "The XOR. One, if they are different. The two questions! |A is zero. Then the answer is B. |A is one. Then the answer is the opposite of B. But where do we get the opposite? |From a second multiplexer. You built it one minute ago, it is the NOT! |Test. One and zero. Different, so one. |One and one. The same, so zero. An XOR out of two multiplexers.",
+   "cap": "XOR: B, or the opposite of B"
+  },
+  {
+   "scene": "all",
+   "say": "The exam question. How many two to one multiplexers does every gate need? |NOT, AND, and OR need one. |NAND, NOR, XOR, and XNOR need two. Don't learn the list! Just ask: do I need the opposite of B somewhere? If yes, one more for the NOT.",
+   "cap": "Do I need the opposite of B? Then 2"
+  },
+  {
+   "scene": "nand",
+   "say": "Let us check it with the NAND. |A is zero. Then the answer is always one. |A is one. Then it is the opposite of B. There it is, so we need two. |One and one gives zero. Right! And now think of lesson forty. A NAND can build everything. A multiplexer can build a NAND. So the multiplexer can build everything, too. That is what universal means.",
+   "cap": "It can be a NAND, so it can be everything"
+  },
+  {
+   "scene": "shan",
+   "say": "And a whole function? A and B, or C. The same questions! |A is zero. Then only C is left. |A is one. Then B or C is left. |And that is an OR, so a second multiplexer. If B, then one, else C. |A and B are one, C is zero. One! Whatever the function is, take one letter, and ask twice. The rest gets smaller every time. Textbooks call it Shannon's expansion.",
+   "cap": "Take one letter, ask twice"
+  },
+  {
+   "scene": "dark",
+   "say": "Your phone has a light screen. |One touch, and everything is dark. Did somebody paint every point again? No! Every colour has two values, one for the day and one for the night. And one bit chooses. |Back to light. If dark, then this colour, else that one. This sentence is so common, that the processor in your phone has its own command for it. Its name is conditional select.",
+   "cap": "One bit chooses between two sets of colours"
+  },
+  {
+   "scene": "sha",
+   "say": "The small lock next to a web address. Behind it works a famous recipe with the name SHA two fifty six. It makes a fingerprint out of any file. |One of its steps is really called: choose. It takes three numbers. Where E is one, take the bit from F. Where E is zero, take it from G. You see it? Every column is a small multiplexer! |Thirty two of them side by side, and that for sixty four rounds. So the security of the internet stands on the part, that you have just learned.",
+   "cap": "If E: take F, else: take G"
+  },
+  {
+   "scene": "d1",
+   "say": "Because of the price. |A NAND needs four transistors. |A multiplexer out of gates needs twenty. Even with tricks, it stays bigger. So for one simple gate, take the gate. But if your box has a free multiplexer left, it can save you a whole new chip.",
+   "cap": "Universal, but not always cheap"
+  },
+  {
+   "scene": "d2",
+   "say": "No. Try the OR with B on the select line. |If B is zero, A is the answer. |If B is one, the answer is one. It is an OR again! For gates with two equal inputs, it doesn't matter. For bigger functions, take the letter that makes the rest small.",
+   "cap": "Any letter can choose"
+  },
+  {
+   "scene": "d3",
+   "say": "Then you get another gate. This should be an AND, but zero and B are swapped. |One and one gives zero. Wrong! |But zero and one gives one. It is now: not A, and B. No smoke, no error, only a wrong answer. So always test the line where all inputs are one.",
+   "cap": "Swapped inputs: another gate"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Input zero is B, and input one is a one. A chooses. Which gate is it? |Number two. Build a NOR. What do you write on the two inputs? Ask your two questions! |Number three. How many small multiplexers does an XNOR need? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "We have seen many inputs and one output. Now turn the box around. One letter comes in, and it must find the right door out of thousands. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: the demultiplexer"
+  }
+ ],
+ "letterA": "gate"
+}

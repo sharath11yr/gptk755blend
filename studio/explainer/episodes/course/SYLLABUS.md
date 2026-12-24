@@ -102,9 +102,9 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 78. Multiplexer (written)
 79. Building Bigger Multiplexers (written)
 80. Boolean Functions with a Multiplexer (written)
-81. Multiplexer as a Universal Gate
-82. Demultiplexer
-83. Decoder
+81. Multiplexer as a Universal Gate (written)
+82. Demultiplexer (written)
+83. Decoder (written)
 84. Circuits using a Decoder
 85. Encoder
 86. Priority Encoder

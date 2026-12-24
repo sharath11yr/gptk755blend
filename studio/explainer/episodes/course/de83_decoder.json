@@ -1,0 +1,620 @@
+{
+ "id": "de83",
+ "title": "Decoder",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "two": "Two bits in, four wires out",
+  "gates": "What is inside?",
+  "en": "The enable input",
+  "ex1": "Worked example 1: read a 3 to 8 decoder",
+  "ex2": "Worked example 2: 16 outputs out of two boxes",
+  "ex3": "Worked example 3: how many 2 to 4 for sixteen outputs?",
+  "mem": "Real example 1: one row out of 65,536",
+  "buzz": "Real example 2: the buzzer in the food court",
+  "d1": "Common doubt: isn't that the same as a demultiplexer?",
+  "d2": "Common doubt: why not simply one wire for each?",
+  "d3": "Common doubt: what if the number is 12, and the tube has only 0 to 9?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "nixie",
+   "acc": "dec",
+   "n0": 5,
+   "box": "0.2",
+   "st": [
+    {
+     "at": "+0.2",
+     "n": 5
+    }
+   ],
+   "auto": {
+    "at": "0.3",
+    "D": 11
+   }
+  },
+  "title": {
+   "type": "title",
+   "n": 83,
+   "text": "Decoder",
+   "size": 1.15
+  },
+  "two": {
+   "type": "decbox",
+   "acc": "dec",
+   "b": 2,
+   "x": -1.4,
+   "nm": "AB",
+   "st": [
+    {
+     "at": "0.1",
+     "v": 0
+    },
+    {
+     "at": "0.2",
+     "v": 1
+    },
+    {
+     "at": "0.3",
+     "v": 2
+    },
+    {
+     "at": "0.4",
+     "v": 3
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.4",
+     "t": "n bits: 2ⁿ outputs",
+     "x": 5.7,
+     "y": 2.1,
+     "h": 0.5,
+     "c": "dec"
+    }
+   ]
+  },
+  "gates": {
+   "type": "netlab",
+   "acc": "oct",
+   "v0": "00",
+   "ins": [
+    {
+     "n": "A",
+     "x": -7.0,
+     "y": 3.9
+    },
+    {
+     "n": "B",
+     "x": -7.0,
+     "y": 1.0
+    }
+   ],
+   "gs": [
+    {
+     "n": "NA",
+     "k": "not",
+     "x": -4.0,
+     "y": 3.2,
+     "in": [
+      "A"
+     ],
+     "s": 0.55,
+     "L": 0.3,
+     "c": "hex"
+    },
+    {
+     "n": "NB",
+     "k": "not",
+     "x": -4.0,
+     "y": 0.3,
+     "in": [
+      "B"
+     ],
+     "s": 0.55,
+     "L": 0.3,
+     "c": "hex"
+    },
+    {
+     "n": "U",
+     "k": "and",
+     "x": 1.0,
+     "y": 4.0,
+     "in": [
+      [
+       "NA",
+       -2.6
+      ],
+      [
+       "NB",
+       -1.9
+      ]
+     ],
+     "s": 0.7,
+     "L": 0.3,
+     "c": "bin"
+    },
+    {
+     "n": "V",
+     "k": "and",
+     "x": 1.0,
+     "y": 2.5,
+     "in": [
+      [
+       "NA",
+       -2.6
+      ],
+      [
+       "B",
+       -1.2
+      ]
+     ],
+     "s": 0.7,
+     "L": 0.3,
+     "c": "oct"
+    },
+    {
+     "n": "W",
+     "k": "and",
+     "x": 1.0,
+     "y": 1.0,
+     "in": [
+      [
+       "A",
+       -0.6
+      ],
+      [
+       "NB",
+       -1.9
+      ]
+     ],
+     "s": 0.7,
+     "L": 0.3,
+     "c": "dec"
+    },
+    {
+     "n": "X",
+     "k": "and",
+     "x": 1.0,
+     "y": -0.5,
+     "in": [
+      [
+       "A",
+       -0.6
+      ],
+      [
+       "B",
+       -1.2
+      ]
+     ],
+     "s": 0.7,
+     "L": 0.3,
+     "c": "hex"
+    }
+   ],
+   "outs": [
+    {
+     "of": "U",
+     "n": "",
+     "x": 3.6,
+     "y": 4.0,
+     "c": "bin"
+    },
+    {
+     "of": "V",
+     "n": "",
+     "x": 3.6,
+     "y": 2.5,
+     "c": "oct"
+    },
+    {
+     "of": "W",
+     "n": "",
+     "x": 3.6,
+     "y": 1.0,
+     "c": "dec"
+    },
+    {
+     "of": "X",
+     "n": "",
+     "x": 3.6,
+     "y": -0.5,
+     "c": "hex"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.3",
+     "v": "10"
+    }
+   ],
+   "labs": [
+    {
+     "at": "0.1",
+     "t": "Y0 = A′ · B′",
+     "x": 6.0,
+     "y": 4.0,
+     "h": 0.48,
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "t": "Y1 = A′ · B",
+     "x": 6.0,
+     "y": 2.5,
+     "h": 0.48,
+     "c": "oct"
+    },
+    {
+     "at": "0.2",
+     "t": "Y2 = A · B′",
+     "x": 6.0,
+     "y": 1.0,
+     "h": 0.48,
+     "c": "dec"
+    },
+    {
+     "at": "0.2",
+     "t": "Y3 = A · B",
+     "x": 6.0,
+     "y": -0.5,
+     "h": 0.48,
+     "c": "hex"
+    }
+   ]
+  },
+  "en": {
+   "type": "decbox",
+   "acc": "bin",
+   "b": 2,
+   "nm": "AB",
+   "en": 1,
+   "enAt": "0.1",
+   "st": [
+    {
+     "at": "+0.2",
+     "v": 2
+    },
+    {
+     "at": "0.2",
+     "v": 2,
+     "e": 0
+    },
+    {
+     "at": "0.3",
+     "v": 2,
+     "e": 1
+    }
+   ]
+  },
+  "ex1": {
+   "type": "decbox",
+   "acc": "hex",
+   "b": 3,
+   "x": -1.2,
+   "nm": "ABC",
+   "en": 1,
+   "st": [
+    {
+     "at": "+0.0",
+     "v": 5,
+     "wait": 1
+    },
+    {
+     "at": "0.2",
+     "v": 5
+    },
+    {
+     "at": "0.3",
+     "v": 5,
+     "e": 0
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "101 = 4 + 1 = 5",
+     "x": 5.9,
+     "y": 3.6,
+     "h": 0.46,
+     "c": "dec"
+    }
+   ]
+  },
+  "ex2": {
+   "type": "dec16",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2"
+   ],
+   "st": [
+    {
+     "at": "0.3",
+     "v": 11
+    },
+    {
+     "at": "0.4",
+     "v": 3
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.3",
+     "till": "0.4",
+     "t": "1011 = 11",
+     "x": 6.0,
+     "y": 2.2,
+     "h": 0.65,
+     "c": "dec"
+    },
+    {
+     "at": "0.4",
+     "t": "0011 = 3",
+     "x": 6.0,
+     "y": 2.2,
+     "h": 0.65,
+     "c": "dec"
+    }
+   ]
+  },
+  "ex3": {
+   "type": "decgrid",
+   "acc": "bin",
+   "steps": [
+    "0.2",
+    "0.1"
+   ],
+   "st": [
+    {
+     "at": "0.3",
+     "v": 9
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.2",
+     "till": "0.3",
+     "t": "4 + 1 = 5",
+     "x": 6.8,
+     "y": 2.0,
+     "h": 0.55,
+     "c": "dec"
+    }
+   ]
+  },
+  "mem": {
+   "type": "memrow",
+   "acc": "bin",
+   "st": [
+    {
+     "at": "0.1",
+     "r": 40217
+    },
+    {
+     "at": "0.2",
+     "r": 9001
+    },
+    {
+     "at": "0.3",
+     "r": 61440
+    }
+   ]
+  },
+  "buzz": {
+   "type": "buzzers",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "0.1",
+     "n": 5
+    },
+    {
+     "at": "0.3",
+     "n": 2
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.2",
+     "t": "every buzzer: “is it my number?”",
+     "x": 3.4,
+     "y": -1.45,
+     "h": 0.42,
+     "c": "oct"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "hex",
+   "type": "twonames",
+   "steps": [
+    "+0.3",
+    "0.1"
+   ]
+  },
+  "d2": {
+   "acc": "red",
+   "type": "twocables",
+   "steps": [
+    "+0.2",
+    "0.1"
+   ]
+  },
+  "d3": {
+   "acc": "red",
+   "type": "nixie",
+   "st": [
+    {
+     "at": "+0.0",
+     "n": 12,
+     "on": []
+    },
+    {
+     "at": "0.1",
+     "n": 12,
+     "on": [
+      4,
+      8
+     ]
+    },
+    {
+     "at": "0.2",
+     "n": 12,
+     "on": []
+    }
+   ],
+   "rows": [
+    {
+     "at": "+0.3",
+     "till": "0.1",
+     "t": "all ANDs with 4 inputs",
+     "x": 4.6,
+     "y": -1.4,
+     "h": 0.42,
+     "c": "bin"
+    },
+    {
+     "at": "0.1",
+     "till": "0.2",
+     "t": "with don't cares",
+     "x": 4.6,
+     "y": -1.4,
+     "h": 0.42,
+     "c": "red"
+    },
+    {
+     "at": "0.2",
+     "t": "all ANDs with 4 inputs",
+     "x": 4.6,
+     "y": -1.4,
+     "h": 0.42,
+     "c": "bin"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "5 inputs: how many outputs?",
+     "bin"
+    ],
+    [
+     "A B C = 110, E = 1: which Y?",
+     "oct"
+    ],
+    [
+     "32 outputs: how many 3:8?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "A",
+    "b": "B",
+    "d": "E",
+    "S": "Y0?",
+    "C": "Y3?",
+    "t": "decoder"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is a number tube from the nineteen sixties. In the glass stand ten numbers out of thin wire, one behind the other. |But the clock counts with four bits. Four wires come in, and ten must go out. Who finds the right one? |A decoder. It reads the number, and only one wire gets power. |And now the clock can count. Today you learn how to build this box, and why no memory in the world works without it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson eighty three. |The decoder. A number goes in, and one single wire answers.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "We begin small. Two bits have four numbers, so the box has four outputs. |Zero, zero. Output zero is one, and all the others are zero. |Zero, one. Output one. |One, zero. Output two. |And one, one. Output three. Always exactly one. So with three bits you get eight outputs, and with n bits, two to the power of n.",
+   "cap": "One number in, one wire answers"
+  },
+  {
+   "scene": "gates",
+   "say": "Inside, every output has its own AND gate. |The first one listens for zero, zero. So it wants not A, and not B. |The second one waits for zero, one. The third for one, zero. The last for one, one. Every gate knows only its own number. |Now A is one, and B is zero. Three gates say no, and the third one says: that is me! Do you know these products? They are the minterms from the truth table. A decoder is a machine that makes all minterms at once.",
+   "cap": "Every gate knows only its own number"
+  },
+  {
+   "scene": "en",
+   "say": "And what if nobody should answer? With this box, one wire is always on. |So it gets one more input, the enable, E. It goes to all AND gates. |E is zero. All outputs are zero, whatever the number is. The box sleeps. |E is one, and it is awake again. It looks like a small thing. But in a minute, it lets us build big decoders out of small ones.",
+   "cap": "E = 0: nobody answers"
+  },
+  {
+   "scene": "ex1",
+   "say": "A decoder with three inputs. A is one, B is zero, C is one, and enable is one. Which output is on? |First the number. Four plus one is five. |So output five is one, and seven others are zero. |And here is the trap in many exams. Enable is zero! Now nothing is on. So always look at the enable first, and then at the number.",
+   "cap": "First E, then the number"
+  },
+  {
+   "scene": "ex2",
+   "say": "You need sixteen outputs, but you have only two boxes with eight. |Sixteen outputs need four bits, A, B, C, and D. Three of them go to both boxes. |And A chooses the box. It goes to the enable below directly, and to the enable above through a NOT. |Try eleven. One, zero, one, one. A is one, so the lower box is awake. Zero, one, one is three, and eight plus three is eleven. |Now A is zero. The upper box wakes up, and it is number three. Only one box is awake at any time.",
+   "cap": "The first bit wakes one of the boxes"
+  },
+  {
+   "scene": "ex3",
+   "say": "A favourite question. Sixteen outputs, but you may only use boxes with four. How many do you need? |Sixteen divided by four is four. So four boxes for the outputs. |But who wakes them? One more box in front. It has four outputs, and every one is the enable of one box. Four plus one is five. |Test it with nine. One, zero wakes the third box. Zero, one is its second output. And that is nine!",
+   "cap": "4 for the outputs, 1 that wakes them"
+  },
+  {
+   "scene": "mem",
+   "say": "Look into the memory chip of a phone or a laptop. The bits lie there in rows. In one typical block, there are more than sixty five thousand rows. |The processor sends only a number with sixteen bits. The decoder finds the row, and wakes it up. |Another number, another row. |This happens many millions of times in every second, while you scroll. Without decoders, you could have a memory, but nobody would ever find anything in it.",
+   "cap": "16 bits find one row"
+  },
+  {
+   "scene": "buzz",
+   "say": "You order a burger, and you get a plastic disc. When the food is ready, it shakes and blinks. But how does the kitchen reach only yours? |It sends your number by radio, to all of them. |Every disc hears it, and every disc asks only one thing. Is this my number? Exactly like the AND gates in the decoder. |Number two, and somebody else can eat. So a decoder doesn't have to be one box. It can sit at forty tables at the same time.",
+   "cap": "All hear it, one answers"
+  },
+  {
+   "scene": "d1",
+   "say": "Good eyes! Here is a demultiplexer. Data goes in, and the select lines choose the door. |Now hold the data at one, and give the wires new names. Data is called enable, and select is called the number. Nothing inside has changed! Many chips are really sold with both names. Demultiplexer, if you send data. Decoder, if you look for a number.",
+   "cap": "One circuit, two jobs"
+  },
+  {
+   "scene": "d2",
+   "say": "For four things you can do that. But think of the memory. Sixty five thousand wires! This would be the cable to one single chip. |With a number, sixteen wires are enough, and the decoder sits inside, at the end. Send a number over the long way, and make many wires only at the last moment. That is the whole idea.",
+   "cap": "A number travels, the wires stay short"
+  },
+  {
+   "scene": "d3",
+   "say": "Twelve is one, one, zero, zero. A good decoder looks at all four bits, finds nobody, and the tube stays dark. |But do you remember the don't cares? If the designer saves gates with them, the four and the eight both feel called, and glow together! |So the famous chip for these tubes checks everything. Dark is better than wrong. And people even use this trick, to hide a zero in front.",
+   "cap": "Dark is better than wrong"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. A decoder has five inputs. How many outputs can it have? |Number two. A, B, C are one, one, zero, and enable is one. Which output is on? |Number three. You need thirty two outputs, and you have boxes with eight. How many boxes give you the outputs? And think of who wakes them! Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "A decoder makes all minterms at once. So with one decoder and a few OR gates, we can build any function, even many of them at the same time. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: circuits using a decoder"
+  }
+ ],
+ "letterA": "gate"
+}

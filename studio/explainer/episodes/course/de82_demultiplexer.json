@@ -1,0 +1,513 @@
+{
+ "id": "de82",
+ "title": "Demultiplexer",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "two": "The smallest one: two outputs",
+  "gates": "What is inside?",
+  "four": "Four outputs: two select lines",
+  "ex1": "Worked example 1: which output?",
+  "ex2": "Worked example 2: build the big one",
+  "ex3": "Worked example 3: an adder out of a demultiplexer",
+  "t1": "Real example 1: 24 calls on one line",
+  "dna": "Real example 2: a bar code out of DNA",
+  "d1": "Common doubt: is the output 0, or just not chosen?",
+  "d2": "Common doubt: can I use a multiplexer backwards?",
+  "d3": "Common doubt: how does the other side know whose turn it is?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "bagsort",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "+0.3",
+     "s": 2
+    }
+   ],
+   "auto": "0.2"
+  },
+  "title": {
+   "type": "title",
+   "n": 82,
+   "text": "Demultiplexer",
+   "size": 1.1
+  },
+  "two": {
+   "type": "dmbox",
+   "acc": "bin",
+   "n": 2,
+   "st": [
+    {
+     "at": "0.1",
+     "d": 1,
+     "s": 0
+    },
+    {
+     "at": "0.2",
+     "d": 1,
+     "s": 1
+    },
+    {
+     "at": "0.3",
+     "d": 0,
+     "s": 1
+    },
+    {
+     "at": "0.4",
+     "d": 1,
+     "s": 1
+    }
+   ]
+  },
+  "gates": {
+   "type": "netlab",
+   "acc": "oct",
+   "v0": "10",
+   "ins": [
+    {
+     "n": "D",
+     "x": -6.9,
+     "y": 3.2
+    },
+    {
+     "n": "S",
+     "x": -6.9,
+     "y": 0.6
+    }
+   ],
+   "gs": [
+    {
+     "n": "N",
+     "k": "not",
+     "x": -3.4,
+     "y": 2.0,
+     "in": [
+      "S"
+     ],
+     "s": 0.65,
+     "L": 0.3,
+     "c": "hex"
+    },
+    {
+     "n": "U",
+     "k": "and",
+     "x": 0.6,
+     "y": 3.0,
+     "in": [
+      [
+       "D",
+       -5.2
+      ],
+      "N"
+     ],
+     "s": 1.0,
+     "L": 0.35,
+     "c": "bin"
+    },
+    {
+     "n": "W",
+     "k": "and",
+     "x": 0.6,
+     "y": 0.0,
+     "in": [
+      [
+       "D",
+       -5.2
+      ],
+      "S"
+     ],
+     "s": 1.0,
+     "L": 0.35,
+     "c": "oct"
+    }
+   ],
+   "outs": [
+    {
+     "of": "U",
+     "n": "Y0",
+     "x": 4.0,
+     "y": 3.0,
+     "c": "bin"
+    },
+    {
+     "of": "W",
+     "n": "Y1",
+     "x": 4.0,
+     "y": 0.0,
+     "c": "oct"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.2",
+     "v": "11"
+    }
+   ],
+   "labs": [
+    {
+     "at": "0.3",
+     "t": "S′ · D",
+     "x": 6.4,
+     "y": 3.0,
+     "h": 0.55,
+     "c": "bin"
+    },
+    {
+     "at": "0.3",
+     "t": "S · D",
+     "x": 6.4,
+     "y": 0.0,
+     "h": 0.55,
+     "c": "oct"
+    }
+   ]
+  },
+  "four": {
+   "type": "dmbox",
+   "acc": "dec",
+   "n": 4,
+   "x": -1.9,
+   "st": [
+    {
+     "at": "0.1",
+     "d": 1,
+     "s": 0
+    },
+    {
+     "at": "0.2",
+     "d": 1,
+     "s": 1
+    },
+    {
+     "at": "0.3",
+     "d": 1,
+     "s": 2
+    },
+    {
+     "at": "0.4",
+     "d": 1,
+     "s": 3
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "Y0 = S1′ · S0′ · D",
+     "x": 5.7,
+     "y": 3.95,
+     "h": 0.44,
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "t": "Y1 = S1′ · S0 · D",
+     "x": 5.7,
+     "y": 2.7,
+     "h": 0.44,
+     "c": "oct"
+    },
+    {
+     "at": "0.3",
+     "t": "Y2 = S1 · S0′ · D",
+     "x": 5.7,
+     "y": 1.45,
+     "h": 0.44,
+     "c": "dec"
+    },
+    {
+     "at": "0.4",
+     "t": "Y3 = S1 · S0 · D",
+     "x": 5.7,
+     "y": 0.2,
+     "h": 0.44,
+     "c": "hex"
+    }
+   ]
+  },
+  "ex1": {
+   "type": "dmbox",
+   "acc": "hex",
+   "n": 8,
+   "x": -1.7,
+   "st": [
+    {
+     "at": "+0.0",
+     "d": 1,
+     "s": 6,
+     "wait": 1
+    },
+    {
+     "at": "0.2",
+     "d": 1,
+     "s": 6
+    },
+    {
+     "at": "0.3",
+     "d": 1,
+     "s": 3
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "till": "0.3",
+     "t": "110 = 4 + 2 = 6",
+     "x": 5.6,
+     "y": 3.6,
+     "h": 0.5,
+     "c": "dec"
+    },
+    {
+     "at": "0.3",
+     "t": "011 = 2 + 1 = 3",
+     "x": 5.6,
+     "y": 3.6,
+     "h": 0.5,
+     "c": "dec"
+    }
+   ]
+  },
+  "ex2": {
+   "type": "dmtree",
+   "acc": "dec",
+   "steps": [
+    "0.1"
+   ],
+   "st": [
+    {
+     "at": "0.2",
+     "s": 6,
+     "r": 0
+    },
+    {
+     "at": "0.3",
+     "s": 6,
+     "r": 1
+    },
+    {
+     "at": "0.4",
+     "s": 6,
+     "r": 2
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.2",
+     "t": "110",
+     "x": 6.2,
+     "y": 3.6,
+     "h": 0.8,
+     "c": "dec"
+    }
+   ]
+  },
+  "ex3": {
+   "type": "dmadd",
+   "acc": "bin",
+   "steps": [
+    "0.2",
+    "0.3"
+   ],
+   "st": [
+    {
+     "at": "0.4",
+     "s": 3
+    }
+   ]
+  },
+  "t1": {
+   "type": "oneline",
+   "acc": "oct",
+   "steps": [
+    "0.1"
+   ],
+   "lp": "0.2",
+   "D": 13,
+   "rows": [
+    {
+     "at": "0.2",
+     "t": "24 calls, 8,000 turns a second",
+     "x": 0,
+     "y": 0.0,
+     "h": 0.42,
+     "c": "dec"
+    }
+   ]
+  },
+  "dna": {
+   "type": "dnasort",
+   "acc": "hex",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "dmbox",
+   "n": 4,
+   "x": -0.6,
+   "st": [
+    {
+     "at": "+0.3",
+     "d": 1,
+     "s": 2
+    },
+    {
+     "at": "0.1",
+     "d": 0,
+     "s": 2
+    },
+    {
+     "at": "0.2",
+     "d": 0,
+     "s": 2
+    }
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "gateback",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d3": {
+   "acc": "red",
+   "type": "oneline",
+   "slip": 1,
+   "steps": [
+    "+0.3"
+   ],
+   "D": 11,
+   "wt": "one place late"
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "1:16 DEMUX: how many select lines?",
+     "bin"
+    ],
+    [
+     "S2 S1 S0 = 101, D = 1: which Y?",
+     "oct"
+    ],
+    [
+     "S2 S1 S0 = 101, D = 0: which Y is 1?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "D",
+    "b": "S",
+    "S": "Y0?",
+    "C": "Y1?",
+    "t": "DEMUX"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "At the airport, you give away your suitcase. Behind the wall, it lands on one belt, together with thousands of others. |How does it find your plane? It carries a number. A reader reads the number, and only the right door opens. |One belt in, many ways out, and a number that decides. Do you remember the four trains, and the one track out? This is the same thing, backwards.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson eighty two. |The demultiplexer, or short, DEMUX. Textbooks also call it the data distributor.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "One input, D, for data. Two outputs. And from below, the select line. |S is zero. The way to Y zero is open, and the one goes there. |S is one. Now it goes to Y one. And look at Y zero. It fell back to zero. |D changes, and Y one changes with it. |Back to one. The demultiplexer doesn't calculate. It only shows the way.",
+   "cap": "S chooses the door"
+  },
+  {
+   "scene": "gates",
+   "say": "Inside, there are two doors, and a door is an AND gate. |D goes to both. S is zero, so the NOT opens the door above. |S is one. The door above closes, and the one below opens. |So Y zero is not S and D, and Y one is S and D. Compare it with the multiplexer. The doors are the same. Only the OR at the end is missing, because nothing has to come together.",
+   "cap": "Two doors, and no OR"
+  },
+  {
+   "scene": "four",
+   "say": "Four doors need a number with two bits. You know this rule from the multiplexer. |Zero, zero. Door zero. |Zero, one. Door one. |One, zero is two. Door two. |One, one is three. And every formula on the right is the number of the door, and then D. You can write them down without learning anything.",
+   "cap": "Number of the door, and D"
+  },
+  {
+   "scene": "ex1",
+   "say": "An exam question. One input, eight outputs. D is one, and the select lines are one, one, zero. Which outputs are one? |First, the number. Four plus two is six. |So only Y six is one. All seven others are zero. |And zero, one, one? Two plus one. Y three. There can never be two ones, because a number can never be two numbers.",
+   "cap": "One number, one door"
+  },
+  {
+   "scene": "ex2",
+   "say": "Now you need eight outputs, but you have only parts with four. So take two of them. But who gets the data? |A small one in front decides. One to two. |Let us send the one to door six. One, one, zero. |The first bit goes to the front. A one, so take the lower half. |The other two bits go to both big parts. One, zero is two. So it is the third door in the lower half, and that is Y six. First the half, then the door.",
+   "cap": "First the half, then the door"
+  },
+  {
+   "scene": "ex3",
+   "say": "And now a trick. Write a one on the input, for ever. Then a demultiplexer does something wonderful. |Every line of the truth table gets its own wire. A, B, and the carry are the number, and only that wire is one. |So the full adder is easy. The sum is one in the lines one, two, four, and seven. An OR brings them together. |The carry is one in the lines three, five, six, and seven. A second OR. |Test it. Zero, one, one. Wire three is on. Sum zero, carry one. One plus one is two. Right!",
+   "cap": "One wire for every line of the table"
+  },
+  {
+   "scene": "t1",
+   "say": "In the nineteen sixties, the telephone companies in America had a problem. Too many calls, and too few cables under the streets. |Here is the solution. On the left, a multiplexer takes one small piece of every call, one after the other. On the right, a demultiplexer gives every piece to the right phone. |Really it was twenty four calls on one line, and every call had its turn eight thousand times in a second. So fast, that nobody heard the gaps. The system was called T one, and its idea still lives in the networks of today.",
+   "cap": "MUX here, DEMUX there"
+  },
+  {
+   "scene": "dna",
+   "say": "And now a laboratory. DNA is the building plan in every one of your cells, written with four letters, A, C, G, and T. A machine can read it. But one run is expensive. |So first, every piece gets a small bar code, also out of DNA. One code for every patient. |Then everything goes into one tube, and the machine reads it all together. |At the end, a computer looks at the code, and puts every piece back to the right patient. And do you know, what the laboratory calls this step? Demultiplexing. Your word from today, in a hospital!",
+   "cap": "Read together, sorted by the code"
+  },
+  {
+   "scene": "d1",
+   "say": "Here is a one for door two. Everybody can see it. |But now, D is zero. Door two sends a zero, and the others are not chosen, and show a zero, too. |From outside, you can't see any difference! That is why the receiver must know, when it is its turn. In real chips, there is often one more wire, that says: now it counts.",
+   "cap": "A zero looks the same everywhere"
+  },
+  {
+   "scene": "d2",
+   "say": "Not, if it is made of gates. A gate is a one way street. |Whatever you push into the output, it never comes out at the inputs. |But there are chips with real small switches inside. Like a bridge. The signal can go over it, |and also back. Such a chip can be both, a multiplexer and a demultiplexer. The data sheet then calls it analog. So look, before you turn it around.",
+   "cap": "Gates: one way. Analog switches: both ways"
+  },
+  {
+   "scene": "d3",
+   "say": "Both sides count, zero, one, two, three. And they must count together! Here, the right side is one place late. Look at what happens. The first one ordered a taxi, and gets cash. |And the second one gets the taxi! No wire is broken, and still everything is wrong. That is why T one sent one extra bit in every round. With it, the other side always finds the beginning again.",
+   "cap": "Both sides must count together"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. One input, and sixteen outputs. How many select lines? |Number two. The select lines are one, zero, one, and D is one. Which output is one? |Number three, and be careful. The same number, but now D is zero. Which output is one? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "With a one on the input, the demultiplexer gave every number its own wire. This is so useful, that it has its own name, and it sits in front of every memory. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: the decoder"
+  }
+ ],
+ "letterA": "gate"
+}
