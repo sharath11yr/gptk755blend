@@ -108,7 +108,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 84. Circuits using a Decoder (written)
 85. Encoder (written)
 86. Priority Encoder (written)
-87. Keyboard Encoder
+87. Keyboard Encoder (written)
 88. 7-Segment Display and BCD Decoder
 89. Comparator
 90. Parity Generator and Checker

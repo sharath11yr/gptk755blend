@@ -94,6 +94,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 84 Circuits using a Decoder | memory of 512 diodes programmed with a cutter (hook), music box and three brothers in Baghdad, running light of a car, machine that knows all squares, music drum = software |
 | 85 Encoder | gear display of a motorbike (hook, and between two gears), lanterns in a church tower in Boston 1775, eight buttons over three wires (doubt) |
 | 86 Priority Encoder | monitor at a hospital bed: loose cable, low pressure, heart stops (hook, example), flash converter that measures at once, interrupts of a processor (power fails before the mouse), waiting for ever or in turns (doubt) |
+| 87 Keyboard Encoder | keyboard with its caps off (hook), telephone buttons that sing two notes, piano key with two contacts that feels the force, ghost key, Q or A at the same place (doubt), chess board with 64 squares (practice) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
