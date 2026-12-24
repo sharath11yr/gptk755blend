@@ -80,6 +80,8 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 70 Full Adder | computer out of blocks inside of a block game (hook), iris recognition counts different bits (2,048), three rows become two in chips for artificial intelligence |
 | 71 Half Subtractor | tea for one rupee with an empty purse (hook), hero of a game jumps only once per press, traffic light with countdown |
 | 72 Full Subtractor | cleaning robot measures the room with light (hook), PULL UP warning in the cockpit, 600 coins on an 8-bit game computer |
+| 73 Parallel Adder | calculator of Blaise Pascal from 1642 (hook), last second of the year 2099, two adder chips in a row, 64 bits against one tick of a phone |
+| 74 Adder-Subtractor | Curta: calculator for one hand, pull the crank for minus (hook), remove the singer from a song (left minus right), scooter with two wheels that balances |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

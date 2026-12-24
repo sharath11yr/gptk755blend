@@ -1,0 +1,422 @@
+{
+ "id": "de74",
+ "title": "Adder-Subtractor",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "Minus is plus with a flipped number",
+  "sub": "The parallel subtractor",
+  "switch": "XOR: a NOT gate with a switch",
+  "both": "One wire: plus or minus",
+  "neg": "Worked example 1: three minus five",
+  "over": "Worked example 2: the alarm lamp",
+  "song": "Real example 1: remove the singer from a song",
+  "scoot": "Real example 2: a scooter that never falls",
+  "d1": "Common doubt: minus, and the last carry is 1. Is that a mistake?",
+  "d2": "Common doubt: why must M go into the first carry, too?",
+  "d3": "Common doubt: why not an adder and a subtractor side by side?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "curta",
+   "acc": "red",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 74,
+   "text": "Adder and Subtractor in One",
+   "size": 0.82
+  },
+  "idea": {
+   "type": "flipone",
+   "acc": "red",
+   "A": 6,
+   "B": 2,
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "sub": {
+   "type": "asrow",
+   "acc": "red",
+   "not": 1,
+   "st": [
+    {
+     "at": "+0.0",
+     "A": 6,
+     "B": 2,
+     "idle": 1
+    },
+    {
+     "at": "0.3",
+     "A": 6,
+     "B": 2,
+     "D": 26
+    }
+   ]
+  },
+  "switch": {
+   "type": "netlab",
+   "acc": "hex",
+   "v0": "01",
+   "dl": 4,
+   "ins": [
+    {
+     "n": "M",
+     "x": -6.4,
+     "y": 3.0
+    },
+    {
+     "n": "B",
+     "x": -6.4,
+     "y": 1.0
+    }
+   ],
+   "gs": [
+    {
+     "n": "Y",
+     "k": "xor",
+     "x": -1.4,
+     "y": 2.0,
+     "s": 1.2,
+     "L": 0.45,
+     "c": "bin",
+     "in": [
+      [
+       "M",
+       -4.2
+      ],
+      [
+       "B",
+       -4.2
+      ]
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "Y",
+     "n": "out",
+     "x": 2.4,
+     "y": 2.0,
+     "c": "bin"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.2",
+     "v": "00"
+    },
+    {
+     "at": "0.3",
+     "v": "10"
+    },
+    {
+     "at": "0.4",
+     "v": "11"
+    }
+   ],
+   "labs": [
+    {
+     "at": "0.1",
+     "t": "M = 0: B stays B",
+     "x": 5.4,
+     "y": 3.2,
+     "h": 0.45,
+     "c": "bin"
+    },
+    {
+     "at": "0.3",
+     "t": "M = 1: B is flipped",
+     "x": 5.4,
+     "y": 1.2,
+     "h": 0.45,
+     "c": "red"
+    }
+   ]
+  },
+  "both": {
+   "type": "asrow",
+   "acc": "bin",
+   "st": [
+    {
+     "at": "+0.0",
+     "A": 6,
+     "B": 3,
+     "M": 0,
+     "idle": 1
+    },
+    {
+     "at": "0.2",
+     "A": 6,
+     "B": 3,
+     "M": 0,
+     "D": 20
+    },
+    {
+     "at": "0.3",
+     "A": 6,
+     "B": 3,
+     "M": 1,
+     "D": 26
+    }
+   ]
+  },
+  "neg": {
+   "type": "asrow",
+   "acc": "oct",
+   "st": [
+    {
+     "at": "+0.0",
+     "A": 3,
+     "B": 5,
+     "M": 1,
+     "idle": 1
+    },
+    {
+     "at": "0.1",
+     "A": 3,
+     "B": 5,
+     "M": 1,
+     "D": 24,
+     "t": "1110 = − 2"
+    }
+   ]
+  },
+  "over": {
+   "type": "asrow",
+   "acc": "red",
+   "v": "0.2",
+   "st": [
+    {
+     "at": "+0.0",
+     "A": 5,
+     "B": 4,
+     "M": 0,
+     "idle": 1
+    },
+    {
+     "at": "0.1",
+     "A": 5,
+     "B": 4,
+     "M": 0,
+     "D": 20,
+     "t": "1001 = − 7 ?",
+     "c": "red"
+    },
+    {
+     "at": "0.3",
+     "A": 5,
+     "B": 4,
+     "M": 1,
+     "D": 16
+    }
+   ]
+  },
+  "song": {
+   "type": "karaoke",
+   "acc": "hex",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "scoot": {
+   "type": "scoot",
+   "acc": "oct",
+   "st": [
+    {
+     "at": "+0.0",
+     "g": 0
+    },
+    {
+     "at": "0.1",
+     "g": 3
+    },
+    {
+     "at": "0.2",
+     "g": -2
+    },
+    {
+     "at": "0.3",
+     "g": 0
+    }
+   ]
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "asrow",
+   "st": [
+    {
+     "at": "+0.0",
+     "A": 7,
+     "B": 2,
+     "M": 1,
+     "D": 8
+    },
+    {
+     "at": "0.1",
+     "A": 2,
+     "B": 7,
+     "M": 1,
+     "D": 12,
+     "t": "1011 = − 5"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "red",
+   "type": "flipone",
+   "A": 6,
+   "B": 3,
+   "ft": "flip = − 4",
+   "steps": [
+    "0.2",
+    "0.4",
+    "0.4",
+    "0.4"
+   ]
+  },
+  "d3": {
+   "acc": "bin",
+   "type": "nosub",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "B = 0100, M = 1: ?",
+     "bin"
+    ],
+    [
+     "2 − 6: last carry?",
+     "oct"
+    ],
+    [
+     "last carries 1 and 0: V = ?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "A",
+    "b": "B",
+    "d": "M",
+    "S": "S?",
+    "C": "C?",
+    "t": "+ or −"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "idea",
+  "switch",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is the Curta. A calculator for one hand, without any battery. |Turn the crank once. Plus. Six plus three is nine. |And now pull the crank up a little, and turn again. Minus! Six minus three is three. The same machine, the same turn. Its inventor, Curt Herzstark, knew a trick: his machine can only add! For minus, it simply adds another number. And the chip in your phone does exactly the same.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson seventy four. |The parallel subtractor, and the adder subtractor. One machine for plus and minus, and one single wire to choose.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "Remember lesson seventeen. How do we write minus two? Take the two. |Flip every bit. |And add one. That is minus two. |So six minus two is six plus minus two. |One, zero, one, zero, zero. The first one falls out, because we only have four bits. The rest is four. Right!",
+   "cap": "Flip every bit, add 1"
+  },
+  {
+   "scene": "sub",
+   "say": "Now build it. Take the four full adders from the last lesson. |Flip every bit of B, with one NOT gate per column. |And the plus one? Do you remember the free wire on the right? Put a one on the first carry in. That's all! |Let it run. Six minus two. Four! You could also build it with four full subtractors in a row, like we did for the robot. But this one only needs parts, that we already have.",
+   "cap": "NOT gates and Cin = 1"
+  },
+  {
+   "scene": "switch",
+   "say": "But now the machine can only do minus. We want to switch! So we need a gate, that flips only, when we tell it to. You know it already. It is the XOR. |Look. M is zero. B is one, and one comes out. |B is zero, and zero comes out. Nothing happens to it. |Now M is one. B is zero, and one comes out. |B is one, and zero comes out. Flipped!",
+   "cap": "XOR with M: pass or flip"
+  },
+  {
+   "scene": "both",
+   "say": "So here is the complete machine. Four full adders, four XOR gates, and one wire, that is called M, for mode. |It goes into every XOR, and into the first carry in. |M is zero. Nothing is flipped, and nothing is added. Six plus three is nine. |And now only this one wire changes. M is one. Every bit of B is flipped, and the first carry in is one, both at the same time. Six minus three is three. That is the crank of the Curta!",
+   "cap": "M = 0: plus, M = 1: minus"
+  },
+  {
+   "scene": "neg",
+   "say": "What, if the first number is smaller? Three minus five. |Five is zero one zero one. Flipped, it is one zero one zero. Plus three, and plus one. One, one, one, zero. |Now look at the last carry on the left. It is zero! In the example before, it was one. So for minus, the last carry says: one, everything is fine. Zero, the answer is below zero. |And one one one zero is minus two, in two's complement. So the machine is right, again.",
+   "cap": "Minus and last carry 0: the answer is negative"
+  },
+  {
+   "scene": "over",
+   "say": "Now we read all numbers with a sign. Four bits go from minus eight to plus seven. |Five plus four. One, zero, zero, one. But with a sign, that is minus seven! The place was too small. You know it: overflow. |And the machine can see it alone. Compare the last two carries. Zero and one, they are different. So one more XOR gate is an alarm lamp. It is called V. |Five minus four. The last two carries are both one. No alarm. The answer one is right.",
+   "cap": "Last two carries different: overflow"
+  },
+  {
+   "scene": "song",
+   "say": "Do you want to sing a song yourself, without the singer? In many songs, the voice is the same in the left and in the right speaker. |But the guitar is only on the left, and the drum only on the right. |Plus: everything together, for one single speaker. |And now minus! Eight minus six. The voice is in both, so it goes away. Only guitar and drum are left. Simple karaoke machines work like that. Not every song is so simple. But for the chip, it is only one wire: M is one.",
+   "cap": "Left − right: the voice is gone"
+  },
+  {
+   "scene": "scoot",
+   "say": "Two wheels side by side. Why does it not fall over? Because its chip calculates one minus, about one hundred times in a second. Where should I stand, minus where do I stand. |You lean three degrees to the front. Zero minus three is minus three. So the wheels drive forward, until they are under you again. |You lean back. Zero minus minus two is plus two. The wheels go back. |And zero means: stand still. The sign is the direction of the motor.",
+   "cap": "should − is = what the motor must do"
+  },
+  {
+   "scene": "d1",
+   "say": "Seven minus two. The answer five is right, but on the left, a one comes out. Do I have to write it? No! It is the one, that falls out. For minus, it only means: everything is fine, nobody had to borrow. |And two minus seven. Now a zero comes out. That is the bad sign: the answer is negative. So for minus, the last carry is the opposite of the borrow.",
+   "cap": "For minus: last carry = NOT borrow"
+  },
+  {
+   "scene": "d2",
+   "say": "Let us forget it once. |Six, and three. |Only flip the three. One, one, zero, zero. That is not minus three. It is minus four! |So every answer would be too small by one. |The plus one repairs it. And that is why the wire M does two jobs: it flips, and it adds the one.",
+   "cap": "Flipping alone is one too little"
+  },
+  {
+   "scene": "d3",
+   "say": "You could do that. But then you pay for two machines, and one of them always sleeps. |So the subtractor goes away. |The adder does both jobs, and the price is one XOR gate for every bit. That is the art of a good engineer: not more parts, but a better idea.",
+   "cap": "One XOR per bit is cheaper"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. M is one, and B is zero one zero zero. What comes out of the four XOR gates? |Number two. Two minus six. Is the last carry zero or one? |Number three. The last two carries are one and zero. Is there an overflow? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now one machine can do plus and minus. But the carry still walks from door to door, and that is slow. What if every column could look into the future? This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: the carry look-ahead adder"
+  }
+ ],
+ "letterA": "gate"
+}

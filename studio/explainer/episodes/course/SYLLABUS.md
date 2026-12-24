@@ -94,8 +94,8 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 70. Full Adder (written)
 71. Half Subtractor (written)
 72. Full Subtractor (written)
-73. Parallel Adder (Ripple Carry)
-74. Parallel Subtractor and Adder-Subtractor
+73. Parallel Adder (Ripple Carry) (written)
+74. Parallel Subtractor and Adder-Subtractor (written)
 75. Carry Look-Ahead Adder
 76. Serial Adder
 77. BCD Adder

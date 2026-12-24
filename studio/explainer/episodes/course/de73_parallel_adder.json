@@ -1,0 +1,423 @@
+{
+ "id": "de73",
+ "title": "Parallel Adder",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "build": "One full adder for every column",
+  "run": "Worked example 1: eleven plus six",
+  "ripple": "Why it is called ripple carry",
+  "time": "Worked example 2: how long does it take?",
+  "back": "Worked example 3: the same question backwards",
+  "chips": "Real example 1: two chips make eight bits",
+  "year": "Real example 2: the last second of the year",
+  "slow": "Real example 3: too slow for your phone",
+  "d1": "Common doubt: why parallel, if the carry walks?",
+  "d2": "Common doubt: sometimes fast, sometimes slow: which time counts?",
+  "d3": "Common doubt: what is the first carry in good for?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "pascwheel",
+   "acc": "dec",
+   "go": "0.2",
+   "inn": "0.1",
+   "D": 20
+  },
+  "title": {
+   "type": "title",
+   "n": 73,
+   "text": "Parallel Adder",
+   "size": 1.1
+  },
+  "build": {
+   "type": "addrow",
+   "acc": "oct",
+   "A": 11,
+   "B": 6,
+   "w": 4,
+   "noab": 1,
+   "cin": "0.1",
+   "cout": "0.2",
+   "rows": [
+    {
+     "at": "0.3",
+     "t": "N bits = N full adders",
+     "x": 0,
+     "y": 4.65,
+     "h": 0.55,
+     "c": "dec"
+    }
+   ]
+  },
+  "run": {
+   "type": "addrow",
+   "acc": "bin",
+   "A": 11,
+   "B": 6,
+   "w": 4,
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ],
+   "end": "0.5"
+  },
+  "ripple": {
+   "type": "addrow",
+   "acc": "dec",
+   "A": 15,
+   "B": 1,
+   "w": 4,
+   "noab": 1,
+   "flow": {
+    "at": "0.1",
+    "D": 42
+   },
+   "rows": [
+    {
+     "at": "0.2",
+     "t": "ripple = a small wave",
+     "x": 0,
+     "y": 4.65,
+     "h": 0.55,
+     "c": "dec"
+    }
+   ]
+  },
+  "time": {
+   "type": "addrow",
+   "acc": "hex",
+   "A": 15,
+   "B": 1,
+   "w": 4,
+   "noab": 1,
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ],
+   "tm": {
+    "c": 20,
+    "s": 30
+   },
+   "rows": [
+    {
+     "at": "+0.3",
+     "t": "carry: 20 ns,  sum: 30 ns",
+     "x": 0,
+     "y": 4.65,
+     "h": 0.5,
+     "c": "hex",
+     "till": "0.5"
+    },
+    {
+     "at": "0.5",
+     "t": "3 × 20 + 30 = 90 ns",
+     "x": 0,
+     "y": 4.65,
+     "h": 0.62,
+     "c": "bin"
+    }
+   ]
+  },
+  "back": {
+   "type": "addrow",
+   "acc": "dec",
+   "noab": 1,
+   "k": 0.6,
+   "its": [
+    {
+     "A": 255,
+     "B": 1,
+     "w": 8,
+     "flow": {
+      "at": "+0.0",
+      "D": 1
+     },
+     "lastS": {
+      "at": "0.1",
+      "t": "34 ns"
+     },
+     "each": [
+      {
+       "at": "+0.6",
+       "t": "?"
+      },
+      {
+       "at": "0.3",
+       "t": "8 ns"
+      }
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "at": "+0.3",
+     "t": "8 bits, together 90 ns",
+     "x": 0,
+     "y": 4.5,
+     "h": 0.55,
+     "c": "oct"
+    },
+    {
+     "at": "0.2",
+     "t": "90 − 34 = 56 ns for 7 carries",
+     "x": 0,
+     "y": -0.75,
+     "h": 0.55,
+     "c": "dec"
+    },
+    {
+     "at": "0.3",
+     "t": "56 ÷ 7 = 8 ns",
+     "x": 0,
+     "y": 3.65,
+     "h": 0.6,
+     "c": "red"
+    }
+   ]
+  },
+  "chips": {
+   "type": "chips2",
+   "acc": "oct",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "year": {
+   "type": "midnight",
+   "acc": "dec",
+   "go": "0.1",
+   "D": 42
+  },
+  "slow": {
+   "type": "slowbar",
+   "acc": "red",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d1": {
+   "acc": "oct",
+   "type": "addrow",
+   "A": 5,
+   "B": 10,
+   "w": 4,
+   "noab": 1,
+   "flow": {
+    "at": "0.1",
+    "D": 2
+   }
+  },
+  "d2": {
+   "acc": "red",
+   "type": "addrow",
+   "noab": 1,
+   "its": [
+    {
+     "A": 5,
+     "B": 10,
+     "w": 4,
+     "flow": {
+      "at": "+0.3",
+      "D": 2
+     }
+    },
+    {
+     "at": "0.1",
+     "A": 15,
+     "B": 1,
+     "w": 4,
+     "flow": {
+      "at": "0.1",
+      "D": 36
+     }
+    }
+   ]
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "addrow",
+   "noab": 1,
+   "cin": "+0.2",
+   "its": [
+    {
+     "A": 6,
+     "B": 3,
+     "w": 4,
+     "C0": 0,
+     "flow": {
+      "at": "+0.4",
+      "D": 5
+     }
+    },
+    {
+     "at": "0.1",
+     "A": 6,
+     "B": 3,
+     "w": 4,
+     "C0": 1,
+     "flow": {
+      "at": "0.1",
+      "D": 14
+     }
+    }
+   ],
+   "rows": [
+    {
+     "at": "+0.4",
+     "t": "6 + 3 = 9",
+     "x": 0,
+     "y": 4.65,
+     "h": 0.55,
+     "c": "bin",
+     "till": "0.1"
+    },
+    {
+     "at": "0.1",
+     "t": "6 + 3 + 1 = 10",
+     "x": 0,
+     "y": 4.65,
+     "h": 0.55,
+     "c": "dec"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "0111 + 0001 = ?",
+     "bin"
+    ],
+    [
+     "32 bits: how many full adders?",
+     "oct"
+    ],
+    [
+     "16 bits, carry 10, sum 15 ns?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "A",
+    "b": "B",
+    "d": "Cin",
+    "S": "S?",
+    "C": "C?",
+    "t": "full adder"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "build",
+  "run",
+  "ripple",
+  "time",
+  "chips",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is a calculator without any electricity. A teenager built it in sixteen forty two, to help his father with the taxes. His name was Blaise Pascal. |In every wheel, he hid a small weight. When a wheel goes from nine to zero, the weight falls, and pushes the next wheel. |Now add one to this number. Wheel after wheel after wheel! The last one must wait for all the others. And do you know what? A computer chip of today can have exactly the same problem.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson seventy three. |The parallel adder. Many full adders in a row, and each one hands its carry to the next.",
+   "cap": ""
+  },
+  {
+   "scene": "build",
+   "say": "One full adder can add only one column. So for four bits, we take four of them. |Every column gets its own two bits. The one on the right has no neighbour before it, so its carry in is simply zero. |And every carry out goes into the carry in of the next one. The last carry on the left is the fifth bit of the answer. |So the rule is easy. For N bits, you need N full adders.",
+   "cap": "Carry out goes into the next carry in"
+  },
+  {
+   "scene": "run",
+   "say": "Let us send numbers through it. Eleven plus six. Start on the right side. |One and zero. One, no carry. |One and one. Zero, carry one. |Zero, one, and the carry. Two again. Zero, carry one. |One, zero, and the carry. Zero, carry one. |Now read it from the left, with the last carry first. One, zero, zero, zero, one. Sixteen plus one is seventeen!",
+   "cap": "Read the last carry as the first digit"
+  },
+  {
+   "scene": "ripple",
+   "say": "Fifteen plus one. Now watch the yellow wires. |The first one makes a carry. Only then can the second one finish. Then the third, and then the last. |Throw a stone into water, and a small wave runs to the other side. In English, such a small wave is a ripple. That is why this circuit is also called a ripple carry adder.",
+   "cap": "The carry runs like a wave"
+  },
+  {
+   "scene": "time",
+   "say": "A favourite exam question. A full adder needs twenty nanoseconds for its carry, and thirty for its sum. How long do four bits take? |The first carry is ready after twenty. |The second one after forty. |The third after sixty. |And now the last full adder can start. It needs thirty for its sum. Ninety! |So don't learn a formula, just walk with the carry. Three times the carry, and at the end one sum.",
+   "cap": "Walk with the carry, then one sum"
+  },
+  {
+   "scene": "back",
+   "say": "Sometimes, they ask it backwards. Eight bits need ninety nanoseconds together. How long does one carry take? |The last sum alone needs thirty four. |So for the carries, fifty six are left. And how many carries walk, before the last one can start? Not eight! Seven. |Fifty six divided by seven is eight nanoseconds. Finished.",
+   "cap": "8 bits, but only 7 carries on the way"
+  },
+  {
+   "scene": "chips",
+   "say": "You can buy this circuit. In one small chip, there are four full adders. But we need eight bits, for ninety plus sixty. |So take two chips. The right one adds the right four bits. Ten plus twelve is twenty two. That is zero, one, one, zero, and a carry worth sixteen. |This carry leaves the chip on one pin, and goes into the next chip. |Five plus three, plus the carry, is nine. |Together, one hundred and fifty. And with four chips, you have sixteen bits. Like toy bricks!",
+   "cap": "The carry connects the chips"
+  },
+  {
+   "scene": "year",
+   "say": "This is the last second of the year twenty ninety nine. And now, one second more. |The seconds go to zero, and hand a one to the minutes. The minutes to the hours, to the day, to the month. And at the end, even the year has to change! One little second, and six numbers fall, one after the other. |Every clock and every calendar has a carry, that walks. Only, a clock counts to sixty in one place, and to twenty four in another.",
+   "cap": "Every clock has a walking carry"
+  },
+  {
+   "scene": "slow",
+   "say": "So where is the problem? Your phone calculates with sixty four bits. |A fast phone has about three billion ticks in one second. So one tick is only a third of a nanosecond long. |Let us say, one carry needs twenty thousandths of a nanosecond. Sixty four of them need one point two eight. |That is almost four ticks, for one single plus! So a fast chip can't work like that. The circuit is small and cheap, but the wave is too slow.",
+   "cap": "Small and cheap, but slow for many bits"
+  },
+  {
+   "scene": "d1",
+   "say": "Because all the bits of A and B come in at the same time. In parallel, side by side. |Here, five plus ten. No column makes a carry. So all the four sums are ready at once! Only the carry has to walk. There is another machine, that takes one column after the other with only one full adder. That one is called serial, and it comes in three lessons.",
+   "cap": "All bits come in at the same time"
+  },
+  {
+   "scene": "d2",
+   "say": "Five plus ten is ready at once. |But fifteen plus one must walk the whole way. The chip doesn't know which numbers will come. So it always has to wait for the longest way. You remember: the longest way decides.",
+   "cap": "Always wait for the longest way"
+  },
+  {
+   "scene": "d3",
+   "say": "For a normal plus, it is zero. You could even take a half adder there. |But put a one on this wire, and the machine adds one more, for free! Six plus three plus one is ten. That looks useless. But in the next lesson, exactly this wire turns the adder into a machine for minus.",
+   "cap": "Cin = 1 adds one more"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Zero one one one, plus one. How many carries walk? |Number two. How many full adders do you need for two numbers with thirty two bits? |Number three. Sixteen bits. One carry needs ten nanoseconds, and one sum fifteen. How long do we wait for the last sum? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "A row of full adders can only add. But with one XOR gate for every bit, the same row can also subtract. How? This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: one machine for plus and minus"
+  }
+ ],
+ "letterA": "gate"
+}
