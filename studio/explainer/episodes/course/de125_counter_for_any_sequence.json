@@ -1,0 +1,847 @@
+{
+ "id": "de125",
+ "title": "Counter for Any Sequence",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "The idea: a small circuit that knows what comes next",
+  "table": "Step 1: write down now, and next",
+  "maps": "Step 2: one small map for every flip-flop",
+  "run": "Step 3: build it, and watch it run",
+  "check": "Step 4: what if it wakes up in a wrong number?",
+  "stuck": "Worked example 2: the counter that never comes back",
+  "tff": "Worked example 3: with T flip-flops",
+  "tmaps": "The three maps for T",
+  "trun": "And it runs",
+  "fft": "Real example 1: exactly here, in a chip that hears",
+  "disk": "Real example 2: the strange numbers on old hard disks",
+  "few": "Worked example 4: how many flip-flops?",
+  "d1": "Common doubt: can the same number come twice, like 0, 1, 2, 1?",
+  "d2": "Common doubt: x in the map, or send them all to 0?",
+  "d3": "Common doubt: D, T or JK: which one should I take?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "uklight",
+   "go": "+2.0",
+   "per": 75,
+   "show": "0.1"
+  },
+  "title": {
+   "type": "title",
+   "n": 125,
+   "text": "Counter for Any Sequence",
+   "size": 0.88
+  },
+  "idea": {
+   "type": "anycirc",
+   "acc": "hex",
+   "eqs": [
+    "A ⊕ B",
+    "~B",
+    "A · B"
+   ],
+   "nx": [
+    2,
+    2,
+    4,
+    4,
+    6,
+    6,
+    1,
+    1
+   ],
+   "q0": 4,
+   "st": [
+    {
+     "at": "0.2"
+    },
+    {
+     "at": "0.3"
+    }
+   ],
+   "pic": 1
+  },
+  "table": {
+   "type": "stab",
+   "acc": "oct",
+   "dy": 1.0,
+   "hd": [
+    "now",
+    "A B C",
+    "next",
+    "D: A B C"
+   ],
+   "cds": [
+    "white",
+    "bin",
+    "white",
+    "dec"
+   ],
+   "ws": [
+    3.6,
+    2.8,
+    3.6,
+    2.8
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "4  red",
+     "1 0 0",
+     "6",
+     "1 1 0"
+    ],
+    [
+     "6  red + yellow",
+     "1 1 0",
+     "1",
+     "0 0 1"
+    ],
+    [
+     "1  green",
+     "0 0 1",
+     "2",
+     "0 1 0"
+    ],
+    [
+     "2  yellow",
+     "0 1 0",
+     "4",
+     "1 0 0"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "maps": {
+   "type": "kmap",
+   "acc": "dec",
+   "vars": "ABC",
+   "its": [
+    {
+     "X": -5.0,
+     "Y": 2.1,
+     "w": 0.95,
+     "h": 1.15,
+     "ys": "x01x1x0x",
+     "mark": "+0.0",
+     "grs": [
+      {
+       "at": "0.2",
+       "m": [
+        4,
+        5
+       ],
+       "c": "dec"
+      },
+      {
+       "at": "0.2",
+       "m": [
+        2,
+        3
+       ],
+       "c": "oct"
+      }
+     ]
+    },
+    {
+     "X": 0.35,
+     "Y": 2.1,
+     "w": 0.95,
+     "h": 1.15,
+     "ys": "x10x1x0x",
+     "mark": "+0.0",
+     "grs": [
+      {
+       "at": "0.3",
+       "m": [
+        0,
+        1,
+        4,
+        5
+       ],
+       "c": "dec"
+      }
+     ]
+    },
+    {
+     "X": 5.7,
+     "Y": 2.1,
+     "w": 0.95,
+     "h": 1.15,
+     "ys": "x00x0x1x",
+     "mark": "+0.0",
+     "grs": [
+      {
+       "at": "0.4",
+       "m": [
+        6,
+        7
+       ],
+       "c": "dec"
+      }
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "at": "+0.3",
+     "t": "DA",
+     "x": -5.0,
+     "y": 4.75,
+     "h": 0.45,
+     "c": "white"
+    },
+    {
+     "at": "+0.3",
+     "t": "DB",
+     "x": 0.35,
+     "y": 4.75,
+     "h": 0.45,
+     "c": "white"
+    },
+    {
+     "at": "+0.3",
+     "t": "DC",
+     "x": 5.7,
+     "y": 4.75,
+     "h": 0.45,
+     "c": "white"
+    },
+    {
+     "at": "0.2",
+     "e": "A · ~B + ~A · B",
+     "x": -5.0,
+     "y": 0.1,
+     "h": 0.62
+    },
+    {
+     "at": "0.2",
+     "e": "= A ⊕ B",
+     "x": -5.0,
+     "y": -0.9,
+     "h": 0.62
+    },
+    {
+     "at": "0.3",
+     "e": "~B",
+     "x": 0.35,
+     "y": 0.1,
+     "h": 0.7
+    },
+    {
+     "at": "0.4",
+     "e": "A · B",
+     "x": 5.7,
+     "y": 0.1,
+     "h": 0.7
+    }
+   ]
+  },
+  "run": {
+   "type": "anycirc",
+   "acc": "bin",
+   "eqs": [
+    "A ⊕ B",
+    "~B",
+    "A · B"
+   ],
+   "nx": [
+    2,
+    2,
+    4,
+    4,
+    6,
+    6,
+    1,
+    1
+   ],
+   "q0": 4,
+   "go": "0.1",
+   "per": 58,
+   "pic": 1
+  },
+  "check": {
+   "type": "stgraph",
+   "acc": "hex",
+   "ring": [
+    4,
+    6,
+    1,
+    2
+   ],
+   "nx": [
+    2,
+    2,
+    4,
+    4,
+    6,
+    6,
+    1,
+    1
+   ],
+   "q0": 5,
+   "st": [
+    {
+     "at": "0.3"
+    },
+    {
+     "at": "0.4"
+    }
+   ],
+   "show": "+2.5"
+  },
+  "stuck": {
+   "type": "stgraph",
+   "acc": "red",
+   "ring": [
+    0,
+    3,
+    6,
+    1,
+    2
+   ],
+   "nx": [
+    3,
+    2,
+    0,
+    6,
+    3,
+    3,
+    1,
+    7
+   ],
+   "q0": 7,
+   "st": [
+    {
+     "at": "0.2"
+    },
+    {
+     "at": "0.3"
+    },
+    {
+     "at": "0.4"
+    }
+   ],
+   "show": "+3.0"
+  },
+  "tff": {
+   "type": "stab",
+   "acc": "oct",
+   "dy": 1.0,
+   "hd": [
+    "now",
+    "next",
+    "T: which bits turn?"
+   ],
+   "cds": [
+    "bin",
+    "oct",
+    "dec"
+   ],
+   "ws": [
+    3.4,
+    3.4,
+    4.6
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "0 = 000",
+     "1 = 001",
+     "0 0 1"
+    ],
+    [
+     "1 = 001",
+     "3 = 011",
+     "0 1 0"
+    ],
+    [
+     "3 = 011",
+     "4 = 100",
+     "1 1 1"
+    ],
+    [
+     "4 = 100",
+     "5 = 101",
+     "0 0 1"
+    ],
+    [
+     "5 = 101",
+     "7 = 111",
+     "0 1 0"
+    ],
+    [
+     "7 = 111",
+     "0 = 000",
+     "1 1 1"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ]
+  },
+  "tmaps": {
+   "type": "kmap",
+   "acc": "dec",
+   "vars": "ABC",
+   "its": [
+    {
+     "X": -5.0,
+     "Y": 2.1,
+     "w": 0.95,
+     "h": 1.15,
+     "ys": "00x100x1",
+     "mark": "+0.0",
+     "grs": [
+      {
+       "at": "0.1",
+       "m": [
+        2,
+        3,
+        6,
+        7
+       ],
+       "c": "dec"
+      }
+     ]
+    },
+    {
+     "X": 0.35,
+     "Y": 2.1,
+     "w": 0.95,
+     "h": 1.15,
+     "ys": "01x101x1",
+     "mark": "+0.0",
+     "grs": [
+      {
+       "at": "0.2",
+       "m": [
+        1,
+        3,
+        5,
+        7
+       ],
+       "c": "dec"
+      }
+     ]
+    },
+    {
+     "X": 5.7,
+     "Y": 2.1,
+     "w": 0.95,
+     "h": 1.15,
+     "ys": "10x110x1",
+     "mark": "+0.0",
+     "grs": [
+      {
+       "at": "0.3",
+       "m": [
+        2,
+        3,
+        6,
+        7
+       ],
+       "c": "dec"
+      },
+      {
+       "at": "0.3",
+       "m": [
+        0,
+        2,
+        4,
+        6
+       ],
+       "c": "oct"
+      }
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "at": "+0.3",
+     "t": "TA",
+     "x": -5.0,
+     "y": 4.75,
+     "h": 0.45,
+     "c": "white"
+    },
+    {
+     "at": "+0.3",
+     "t": "TB",
+     "x": 0.35,
+     "y": 4.75,
+     "h": 0.45,
+     "c": "white"
+    },
+    {
+     "at": "+0.3",
+     "t": "TC",
+     "x": 5.7,
+     "y": 4.75,
+     "h": 0.45,
+     "c": "white"
+    },
+    {
+     "at": "0.1",
+     "e": "B",
+     "x": -5.0,
+     "y": 0.1,
+     "h": 0.7
+    },
+    {
+     "at": "0.2",
+     "e": "C",
+     "x": 0.35,
+     "y": 0.1,
+     "h": 0.7
+    },
+    {
+     "at": "0.3",
+     "e": "B + ~C",
+     "x": 5.7,
+     "y": 0.1,
+     "h": 0.7
+    }
+   ]
+  },
+  "trun": {
+   "type": "anycirc",
+   "acc": "bin",
+   "tog": 1,
+   "eqs": [
+    "B",
+    "C",
+    "B + ~C"
+   ],
+   "nx": [
+    1,
+    3,
+    7,
+    4,
+    5,
+    7,
+    3,
+    0
+   ],
+   "q0": 0,
+   "go": "0.1",
+   "per": 52
+  },
+  "fft": {
+   "type": "fftorder",
+   "acc": "hex",
+   "go": "0.1",
+   "per": 34
+  },
+  "disk": {
+   "type": "diskleave",
+   "acc": "oct",
+   "go": "0.1",
+   "per": 170
+  },
+  "few": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.0,
+   "hd": [
+    "order",
+    "how many",
+    "biggest",
+    "flip-flops"
+   ],
+   "cds": [
+    "white",
+    "oct",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    4.6,
+    2.4,
+    3.2,
+    2.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "0, 1, 2, 4",
+     "4",
+     "4 = 100",
+     "3"
+    ],
+    [
+     "0, 1, 3, 2",
+     "4",
+     "3 = 11",
+     "2"
+    ],
+    [
+     "2, 9, 5",
+     "3",
+     "9 = 1001",
+     "4"
+    ],
+    [
+     "0, 20, 10",
+     "3",
+     "20 = 10100",
+     "5"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "runback",
+   "go": "+0.3",
+   "per": 36,
+   "extra": "0.2"
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "the missing numbers",
+    "gates",
+    "safe?"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    4.6,
+    3.2,
+    4.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "use x",
+     "few",
+     "must be checked"
+    ],
+    [
+     "all go to 0",
+     "more",
+     "yes, always"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d3": {
+   "acc": "hex",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "type",
+    "question",
+    "maps for 3 bits",
+    "x in the maps"
+   ],
+   "cds": [
+    "dec",
+    "oct",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    1.6,
+    5.0,
+    3.4,
+    3.2
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "D",
+     "what comes next?",
+     "3",
+     "only missing"
+    ],
+    [
+     "T",
+     "must I turn?",
+     "3",
+     "only missing"
+    ],
+    [
+     "JK",
+     "set, or reset?",
+     "6",
+     "very many"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "0, 2, 4, 6: which bit rests?",
+     "oct"
+    ],
+    [
+     "0, 1, 3, 2: find DA, DB",
+     "dec"
+    ],
+    [
+     "3, 12, 6: flip-flops?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "CLK",
+    "b": "CLR",
+    "S": "Q",
+    "C": "",
+    "t": "ANY"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "table",
+  "few",
+  "tff",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Look closely at this traffic light. Red. And now red and yellow, together! Then green, then yellow, and red again. In England, and in many other countries, it really works like that. The driver sees: it's green in a moment, so get ready. |Now write a one for every lamp that is on. Four, six, one, two. And again four, six, one, two. That's a counter! But it doesn't count one, two, three. It counts in an order, that somebody has chosen. Today, you're the one who chooses.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and twenty five, |and today we build a counter for any order that you like.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "A flip-flop of the type D is very obedient: what you give it at D, that's what it has after the click. So we only need a small circuit above every flip-flop, that calculates the next bit. |Now it's red, one, zero, zero. The boxes already say: next comes one, one, zero. |Click, and it's inside. And at once, the boxes calculate again: zero, zero, one. |Click. Green. So the whole question is: what's written in these three boxes? And you can find it with things that you already know.",
+   "cap": "D = what comes next"
+  },
+  {
+   "scene": "table",
+   "say": "Step one is a table. A is the red lamp, B the yellow one, and C the green one. On the left is, what's inside now. On the right, what must come next. |After four comes six: one, one, zero. |After six comes one: zero, zero, one. |After one comes two: zero, one, zero. |And after two, it begins again with four: one, zero, zero. With D flip-flops, the right side is already what we need. Next is D.",
+   "cap": "Next = D. Copy it down"
+  },
+  {
+   "scene": "maps",
+   "say": "Step two: every column gets its own map. |Four rooms are filled from the table. And the other four? Zero, three, five and seven never happen. So we don't care, and write an x. They may help, if a ring gets bigger. |For A, there are two rings: A and not B, or not A and B. That's an old friend, the XOR. |For B, one big ring with four rooms: simply not B. |And for C, one ring: A and B. Look at this! XOR and AND, that's a half adder. A traffic light with a half adder inside!",
+   "cap": "x = never happens, may help"
+  },
+  {
+   "scene": "run",
+   "say": "One XOR, one NOT, and one AND. That's all. |Now the clock runs, and the light goes round and round. Red, red and yellow, green, yellow. Always check the first click by yourself: A is one, B is zero. One XOR zero is one. Not B is one. A and B is zero. One, one, zero, that's six. Correct! In the real street, green takes longer than yellow, so there's also a second counter, that decides when the next click comes.",
+   "cap": "4 → 6 → 1 → 2 → 4"
+  },
+  {
+   "scene": "check",
+   "say": "Many students stop here. But one question is still open. When the power comes on, a zero, a three, a five or a seven could be inside. What happens then? |Put each of them into the formulas. Zero goes to two. Three goes to four. Five goes to six, and seven goes to one. |For example five: one, zero, one. That would be red and green together! |But after only one click, it's in six, |and then in one. All four find the way back into the circle. So this counter repairs itself, we call it self-correcting.",
+   "cap": "Every wrong number must find the way back"
+  },
+  {
+   "scene": "stuck",
+   "say": "Now another order: zero, three, six, one, two. With the maps, you get: D A is B and C. D B is C, or not B. D C is A, or not B and not C. |In the circle, everything is fine, and four and five also find the way in. But look at the seven! |All three are one. B and C is one. C is one. A is one. So after seven comes |seven. |And again seven. |For ever. This is the lock out from the last lesson. The solution: in one map, you use the x in room seven as a zero. Then D C needs one letter more, and from seven it goes to six. Safe.",
+   "cap": "7 → 7 → 7: locked out"
+  },
+  {
+   "scene": "tff",
+   "say": "The same with T flip-flops. The order is: zero, one, three, four, five, seven. A T flip-flop doesn't ask, what comes next. It only asks: must I turn? So compare now and next, bit by bit. Different is one, equal is zero. |From zero to one: only the last one turns. |From one to three: the middle one. |From three to four: all of them turn! |From four to five: the last one. |From five to seven: the middle one. |And from seven to zero: all of them.",
+   "cap": "Different → T = 1"
+  },
+  {
+   "scene": "tmaps",
+   "say": "Two numbers are missing, two and six, so there are two x in every map. |For A, the ring with four rooms is B. The two x really help! |For B, the ring is C. No gate, only a wire. |And for C, two rings: B, or not C. So this whole counter needs only one single gate, and a NOT. That's why it's worth to try both types.",
+   "cap": "x inside the ring: fewer gates"
+  },
+  {
+   "scene": "trun",
+   "say": "Let's test it. |Zero, one, three, four, five, seven, and zero again. The word turn shows you, which one changes at the next click. And the two missing numbers? Two goes to seven, and six goes to three. Both are back in the circle. So this one is safe too.",
+   "cap": "0 → 1 → 3 → 4 → 5 → 7"
+  },
+  {
+   "scene": "fft",
+   "say": "Your phone must take a signal apart, into its high and low parts: the voice, the music, the Wi-Fi. The fast method for that is called F F T, and it wants the values in a very strange order. |Zero, four, two, six, one, five, three, seven. How do you build a counter for it? You don't need any map! Take a normal counter, and cross the wires. The first bit becomes the last one. Zero, zero, one becomes one, zero, zero: four. Many signal processors have exactly this built in. It's called bit reversed addressing.",
+   "cap": "Read the bits backwards"
+  },
+  {
+   "scene": "disk",
+   "say": "In the first personal computers, the hard disk was faster than the computer! It read one sector, and while the computer was still busy with it, the next one was already gone. |Look at the left disk. One, and wait. Two is already gone, so it waits for a whole round. For every single number, one round! On the right, the numbers are in another order: one, seven, thirteen. When the computer is ready again, the two is just coming. After three rounds, everything is read, seventeen numbers. On the left, only three. Same disk, same computer, only the order is different.",
+   "cap": "1, 7, 13, 2, 8, 14 …"
+  },
+  {
+   "scene": "few",
+   "say": "A trap in many exams: how many flip-flops do you need? Not the number of the steps decides, but the biggest number. |Zero, one, two, four: four steps, but the four needs three bits. Do the maps, and you get the ring with the NOR from lesson one hundred and twenty three, only without its last flip-flop. |Zero, one, three, two: the biggest is three, so two bits are enough. This one is the Gray code, and at the same time a Johnson counter with two flip-flops! |Two, nine, five: only three steps, but nine needs four bits. |And zero, twenty, ten: five flip-flops.",
+   "cap": "The biggest number decides"
+  },
+  {
+   "scene": "d1",
+   "say": "A very clever question! Look at a light, that runs left and right. In the middle, |the flip-flops say one. What comes next, two or zero? They can't know it! The same picture can't have two different next pictures. |So we give it one more flip-flop, that nobody sees outside. It remembers the direction. One with forward, and one with back, are now two different states. And with this idea, a counter becomes something much bigger. It's the door to our next lesson.",
+   "cap": "Twice the same → one more flip-flop"
+  },
+  {
+   "scene": "d2",
+   "say": "Both are allowed. |With x, you need fewer gates. But at the end, you must check every missing number, like we did with the seven. |If you write the way to zero for all of them, it's always safe, but the rings get smaller, and you need more gates. In an exam, take x and check. In a machine for a hospital, take the safe way.",
+   "cap": "Few gates + check, or safe at once"
+  },
+  {
+   "scene": "d3",
+   "say": "If the question doesn't say it, |take D. You only copy the next number, and that's also what real chips do inside. |T is good for orders that look like counting, because there, few bits turn. |JK has two inputs, so you draw six maps instead of three. But half of the rooms are x, so the gates get very small. More work for you, less work for the circuit.",
+   "cap": "No wish in the question? Take D"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Build the order zero, two, four, six. One of the three flip-flops never changes. Which one? |Number two. Zero, one, three, two, with D flip-flops. Make the table, and find D A and D B. You don't even need a gate! |Number three. Three, twelve, six: how many flip-flops do you need? And don't forget to check the missing numbers. Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now and next, one map for every flip-flop, build, and check. With these four steps, you can build every order in the world. Until now, our circuits only looked at themselves. In the next lesson, they also look outside, at buttons and sensors, and decide by themselves, what to do. Then a circuit gets a behaviour, like a ghost in a computer game. This is Get Your Roots. See you there.",
+   "cap": "Next: finite state machines"
+  }
+ ]
+}

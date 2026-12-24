@@ -143,13 +143,13 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 116. Bidirectional Shift Register (written)
 117. Universal Shift Register (written)
 118. Uses of Shift Registers (written)
-119. Counters: the Big Picture
-120. Ripple (Asynchronous) Counter
-121. Synchronous Counter
-122. Mod-N and Decade Counters
-123. Ring Counter
-124. Johnson Counter
-125. Counter for Any Sequence
+119. Counters: the Big Picture (written)
+120. Ripple (Asynchronous) Counter (written)
+121. Synchronous Counter (written)
+122. Mod-N and Decade Counters (written)
+123. Ring Counter (written)
+124. Johnson Counter (written)
+125. Counter for Any Sequence (written)
 126. Finite State Machines: Mealy and Moore
 127. Designing a Sequence Detector
 128. State Reduction and Assignment

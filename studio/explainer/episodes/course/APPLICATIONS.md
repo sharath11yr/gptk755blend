@@ -126,6 +126,13 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 116 Bidirectional | jungle game with 255 rooms made from one byte (hook, one room bit by bit, way back with XOR), gate driver at the edge of a screen that turns the picture, light that runs to and fro with a direction flip-flop |
 | 117 Universal | motor of a printer: right, hold, left, hold (hook and real example), STM32 and memory card that swap bytes over SPI (0x40, 0xFF, 0x01) |
 | 118 Uses of shift registers | explosion sound of the Game Boy (hook), CRC unit of an STM32 and the network cable, guitar echo with a bucket brigade chip of 1024 buckets |
+| 119 Counters | car key with a number that is used only once (hook, solved), ABS that counts the teeth of four wheels, STM32 timer 72 MHz to 1 Hz, garage with free places |
+| 120 Ripple Counter | marble toy of the 1960s that counts (hook), 15 flip-flops in a quartz watch, asynchronous prescaler in the STM32 clock saves energy (13 percent), wire from QA to B at the 74LS93 |
+| 121 Synchronous Counter | parking sensor that reads 0 at the wrong moment (hook, solved with 1 tick = 1 cm), old kilometer counter, two 74LS163 with RCO, program counter that counts and jumps |
+| 122 Mod-N and decade | clock that shows 60 for some nanoseconds (hook), chain of a digital clock, clocks in Europe 6 minutes late in 2018, baud rate of an STM32 with 625, organ with twelve counters |
+| 123 Ring Counter | sparks of an engine in the order 1, 3, 4, 2 (hook, solved), digits of ENIAC as rings of ten, steps T1 to T6 of a processor, four cores that share a memory |
+| 124 Johnson Counter | beetle on a twisted paper ring (hook), chip 4017 with ten lamps, six steps in the motor of an e-scooter, tones of a telephone from bits and resistors |
+| 125 Counter for any sequence | traffic light with red and yellow together (hook, solved: a half adder inside), order of an FFT with crossed wires, sectors 1, 7, 13 of old hard disks |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

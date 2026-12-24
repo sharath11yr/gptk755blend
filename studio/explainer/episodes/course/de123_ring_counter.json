@@ -1,0 +1,507 @@
+{
+ "id": "de123",
+ "title": "Ring Counter",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "build": "A shift register that bites its tail",
+  "wave": "The timing diagram",
+  "ex1": "Worked example 1: where is the one after many clocks?",
+  "trap": "Worked example 2: with two 1s inside",
+  "eniac": "Real example 1: exactly here, in the first big computer",
+  "steps": "Real example 2: exactly here, inside a processor",
+  "robin": "Real example 3: four cores, one memory",
+  "ex3": "Worked example 3: ring or binary counter?",
+  "fix": "A ring that repairs itself",
+  "d1": "Common doubt: where does the first 1 come from?",
+  "d2": "Common doubt: how do I get the order 1, 3, 4, 2?",
+  "d3": "Common doubt: 10 flip-flops for a mod 10. Isn't that stupid?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "engine4",
+   "per": 30,
+   "order4": "1342"
+  },
+  "title": {
+   "type": "title",
+   "n": 123,
+   "text": "Ring Counter",
+   "size": 1.15
+  },
+  "build": {
+   "type": "ringfix",
+   "acc": "oct",
+   "q0": "1000",
+   "plain": 1,
+   "st": [
+    {
+     "at": "0.1"
+    },
+    {
+     "at": "0.2"
+    },
+    {
+     "at": "0.3"
+    },
+    {
+     "at": "0.4"
+    }
+   ]
+  },
+  "wave": {
+   "type": "seqwave",
+   "acc": "hex",
+   "grp": 2,
+   "go": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ],
+   "sigs": [
+    {
+     "n": "clock",
+     "v": "1010101010101010",
+     "c": "oct"
+    },
+    {
+     "n": "QA",
+     "v": "1100000011000000",
+     "c": "dec"
+    },
+    {
+     "n": "QB",
+     "v": "0011000000110000",
+     "c": "hex"
+    },
+    {
+     "n": "QC",
+     "v": "0000110000001100",
+     "c": "bin"
+    },
+    {
+     "n": "QD",
+     "v": "0000001100000011",
+     "c": "red"
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.4",
+     "t": "1 MHz ÷ 4 = 250 kHz, on for 25 %",
+     "x": 0,
+     "y": -1.4,
+     "h": 0.5,
+     "c": "bin"
+    }
+   ]
+  },
+  "ex1": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.0,
+   "hd": [
+    "flip-flops",
+    "clocks",
+    "take away full rounds",
+    "now"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    2.3,
+    2.0,
+    4.9,
+    3.3
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "4",
+     "10",
+     "10 − 8 = 2",
+     "0010 (C)"
+    ],
+    [
+     "4",
+     "100",
+     "100 − 100 = 0",
+     "1000 (A)"
+    ],
+    [
+     "6",
+     "27",
+     "27 − 24 = 3",
+     "000100 (D)"
+    ],
+    [
+     "10",
+     "38",
+     "38 − 30 = 8",
+     "place 8"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "trap": {
+   "type": "stab",
+   "acc": "red",
+   "dy": 1.0,
+   "hd": [
+    "start",
+    "it walks",
+    "mod"
+   ],
+   "cds": [
+    "dec",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    2.4,
+    7.4,
+    1.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "1000",
+     "1000 → 0100 → 0010 → 0001",
+     "4"
+    ],
+    [
+     "1100",
+     "1100 → 0110 → 0011 → 1001",
+     "4"
+    ],
+    [
+     "1010",
+     "1010 → 0101 → 1010",
+     "2"
+    ],
+    [
+     "1111",
+     "1111 → 1111",
+     "1"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "eniac": {
+   "type": "eniring",
+   "acc": "dec",
+   "fills": "07",
+   "per": 26,
+   "its": [
+    {
+     "at": "0.1",
+     "n": 5
+    },
+    {
+     "at": "0.2",
+     "n": 9
+    }
+   ]
+  },
+  "steps": {
+   "type": "tsteps",
+   "acc": "hex",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ]
+  },
+  "robin": {
+   "type": "robin4",
+   "acc": "bin",
+   "raw": "1011",
+   "go": "0.1",
+   "per": 34
+  },
+  "ex3": {
+   "type": "stab",
+   "acc": "oct",
+   "dy": 1.0,
+   "hd": [
+    "count to",
+    "binary: flip-flops",
+    "ring: flip-flops",
+    "pictures never used"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "bin",
+    "red"
+   ],
+   "ws": [
+    2.0,
+    3.8,
+    3.4,
+    4.0
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "4",
+     "2",
+     "4",
+     "16 − 4 = 12"
+    ],
+    [
+     "8",
+     "3",
+     "8",
+     "256 − 8 = 248"
+    ],
+    [
+     "10",
+     "4",
+     "10",
+     "1024 − 10 = 1014"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "fix": {
+   "type": "ringfix",
+   "acc": "bin",
+   "q0": "1101",
+   "st": [
+    {
+     "at": "0.1"
+    },
+    {
+     "at": "0.2"
+    },
+    {
+     "at": "0.3"
+    },
+    {
+     "at": "0.4"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "oct",
+   "type": "ringfix",
+   "q0": "0000",
+   "plain": 1,
+   "st": [
+    {
+     "at": "0.1"
+    },
+    {
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "engine4",
+   "per": 34,
+   "order4": "1342"
+  },
+  "d3": {
+   "acc": "hex",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "",
+    "binary",
+    "ring"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    5.0,
+    3.8,
+    3.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "flip-flops",
+     "few",
+     "many"
+    ],
+    [
+     "gates behind it",
+     "decoder",
+     "none"
+    ],
+    [
+     "how fast?",
+     "slower",
+     "very fast"
+    ],
+    [
+     "a mistake is seen",
+     "no",
+     "yes: not one 1"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "5 flip-flops, 17 clocks",
+     "oct"
+    ],
+    [
+     "start 110110: which mod?",
+     "dec"
+    ],
+    [
+     "8 flip-flops, 2 MHz: out?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "CLK",
+    "b": "PRE",
+    "S": "Q",
+    "C": "",
+    "t": "RING"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "ex1",
+  "trap",
+  "ex3",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "An engine with four cylinders. In each of them, a small spark must light the fuel, but never at the same time. One after the other, and in a strange order: one, three, four, two. In old cars, a turning arm did that, and it got dirty and wore out. And now look at the four flip-flops on top. Only one single one walks in a circle. No arm, no friction. This is the simplest counter in the world, and it doesn't know any numbers.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and twenty three, |the ring counter.",
+   "cap": ""
+  },
+  {
+   "scene": "build",
+   "say": "You already know this circuit! It's a shift register, and the last output goes back to the first input. Nothing falls out, and nothing new comes in. At the start, we put one single one into A. |Click. It walks to B. |Click, C. |Click, D. |Click, and it's back in A. One round is finished. Four flip-flops, four places, four clicks. So it's a mod four counter.",
+   "cap": "Last output → first input"
+  },
+  {
+   "scene": "wave",
+   "say": "As a diagram, it looks like a staircase. |A is on, for one clock. |Then B, |then C, |and then D. And A again. At every moment, exactly one of them is on. If the clock has one megahertz, every output comes back after four clocks, so with two hundred and fifty kilohertz. And it's on for one quarter of the time, twenty five percent.",
+   "cap": "Always exactly one is on"
+  },
+  {
+   "scene": "ex1",
+   "say": "The question of the exam: it starts at A. Where is the one after so many clocks? Take away the full rounds, as always. |Four flip-flops, ten clocks: two rounds are eight, so two steps are left. From A two steps to the right: C. |One hundred clocks: exactly twenty five rounds, so it's in A again. |Six flip-flops and twenty seven clocks: twenty four are full rounds, three steps are left, D. |Ten flip-flops, thirty eight clocks: eight steps. If we call the first place zero, it stands at place eight.",
+   "cap": "Only the rest walks"
+  },
+  {
+   "scene": "trap",
+   "say": "Now a trap. The ring simply turns, what's inside. So what happens, if you start with something else? |One single one: four different pictures. |Two ones side by side: also four. |But one, zero, one, zero: after two clicks, it already looks like at the start! Only mod two. |And four ones: you turn it, and you see nothing. Mod one. So a ring counter is only a real ring counter, if it starts with exactly one one.",
+   "cap": "Turn it until it looks the same"
+  },
+  {
+   "scene": "eniac",
+   "say": "ENIAC, from nineteen forty five, was as big as a hall. And how did it remember a digit? With a ring counter! Ten flip-flops for one digit, and the place of the one is the digit. Inside is a seven. |Now we add five. That's simply five pulses: eight, nine, zero! The ring went over the end, so it gives one pulse to the next ring. Carry. One, two. Seven plus five is twelve. |Plus nine: nine pulses, and again a carry. Twenty one. So the first big electronic computer added like a child with its fingers, only five thousand times in a second.",
+   "cap": "Ten places = one digit. Adding = pulses"
+  },
+  {
+   "scene": "steps",
+   "say": "One command of a processor isn't one step, but many small ones. And somebody must say, whose turn it is. In small processors, and in the teaching computer SAP one, that's a ring counter with six flip-flops. The command is: add the number from address nine. |T one: the address goes to the memory. |T two: the program counter goes on. |T three: the command comes in. Now the processor knows, what to do. |T four: address nine goes out. |T five: the number comes back, a five. |T six: twelve plus five, seventeen. Every T opens only its own wires. And then, the ring begins again, with the next command.",
+   "cap": "One 1 walks: T1 to T6"
+  },
+  {
+   "scene": "robin",
+   "say": "In your phone, there are many cores, but they share one memory. If all of them want it at once, who gets it? It should be fair. |So a one walks around, like a talking stick. Who has it, may use the memory. Core one, yes. Core two doesn't want anything, so it simply goes on. Core three, core four, and core one again. Nobody can push in, and nobody has to wait for ever. This is called round robin, and you find it in chips, in networks, and when a computer runs many programs at the same time.",
+   "cap": "Round robin: everybody gets a turn"
+  },
+  {
+   "scene": "ex3",
+   "say": "The ring is simple, but it isn't cheap. |For four numbers, a binary counter needs two flip-flops, the ring needs four. Four flip-flops could make sixteen pictures, and twelve of them are never used. |For eight numbers: three, against eight. |For ten: four, against ten. More than one thousand pictures are for nothing! But there's something you get for it: you don't need a decoder. In a binary counter, you must first find out, is it five now? In the ring, the wire number five simply says it.",
+   "cap": "More flip-flops, but no decoder"
+  },
+  {
+   "scene": "fix",
+   "say": "There's one real danger. After switching on, or after a disturbance, the wrong thing can be inside. Three ones, or none at all, and the simple ring keeps this mistake for ever. Here's the trick: we don't take the wire from D. A NOR gate looks at A, B and C. Only if all three are empty, it sends a new one. Inside is one, one, zero, one. |Click. A zero comes in. |Click. Zero again, because there are still ones. |Click. Now only one is left. |Click, and it begins again at A, clean. It repaired itself! We say, this counter is self-correcting.",
+   "cap": "New 1 only if A, B, C are empty"
+  },
+  {
+   "scene": "d1",
+   "say": "Good question! If all are zero at the start, |a zero walks, |and again a zero. Nothing ever happens. So you need a start signal. You remember the two inputs preset and clear? When the circuit is switched on, one short pulse goes to preset of A, and to clear of all the others. That makes one, zero, zero, zero. Or you take the ring with the NOR, it finds its first one alone.",
+   "cap": "Start: preset A, clear the others"
+  },
+  {
+   "scene": "d2",
+   "say": "The one always walks in the same order: A, B, C, D. You don't change the ring, you only change the wires behind it! |A goes to cylinder one, B goes to cylinder three, C to cylinder four, and D to cylinder two. That's all. So with a ring counter, you can start any things in any order, only by plugging the wires. And this order isn't a joke: with it, the engine shakes less than with one, two, three, four.",
+   "cap": "Don't change the ring, change the wires"
+  },
+  {
+   "scene": "d3",
+   "say": "In the past, a flip-flop was expensive, so people avoided it. |Today, there are millions of them on a chip. |And what you save are the gates of the decoder, |and with them the time. Between two flip-flops, there's only a wire, nothing can be faster. |And one more present: if there are two ones, or none, you know at once, that something is broken. So inside modern chips, engineers often use exactly this idea. They call it one hot.",
+   "cap": "One hot: one wire is on"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. A ring counter with five flip-flops starts at A, and gets seventeen clocks. Where's the one? |Number two. Somebody starts a ring of six with one, one, zero, one, one, zero. After how many clicks does it look the same again? |Number three. Eight flip-flops, and a clock with two megahertz. Which frequency has every output, and for how many percent is it on? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "A one walks in a circle, and that's a counter. No decoder, no wrong numbers, but many flip-flops. And now a small surprise: if you twist only one single wire of this ring, it suddenly has twice as many numbers, and it costs nothing. That's the Johnson counter, and that's our next lesson. This is Get Your Roots. See you there.",
+   "cap": "Next: the Johnson counter"
+  }
+ ]
+}
