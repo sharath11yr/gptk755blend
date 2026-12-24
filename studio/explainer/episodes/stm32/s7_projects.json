@@ -9854,7 +9854,7 @@
   },
   {
    "scene": "fan",
-   "say": "Project one. It's hot, and nobody wants to turn a button. The fan should feel the heat itself. |The sensor sits on pin A zero. Twenty eight degrees are two hundred eighty millivolts, and the ADC makes a number out of it. |Pin A eight sends the PWM signal to the fan. |Pins B six and B seven speak I2C with the small screen. |And pin A nine sends everything to the laptop with UART, so you can look into the brain of your fan. |Four helpers, and only five pins. Forty three pins are still free, for power and other ideas.",
+   "say": "Project one. It's hot, and nobody wants to turn a button. The fan should feel the heat itself. |The sensor sits on pin A zero. Twenty eight degrees are two hundred eighty millivolts. The ADC, our measuring glass, makes a number out of it. |Pin A eight sends PWM to the fan. You remember: the pin goes on and off very fast, and the longer it's on, the faster the fan turns. |Pins B six and B seven speak I2C with the small screen. That's the language with two wires, one for the beat, and one for the data. |And pin A nine sends everything to the laptop with UART, one wire, letter by letter. So you can look into the brain of your fan. |Four helpers, and only five pins. Forty three pins are still free, for power and other ideas.",
    "cap": "Sensor → chip → fan"
   },
   {
@@ -9864,7 +9864,7 @@
   },
   {
    "scene": "fantrip",
-   "say": "Let's walk with one single value through the whole machine. It begins in the air, with twenty eight degrees. |The sensor makes two hundred eighty millivolts out of it, and they arrive at pin A zero. |The ADC measures, and says three hundred forty eight. |The DMA carries this number into the SRAM. The core hasn't done anything yet. |Now the core wakes up. It reads the number, calculates back to twenty eight degrees, and then the rule: forty percent. |It writes one thousand one hundred fifty two into the compare register of timer one. The core is finished! |From now on, the timer switches pin A eight on and off by itself. |The fan feels the signal, and turns with forty percent. One second later, the next value begins its journey.",
+   "say": "Let's walk with one single value through the whole machine. It begins in the air, with twenty eight degrees. |The sensor makes two hundred eighty millivolts out of it, and they arrive at pin A zero. |The ADC measures, and says three hundred forty eight. |The DMA, the porter, carries this number into the SRAM. The core hasn't done anything yet. |Now the core wakes up. It reads the number, calculates back to twenty eight degrees, and then the rule: forty percent. |It writes one thousand one hundred fifty two into timer one, as the compare value. Below this number, the pin is on. The core is finished! |From now on, the timer switches pin A eight on and off by itself. |The fan feels the signal, and turns with forty percent. One second later, the next value begins its journey.",
    "cap": "Air → pin → number → pin → fan"
   },
   {
@@ -9894,7 +9894,7 @@
   },
   {
    "scene": "parktrip",
-   "say": "Again, we follow one value. The core switches on pin A one for ten microseconds. |The sensor sends the sound. Thirty centimeters there, and thirty back. |At this moment, pin B six goes up. Timer four writes down the time, one thousand. The core doesn't have to look, the timer does it by itself. This is called input capture. |The sound comes back, and the pin goes down. The timer writes two thousand seven hundred forty nine. |Now an interrupt calls the core. It subtracts, one thousand seven hundred forty nine, and divides by fifty eight. |Thirty centimeters. The number goes into the list of five in the SRAM, and the middle one is taken. |The core tells timer three: beep fast. |And timer three moves the transistor, until your ear hears it. Then the next call goes out.",
+   "say": "Again, we follow one value. The core switches on pin A one for ten microseconds. |The sensor sends the sound. Thirty centimeters there, and thirty back. |At this moment, pin B six goes up. Timer four writes down the time, one thousand. The core doesn't have to look, the timer does it by itself. This is called input capture. |The sound comes back, and the pin goes down. The timer writes two thousand seven hundred forty nine. |Now an interrupt, the door bell, calls the core. It subtracts, one thousand seven hundred forty nine, and divides by fifty eight. |Thirty centimeters. The number goes into the list of five in the SRAM, and the middle one is taken. |The core tells timer three: beep fast. |And timer three moves the transistor, until your ear hears it. Then the next call goes out.",
    "cap": "Two times, one subtraction"
   },
   {
@@ -9924,7 +9924,7 @@
   },
   {
    "scene": "lockhw",
-   "say": "Which wires does the lock need? |The keypad has seven. The four rows go to the pins A four to A seven, they are outputs. The three columns go to B twelve, thirteen and fourteen, they are inputs. |The servo has three wires. Red is five volts, brown is ground, and the orange one gets the pulse from pin B zero. Give the servo its own five volts, because it pulls a lot, when it starts. |And the small coin battery sits at the pin VBAT. It feeds only the clock and the backup registers, when the big power is gone. |One more thing: if no key is pressed, a column hangs in the air. So we switch on the pull down resistor inside the pin. Then it reads a clean zero.",
+   "say": "Which wires does the lock need? |The keypad has seven. The four rows go to the pins A four to A seven, they are outputs. The three columns go to B twelve, thirteen and fourteen, they are inputs. |The servo has three wires. Red is five volts, brown is ground, and the orange one gets the pulse from pin B zero. Give the servo its own five volts, because it pulls a lot, when it starts. |And the small coin battery sits at the pin VBAT. It feeds only the clock and the backup registers, when the big power is gone. |One more thing: if no key is pressed, a column hangs in the air. So we switch on the pull down resistor inside the pin, that pulls the wire softly to zero volts. Then it reads a clean zero.",
    "cap": "Rows out, columns in"
   },
   {
@@ -9949,7 +9949,7 @@
   },
   {
    "scene": "bal",
-   "say": "Project four, the king. A robot on two wheels. Can you balance a broom on your hand? You look, and move your hand, again and again. The robot does the same. |Every two milliseconds, a timer rings. The robot has tilted a little bit! |First, the chip reads the motion sensor. Fourteen bytes over I2C, less than half a millisecond. |Then it calculates. Five degrees to the front. Our push is twenty for each degree, so one hundred. |The motor pulse becomes one hundred microseconds longer. The wheel drives under the robot, and it stands again. |This happens five hundred times in every second. For you, it simply stands there. A drone does the same, only with four motors.",
+   "say": "Project four, the king. A robot on two wheels. Can you balance a broom on your hand? You look, and move your hand, again and again. The robot does the same. |Every two milliseconds, a timer rings. The robot has tilted a little bit! |First, the chip reads the motion sensor. Fourteen bytes over the two wires of I2C, less than half a millisecond. |Then it calculates. Five degrees to the front. Our push is twenty for each degree, so one hundred. |The motor pulse becomes one hundred microseconds longer. The wheel drives under the robot, and it stands again. |This happens five hundred times in every second. For you, it simply stands there. A drone does the same, only with four motors.",
    "cap": "Measure → calculate → push"
   },
   {
