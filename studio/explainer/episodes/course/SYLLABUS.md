@@ -72,7 +72,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 54. Functional Completeness (written)
 55. Minterms and Maxterms (written)
 56. SOP Form (written)
-57. POS Form
+57. POS Form (written)
 58. Canonical and Standard Forms
 59. Two-Level Logic
 

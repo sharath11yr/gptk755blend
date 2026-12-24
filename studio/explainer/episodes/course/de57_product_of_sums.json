@@ -1,0 +1,515 @@
+{
+ "id": "de57",
+ "title": "Product of Sums (POS)",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "name": "What is a product of sums?",
+  "form": "Is it a product of sums?",
+  "tank": "Worked example: which sensor lies?",
+  "table": "Step 1 and 2: the zeros, and their sums",
+  "prod": "Step 3: one AND for all",
+  "small": "Step 4: make it smaller",
+  "plan": "Step 5: the drawing plan",
+  "exam": "Worked example: from SOP to POS",
+  "sat": "Real example 1: the million dollar question",
+  "kyc": "Real example 2: two gates in a bank",
+  "cost": "And what does it cost?",
+  "d1": "Common doubt: when do I take SOP, and when POS?",
+  "d2": "Common doubt: do I get another circuit with POS?",
+  "d3": "Common doubt: why does the 1 get the bar here?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "pizza",
+   "acc": "dec",
+   "cls": [
+    "A + ~B",
+    "B + C",
+    "~A + ~C"
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "000"
+    },
+    {
+     "at": "0.2",
+     "v": "010"
+    },
+    {
+     "at": "0.3",
+     "v": "110"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 57,
+   "text": "Product of Sums",
+   "size": 1.1
+  },
+  "name": {
+   "type": "pizza",
+   "acc": "oct",
+   "cls": [
+    "A + ~B",
+    "B + C",
+    "~A + ~C"
+   ],
+   "v0": "110",
+   "st": [
+    {
+     "at": "+0.2",
+     "v": "110"
+    }
+   ],
+   "ex": "0.1"
+  },
+  "form": {
+   "type": "okrows",
+   "acc": "dec",
+   "rows": [
+    {
+     "at": "0.1",
+     "e": "(A + B) · (~C + D)",
+     "ok": true,
+     "t": "two sums, one product"
+    },
+    {
+     "at": "0.2",
+     "e": "A · B + C",
+     "ok": false,
+     "t": "the last step is an OR"
+    },
+    {
+     "at": "0.3",
+     "e": "A · (~B + C)",
+     "ok": true,
+     "t": "one letter is a small sum"
+    },
+    {
+     "at": "0.4",
+     "e": "A + B + C",
+     "ok": true,
+     "t": "one single sum: both forms!"
+    }
+   ]
+  },
+  "tank": {
+   "type": "tank3",
+   "acc": "bin",
+   "lv0": 1,
+   "v0": "001",
+   "st": [
+    {
+     "at": "0.1",
+     "lv": 2,
+     "v": "011"
+    },
+    {
+     "at": "0.2",
+     "lv": 1,
+     "v": "101"
+    },
+    {
+     "at": "0.3",
+     "lv": 2,
+     "v": "010"
+    }
+   ]
+  },
+  "table": {
+   "type": "tabfill",
+   "acc": "red",
+   "vars": "ABC",
+   "ys": "11010001",
+   "x": -6.0,
+   "ya": "+0.2",
+   "yd": 5,
+   "mt": "0.2",
+   "mx": true,
+   "grs": [
+    {
+     "at": "0.1",
+     "rows": [
+      2,
+      4,
+      5,
+      6
+     ],
+     "c": "dec",
+     "t": "",
+     "e": ""
+    }
+   ],
+   "lines": [
+    {
+     "at": "+0.3",
+     "t": "Y = 0: a sensor lies",
+     "x": 4.6,
+     "y": 3.6,
+     "c": "red"
+    }
+   ]
+  },
+  "prod": {
+   "type": "boolcalc",
+   "acc": "bin",
+   "h": 0.66,
+   "eq": -6.6,
+   "y": 3.6,
+   "dy": 1.6,
+   "lx": 6.0,
+   "cs": {
+    "1": "#eef2f7"
+   },
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "Y = (A + ~B + C) · (~A + B + C) · (~A + B + ~C) · (~A + ~B + C)"
+    },
+    {
+     "at": "0.1",
+     "e": "Y = M2 · M4 · M5 · M6"
+    },
+    {
+     "at": "0.2",
+     "e": "Y = ΠM(2, 4, 5, 6)"
+    }
+   ]
+  },
+  "small": {
+   "type": "boolcalc",
+   "acc": "oct",
+   "h": 0.8,
+   "eq": -3.0,
+   "y": 3.6,
+   "dy": 1.6,
+   "lx": 5.6,
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "M4 · M5 = (~A + B + {C}) · (~A + B + {~C}) = <~A + B>"
+    },
+    {
+     "at": "0.1",
+     "e": "M2 · M6 = ({A} + ~B + C) · ({~A} + ~B + C) = <~B + C>"
+    },
+    {
+     "at": "0.2",
+     "e": "Y = (~A + B) · (~B + C)",
+     "c": "bin"
+    }
+   ]
+  },
+  "plan": {
+   "type": "plan",
+   "acc": "dec",
+   "kind": "pos",
+   "V": "ABC",
+   "tm": [
+    "10-",
+    "-10"
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "st": [
+    {
+     "at": "0.4",
+     "v": "011"
+    },
+    {
+     "at": "0.5",
+     "v": "101"
+    }
+   ]
+  },
+  "exam": {
+   "type": "boolcalc",
+   "acc": "hex",
+   "h": 1.0,
+   "eq": -5.2,
+   "y": 3.6,
+   "dy": 1.5,
+   "lx": 6.3,
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "Y = A · B + C"
+    },
+    {
+     "at": "0.1",
+     "e": "Y = (A + C) · (B + C)",
+     "law": "distribute",
+     "c": "oct"
+    },
+    {
+     "at": "0.2",
+     "e": "Y = A · B + {A · C} + {C · B} + C",
+     "law": "check",
+     "c": "dec"
+    },
+    {
+     "at": "0.3",
+     "e": "Y = A · B + C",
+     "law": "correct!",
+     "c": "bin"
+    }
+   ]
+  },
+  "sat": {
+   "type": "pizza",
+   "acc": "dec",
+   "cls": [
+    "A + ~B",
+    "B + C",
+    "~A + ~C"
+   ],
+   "st": [
+    {
+     "at": "+0.1",
+     "v": "110"
+    }
+   ],
+   "all": "+0.4",
+   "ex": "+1.2",
+   "big": "0.1"
+  },
+  "kyc": {
+   "type": "kyc",
+   "acc": "bin",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "0100"
+    },
+    {
+     "at": "0.2",
+     "v": "0110"
+    }
+   ],
+   "ex": "0.3"
+  },
+  "cost": {
+   "type": "plan",
+   "acc": "oct",
+   "V": "ABCD",
+   "kind": "pos",
+   "tm": [
+    "00--",
+    "--00"
+   ],
+   "steps": [
+    "+0.0",
+    "+0.0",
+    "+0.0"
+   ],
+   "X": -3.1,
+   "Y": 0.45,
+   "sc": 0.67,
+   "plain": true,
+   "count": "0.1",
+   "two": {
+    "V": "ABCD",
+    "tm": [
+     "1-1-",
+     "1--1",
+     "-11-",
+     "-1-1"
+    ],
+    "steps": [
+     "0.2",
+     "0.2",
+     "0.2"
+    ],
+    "X": 4.75,
+    "Y": 0.45,
+    "sc": 0.67,
+    "plain": true,
+    "count": "0.3"
+   }
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "siglist",
+   "ys": "11110111",
+   "steps": [
+    "+0.3",
+    "0.1"
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "lawtest",
+   "vars": "ABC",
+   "l": "~A·~B + B·C",
+   "r": "(~A + B)·(~B + C)",
+   "h": 0.6,
+   "xl": -0.2,
+   "xr": 4.2,
+   "slow": 70,
+   "steps": [
+    "+0.3",
+    "0.1"
+   ]
+  },
+  "d3": {
+   "acc": "red",
+   "type": "mterm",
+   "its": [
+    {
+     "x": -1.0,
+     "vs": "ABC",
+     "n": 4,
+     "w": 2.3,
+     "m": "max",
+     "tt": "line 4 must become 0",
+     "steps": [
+      "+0.0",
+      "+0.4",
+      "0.1",
+      "0.2",
+      "0.3"
+     ]
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "Y = ΠM(0, 3) with A, B",
+     "bin"
+    ],
+    [
+     "A + B · C as a POS",
+     "oct"
+    ],
+    [
+     "Which pizza is right?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "psq": true
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "form",
+  "plan",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Three friends want to share one pizza. Everybody has two wishes, and is happy, if one of them comes true. The first one says: with paneer, or without onion. |Nothing on it? The second one is sad. |Only onion? Now the first one is sad. |Paneer and onion, no chilli. All three are happy! With three toppings, this is easy. But for one hundred toppings, nobody in the world knows a fast way, that always works. And there is a prize of one million dollars for the answer. Really!",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson fifty seven. |Product of sums, or P O S. It is the mirror of the last lesson. And today, we love the zeros.",
+   "cap": ""
+  },
+  {
+   "scene": "name",
+   "say": "Every wish is a sum. A OR NOT B. B OR C. NOT A OR NOT C. One true part is enough. |But all the friends must be happy. So between the brackets, there is an AND. A product of sums! |In a sum of products, one yes is enough for everything. Here, one single no destroys everything.",
+   "cap": "First OR, then one AND"
+  },
+  {
+   "scene": "form",
+   "say": "Four formulas again. |Two brackets with a plus inside, and an AND between them. Yes. |Here, the last step is an OR. This is a sum of products, but not a product of sums. |A alone is a very small sum. Yes. |And this one is funny. It is one single sum, so it is a P O S. But it is also three tiny products. It has both forms at the same time!",
+   "cap": "The last step must be an AND"
+  },
+  {
+   "scene": "tank",
+   "say": "A water tank has three sensors. A at the top, B in the middle, C at the bottom. One means, it is wet. |The water comes up. C is wet, B is wet. That is fine. |But now! The top says wet, and the middle says dry. That is not possible, water does not fly. One sensor must be broken. |The middle is wet, and the bottom is dry? Impossible, too. We want a circuit, that gives a one, if everything is fine, and a zero, if somebody lies.",
+   "cap": "Y = 1: the sensors fit together"
+  },
+  {
+   "scene": "table",
+   "say": "Here is the table. |Step one: look only for the zeros. Lines two, four, five and six. |Step two: write the maxterm next to every zero. Remember, here, the one gets the bar. A, NOT B, C. NOT A, B, C. NOT A, B, NOT C. NOT A, NOT B, C.",
+   "cap": "1. find the zeros, 2. write the sums"
+  },
+  {
+   "scene": "prod",
+   "say": "Step three: every sum gets a bracket, and between them, an AND. Every bracket is zero in only one line. And one zero makes the whole product zero. |The same with big M. |And in short, pi M, two, four, five, six.",
+   "cap": "3. AND between them"
+  },
+  {
+   "scene": "small",
+   "say": "The trick with the pairs works here, too. Lines four and five. Only the C is different, so it is not important. NOT A, or B. |Lines two and six. Only the A is different. NOT B, or C. |Two short sums. And you can read them! NOT A or B means: if the top is wet, then the middle must be wet. NOT B or C: if the middle is wet, the bottom must be wet. Every bracket is one rule.",
+   "cap": "Every bracket is a rule"
+  },
+  {
+   "scene": "plan",
+   "say": "The drawing plan is the mirror of last time. |Rails. |First the OR gates, one for every bracket. |And at the end, one AND gate. |Zero, one, one. Both ORs say yes. The sensors are fine. |One, zero, one. The first OR says no, and one no is enough. Alarm!",
+   "cap": "Rails, then OR, then AND"
+  },
+  {
+   "scene": "exam",
+   "say": "An exam question. Write A B plus C as a product of sums. |The C goes to both letters. A plus C, times B plus C. Finished. You know this law from lesson forty nine. |Not sure? Multiply it out again. A B, plus A C, plus C B, plus C. |The C eats all the terms with a C, and we are back at A B plus C. It is correct.",
+   "cap": "Give the C to both"
+  },
+  {
+   "scene": "sat",
+   "say": "Back to the pizza. You can try all eight pizzas. Two of them make everybody happy. |But every new topping doubles the number of pizzas. With one hundred toppings, a computer that tests one billion pizzas in a second, would need forty trillion years. Is there always a clever, fast way? Nobody has found one, and nobody could prove that there is none. The question is called P versus N P. Whoever solves it, gets one million dollars. And it is a question about a product of sums!",
+   "cap": "Is there a fast way? Nobody knows"
+  },
+  {
+   "scene": "kyc",
+   "say": "You want to open a bank account. You need one paper that says, who you are, and one that says, where you live. |The voter card opens the first gate. But without an address, you stop at the second one. |Add the electricity bill. Now both gates open. |A or B, and C or D. Every rule list with, bring one of these, and one of those, is a product of sums.",
+   "cap": "Every gate must open"
+  },
+  {
+   "scene": "cost",
+   "say": "Is it worth it? Here is the circuit with a product of sums. |Three gates, and six inputs. |And this is the same bank, as a sum of products. A C, or A D, or B C, or B D. Every combination needs its own gate. |Five gates, and twelve inputs. Double the price, for the same answer!",
+   "cap": "3 gates instead of 5"
+  },
+  {
+   "scene": "d1",
+   "say": "Count the ones and the zeros. This table has seven ones. A sum of products begins with seven terms. |But it has only one zero. One single sum, and you are finished! Few ones, take S O P. Few zeros, take P O S.",
+   "cap": "Take the shorter list"
+  },
+  {
+   "scene": "d2",
+   "say": "The gates are different, but the job is the same. Look at our tank. On the left, the sum of products. On the right, the product of sums. |All eight lines are the same. There are always two ways to the same table.",
+   "cap": "Two ways, one table"
+  },
+  {
+   "scene": "d3",
+   "say": "Because a sum is only zero, if every part is zero. Look at line four. One, zero, zero. |A, B, C. |The A is one, that is too much, so we turn it around. |Now it is zero plus zero plus zero, and the bracket is zero. That is all. In line four, and only there.",
+   "cap": "All parts must become 0"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Two zeros, in line zero and line three. Write the product of sums. And you know this gate! Which one is it? |Number two. Give the A to both. |Number three. Three new friends, three new wishes. Which pizza makes all of them happy? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now you know both forms. But exams use more words. Canonical form, standard form, and they want you to jump between them. Next time, you learn one small trick for all these jumps. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: canonical and standard forms"
+  }
+ ],
+ "letterA": "gate"
+}

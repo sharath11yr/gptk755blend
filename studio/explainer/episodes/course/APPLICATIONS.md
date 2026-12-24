@@ -64,6 +64,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 54 Functional completeness | two billiard balls as AND and NOT gate (hook, example), robot that walks with air and seven rubber valves |
 | 55 Minterms and maxterms | firefly that answers only one flash code (hook), hunter firefly that knows two codes, display segment that only the 2 leaves dark, black keys of a piano |
 | 56 Sum of products | blood groups as 3 bits and the danger circuit (hook, 64 pairs), shopping bill, line following robot, leg before wicket |
+| 57 Product of sums | pizza for three friends and the million dollar question (hook, example), water tank that finds its broken sensor, papers for a bank account |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
