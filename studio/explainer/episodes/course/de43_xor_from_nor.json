@@ -1,0 +1,925 @@
+{
+ "id": "de43",
+ "title": "XNOR and XOR from NOR",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "cake": "First, a small detective story",
+  "think": "Think in words: none, only A, only B",
+  "test": "Test all four lines",
+  "xor": "XOR: one more gate",
+  "mirror": "The mirror is complete",
+  "germs": "Real example 1: the calculating bacteria",
+  "hall": "Real example 2: find one of thousands, at once",
+  "check": "Real example 3: two computers, one signal",
+  "d1": "Common doubt: is there only one correct circuit?",
+  "d2": "Common doubt: bacteria as a computer? How fast is that?",
+  "d3": "Common doubt: NAND 4 or 5, NOR 4 or 5, I always mix it up!",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "germs",
+   "acc": "bin",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "01"
+    },
+    {
+     "at": "0.2",
+     "v": "11"
+    }
+   ],
+   "v0": "00"
+  },
+  "title": {
+   "type": "title",
+   "n": 43,
+   "text": "XNOR and XOR from NOR",
+   "size": 0.9
+  },
+  "cake": {
+   "type": "cakegone",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "think": {
+   "type": "netlab",
+   "acc": "red",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.9,
+     "y": 3.4
+    },
+    {
+     "n": "B",
+     "x": -6.9,
+     "y": 0.2
+    }
+   ],
+   "gs": [
+    {
+     "n": "m",
+     "k": "nor",
+     "x": -3.6,
+     "y": 1.8,
+     "s": 0.75,
+     "c": "red",
+     "in": [
+      [
+       "A",
+       -5.4
+      ],
+      [
+       "B",
+       -5.4
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "n": "g1",
+     "k": "nor",
+     "x": -0.3,
+     "y": 3.15,
+     "s": 0.75,
+     "c": "oct",
+     "in": [
+      "A",
+      [
+       "m",
+       -1.9
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "n": "g2",
+     "k": "nor",
+     "x": -0.3,
+     "y": 0.45,
+     "s": 0.75,
+     "c": "oct",
+     "in": [
+      [
+       "m",
+       -1.9
+      ],
+      "B"
+     ],
+     "at": "0.2"
+    },
+    {
+     "n": "g3",
+     "k": "nor",
+     "x": 2.7,
+     "y": 1.8,
+     "s": 0.75,
+     "in": [
+      "g1",
+      "g2"
+     ],
+     "at": "0.3"
+    }
+   ],
+   "outs": [
+    {
+     "of": "g3",
+     "n": "Y",
+     "x": 5.5,
+     "y": 1.8,
+     "at": "0.3"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "01"
+    },
+    {
+     "at": "0.4",
+     "v": "11"
+    }
+   ],
+   "labs": [
+    {
+     "at": "0.1",
+     "x": -3.6,
+     "y": 0.65,
+     "t": "none",
+     "c": "red",
+     "h": 0.42
+    },
+    {
+     "at": "0.2",
+     "x": -0.3,
+     "y": 4.5,
+     "t": "only B",
+     "c": "oct",
+     "h": 0.42
+    },
+    {
+     "at": "0.2",
+     "x": -0.3,
+     "y": -0.85,
+     "t": "only A",
+     "c": "oct",
+     "h": 0.42
+    },
+    {
+     "at": "0.3",
+     "x": 2.8,
+     "y": 0.45,
+     "t": "both the same",
+     "c": "dec",
+     "h": 0.42
+    }
+   ]
+  },
+  "test": {
+   "type": "netlab",
+   "acc": "dec",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.9,
+     "y": 3.4
+    },
+    {
+     "n": "B",
+     "x": -6.9,
+     "y": 0.2
+    }
+   ],
+   "gs": [
+    {
+     "n": "m",
+     "k": "nor",
+     "x": -3.6,
+     "y": 1.8,
+     "s": 0.75,
+     "c": "red",
+     "in": [
+      [
+       "A",
+       -5.4
+      ],
+      [
+       "B",
+       -5.4
+      ]
+     ]
+    },
+    {
+     "n": "g1",
+     "k": "nor",
+     "x": -0.3,
+     "y": 3.15,
+     "s": 0.75,
+     "c": "oct",
+     "in": [
+      "A",
+      [
+       "m",
+       -1.9
+      ]
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "nor",
+     "x": -0.3,
+     "y": 0.45,
+     "s": 0.75,
+     "c": "oct",
+     "in": [
+      [
+       "m",
+       -1.9
+      ],
+      "B"
+     ]
+    },
+    {
+     "n": "g3",
+     "k": "nor",
+     "x": 2.7,
+     "y": 1.8,
+     "s": 0.75,
+     "in": [
+      "g1",
+      "g2"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g3",
+     "n": "Y",
+     "x": 4.9,
+     "y": 1.8
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "00"
+    },
+    {
+     "at": "0.2",
+     "v": "01"
+    },
+    {
+     "at": "0.3",
+     "v": "10"
+    },
+    {
+     "at": "0.4",
+     "v": "11"
+    }
+   ],
+   "tab": {
+    "x": 6.9,
+    "y": 3.0,
+    "heads": [
+     "A",
+     "B",
+     "Y"
+    ],
+    "w": 0.5,
+    "dy": 0.85
+   }
+  },
+  "xor": {
+   "type": "netlab",
+   "acc": "hex",
+   "ins": [
+    {
+     "n": "A",
+     "x": -7.1,
+     "y": 3.2
+    },
+    {
+     "n": "B",
+     "x": -7.1,
+     "y": 0.4
+    }
+   ],
+   "gs": [
+    {
+     "n": "m",
+     "k": "nor",
+     "x": -4.5,
+     "y": 1.8,
+     "s": 0.6,
+     "c": "red",
+     "in": [
+      [
+       "A",
+       -5.9
+      ],
+      [
+       "B",
+       -5.9
+      ]
+     ]
+    },
+    {
+     "n": "g1",
+     "k": "nor",
+     "x": -1.9,
+     "y": 2.95,
+     "s": 0.6,
+     "c": "oct",
+     "in": [
+      "A",
+      [
+       "m",
+       -3.1
+      ]
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "nor",
+     "x": -1.9,
+     "y": 0.65,
+     "s": 0.6,
+     "c": "oct",
+     "in": [
+      [
+       "m",
+       -3.1
+      ],
+      "B"
+     ]
+    },
+    {
+     "n": "g3",
+     "k": "nor",
+     "x": 0.5,
+     "y": 1.8,
+     "s": 0.6,
+     "in": [
+      "g1",
+      "g2"
+     ]
+    },
+    {
+     "n": "g4",
+     "k": "nor",
+     "x": 2.9,
+     "y": 1.8,
+     "s": 0.6,
+     "c": "hex",
+     "in": [
+      "g3",
+      "g3"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g4",
+     "n": "Y",
+     "x": 5.0,
+     "y": 1.8,
+     "c": "hex"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "10"
+    },
+    {
+     "at": "0.2",
+     "v": "11"
+    }
+   ],
+   "tab": {
+    "x": 6.95,
+    "y": 3.0,
+    "heads": [
+     "A",
+     "B",
+     "Y"
+    ],
+    "w": 0.48,
+    "dy": 0.85,
+    "oc": [
+     "hex"
+    ]
+   },
+   "labs": [
+    {
+     "at": "+0.0",
+     "x": 2.9,
+     "y": 0.7,
+     "t": "NOT",
+     "c": "hex",
+     "h": 0.42
+    }
+   ]
+  },
+  "mirror": {
+   "type": "mirrorrows",
+   "acc": "dec",
+   "top": [
+    [
+     "NOT",
+     1
+    ],
+    [
+     "AND",
+     2
+    ],
+    [
+     "OR",
+     3
+    ],
+    [
+     "NOR",
+     4
+    ],
+    [
+     "XOR",
+     4
+    ],
+    [
+     "XNOR",
+     5
+    ]
+   ],
+   "low": [
+    [
+     "NOT",
+     1
+    ],
+    [
+     "OR",
+     2
+    ],
+    [
+     "AND",
+     3
+    ],
+    [
+     "NAND",
+     4
+    ],
+    [
+     "XNOR",
+     4
+    ],
+    [
+     "XOR",
+     5
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.1",
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "germs": {
+   "type": "germs",
+   "acc": "bin",
+   "right": true,
+   "steps": [
+    "0.1"
+   ],
+   "v0": "00",
+   "st": [
+    {
+     "at": "0.2",
+     "v": "10"
+    },
+    {
+     "at": "0.3",
+     "v": "11"
+    },
+    {
+     "at": "0.4",
+     "v": "01"
+    }
+   ]
+  },
+  "hall": {
+   "type": "hallcall",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "check": {
+   "type": "checkeach",
+   "acc": "bin",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d1": {
+   "acc": "hex",
+   "type": "netlab",
+   "ins": [
+    {
+     "n": "A",
+     "x": -7.0,
+     "y": 3.7
+    },
+    {
+     "n": "B",
+     "x": -7.0,
+     "y": -0.2
+    }
+   ],
+   "gs": [
+    {
+     "n": "m",
+     "k": "nor",
+     "x": -0.6,
+     "y": 3.45,
+     "s": 0.7,
+     "c": "red",
+     "in": [
+      "A",
+      [
+       "B",
+       -5.0
+      ]
+     ]
+    },
+    {
+     "n": "na",
+     "k": "nor",
+     "x": -3.4,
+     "y": 1.55,
+     "s": 0.5,
+     "c": "oct",
+     "at": "0.1",
+     "in": [
+      [
+       "A",
+       -5.6
+      ],
+      [
+       "A",
+       -5.6
+      ]
+     ]
+    },
+    {
+     "n": "nb",
+     "k": "nor",
+     "x": -3.4,
+     "y": 0.1,
+     "s": 0.5,
+     "c": "oct",
+     "at": "0.1",
+     "in": [
+      [
+       "B",
+       -5.0
+      ],
+      [
+       "B",
+       -5.0
+      ]
+     ]
+    },
+    {
+     "n": "bo",
+     "k": "nor",
+     "x": -0.6,
+     "y": 0.85,
+     "s": 0.7,
+     "c": "oct",
+     "at": "0.1",
+     "in": [
+      "na",
+      "nb"
+     ]
+    },
+    {
+     "n": "g3",
+     "k": "nor",
+     "x": 2.7,
+     "y": 2.15,
+     "s": 0.75,
+     "c": "hex",
+     "at": "0.2",
+     "in": [
+      "m",
+      "bo"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g3",
+     "n": "Y",
+     "x": 5.6,
+     "y": 2.15,
+     "c": "hex",
+     "at": "0.2"
+    }
+   ],
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "10"
+    },
+    {
+     "at": "0.3",
+     "v": "11"
+    },
+    {
+     "at": "0.4",
+     "v": "01"
+    }
+   ],
+   "labs": [
+    {
+     "at": "+0.0",
+     "x": -0.6,
+     "y": 4.75,
+     "t": "none",
+     "c": "red",
+     "h": 0.42
+    },
+    {
+     "at": "0.1",
+     "x": -0.6,
+     "y": -0.45,
+     "t": "both",
+     "c": "oct",
+     "h": 0.42
+    },
+    {
+     "at": "0.2",
+     "x": 3.3,
+     "y": 0.75,
+     "t": "not none, not both",
+     "c": "hex",
+     "h": 0.42
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "slowfast",
+   "steps": [
+    "+0.0",
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "netlab",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.6,
+     "y": 3.5
+    },
+    {
+     "n": "B",
+     "x": -6.6,
+     "y": 2.4
+    },
+    {
+     "n": "C",
+     "t": "A",
+     "x": -6.6,
+     "y": 0.8,
+     "at": "0.2"
+    },
+    {
+     "n": "D",
+     "t": "B",
+     "x": -6.6,
+     "y": -0.3,
+     "at": "0.2"
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "nand",
+     "x": -3.0,
+     "y": 2.95,
+     "s": 0.85,
+     "c": "bin",
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "nor",
+     "x": -3.0,
+     "y": 0.25,
+     "s": 0.85,
+     "c": "hex",
+     "at": "0.2",
+     "in": [
+      "C",
+      "D"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g1",
+     "n": "",
+     "x": 0.0,
+     "y": 2.95,
+     "c": "bin"
+    },
+    {
+     "of": "g2",
+     "n": "",
+     "x": 0.0,
+     "y": 0.25,
+     "c": "hex",
+     "at": "0.2"
+    }
+   ],
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "0100"
+    }
+   ],
+   "labs": [
+    {
+     "at": "0.1",
+     "x": 4.3,
+     "y": 3.3,
+     "t": "different = 1",
+     "c": "bin",
+     "h": 0.55
+    },
+    {
+     "at": "0.1",
+     "off": 24,
+     "x": 4.3,
+     "y": 2.5,
+     "t": "XOR is the cheap one: 4",
+     "c": "bin",
+     "h": 0.42
+    },
+    {
+     "at": "0.2",
+     "x": 4.3,
+     "y": 0.6,
+     "t": "same = 1",
+     "c": "hex",
+     "h": 0.55
+    },
+    {
+     "at": "0.2",
+     "off": 24,
+     "x": 4.3,
+     "y": -0.2,
+     "t": "XNOR is the cheap one: 4",
+     "c": "hex",
+     "h": 0.42
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "XNOR: how many NORs?",
+     "bin"
+    ],
+    [
+     "XOR: how many NORs?",
+     "oct"
+    ],
+    [
+     "Red gate broken: which gate now?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "stuckq": "nor"
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "think",
+  "mirror",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "These are living bacteria on a plate. Researchers gave them two substances, A and B. |If there is only one of them, the last group begins to glow. |If both are there, it stays dark. The bacteria calculate an XOR! And every group of them is one NOR gate.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson forty three. |Today, we build the last two gates, XNOR and XOR, and we use only NOR gates. After that, we know, how the bacteria do it.",
+   "cap": ""
+  },
+  {
+   "scene": "cake",
+   "say": "Two children, A and B, and the cake is gone. |We know, that somebody was in the kitchen. |And we know, that it was not A. |Who was it? It was B, of course, and B was alone! Remember this way of thinking. Now we build it with gates.",
+   "cap": "Somebody, but not A: only B"
+  },
+  {
+   "scene": "think",
+   "say": "The first step is one NOR of A and B. |It says, none. Nobody was there. |The upper gate looks at A, and at the red gate. It says one, if it was not A, and if it was not nobody. So, only B! The lower gate says, only A. |And the last NOR? Not only A, and not only B. So both are the same! |That is an XNOR, out of four NOR gates.",
+   "cap": "Not only A, not only B: the same"
+  },
+  {
+   "scene": "test",
+   "say": "Let us test it, from the left to the right. |Zero, zero. The red gate says one, both blue gates say zero, and the output is one. |Zero, one. The upper blue gate says one, only B, and the output falls to zero. |One, zero. Now the lower one says one, only A, and the output is zero again. |One, one. All three say zero, and the output is one. Equal is one. It is an XNOR!",
+   "cap": "4 NORs = XNOR"
+  },
+  {
+   "scene": "xor",
+   "say": "And the XOR is the opposite, so we need one more NOR with joined inputs. |One and zero are different. Out comes a one. |One and one are the same, out comes a zero. The XOR needs five NORs.",
+   "cap": "XOR = 4 + 1 = 5 NORs"
+  },
+  {
+   "scene": "mirror",
+   "say": "Do you remember our mirror, with NAND at the top and NOR at the bottom? |One, two, three, four, that we know already. |Now, four NANDs make an XOR, and four NORs make an XNOR. |And with five gates, it is exactly the other way round. One mirror, and you know all twelve answers!",
+   "cap": "1, 2, 3, 4, 4, 5 in both worlds"
+  },
+  {
+   "scene": "germs",
+   "say": "Back to our plate. Between the groups, there are no wires. A group sends a smell, and the next group can feel it. |The first group says, none. The next two say, only A, and only B. The last group collects both. |Only substance A. After some time, the last group glows. |Both substances. It stays dark. |Only substance B. It glows. An XOR, and it was published in twenty ten, by researchers in San Francisco.",
+   "cap": "Smells are the wires"
+  },
+  {
+   "scene": "hall",
+   "say": "Imagine a hall full of people, and you search for one ticket number. |You could ask one after the other. That takes very long. |Or you call the number only once, loudly. Everybody compares it with the own ticket, all at the same time, and one person stands up! |A network switch in your college does exactly this. It has a list with thousands of addresses. Every line has its own compare gates, so it finds the right cable in one single step.",
+   "cap": "Everybody compares at the same time"
+  },
+  {
+   "scene": "check",
+   "say": "If a computer controls railway signals, a wrong bit can be deadly. So there are two computers. |Both of them calculate the same thing, |and XNOR gates compare every bit. All the same? Then the signal may be green. |But if only one bit is different, one of them is wrong. Nobody knows which one. So the signal goes to red, and the train waits. Better a late train, than a wrong green.",
+   "cap": "Different? Then red!"
+  },
+  {
+   "scene": "d1",
+   "say": "No, there are many! Look at this XOR. The red gate says, none. |These three gates are an AND, and they say, both. |And the last NOR says, not none, and not both. So exactly one! That is an XOR too, and it also has five gates. |Test it. One, one, that is both, so zero. |Zero, one, so one. In the exam, every circuit is right, if its truth table is right.",
+   "cap": "The truth table decides"
+  },
+  {
+   "scene": "d2",
+   "say": "Terribly slow. A small chip gives millions of answers, while you look at this picture. |A group of bacteria needs some hours, for only one answer. So nobody will build a phone out of them. |But they can go, where no chip can go. In tests with mice, such bacteria already found an inflammation inside of the body, and remembered it. The computer of the future may be a drink!",
+   "cap": "Slow, but in places where no chip can go"
+  },
+  {
+   "scene": "d3",
+   "say": "Then ask the gate itself! Look at one single question. What does it say, if the inputs are different? |A NAND says one for different inputs, like the XOR. So the XOR is the cheap one, with four gates. |A NOR says zero for different inputs, like the XNOR. So here, the XNOR is the cheap one. And the other one always needs one gate more.",
+   "cap": "Different inputs: NAND 1, NOR 0"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. How many NORs do you need for an XNOR? |Number two. And how many for an XOR? And |number three. The red gate in the middle is broken again, but now it always says zero. Try all four lines. Which gate do we have now? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now you can build every gate, out of only one kind. But what is inside of a gate itself? In the next lesson, we open the first one, and we build gates out of diodes and resistors. This is Get Your Roots. See you there.",
+   "cap": "Next: gates from diodes and resistors"
+  }
+ ],
+ "letterA": "gate"
+}
