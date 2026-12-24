@@ -1,0 +1,521 @@
+{
+ "id": "de78",
+ "title": "Multiplexer",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "two": "The smallest one: two inputs",
+  "gates": "What is inside?",
+  "four": "Four inputs: two select lines",
+  "ex1": "Worked example 1: find Y",
+  "count": "Worked example 2: how many select lines?",
+  "sega": "Real example 1: eight buttons, six wires",
+  "usb": "Real example 2: the plug that fits both ways",
+  "d1": "Common doubt: isn't that the same as an OR gate?",
+  "d2": "Common doubt: and what happens to the inputs that are not chosen?",
+  "d3": "Common doubt: does it matter, which select line is S one?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "railsw",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "0.1",
+     "s": 2
+    },
+    {
+     "at": "0.2",
+     "s": 1
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 78,
+   "text": "Multiplexer",
+   "size": 1.1
+  },
+  "two": {
+   "type": "muxbox",
+   "acc": "bin",
+   "n": 2,
+   "v0": "10",
+   "st": [
+    {
+     "at": "0.1",
+     "s": 0
+    },
+    {
+     "at": "0.2",
+     "s": 1
+    },
+    {
+     "at": "0.3",
+     "s": 1,
+     "v": "11"
+    },
+    {
+     "at": "0.4",
+     "s": 1,
+     "v": "10"
+    }
+   ]
+  },
+  "gates": {
+   "type": "netlab",
+   "acc": "oct",
+   "v0": "100",
+   "ins": [
+    {
+     "n": "I0",
+     "x": -6.9,
+     "y": 3.6
+    },
+    {
+     "n": "S",
+     "x": -6.9,
+     "y": 1.6
+    },
+    {
+     "n": "I1",
+     "x": -6.9,
+     "y": -0.5
+    }
+   ],
+   "gs": [
+    {
+     "n": "N",
+     "k": "not",
+     "x": -3.9,
+     "y": 2.4,
+     "in": [
+      "S"
+     ],
+     "s": 0.65,
+     "L": 0.3,
+     "c": "hex"
+    },
+    {
+     "n": "U",
+     "k": "and",
+     "x": -0.6,
+     "y": 3.2,
+     "in": [
+      "I0",
+      "N"
+     ],
+     "s": 0.9,
+     "L": 0.3,
+     "c": "bin"
+    },
+    {
+     "n": "W",
+     "k": "and",
+     "x": -0.6,
+     "y": 0.0,
+     "in": [
+      [
+       "S",
+       -4.9
+      ],
+      "I1"
+     ],
+     "s": 0.9,
+     "L": 0.3,
+     "c": "oct"
+    },
+    {
+     "n": "O",
+     "k": "or",
+     "x": 3.3,
+     "y": 1.7,
+     "in": [
+      [
+       "U",
+       1.5
+      ],
+      [
+       "W",
+       1.5
+      ]
+     ],
+     "s": 1.0,
+     "L": 0.35,
+     "c": "dec"
+    }
+   ],
+   "outs": [
+    {
+     "of": "O",
+     "n": "Y",
+     "x": 6.2,
+     "y": 1.7,
+     "c": "dec"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.2",
+     "v": "011"
+    },
+    {
+     "at": "0.3",
+     "v": "111"
+    }
+   ],
+   "labs": [
+    {
+     "at": "0.1",
+     "t": "door 0",
+     "x": -0.6,
+     "y": 4.35,
+     "h": 0.4,
+     "c": "bin"
+    },
+    {
+     "at": "0.1",
+     "t": "door 1",
+     "x": -0.6,
+     "y": -1.15,
+     "h": 0.4,
+     "c": "oct"
+    },
+    {
+     "at": "0.4",
+     "t": "Y = S′ · I0 + S · I1",
+     "x": 4.6,
+     "y": -0.6,
+     "h": 0.5
+    }
+   ]
+  },
+  "four": {
+   "type": "muxbox",
+   "acc": "dec",
+   "n": 4,
+   "x": -1.9,
+   "v0": "1011",
+   "st": [
+    {
+     "at": "0.1",
+     "s": 0
+    },
+    {
+     "at": "0.2",
+     "s": 1
+    },
+    {
+     "at": "0.3",
+     "s": 2
+    },
+    {
+     "at": "0.4",
+     "s": 3
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "S1′ · S0′ · I0",
+     "x": 5.4,
+     "y": 3.9,
+     "h": 0.48,
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "t": "+ S1′ · S0 · I1",
+     "x": 5.4,
+     "y": 2.9,
+     "h": 0.48,
+     "c": "oct"
+    },
+    {
+     "at": "0.3",
+     "t": "+ S1 · S0′ · I2",
+     "x": 5.4,
+     "y": 1.9,
+     "h": 0.48,
+     "c": "dec"
+    },
+    {
+     "at": "0.4",
+     "t": "+ S1 · S0 · I3",
+     "x": 5.4,
+     "y": 0.9,
+     "h": 0.48,
+     "c": "hex"
+    }
+   ]
+  },
+  "ex1": {
+   "type": "muxbox",
+   "acc": "hex",
+   "n": 8,
+   "x": -1.5,
+   "v0": "01101011",
+   "st": [
+    {
+     "at": "+0.0",
+     "s": 5,
+     "wait": 1
+    },
+    {
+     "at": "0.2",
+     "s": 5
+    },
+    {
+     "at": "0.3",
+     "s": 6
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "till": "0.3",
+     "t": "101 = 4 + 1 = 5",
+     "x": 5.2,
+     "y": 3.6,
+     "h": 0.5,
+     "c": "dec"
+    },
+    {
+     "at": "0.3",
+     "t": "110 = 4 + 2 = 6",
+     "x": 5.2,
+     "y": 3.6,
+     "h": 0.5,
+     "c": "dec"
+    }
+   ]
+  },
+  "count": {
+   "type": "selcount",
+   "acc": "bin",
+   "st": [
+    {
+     "at": "+0.0",
+     "k": 1
+    },
+    {
+     "at": "0.1",
+     "k": 2
+    },
+    {
+     "at": "0.2",
+     "k": 3
+    },
+    {
+     "at": "0.3",
+     "k": 4
+    },
+    {
+     "at": "0.4",
+     "k": 4,
+     "need": 10
+    }
+   ]
+  },
+  "sega": {
+   "type": "segapad",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "usb": {
+   "type": "usbflip",
+   "acc": "bin",
+   "st": [
+    {
+     "at": "0.1",
+     "sel": 0
+    },
+    {
+     "at": "0.2",
+     "flip": 1
+    },
+    {
+     "at": "0.3",
+     "sel": 1
+    }
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "ormux",
+   "numA": "11001010",
+   "numB": "10100110",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "muxbox",
+   "n": 6,
+   "v0": "101101",
+   "nm": [
+    "light",
+    "heat",
+    "rain",
+    "sound",
+    "wind",
+    "gas"
+   ],
+   "y": "measure",
+   "vls": [
+    "812",
+    "304",
+    "95",
+    "467",
+    "640",
+    "128"
+   ],
+   "auto": {
+    "at": "0.1",
+    "D": 16
+   }
+  },
+  "d3": {
+   "acc": "red",
+   "type": "muxbox",
+   "n": 4,
+   "v0": "0100",
+   "st": [
+    {
+     "at": "0.1",
+     "s": 1
+    },
+    {
+     "at": "0.2",
+     "s": 2
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "S1 S0 = 11: which input?",
+     "bin"
+    ],
+    [
+     "32 inputs: select lines?",
+     "oct"
+    ],
+    [
+     "I0 = 1, I1 = 0, S = 1: Y?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "I0",
+    "b": "I1",
+    "d": "S",
+    "S": "Y?",
+    "C": "",
+    "t": "2:1 MUX"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Four trains want to leave the station. But there is only one track out. Who may go? |Two levers decide. One, zero. That is the number two, so train two may go. |Zero, one. Now it is train one. All the others wait. |And now, put bits on the tracks, and not trains. Then you have the topic of today.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson seventy eight. |The multiplexer, or short, MUX. Many inputs, one output, and a number that chooses.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "Two inputs, I zero and I one. One output, Y. And one more wire from below, the select line S. |S is zero. So the way from I zero is open, and Y copies it. One. |S is one. Now the way from I one is open. Zero. |And when I one changes, Y changes with it. |At the same moment. The multiplexer calculates nothing. It only connects.",
+   "cap": "S chooses, Y copies"
+  },
+  {
+   "scene": "gates",
+   "say": "You know everything that is inside. |An AND gate is a door. The S opens one door, and through the NOT, it closes the other one. Now S is zero, and door zero is open. |S is one. Door zero closes, and door one opens. |And I zero can do what it wants. Nobody hears it. |At the end, an OR gate brings both ways together. And that is the formula. Not S and I zero, or S and I one.",
+   "cap": "Two doors, and only one is open"
+  },
+  {
+   "scene": "four",
+   "say": "Now four inputs. One select line can only say zero or one. So we need two. And here is the whole secret. Read the two select lines as a binary number! |Zero, zero is zero. I zero goes to the output. |Zero, one is one. I one. |One, zero is two. I two. |And one, one is three. You see the formula on the right? Every line is one door. It has the binary number of the input, and then the input. You don't have to learn it. You can write it down for every size.",
+   "cap": "The select lines are the number of the input"
+  },
+  {
+   "scene": "ex1",
+   "say": "The exam question. A multiplexer with eight inputs. The select lines are one, zero, one. What is Y? |First, the number. Four plus one is five. |So look at I five, and at nothing else. It is a zero. Y is zero! |And one, one, zero? Four plus two is six. I six is a one. So Y is one. Two steps, and no big truth table. That table would have two thousand and forty eight lines!",
+   "cap": "First the number, then one look"
+  },
+  {
+   "scene": "count",
+   "say": "One select line reaches two inputs. |Two lines, four inputs. |Three lines, eight. |Four lines, sixteen. Every new line doubles it. |And for ten inputs? Three lines reach only eight, and that is not enough. So take four. Six places stay free, and that is no problem.",
+   "cap": "Every select line doubles the inputs"
+  },
+  {
+   "scene": "sega",
+   "say": "The game console Sega Mega Drive, from nineteen eighty eight. |The pad has eight buttons. But the plug has only six wires for them! How does it work? |In the pad, there is one single chip. A multiplexer! The console says one, and it hears up, down, left, right, B and C. |The console says zero. And now, the same wires bring A and start. |It asks again and again, many times in a second. No player ever noticed it.",
+   "cap": "The same wires, two meanings"
+  },
+  {
+   "scene": "usb",
+   "say": "The old USB plug never fitted at the first try. The new one, USB C, fits both ways. But the wires in the cable don't know that! |In this position, the fast data comes in above. |Now turn the plug around. The data comes in below, and nobody listens. |But one small extra contact tells the device, which side is up. This bit goes to a multiplexer, and it takes the lower contacts. You turn the plug, and the MUX turns the wires.",
+   "cap": "You turn the plug, the MUX turns the wires"
+  },
+  {
+   "scene": "d1",
+   "say": "Many inputs, one output. An OR gate has that, too. So let us play two songs into both. |The OR mixes them. You hear both at the same time, and you can never take them apart again. |The multiplexer takes only one. Song A, bit by bit, and clean. |Change S, and you hear only song B. OR mixes, MUX chooses.",
+   "cap": "OR mixes, MUX chooses"
+  },
+  {
+   "scene": "d2",
+   "say": "They are not saved. They only stand in front of a closed door. |But you can go around in a circle, very fast! An Arduino Uno has six pins to measure something. But inside, there is only one single part that can measure! A multiplexer connects one pin after the other. |One measurement takes about a tenth of a millisecond. So all six are done in less than one millisecond. For you, it looks like all at the same time.",
+   "cap": "Fast turns look like 'at the same time'"
+  },
+  {
+   "scene": "d3",
+   "say": "Oh yes! It is the most common mistake in the lab. |S one is worth two, and S zero is worth one. So zero, one means input one. |If you swap the two wires, you get input two. And input zero and input three still work! So the circuit looks nearly right, and you search for an hour. So test it with input one first.",
+   "cap": "S1 is worth 2, S0 is worth 1"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. A four to one multiplexer. The select lines are one, one. Which input goes to Y? |Number two. Thirty two inputs. How many select lines do you need? |Number three. Two inputs. I zero is one, I one is zero, and S is one. What is Y? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "But what, if your box is full of small multiplexers, and you need a big one? Then you build a tournament. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: big multiplexers out of small ones"
+  }
+ ],
+ "letterA": "gate"
+}
