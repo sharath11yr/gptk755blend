@@ -1,11 +1,11 @@
 from lesson import Lesson, O, S
-L = Lesson(__file__, "s11", "Start yourself: board, tools, mistakes", {})
+L = Lesson(__file__, "s13", "Start yourself: board, tools, mistakes", {})
 Lb = lambda at, x, y, t, h=0.5, c="white", **k: O("lbl", at, x, y, t=t, h=h, c=c, **k)
 Bx = lambda at, x, y, w, h, t, c="white", **k: O("box", at, x, y, w=w, h=h, t=t, c=c, **k)
 Ln = lambda pts, at="+0.0", w=0.1, c="#3a5068", **k: O("line", at, pts=pts, w=w, c=c, **{"glow": 0.2, **k})
 Ar = lambda at, pts, c="dec", **k: O("arrow", at, pts=pts, c=c, **k)
 
-L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 11 of 13", text="Start Yourself", size=1.2),
+L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 13 of 13", text="Start Yourself", size=1.2),
   "You have seen a lot today. But nobody learns to swim by watching a film! So in the last part, we go to the water. |What do you buy, what do you install, and which mistakes can you skip?")
 
 L.scene("board", "Which board should I buy?", S(
@@ -34,8 +34,8 @@ L.scene("pick", "Worked examples: which chip do I take?", S(
   ("Let's choose three times. A sensor on your door, with a coin battery. It sleeps the whole day. |So we need a saver: L four. |A camera drone. Five hundred rounds in a second, with a lot of maths. F four. |And a colour screen, four hundred eighty times two hundred seventy two points. |Each point has two bytes. That's more than two hundred sixty thousand bytes, only for one picture! Our little chip would need its SRAM thirteen times. So, H seven. |First write down what you need, and then choose the chip. Never the other way.", "First the job, then the chip"))
 
 L.scene("path", "Your way for the next weeks", S(
-  *[q for i, (a, t, d, c) in enumerate([("0.1", "week 1", "blink, button", "bin"), ("0.2", "week 2", "timer, PWM, servo", "dec"), ("0.3", "week 3", "ADC, UART", "oct"), ("0.4", "week 4", "I2C screen, interrupts", "hex"), ("0.5", "then", "your own project", "red")]) for q in (Bx(a, -6.0 + i * 3.0, 0.4 + i * 0.85, 2.85, 1.5, [t, d], c, th=0.5),)], O("ball", "+0.0", -6.0, 1.55, w=0.32, c="dec", mv=[["0.2", dict(x=-3.0, y=2.4), 16], ["0.3", dict(x=0, y=3.25), 16], ["0.4", dict(x=3.0, y=4.1), 16], ["0.5", dict(x=6.0, y=4.95), 16]]), Lb("0.6", 0, -1.3, "one small thing that works, every day", 0.55, "white"), acc="bin"),
-  ("And in which order do you learn? Take small steps. |In the first week, a blinking LED and a button. Once with HAL, and once directly with registers. Then you really understand it. |In the second week, timers and PWM. Let a servo dance. |Then the ADC, and send the values to your laptop. |In the fourth week, the small screen, and interrupts. |And then, your own project. Not a perfect one, but yours. |Every day one small thing, that works. That's better than ten videos in one night.", "Small steps, every day"))
+  *[q for i, (a, t, d, c) in enumerate([("0.1", "week 1", "blink, button", "bin"), ("0.2", "week 2", "timer, PWM, servo", "dec"), ("0.3", "week 3", "ADC, UART", "oct"), ("0.4", "week 4", "I2C screen, interrupts", "hex"), ("0.5", "then", "RTOS, motor, your project", "red")]) for q in (Bx(a, -6.0 + i * 3.0, 0.4 + i * 0.85, 2.85, 1.5, [t, d], c, th=0.5),)], O("ball", "+0.0", -6.0, 1.55, w=0.32, c="dec", mv=[["0.2", dict(x=-3.0, y=2.4), 16], ["0.3", dict(x=0, y=3.25), 16], ["0.4", dict(x=3.0, y=4.1), 16], ["0.5", dict(x=6.0, y=4.95), 16]]), Lb("0.6", 0, -1.3, "one small thing that works, every day", 0.55, "white"), acc="bin"),
+  ("And in which order do you learn? Take small steps. |In the first week, a blinking LED and a button. Once with HAL, and once directly with registers. Then you really understand it. |In the second week, timers and PWM. Let a servo dance. |Then the ADC, and send the values to your laptop. |In the fourth week, the small screen, and interrupts. |And then come an RTOS, a motor with PID, and your own project. Not a perfect one, but yours. |Every day one small thing, that works. That's better than ten videos in one night.", "Small steps, every day"))
 
 L.scene("quiz", "Can you do it? Stop the video!", S(*[O("tile", "+0.0", -2.7 + i * 1.8, 2.4, t=str(i + 1), w=1.3, c=c, till="0.1") for i, c in enumerate(["dec", "oct", "bin", "hex"])], Lb("+0.0", 0, 0.8, "take a paper", 0.7, "white", till="0.1"),
   *[q for i, (a, b, t, r, c) in enumerate([("0.1", "0.5", "72 MHz ÷ 7200 ÷ 5000 = ? times in 1 s", "2 times", "dec"), ("0.2", "0.6", "ADC says 2048. How many volts?", "1.65 V", "oct"), ("0.3", "0.7", "int count = 5; where is it while it runs?", "SRAM", "bin"), ("0.4", "0.8", "UART, 9600: how long for 48 letters?", "50 ms", "hex")]) for q in (Bx(a, -1.9, 4.0 - i * 1.3, 10.6, 1.1, t, c, th=0.5), Bx(b, 5.6, 4.0 - i * 1.3, 3.6, 1.1, r, c, th=0.6, on=1))], Lb("0.9", 0, -1.4, "one wrong? go back to that part", 0.5, "white"), acc="dec"),
