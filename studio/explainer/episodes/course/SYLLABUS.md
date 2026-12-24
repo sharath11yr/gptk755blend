@@ -109,8 +109,8 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 85. Encoder (written)
 86. Priority Encoder (written)
 87. Keyboard Encoder (written)
-88. 7-Segment Display and BCD Decoder
-89. Comparator
+88. 7-Segment Display and BCD Decoder (written)
+89. Comparator (written)
 90. Parity Generator and Checker
 91. Code Converters: Binary and BCD
 92. Binary and Gray Code Converter

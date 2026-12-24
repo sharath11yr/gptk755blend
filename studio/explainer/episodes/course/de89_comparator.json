@@ -1,0 +1,580 @@
+{
+ "id": "de89",
+ "title": "Comparator",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "one": "One bit against one bit",
+  "gates": "The circuit for one bit",
+  "ex1": "Worked example 1: four bits, from the left",
+  "form": "Worked example 2: the formula for two bits",
+  "eight": "Worked example 3: eight bits with two chips",
+  "sun": "Real example 1: a panel that follows the sun",
+  "pwm": "Real example 2: half bright, with only on and off",
+  "d1": "Common doubt: why not simply subtract?",
+  "d2": "Common doubt: −1 against 1: why does the chip say, −1 is bigger?",
+  "d3": "Common doubt: do I need three circuits for three answers?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "pricetags",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.3"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 89,
+   "text": "Comparator",
+   "size": 1.1
+  },
+  "one": {
+   "type": "bitscale",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "0.1",
+     "a": 1,
+     "b": 0
+    },
+    {
+     "at": "0.2",
+     "a": 0,
+     "b": 1
+    },
+    {
+     "at": "0.3",
+     "a": 1,
+     "b": 1
+    },
+    {
+     "at": "0.4",
+     "a": 0,
+     "b": 0
+    }
+   ]
+  },
+  "gates": {
+   "type": "netlab",
+   "acc": "oct",
+   "v0": "00",
+   "ins": [
+    {
+     "n": "A",
+     "x": -7.0,
+     "y": 3.6
+    },
+    {
+     "n": "B",
+     "x": -7.0,
+     "y": 0.2
+    }
+   ],
+   "gs": [
+    {
+     "n": "nb",
+     "k": "not",
+     "x": -3.2,
+     "y": 2.7,
+     "s": 0.55,
+     "L": 0.3,
+     "in": [
+      [
+       "B",
+       -5.0
+      ]
+     ],
+     "at": "0.1",
+     "c": "red"
+    },
+    {
+     "n": "G",
+     "k": "and",
+     "x": 1.2,
+     "y": 3.3,
+     "s": 0.75,
+     "L": 0.35,
+     "in": [
+      [
+       "A",
+       -1.0
+      ],
+      [
+       "nb",
+       -1.4
+      ]
+     ],
+     "at": "0.1",
+     "c": "dec"
+    },
+    {
+     "n": "E",
+     "k": "xnor",
+     "x": 1.2,
+     "y": 1.5,
+     "s": 0.75,
+     "L": 0.35,
+     "in": [
+      [
+       "A",
+       -5.6
+      ],
+      [
+       "B",
+       -1.0
+      ]
+     ],
+     "at": "0.3",
+     "c": "bin"
+    },
+    {
+     "n": "na",
+     "k": "not",
+     "x": -3.2,
+     "y": -0.5,
+     "s": 0.55,
+     "L": 0.3,
+     "in": [
+      [
+       "A",
+       -5.9
+      ]
+     ],
+     "at": "0.2",
+     "c": "red"
+    },
+    {
+     "n": "S",
+     "k": "and",
+     "x": 1.2,
+     "y": -0.4,
+     "s": 0.75,
+     "L": 0.35,
+     "in": [
+      [
+       "B",
+       -1.4
+      ],
+      [
+       "na",
+       -1.0
+      ]
+     ],
+     "at": "0.2",
+     "c": "oct"
+    }
+   ],
+   "outs": [
+    {
+     "of": "G",
+     "n": "",
+     "x": 4.6,
+     "y": 3.3,
+     "at": "0.1",
+     "c": "dec"
+    },
+    {
+     "of": "E",
+     "n": "",
+     "x": 4.6,
+     "y": 1.5,
+     "at": "0.3",
+     "c": "bin"
+    },
+    {
+     "of": "S",
+     "n": "",
+     "x": 4.6,
+     "y": -0.4,
+     "at": "0.2",
+     "c": "oct"
+    }
+   ],
+   "labs": [
+    {
+     "at": "0.1",
+     "t": "A > B",
+     "x": 6.4,
+     "y": 3.3,
+     "h": 0.45,
+     "c": "dec"
+    },
+    {
+     "at": "0.3",
+     "t": "A = B",
+     "x": 6.4,
+     "y": 1.5,
+     "h": 0.45,
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "t": "A < B",
+     "x": 6.4,
+     "y": -0.4,
+     "h": 0.45,
+     "c": "oct"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.4",
+     "v": "10"
+    },
+    {
+     "at": "0.5",
+     "v": "11"
+    }
+   ]
+  },
+  "ex1": {
+   "type": "cmpbits",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "+0.0",
+     "A": "1011",
+     "B": "1001",
+     "wait": 1
+    },
+    {
+     "at": "0.2",
+     "A": "1011",
+     "B": "1001"
+    },
+    {
+     "at": "0.3",
+     "A": "0111",
+     "B": "1000"
+    }
+   ]
+  },
+  "form": {
+   "type": "cmpbits",
+   "acc": "bin",
+   "idx": 1,
+   "V": 16,
+   "st": [
+    {
+     "at": "+0.0",
+     "A": "10",
+     "B": "01",
+     "wait": 1
+    },
+    {
+     "at": "0.1",
+     "A": "10",
+     "B": "01"
+    },
+    {
+     "at": "0.2",
+     "A": "11",
+     "B": "10"
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "A1 B1'",
+     "x": -4.9,
+     "y": -1.15,
+     "h": 0.52,
+     "c": "dec"
+    },
+    {
+     "at": "0.2",
+     "t": "+  (A1 = B1) · A0 B0'",
+     "x": -1.3,
+     "y": -1.15,
+     "h": 0.52,
+     "c": "bin"
+    }
+   ]
+  },
+  "eight": {
+   "type": "cmpchain",
+   "acc": "oct",
+   "st": [
+    {
+     "at": "0.1",
+     "A": "01101101",
+     "B": "01101001"
+    },
+    {
+     "at": "0.2",
+     "A": "10010000",
+     "B": "01111111"
+    }
+   ]
+  },
+  "sun": {
+   "type": "suntrack",
+   "acc": "dec",
+   "a0": 55,
+   "st": [
+    {
+     "at": "+0.0",
+     "S": 55
+    },
+    {
+     "at": "0.1",
+     "S": 85
+    },
+    {
+     "at": "0.2",
+     "S": 125
+    },
+    {
+     "at": "0.3",
+     "S": 60
+    }
+   ]
+  },
+  "pwm": {
+   "type": "pwmcmp",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "+0.0",
+     "v": 8
+    },
+    {
+     "at": "0.2",
+     "v": 3
+    },
+    {
+     "at": "0.3",
+     "v": 13
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "sublook",
+   "steps": [
+    "+0.6",
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d2": {
+   "acc": "red",
+   "type": "cmpbits",
+   "st": [
+    {
+     "at": "+0.0",
+     "A": "1111",
+     "B": "0001",
+     "la": "15",
+     "lb": "1"
+    },
+    {
+     "at": "0.1",
+     "A": "1111",
+     "B": "0001",
+     "la": "-1",
+     "lb": "1",
+     "sg": 1
+    }
+   ]
+  },
+  "d3": {
+   "acc": "bin",
+   "type": "netlab",
+   "v0": "00",
+   "ins": [
+    {
+     "n": "G",
+     "x": -4.8,
+     "y": 3.0
+    },
+    {
+     "n": "L",
+     "x": -4.8,
+     "y": 0.6
+    }
+   ],
+   "labs": [
+    {
+     "at": "+0.0",
+     "t": "A > B",
+     "x": -6.9,
+     "y": 3.0,
+     "h": 0.45,
+     "c": "dec"
+    },
+    {
+     "at": "+0.0",
+     "t": "A < B",
+     "x": -6.9,
+     "y": 0.6,
+     "h": 0.45,
+     "c": "oct"
+    }
+   ],
+   "gs": [
+    {
+     "n": "E",
+     "k": "nor",
+     "x": 0.0,
+     "y": 1.8,
+     "s": 1.1,
+     "L": 0.35,
+     "in": [
+      [
+       "G",
+       -2.4
+      ],
+      [
+       "L",
+       -2.4
+      ]
+     ],
+     "c": "bin"
+    }
+   ],
+   "outs": [
+    {
+     "of": "E",
+     "n": "A = B",
+     "x": 5.0,
+     "y": 1.8,
+     "c": "bin"
+    }
+   ],
+   "st": [
+    {
+     "at": "+0.6",
+     "v": "10"
+    },
+    {
+     "at": "0.1",
+     "v": "01"
+    },
+    {
+     "at": "0.2",
+     "v": "00"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "1100 or 1010: which bit decides?",
+     "bin"
+    ],
+    [
+     "0110 1111 or 0111 0000: bigger?",
+     "oct"
+    ],
+    [
+     "2 bits: in how many cases A = B?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "A",
+    "b": "B",
+    "S": "> ?",
+    "C": "= ?",
+    "t": "compare"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two prices. Nine hundred ninety nine, and one thousand. Which one feels much cheaper? |Your eyes start on the left. And there stands a zero against a one. |So your brain decides at once, and it doesn't even look at the rest. |But the difference is one single rupee! Shops all over the world use this trick. And here is the surprise: a chip compares two numbers in exactly the same way.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson eighty nine. |The comparator. Bigger, smaller, or equal?",
+   "cap": ""
+  },
+  {
+   "scene": "one",
+   "say": "We start with the smallest numbers. One bit against one bit. There are only four cases. |One against zero. A is bigger. |Zero against one. A is smaller. |One against one. Equal. |And zero against zero, equal again. Exactly one of the three lamps is on. Always.",
+   "cap": "3 answers, and exactly one is on"
+  },
+  {
+   "scene": "gates",
+   "say": "Now we say it in words, and draw it. |A is bigger, when A is one, and B is not. |A is smaller, when B is one, and A is not. |And equal? You know a gate that says yes, when both are the same. The XNOR. |Try it with one and zero. A is bigger. |One and one. Equal.",
+   "cap": "Say it in words, then draw it"
+  },
+  {
+   "scene": "ex1",
+   "say": "Now two numbers with four bits. Which one is bigger? |Do it like with the price. Start on the left, because the left bit has the most weight. |One and one, equal. Go on. Zero and zero, equal. Go on. One against zero! Stop. A is bigger. The last bit can't change it any more. |Next one. Zero, one, one, one, against one, zero, zero, zero. The first bit decides, although A has more ones. Seven is smaller than eight.",
+   "cap": "From the left: the first difference decides"
+  },
+  {
+   "scene": "form",
+   "say": "In books, the formula for A bigger than B looks terrible. But we only write down what we did. |Either it is decided on the left. A one is one, and B one is zero. |Or the left bits are equal, and it is decided on the right. A zero is one, and B zero is zero. |That's the whole formula. Equal, equal, equal, and then a difference. For four bits it only gets longer, but never more difficult.",
+   "cap": "All before equal, and here A = 1, B = 0"
+  },
+  {
+   "scene": "eight",
+   "say": "A normal chip compares four bits. For eight bits, we take two of them. |The high half goes first. Zero, one, one, zero, on both sides. Equal! So it asks the low half. There, A is bigger. So A is bigger. |New numbers. The high half says: bigger. It is decided. The low half is full of ones, but nobody asks it. In the same way you can put four, or eight chips in a row.",
+   "cap": "Equal on top? Then ask the lower chip"
+  },
+  {
+   "scene": "sun",
+   "say": "In big solar parks, the panels turn with the sun. That brings about one fifth more energy. |The computer knows, where the sun is. A sensor tells, how the panel stands. The angle of the sun is bigger, so turn west. Now both are equal. Stop! |The day goes on, and the panel follows. |Next morning, the sun is in the east again. Now the angle is smaller, so the panel turns back. Three answers, three commands.",
+   "cap": "Bigger: west. Smaller: east. Equal: stop"
+  },
+  {
+   "scene": "pwm",
+   "say": "An LED knows only on and off. So how can you make it half bright? With a comparator! |A counter runs from zero to fifteen, again and again. We compare it with a number. Our number is eight. While it is bigger, the lamp is on. So it is on for half of the time. |Now the number is three. The lamp is on for a short time, and it looks dark. |Thirteen. It is bright. In a real lamp this goes a thousand times in a second, and your eye sees only soft light. The speed of a fan and of an electric scooter is made in the same way.",
+   "cap": "The number decides how long it is on"
+  },
+  {
+   "scene": "d1",
+   "say": "You can! And a processor often does it. It calculates A minus B. |Is the result zero? Then they are equal. Is it negative? Then A is smaller. |And then it throws the result away, because it wanted only the answer. A comparator is smaller and simpler, because it never calculates the difference.",
+   "cap": "Subtract, look, and throw it away"
+  },
+  {
+   "scene": "d2",
+   "say": "Because it doesn't know, that you mean a negative number. For the simple chip, one, one, one, one is fifteen. |For numbers with a sign, the first bit means minus. So only in this column, the rule is turned round: the one is the smaller one. All the other columns stay as they are.",
+   "cap": "With a sign, only the first column turns round"
+  },
+  {
+   "scene": "d3",
+   "say": "No, two are enough. Bigger? Then it is not equal. |Smaller? Not equal, too. |Not bigger, and not smaller. Then it can only be equal! One NOR gate gives you the third answer for free. That is a nice trick for the exam.",
+   "cap": "Neither bigger nor smaller = equal"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Compare these two numbers. Which bit decides, counted from the left? |Number two. Eight bits. Which number is bigger, and does the chip need the low half? |Number three. Two numbers with two bits each make sixteen cases. In how many of them is A equal to B? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "You sent a message, and one bit flipped on the way. Nobody sees it. How can one single extra bit find the mistake? You know the idea. In the next lesson, we build the machine for it. This is Get Your Roots. See you there.",
+   "cap": "Next: parity generator and checker"
+  }
+ ],
+ "letterA": "gate"
+}

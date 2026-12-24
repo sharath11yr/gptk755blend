@@ -95,6 +95,8 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 85 Encoder | gear display of a motorbike (hook, and between two gears), lanterns in a church tower in Boston 1775, eight buttons over three wires (doubt) |
 | 86 Priority Encoder | monitor at a hospital bed: loose cable, low pressure, heart stops (hook, example), flash converter that measures at once, interrupts of a processor (power fails before the mouse), waiting for ever or in turns (doubt) |
 | 87 Keyboard Encoder | keyboard with its caps off (hook), telephone buttons that sing two notes, piano key with two contacts that feels the force, ghost key, Q or A at the same place (doubt), chess board with 64 squares (practice) |
+| 88 7-Segment Display and BCD Decoder | calculator says hello upside down (hook), power station with digits of light bulbs in 1910, scale that starts with 888 (dead line turns 180 into 100), clock in a phone video with missing digits, zeros in front (doubt) |
+| 89 Comparator | price tags 999 and 1000 and the left digit (hook), solar panel that follows the sun, LED half bright with a counter and a comparison (PWM), minus 1 looks like 15 (doubt) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
