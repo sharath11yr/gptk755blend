@@ -57,6 +57,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 47 Threshold logic | first exam of a baby with points (hook), locker of a boss and two workers, nerve cell with -55 millivolts, Security Council as 39 points, learning machine of 1958 with 400 light sensors, exam with 35 points (doubt) |
 | 48 Boolean algebra | letters of a name that follow rules, like the Google page of 2015 (hook), hall ticket with attendance and fee, two water taps and a glass, Shannon and the telephone exchange, filter of an online shop, apples and a lamp (doubt) |
 | 49 Laws of Boolean algebra | silly sign of a museum with a red balloon (hook), taps and barriers with a fixed value, house with locks, friend who takes the bus, translator of phone apps, bank search in ten million customers |
+| 50 De Morgan | sign at a swimming pool: no dogs and cats (hook), coffee without sugar or milk, choosing the background of a photo, cash machine that asks for the PIN again |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

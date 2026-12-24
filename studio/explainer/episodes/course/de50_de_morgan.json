@@ -1,0 +1,365 @@
+{
+ "id": "de50",
+ "title": "De Morgan's Theorem",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "law1": "Break the bar over a plus",
+  "law2": "Break the bar over a dot",
+  "test": "Don't believe me, test it",
+  "mistake": "The mistake that costs the most marks",
+  "bubble": "The same with gates: push the ball",
+  "ex1": "Worked example 1",
+  "ex2": "Worked example 2",
+  "photo": "Real example 1: only the background",
+  "cash": "Real example 2: the cash machine",
+  "d1": "Common doubt: why does the sign change?",
+  "d2": "Common doubt: does it work with three letters?",
+  "d3": "Common doubt: where do I hit, if there are many signs?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "dogsign",
+   "acc": "red",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 50,
+   "text": "De Morgan's Theorem",
+   "size": 1.0
+  },
+  "law1": {
+   "type": "breakbar",
+   "acc": "dec",
+   "op": "+",
+   "wa": "sugar",
+   "wb": "milk",
+   "steps": [
+    "+0.0",
+    "0.1",
+    "0.2"
+   ]
+  },
+  "law2": {
+   "type": "breakbar",
+   "acc": "oct",
+   "op": "·",
+   "wa": "key",
+   "wb": "card",
+   "steps": [
+    "+0.0",
+    "0.1",
+    "0.2"
+   ]
+  },
+  "test": {
+   "type": "lawtest",
+   "acc": "bin",
+   "vars": "AB",
+   "l": "~[A + B]",
+   "r": "~A · ~B",
+   "h": 0.85,
+   "xl": -0.8,
+   "xr": 3.9,
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "mistake": {
+   "type": "lawtest",
+   "acc": "red",
+   "vars": "AB",
+   "l": "~[A + B]",
+   "r": "~A + ~B",
+   "h": 0.85,
+   "xl": -0.8,
+   "xr": 3.9,
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "bubble": {
+   "type": "bubblepush",
+   "acc": "bin",
+   "rows": [
+    {
+     "at": "+0.0",
+     "k": "nand",
+     "go": "0.1"
+    },
+    {
+     "at": "0.2",
+     "k": "nor",
+     "go": "0.3"
+    }
+   ]
+  },
+  "ex1": {
+   "type": "boolcalc",
+   "acc": "dec",
+   "h": 1.1,
+   "eq": -5.4,
+   "y": 3.6,
+   "dy": 1.65,
+   "lx": 4.9,
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "Y = ~[A · B + C]"
+    },
+    {
+     "at": "0.1",
+     "e": "= <~[A · B] · ~C>",
+     "law": "break it at the plus"
+    },
+    {
+     "at": "0.2",
+     "e": "= <(~A + ~B)> · ~C",
+     "law": "break it at the dot",
+     "c": "bin"
+    }
+   ]
+  },
+  "ex2": {
+   "type": "boolcalc",
+   "acc": "oct",
+   "h": 1.05,
+   "eq": -5.6,
+   "y": 3.8,
+   "dy": 1.45,
+   "lx": 4.9,
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "Y = ~[(A + ~B) · C]"
+    },
+    {
+     "at": "0.1",
+     "e": "= <~[A + ~B] + ~C>",
+     "law": "break it at the dot"
+    },
+    {
+     "at": "0.2",
+     "e": "= <~A · ~~B> + ~C",
+     "law": "break it at the plus"
+    },
+    {
+     "at": "0.3",
+     "e": "= ~A · <B> + ~C",
+     "law": "two bars: both are gone",
+     "c": "bin"
+    }
+   ]
+  },
+  "photo": {
+   "type": "photosel",
+   "acc": "hex",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "cash": {
+   "type": "cashmachine",
+   "acc": "bin",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "optable",
+   "op": "or",
+   "rowsv": [
+    "01",
+    "10",
+    "00"
+   ],
+   "steps": [
+    "+0.0",
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "boolcalc",
+   "h": 1.3,
+   "eq": -0.3,
+   "y": 3.0,
+   "dy": 2.1,
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "~[A + B + C] = ~A · ~B · ~C"
+    },
+    {
+     "at": "0.1",
+     "e": "~[A · B · C] = ~A + ~B + ~C"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "red",
+   "type": "boolcalc",
+   "h": 1.05,
+   "eq": -5.0,
+   "y": 3.6,
+   "dy": 1.6,
+   "lx": 4.6,
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "Y = ~[A {+} B · C]",
+     "hat": "+0.0",
+     "law": "last sign: the plus"
+    },
+    {
+     "at": "0.1",
+     "e": "= ~A · ~[B {·} C]",
+     "hat": "0.1",
+     "law": "now the dot"
+    },
+    {
+     "at": "0.2",
+     "e": "= ~A · <(~B + ~C)>",
+     "law": "done",
+     "c": "bin"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "NOT (A · B · C) = ?",
+     "bin"
+    ],
+    [
+     "NOT (NOT A + B) = ?",
+     "oct"
+    ],
+    [
+     "AND with two balls = ?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "dmq": true
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This sign stands at a swimming pool. No dogs and cats! |A man comes in with his dog. You can not read, says the guard. I can, says the man. I have a dog, but I don't have a cat. |The sign only forbids both together! And he is right. |If you want to keep out both of them, you must write: no dogs, or cats. One small word, and everything changes. Today you learn, how this works.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson fifty. |What happens, if a bar goes over a whole formula? The answer comes from a man, who was born in India, in Madurai, in eighteen hundred six. Augustus De Morgan.",
+   "cap": ""
+  },
+  {
+   "scene": "law1",
+   "say": "You order a coffee, and you say, not with sugar or milk. A plus B, with a long bar over it. What does the waiter bring you? |We take a hammer, and break the bar in the middle. But look what happens below. The plus turns into a dot! |No sugar, and no milk. Both are missing. Exactly what you wanted. So, NOT A or B, is the same as NOT A, and NOT B.",
+   "cap": "Break the bar, change the sign"
+  },
+  {
+   "scene": "law2",
+   "say": "Now the other one. A door needs a key and a card, and it does not open. So it is not true, that you have the key and the card. |The hammer again. The bar breaks, and the dot turns into a plus. |You have no key, or you have no card. One missing thing is enough, and perhaps both are missing. That is all of De Morgan. Break the bar, change the sign.",
+   "cap": "Break the bar, change the sign"
+  },
+  {
+   "scene": "test",
+   "say": "You know our trick. If you are not sure, test all the lines. |Both are zero. The left side gives one, the right side gives one. In all the other lines, there is a one somewhere, and both sides are zero. |Four lines, four times the same. The law is true.",
+   "cap": "4 lines, 4 times the same"
+  },
+  {
+   "scene": "mistake",
+   "say": "And now the classic mistake. Many students break the bar, but they forget to change the sign. A bar plus B bar. |Let us test it. Look at the lines in the middle. The left side is zero, but the right side is one! |Two of four lines are wrong. So whenever your hammer breaks a bar, look at the sign below it.",
+   "cap": "Forgot the sign? Wrong!"
+  },
+  {
+   "scene": "bubble",
+   "say": "In a drawing, the bar is the small ball at the output. Look at the NAND. |Push the ball through the gate, to the inputs. On its way, the AND turns into an OR! So a NAND is the same as an OR, with two balls at its inputs. |The same with a NOR. |Push the ball through, and the OR turns into an AND. So you can draw every NAND and every NOR in two ways. Engineers use the one, that is easier to read.",
+   "cap": "The ball goes through, the gate changes"
+  },
+  {
+   "scene": "ex1",
+   "say": "Now a longer one. Where do we hit first? At the sign, that you would calculate last. That is the plus. |The bar breaks into two parts, and the plus becomes a dot. |There is still a bar over A times B. The hammer again! The dot becomes a plus. And be careful, put brackets around it, because these two belong together. Finished, no long bar is left.",
+   "cap": "Start at the sign you calculate last"
+  },
+  {
+   "scene": "ex2",
+   "say": "The second one looks worse, but it is not. The last sign is the dot, behind the brackets. |Break it there. The dot becomes a plus. |Now the bar over the brackets. The plus becomes a dot. And look at B, it has two bars now! |Not not B is simply B. Two bars over the same letter disappear. Ready. In the exam, write one line for every hit of the hammer, and you will not make a mistake.",
+   "cap": "One line for every hit"
+  },
+  {
+   "scene": "photo",
+   "say": "You want a sunset behind your friend. So you need to choose the background, but it has a terrible shape. |The trick of every photo artist: choose the easy things first. The person, |or the tree. |Then click on, turn around the selection. Now everything else is chosen, and you change the sky. |And what is it, the background? Every point that is not person or tree. That is, not the person, and not the tree. De Morgan!",
+   "cap": "The rest = no P and no T"
+  },
+  {
+   "scene": "cash",
+   "say": "How does a cash machine know, when it has to ask for your PIN again? The programmer thinks about the end first. |It stops, if the PIN is right, or if all three tries are finished. |But the program needs the opposite. It asks again, as long as NOT, right or finished. So: not right, and not finished! Wrong. Once more. Wrong. |The third try is right. |Here is your money. Every programmer needs De Morgan, in every loop.",
+   "cap": "Again, while not right AND not finished"
+  },
+  {
+   "scene": "d1",
+   "say": "Think of the glass with two taps. It gets full, if this tap is open. |Or if that one is open. One open tap is enough. |So when does it stay empty? Only if this one is closed, and that one is closed, too. For full, one is enough. For empty, you need both. That is why the OR turns into an AND, when you ask for the opposite.",
+   "cap": "Full: one is enough. Empty: both closed"
+  },
+  {
+   "scene": "d2",
+   "say": "With three, with ten, with a thousand. Every letter gets its own bar, and every sign changes. No sugar, no milk, and no cream. |And the other way: if three things are needed, and it does not work, then the first one is missing, or the second, or the third.",
+   "cap": "Every sign changes"
+  },
+  {
+   "scene": "d3",
+   "say": "Always at the sign, that is calculated last. Here, the dot comes before the plus. So the plus is the last one, and we hit there. |A bar is free now, and a dot has appeared. Next, the bar over B times C. |Hit at the dot, and put brackets around it. If you start inside, you may break things that belong together.",
+   "cap": "From the outside to the inside"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn, take the hammer. |Number one. A bar over A times B times C. |Number two. A long bar over A bar plus B. Be careful with the two bars! And |number three. Here is an AND with two balls at its inputs. It is another gate, that you already know. Which one? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now you can break every bar. But there is one more trick, and it is almost magic. In some formulas, a whole part is useless, although nobody can see it. Next time, we find the invisible part. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: the consensus theorem"
+  }
+ ],
+ "letterA": "gate"
+}
