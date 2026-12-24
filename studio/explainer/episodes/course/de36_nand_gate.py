@@ -19,7 +19,7 @@ L.scene("trans", "The transistors", dict(type="trlab", acc="dec", mode="nand", n
 L.scene("three", "Three inputs, one easy question", dict(type="gatelab", acc="dec", kind="nand", word="not all", tab=None, st=[dict(at="0.1", v="110"), dict(at="0.2", v="111")]),
   "And with three inputs? The question stays the same. Are not all of them one? |One, one, zero. Not all. So one. |One, one, one. All of them. So zero. Eight inputs, a hundred inputs, it is always the same question.")
 L.scene("wave", "Three waves", dict(type="wavelab", acc="dec", kind="nand", ins=["00111100011110011000", "01100110001111001100"], go="0.1", d=220),
-  ("Now two waves. We go from the left to the right, and look only for the places, where both are up. |There, and only there, the output goes down. Everywhere else, it stays up.", "Down only where both are up"))
+  ("Now two waves. |We go from the left to the right, and look only for the places, where both are up. There, and only there, the output goes down. Everywhere else, it stays up.", "Down only where both are up"))
 L.scene("chip", "The chip from the shop: 7400", dict(type="chip14", acc="dec", kind="nand", code="7400", steps=["0.1", "0.2", "0.3"]),
   "In the shop, it is number seventy four hundred. It was the very first chip of the whole family, in the nineteen sixties, and you can still buy it today! |Start at the notch, and count around. |Four NAND gates, two inputs and one output each. |And power at fourteen, ground at seven.")
 L.scene("flash", "Real example 1: why your memory card is called NAND", dict(type="flashstring", acc="dec", mode="nand", st=[dict(at="0.1", v="111011"), dict(at="0.2", v="111111")]),

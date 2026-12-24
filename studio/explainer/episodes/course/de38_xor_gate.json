@@ -1,0 +1,807 @@
+{
+ "id": "de38",
+ "title": "XOR Gate",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "one": "One gate, four lines",
+  "vs": "OR and XOR next to each other",
+  "build": "How to build it from the gates you know",
+  "wave": "Three waves",
+  "chip": "The chip from the shop: 7486",
+  "flip": "A NOT gate with an on and off button",
+  "stairs": "Real example 1: the light on the stairs",
+  "twoway": "How it works in the wall",
+  "pointer": "Real example 2: the pointer that you always see",
+  "board": "Real example 3: find the mistake",
+  "d1": "Common doubt: why does the second XOR bring the picture back?",
+  "d2": "Common doubt: three inputs: different from whom?",
+  "d3": "Common doubt: a plus in a circle, is it an addition?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "noisepic",
+   "acc": "hex",
+   "a": "mixd",
+   "b": "key",
+   "c": "pic",
+   "nm": [
+    "picture 1",
+    "picture 2",
+    "a cat!"
+   ],
+   "steps": [
+    "0.1"
+   ],
+   "d": 120
+  },
+  "title": {
+   "type": "title",
+   "n": 38,
+   "text": "XOR Gate",
+   "size": 1.25
+  },
+  "one": {
+   "type": "gatelab",
+   "acc": "hex",
+   "kind": "xor",
+   "word": "different",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "00"
+    },
+    {
+     "at": "0.2",
+     "v": "01"
+    },
+    {
+     "at": "0.3",
+     "v": "10"
+    },
+    {
+     "at": "0.4",
+     "v": "11"
+    }
+   ],
+   "expr": "Y = A ⊕ B",
+   "ex": "1.1"
+  },
+  "vs": {
+   "type": "netlab",
+   "acc": "hex",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.3,
+     "y": 2.9
+    },
+    {
+     "n": "B",
+     "x": -6.3,
+     "y": 0.7
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "or",
+     "x": -1.8,
+     "y": 2.9,
+     "s": 0.9,
+     "in": [
+      [
+       "A",
+       -4.4
+      ],
+      [
+       "B",
+       -3.9
+      ]
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "xor",
+     "x": -1.8,
+     "y": 0.4,
+     "s": 0.9,
+     "c": "hex",
+     "in": [
+      [
+       "A",
+       -4.4
+      ],
+      [
+       "B",
+       -3.9
+      ]
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g1",
+     "n": "OR",
+     "x": 1.6,
+     "y": 2.9
+    },
+    {
+     "of": "g2",
+     "n": "XOR",
+     "x": 1.6,
+     "y": 0.4,
+     "c": "hex"
+    }
+   ],
+   "tab": {
+    "x": 5.3,
+    "y": 3.0,
+    "heads": [
+     "A",
+     "B",
+     "OR",
+     "XOR"
+    ],
+    "oc": [
+     "dec",
+     "hex"
+    ],
+    "w": 0.66,
+    "dy": 0.95
+   },
+   "st": [
+    {
+     "at": "0.1",
+     "v": "01"
+    },
+    {
+     "at": "0.2",
+     "v": "10"
+    },
+    {
+     "at": "0.3",
+     "v": "11"
+    }
+   ]
+  },
+  "build": {
+   "type": "netlab",
+   "acc": "hex",
+   "ins": [
+    {
+     "n": "A",
+     "x": -7.0,
+     "y": 2.9
+    },
+    {
+     "n": "B",
+     "x": -7.0,
+     "y": 0.5
+    }
+   ],
+   "gs": [
+    {
+     "n": "nb",
+     "k": "not",
+     "x": -3.6,
+     "y": 2.25,
+     "s": 0.55,
+     "c": "red",
+     "in": [
+      [
+       "B",
+       -5.0
+      ]
+     ]
+    },
+    {
+     "n": "na",
+     "k": "not",
+     "x": -3.6,
+     "y": 1.0,
+     "s": 0.55,
+     "c": "red",
+     "in": [
+      [
+       "A",
+       -5.6
+      ]
+     ]
+    },
+    {
+     "n": "g1",
+     "k": "and",
+     "x": -0.2,
+     "y": 2.7,
+     "s": 0.85,
+     "in": [
+      [
+       "A",
+       -5.6
+      ],
+      "nb"
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "and",
+     "x": -0.2,
+     "y": 0.4,
+     "s": 0.85,
+     "in": [
+      "na",
+      [
+       "B",
+       -5.0
+      ]
+     ]
+    },
+    {
+     "n": "g3",
+     "k": "or",
+     "x": 3.6,
+     "y": 1.55,
+     "s": 0.9,
+     "in": [
+      "g1",
+      "g2"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g3",
+     "n": "Y",
+     "x": 6.8,
+     "y": 1.55
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "10"
+    },
+    {
+     "at": "0.2",
+     "v": "01"
+    },
+    {
+     "at": "0.3",
+     "v": "11"
+    }
+   ],
+   "labs": [
+    {
+     "at": "0.1",
+     "x": 0,
+     "y": 4.0,
+     "t": "A, and not B",
+     "c": "dec",
+     "h": 0.42
+    },
+    {
+     "at": "0.2",
+     "x": 0,
+     "y": -0.9,
+     "t": "B, and not A",
+     "c": "dec",
+     "h": 0.42
+    }
+   ]
+  },
+  "wave": {
+   "type": "wavelab",
+   "acc": "hex",
+   "kind": "xor",
+   "ins": [
+    "00111100011110011000",
+    "01100110001111001100"
+   ],
+   "go": "0.1",
+   "d": 220
+  },
+  "chip": {
+   "type": "chip14",
+   "acc": "dec",
+   "kind": "xor",
+   "code": "7486",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "flip": {
+   "type": "netlab",
+   "acc": "hex",
+   "ins": [
+    {
+     "n": "A",
+     "x": -5.6,
+     "y": 2.7
+    },
+    {
+     "n": "K",
+     "x": -5.6,
+     "y": 1.2
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "xor",
+     "x": -1.6,
+     "y": 1.95,
+     "s": 1.25,
+     "c": "hex",
+     "in": [
+      "A",
+      "K"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g1",
+     "n": "Y",
+     "x": 2.4,
+     "y": 1.95
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "00"
+    },
+    {
+     "at": "0.2",
+     "v": "10"
+    },
+    {
+     "at": "0.3",
+     "v": "01"
+    },
+    {
+     "at": "0.4",
+     "v": "11"
+    }
+   ],
+   "tab": {
+    "x": 6.0,
+    "y": 3.2,
+    "heads": [
+     "A",
+     "K",
+     "Y"
+    ],
+    "w": 0.72,
+    "dy": 0.95
+   },
+   "v0": "10",
+   "labs": [
+    {
+     "at": "0.1",
+     "off": "0.3",
+     "x": -1.4,
+     "y": -0.5,
+     "t": "K = 0: A goes through",
+     "c": "bin",
+     "h": 0.55
+    },
+    {
+     "at": "0.3",
+     "x": -1.4,
+     "y": -0.5,
+     "t": "K = 1: A is turned around",
+     "c": "red",
+     "h": 0.55
+    }
+   ]
+  },
+  "stairs": {
+   "type": "stairs",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "10",
+     "man": 1
+    },
+    {
+     "at": "0.2",
+     "v": "11",
+     "man": 1
+    },
+    {
+     "at": "0.3",
+     "v": "01",
+     "man": 0
+    }
+   ]
+  },
+  "twoway": {
+   "type": "twoway",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "10"
+    },
+    {
+     "at": "0.2",
+     "v": "11"
+    },
+    {
+     "at": "0.3",
+     "v": "01"
+    }
+   ]
+  },
+  "pointer": {
+   "type": "cursorxor",
+   "acc": "hex",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "board": {
+   "type": "boarddiff",
+   "acc": "red",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d1": {
+   "acc": "hex",
+   "type": "netlab",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.8,
+     "y": 2.8
+    },
+    {
+     "n": "K",
+     "x": -6.8,
+     "y": 1.0
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "xor",
+     "x": -2.6,
+     "y": 2.4,
+     "s": 0.95,
+     "c": "hex",
+     "in": [
+      "A",
+      [
+       "K",
+       -4.9
+      ]
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "xor",
+     "x": 2.6,
+     "y": 2.0,
+     "s": 0.95,
+     "c": "dec",
+     "in": [
+      "g1",
+      [
+       "K",
+       -4.9
+      ]
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g2",
+     "n": "",
+     "x": 6.2,
+     "y": 2.0
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "11"
+    },
+    {
+     "at": "0.2",
+     "v": "01"
+    },
+    {
+     "at": "0.3",
+     "v": "10"
+    }
+   ],
+   "labs": [
+    {
+     "at": "+0.0",
+     "x": -2.6,
+     "y": 4.0,
+     "t": "lock",
+     "c": "hex",
+     "h": 0.46
+    },
+    {
+     "at": "+0.0",
+     "x": 2.6,
+     "y": 3.6,
+     "t": "unlock",
+     "c": "dec",
+     "h": 0.46
+    },
+    {
+     "at": "0.1",
+     "x": 6.2,
+     "y": 0.8,
+     "t": "= A again",
+     "c": "dec",
+     "h": 0.46
+    },
+    {
+     "at": "+0.0",
+     "x": 0.0,
+     "y": 2.95,
+     "t": "noise",
+     "c": "soft",
+     "h": 0.36
+    }
+   ]
+  },
+  "d2": {
+   "acc": "hex",
+   "type": "netlab",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.8,
+     "y": 3.2
+    },
+    {
+     "n": "B",
+     "x": -6.8,
+     "y": 1.9
+    },
+    {
+     "n": "C",
+     "x": -6.8,
+     "y": 0.3
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "xor",
+     "x": -3.2,
+     "y": 2.55,
+     "s": 0.85,
+     "c": "hex",
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "xor",
+     "x": 0.6,
+     "y": 1.6,
+     "s": 0.85,
+     "c": "hex",
+     "in": [
+      "g1",
+      "C"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g2",
+     "n": "Y",
+     "x": 3.6,
+     "y": 1.6
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "100"
+    },
+    {
+     "at": "0.2",
+     "v": "110"
+    },
+    {
+     "at": "0.3",
+     "v": "111"
+    }
+   ],
+   "labs": [
+    {
+     "at": "0.1",
+     "off": "0.2",
+     "x": 5.9,
+     "y": 1.6,
+     "t": "1 one: odd",
+     "c": "dec",
+     "h": 0.42
+    },
+    {
+     "at": "0.2",
+     "off": "0.3",
+     "x": 5.9,
+     "y": 1.6,
+     "t": "2 ones: even",
+     "c": "soft",
+     "h": 0.42
+    },
+    {
+     "at": "0.3",
+     "x": 5.9,
+     "y": 1.6,
+     "t": "3 ones: odd",
+     "c": "dec",
+     "h": 0.42
+    }
+   ]
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "gatelab",
+   "kind": "xor",
+   "word": "1 + 1 = 10, and the 0 stays",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "01"
+    },
+    {
+     "at": "0.2",
+     "v": "11"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "1 ⊕ 1 = ?",
+     "bin"
+    ],
+    [
+     "1 ⊕ 0 ⊕ 1 ⊕ 1 = ?",
+     "oct"
+    ],
+    [
+     "Light is on, press B: what happens?",
+     "dec"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "stairq": true
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "stairs",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Here are two pictures. Both of them are only noise. You can look at them for a year, and you will find nothing. But now, |one single gate compares them, pixel by pixel, and look what comes out! There was a cat inside. This gate is called XOR.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson thirty eight. |The XOR gate. The name is short for, exclusive OR. And its word is, different.",
+   "cap": ""
+  },
+  {
+   "scene": "one",
+   "say": "Ask only this. Are the two inputs different? |Zero and zero. They are the same, so zero. |Zero and one. Different, so one. |One and zero. Different, one again. |One and one. The same, so zero.",
+   "cap": "Different = 1, same = 0"
+  },
+  {
+   "scene": "one",
+   "say": "In the symbol, it looks like an OR with a second line at the back. |And in the equation, we use a plus with a circle around it. We read it as, A XOR B.",
+   "cap": "Y = A ⊕ B"
+  },
+  {
+   "scene": "vs",
+   "say": "You remember the waiter? Tea or coffee, but not both. The waiter is an XOR! Let us compare. |Only B, both gates say one. |Only A, both say one again. |But now both together. The OR still says one, and the XOR says, no, zero. That is the only line, where they are different. Exclusive means, one of them, but not both.",
+   "cap": "XOR = one of them, but not both"
+  },
+  {
+   "scene": "build",
+   "say": "Different means, there are only two ways. |Way one, A is one, and B is not. The gate on the top finds that. |Way two, B is one, and A is not. The gate at the bottom finds that. The OR at the end says, way one, or way two. |And if both are one, each NOT blocks the other way, and the answer is zero.",
+   "cap": "Y = A·B′ + A′·B"
+  },
+  {
+   "scene": "wave",
+   "say": "Now two waves. |We go from the left to the right, and look for the places, where one is up, and the other one is down. There, and only there, the output is up.",
+   "cap": "Up where they are different"
+  },
+  {
+   "scene": "chip",
+   "say": "In the shop, ask for seventy four, eighty six. |Start at the notch, and count around. |Four XOR gates, and the inputs come first again, one and two in, three out. |And power at fourteen, ground at seven, as always.",
+   "cap": ""
+  },
+  {
+   "scene": "flip",
+   "say": "Now a trick, that engineers love. Take the second input as a button, and call it K. |K is zero, A is zero, out comes zero. |A is one, out comes one. The bit simply goes through. |Now K is one. A is zero, out comes one. |A is one, out comes zero. Now the bit is turned around! So an XOR is a NOT gate, that you can switch on and off.",
+   "cap": "K decides: copy, or turn around"
+  },
+  {
+   "scene": "stairs",
+   "say": "Two switches, one lamp. You are downstairs, and it is dark. |You press A, the light goes on, and you walk up. |Upstairs, you press B. Both are one now, the same, and the light goes off. |In the morning, you press A again, or B, it does not matter. Every single press changes the light. Do you know now, which gate is in your house?",
+   "cap": "Every press changes the light"
+  },
+  {
+   "scene": "twoway",
+   "say": "There is no chip in the wall. There are two special switches, and two wires between them. Each switch chooses one of the two wires. |A goes to the upper wire. B is on the upper wire too, so the way is closed, and the lamp is on. |Now B changes to the lower wire, and the way is broken. |A changes too, and the lamp is on again, this time over the lower wire.",
+   "cap": "A two-way switch in every house"
+  },
+  {
+   "scene": "pointer",
+   "say": "On old computers, there was a problem. A black mouse pointer is invisible on a black picture, and a white one is invisible on a white picture. The solution was an XOR. The pointer sends a one, and turns every pixel around. On white, it becomes black. |On black, it becomes white. |And even on top of letters, you always see it. And when the pointer moves away, the XOR comes a second time, and the old picture is back!",
+   "cap": "XOR with 1 turns every pixel around"
+  },
+  {
+   "scene": "board",
+   "say": "A factory builds thousands of boards. A camera takes a black and white picture of the perfect board. |Then a picture of the new one. Can you see the mistake? It is not easy. |But the XOR compares pixel by pixel. Everything that is the same, becomes zero, black. Only the difference stays. One part is missing, and one part is not straight!",
+   "cap": "The same disappears, the difference stays"
+  },
+  {
+   "scene": "d1",
+   "say": "Follow one pixel. K is the secret key. |The pixel is one, the key is one. The first gate makes a zero out of it. The second gate turns it around again, and we have our one back. |The pixel is zero. Turned around, one. Turned around again, zero. |And if the key is zero, nothing is changed at all, two times. So the same key locks, and the same key opens. If the key is really random, and used only once, nobody can break it.",
+   "cap": "Turn around twice = back again"
+  },
+  {
+   "scene": "d2",
+   "say": "Very good question! With three inputs, we take two XOR gates, one after the other. |One single one, the answer is one. |Two ones, the answer is zero. |Three ones, the answer is one again. Do you see the rule? You only count the ones. Odd number, one. Even number, zero. You know this already, it is the parity bit from lesson twenty nine!",
+   "cap": "Many inputs: is the number of ones odd?"
+  },
+  {
+   "scene": "d3",
+   "say": "Almost! |Zero plus one is one, and the XOR says one. |One plus one is two, in binary one, zero. The XOR gives you the zero, but it forgets the one, that you carry to the next place. So XOR is an addition without the carry. Later, we put an AND gate next to it, that catches the carry, and we have built our first adder!",
+   "cap": "⊕ = plus, but without the carry"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. One XOR one. |Number two. One XOR zero XOR one XOR one. Just count the ones! And |number three. The light on the stairs is on. Now you press switch B. What happens, and why? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now you can hide a picture, and find it again. Only one gate is missing, the XNOR. It asks, are they the same? With this question, your phone finds satellites in space. This is Get Your Roots. See you there.",
+   "cap": "Next: the XNOR Gate"
+  }
+ ],
+ "letterA": "gate"
+}

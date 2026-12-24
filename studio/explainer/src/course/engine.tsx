@@ -18,14 +18,14 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const sm = (x: number) => x * x * (3 - 2 * x);
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-export type Clock = { b: number; bf: number; f: number; p: (beat: number, cue?: number, len?: number) => number; at: (beat: number, cue?: number) => number };
+export type Clock = { end: number; b: number; bf: number; f: number; p: (beat: number, cue?: number, len?: number) => number; at: (beat: number, cue?: number) => number };
 // early: the first cue of the scene happens at once, so the stage is never empty. eb: the same for the first cue of these beats
 export const makeClock = (beats: any[], f: number, early = false, eb: number[] = []): Clock => {
   const k0 = early ? beats.findIndex((b) => b.cues?.length) : -1;
   const starts: number[] = []; let s = 0; for (const b of beats) { starts.push(s); s += b.frames; }
   let b = 0; while (b < beats.length - 1 && f >= starts[b + 1]) b++;
   const at = (k: number, c = 0) => k >= beats.length ? 1e9 : k === k0 && c === 1 ? Math.min(6, starts[k] + beats[k].cues[0]) : c === 1 && beats[k].cues?.length && eb.includes(k) ? starts[k] + Math.min(6, beats[k].cues[0]) : starts[k] + (c === 0 ? 0 : (beats[k].cues?.[c - 1] ?? 1e9));
-  return { b, bf: f - starts[b], f, at, p: (k, c = 0, len = 14) => sm(interpolate(f, [at(k, c), at(k, c) + len], [0, 1], clamp)) };
+  return { end: s, b, bf: f - starts[b], f, at, p: (k, c = 0, len = 14) => sm(interpolate(f, [at(k, c), at(k, c) + len], [0, 1], clamp)) };
 };
 export const pop = (p: number) => p <= 0 ? 0.0001 : p >= 1 ? 1 : 1 + 2.4 * Math.pow(p - 1, 3) + 1.4 * Math.pow(p - 1, 2);
 
