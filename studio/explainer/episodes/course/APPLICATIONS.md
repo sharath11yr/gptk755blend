@@ -63,6 +63,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 53 Simplifying | game Breakout with 44 chips instead of 100 (hook, example), heart pacemaker that runs ten years with one battery |
 | 54 Functional completeness | two billiard balls as AND and NOT gate (hook, example), robot that walks with air and seven rubber valves |
 | 55 Minterms and maxterms | firefly that answers only one flash code (hook), hunter firefly that knows two codes, display segment that only the 2 leaves dark, black keys of a piano |
+| 56 Sum of products | blood groups as 3 bits and the danger circuit (hook, 64 pairs), shopping bill, line following robot, leg before wicket |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
