@@ -1,0 +1,757 @@
+{
+ "id": "de42",
+ "title": "NOR Builds Everything Too",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "torch": "A torch is a NOR gate",
+  "not": "A NOT gate from one NOR",
+  "or": "An OR gate from two NORs",
+  "andwhy": "An AND gate: first think, then build",
+  "and": "An AND gate from three NORs",
+  "mirror": "NAND and NOR: a mirror",
+  "big": "Real example 1: a computer out of 842,843 cubes",
+  "decode": "Real example 2: 130 NOR gates understand a command",
+  "d1": "Common doubt: which one is used more, NAND or NOR?",
+  "d2": "Common doubt: a real board uses all kinds of gates. Why do I learn this?",
+  "d3": "Common doubt: must I join the inputs? Can I give the other one a fixed bit?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "cubepc",
+   "acc": "dec",
+   "steps": [
+    "0.1"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 42,
+   "text": "NOR Builds Everything Too",
+   "size": 0.85
+  },
+  "torch": {
+   "type": "torchgate",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "10"
+    },
+    {
+     "at": "0.2",
+     "v": "01"
+    },
+    {
+     "at": "0.3",
+     "v": "00"
+    }
+   ],
+   "steps": [
+    "0.4"
+   ]
+  },
+  "not": {
+   "type": "netlab",
+   "acc": "bin",
+   "ins": [
+    {
+     "n": "A",
+     "x": -5.4,
+     "y": 2.0
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "nor",
+     "x": -1.2,
+     "y": 2.0,
+     "s": 1.3,
+     "c": "bin",
+     "in": [
+      "A",
+      "A"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g1",
+     "n": "Y",
+     "x": 2.9,
+     "y": 2.0
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "0"
+    },
+    {
+     "at": "0.2",
+     "v": "1"
+    }
+   ],
+   "tab": {
+    "x": 6.0,
+    "y": 2.6,
+    "heads": [
+     "A",
+     "Y"
+    ],
+    "w": 0.85,
+    "dy": 1.05
+   }
+  },
+  "or": {
+   "type": "netlab",
+   "acc": "oct",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.6,
+     "y": 2.7
+    },
+    {
+     "n": "B",
+     "x": -6.6,
+     "y": 1.3
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "nor",
+     "x": -3.4,
+     "y": 2.0,
+     "s": 0.95,
+     "c": "oct",
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "nor",
+     "x": 0.4,
+     "y": 2.0,
+     "s": 0.95,
+     "c": "bin",
+     "in": [
+      "g1",
+      "g1"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g2",
+     "n": "Y",
+     "x": 3.5,
+     "y": 2.0
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "00"
+    },
+    {
+     "at": "0.2",
+     "v": "01"
+    }
+   ],
+   "tab": {
+    "x": 6.1,
+    "y": 3.2,
+    "heads": [
+     "A",
+     "B",
+     "Y"
+    ],
+    "w": 0.7,
+    "dy": 0.95
+   },
+   "labs": [
+    {
+     "at": "+0.0",
+     "x": -3.4,
+     "y": 0.4,
+     "t": "NOR",
+     "c": "oct",
+     "h": 0.42
+    },
+    {
+     "at": "+0.0",
+     "x": 0.4,
+     "y": 0.4,
+     "t": "used as a NOT",
+     "c": "bin",
+     "h": 0.42
+    }
+   ]
+  },
+  "andwhy": {
+   "type": "netlab",
+   "acc": "hex",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.4,
+     "y": 3.3
+    },
+    {
+     "n": "B",
+     "x": -6.4,
+     "y": 2.2
+    },
+    {
+     "n": "A2",
+     "t": "A",
+     "x": -6.4,
+     "y": 0.7
+    },
+    {
+     "n": "B2",
+     "t": "B",
+     "x": -6.4,
+     "y": -0.4
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "and",
+     "x": -2.6,
+     "y": 2.75,
+     "s": 0.9,
+     "c": "oct",
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "nor",
+     "x": -2.6,
+     "y": 0.15,
+     "s": 0.9,
+     "c": "hex",
+     "in": [
+      "A2",
+      "B2"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g1",
+     "n": "",
+     "x": 0.6,
+     "y": 2.75,
+     "c": "oct"
+    },
+    {
+     "of": "g2",
+     "n": "",
+     "x": 0.6,
+     "y": 0.15,
+     "c": "hex"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "1100"
+    },
+    {
+     "at": "0.2",
+     "v": "1100"
+    }
+   ],
+   "v0": "0011",
+   "labs": [
+    {
+     "at": "0.1",
+     "x": 4.3,
+     "y": 2.75,
+     "t": "1 only for 1, 1",
+     "c": "oct",
+     "h": 0.55
+    },
+    {
+     "at": "0.2",
+     "x": 4.3,
+     "y": 0.15,
+     "t": "1 only for 0, 0",
+     "c": "hex",
+     "h": 0.55
+    }
+   ]
+  },
+  "and": {
+   "type": "netlab",
+   "acc": "hex",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.6,
+     "y": 3.1
+    },
+    {
+     "n": "B",
+     "x": -6.6,
+     "y": 0.6
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "nor",
+     "x": -2.9,
+     "y": 3.1,
+     "s": 0.8,
+     "c": "oct",
+     "in": [
+      "A",
+      "A"
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "nor",
+     "x": -2.9,
+     "y": 0.6,
+     "s": 0.8,
+     "c": "oct",
+     "in": [
+      "B",
+      "B"
+     ]
+    },
+    {
+     "n": "g3",
+     "k": "nor",
+     "x": 0.8,
+     "y": 1.85,
+     "s": 0.9,
+     "c": "hex",
+     "in": [
+      "g1",
+      "g2"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g3",
+     "n": "Y",
+     "x": 3.8,
+     "y": 1.85,
+     "c": "hex"
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "00"
+    },
+    {
+     "at": "0.2",
+     "v": "01"
+    },
+    {
+     "at": "0.3",
+     "v": "10"
+    },
+    {
+     "at": "0.4",
+     "v": "11"
+    }
+   ],
+   "tab": {
+    "x": 6.3,
+    "y": 3.1,
+    "heads": [
+     "A",
+     "B",
+     "Y"
+    ],
+    "w": 0.68,
+    "dy": 0.95,
+    "oc": [
+     "hex"
+    ]
+   },
+   "labs": [
+    {
+     "at": "+0.0",
+     "x": -2.9,
+     "y": 4.6,
+     "t": "A turned around",
+     "c": "oct",
+     "h": 0.38
+    },
+    {
+     "at": "+0.0",
+     "x": -2.9,
+     "y": -0.9,
+     "t": "B turned around",
+     "c": "oct",
+     "h": 0.38
+    }
+   ]
+  },
+  "mirror": {
+   "type": "mirrorrows",
+   "acc": "dec",
+   "top": [
+    [
+     "NOT",
+     1
+    ],
+    [
+     "AND",
+     2
+    ],
+    [
+     "OR",
+     3
+    ],
+    [
+     "NOR",
+     4
+    ]
+   ],
+   "low": [
+    [
+     "NOT",
+     1
+    ],
+    [
+     "OR",
+     2
+    ],
+    [
+     "AND",
+     3
+    ],
+    [
+     "NAND",
+     4
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "big": {
+   "type": "cubepc",
+   "acc": "dec",
+   "steps": [
+    "+0.0",
+    "0.1"
+   ],
+   "num": "842,843",
+   "msg": "cubes in one computer"
+  },
+  "decode": {
+   "type": "decode130",
+   "acc": "dec",
+   "rows": [
+    [
+     "load",
+     "10101001"
+    ],
+    [
+     "add",
+     "01101001"
+    ],
+    [
+     "compare",
+     "11001001"
+    ],
+    [
+     "jump",
+     "01001100"
+    ],
+    [
+     "store",
+     "10001101"
+    ],
+    [
+     "go back",
+     "01100000"
+    ]
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "10101001"
+    },
+    {
+     "at": "0.3",
+     "v": "01101001"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "rooms",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "sparegate",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d3": {
+   "acc": "oct",
+   "type": "netlab",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.0,
+     "y": 3.5
+    },
+    {
+     "n": "F1",
+     "t": "",
+     "x": -6.0,
+     "y": 2.3,
+     "fix": 1
+    },
+    {
+     "n": "A2",
+     "t": "A",
+     "x": -6.0,
+     "y": 0.8
+    },
+    {
+     "n": "F0",
+     "t": "",
+     "x": -6.0,
+     "y": -0.4,
+     "fix": 0
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "nand",
+     "x": -2.4,
+     "y": 2.9,
+     "s": 0.9,
+     "c": "bin",
+     "in": [
+      "A",
+      "F1"
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "nor",
+     "x": -2.4,
+     "y": 0.2,
+     "s": 0.9,
+     "c": "hex",
+     "at": "0.1",
+     "in": [
+      "A2",
+      "F0"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g1",
+     "n": "",
+     "x": 0.8,
+     "y": 2.9,
+     "c": "bin"
+    },
+    {
+     "of": "g2",
+     "n": "",
+     "x": 0.8,
+     "y": 0.2,
+     "c": "hex",
+     "at": "0.1"
+    }
+   ],
+   "v0": "11",
+   "st": [
+    {
+     "at": "0.2",
+     "v": "00"
+    },
+    {
+     "at": "0.3",
+     "v": "11"
+    }
+   ],
+   "labs": [
+    {
+     "at": "+0.0",
+     "x": -7.4,
+     "y": 2.3,
+     "t": "fixed",
+     "c": "red",
+     "h": 0.42
+    },
+    {
+     "at": "0.1",
+     "x": -7.4,
+     "y": -0.4,
+     "t": "fixed",
+     "c": "red",
+     "h": 0.42
+    },
+    {
+     "at": "+0.0",
+     "x": 4.7,
+     "y": 2.9,
+     "t": "NAND: fixed 1",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "at": "0.1",
+     "x": 4.7,
+     "y": 0.2,
+     "t": "NOR: fixed 0",
+     "c": "hex",
+     "h": 0.5
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "How many NORs for an OR?",
+     "bin"
+    ],
+    [
+     "How many NORs for an AND?",
+     "oct"
+    ],
+    [
+     "Which gate is this?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "nandq": "nor"
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "mirror",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is a game, where everything is built out of cubes. But some players did not build a house. |They built a computer, that can really calculate! There are no chips in this game. Do you know, which gate they use? It is a small torch.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson forty two. |We saw, that the NAND can build every gate. Today, its twin brother, the NOR, does the same. And you will see, that you know almost everything already.",
+   "cap": ""
+  },
+  {
+   "scene": "torch",
+   "say": "Here is the trick of the game. Two levers, two red wires, and one torch on a stone. |If the wire of A has power, the torch goes out. |If B has power, it goes out too. |Only if none of them has power, the torch burns. |None of them! These are the words of the NOR. So in this game, every torch is a NOR gate.",
+   "cap": "Torch on = none of the wires has power"
+  },
+  {
+   "scene": "not",
+   "say": "Now we build. First, the NOT. It is the same trick as before, we join both inputs. |A is zero. None of them is one, so out comes a one. |A is one, so out comes a zero. That is a NOT, from only one NOR.",
+   "cap": "NOT = 1 NOR, inputs joined"
+  },
+  {
+   "scene": "or",
+   "say": "The NOR is an OR, that is turned around. So we turn it around once more, and we have the OR. |Zero and zero. The first one says one, the second one makes a zero. |Zero and one. The first one says zero, the second one makes a one. Two NOR gates.",
+   "cap": "OR = 2 NORs: turn it around again"
+  },
+  {
+   "scene": "andwhy",
+   "say": "And how do we get an AND? Again, we do not learn it, we think. |When is an AND one? Only in one case, if both inputs are one. |And when is a NOR one? Also only in one case, but if both are zero. So we only turn both inputs around, before they go into the NOR!",
+   "cap": "Turn both inputs around first"
+  },
+  {
+   "scene": "and",
+   "say": "Two NORs turn the inputs around, and the third one gives the answer. Let us test it. |Zero, zero. Both become one, so the last NOR says zero. |Zero, one. One of them is still one, so zero. |One, zero. Zero again. |One, one. Both become zero, none is one, and out comes a one! It is an AND. Three NOR gates.",
+   "cap": "AND = 3 NORs"
+  },
+  {
+   "scene": "mirror",
+   "say": "Now look at both brothers. At the top the NAND, at the bottom the NOR. A NOT needs one gate, in both worlds. |Two gates. The NAND makes an AND, the NOR makes an OR. |Three gates. The NAND makes an OR, and the NOR makes an AND. |Four gates. A NOR from NANDs, and a NAND from NORs. Everything is the same, only AND and OR change their places. So you have to remember only one side, the other one is its mirror!",
+   "cap": "Swap AND and OR, the rest is the same"
+  },
+  {
+   "scene": "big",
+   "say": "Back to our game. A torch is a NOR, and a NOR builds everything. So players can build a complete computer, and they did it! |One team built a modern processor out of more than eight hundred thousand cubes. It is extremely slow, because a torch needs a tenth of a second to switch. But it calculates correctly. Many students learn logic gates exactly in this way.",
+   "cap": "One NOR is enough for a computer"
+  },
+  {
+   "scene": "decode",
+   "say": "This is from the chip of the famous Apple two computer. How does it know, what a command means? |The eight bits of the command run past many NOR gates, all at the same time. Every gate has its own pattern, and looks for wrong bits. |Is only one bit wrong? Then it says zero. None is wrong? Only then, it says one! So this command means, load. |With another command, another gate says one. The real chip has one hundred and thirty of these gates.",
+   "cap": "None is wrong = 1"
+  },
+  {
+   "scene": "d1",
+   "say": "Today, it is the NAND, and the reason is only its size. A gate is made of four tiny switches. |In a NAND, all four of them can be equally small. Together, eight units. |But a NOR, that is just as fast, needs two very wide switches. Together, ten units. It is bigger, and big means expensive. Why this is so, we will see soon, when we look inside of the gates.",
+   "cap": "Same speed, but the NOR is bigger"
+  },
+  {
+   "scene": "d2",
+   "say": "Because it saves money! Look at this board. There is a chip with four NOR gates, and you use only one of them. The other three are sleeping. |Now you also need one single NOT. Do you buy a second chip, with six NOTs in it? |No! You take a sleeping NOR, join its inputs, and there is your NOT. One chip less, and a smaller board. Every engineer does this.",
+   "cap": "Use the free gates first"
+  },
+  {
+   "scene": "d3",
+   "say": "Yes, you can! For a NAND, the other input must be one. Then only A decides. |For a NOR, the other input must be zero. |Look, A is zero, and both gates say one. |A is one, and both say zero. But do not mix it up. If you give a fixed one to a NOR, there is always a one inside, and the output is always zero. Then the gate is deaf!",
+   "cap": "NAND: fixed 1. NOR: fixed 0"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. Remember the mirror! |Number one. How many NORs do you need for an OR? |Number two. And how many for an AND? And |number three. Here are three NOR gates. Try all four lines, and tell me, which gate this is. Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "One torch is enough to build a computer. In the next lesson, we build XOR and XNOR, only from NOR gates. And we visit bacteria, that can calculate, and I mean real, living bacteria! This is Get Your Roots. See you there.",
+   "cap": "Next: XOR and XNOR from NOR"
+  }
+ ],
+ "letterA": "gate"
+}
