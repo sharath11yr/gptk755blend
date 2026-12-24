@@ -23,3 +23,9 @@ class Shorts:
         assert w <= 140, f"{id}: {w} words is too long for 60 seconds"; assert len(title) <= 100 and not any(x["id"] == id for x in s.L)
         s.L.append(dict(id=id, title=title, desc=desc, tags=list(tags), ep=dict(id=id, small=small, ask=ask, ans=ans, ansAt=ansAt, acc=acc, kokoro_voice="af_heart", speed=1.0, blocks=blocks, beats=beats, **({"letterA": True} if letterA else {})))); print(f"{id:34} {w:4} words")
     def save(s): s.p.write_text(json.dumps(dict(lesson=s.lesson, shorts=s.L), indent=1, ensure_ascii=False)); print(len(s.L), "Shorts")
+# written calculation: column c counted from the right side (0, 1, 2 …) of n columns
+X = lambda c, n=5: round(((n - 1) / 2 - c) * 1.36, 3)
+D = lambda t, c, y, at, col=None, n=5, off=None: dict(k="tiles", t=t, x=X(c, n), y=y, at=at, w=1.15, colors=[col], **({"off": off} if off else {}))
+num = lambda s, y, at, n=5, sh=0, col=None, off=None: [D(t, len(s) - 1 - i + sh, y, at, col, n, off) for i, t in enumerate(s)]
+small = lambda t, c, y, at, col="red", n=5: dict(k="txt", t=t, x=X(c, n), y=y, h=0.55, at=at, c=col)
+line = lambda y, at="0.1", w=7.0, x=0, off=None: dict(k="plate", x=x, y=y, w=w, h=0.07, at=at, c="soft", **({"off": off} if off else {}))

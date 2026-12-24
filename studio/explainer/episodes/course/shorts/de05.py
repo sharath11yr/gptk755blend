@@ -16,10 +16,10 @@ S.add("div", "Decimal to octal", "100 = ? in octal", "100 = 144 octal", "2.1", "
  "Check: |one times sixty four, four times eight, and four. Sixty four, thirty two, four. Together one hundred!", tags=("decimal to octal", *T), acc="dec")
 S.add("moon", "1969, close to the Moon", "Alarm 1202 = ?", "1202 octal = 642", "2.4", "The 1202 Alarm of Apollo 11 #shorts", "The number on the display was octal. Only a few people knew what it meant.",
  [dict(k="tiles", t="1202", y=2.5, at="0.1", w=1.35, colors=["dec"] * 4, over=[["512", "2.1", "soft"], ["64", "2.1", "soft"], ["8", "2.1", "soft"], ["1", "2.1", "soft"]]),
-  dict(k="txt", y=0.6, h=0.62, v=[["1202 octal, on the display", "0.2", "soft"], ["the computer was octal", "1.1", "soft"], ["no 8, no 9 on this display", "1.2", "dec"]], off="2.1"),
+  dict(k="txt", y=0.6, h=0.62, v=[["1202 octal, on the display", "0.2", "soft"], ["with + or −:  decimal", "1.1", "soft"], ["no sign:  octal!", "1.2", "dec"]], off="2.1"),
   dict(k="rows", y=0.65, gap=0.95, h=0.8, items=[dict(t="1 × 512 = 512", at="2.2"), dict(t="2 × 64 = 128", at="2.3"), dict(t="2 × 1 = 2", at="2.4")]), dict(k="txt", y=-2.45, h=0.66, v=[["“too much to do”", "3.1", "red"], ["and they landed", "3.2", "bin"]])],
  "The first people fly down to the Moon, and suddenly |a number appears: |twelve zero two. Alarm! What does it mean?",
- "Nobody on board knew it. And it wasn't even twelve hundred and two. |The computer showed its numbers in octal. |You never saw an eight or a nine on it.",
+ "Nobody on board knew it. And it wasn't even twelve hundred and two. |A number with a plus or a minus on this display was decimal. |But without a sign, it was octal!",
  "So let's translate it. The places are worth |five hundred twelve, sixty four, eight, and one. |Five hundred twelve, |plus one hundred twenty eight, |plus two. Six hundred forty two.",
  "And the meaning? |Too much work at once. The computer threw away the unimportant jobs, went on, |and they landed.", tags=("apollo 11", "1202 alarm", *T), acc="red")
 S.add("last", "The biggest one", "777 octal = ?", "777 octal = 511", "2.1", "777 in Octal: You Know It Already #shorts", "One before the wheel turns over: 8 × 8 × 8 − 1.",
