@@ -16,14 +16,24 @@ def voicekey(ep): d = J(C / f"{ep}.json"); return H([d["kokoro_voice"], d["speed
 def videokey(ep): d = J(C / f"{ep}.json"); return H([d["kokoro_voice"], d["speed"], d["beats"], d["sets"], d["chapters"], d.get("early")])
 
 
-def released(ep):
+def stock():
+    """all releases with the sha256 of their files, in two or three requests (one question per lesson used up GitHub's 1000 requests an hour)"""
+    r = run("gh", "api", "--paginate", f"repos/{os.getenv('GITHUB_REPOSITORY', 'sharath11yr/gptk755blend')}/releases?per_page=100", "-q", ".[]|[.tag_name,(.assets|map({(.name):(.digest//\"?\")})|add//{})]|tojson")
+    assert r.returncode == 0 and r.stdout.strip(), f"cannot read the releases, so nothing is started: {r.stderr[:300]}"
+    return dict(json.loads(x) for x in r.stdout.splitlines() if x.strip())
+
+
+def released(ep, have):
     """keys stored with the finished voice and video"""
-    out = {}
-    for k in ("voice", "video"):
-        r = run("gh", "release", "download", f"course-{ep}", "-p", f"{k}.key", "-O", "-"); out[k] = r.stdout.strip() if r.returncode == 0 else ""
-    if not out["voice"]:  # a voice from before the keys: compare the script itself
-        d = J(C / f"{ep}.json"); r = subprocess.run(f"gh release download course-{ep} -p voice.tgz -O - | tar xzO props.json", shell=True, capture_output=True, text=True)
-        if r.returncode == 0 and r.stdout and [b["say"] for b in json.loads(r.stdout)["ep"]["beats"]] == [b["say"] for b in d["beats"]]: out["voice"] = voicekey(ep)
+    f = have.get(f"course-{ep}", {}); out = {}; want = {"voice": voicekey(ep), "video": videokey(ep)}
+    for k, w in want.items():
+        g = f.get(f"{k}.key", "")
+        if g == "?": r = run("gh", "release", "download", f"course-{ep}", "-p", f"{k}.key", "-O", "-"); assert r.returncode == 0, r.stderr; out[k] = r.stdout.strip()
+        else: out[k] = w if g == "sha256:" + hashlib.sha256((w + "\n").encode()).hexdigest() else ("old" if g else "")
+    if out["video"] == want["video"]: out["voice"] = want["voice"]  # the finished video already contains this voice
+    if not out["voice"] and "voice.tgz" in f:  # a voice from before the keys: compare the script itself
+        d = J(C / f"{ep}.json"); r = subprocess.run(f"gh release download course-{ep} -p voice.tgz -O - | tar xzO props.json", shell=True, capture_output=True, text=True); assert r.returncode == 0 and r.stdout, r.stderr
+        if [b["say"] for b in json.loads(r.stdout)["ep"]["beats"]] == [b["say"] for b in d["beats"]]: out["voice"] = want["voice"]
     return out
 
 
@@ -43,7 +53,7 @@ def next_():
         r = run("gh", "api", f"repos/sharath11yr/gptk753c/actions/workflows/stm32.yml/runs?status={st}&per_page=20", "-q", '[.workflow_runs[]|select(.display_title|startswith("stm32 render"))]|length')
         if r.returncode == 0 and r.stdout.strip().isdigit() and int(r.stdout): render = True; print("an STM32 render is running, the lessons wait")
     lim = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=18)).strftime("%Y-%m-%dT%H:%M:%SZ"); fails = lambda t: sum(x["displayTitle"] == t and x["conclusion"] == "failure" and x["createdAt"] > lim for x in R)
-    todo = []
+    todo, have = [], stock()
     def want(stage, ep):
         t = f"{stage} {ep}"
         if fails(t) >= 2: print(f"::error::{t} failed twice, somebody has to look at it"); return False
@@ -53,12 +63,12 @@ def next_():
         ep = L["ep"]
         if not L.get("ready"): continue
         if voices >= 4 and render: break
-        k = released(ep)
+        k = released(ep, have)
         if k["voice"] != voicekey(ep):
             if voices < 4 and want("voice", ep): voices += 1
         elif k["video"] != videokey(ep) and not render: render = want("render", ep)
         if not render and shortkeys(ep) and k["video"] == videokey(ep):  # the Shorts of a lesson follow its video
-            done = {s["id"]: s["key"] for s in shortsdone(ep)}
+            done = {s["id"]: s["key"] for s in (shortsdone(ep) if "shorts.json" in have.get(f"shorts-{ep}", {}) else [])}
             if any(done.get(i) != q for i, q in shortkeys(ep).items()): render = want("shorts", ep)
     for stage, ep in todo:
         r = run("gh", "workflow", "run", *(("course_shorts.yml", "-f", f"ep={ep}") if stage == "shorts" else (WF, "-f", f"ep={ep}", "-f", f"stage={stage}"))); print(f"started {stage} {ep}" if r.returncode == 0 else f"could not start {stage} {ep}: {r.stderr}")
