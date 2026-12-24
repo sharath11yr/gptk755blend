@@ -1,0 +1,549 @@
+{
+ "id": "de52",
+ "title": "Boolean Functions and Truth Tables",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "wish": "A wish in normal words",
+  "lines": "Step 1: write all lines",
+  "fill": "Step 2: fill in the results",
+  "form": "Step 3: from the table to the formula",
+  "short": "Make it shorter",
+  "circ": "Step 4: from the formula to the circuit",
+  "three": "One function, three faces",
+  "back": "From the formula to the table, the fast way",
+  "many": "How many functions are there?",
+  "shell": "Real example 1: the table of the shell",
+  "lut": "Real example 2: the chip that can be any circuit",
+  "d1": "Common doubt: two different formulas, the same table?",
+  "d2": "Common doubt: must I write the lines in this order?",
+  "d3": "Common doubt: what if I have ten inputs?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "rulepic",
+   "acc": "dec",
+   "steps": [
+    "+0.0",
+    "0.1",
+    "0.2"
+   ],
+   "len": 150
+  },
+  "title": {
+   "type": "title",
+   "n": 52,
+   "text": "Boolean Functions and Truth Tables",
+   "size": 0.8
+  },
+  "wish": {
+   "type": "judges",
+   "acc": "bin",
+   "v0": "000",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "100"
+    },
+    {
+     "at": "0.2",
+     "v": "101"
+    },
+    {
+     "at": "0.3",
+     "v": "111"
+    }
+   ]
+  },
+  "lines": {
+   "type": "tabfill",
+   "acc": "oct",
+   "vars": "ABC",
+   "cs": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "cd": 6,
+   "x": -4.6,
+   "w": 1.3,
+   "ready": "0.4",
+   "lines": [
+    {
+     "at": "0.1",
+     "t": "C: changes every line",
+     "c": "dec",
+     "x": 4.6,
+     "y": 3.2,
+     "h": 0.5
+    },
+    {
+     "at": "0.2",
+     "t": "B: after 2 lines",
+     "c": "oct",
+     "x": 4.6,
+     "y": 2.0,
+     "h": 0.5
+    },
+    {
+     "at": "0.3",
+     "t": "A: after 4 lines",
+     "c": "bin",
+     "x": 4.6,
+     "y": 0.8,
+     "h": 0.5
+    }
+   ]
+  },
+  "fill": {
+   "type": "tabfill",
+   "acc": "dec",
+   "vars": "ABC",
+   "ys": "00010111",
+   "ya": "0.1",
+   "yd": 30,
+   "jud": true,
+   "lines": [
+    {
+     "at": "0.2",
+     "t": "at least two lamps?",
+     "c": "dec",
+     "x": 4.6,
+     "y": 3.0
+    }
+   ]
+  },
+  "form": {
+   "type": "tabfill",
+   "acc": "bin",
+   "vars": "ABC",
+   "ys": "00010111",
+   "mt": "0.1",
+   "x": -7.0,
+   "lines": [
+    {
+     "at": "0.3",
+     "t": "join them with OR",
+     "c": "dec",
+     "x": 5.0,
+     "y": 0.55,
+     "h": 0.5
+    }
+   ]
+  },
+  "short": {
+   "type": "boolcalc",
+   "acc": "bin",
+   "h": 0.7,
+   "eq": -7.0,
+   "y": 3.9,
+   "dy": 1.55,
+   "lx": 5.9,
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "Y = ~A · B · C + A · ~B · C + A · B · ~C + {A · B · C}"
+    },
+    {
+     "at": "0.1",
+     "e": "= (~A · B · C + <A · B · C>) + (A · ~B · C + <A · B · C>) + (A · B · ~C + <A · B · C>)",
+     "h": 0.5
+    },
+    {
+     "at": "0.2",
+     "e": "= {(~A + A)} · B · C + {(~B + B)} · A · C + {(~C + C)} · A · B",
+     "hat": "0.2"
+    },
+    {
+     "at": "0.3",
+     "e": "= <B · C> + <A · C> + <A · B>",
+     "c": "bin"
+    }
+   ]
+  },
+  "circ": {
+   "type": "netlab",
+   "acc": "oct",
+   "v0": "000",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.4,
+     "y": 3.4
+    },
+    {
+     "n": "B",
+     "x": -6.4,
+     "y": 1.4
+    },
+    {
+     "n": "C",
+     "x": -6.4,
+     "y": -0.6
+    }
+   ],
+   "gs": [
+    {
+     "n": "P",
+     "k": "and",
+     "x": -1.2,
+     "y": 3.2,
+     "s": 0.8,
+     "L": 0.3,
+     "in": [
+      [
+       "A",
+       -4.6
+      ],
+      [
+       "B",
+       -3.9
+      ]
+     ]
+    },
+    {
+     "n": "Q",
+     "k": "and",
+     "x": -1.2,
+     "y": 1.2,
+     "s": 0.8,
+     "L": 0.3,
+     "in": [
+      [
+       "A",
+       -4.6
+      ],
+      [
+       "C",
+       -3.2
+      ]
+     ]
+    },
+    {
+     "n": "R",
+     "k": "and",
+     "x": -1.2,
+     "y": -0.8,
+     "s": 0.8,
+     "L": 0.3,
+     "in": [
+      [
+       "B",
+       -3.9
+      ],
+      [
+       "C",
+       -3.2
+      ]
+     ]
+    },
+    {
+     "n": "Y",
+     "k": "or",
+     "x": 3.0,
+     "y": 1.2,
+     "s": 1.0,
+     "L": 0.4,
+     "c": "dec",
+     "in": [
+      [
+       "P",
+       1.1
+      ],
+      "Q",
+      [
+       "R",
+       1.1
+      ]
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "Y",
+     "n": "Y",
+     "x": 5.9,
+     "y": 1.2
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "100"
+    },
+    {
+     "at": "0.2",
+     "v": "101"
+    },
+    {
+     "at": "0.3",
+     "v": "011"
+    }
+   ]
+  },
+  "three": {
+   "type": "faces",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "back": {
+   "type": "tabfill",
+   "acc": "oct",
+   "vars": "ABC",
+   "ys": "01011101",
+   "grs": [
+    {
+     "at": "0.1",
+     "rows": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "c": "oct",
+     "t": "C is 1: four lines",
+     "e": "C"
+    },
+    {
+     "at": "0.2",
+     "rows": [
+      4,
+      5
+     ],
+     "c": "dec",
+     "t": "A is 1 and B is 0: two lines",
+     "e": "A · ~B"
+    },
+    {
+     "at": "0.3",
+     "rows": [
+      1,
+      3,
+      4,
+      5,
+      7
+     ],
+     "c": "bin",
+     "t": "all others are 0",
+     "e": "Y = A · ~B + C"
+    }
+   ]
+  },
+  "many": {
+   "type": "allfun",
+   "acc": "hex",
+   "steps": [
+    "+0.0",
+    "0.1",
+    "0.2"
+   ]
+  },
+  "shell": {
+   "type": "rulepic",
+   "acc": "dec",
+   "steps": [
+    "+0.0",
+    null,
+    null
+   ],
+   "len": 1,
+   "x": -4.0,
+   "w": 7.2,
+   "tabAt": "0.1"
+  },
+  "lut": {
+   "type": "lutchip",
+   "acc": "bin",
+   "tbs": [
+    {
+     "at": "+0.0",
+     "ys": "00000001",
+     "t": "AND gate"
+    },
+    {
+     "at": "0.1",
+     "ys": "00010111",
+     "t": "three judges"
+    },
+    {
+     "at": "0.2",
+     "ys": "01111000",
+     "t": "the sea shell"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "lawtest",
+   "vars": "AB",
+   "l": "A + ~A · B",
+   "r": "A + B",
+   "h": 0.85,
+   "xl": -0.8,
+   "xr": 3.9,
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "tabfill",
+   "vars": "AB",
+   "ys": "0110",
+   "cs": [
+    "+0.0",
+    "+0.0"
+   ],
+   "cd": 4,
+   "x": -2.6,
+   "w": 1.5,
+   "y": 3.0,
+   "ready": "0.1"
+  },
+  "d3": {
+   "acc": "red",
+   "type": "growtab",
+   "steps": [
+    "+0.0",
+    "0.1"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "4 inputs: how many lines?",
+     "bin"
+    ],
+    [
+     "Table of Y = A·B + NOT C",
+     "oct"
+    ],
+    [
+     "Which formula is this?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "fnq": true
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Look at this pattern. It grows line by line, and it never seems to repeat. |You can find almost the same pattern on a real sea shell, from the Indian Ocean. |And you can find it on the walls of a railway station in Cambridge, in England. And now the best part. All of this comes out of one small table, with only eight lines. After this lesson, you can read this table, and you can build a circuit from it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson fifty two. |Today you learn the most important skill of a digital engineer. Somebody tells you a wish, in normal words. And you turn it into a table, into a formula, and into a circuit.",
+   "cap": ""
+  },
+  {
+   "scene": "wish",
+   "say": "A talent show with three judges, A, B and C. Each one has a button. A singer goes to the next round, if at least two judges press. |Only A presses. That is not enough. |A and C press. Next round! |And all three? Of course, too. The result only depends on the three buttons. Same buttons, same result, always. Such a rule is called a Boolean function. Zeros and ones go in, and one zero or one comes out.",
+   "cap": "Same inputs, same result"
+  },
+  {
+   "scene": "lines",
+   "say": "First we write down everything that can happen. Three buttons, so two times two times two, eight lines. How do you make sure, that you forget none? |Start with the last letter. It changes in every line. Zero, one, zero, one. |The letter before it changes after two lines. Zero, zero, one, one. |And the first one after four lines. Look at the rows now. |They are simply the binary numbers from zero to seven. So you only have to count!",
+   "cap": "Count in binary: 0 to 7"
+  },
+  {
+   "scene": "fill",
+   "say": "Now we go from the top to the bottom, and in every line, we ask the same question. Are there at least two ones? |No. No. No. Here, B and C, yes! No. A and C, yes. A and B, yes. And all three, yes. |This is a truth table. It says everything about the function. There is no case left, that could surprise you.",
+   "cap": "One question for each line"
+  },
+  {
+   "scene": "form",
+   "say": "How do we get a formula? We only look at the lines with a one. |For each of these lines, we write one part. If the letter is one, write it like it is. If the letter is zero, write it with a bar. |So this line is A bar, B, C. It is on, only in this one line. |Then join all parts with a plus. Four lines with a one, so four parts. It works for every table in the world.",
+   "cap": "0: with bar. 1: without bar"
+  },
+  {
+   "scene": "short",
+   "say": "Four long parts. Can we make it shorter? You know the trick, that A plus A is A. |So you may write the last part three times, and give one copy to each of the others. |Now look for lucky pairs. A bar plus A is one. B bar plus B, one. C bar plus C, one. |What is left? B and C, or A and C, or A and B. Read it aloud. Two of the judges say yes! The formula says exactly what we wanted.",
+   "cap": "Use the same part three times"
+  },
+  {
+   "scene": "circ",
+   "say": "And now the circuit. Every dot is an AND gate, and the plus signs are one OR gate. |Let us test it. Only A. No AND gate is on, so the singer goes home. |A and C. The gate in the middle switches on, and Y is one. |B and C, the lower gate. A wish has become a machine, and it only needs four gates.",
+   "cap": "Dots: AND. Plus: OR"
+  },
+  {
+   "scene": "three",
+   "say": "So every function has three faces. |The formula is short, and good for calculating. |The truth table shows every case. |And the circuit is, what you can build. |You can walk from each one to each other one. If you can do this, no exam question about functions can surprise you. The way from the formula to the table is still missing. Let us do it.",
+   "cap": "Formula, table, circuit"
+  },
+  {
+   "scene": "back",
+   "say": "Take Y is A times B bar, plus C. Most students calculate every line, eight times. You can do it faster. Ask only, when is a part one? |The part C is one, when C is one. So mark all the lines with C. Four lines at once! |The part A times B bar is one, when A is one and B is zero. Two lines, and one of them we have already. |A plus means, one of them is enough. So all the marked lines get a one, the rest gets a zero. Finished, in ten seconds.",
+   "cap": "Mark the ones, part by part"
+  },
+  {
+   "scene": "many",
+   "say": "With two inputs, the table has four lines. In each line, you may write zero or one. How many different tables can there be? |Two times two times two times two. Sixteen, and not one more! |And you know them already. AND, OR, NAND, NOR, XOR and XNOR. In two lessons, we use this table again. With three inputs, there are two hundred fifty six functions, and with five inputs, more than four billion.",
+   "cap": "2 inputs: only 16 functions"
+  },
+  {
+   "scene": "shell",
+   "say": "Now you can read the table of the shell. Every small square looks up, at the three squares above it. Left, middle and right. These are three inputs! |Here are the eight lines. Is only one of the three squares on? Then it is on. If the middle and the right one are on, it is on, too. In all other lines, it stays off. |A mathematician tried out all two hundred fifty six tables, and this one has the number thirty. Until today, nobody has found a shortcut. If you want to know line one million, you must calculate all the lines before.",
+   "cap": "Rule 30: eight lines"
+  },
+  {
+   "scene": "lut",
+   "say": "There is a chip, that doesn't have fixed gates. Inside, there are thousands of small memories, and each one keeps a truth table. The inputs only choose the line. At the moment, it is an AND gate. |Write another table into the memory, and it is our three judges. |And now it draws the shell. Nobody had to touch the chip! It is called an FPGA. One of them flew to Mars. It helped the rover Perseverance to land, and after the landing, it got new tables, and now it helps the rover to drive.",
+   "cap": "New table = new circuit"
+  },
+  {
+   "scene": "d1",
+   "say": "Yes, that happens all the time! One function can have many formulas. |But look at the table. It is the same, line by line. |So the table is like a fingerprint. If two circuits have the same table, they do the same. Then you take the cheaper one.",
+   "cap": "The table is the fingerprint"
+  },
+  {
+   "scene": "d2",
+   "say": "The circuit doesn't care. But you should. If you count in binary, |you never forget a line, and you never write one twice. And your teacher finds everything at once. Soon you will need it even more, because then we call the lines by their numbers.",
+   "cap": "Count, and nothing is missing"
+  },
+  {
+   "scene": "d3",
+   "say": "Then it gets big. Every new input doubles the table. Two, four, eight, sixteen, and so on. |With ten inputs, you have one thousand twenty four lines. Nobody writes that by hand. That is why we need formulas, and that is why computers do this job in real life. In the exam, you will get two, three or four inputs.",
+   "cap": "One more input: double the lines"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. How many lines has a table with four inputs? |Number two. Write the table of A times B, plus C bar. Mark the ones, part by part! And |number three. Here is a table. Write one part for each one, and make it shorter. Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now you can turn every wish into a formula. But the formulas are often too long. Next time, we make them really short, step by step, with four big examples, just like in the exam. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: simplifying"
+  }
+ ],
+ "letterA": "gate"
+}
