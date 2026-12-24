@@ -167,10 +167,10 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 137. Cache Memory (written)
 138. Programmable Logic Devices (written)
 139. PLA (written)
-140. PAL
-141. FPGA
-142. Types of Integrated Circuits
-143. Logic Families: TTL, ECL, CMOS
+140. PAL (written)
+141. FPGA (written)
+142. Types of Integrated Circuits (written)
+143. Logic Families: TTL, ECL, CMOS (written)
 144. CPU Architecture
 
 ## HDL and digital communication

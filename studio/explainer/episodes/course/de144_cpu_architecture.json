@@ -1,0 +1,1168 @@
+{
+ "id": "de144",
+ "title": "CPU Architecture",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "parts": "Who works in there?",
+  "fetch": "Three steps: fetch, decode, execute",
+  "add": "Worked example 1: 32H + 48H, step by step",
+  "sto": "The result goes home",
+  "time": "Worked example 2: how long does that take?",
+  "flags": "Worked example 3: read the five flags",
+  "modes": "Where is the number? Addressing modes",
+  "ccode": "Real example 1: exactly here, in your C program",
+  "len": "How long is one command?",
+  "stack": "Worked example 4: (3 + 4) × (2 + 5) on a stack",
+  "org": "Worked example 5: the same task, three processors",
+  "pins": "The 40 legs, in six groups",
+  "now": "Real example 2: exactly here, from Mars to your phone",
+  "d1": "Common doubt: how does it know, what's a command and what's a number?",
+  "d2": "Common doubt: what does \"64-bit processor\" mean?",
+  "d3": "Common doubt: what does a processor do, when there's nothing to do?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "marsland",
+   "nm": "80C85",
+   "says": [
+    "the rover of 1997",
+    "the rover of 1997",
+    "100,000 commands / s"
+   ],
+   "steps": [
+    "+0.2",
+    "+0.2",
+    "0.1"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 144,
+   "text": "CPU Architecture",
+   "size": 1.2
+  },
+  "parts": {
+   "type": "cpu85",
+   "tape": [
+    [
+     "2000",
+     "3E"
+    ],
+    [
+     "2001",
+     "32"
+    ],
+    [
+     "2002",
+     "06"
+    ],
+    [
+     "2003",
+     "48"
+    ],
+    [
+     "2004",
+     "80"
+    ],
+    [
+     "2005",
+     "32"
+    ],
+    [
+     "2006",
+     "50"
+    ],
+    [
+     "2007",
+     "20"
+    ],
+    [
+     "2008",
+     "76"
+    ],
+    [
+     "2050",
+     "??"
+    ]
+   ],
+   "ini": {},
+   "steps": [
+    "0.3",
+    "0.3",
+    "0.4",
+    "0.4",
+    "0.1",
+    "0.1",
+    "0.1",
+    "0.2",
+    "0.2",
+    "0.1"
+   ]
+  },
+  "fetch": {
+   "type": "cpu85",
+   "tape": [
+    [
+     "2000",
+     "3E"
+    ],
+    [
+     "2001",
+     "32"
+    ],
+    [
+     "2002",
+     "06"
+    ],
+    [
+     "2003",
+     "48"
+    ],
+    [
+     "2004",
+     "80"
+    ],
+    [
+     "2005",
+     "32"
+    ],
+    [
+     "2006",
+     "50"
+    ],
+    [
+     "2007",
+     "20"
+    ],
+    [
+     "2008",
+     "76"
+    ],
+    [
+     "2050",
+     "??"
+    ]
+   ],
+   "ini": {
+    "PC": "2000"
+   },
+   "st": [
+    {
+     "at": "0.1",
+     "w": [
+      "adr"
+     ],
+     "m": 0,
+     "say": "fetch: address out"
+    },
+    {
+     "at": "0.2",
+     "w": [
+      "ir"
+     ],
+     "m": 0,
+     "v": {
+      "IR": "3E",
+      "PC": "2001"
+     },
+     "say": "fetch: command in"
+    },
+    {
+     "at": "0.3",
+     "w": [
+      "dec"
+     ],
+     "v": {},
+     "say": "decode"
+    },
+    {
+     "at": "0.4",
+     "w": [
+      "adr",
+      "a"
+     ],
+     "m": 1,
+     "v": {
+      "A": "32",
+      "PC": "2002"
+     },
+     "say": "execute"
+    }
+   ]
+  },
+  "add": {
+   "type": "cpu85",
+   "tape": [
+    [
+     "2000",
+     "3E"
+    ],
+    [
+     "2001",
+     "32"
+    ],
+    [
+     "2002",
+     "06"
+    ],
+    [
+     "2003",
+     "48"
+    ],
+    [
+     "2004",
+     "80"
+    ],
+    [
+     "2005",
+     "32"
+    ],
+    [
+     "2006",
+     "50"
+    ],
+    [
+     "2007",
+     "20"
+    ],
+    [
+     "2008",
+     "76"
+    ],
+    [
+     "2050",
+     "??"
+    ]
+   ],
+   "ini": {
+    "PC": "2002",
+    "A": "32"
+   },
+   "st": [
+    {
+     "at": "0.1",
+     "w": [
+      "adr",
+      "ir",
+      "dec"
+     ],
+     "m": 2,
+     "v": {
+      "IR": "06",
+      "PC": "2003"
+     },
+     "say": "06 = next number → B"
+    },
+    {
+     "at": "0.2",
+     "w": [
+      "adr",
+      "b"
+     ],
+     "m": 3,
+     "v": {
+      "B": "48",
+      "PC": "2004"
+     },
+     "say": "48 → B"
+    },
+    {
+     "at": "0.3",
+     "w": [
+      "adr",
+      "ir",
+      "dec"
+     ],
+     "m": 4,
+     "v": {
+      "IR": "80",
+      "PC": "2005"
+     },
+     "say": "80 = ADD B"
+    },
+    {
+     "at": "0.4",
+     "w": [
+      "bt"
+     ],
+     "v": {
+      "T": "48"
+     },
+     "say": "B → temp"
+    },
+    {
+     "at": "0.5",
+     "w": [
+      "alu",
+      "alu2",
+      "res",
+      "fl"
+     ],
+     "v": {
+      "A": "7A",
+      "F": "00000"
+     },
+     "say": "32H + 48H = 7AH"
+    }
+   ]
+  },
+  "sto": {
+   "type": "cpu85",
+   "tape": [
+    [
+     "2000",
+     "3E"
+    ],
+    [
+     "2001",
+     "32"
+    ],
+    [
+     "2002",
+     "06"
+    ],
+    [
+     "2003",
+     "48"
+    ],
+    [
+     "2004",
+     "80"
+    ],
+    [
+     "2005",
+     "32"
+    ],
+    [
+     "2006",
+     "50"
+    ],
+    [
+     "2007",
+     "20"
+    ],
+    [
+     "2008",
+     "76"
+    ],
+    [
+     "2050",
+     "??"
+    ]
+   ],
+   "ini": {
+    "PC": "2005",
+    "A": "7A",
+    "B": "48",
+    "F": "00000"
+   },
+   "st": [
+    {
+     "at": "0.1",
+     "w": [
+      "adr",
+      "ir",
+      "dec"
+     ],
+     "m": 5,
+     "v": {
+      "IR": "32",
+      "PC": "2006"
+     },
+     "say": "32 = store A"
+    },
+    {
+     "at": "0.2",
+     "w": [
+      "adr"
+     ],
+     "m": 6,
+     "v": {
+      "PC": "2007"
+     },
+     "say": "50 comes first"
+    },
+    {
+     "at": "0.3",
+     "w": [
+      "adr"
+     ],
+     "m": 7,
+     "v": {
+      "PC": "2008"
+     },
+     "say": "then 20 → address 2050"
+    },
+    {
+     "at": "0.4",
+     "w": [
+      "ad2",
+      "st"
+     ],
+     "m": 9,
+     "mv": "7A",
+     "v": {},
+     "say": "7A → cell 2050"
+    }
+   ]
+  },
+  "time": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "command",
+    "bytes",
+    "ticks",
+    "at 3 MHz"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    4.6,
+    2.2,
+    2.2,
+    3.4
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "MVI A, 32H",
+     "2",
+     "7",
+     "2.3 µs"
+    ],
+    [
+     "MVI B, 48H",
+     "2",
+     "7",
+     "2.3 µs"
+    ],
+    [
+     "ADD B",
+     "1",
+     "4",
+     "1.3 µs"
+    ],
+    [
+     "STA 2050H",
+     "3",
+     "13",
+     "4.3 µs"
+    ],
+    [
+     "HLT",
+     "1",
+     "5",
+     "1.7 µs"
+    ],
+    [
+     "together",
+     "9",
+     "36",
+     "12 µs"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ]
+  },
+  "flags": {
+   "type": "flagfive",
+   "st": [
+    {
+     "at": "+0.2",
+     "x": 155,
+     "y": 117
+    },
+    {
+     "at": "0.1",
+     "x": 128,
+     "y": 128
+    },
+    {
+     "at": "0.2",
+     "x": 90,
+     "y": 47
+    }
+   ]
+  },
+  "modes": {
+   "type": "admode",
+   "tape": [
+    [
+     "2050",
+     "7A"
+    ],
+    [
+     "2051",
+     "11"
+    ],
+    [
+     "2052",
+     "2C"
+    ],
+    [
+     "2053",
+     "05"
+    ]
+   ],
+   "vals": [
+    [
+     "B",
+     "48"
+    ],
+    [
+     "HL",
+     "2051"
+    ],
+    [
+     "X",
+     "2050"
+    ]
+   ],
+   "st": [
+    {
+     "at": "+0.0",
+     "cmd": "MVI A, 32",
+     "nm": "immediate",
+     "k": "imm"
+    },
+    {
+     "at": "0.1",
+     "cmd": "MOV A, B",
+     "nm": "register",
+     "k": "reg",
+     "r": "B"
+    },
+    {
+     "at": "0.2",
+     "cmd": "LDA 2050",
+     "nm": "direct",
+     "k": "dir",
+     "m": 0
+    },
+    {
+     "at": "0.3",
+     "cmd": "MOV A, M",
+     "nm": "indirect",
+     "k": "ind",
+     "r": "HL",
+     "m": 1
+    },
+    {
+     "at": "0.4",
+     "cmd": "A = [X + 2]",
+     "nm": "indexed",
+     "k": "idx",
+     "r": "X",
+     "m": 2
+    }
+   ]
+  },
+  "ccode": {
+   "type": "stab",
+   "acc": "bin",
+   "hd": [
+    "you write",
+    "the processor uses",
+    "mode"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    3.8,
+    6.2,
+    3.4
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "x = 5;",
+     "number in the command",
+     "immediate"
+    ],
+    [
+     "x = x + y;",
+     "both in registers",
+     "register"
+    ],
+    [
+     "led = 1;",
+     "fixed address of a leg",
+     "direct"
+    ],
+    [
+     "x = *p;",
+     "p holds the address",
+     "indirect"
+    ],
+    [
+     "x = a[i];",
+     "start of a, plus i",
+     "indexed"
+    ],
+    [
+     "while (…)",
+     "jump back 12 bytes",
+     "relative"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ]
+  },
+  "len": {
+   "type": "cmdlen",
+   "its": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "stack": {
+   "type": "stackbox",
+   "st": [
+    {
+     "at": "0.1",
+     "c": "3"
+    },
+    {
+     "at": "0.1",
+     "c": "4"
+    },
+    {
+     "at": "0.2",
+     "c": "+"
+    },
+    {
+     "at": "0.3",
+     "c": "2"
+    },
+    {
+     "at": "0.3",
+     "c": "5"
+    },
+    {
+     "at": "0.4",
+     "c": "+"
+    },
+    {
+     "at": "0.5",
+     "c": "×"
+    }
+   ]
+  },
+  "org": {
+   "type": "stab",
+   "acc": "hex",
+   "dy": 1.0,
+   "hd": [
+    "X = (A + B) × (C + D)",
+    "how",
+    "commands"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    4.6,
+    7.4,
+    2.4
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "stack",
+     "PUSH ×4, ADD ×2, MUL, POP",
+     "8"
+    ],
+    [
+     "one accumulator",
+     "LOAD, ADD, STORE, LOAD, ADD, MUL, STORE",
+     "7"
+    ],
+    [
+     "registers, 2 addresses",
+     "MOV, ADD, MOV, ADD, MUL, MOV",
+     "6"
+    ],
+    [
+     "registers, 3 addresses",
+     "ADD, ADD, MUL",
+     "3"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "pins": {
+   "type": "pin40",
+   "st": [
+    {
+     "at": "0.1"
+    },
+    {
+     "at": "0.2"
+    },
+    {
+     "at": "0.3"
+    },
+    {
+     "at": "0.4"
+    },
+    {
+     "at": "0.5"
+    },
+    {
+     "at": "0.6"
+    }
+   ]
+  },
+  "now": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "",
+    "8085",
+    "STM32F103",
+    "phone, one core"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    3.8,
+    2.8,
+    3.2,
+    3.8
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "bits",
+     "8",
+     "32",
+     "64"
+    ],
+    [
+     "registers",
+     "7",
+     "16",
+     "31"
+    ],
+    [
+     "ALUs",
+     "1",
+     "1",
+     "6 and more"
+    ],
+    [
+     "clock",
+     "3 MHz",
+     "72 MHz",
+     "3,500 MHz"
+    ],
+    [
+     "commands per second",
+     "0.5 million",
+     "70 million",
+     "10 billion +"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "d1": {
+   "acc": "dec",
+   "type": "cpu85",
+   "tape": [
+    [
+     "2000",
+     "3E"
+    ],
+    [
+     "2001",
+     "32"
+    ],
+    [
+     "2002",
+     "06"
+    ],
+    [
+     "2003",
+     "48"
+    ],
+    [
+     "2004",
+     "80"
+    ],
+    [
+     "2005",
+     "32"
+    ],
+    [
+     "2006",
+     "50"
+    ],
+    [
+     "2007",
+     "20"
+    ],
+    [
+     "2008",
+     "76"
+    ],
+    [
+     "2050",
+     "??"
+    ]
+   ],
+   "ini": {
+    "PC": "2001"
+   },
+   "st": [
+    {
+     "at": "0.1",
+     "w": [
+      "adr",
+      "a"
+     ],
+     "m": 1,
+     "v": {
+      "A": "32"
+     },
+     "say": "32 as a number"
+    },
+    {
+     "at": "0.2",
+     "w": [
+      "adr"
+     ],
+     "m": 5,
+     "v": {
+      "PC": "2005"
+     },
+     "say": "the same 32 …"
+    },
+    {
+     "at": "0.3",
+     "w": [
+      "ir",
+      "dec"
+     ],
+     "m": 5,
+     "v": {
+      "IR": "32"
+     },
+     "say": "… as a command: store!"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "address bits",
+    "houses",
+    "enough for"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    3.2,
+    6.0,
+    5.0
+   ],
+   "ink": 0,
+   "body": [
+    [
+     "16 (8085)",
+     "65,536 = 64 KB",
+     "a small program"
+    ],
+    [
+     "32",
+     "4,294,967,296 = 4 GB",
+     "an old PC"
+    ],
+    [
+     "64",
+     "4 GB × 4 billion",
+     "more than we can build"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "cpu85",
+   "tape": [
+    [
+     "2000",
+     "3E"
+    ],
+    [
+     "2001",
+     "32"
+    ],
+    [
+     "2002",
+     "06"
+    ],
+    [
+     "2003",
+     "48"
+    ],
+    [
+     "2004",
+     "80"
+    ],
+    [
+     "2005",
+     "32"
+    ],
+    [
+     "2006",
+     "50"
+    ],
+    [
+     "2007",
+     "20"
+    ],
+    [
+     "2008",
+     "76"
+    ],
+    [
+     "2050",
+     "??"
+    ]
+   ],
+   "ini": {
+    "PC": "2008",
+    "A": "7A",
+    "B": "48"
+   },
+   "st": [
+    {
+     "at": "0.1",
+     "w": [
+      "adr",
+      "ir",
+      "dec"
+     ],
+     "m": 8,
+     "v": {
+      "IR": "76",
+      "PC": "2009"
+     },
+     "say": "76 = HLT: sleep"
+    },
+    {
+     "at": "0.2",
+     "w": [
+      "adr"
+     ],
+     "v": {
+      "PC": "2009"
+     },
+     "say": "without HLT: it just goes on!"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "oct",
+   "cards": [
+    [
+     "F0H + 20H: flags?",
+     "oct"
+    ],
+    [
+     "MOV A, M: which mode?",
+     "dec"
+    ],
+    [
+     "25 ticks at 5 MHz?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "A",
+    "b": "B",
+    "S": "A",
+    "C": "CY",
+    "t": "ALU"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "parts",
+  "time",
+  "ccode",
+  "len",
+  "stack",
+  "org",
+  "pins",
+  "now",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Nineteen ninety seven. A small rover, not bigger than a microwave oven, rolls over Mars. It finds its way around stones, takes pictures, and talks to Earth. |And its brain? No supercomputer! It's the eighty eighty five. The same processor, that you learn in college, and that many students call old and boring. How can such a simple chip do that? Because every processor, from this one up to your phone, does the same three steps again and again. Today, you'll watch every single one.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and forty four, |the architecture of a C P U. Everything you've built in this course comes together here: registers, counters, decoders, adders, memory.",
+   "cap": ""
+  },
+  {
+   "scene": "parts",
+   "say": "On the right, there's the memory, with a program in it. On the left, the processor. Who works there? |First, the calculator: the A L U. In front of it two places for numbers: A, the accumulator, and a temporary register. And five flags, small notes about the result. |Then some registers, like B and C. That's the small table beside the calculator: tiny, but very quick. |Then two pointers. P C, the program counter, shows to the next command. S P, the stack pointer, shows to a pile of notes in the memory. |And the boss: the instruction register holds the command, and the control unit reads it, and pulls all the switches.",
+   "cap": "ALU, registers, pointers, control"
+  },
+  {
+   "scene": "fetch",
+   "say": "Let's run our program, very slowly. The program counter stands at two thousand. |Step one, fetch. The counter puts its number onto the address lines, and the memory opens this cell. |The content, three E, travels into the instruction register. And the counter already moves on by one. |Step two, decode. The control unit looks: three E means: take the next number, and put it into A. |Step three, execute. The next address goes out, and thirty two comes into A. Finished! Fetch, decode, execute. Your phone does nothing else, only some billion times in a second.",
+   "cap": "Fetch → decode → execute → again"
+  },
+  {
+   "scene": "add",
+   "say": "Now the second command. |Fetch: zero six comes in. Decode: that means, the next number goes into B. |Execute: forty eight lands in B. |The third command: eighty. For the control unit, that's: add B. |So B is copied into the temporary register, because the A L U needs both numbers at the same time. |And now everything together: A from the left, the copy from the right, the adder works, and the result, seven A, goes back into A. The old thirty two is gone! And at the same moment, the flags are set. Did you notice? The adder is the one from lesson seventy three. The registers are D flip-flops. There's no magic in it anywhere.",
+   "cap": "A + B → A"
+  },
+  {
+   "scene": "sto",
+   "say": "The number is only in A, and there it'll soon be overwritten. So we store it. |The command thirty two means: store A in the memory. But where? |The address follows in two pieces. First the lower one, fifty. |Then the upper one, twenty. So the address is two thousand and fifty, and not fifty twenty! This order, the small end first, is called little endian, and even your laptop does it like this. |Now this address goes out, and A travels into the cell. Done. The last command, seventy six, means: halt. Five commands, nine bytes, and one small addition.",
+   "cap": "Low byte first: little endian"
+  },
+  {
+   "scene": "time",
+   "say": "How long does it take? Every command needs a fixed number of ticks. You find it in the data sheet. |The first one: four ticks to fetch and decode, and three to read the number. Seven. |The second one, the same. |The addition: only four! It has everything it needs inside. |Store needs thirteen, because it goes to the memory four times. |And halt: five. |Thirty six ticks. With three megahertz, one tick is a third of a microsecond. So twelve microseconds. On Mars with two megahertz: eighteen. Remember the rule: number of ticks, divided by the clock.",
+   "cap": "Time = ticks ÷ clock"
+  },
+  {
+   "scene": "flags",
+   "say": "Every exam asks for the flags. So let's take three examples. Nine B plus seventy five. The result doesn't fit into eight bits, so carry is one. From bit three to bit four, there was a carry as well: A C is one. Bit seven is zero, so no sign. The result has only a single one, that's odd, so parity is zero. |Eighty plus eighty: everything is zero! So the zero flag is one, and carry is one. Zero ones is an even number, so parity is one. |Five A plus two F: eighty nine. Bit seven is one, so the sign flag is one. Three ones: parity zero. No carry. And what are they good for? The next command can ask: was it zero? Then jump! Without flags, there's no if, and no loop.",
+   "cap": "S, Z, AC, P, CY: notes about the result"
+  },
+  {
+   "scene": "modes",
+   "say": "A command can say in different ways, where its number is. These are the addressing modes. Immediate: the number stands directly in the command. Like money in your hand. |Register: the number is in a register. In your pocket. |Direct: the command tells the address, two thousand and fifty. The number lies in this drawer. |Indirect: the command says, look into H L, there you find the address. A note, on which the number of the drawer is written. Two thousand and fifty one, so eleven. |Indexed: start at X, and go two further. Two thousand and fifty two, so two C. The eighty eighty five doesn't have the last one, but your phone uses it all the time. And relative means: count from the place, where the program is now. Jumps use that.",
+   "cap": "In the hand, in the pocket, in a drawer …"
+  },
+  {
+   "scene": "ccode",
+   "say": "Do you think, you'll never need that? You use all of them in every C program! |X is five: immediate. |X plus Y: both sit in registers. |You switch on a lamp: a fixed address of a leg. Direct. |Star P, the pointer that everybody is afraid of: it's only the indirect mode. P holds the address, that's all. |A of I: start of the list, plus I. Indexed. |And a loop is a jump some bytes back. Relative. So next time, when a pointer confuses you, think of the note with the number of the drawer.",
+   "cap": "A pointer = indirect addressing"
+  },
+  {
+   "scene": "len",
+   "say": "Commands aren't equally long in all processors. There are three styles. |Variable: short commands for often used things, long ones for special things. Your laptop does it like this: from one byte up to fifteen. It saves memory, but the decoder first has to find out, where the next command begins. |Fixed: every command has four bytes. That's very easy to decode, but it wastes some memory. |Hybrid: only two sizes. The S T M thirty two does this. Two bytes for the usual ones, four for the bigger ones. Good memory, and still easy. In interviews, they call the first style CISC, and the second one RISC.",
+   "cap": "Variable, fixed, hybrid"
+  },
+  {
+   "scene": "stack",
+   "say": "There are even processors without registers! They only have a pile of numbers, a stack. Everything happens at the top. Let's calculate three plus four, times two plus five. |Push three, push four. |Add takes the two upper ones, and puts seven back. |Push two, push five. |Add: seven again. |Multiply: seven times seven. Forty nine, and nothing else is left on the pile. Look, no command needs an address, except push. That's why they're very short. The Java machine in your old phone works like this, and a famous brand of pocket calculators, too.",
+   "cap": "Zero addresses: work at the top"
+  },
+  {
+   "scene": "org",
+   "say": "GATE likes this question: how many commands does the same formula need? |The stack: four times push, two additions, one multiplication, and pop. Eight. |One accumulator, like in the eighty eighty five: load A, add B, store it for a moment, load C, add D, multiply, store. Seven. |Many registers, and two addresses in each command: six. |Three addresses in each command: only three! But these commands are long, because they carry three addresses. So nothing is for free: few long commands, or many short ones.",
+   "cap": "Fewer commands = longer commands"
+  },
+  {
+   "scene": "pins",
+   "say": "Nobody learns forty legs by heart. Learn six groups! |Eight legs for the upper half of the address. |Eight legs, that do two jobs: first the lower half of the address, then the data. That saves eight legs. |The control signals: read, write, and A L E, which says: now it's an address, keep it! You met that latch in lesson ninety eight. |Power, ground, and the clock. |Calls from outside: interrupts and reset. Somebody knocks at the door. |And two legs for serial data. Address, data, control, power, calls, serial: every processor in the world has these six groups.",
+   "cap": "Learn 6 groups, not 40 legs"
+  },
+  {
+   "scene": "now",
+   "say": "Is the old one really so different? Put it beside two others. |The bits: eight, thirty two, sixty four. So wider roads. |The registers: more space on the table. |The A L U: one, one, and in the phone six or more, side by side. |The clock: more than a thousand times quicker. |And so the commands per second: half a million, seventy million, more than ten billion. But the parts have the same names: program counter, registers, A L U, flags, control unit. If you've understood the small one, you can read the block diagram of every big one.",
+   "cap": "Same parts, only wider and more"
+  },
+  {
+   "scene": "d1",
+   "say": "It doesn't know! Look at our program: there's a thirty two in it twice. |Here, it comes directly after three E. So it's taken as a number, and goes into A. |And here's the same thirty two. |But this time, the processor is just waiting for a command. So it goes into the instruction register, and means: store. Only the order decides. If the program counter jumps to a wrong place, it reads your numbers as commands, and does crazy things. That's a crash! And hackers try to do exactly that on purpose.",
+   "cap": "The same byte, only the moment is different"
+  },
+  {
+   "scene": "d2",
+   "say": "It says, how wide its registers are, so how big a number it can handle in one step. And also, how many houses it can give an address to. |The eighty eighty five calculates with eight bits, but it has sixteen address lines. So sixty four kilobytes. |With thirty two bits: four gigabytes. That's why old computers couldn't use more memory, no matter how much you bought. |Sixty four bits: four billion times more. Nobody can build that much. In reality, the chips use about forty eight of them. That's still two hundred and fifty six terabytes.",
+   "cap": "Wider registers, more addresses"
+  },
+  {
+   "scene": "d3",
+   "say": "A processor can't sit still by itself. After every command, it takes the next one, for ever. |That's why our program ends with halt. Now it sleeps, until somebody knocks: an interrupt, for example from a button. |If you forget the halt, it simply goes on, and reads the garbage behind your program as commands. In your phone, it's the same: if you don't touch it, the system executes a sleep command, some hundred times in a second. That's why the battery survives the night. Doing nothing is a command, too!",
+   "cap": "Sleep is a command, too"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. F zero plus twenty, hexadecimal. What's the result, and what are the five flags? |Number two. Move A, M: which addressing mode is that, and where does the address come from? |Number three. A small program needs twenty five ticks. The clock has five megahertz. How long does it take? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Fetch, decode, execute: that's all a processor can do, and with it, it drives over Mars. You could draw it now, block by block. But nobody draws a processor with billions of transistors by hand. They write it, like a text! One line for an adder, ten lines for a counter. In the next lesson, you'll learn the language of the chips. This is Get Your Roots. See you there.",
+   "cap": "Next: hardware description language"
+  }
+ ]
+}

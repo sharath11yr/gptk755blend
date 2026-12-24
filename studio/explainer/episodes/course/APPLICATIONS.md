@@ -147,6 +147,10 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 137 Cache Memory | two loops with swapped letters, measured: 0.1 against 1.4 seconds (hook, solved), books on a desk, processor with a second floor of 64 MB on top (2022), small cache in front of the flash of an STM32F407 |
 | 138 Programmable Logic Devices | board with 24 chips and one wrong gate becomes one chip (hook), small CPLD that switches on a server in the right order, one line of Verilog as crosses, keyboard with unused keys, security bit |
 | 139 PLA | home computer of 1982 with a black screen (hook), the policeman of addresses in it (RAM, BASIC, picture, start address 0xFFFC), 130 rows that translate commands inside its processor |
+| 140 PAL | first Macintosh of 1984 with six PALs instead of many small chips (hook, example: rhythm, picture, who may talk), address decoder of a self-built computer, weekend project with a chip for 2 dollars |
+| 141 FPGA | Mars rover whose landing chip became a driving chip (hook), one chip that becomes three old game machines, the chip behind the converter in the oscilloscope of the lab, small one in a phone of 2016 |
+| 142 Types of ICs | engineer without holidays makes one of the first chips in 1958 (hook), black drop on the board of a calculator, all chips on the board of a phone, dust on the wafer and chiplets, what 3 nm means |
+| 143 Logic families | strip of lights that goes crazy on a 3.3 V board and the translator 74HCT (hook, example), current that changes the side in the TV cable (idea of ECL), phone made of TTL needs a power station, FT pins of an STM32 |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
