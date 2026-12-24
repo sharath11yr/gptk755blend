@@ -76,6 +76,8 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 66 Quine-McCluskey | typewriter without a question mark (hook), fewest radio towers for six villages, method for people of Charles Ragin (school projects) |
 | 67 Variable Entrant Map | football on Saturday depends on the rain (hook), fan of a laptop, electric car with solar panels and cheap power |
 | 68 Combinational Circuit | bicycle lock and phone PIN (hook), voter for three computers in the Saturn V, fairground organ with a hole card, who remembers: mirror, photo, doorbell, step counter |
+| 69 Half Adder | Model K of George Stibitz on a kitchen table 1937 (hook), living cells that add (Zurich 2012), one more like with a row of half adders |
+| 70 Full Adder | computer out of blocks inside of a block game (hook), iris recognition counts different bits (2,048), three rows become two in chips for artificial intelligence |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
