@@ -1,0 +1,926 @@
+{
+ "id": "de131",
+ "title": "Sequential Binary Multiplier",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "paper": "Remember: how you do it on paper",
+  "idea": "Three ideas for the machine",
+  "regs": "The third idea: two numbers in one register",
+  "ex1": "Worked example 1: 11 × 13",
+  "chart": "The plan as an ASM chart",
+  "boss": "Workers and a boss",
+  "ex2": "Worked example 2: 15 × 15, the biggest one",
+  "ex3": "Worked example 3: 23 × 19, as in the exam",
+  "time": "How many clicks?",
+  "m0": "Real example 1: exactly here, when a company orders a processor",
+  "thief": "Real example 2: a thief who counts the clicks",
+  "ex4": "Worked example 4: how often does it add?",
+  "d1": "Common doubt: why always shift, even when the bit is 0?",
+  "d2": "Common doubt: what happens without the flip-flop C?",
+  "d3": "Common doubt: and negative numbers, like −3 × 5?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "mulrace",
+   "mx": 133,
+   "v0": 0.75,
+   "its": [
+    {
+     "at": "0.1",
+     "nm": "8086, chip of 1978",
+     "n": 133,
+     "c": "red"
+    },
+    {
+     "at": "0.2",
+     "nm": "chip of today",
+     "n": 1,
+     "c": "bin"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 131,
+   "text": "Sequential Binary Multiplier",
+   "size": 0.85
+  },
+  "paper": {
+   "type": "mult",
+   "acc": "oct",
+   "a": "1011",
+   "b": "1101",
+   "show": "0.1",
+   "steps": [
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ],
+   "add": "0.6",
+   "check": "0.7"
+  },
+  "idea": {
+   "type": "relshift",
+   "acc": "dec",
+   "steps": [
+    "0.2",
+    "0.3"
+   ],
+   "rows": [
+    {
+     "at": "+0.3",
+     "t": "1. add every row at once",
+     "x": 0,
+     "y": -0.3,
+     "h": 0.46,
+     "c": "oct"
+    },
+    {
+     "at": "0.1",
+     "t": "2. move the sum, not B",
+     "x": 0,
+     "y": -1.0,
+     "h": 0.46,
+     "c": "bin"
+    }
+   ]
+  },
+  "regs": {
+   "type": "shiftmul",
+   "acc": "bin",
+   "B": 11,
+   "Q0": 13,
+   "dc": 1,
+   "clk": 0,
+   "st": [
+    {
+     "at": "0.3",
+     "op": "add"
+    },
+    {
+     "at": "0.4",
+     "op": "shift"
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "A: the sum, starts with 0",
+     "x": -3.0,
+     "y": -0.7,
+     "h": 0.44,
+     "c": "bin",
+     "till": "0.3"
+    },
+    {
+     "at": "0.2",
+     "t": "Q: the 13",
+     "x": 3.4,
+     "y": -0.7,
+     "h": 0.44,
+     "c": "dec",
+     "till": "0.3"
+    }
+   ]
+  },
+  "ex1": {
+   "type": "shiftmul",
+   "acc": "dec",
+   "B": 11,
+   "Q0": 13,
+   "dc": 1,
+   "st": [
+    {
+     "at": "0.1",
+     "op": "add"
+    },
+    {
+     "at": "0.2",
+     "op": "shift"
+    },
+    {
+     "at": "0.3",
+     "op": "skip"
+    },
+    {
+     "at": "0.4",
+     "op": "shift"
+    },
+    {
+     "at": "0.5",
+     "op": "add"
+    },
+    {
+     "at": "0.6",
+     "op": "shift"
+    },
+    {
+     "at": "0.7",
+     "op": "add"
+    },
+    {
+     "at": "0.8",
+     "op": "shift"
+    }
+   ],
+   "fin": "0.9"
+  },
+  "chart": {
+   "type": "asmchart",
+   "acc": "hex",
+   "nodes": [
+    {
+     "id": "i",
+     "k": "state",
+     "x": -5.0,
+     "y": 4.0,
+     "txt": [
+      "IDLE"
+     ]
+    },
+    {
+     "id": "s",
+     "k": "ask",
+     "x": -5.0,
+     "y": 2.7,
+     "txt": [
+      "start?"
+     ],
+     "h": 1.15
+    },
+    {
+     "id": "l",
+     "k": "oval",
+     "x": -5.0,
+     "y": 1.2,
+     "txt": [
+      "A, C = 0, P = 4"
+     ],
+     "w": 3.4
+    },
+    {
+     "id": "a",
+     "k": "state",
+     "x": 0.3,
+     "y": 3.8,
+     "txt": [
+      "ADD",
+      "P − 1"
+     ],
+     "w": 2.6
+    },
+    {
+     "id": "q",
+     "k": "ask",
+     "x": 0.3,
+     "y": 2.2,
+     "txt": [
+      "Q0 = 1?"
+     ],
+     "h": 1.15
+    },
+    {
+     "id": "b",
+     "k": "oval",
+     "x": 0.3,
+     "y": 0.7,
+     "txt": [
+      "A + B"
+     ]
+    },
+    {
+     "id": "h",
+     "k": "state",
+     "x": 5.2,
+     "y": 3.8,
+     "txt": [
+      "SHIFT",
+      "C A Q →"
+     ],
+     "w": 2.6
+    },
+    {
+     "id": "p",
+     "k": "ask",
+     "x": 5.2,
+     "y": 2.2,
+     "txt": [
+      "P = 0?"
+     ],
+     "h": 1.15
+    }
+   ],
+   "links": [
+    {
+     "a": "i",
+     "b": "s"
+    },
+    {
+     "a": "s",
+     "b": "i",
+     "fa": "l",
+     "fb": "l",
+     "vx": -7.1,
+     "lab": "no"
+    },
+    {
+     "a": "s",
+     "b": "l",
+     "lab": "yes"
+    },
+    {
+     "a": "l",
+     "b": "a",
+     "fa": "r",
+     "fb": "l",
+     "vx": -2.3
+    },
+    {
+     "a": "a",
+     "b": "q"
+    },
+    {
+     "a": "q",
+     "b": "b",
+     "lab": "yes"
+    },
+    {
+     "a": "q",
+     "b": "h",
+     "fa": "r",
+     "fb": "l",
+     "vx": 2.9,
+     "lab": "no"
+    },
+    {
+     "a": "b",
+     "b": "h",
+     "fa": "r",
+     "fb": "l",
+     "vx": 2.9
+    },
+    {
+     "a": "p",
+     "b": "a",
+     "via": [
+      [
+       5.2,
+       -0.3
+      ],
+      [
+       -2.3,
+       -0.3
+      ],
+      [
+       -2.3,
+       3.8
+      ]
+     ],
+     "fb": "l",
+     "lab": "no"
+    },
+    {
+     "a": "h",
+     "b": "p"
+    },
+    {
+     "a": "p",
+     "b": "i",
+     "fa": "r",
+     "via": [
+      [
+       7.3,
+       2.2
+      ],
+      [
+       7.3,
+       4.75
+      ],
+      [
+       -5.0,
+       4.75
+      ]
+     ],
+     "lab": "yes"
+    }
+   ],
+   "sx": 0.3,
+   "sy": -1.1,
+   "walk": [
+    {
+     "at": "0.1",
+     "n": "i s l",
+     "lab": "load"
+    },
+    {
+     "at": "0.2",
+     "n": "a q b",
+     "lab": "the last bit is 1"
+    },
+    {
+     "at": "0.3",
+     "n": "h p",
+     "lab": "shift, 3 rounds left"
+    },
+    {
+     "at": "0.4",
+     "n": "a q",
+     "lab": "the last bit is 0"
+    },
+    {
+     "at": "0.5",
+     "n": "h p",
+     "lab": "P = 0: finished"
+    }
+   ]
+  },
+  "boss": {
+   "type": "datapath",
+   "acc": "oct",
+   "boss": "0.1",
+   "st": [
+    {
+     "at": "0.2",
+     "op": "load"
+    },
+    {
+     "at": "0.3",
+     "op": "add"
+    },
+    {
+     "at": "0.4",
+     "op": "shift"
+    },
+    {
+     "at": "0.5",
+     "op": "stop"
+    }
+   ]
+  },
+  "ex2": {
+   "type": "shiftmul",
+   "acc": "red",
+   "B": 15,
+   "Q0": 15,
+   "dc": 1,
+   "st": [
+    {
+     "at": "0.1",
+     "op": "both"
+    },
+    {
+     "at": "0.2",
+     "op": "both"
+    },
+    {
+     "at": "0.3",
+     "op": "both"
+    },
+    {
+     "at": "0.4",
+     "op": "both"
+    }
+   ],
+   "fin": "0.5"
+  },
+  "ex3": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "round",
+    "last bit",
+    "C A after adding",
+    "A Q after the shift"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "hex",
+    "bin"
+   ],
+   "ws": [
+    1.8,
+    1.8,
+    4.2,
+    4.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "start",
+     "",
+     "",
+     "00000 10011"
+    ],
+    [
+     "1",
+     "1",
+     "0 10111",
+     "01011 11001"
+    ],
+    [
+     "2",
+     "1",
+     "1 00010",
+     "10001 01100"
+    ],
+    [
+     "3",
+     "0",
+     "0 10001",
+     "01000 10110"
+    ],
+    [
+     "4",
+     "0",
+     "0 01000",
+     "00100 01011"
+    ],
+    [
+     "5",
+     "1",
+     "0 11011",
+     "01101 10101"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ]
+  },
+  "time": {
+   "type": "stab",
+   "acc": "oct",
+   "dy": 1.0,
+   "hd": [
+    "bits",
+    "add, then shift",
+    "both in one click",
+    "array of adders"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "bin",
+    "red"
+   ],
+   "ws": [
+    1.8,
+    3.8,
+    4.0,
+    3.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "4",
+     "8 clicks",
+     "4 clicks",
+     "1 click, 3 adders"
+    ],
+    [
+     "8",
+     "16 clicks",
+     "8 clicks",
+     "1 click, 7 adders"
+    ],
+    [
+     "16",
+     "32 clicks",
+     "16 clicks",
+     "1 click, 15 adders"
+    ],
+    [
+     "32",
+     "64 clicks",
+     "32 clicks",
+     "1 click, 31 adders"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "m0": {
+   "type": "mulrace",
+   "mx": 32,
+   "v0": 0.3,
+   "dy": 2.1,
+   "Y": 3.4,
+   "its": [
+    {
+     "at": "0.1",
+     "nm": "Cortex-M0, fast: big",
+     "n": 1,
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "nm": "Cortex-M0, small: 32 rounds",
+     "n": 32,
+     "c": "dec"
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.3",
+     "t": "same command: MULS",
+     "x": 0,
+     "y": -0.7,
+     "h": 0.52,
+     "c": "white"
+    }
+   ]
+  },
+  "thief": {
+   "type": "powertrace",
+   "acc": "red",
+   "pat": "10110010",
+   "go": "0.1",
+   "show": "0.2",
+   "extra": "0.3"
+  },
+  "ex4": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.0,
+   "hd": [
+    "B × Q",
+    "Q",
+    "adds",
+    "A Q at the end"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    2.8,
+    2.6,
+    2.0,
+    5.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "11 × 13",
+     "1101",
+     "3",
+     "1000 1111 = 143"
+    ],
+    [
+     "9 × 6",
+     "0110",
+     "2",
+     "0011 0110 = 54"
+    ],
+    [
+     "6 × 9",
+     "1001",
+     "2",
+     "0011 0110 = 54"
+    ],
+    [
+     "7 × 8",
+     "1000",
+     "1",
+     "0011 1000 = 56"
+    ],
+    [
+     "12 × 0",
+     "0000",
+     "0",
+     "0000 0000 = 0"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "d1": {
+   "acc": "oct",
+   "type": "shiftmul",
+   "B": 9,
+   "Q0": 6,
+   "dc": 1,
+   "st": [
+    {
+     "at": "0.1",
+     "op": "move"
+    },
+    {
+     "at": "0.2",
+     "op": "both"
+    },
+    {
+     "at": "0.3",
+     "op": "both"
+    },
+    {
+     "at": "0.4",
+     "op": "move"
+    }
+   ],
+   "fin": "0.5"
+  },
+  "d2": {
+   "acc": "red",
+   "type": "stab",
+   "dy": 1.05,
+   "hd": [
+    "7 + 15 = 22",
+    "C A",
+    "after the shift"
+   ],
+   "cds": [
+    "white",
+    "hex",
+    "bin"
+   ],
+   "ws": [
+    4.0,
+    3.6,
+    4.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "with C",
+     "1 0110",
+     "1011 = 11 ✓"
+    ],
+    [
+     "without C",
+     "? 0110",
+     "0011 = 3 ✗"
+    ],
+    [
+     "15 × 15 at the end",
+     "",
+     "225, or 1"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "",
+    "sign bits",
+    "XOR",
+    "answer"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "hex",
+    "bin"
+   ],
+   "ws": [
+    3.4,
+    3.2,
+    2.6,
+    3.4
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "3 × 5",
+     "0, 0",
+     "0",
+     "+15"
+    ],
+    [
+     "−3 × 5",
+     "1, 0",
+     "1",
+     "−15"
+    ],
+    [
+     "3 × −5",
+     "0, 1",
+     "1",
+     "−15"
+    ],
+    [
+     "−3 × −5",
+     "1, 1",
+     "0",
+     "+15"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "10 × 11, as a table",
+     "oct"
+    ],
+    [
+     "8 bits: clicks?",
+     "dec"
+    ],
+    [
+     "14 × 5 or 5 × 14?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "B",
+    "b": "Q",
+    "S": "AQ",
+    "C": "",
+    "t": "×"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "ex3",
+  "time",
+  "ex4",
+  "paper",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "One single multiplication. Two numbers with sixteen bits. The famous Intel chip from nineteen seventy eight starts, |and it needs up to one hundred and thirty three ticks of its clock. Because inside, it did it step by step, like you on paper. |A chip of today? One tick. Done. But here's the surprise: even today, you can still buy modern processors, that multiply slowly, step by step. And there's a very good reason.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and thirty one, |the sequential binary multiplier. Today, registers, counter, adder and chart work together, for the first time.",
+   "cap": ""
+  },
+  {
+   "scene": "paper",
+   "say": "Eleven times thirteen. You know it from lesson fourteen. |Look at the lower number, from the right. |A one: copy the upper number. |A zero: an empty row. |A one: copy, two steps to the left. |Again a one: copy, three steps. |Now add all four rows, |and you get one hundred and forty three. So we need copies, steps, and additions. But a machine doesn't want to write four rows, and add them all at the end.",
+   "cap": "Copy, step, add"
+  },
+  {
+   "scene": "idea",
+   "say": "Idea number one: add every row at once, when it comes. Then you only need one sum, and only one adder. |Idea number two: who moves? On paper, the upper number goes to the left. |One step, |and one more. But you can also let it stand still, and move the sum to the right. It's like in a train: do we move, or does the station move? It looks the same. And so the adder always stands in the same place!",
+   "cap": "One adder, always at the same place"
+  },
+  {
+   "scene": "regs",
+   "say": "Here are the registers. On top B, our eleven. |Below A, the sum. It begins with zero. In front of it one flip-flop C, for the carry. |And next to it, Q, our thirteen. And now watch the last bit of Q. |It's a one, so add B to the sum. |And then, everything moves one step to the right. The bit that we've used falls out. We don't need it any more. And in the free place, a finished bit of the answer moves in! That's idea number three. Like in a hotel: one guest leaves, and the next one gets the room.",
+   "cap": "A used bit goes, a finished bit comes"
+  },
+  {
+   "scene": "ex1",
+   "say": "Now the whole way, click by click. |The last bit is one: add. Zero plus eleven is eleven. |Shift. |The last bit is zero: add nothing. |But shift, always! |The last bit is one: two plus eleven is thirteen. |Shift. |Again a one: six plus eleven is seventeen. That's too big for four bits, so the carry goes into C. |And with the shift, it comes back into the sum. Nothing is lost. |Four rounds, eight clicks. Now read A and Q together: one hundred and forty three. Correct!",
+   "cap": "Look at the last bit, add or not, shift"
+  },
+  {
+   "scene": "chart",
+   "say": "The plan of this machine is a chart with only three rectangles. |Idle: wait for the start. Then clear A and C, and set the counter P to four, because we have four bits. |Add: count P down. Is the last bit of Q a one? Then A gets A plus B. |Shift: everything one step to the right. Is P zero? No, then once more. |If the last bit is zero, we simply go past the oval. |And when P is zero, back to idle. The answer is ready. Why do we count in the first block, and ask in the second? You know it from lesson one hundred and twenty nine: a question always sees the old value.",
+   "cap": "3 rectangles, any size of number"
+  },
+  {
+   "scene": "boss",
+   "say": "Now the real circuit. On the left are the workers: three registers, one adder, one counter. They can add, shift and count, but they don't know when. This part is called the data path. |On the right is the boss: the control, a small state machine with three states. He can't calculate at all! |He sends orders: clear. |Then he looks at only one bit, Q zero, and says: add! |Then: shift! And the counter tells him, if it's over. |P is zero: stop. Every processor in the world is built like this. Workers on one side, a boss on the other, and only a few wires between them.",
+   "cap": "Data path = workers, control = boss"
+  },
+  {
+   "scene": "ex2",
+   "say": "Now the hardest one: only ones. Fifteen times fifteen. |Add: fifteen. Shift. |Seven plus fifteen is twenty two. Too big, so the carry comes. Shift. |Eleven plus fifteen, twenty six. Carry again, and shift. |Thirteen plus fifteen, twenty eight. Carry, and shift. |One, one, one, zero, zero, zero, zero, one. Two hundred and twenty five. The carry came three times, and it was always saved. And eight bits are enough, even for the biggest numbers: n bits times n bits needs two n bits.",
+   "cap": "n × n bits → 2n bits"
+  },
+  {
+   "scene": "ex3",
+   "say": "In the exam, they want a table. Let's take five bits: B is twenty three, one zero one one one. |Q is nineteen, one zero zero one one. |Round one. A one: twenty three. Shift. |Round two. A one: eleven plus twenty three is thirty four, so C is one. Shift. |Round three. A zero. Only shift. |Round four. A zero. Only shift. |Round five. A one: four plus twenty three is twenty seven. Shift. Now read it all together: four hundred and thirty seven. And check it: twenty times twenty three is four hundred and sixty, minus twenty three. Correct!",
+   "cap": "One round = one line"
+  },
+  {
+   "scene": "time",
+   "say": "What does it cost? |For four bits, eight clicks. But in one block, many things can happen at once. So let the output of the adder go into the register already shifted. Then it's only four clicks! |For eight bits, eight. |For sixteen bits, sixteen. |For thirty two bits, thirty two. Always with one single adder. And if you want it in one click, you must build all rows at the same time: thirty one adders, for thirty two bits. Fast, but big.",
+   "cap": "One adder and time, or many adders"
+  },
+  {
+   "scene": "m0",
+   "say": "Now the good reason. The Cortex M0 is a small ARM processor. It sits in thousands of cheap things. And a company, that builds a chip with it, can choose the multiplier, like the engine of a car! |The fast one: one tick, but many adders. |Or the small one: thirty two ticks, one for every bit. That's exactly today's machine. |For the programmer, it's the same command, MULS. If your chip only looks at a button, it multiplies once in a second. Then thirty one ticks more don't matter at all, but a smaller chip is cheaper, a million times.",
+   "cap": "Slow, but small: you can still order it"
+  },
+  {
+   "scene": "thief",
+   "say": "And here's something, that almost nobody thinks of. Bank cards protect your money with a very long secret number, and with a big calculation. Its plan looks like ours: look at one bit. Zero: do one thing. One: do two things. |So a thief only measures the current of the card. No break in, only a small measuring device. |And now read with me! A small hill: zero. A small and a big hill: one. One, zero, one, one, zero, zero, one, zero. The secret lies open! In the nineteen nineties, researchers really showed this. |The cure is almost funny: always do both, and throw the wrong answer away. Now every bit looks the same. So sometimes, doing useless work makes a machine safe.",
+   "cap": "Different work → a readable secret"
+  },
+  {
+   "scene": "ex4",
+   "say": "How often does it really add? Count the ones in Q. |Thirteen has three ones: three additions. |Nine times six: the six has two ones, so two. |Turn it around, six times nine. Also two, and the same answer. |Seven times eight: eight has one single one. One addition, and the rest is only shifting. |And times zero: it never adds, but it still shifts four times. So the shifts are always n, and the additions are the ones in Q.",
+   "cap": "Shifts: n. Adds: the ones in Q"
+  },
+  {
+   "scene": "d1",
+   "say": "Because the place matters, not only the digit. Look at nine times six. |The last bit is zero. Nothing to add, but the next bit is worth two. So we must move, that the next row lands in the right place. |One: add, and shift. |One: add, and shift. |Zero: only shift. |Fifty four. It's like an empty row on paper: you write nothing, but you still go one place further.",
+   "cap": "An empty row is also a step"
+  },
+  {
+   "scene": "d2",
+   "say": "Then big sums break! Take the second round of fifteen times fifteen: seven plus fifteen is twenty two. |Twenty two needs five bits. With C, the one is saved, and with the shift, it comes back. Eleven, that's right: half of twenty two. |Without C, the sixteen is gone. Three. |And at the end, you don't get two hundred and twenty five. You get one! So one single flip-flop decides, if your multiplier works.",
+   "cap": "C saves the 5th bit"
+  },
+  {
+   "scene": "d3",
+   "say": "The easy way: multiply without the signs, and think about the sign alone. |Plus and plus: plus fifteen. |Minus and plus: minus. |Plus and minus: minus. |Minus and minus: plus. Do you see it? Different signs give minus. That's one XOR gate! Real processors often use another trick, called Booth's method, that works with two's complement directly. But the idea stays: look at the bits, add, shift.",
+   "cap": "Different signs → minus = XOR"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Ten times eleven, with four bits. B is one zero one zero, Q is one zero one one. Make the table with four rounds. |Number two. Eight bits times eight bits, with our chart, first add, then shift. How many clicks, together with the one for loading? And how many bits has the answer? |Number three. Fourteen times five, or five times fourteen. Which number do you put into Q, if you want fewer additions? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Look at one bit, add or not, and shift. You've just built the heart of a calculator, with things you know: registers, an adder, a counter and a chart. That's the end of the big chapter about circuits that remember. But the world outside isn't made of zeros and ones. Your voice, the light, the heat of the room: all of it is smooth. So how does it get into the chip? In the next lesson, we build the door: from analog to digital. This is Get Your Roots. See you there.",
+   "cap": "Next: analog to digital"
+  }
+ ]
+}

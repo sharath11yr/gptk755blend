@@ -150,11 +150,11 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 123. Ring Counter (written)
 124. Johnson Counter (written)
 125. Counter for Any Sequence (written)
-126. Finite State Machines: Mealy and Moore
-127. Designing a Sequence Detector
-128. State Reduction and Assignment
-129. Algorithmic State Machine Charts
-130. Asynchronous Sequential Circuits
+126. Finite State Machines: Mealy and Moore (written)
+127. Designing a Sequence Detector (written)
+128. State Reduction and Assignment (written)
+129. Algorithmic State Machine Charts (written)
+130. Asynchronous Sequential Circuits (written)
 131. Sequential Binary Multiplier
 
 ## Converters, memory and hardware

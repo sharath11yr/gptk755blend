@@ -1,0 +1,1033 @@
+{
+ "id": "de130",
+ "title": "Asynchronous Sequential Circuits",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "ferry": "One circuit that explains everything",
+  "cut": "The trick: cut the wire that goes back",
+  "map": "Worked example 1: make the map",
+  "ball": "Now play: sideways, then up or down",
+  "chip": "Real example 1: exactly here, in a processor without a clock",
+  "card": "Real example 2: exactly here, in a card without a battery",
+  "lamp": "Worked example 2: a button that switches on and off",
+  "form": "The gates for the button",
+  "race": "The big danger: a race",
+  "cure": "The cure: only one bit at a time",
+  "runs": "Worked example 3: which race is dangerous?",
+  "modes": "Two sorts of asynchronous circuits",
+  "d1": "Common doubt: what if two inputs change at the same moment?",
+  "d2": "Common doubt: no waiting for a clock: why isn't every chip built like this?",
+  "d3": "Common doubt: is a ripple counter the same thing?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stadwave",
+   "go": "0.1",
+   "show": "0.3",
+   "lab": "20 seats every second, and no boss"
+  },
+  "title": {
+   "type": "title",
+   "n": 130,
+   "text": "Asynchronous Sequential Circuits",
+   "size": 0.68
+  },
+  "ferry": {
+   "type": "ferry",
+   "acc": "oct",
+   "st": [
+    {
+     "at": "0.1",
+     "A": 1,
+     "B": 0
+    },
+    {
+     "at": "0.2",
+     "A": 1,
+     "B": 1
+    },
+    {
+     "at": "0.3",
+     "A": 0,
+     "B": 1
+    },
+    {
+     "at": "0.4",
+     "A": 0,
+     "B": 0
+    }
+   ]
+  },
+  "cut": {
+   "type": "cutloop",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "rows": [
+    {
+     "at": "0.4",
+     "t": "Y = A·B + y·(A + B)",
+     "x": 0,
+     "y": -1.15,
+     "h": 0.72,
+     "c": "white"
+    }
+   ]
+  },
+  "map": {
+   "type": "flowmap",
+   "acc": "bin",
+   "ring": "0.3",
+   "fillat": [
+    "0.1",
+    "0.2"
+   ],
+   "X": 0.6,
+   "Y": 2.7,
+   "w0": 2.6,
+   "rows": [
+    {
+     "at": "0.3",
+     "t": "circle: Y = y, it rests",
+     "x": 0.6,
+     "y": -0.2,
+     "h": 0.52,
+     "c": "bin"
+    },
+    {
+     "at": "0.4",
+     "t": "no circle: it can't stay",
+     "x": 0.6,
+     "y": -1.0,
+     "h": 0.52,
+     "c": "white"
+    }
+   ],
+   "nms": [
+    "0",
+    "1"
+   ],
+   "labs": [
+    "00",
+    "01",
+    "11",
+    "10"
+   ],
+   "raw": [
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "1"
+    ]
+   ],
+   "xl": "y | AB"
+  },
+  "ball": {
+   "type": "flowmap",
+   "acc": "dec",
+   "X": 0.6,
+   "Y": 2.7,
+   "w0": 2.6,
+   "r0": 0,
+   "c0": 0,
+   "its": [
+    {
+     "at": "0.2",
+     "c": 3
+    },
+    {
+     "at": "0.3",
+     "c": 2
+    },
+    {
+     "at": "0.4",
+     "c": 1
+    },
+    {
+     "at": "0.5",
+     "c": 0
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "inputs: sideways",
+     "x": -2.7,
+     "y": -0.3,
+     "h": 0.5,
+     "c": "oct"
+    },
+    {
+     "at": "0.1",
+     "t": "Y: up or down, to a circle",
+     "x": 3.3,
+     "y": -0.3,
+     "h": 0.5,
+     "c": "dec"
+    }
+   ],
+   "nms": [
+    "0",
+    "1"
+   ],
+   "labs": [
+    "00",
+    "01",
+    "11",
+    "10"
+   ],
+   "raw": [
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "1"
+    ]
+   ],
+   "xl": "y | AB"
+  },
+  "chip": {
+   "type": "pipehand",
+   "acc": "oct",
+   "go": "0.1",
+   "show": "0.2"
+  },
+  "card": {
+   "type": "cardcur",
+   "acc": "hex",
+   "steps": [
+    "0.2",
+    "0.3"
+   ]
+  },
+  "lamp": {
+   "type": "flowmap",
+   "acc": "dec",
+   "X": -1.6,
+   "Y": 3.3,
+   "w0": 2.4,
+   "d0": 22,
+   "r0": 0,
+   "c0": 0,
+   "its": [
+    {
+     "at": "0.2",
+     "c": 1
+    },
+    {
+     "at": "0.3",
+     "c": 0
+    },
+    {
+     "at": "0.4",
+     "c": 1
+    },
+    {
+     "at": "0.5",
+     "c": 0
+    }
+   ],
+   "rows": [
+    {
+     "at": "+0.3",
+     "t": "lamp",
+     "x": 3.2,
+     "y": 4.25,
+     "h": 0.46,
+     "c": "soft"
+    },
+    {
+     "at": "+0.3",
+     "t": "off",
+     "x": 3.2,
+     "y": 3.3,
+     "h": 0.5,
+     "c": "soft"
+    },
+    {
+     "at": "+0.3",
+     "t": "ON",
+     "x": 3.2,
+     "y": 2.15,
+     "h": 0.56,
+     "c": "bin"
+    },
+    {
+     "at": "+0.3",
+     "t": "ON",
+     "x": 3.2,
+     "y": 1.0,
+     "h": 0.56,
+     "c": "bin"
+    },
+    {
+     "at": "+0.3",
+     "t": "off",
+     "x": 3.2,
+     "y": -0.15,
+     "h": 0.5,
+     "c": "soft"
+    }
+   ],
+   "nms": [
+    "00",
+    "01",
+    "11",
+    "10"
+   ],
+   "labs": [
+    "0",
+    "1"
+   ],
+   "raw": [
+    [
+     "00",
+     "01"
+    ],
+    [
+     "11",
+     "01"
+    ],
+    [
+     "11",
+     "10"
+    ],
+    [
+     "00",
+     "10"
+    ]
+   ],
+   "xl": "y2 y1 | X"
+  },
+  "form": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.0,
+   "hd": [
+    "now y2 y1",
+    "X",
+    "Y2 = y1·X̅ + y2·X",
+    "Y1 = y1·X̅ + y̅2·X",
+    "next"
+   ],
+   "cds": [
+    "white",
+    "oct",
+    "hex",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    2.0,
+    1.2,
+    4.0,
+    4.0,
+    1.8
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "00",
+     "1",
+     "0 + 0 = 0",
+     "0 + 1 = 1",
+     "01"
+    ],
+    [
+     "01",
+     "0",
+     "1 + 0 = 1",
+     "1 + 0 = 1",
+     "11"
+    ],
+    [
+     "11",
+     "1",
+     "0 + 1 = 1",
+     "0 + 0 = 0",
+     "10"
+    ],
+    [
+     "10",
+     "0",
+     "0 + 0 = 0",
+     "0 + 0 = 0",
+     "00"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "race": {
+   "type": "flowmap",
+   "acc": "red",
+   "nms": [
+    "00",
+    "01",
+    "11",
+    "10"
+   ],
+   "labs": [
+    "good",
+    "bad"
+   ],
+   "raw": [
+    [
+     "11",
+     "11"
+    ],
+    [
+     "11",
+     "01"
+    ],
+    [
+     "11",
+     "11"
+    ],
+    [
+     "11",
+     "10"
+    ]
+   ],
+   "X": 0.4,
+   "Y": 3.2,
+   "w0": 3.6,
+   "bad": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "runs": [
+    {
+     "at": "0.1",
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "c": "oct",
+     "dx": 1.2
+    },
+    {
+     "at": "0.1",
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "c": "hex",
+     "dx": 0.85
+    },
+    {
+     "at": "0.3",
+     "path": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "c": "oct",
+     "dx": 1.2
+    },
+    {
+     "at": "0.3",
+     "path": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "c": "hex",
+     "dx": 0.85
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.2",
+     "t": "both arrive ✓",
+     "x": -5.4,
+     "y": 0.9,
+     "h": 0.44,
+     "c": "bin"
+    },
+    {
+     "at": "0.4",
+     "t": "lost ✗",
+     "x": 6.0,
+     "y": 2.05,
+     "h": 0.5,
+     "c": "red"
+    },
+    {
+     "at": "0.4",
+     "t": "lost ✗",
+     "x": 6.0,
+     "y": -0.25,
+     "h": 0.5,
+     "c": "red"
+    }
+   ]
+  },
+  "cure": {
+   "type": "flowmap",
+   "acc": "bin",
+   "nms": [
+    "00",
+    "01",
+    "11",
+    "10"
+   ],
+   "labs": [
+    "0",
+    "1"
+   ],
+   "raw": [
+    [
+     "00",
+     "01"
+    ],
+    [
+     "00",
+     "11"
+    ],
+    [
+     "00",
+     "11"
+    ],
+    [
+     "00",
+     "11"
+    ]
+   ],
+   "xl": "y | X",
+   "X": 0.4,
+   "Y": 3.2,
+   "w0": 2.8,
+   "d0": 30,
+   "r0": 0,
+   "c0": 0,
+   "its": [
+    {
+     "at": "0.1",
+     "c": 1
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.2",
+     "t": "00 → 01 → 11",
+     "x": 5.6,
+     "y": 2.2,
+     "h": 0.52,
+     "c": "bin"
+    },
+    {
+     "at": "0.2",
+     "t": "1 bit, 1 bit",
+     "x": 5.6,
+     "y": 1.4,
+     "h": 0.42,
+     "c": "soft"
+    }
+   ]
+  },
+  "runs": {
+   "type": "stab",
+   "acc": "oct",
+   "dy": 1.0,
+   "hd": [
+    "00",
+    "01",
+    "11",
+    "10",
+    "what happens"
+   ],
+   "cds": [
+    "white",
+    "oct",
+    "bin",
+    "hex",
+    "white"
+   ],
+   "ws": [
+    1.8,
+    1.8,
+    1.8,
+    1.8,
+    5.6
+   ],
+   "ink": 4,
+   "body": [
+    [
+     "11",
+     "11",
+     "11",
+     "11",
+     "always 11: harmless"
+    ],
+    [
+     "11",
+     "01",
+     "11",
+     "10",
+     "01, 11 or 10: critical"
+    ],
+    [
+     "01",
+     "11",
+     "10",
+     "10",
+     "00→01→11→10: a cycle"
+    ],
+    [
+     "01",
+     "11",
+     "10",
+     "00",
+     "never rests: it swings"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "modes": {
+   "type": "stab",
+   "acc": "hex",
+   "dy": 1.05,
+   "hd": [
+    "",
+    "fundamental mode",
+    "pulse mode"
+   ],
+   "cds": [
+    "white",
+    "oct",
+    "dec"
+   ],
+   "ws": [
+    3.4,
+    4.8,
+    4.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "inputs",
+     "levels: 0 or 1",
+     "short pulses"
+    ],
+    [
+     "memory",
+     "wires that go back",
+     "latches, flip-flops"
+    ],
+    [
+     "rule",
+     "1 input, then wait",
+     "1 pulse, then wait"
+    ],
+    [
+     "example",
+     "our ferry",
+     "a coin machine"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "flowmap",
+   "X": 0.6,
+   "Y": 2.7,
+   "w0": 2.6,
+   "runs": [
+    {
+     "at": "0.1",
+     "path": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "c": "oct",
+     "dx": -0.8
+    },
+    {
+     "at": "0.2",
+     "path": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "c": "red",
+     "dx": 0.8
+    }
+   ],
+   "rows": [
+    {
+     "at": "0.1",
+     "t": "B goes first: Y = 0",
+     "x": -2.6,
+     "y": -0.3,
+     "h": 0.5,
+     "c": "oct"
+    },
+    {
+     "at": "0.2",
+     "t": "A comes first: Y = 1",
+     "x": 3.4,
+     "y": -0.3,
+     "h": 0.5,
+     "c": "red"
+    }
+   ],
+   "nms": [
+    "0",
+    "1"
+   ],
+   "labs": [
+    "00",
+    "01",
+    "11",
+    "10"
+   ],
+   "raw": [
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "1"
+    ]
+   ],
+   "xl": "y | AB"
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "",
+    "with a clock",
+    "without a clock"
+   ],
+   "cds": [
+    "white",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    3.6,
+    4.4,
+    4.4
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "speed",
+     "the slowest part",
+     "every part its own"
+    ],
+    [
+     "power at rest",
+     "clock still runs",
+     "almost nothing"
+    ],
+    [
+     "glitches, races",
+     "all calm at the tick",
+     "each one can kill it"
+    ],
+    [
+     "programs, tests",
+     "everywhere",
+     "rare and hard"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "stab",
+   "dy": 1.05,
+   "hd": [
+    "",
+    "ripple counter",
+    "today's circuits"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    3.8,
+    4.4,
+    4.4
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "also called",
+     "asynchronous counter",
+     "asynchronous circuit"
+    ],
+    [
+     "inside",
+     "flip-flops",
+     "gates + wire back"
+    ],
+    [
+     "who starts it",
+     "clock, then one by one",
+     "every input"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "Y = 1, now AB = 01",
+     "oct"
+    ],
+    [
+     "the lamp: 7 pushes",
+     "dec"
+    ],
+    [
+     "01 → 10: a race?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "A",
+    "b": "B",
+    "S": "Y",
+    "C": "",
+    "t": "C"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "form",
+  "runs",
+  "map",
+  "ball",
+  "lamp",
+  "race",
+  "cure",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Fifty thousand people in a stadium. Nobody gives a sign. |And still, a wave runs around, because everybody follows one simple rule: |when my neighbour stands up, I stand up, too. |Scientists have measured it: about twenty seats every second! There's no conductor, no drum, no clock. Everybody just looks at the neighbour. Can we build a circuit like this, too? Yes. And one of them is maybe in your pocket.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and thirty, |asynchronous sequential circuits. They remember, but they have no clock.",
+   "cap": ""
+  },
+  {
+   "scene": "ferry",
+   "say": "Here's a small ferry for two friends, A and B. The rule is: leave, when both are inside. And come back, when both have left. |A sits down. The ferry waits. |B sits down, too. Both inside: go! |On the other side, A gets out. The ferry still waits, because B sits inside. |Now B gets out. Both are gone, so the ferry goes back. Did you notice it? With only one person inside, the ferry once waited here, and once over there. So it must remember, where it is. A memory, but no clock!",
+   "cap": "Both in: go. Both out: back"
+  },
+  {
+   "scene": "cut",
+   "say": "As a circuit, it's only a few gates. No flip-flop anywhere! |The memory is this wire. It goes from the output back to the input, like in the latch. But this makes it hard to calculate, because the output needs itself. |So here's the trick, and it works for every such circuit: cut the wire in your mind. |Now it has two ends. The big Y is, what the gates want to give. The small y is, what comes back, a tiny moment later. |So big Y is one, if both are one, or if it was one, and at least one is still there. A simple formula!",
+   "cap": "Big Y = soon, small y = now"
+  },
+  {
+   "scene": "map",
+   "say": "Now fill a small map. On top the inputs A and B, on the left the small y. In the fields, the big Y. |First line, y is zero. Then only one, one gives a one. |Second line, y is one. Then only zero, zero gives a zero. |And now the most important step: draw a circle, where big Y and small y are the same. There, nothing wants to change. The circuit rests. We call it stable. |Fields without a circle are unstable. The circuit can't stay there, it only runs through.",
+   "cap": "Same as the row → stable"
+  },
+  {
+   "scene": "ball",
+   "say": "Put a ball into the map. It starts at zero, zero, in a circle. |There are only two rules. If an input changes, the ball goes sideways. And if there's no circle, it falls up or down, into the line that stands in the field. |A becomes one: sideways, circle, rest. Y is still zero. |B becomes one: sideways. No circle! The field says one. So down to line one. A circle. The ferry has crossed. |A becomes zero: sideways, circle, rest. Y is still one. |B becomes zero: sideways, no circle, and up again. This small game is the whole analysis!",
+   "cap": "Sideways, then to a circle"
+  },
+  {
+   "scene": "chip",
+   "say": "In England, at the University of Manchester, engineers built an ARM processor without any clock. Its name was AMULET, and in nineteen ninety four, it worked. |Look, how it runs. Four stations, and the commands are parcels. Every parcel moves on, when it's ready, and when the next place is free. Nobody waits for a drum. |And who decides that? Between two stations sits exactly our ferry circuit! It waits, until the left side says: I'm ready. And until the right side says: I'm free. When both are there, it goes. Engineers call it a C element. So the thing you just calculated, really ran a processor. And the parcel with the long work, number three? The others simply wait behind it, and the short ones go fast.",
+   "cap": "The ferry sits between the stations"
+  },
+  {
+   "scene": "card",
+   "say": "Now a card, that you only hold near a machine. It has no battery. All its energy comes through the air, from the reader, for a very short moment. |So the chip inside must be careful with every bit of current. |In a chip with a clock, all flip-flops jump at the same moment. That gives big peaks, again and again, even if there's nothing to do. |Engineers from Philips built such a chip without a clock. Only the part that works, needs current. The result: no big peaks, and only about a quarter of the power. The chip was twenty percent bigger, and that was a good deal.",
+   "cap": "No clock: small peaks, 1/4 of the power"
+  },
+  {
+   "scene": "lamp",
+   "say": "A real job now. One button, one lamp. First push: on. Second push: off. And we take no clock, and no flip-flop. |How many resting places do we need? Off and not pushed. On and pushed. On and not pushed. Off and pushed. Four! So two wires go back, y two and y one. |Push: sideways, and down. The lamp is on. |Let go: sideways, and down again. The lamp stays on. |Push again: sideways, down, and the lamp goes off. |Let go: sideways, and back to the top. Four steps, one round. And look at the lamp: it's on in the lines zero one, and one one. So the lamp is simply y one!",
+   "cap": "4 resting places = 2 wires back"
+  },
+  {
+   "scene": "form",
+   "say": "From the map, you read two formulas, with rings, like always. Let's check them with real numbers. |We're in zero zero, and X becomes one. Y two is zero, Y one is one. So the next is zero one. Correct! |Zero one, and X goes to zero: both formulas give one. One one. |One one, and X is one: one zero. |One zero, and X is zero: zero zero. All four steps are right. And because there's no clock, that cleans up the glitches, one more gate comes to each formula: y two and y one, or y two bar and y one. That's the extra ring from lesson ninety five.",
+   "cap": "Check the formula, line by line"
+  },
+  {
+   "scene": "race",
+   "say": "But there's a danger, that a clock never has. The circuit is in zero zero, and shall go to one one. So two bits must change. But no two gates are equally fast! |If the right bit is faster, it goes over zero one. If the left bit is faster, over one zero. |In this column, both fields say: go on to one one. So both ways arrive. That's a harmless race. |But in this column, zero one is a circle, and one zero, too. |The ball falls into the wrong hole, and stays there. Today here, tomorrow there, when it's warmer. This is a critical race, and it's one of the worst mistakes in electronics.",
+   "cap": "Two bits change → a race"
+  },
+  {
+   "scene": "cure",
+   "say": "The cure is easy. Don't send it from zero zero directly to one one. |Send it first to zero one, and from there to one one. In every step, only one bit changes. So there's nobody to race against! |Zero zero, zero one, one one: that's Gray code again. In the last lessons, we could choose the numbers of the states, and it was only a question of cheap gates. Here, good numbers decide, if the machine works at all. And did you see it? Our button also changed only one bit in every step.",
+   "cap": "Gray numbers → no race"
+  },
+  {
+   "scene": "runs",
+   "say": "Now you. Here are four columns, written as lines. On top stands, where you are, below, where it sends you. Start always at zero zero. |Number one. It wants to go to one one. Zero one also sends to one one, and one zero, too. So it always arrives. Harmless. |Number two. Zero one stays in zero one, and one zero stays in one zero. Three possible ends: critical! |Number three. Zero one, one one, one zero, and rest. Always one bit. That's called a cycle, and it's fine. |Number four. From one zero back to zero zero. It never finds a circle, and runs around for ever. An oscillator, like the ring of NOT gates.",
+   "cap": "Follow every way to its circle"
+  },
+  {
+   "scene": "modes",
+   "say": "In books, you find two names. |In the fundamental mode, the inputs are levels, that stay zero or one for a while. In the pulse mode, short pulses come in. |The first one remembers with wires, that go back. The second one with latches or flip-flops, and the pulse itself moves them. |But the rule is the same in both: only one input changes, and then you wait, until everything rests. |Our ferry and our button are fundamental mode. A machine, that gets one pulse for every coin, is pulse mode.",
+   "cap": "One change, then wait until it rests"
+  },
+  {
+   "scene": "d1",
+   "say": "Then you don't know, what you get! Take the ferry. B sits inside. Now B gets out, and A gets in, at the same moment. |If B is a little faster, the ferry is empty for a moment. Then only A is inside. The ferry waits here. |But if A is a little faster, for a short moment, both are inside. And off it goes! |The same inputs at the end, but the ferry is on another side. So that's why the rule says: only one input at a time.",
+   "cap": "One input at a time"
+  },
+  {
+   "scene": "d2",
+   "say": "A good question! |The speed is better: nobody waits for the slowest part. |At rest, it needs almost no power. |But with a clock, all glitches are gone at the tick. Without a clock, every single glitch can throw the ball into a wrong hole. |And nearly all programs, that build and test chips, want a clock. So a clock makes the thinking easy, and that's worth more than a little speed. Only where power is really short, like in our card, it's worth the work.",
+   "cap": "A clock makes thinking easy"
+  },
+  {
+   "scene": "d3",
+   "say": "Both are called asynchronous, but they aren't the same. |The word only means: not everybody at the same time. |A ripple counter is made of flip-flops. Every one is the clock of the next one. |Its first flip-flop still gets a clock. In our circuits today, there's no clock at all, and every input can start a change. So the ripple counter is half the way: a clock at the front door, and then dominoes.",
+   "cap": "Asynchronous = not all together"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. The ferry is on the other side, so Y is one. Now A is zero and B is one. What is the new Y? Take the formula. |Number two. Our lamp is off, and you push the button seven times. Is it on or off? And in which line of the map are you, after you let go? |Number three. A circuit wants to go from zero one to one zero. Is it a race? And how do you make it safe? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Cut the wire, make the map, draw the circles, and let the ball run. Now you know machines with a clock, and without. In the next lesson, we bring everything together: registers, a counter, an adder, and a chart. And we build a machine, that multiplies two numbers, like the one in your processor. This is Get Your Roots. See you there.",
+   "cap": "Next: the binary multiplier"
+  }
+ ]
+}

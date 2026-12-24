@@ -133,6 +133,11 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 123 Ring Counter | sparks of an engine in the order 1, 3, 4, 2 (hook, solved), digits of ENIAC as rings of ten, steps T1 to T6 of a processor, four cores that share a memory |
 | 124 Johnson Counter | beetle on a twisted paper ring (hook), chip 4017 with ten lamps, six steps in the motor of an e-scooter, tones of a telephone from bits and resistors |
 | 125 Counter for any sequence | traffic light with red and yellow together (hook, solved: a half adder inside), order of an FFT with crossed wires, sectors 1, 7, 13 of old hard disks |
+| 126 Finite State Machines | ghost of an old game with four moods (hook), glass door of a shop, one button of the earphones with 1, 2 or 3 presses, states of a USB stick from the standard; the drinks machine of 96 comes back with a price of 15 |
+| 127 Sequence Detector | secret button code of a game with 30 lives (hook, example), ANA in BANANA (word search), service door JTAG of a chip that is home after five ones |
+| 128 State Reduction | tic tac toe: 5,478 boards, only 765 real ones (hook), program Vivado that chooses one hot or Gray when it builds a chip, magic cube: 48 twins and never more than 20 moves |
+| 129 ASM Charts | blood pressure meter: pump, let air out, show (hook), charger chip with four states (slow, fast, hold, full), memory chip that writes a photo with pulse and look |
+| 130 Asynchronous Circuits | wave in a stadium, 20 seats a second (hook), ferry for two friends, ARM processor AMULET without a clock, card without a battery with a quarter of the power, button and lamp without a flip-flop |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

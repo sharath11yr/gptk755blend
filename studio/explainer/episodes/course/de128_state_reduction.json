@@ -1,0 +1,996 @@
+{
+ "id": "de128",
+ "title": "State Reduction and Assignment",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "four": "A machine with one circle too many",
+  "twin": "What are twins?",
+  "melt": "Two circles become one",
+  "exam": "Worked example 2: seven circles, like in the exam",
+  "groups": "The easier way: make groups",
+  "trap": "Worked example 3: twins that nobody sees in the table",
+  "stairs": "How books do it: the stairs",
+  "num": "Part two: which number for which circle?",
+  "ways": "Three usual ways",
+  "tool": "Real example 1: exactly here, in the program that builds chips",
+  "cube": "The same idea in the magic cube",
+  "ex4": "Worked example 4: what do you save?",
+  "d1": "Common doubt: 7 → 5 saves no flip-flop. Why should I do it?",
+  "d2": "Common doubt: same outputs: isn't that enough for twins?",
+  "d3": "Common doubt: which numbers should I take in the exam?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "tictwins",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 128,
+   "text": "State Reduction and Assignment",
+   "size": 0.71
+  },
+  "four": {
+   "type": "fsmg",
+   "acc": "oct",
+   "start": "00",
+   "rec": 1,
+   "tape": [
+    "1",
+    "1",
+    "0",
+    "1"
+   ],
+   "tx": 4.6,
+   "ty": 4.5,
+   "st": [
+    {
+     "at": "0.1"
+    },
+    {
+     "at": "0.2"
+    },
+    {
+     "at": "0.3"
+    },
+    {
+     "at": "0.4"
+    }
+   ],
+   "r": 0.85,
+   "nodes": [
+    {
+     "n": "00",
+     "x": -5.0,
+     "y": 0.9
+    },
+    {
+     "n": "01",
+     "x": -0.6,
+     "y": 3.0
+    },
+    {
+     "n": "11",
+     "x": -0.6,
+     "y": -0.6
+    },
+    {
+     "n": "10",
+     "x": 4.4,
+     "y": 0.9
+    }
+   ],
+   "edges": [
+    {
+     "a": "00",
+     "b": "00",
+     "t": "0/0",
+     "turn": 180
+    },
+    {
+     "a": "00",
+     "b": "01",
+     "t": "1/0",
+     "bend": 0.2
+    },
+    {
+     "a": "01",
+     "b": "10",
+     "t": "0/0",
+     "bend": 0.45
+    },
+    {
+     "a": "01",
+     "b": "11",
+     "t": "1/0",
+     "bend": 0,
+     "turn": 90
+    },
+    {
+     "a": "11",
+     "b": "10",
+     "t": "0/0",
+     "bend": -0.2
+    },
+    {
+     "a": "11",
+     "b": "11",
+     "t": "1/0",
+     "turn": 270,
+     "lx": 1.0,
+     "ly": 0.6
+    },
+    {
+     "a": "10",
+     "b": "00",
+     "t": "0/0",
+     "bend": 0.0,
+     "lx": 1.6,
+     "ly": 0.0
+    },
+    {
+     "a": "10",
+     "b": "01",
+     "t": "1/1",
+     "bend": 0.12,
+     "c": "bin",
+     "ly": 0.15
+    }
+   ]
+  },
+  "twin": {
+   "type": "crossrows",
+   "acc": "dec",
+   "body": [
+    [
+     "00",
+     "00",
+     "01",
+     "0",
+     "0"
+    ],
+    [
+     "01",
+     "10",
+     "11",
+     "0",
+     "0"
+    ],
+    [
+     "10",
+     "00",
+     "01",
+     "0",
+     "1"
+    ],
+    [
+     "11",
+     "10",
+     "11",
+     "0",
+     "0"
+    ]
+   ],
+   "its": [
+    {
+     "at": "0.2",
+     "kill": "11",
+     "keep": "01"
+    }
+   ]
+  },
+  "melt": {
+   "type": "fsmg",
+   "acc": "bin",
+   "join": {
+    "at": "0.1",
+    "a": "11",
+    "b": "01"
+   },
+   "r": 0.85,
+   "nodes": [
+    {
+     "n": "00",
+     "x": -5.0,
+     "y": 0.9
+    },
+    {
+     "n": "01",
+     "x": -0.6,
+     "y": 3.0
+    },
+    {
+     "n": "11",
+     "x": -0.6,
+     "y": -0.6
+    },
+    {
+     "n": "10",
+     "x": 4.4,
+     "y": 0.9
+    }
+   ],
+   "edges": [
+    {
+     "a": "00",
+     "b": "00",
+     "t": "0/0",
+     "turn": 180
+    },
+    {
+     "a": "00",
+     "b": "01",
+     "t": "1/0",
+     "bend": 0.2
+    },
+    {
+     "a": "01",
+     "b": "10",
+     "t": "0/0",
+     "bend": 0.45
+    },
+    {
+     "a": "01",
+     "b": "11",
+     "t": "1/0",
+     "bend": 0,
+     "turn": 90
+    },
+    {
+     "a": "11",
+     "b": "10",
+     "t": "0/0",
+     "bend": -0.2
+    },
+    {
+     "a": "11",
+     "b": "11",
+     "t": "1/0",
+     "turn": 270,
+     "lx": 1.0,
+     "ly": 0.6
+    },
+    {
+     "a": "10",
+     "b": "00",
+     "t": "0/0",
+     "bend": 0.0,
+     "lx": 1.6,
+     "ly": 0.0
+    },
+    {
+     "a": "10",
+     "b": "01",
+     "t": "1/1",
+     "bend": 0.12,
+     "c": "bin",
+     "ly": 0.15
+    }
+   ]
+  },
+  "exam": {
+   "type": "crossrows",
+   "acc": "oct",
+   "body": [
+    [
+     "a",
+     "a",
+     "b",
+     "0",
+     "0"
+    ],
+    [
+     "b",
+     "c",
+     "d",
+     "0",
+     "0"
+    ],
+    [
+     "c",
+     "a",
+     "d",
+     "0",
+     "0"
+    ],
+    [
+     "d",
+     "e",
+     "f",
+     "0",
+     "1"
+    ],
+    [
+     "e",
+     "a",
+     "f",
+     "0",
+     "1"
+    ],
+    [
+     "f",
+     "g",
+     "f",
+     "0",
+     "1"
+    ],
+    [
+     "g",
+     "a",
+     "f",
+     "0",
+     "1"
+    ]
+   ],
+   "its": [
+    {
+     "at": "0.1",
+     "kill": "g",
+     "keep": "e"
+    },
+    {
+     "at": "0.3",
+     "kill": "f",
+     "keep": "d"
+    }
+   ]
+  },
+  "groups": {
+   "type": "groupsplit",
+   "acc": "hex",
+   "nx": {
+    "a": "ab",
+    "b": "cd",
+    "c": "ad",
+    "d": "ef",
+    "e": "af",
+    "f": "gf",
+    "g": "af"
+   },
+   "its": [
+    {
+     "at": "0.1",
+     "grp": [
+      "abc",
+      "defg"
+     ],
+     "say": "1: same outputs"
+    },
+    {
+     "at": "0.2",
+     "grp": [
+      "a",
+      "bc",
+      "df",
+      "eg"
+     ],
+     "say": "2: same groups for 0 and 1"
+    },
+    {
+     "at": "0.3",
+     "grp": [
+      "a",
+      "b",
+      "c",
+      "df",
+      "eg"
+     ],
+     "say": "3: nothing changes any more"
+    }
+   ]
+  },
+  "trap": {
+   "type": "groupsplit",
+   "acc": "red",
+   "w": 2.2,
+   "nx": {
+    "0": "01",
+    "1": "12",
+    "2": "23",
+    "3": "30"
+   },
+   "its": [
+    {
+     "at": "0.2",
+     "grp": [
+      "02",
+      "13"
+     ],
+     "say": "0 = 2 and 1 = 3"
+    },
+    {
+     "at": "0.3",
+     "grp": [
+      "02",
+      "13"
+     ],
+     "say": "even and odd: 2 circles"
+    }
+   ]
+  },
+  "stairs": {
+   "type": "imptab",
+   "acc": "dec",
+   "nms": "abcdefg",
+   "nx": {
+    "a": "ab",
+    "b": "cd",
+    "c": "ad",
+    "d": "ef",
+    "e": "af",
+    "f": "gf",
+    "g": "af"
+   },
+   "outs": {
+    "a": "00",
+    "b": "00",
+    "c": "00",
+    "d": "01",
+    "e": "01",
+    "f": "01",
+    "g": "01"
+   },
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "num": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.0,
+   "hd": [
+    "",
+    "good numbers",
+    "bad numbers"
+   ],
+   "cds": [
+    "white",
+    "bin",
+    "red"
+   ],
+   "ws": [
+    2.4,
+    4.6,
+    5.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "start",
+     "00",
+     "01"
+    ],
+    [
+     "1",
+     "01",
+     "00"
+    ],
+    [
+     "10",
+     "10",
+     "10"
+    ],
+    [
+     "DA",
+     "B · X̅",
+     "A̅ · B̅ · X̅"
+    ],
+    [
+     "DB",
+     "X",
+     "B · X̅ + A · X̅"
+    ],
+    [
+     "Z",
+     "A · X",
+     "A · X"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ]
+  },
+  "ways": {
+   "type": "stab",
+   "acc": "oct",
+   "dy": 1.0,
+   "hd": [
+    "circle",
+    "counting",
+    "Gray",
+    "one hot"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "bin",
+    "hex"
+   ],
+   "ws": [
+    3.6,
+    2.8,
+    2.8,
+    3.2
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "a",
+     "000",
+     "000",
+     "00001"
+    ],
+    [
+     "b",
+     "001",
+     "001",
+     "00010"
+    ],
+    [
+     "c",
+     "010",
+     "011",
+     "00100"
+    ],
+    [
+     "d",
+     "011",
+     "010",
+     "01000"
+    ],
+    [
+     "e",
+     "100",
+     "110",
+     "10000"
+    ],
+    [
+     "flip-flops",
+     "3",
+     "3",
+     "5"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.1",
+    "0.1",
+    "0.1",
+    "0.1",
+    "0.2"
+   ]
+  },
+  "tool": {
+   "type": "codescreen",
+   "acc": "hex",
+   "lns": [
+    {
+     "t": "(* fsm_encoding = \"auto\" *) reg [2:0] state;",
+     "c": "oct"
+    },
+    {
+     "t": " ",
+     "c": "soft"
+    },
+    {
+     "t": "auto         the program decides",
+     "c": "white"
+    },
+    {
+     "t": "one_hot      one flip-flop for every state",
+     "c": "white"
+    },
+    {
+     "t": "sequential   000 001 010 011 100",
+     "c": "white"
+    },
+    {
+     "t": "gray         000 001 011 010 110",
+     "c": "white"
+    },
+    {
+     "t": "johnson      00000 00001 00011 00111",
+     "c": "white"
+    }
+   ],
+   "hi": [
+    {
+     "at": "+1.0",
+     "k": 0
+    },
+    {
+     "at": "0.1",
+     "k": 2
+    },
+    {
+     "at": "0.2",
+     "k": 3
+    },
+    {
+     "at": "0.3",
+     "k": 5
+    }
+   ]
+  },
+  "cube": {
+   "type": "cubesym",
+   "acc": "dec",
+   "rows": [
+    {
+     "at": "+0.3",
+     "t": "43,252,003,274,489,856,000",
+     "x": 2.9,
+     "y": 3.6,
+     "h": 0.52,
+     "c": "white"
+    },
+    {
+     "at": "+0.3",
+     "t": "positions",
+     "x": 2.9,
+     "y": 2.85,
+     "h": 0.42,
+     "c": "oct"
+    },
+    {
+     "at": "0.1",
+     "t": "24 ways to hold it × 2 with a mirror",
+     "x": 2.9,
+     "y": 1.7,
+     "h": 0.42,
+     "c": "dec"
+    },
+    {
+     "at": "0.1",
+     "t": "= 48 times the same",
+     "x": 2.9,
+     "y": 1.0,
+     "h": 0.5,
+     "c": "dec"
+    },
+    {
+     "at": "0.2",
+     "t": "never more than 20 moves",
+     "x": 2.9,
+     "y": -0.2,
+     "h": 0.6,
+     "c": "bin"
+    }
+   ]
+  },
+  "ex4": {
+   "type": "stab",
+   "acc": "bin",
+   "dy": 1.0,
+   "hd": [
+    "before",
+    "after",
+    "flip-flops",
+    "saved"
+   ],
+   "cds": [
+    "dec",
+    "bin",
+    "oct",
+    "white"
+   ],
+   "ws": [
+    2.6,
+    2.6,
+    3.2,
+    4.2
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "4",
+     "2",
+     "2 → 1",
+     "1 flip-flop"
+    ],
+    [
+     "7",
+     "5",
+     "3 → 3",
+     "only gates"
+    ],
+    [
+     "9",
+     "8",
+     "4 → 3",
+     "1 flip-flop"
+    ],
+    [
+     "20",
+     "15",
+     "5 → 4",
+     "1 flip-flop"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "",
+    "7 circles",
+    "5 circles"
+   ],
+   "cds": [
+    "white",
+    "red",
+    "bin"
+   ],
+   "ws": [
+    5.0,
+    3.4,
+    3.4
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "flip-flops",
+     "3",
+     "3"
+    ],
+    [
+     "unused numbers",
+     "8 − 7 = 1",
+     "8 − 5 = 3"
+    ],
+    [
+     "x in every map (1 input)",
+     "2",
+     "6"
+    ],
+    [
+     "lines to check",
+     "14",
+     "10"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "groupsplit",
+   "nx": {
+    "a": "ab",
+    "b": "cb",
+    "c": "ab"
+   },
+   "w": 2.2,
+   "its": [
+    {
+     "at": "+0.3",
+     "grp": [
+      "ab",
+      "c"
+     ],
+     "say": "a and b have the same outputs"
+    },
+    {
+     "at": "0.1",
+     "grp": [
+      "a",
+      "b",
+      "c"
+     ],
+     "say": "but they go to different groups"
+    }
+   ]
+  },
+  "d3": {
+   "acc": "dec",
+   "type": "stab",
+   "dy": 1.0,
+   "hd": [
+    "the question says",
+    "you take"
+   ],
+   "cds": [
+    "white",
+    "bin"
+   ],
+   "ws": [
+    6.0,
+    6.0
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "nothing",
+     "count: 00, 01, 10 …"
+    ],
+    [
+     "the numbers are given",
+     "exactly these"
+    ],
+    [
+     "one hot",
+     "one flip-flop per circle"
+    ],
+    [
+     "find a good one",
+     "try, count the letters"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "10 circles → 8: flip-flops?",
+     "oct"
+    ],
+    [
+     "p: q,r/0  q: p,r/0  r: r,p/1",
+     "dec"
+    ],
+    [
+     "one hot, 6 circles",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "haq": {
+    "a": "X",
+    "b": "CLK",
+    "S": "Z",
+    "C": "",
+    "t": "SMALL"
+   }
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "num",
+  "ways",
+  "ex4",
+  "twin",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Tic tac toe. The first cross can go to nine places. So there are nine different beginnings, right? |No! Turn the board a little. This corner, and this corner, are the same game. |All four corners are twins, all four sides are twins, and the middle stands alone. Nine beginnings, but only three real ones. |For the whole game, there are five thousand four hundred and seventy eight boards. But only seven hundred and sixty five are really different. If you program this game, you can throw away six of seven boards! And in our state machines, we do the same.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson one hundred and twenty eight, |state reduction and state assignment. First find the twins, and then give good numbers.",
+   "cap": ""
+  },
+  {
+   "scene": "four",
+   "say": "Last time, we searched one, zero, one, with three circles. A student has solved it in another way: every circle simply remembers the last two bits. Zero zero, zero one, one zero, one one. Four circles. Does it work? Let's test it. |One. |One. |Zero. |One: found! It's correct. But it's one circle more than ours. So one circle must be useless. But which one?",
+   "cap": "The circle = the last two bits"
+  },
+  {
+   "scene": "twin",
+   "say": "Write the table: for every circle, where does it go, and what comes out. Now imagine, you're locked in one of these circles, and you can't see its name. You can only send bits, and look at the outputs. |Zero one and one one: for a zero, both go to one zero. For a one, both go to one one. And the outputs are the same. There's no test in the world, that can tell them apart. They are twins! |So cross out one of them. And everywhere, where its name stands, write the name of the twin.",
+   "cap": "Same outputs, same next → twins"
+  },
+  {
+   "scene": "melt",
+   "say": "Look at the picture. |The two circles melt together. All arrows, that went to one one, now go to its twin. And what's left? Three circles: nothing, one, and one zero. It's exactly our machine from the last lesson! So you don't have to find the smallest machine at once. Draw one that works, and then make it small. That's how professionals work, too.",
+   "cap": "First correct, then small"
+  },
+  {
+   "scene": "exam",
+   "say": "This is the most famous table in all textbooks. Seven circles, a to g. Search two rows, that are completely the same. |E and g! Both go to a and f, with zero and one. Cross out g, and write e instead. |And now look again, because something has changed. The row of f says e and f. And the row of d says e and f, too! |New twins, that you couldn't see before. Cross out f, and write d. Search once more: no more twins. Seven circles have become five.",
+   "cap": "Cross out, replace, search again"
+  },
+  {
+   "scene": "groups",
+   "say": "Here's a way, that never misses a twin. Begin with the opposite: think, all are twins, and separate only, who's different. |First by the outputs. A, b, c give zero, zero. D, e, f, g give zero, one. Two groups. Below every letter, you see now, to which groups it goes. |In group one, a goes to one and one, but b and c go to one and two. So a must leave. In group two, d and f go to two and two, but e and g to one and two. Separate them. |Look again: with a zero, b goes to group two, but c to group one. Separate. And now, in every group, all go to the same groups. Finished! D with f, e with g. Five circles.",
+   "cap": "All together, then split who is different"
+  },
+  {
+   "scene": "trap",
+   "say": "Somebody builds a lamp with one button. He counts the presses: zero, one, two, three, and then zero again. At one and at three, the lamp is on. |In the table, all four rows are different. No twins? Try the groups. |The lamp is off at zero and two, and on at one and three. With a press, zero and two go to group two. One and three go to group one. |Nothing to split, so they are twins! The lamp only needs to know: odd, or even. Two circles, and one flip-flop instead of two. The simple search in rows would never have found it.",
+   "cap": "Rows look different, but they are twins"
+  },
+  {
+   "scene": "stairs",
+   "say": "Many books use these stairs, and exams ask for them. They are called implication table. Every field is one pair of circles. |Different outputs: a cross. |In the other fields, write the condition. B and c are only twins, if a and c are twins, and so on. |Then check the conditions. If one of the pairs has a cross, this field gets a cross, too. Do it again and again, until nothing changes. |The fields that are left are the twins: d with f, and e with g. The same result as with the groups. So take the way that you like more.",
+   "cap": "One field = one pair"
+  },
+  {
+   "scene": "num",
+   "say": "Now every circle needs a number. You can choose freely, and it always works. But it isn't always equally cheap! Here's our detector for one, zero, one, with two different choices. |Start: zero zero, or zero one. |Circle one: the other way round. |One zero is the same in both. Now the maps. |For D A, two letters on the left, and three on the right. |For D B, a wire on the left. On the right, two AND gates and an OR! |The output is the same. Five letters, against nine. The same machine, only other names for the circles.",
+   "cap": "Same machine: 5 letters or 9"
+  },
+  {
+   "scene": "ways",
+   "say": "In practice, there are three usual ways. |Simply count: zero, one, two, three. That's what you do in an exam, if nothing else is said. Or Gray: neighbours differ in only one bit. That's good, if the machine mostly walks from one circle to the next. Or one hot: every circle gets its own flip-flop, like in the ring counter. |Counting and Gray need three flip-flops, one hot needs five. But one hot needs the smallest gates.",
+   "cap": "Counting, Gray, or one hot"
+  },
+  {
+   "scene": "tool",
+   "say": "Engineers write their state machines as text, and a program makes gates out of it. This line is from Vivado, a real program for programmable chips. With it, you say, which numbers the circles get. |Auto means: the program finds a good one by itself. |For small machines, it often takes one hot, because in these chips, a flip-flop waits beside every small gate box, and costs nothing extra. |And look at the names. Gray, Johnson, one hot. You know all of them already!",
+   "cap": "You know all these words now"
+  },
+  {
+   "scene": "cube",
+   "say": "The magic cube has forty three quintillion positions. No computer can try all of them. But if you only hold the cube in another way, it's still the same problem. |There are twenty four ways to hold it, and with a mirror, it's two times more. So up to forty eight positions are twins! |Because they threw away the twins, and with many computers from Google, researchers could prove it in twenty ten: every cube can be solved with twenty moves or less. Without finding twins, it would have taken many times longer.",
+   "cap": "Throw away the twins first"
+  },
+  {
+   "scene": "ex4",
+   "say": "Do you always save flip-flops? Let's see. |From four to two circles: two flip-flops become one. |From seven to five: three before, and three after! No flip-flop is saved. |From nine to eight: only one circle less, but four become three. |From twenty to fifteen: five become four. So it depends, if you jump under the next power of two: two, four, eight, sixteen.",
+   "cap": "Under 2, 4, 8, 16 → one flip-flop less"
+  },
+  {
+   "scene": "d1",
+   "say": "Because of the gates! |The flip-flops are the same. |But with five circles, three numbers are unused, not only one. |Every unused number gives two x in every map, one for each input. So six x, instead of two. And you know, what an x does: the rings get bigger, and the gates get smaller. |And you have fewer lines to write, and fewer mistakes to make.",
+   "cap": "More x → bigger rings → fewer gates"
+  },
+  {
+   "scene": "d2",
+   "say": "No, and that's the most common mistake! This is our small detector again. A is start, b is circle one, and c is one zero. A and b have the same outputs, always zero. So at first, they're in one group. But look, where they go with a zero. |A stays in group one, but b goes to c. And there, the next one makes the output one. So two steps later, you can see the difference. Twins must have the same future, not only the same face.",
+   "cap": "Same face and same future"
+  },
+  {
+   "scene": "d3",
+   "say": "Read the question first. |If it says nothing, simply count, and give the start the number zero, because then one clear brings you to the start. |If the numbers are given, take exactly these. Another choice is also a correct machine, but the teacher expects other formulas. |If it says one hot, take one flip-flop for every circle. |And if you shall find a good one, try two or three, and count the letters.",
+   "cap": "Start = 0, then count"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. A machine with ten circles becomes a machine with eight. How many flip-flops do you save? |Number two. P goes to q and r, with output zero. Q goes to p and r, with output zero. R goes to r and p, with output one. Are p and q twins? Use the groups! |Number three. Six circles, one hot: how many flip-flops, and how many ones are inside at every moment? Write it in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Same outputs and the same future: that's a twin, and one of them can go. And the right numbers make the gates small. But if a machine gets really big, then a picture with circles becomes a big knot. So in the next lesson, we learn another picture, that reads like a story, from top to bottom. This is Get Your Roots. See you there.",
+   "cap": "Next: ASM charts"
+  }
+ ]
+}
