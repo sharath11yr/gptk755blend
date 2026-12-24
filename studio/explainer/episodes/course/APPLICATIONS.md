@@ -47,6 +47,8 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 37 NOR gate | Moon computer built from one kind of gate (hook), office that switches off when the last one leaves, game over and the zero flag, NOR flash that starts a computer, pool robot (practice) |
 | 38 XOR gate | two noise pictures that hide a cat (hook), light on the stairs with two switches, pointer on a screen that is always visible, factory camera that finds a missing part on a board, stairs again (practice) |
 | 39 XNOR gate | satellite code found in the noise (hook and example), Wi-Fi packet that only one phone opens, handwriting read by counting equal pixels (XNOR networks), memory game (practice) |
+| 40 NAND universal | drawer with only one kind of chip (hook), a real 7400 wired as an OR, chip area measured in NANDs, Cray-1 with its round sofa and almost one kind of gate |
+| 41 XOR/XNOR from NAND | gate budget of a metro ticket chip (hook), question and secret key in a ticket, a car chip that tests itself with a short number, scrambling long rows of zeros in a cable |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

@@ -52,8 +52,8 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 37. NOR Gate (written)
 38. XOR Gate (written)
 39. XNOR Gate (written)
-40. NAND as a Universal Gate: NOT, AND, OR, NOR
-41. XOR and XNOR from NAND
+40. NAND as a Universal Gate: NOT, AND, OR, NOR (written)
+41. XOR and XNOR from NAND (written)
 42. NOR as a Universal Gate: NOT, OR, AND, NAND
 43. XOR and XNOR from NOR
 44. Gates from Diodes and Resistors

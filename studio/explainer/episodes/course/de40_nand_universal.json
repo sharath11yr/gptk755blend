@@ -1,0 +1,856 @@
+{
+ "id": "de40",
+ "title": "NAND Builds Everything",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "remember": "What a NAND does",
+  "not": "A NOT gate from one NAND",
+  "and": "An AND gate from two NANDs",
+  "orwhy": "An OR gate: first think, then build",
+  "or": "An OR gate from three NANDs",
+  "count": "One, two, three, four",
+  "wire": "Save the project: an OR from a 7400",
+  "size": "Real example 1: the ruler of the chip factory",
+  "cray": "Real example 2: the fastest computer had a sofa",
+  "d1": "Common doubt: may I really join two wires like that?",
+  "d2": "Common doubt: three gates instead of one, is that not a waste?",
+  "d3": "Common doubt: can AND and OR also build everything?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "onedrawer",
+   "acc": "dec",
+   "code": "7400",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 40,
+   "text": "NAND Builds Everything",
+   "size": 0.95
+  },
+  "remember": {
+   "type": "gatelab",
+   "acc": "dec",
+   "kind": "nand",
+   "word": "not all",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "01"
+    },
+    {
+     "at": "0.2",
+     "v": "11"
+    }
+   ]
+  },
+  "not": {
+   "type": "netlab",
+   "acc": "bin",
+   "ins": [
+    {
+     "n": "A",
+     "x": -5.4,
+     "y": 2.0
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "nand",
+     "x": -1.2,
+     "y": 2.0,
+     "s": 1.3,
+     "c": "bin",
+     "in": [
+      "A",
+      "A"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g1",
+     "n": "Y",
+     "x": 2.9,
+     "y": 2.0
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "0"
+    },
+    {
+     "at": "0.2",
+     "v": "1"
+    }
+   ],
+   "tab": {
+    "x": 6.0,
+    "y": 2.6,
+    "heads": [
+     "A",
+     "Y"
+    ],
+    "w": 0.85,
+    "dy": 1.05
+   }
+  },
+  "and": {
+   "type": "netlab",
+   "acc": "oct",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.6,
+     "y": 2.7
+    },
+    {
+     "n": "B",
+     "x": -6.6,
+     "y": 1.3
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "nand",
+     "x": -3.4,
+     "y": 2.0,
+     "s": 0.95,
+     "c": "oct",
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "nand",
+     "x": 0.4,
+     "y": 2.0,
+     "s": 0.95,
+     "c": "bin",
+     "in": [
+      "g1",
+      "g1"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g2",
+     "n": "Y",
+     "x": 3.5,
+     "y": 2.0
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "11"
+    },
+    {
+     "at": "0.2",
+     "v": "10"
+    }
+   ],
+   "tab": {
+    "x": 6.1,
+    "y": 3.2,
+    "heads": [
+     "A",
+     "B",
+     "Y"
+    ],
+    "w": 0.7,
+    "dy": 0.95
+   },
+   "labs": [
+    {
+     "at": "+0.0",
+     "x": -3.4,
+     "y": 0.4,
+     "t": "NAND",
+     "c": "oct",
+     "h": 0.42
+    },
+    {
+     "at": "+0.0",
+     "x": 0.4,
+     "y": 0.4,
+     "t": "used as a NOT",
+     "c": "bin",
+     "h": 0.42
+    }
+   ]
+  },
+  "orwhy": {
+   "type": "netlab",
+   "acc": "dec",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.4,
+     "y": 3.3
+    },
+    {
+     "n": "B",
+     "x": -6.4,
+     "y": 2.2
+    },
+    {
+     "n": "A2",
+     "t": "A",
+     "x": -6.4,
+     "y": 0.7
+    },
+    {
+     "n": "B2",
+     "t": "B",
+     "x": -6.4,
+     "y": -0.4
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "or",
+     "x": -2.6,
+     "y": 2.75,
+     "s": 0.9,
+     "c": "oct",
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "nand",
+     "x": -2.6,
+     "y": 0.15,
+     "s": 0.9,
+     "in": [
+      "A2",
+      "B2"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g1",
+     "n": "",
+     "x": 0.6,
+     "y": 2.75,
+     "c": "oct"
+    },
+    {
+     "of": "g2",
+     "n": "",
+     "x": 0.6,
+     "y": 0.15
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "0000"
+    },
+    {
+     "at": "0.2",
+     "v": "0011"
+    }
+   ],
+   "v0": "1100",
+   "labs": [
+    {
+     "at": "0.1",
+     "x": 4.3,
+     "y": 2.75,
+     "t": "0 only for 0, 0",
+     "c": "oct",
+     "h": 0.55
+    },
+    {
+     "at": "0.2",
+     "x": 4.3,
+     "y": 0.15,
+     "t": "0 only for 1, 1",
+     "c": "dec",
+     "h": 0.55
+    }
+   ]
+  },
+  "or": {
+   "type": "netlab",
+   "acc": "dec",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.6,
+     "y": 3.1
+    },
+    {
+     "n": "B",
+     "x": -6.6,
+     "y": 0.6
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "nand",
+     "x": -2.9,
+     "y": 3.1,
+     "s": 0.8,
+     "c": "oct",
+     "in": [
+      "A",
+      "A"
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "nand",
+     "x": -2.9,
+     "y": 0.6,
+     "s": 0.8,
+     "c": "oct",
+     "in": [
+      "B",
+      "B"
+     ]
+    },
+    {
+     "n": "g3",
+     "k": "nand",
+     "x": 0.8,
+     "y": 1.85,
+     "s": 0.9,
+     "in": [
+      "g1",
+      "g2"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g3",
+     "n": "Y",
+     "x": 3.8,
+     "y": 1.85
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "00"
+    },
+    {
+     "at": "0.2",
+     "v": "01"
+    },
+    {
+     "at": "0.3",
+     "v": "10"
+    },
+    {
+     "at": "0.4",
+     "v": "11"
+    }
+   ],
+   "tab": {
+    "x": 6.3,
+    "y": 3.1,
+    "heads": [
+     "A",
+     "B",
+     "Y"
+    ],
+    "w": 0.68,
+    "dy": 0.95
+   },
+   "labs": [
+    {
+     "at": "+0.0",
+     "x": -2.9,
+     "y": 4.6,
+     "t": "A turned around",
+     "c": "oct",
+     "h": 0.38
+    },
+    {
+     "at": "+0.0",
+     "x": -2.9,
+     "y": -0.9,
+     "t": "B turned around",
+     "c": "oct",
+     "h": 0.38
+    }
+   ]
+  },
+  "count": {
+   "type": "gatecount",
+   "acc": "dec",
+   "kind": "nand",
+   "rows": [
+    [
+     "NOT",
+     1
+    ],
+    [
+     "AND",
+     2
+    ],
+    [
+     "OR",
+     3
+    ],
+    [
+     "NOR",
+     4
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "wire": {
+   "type": "wire7400",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ],
+   "st": [
+    {
+     "at": "0.5",
+     "v": "10"
+    },
+    {
+     "at": "0.6",
+     "v": "00"
+    }
+   ]
+  },
+  "size": {
+   "type": "chipsize",
+   "acc": "bin",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "cray": {
+   "type": "roundsofa",
+   "acc": "dec",
+   "steps": [
+    "0.1"
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "joined",
+   "steps": [
+    "+0.0",
+    "0.1"
+   ]
+  },
+  "d2": {
+   "acc": "dec",
+   "type": "netlab",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.6,
+     "y": 4.2,
+     "t": "A"
+    },
+    {
+     "n": "B",
+     "x": -6.6,
+     "y": 3.45,
+     "t": "B"
+    },
+    {
+     "n": "C",
+     "x": -6.6,
+     "y": 2.5,
+     "t": "C"
+    },
+    {
+     "n": "D",
+     "x": -6.6,
+     "y": 1.75,
+     "t": "D"
+    },
+    {
+     "n": "A2",
+     "x": -6.6,
+     "y": 0.85,
+     "t": "A"
+    },
+    {
+     "n": "B2",
+     "x": -6.6,
+     "y": 0.1,
+     "t": "B"
+    },
+    {
+     "n": "C2",
+     "x": -6.6,
+     "y": -0.75,
+     "t": "C"
+    },
+    {
+     "n": "D2",
+     "x": -6.6,
+     "y": -1.5,
+     "t": "D"
+    }
+   ],
+   "gs": [
+    {
+     "n": "a1",
+     "k": "and",
+     "x": -3.4,
+     "y": 3.83,
+     "s": 0.55,
+     "c": "oct",
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "n": "a2",
+     "k": "and",
+     "x": -3.4,
+     "y": 2.12,
+     "s": 0.55,
+     "c": "oct",
+     "in": [
+      "C",
+      "D"
+     ]
+    },
+    {
+     "n": "o",
+     "k": "or",
+     "x": -0.4,
+     "y": 2.98,
+     "s": 0.62,
+     "c": "hex",
+     "in": [
+      "a1",
+      "a2"
+     ]
+    },
+    {
+     "n": "n1",
+     "k": "nand",
+     "x": -3.4,
+     "y": 0.48,
+     "s": 0.55,
+     "in": [
+      "A2",
+      "B2"
+     ]
+    },
+    {
+     "n": "n2",
+     "k": "nand",
+     "x": -3.4,
+     "y": -1.12,
+     "s": 0.55,
+     "in": [
+      "C2",
+      "D2"
+     ]
+    },
+    {
+     "n": "n3",
+     "k": "nand",
+     "x": -0.4,
+     "y": -0.32,
+     "s": 0.62,
+     "in": [
+      "n1",
+      "n2"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "o",
+     "n": "",
+     "x": 2.3,
+     "y": 2.98,
+     "c": "hex"
+    },
+    {
+     "of": "n3",
+     "n": "",
+     "x": 2.3,
+     "y": -0.32
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "11001100"
+    },
+    {
+     "at": "0.2",
+     "v": "01100110"
+    },
+    {
+     "at": "0.3",
+     "v": "01110111"
+    }
+   ],
+   "labs": [
+    {
+     "at": "+0.0",
+     "x": 5.3,
+     "y": 2.98,
+     "t": "2 ANDs and an OR",
+     "c": "hex",
+     "h": 0.44
+    },
+    {
+     "at": "0.1",
+     "x": 5.3,
+     "y": -0.32,
+     "t": "3 NANDs, same answer",
+     "c": "dec",
+     "h": 0.44
+    }
+   ]
+  },
+  "d3": {
+   "acc": "red",
+   "type": "netlab",
+   "ins": [
+    {
+     "n": "A",
+     "x": -6.4,
+     "y": 3.4
+    },
+    {
+     "n": "B",
+     "x": -6.4,
+     "y": 2.2
+    },
+    {
+     "n": "C",
+     "x": -6.4,
+     "y": 0.8
+    },
+    {
+     "n": "D",
+     "x": -6.4,
+     "y": -0.4
+    }
+   ],
+   "gs": [
+    {
+     "n": "g1",
+     "k": "and",
+     "x": -3.2,
+     "y": 2.8,
+     "s": 0.75,
+     "c": "oct",
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "n": "g2",
+     "k": "or",
+     "x": -3.2,
+     "y": 0.2,
+     "s": 0.75,
+     "c": "hex",
+     "in": [
+      "C",
+      "D"
+     ]
+    },
+    {
+     "n": "g3",
+     "k": "or",
+     "x": 0.0,
+     "y": 1.5,
+     "s": 0.75,
+     "c": "hex",
+     "in": [
+      "g1",
+      "g2"
+     ]
+    }
+   ],
+   "outs": [
+    {
+     "of": "g3",
+     "n": "Y",
+     "x": 2.9,
+     "y": 1.5
+    }
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "1111"
+    }
+   ],
+   "labs": [
+    {
+     "at": "0.1",
+     "x": 5.6,
+     "y": 1.5,
+     "t": "never a 0!",
+     "c": "red",
+     "h": 0.55
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "NAND, inputs joined = ?",
+     "bin"
+    ],
+    [
+     "How many NANDs for an AND?",
+     "oct"
+    ],
+    [
+     "Which gate is this?",
+     "dec"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "nandq": "nand"
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "orwhy",
+  "count",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "It is Sunday evening, and your project must be ready tomorrow. |You need an AND gate, an OR gate, and a NOT gate. You open the drawer, and there is only one kind of chip, |seventy four hundred, the NAND. The shops are closed. Is your project lost? No! One kind of gate is enough for everything.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson forty. |Today, we build all the other gates, and we use only NAND. A gate, that can do this, is called a universal gate.",
+   "cap": ""
+  },
+  {
+   "scene": "remember",
+   "say": "First, remember the NAND. Its words are, not all. |If there is a zero somewhere, the answer is one. |Only if both are one, the answer is zero. With this one sentence, we can build everything.",
+   "cap": "Both 1 → 0. Everything else → 1"
+  },
+  {
+   "scene": "not",
+   "say": "We need a NOT. It has one input, but the NAND has two. So what do we do? We simply connect both inputs together. |A is zero, so both are zero. Not all, out comes a one. |A is one, so both are one. All of them, out comes a zero. That is a NOT gate, from only one NAND.",
+   "cap": "NOT = 1 NAND, inputs joined"
+  },
+  {
+   "scene": "and",
+   "say": "Now the AND. The NAND is an AND, that is turned around. So we turn it around once more, and it is an AND again! |One and one. The first NAND says zero, the second one makes a one. |One and zero. The first one says one, the second one makes a zero. Correct! Two NAND gates.",
+   "cap": "AND = 2 NANDs: turn it around again"
+  },
+  {
+   "scene": "orwhy",
+   "say": "Now the OR. Do not learn it, think! |When is an OR zero? Only in one case, if both inputs are zero. |And when is a NAND zero? Also only in one case, but if both inputs are one. Do you see it? They are almost the same. We only have to turn both inputs around, before they go into the NAND!",
+   "cap": "Turn both inputs around first"
+  },
+  {
+   "scene": "or",
+   "say": "So two NANDs turn the inputs around, and the third one gives the answer. Let us test all four lines. |Zero, zero. Both become one, the NAND says zero. |Zero, one. One of them is a zero now, so one. |One, zero. One again. |One, one. Both become zero, and out comes a one. It is an OR! Three NAND gates.",
+   "cap": "OR = 3 NANDs"
+  },
+  {
+   "scene": "count",
+   "say": "And now look, how easy it is to remember. |NOT, one gate. |AND, two gates. |OR, three gates. |And a NOR is an OR with a NOT behind it, so four gates. One, two, three, four! And with NOT, AND and OR, you can build every digital circuit in the world.",
+   "cap": "NOT 1, AND 2, OR 3, NOR 4"
+  },
+  {
+   "scene": "wire",
+   "say": "Back to your project. This is a real seventy four hundred, with four NANDs inside. |Wire A goes to leg one and leg two. |Wire B goes to leg four and leg five. |Leg three goes over to leg ten, and leg six goes over to leg nine. |And at leg eight, there is your OR! |Press A, and the lamp is on. |Release it, and it is off. And one NAND in the chip is still free.",
+   "cap": "An OR gate for tomorrow"
+  },
+  {
+   "scene": "size",
+   "say": "How big is a chip? You could measure it in square millimetres. But the engineers like to measure it in NAND gates! |One small NAND is the unit, like one metre. |An XOR is about as big as two of them. |And then they say, for example, this chip has a size of one million gates. They mean one million NANDs. So the NAND is the ruler of the whole industry.",
+   "cap": "1 NAND = the unit"
+  },
+  {
+   "scene": "cray",
+   "say": "In nineteen seventy six, this was the fastest computer in the world. It was called Cray one, and it had a round sofa! The power supplies were hidden under the seats. |Its processor had two hundred and thirty thousand gates, and almost all of them were in one single kind of chip, with NAND gates inside. One simple gate, but used in a very clever way.",
+   "cap": "230,000 gates, almost one kind"
+  },
+  {
+   "scene": "d1",
+   "say": "Two inputs, yes! One output gives the bit, and two inputs listen to it. That is like one teacher and two students. |But never join two outputs! One says one, and connects the wire to five volts. The other one says zero, and connects it to ground. Now the current runs directly from five volts to ground. That is a short circuit, and the chip gets hot, or even dies. So, inputs together, fine. Outputs together, never.",
+   "cap": "Inputs together: yes. Outputs: never!"
+  },
+  {
+   "scene": "d2",
+   "say": "For one single OR, yes. But look at a real circuit. Two ANDs, and an OR behind them. |If you replace every one of these gates by a NAND, the same picture gives the same answer! Why? The balls after the ANDs, and the balls that we need before the OR, cancel each other. NOT NOT is nothing. |Test it with other bits. The same. |Again, the same. So three gates stay three gates, and you need only one kind of chip.",
+   "cap": "AND, AND, OR = NAND, NAND, NAND"
+  },
+  {
+   "scene": "d3",
+   "say": "No! Take as many AND and OR gates as you like, and build whatever you want. |Now give a one to every input. One and one is one. One or one is one. All the way to the end, there will always be a one. You can never get a zero out of only ones, so you can never build a NOT. The secret of the NAND is its small ball, the NOT, that is already inside.",
+   "cap": "Without a NOT inside, no gate is universal"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. You join both inputs of a NAND. Which gate is it now? |Number two. How many NANDs do you need for one AND? And |number three. Here are three NAND gates. Try all four lines, and tell me, which gate this is. Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now, no closed shop can stop you any more. But two gates are still missing, XOR and XNOR. With a clever trick, we need only four NANDs for the XOR. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: XOR and XNOR from NAND"
+  }
+ ],
+ "letterA": "gate"
+}
