@@ -1,0 +1,2610 @@
+{
+ "id": "s5",
+ "title": "Timers, PWM, Interrupts, ADC, DMA, Sleep",
+ "yt": {},
+ "chapters": {
+  "title": "",
+  "timer": "The timer: a kitchen clock in the chip",
+  "tcalc": "Worked examples: any time you like",
+  "pwm": "PWM: how a pin makes half power",
+  "pwmx": "Worked examples: which compare value?",
+  "servo": "Real example: a servo reads the length of a pulse",
+  "bell": "Interrupts: the door bell",
+  "isr": "What happens in the core when it rings?",
+  "prio": "Two bells at the same time?",
+  "adc": "ADC: from a voltage to a number",
+  "sar": "How does it find the number? A guessing game",
+  "adcx": "Worked examples: and back again",
+  "dma": "DMA: a porter for the data",
+  "dog": "The watchdog: who wakes a frozen program?",
+  "sleep": "Sleep: from hours to years",
+  "avg": "Worked example: a sensor in the garden",
+  "d1": "Common doubt: why does my main not see the change?",
+  "d2": "Common doubt: is a delay always bad?",
+  "recap": "Everybody has a job"
+ },
+ "sets": {
+  "title": {
+   "type": "title",
+   "over": "STM32 COMPLETE COURSE",
+   "sub": "Part 5 of 8",
+   "text": "The Helpers",
+   "size": 1.2
+  },
+  "timer": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -6.2,
+     "y": 3.0,
+     "w": 2.4,
+     "h": 1.4,
+     "t": [
+      "clock",
+      "72 MHz"
+     ],
+     "c": "oct",
+     "th": 0.5,
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.9,
+       3.0
+      ],
+      [
+       -4.1,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -2.6,
+     "y": 3.0,
+     "w": 2.8,
+     "h": 1.4,
+     "t": [
+      "prescaler",
+      "÷ 7200"
+     ],
+     "c": "hex",
+     "th": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.1,
+       3.0
+      ],
+      [
+       -0.3,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 1.6,
+     "y": 3.0,
+     "w": 3.6,
+     "h": 1.4,
+     "t": [
+      "counter",
+      ""
+     ],
+     "c": "dec",
+     "th": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "num",
+     "x": 1.6,
+     "y": 2.7,
+     "z": 0.16,
+     "v": 0,
+     "h": 0.55,
+     "c": "white",
+     "mv": [
+      [
+       "0.2",
+       {
+        "v": 9999,
+        "lin": 1
+       },
+       100
+      ],
+      [
+       "0.3",
+       {
+        "v": 0
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "v": 9999,
+        "lin": 1
+       },
+       100
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.5,
+       3.0
+      ],
+      [
+       4.4,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "led",
+     "x": 5.6,
+     "y": 3.1,
+     "w": 0.7,
+     "c": "bin",
+     "on": 0,
+     "mv": [
+      [
+       "0.3",
+       {
+        "on": 1,
+        "bl": 15
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "ana",
+     "x": -0.6,
+     "y": 0.3,
+     "w": 12.5,
+     "h": 1.6,
+     "fn": "saw",
+     "n": 3,
+     "c": "dec",
+     "u": 0.02,
+     "mv": [
+      [
+       "0.2",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       200
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "the core is free the whole time",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "tcalc": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "I want",
+    "÷ prescaler",
+    "ticks in 1 s",
+    "count to"
+   ],
+   "cds": [
+    "dec",
+    "hex",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    4.4,
+    3.4,
+    3.4,
+    3.4
+   ],
+   "ink": 1,
+   "dy": 1.05,
+   "body": [
+    [
+     "1 time in 1 s",
+     "7200",
+     "10,000",
+     "10,000"
+    ],
+    [
+     "1000 times in 1 s",
+     "72",
+     "1,000,000",
+     "1000"
+    ],
+    [
+     "50 times in 1 s",
+     "72",
+     "1,000,000",
+     "20,000"
+    ],
+    [
+     "25,000 times in 1 s",
+     "1",
+     "72,000,000",
+     "2880"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "pwm": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -6.6,
+     "y": 3.6,
+     "t": "counter",
+     "h": 0.42,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "ana",
+     "x": -0.5,
+     "y": 3.4,
+     "w": 10.2,
+     "h": 1.9,
+     "fn": "saw",
+     "n": 3,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -5.6,
+       2.93
+      ],
+      [
+       4.6,
+       2.93
+      ]
+     ],
+     "w": 0.07,
+     "c": "red",
+     "glow": 0.7,
+     "till": "0.3",
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -5.6,
+       3.87
+      ],
+      [
+       4.6,
+       3.87
+      ]
+     ],
+     "w": 0.07,
+     "c": "red",
+     "glow": 0.7,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -6.6,
+     "y": 2.85,
+     "t": "compare",
+     "h": 0.38,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "wave",
+     "x": -0.5,
+     "y": 1.15,
+     "w": 10.2,
+     "h": 0.9,
+     "t": "111110000000000000001111100000000000000011111000000000000000",
+     "c": "bin",
+     "n": "pin",
+     "mv": [
+      [
+       "0.3",
+       {
+        "t": "111111111111111000001111111111111110000011111111111111100000"
+       },
+       1
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "fan",
+     "x": 6.6,
+     "y": 1.6,
+     "s": 0.9,
+     "v": 0,
+     "mv": [
+      [
+       "0.2",
+       {
+        "v": 0.09
+       },
+       30
+      ],
+      [
+       "0.3",
+       {
+        "v": 0.33
+       },
+       40
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 6.6,
+     "y": -0.05,
+     "t": "25 %",
+     "h": 0.6,
+     "c": "bin",
+     "till": "0.3",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 6.6,
+     "y": -0.05,
+     "t": "75 %",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -0.5,
+     "y": -0.6,
+     "t": "on time ÷ whole time = power",
+     "h": 0.55,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "pwmx": {
+   "type": "stab",
+   "acc": "bin",
+   "hd": [
+    "what",
+    "whole period",
+    "share",
+    "compare"
+   ],
+   "cds": [
+    "oct",
+    "dec",
+    "hex",
+    "bin"
+   ],
+   "ws": [
+    4.6,
+    3.4,
+    2.8,
+    3.2
+   ],
+   "ink": 2,
+   "body": [
+    [
+     "LED, a little light",
+     "1000",
+     "10 %",
+     "100"
+    ],
+    [
+     "motor, 3 quarters",
+     "3600",
+     "75 %",
+     "2700"
+    ],
+    [
+     "PC fan, 40 %",
+     "2880",
+     "40 %",
+     "1152"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "servo": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "servo",
+     "x": -4.4,
+     "y": 2.4,
+     "s": 1.35,
+     "v": 90,
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 180
+       },
+       22
+      ],
+      [
+       "0.2",
+       {
+        "v": 90
+       },
+       22
+      ],
+      [
+       "0.3",
+       {
+        "v": 0
+       },
+       22
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "wave",
+     "x": 3.3,
+     "y": 2.7,
+     "w": 7.4,
+     "h": 1.1,
+     "t": "0110000000000000",
+     "c": "oct",
+     "mv": [
+      [
+       "0.1",
+       {
+        "t": "0110000000000000"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "t": "0111000000000000"
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "t": "0111100000000000"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0.9,
+     "y": 0.7,
+     "w": 2.4,
+     "h": 1.2,
+     "t": [
+      "1000",
+      "1.0 ms"
+     ],
+     "c": "dec",
+     "th": 0.52,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 3.5,
+     "y": 0.7,
+     "w": 2.4,
+     "h": 1.2,
+     "t": [
+      "1500",
+      "1.5 ms"
+     ],
+     "c": "bin",
+     "th": 0.52,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 6.1000000000000005,
+     "y": 0.7,
+     "w": 2.4,
+     "h": 1.2,
+     "t": [
+      "2000",
+      "2.0 ms"
+     ],
+     "c": "red",
+     "th": 0.52,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "period 20,000 µs = 20 ms, 50 times in 1 second",
+     "h": 0.5,
+     "c": "soft",
+     "at": "0.4"
+    }
+   ]
+  },
+  "bell": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 4.3,
+     "t": "asking all the time",
+     "h": 0.5,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "chip",
+     "x": -5.6,
+     "y": 2.6,
+     "w": 1.7,
+     "n": 9,
+     "t": [
+      "core"
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "btn",
+     "x": -2.4,
+     "y": 2.6,
+     "s": 0.7,
+     "v": 0,
+     "at": "+0.0"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.4,
+       2.6
+      ],
+      [
+       -3.1,
+       2.6
+      ]
+     ],
+     "n": 3,
+     "sp": 24,
+     "t": "?",
+     "w": 0.36,
+     "h": 0.42,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.9,
+     "t": "pressed? pressed? pressed?",
+     "h": 0.42,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 4.3,
+     "t": "door bell",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "chip",
+     "x": 2.6,
+     "y": 2.6,
+     "w": 1.7,
+     "n": 9,
+     "t": [
+      "core"
+     ],
+     "on": 0,
+     "mv": [
+      [
+       "0.2",
+       {
+        "on": 1
+       },
+       4
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "btn",
+     "x": 6.2,
+     "y": 2.6,
+     "s": 0.7,
+     "v": 0,
+     "mv": [
+      [
+       "0.2",
+       {
+        "v": 1
+       },
+       4
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "go",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.4,
+       2.6
+      ],
+      [
+       3.9,
+       2.6
+      ]
+     ],
+     "t": "!",
+     "w": 0.5,
+     "h": 0.6,
+     "c": "bin",
+     "ln": 14,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.9,
+     "t": "does other work, or sleeps",
+     "h": 0.42,
+     "c": "soft",
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.9,
+     "t": "comes at once",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "12 ticks ÷ 72 MHz = 0.17 µs",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "isr": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "code",
+     "x": -5.0,
+     "y": 2.6,
+     "w": 5.0,
+     "title": "main",
+     "lh": 0.58,
+     "lines": [
+      "a = a + 1;",
+      "b = a * 3;",
+      "show(b);"
+     ],
+     "hl": 1,
+     "mv": [
+      [
+       "0.4",
+       {
+        "hl": 2
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 5.0,
+     "y": 2.6,
+     "w": 5.0,
+     "title": "void TIM2_IRQHandler()",
+     "lh": 0.58,
+     "lines": [
+      [
+       "clear the flag",
+       "red"
+      ],
+      [
+       "read the sensor",
+       "bin"
+      ],
+      [
+       "go back",
+       "dec"
+      ]
+     ],
+     "hl": 0,
+     "mv": [
+      [
+       "0.4",
+       {
+        "hl": -1
+       },
+       1
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "mem",
+     "x": 0,
+     "y": 2.7,
+     "w": 2.6,
+     "h": 0.5,
+     "row": -1,
+     "rows": [
+      [
+       "",
+       "8 registers",
+       "dec"
+      ],
+      [
+       "",
+       "on the stack",
+       "dec"
+      ]
+     ],
+     "till": "0.4",
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.4,
+       1.3
+      ],
+      [
+       -2.4,
+       0.3
+      ],
+      [
+       2.6,
+       0.3
+      ],
+      [
+       2.6,
+       1.6
+      ]
+     ],
+     "c": "bin",
+     "till": "0.4",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "look up the address in the table",
+     "h": 0.45,
+     "c": "bin",
+     "till": "0.4",
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.6,
+       1.6
+      ],
+      [
+       2.6,
+       0.3
+      ],
+      [
+       -2.4,
+       0.3
+      ],
+      [
+       -2.4,
+       1.3
+      ]
+     ],
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "take everything back",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "keep it short: read, note, go back",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.5"
+    }
+   ]
+  },
+  "prio": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -6.6,
+     "y": 3.7,
+     "t": "stop button",
+     "h": 0.46,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -6.6,
+     "y": 2.2,
+     "t": "sensor",
+     "h": 0.46,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -6.6,
+     "y": 0.7000000000000002,
+     "t": "main",
+     "h": 0.46,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -3.6,
+     "y": 0.7,
+     "w": 2.6,
+     "h": 0.9,
+     "t": "work",
+     "c": "oct",
+     "th": 0.45,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -1.0,
+     "y": 2.2,
+     "w": 2.4,
+     "h": 0.9,
+     "t": "measure",
+     "c": "dec",
+     "th": 0.45,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.6,
+     "y": 3.7,
+     "w": 2.4,
+     "h": 0.9,
+     "t": "STOP motor",
+     "c": "red",
+     "th": 0.45,
+     "on": 1,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.0,
+     "y": 2.2,
+     "w": 2.2,
+     "h": 0.9,
+     "t": "measure",
+     "c": "dec",
+     "th": 0.45,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 6.3,
+     "y": 0.7,
+     "w": 2.2,
+     "h": 0.9,
+     "t": "work",
+     "c": "oct",
+     "th": 0.45,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "16 levels: small number = more important",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.5"
+    }
+   ]
+  },
+  "adc": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "lm35",
+     "x": -6.3,
+     "y": 2.6,
+     "s": 0.95,
+     "at": "+0.0"
+    },
+    {
+     "k": "num",
+     "x": -6.3,
+     "y": 4.1,
+     "v": 25,
+     "b": " °C",
+     "h": 0.5,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -5.5,
+       2.6
+      ],
+      [
+       -4.3,
+       2.6
+      ]
+     ],
+     "w": 0.1,
+     "c": "dec",
+     "glow": 0.6,
+     "at": "+0.0"
+    },
+    {
+     "k": "tank",
+     "x": -3.5,
+     "y": 2.0,
+     "w": 1.1,
+     "h": 3.7,
+     "v": 0.076,
+     "c": "dec",
+     "t": [
+      "250 mV"
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -2.2,
+     "y": 3.8,
+     "t": "3300 mV",
+     "h": 0.38,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -2.3,
+     "y": 0.2,
+     "t": "0 mV",
+     "h": 0.38,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0.3,
+       0.2
+      ],
+      [
+       0.3,
+       0.54
+      ],
+      [
+       0.62,
+       0.54
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0.62,
+       0.54
+      ],
+      [
+       0.62,
+       0.8800000000000001
+      ],
+      [
+       0.94,
+       0.8800000000000001
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0.94,
+       0.8800000000000001
+      ],
+      [
+       0.94,
+       1.22
+      ],
+      [
+       1.26,
+       1.22
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.26,
+       1.22
+      ],
+      [
+       1.26,
+       1.56
+      ],
+      [
+       1.58,
+       1.56
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.58,
+       1.56
+      ],
+      [
+       1.58,
+       1.9000000000000001
+      ],
+      [
+       1.9,
+       1.9000000000000001
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.9000000000000001,
+       1.9000000000000001
+      ],
+      [
+       1.9000000000000001,
+       2.24
+      ],
+      [
+       2.22,
+       2.24
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.2199999999999998,
+       2.24
+      ],
+      [
+       2.2199999999999998,
+       2.5800000000000005
+      ],
+      [
+       2.54,
+       2.5800000000000005
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.54,
+       2.5800000000000005
+      ],
+      [
+       2.54,
+       2.9200000000000004
+      ],
+      [
+       2.8600000000000003,
+       2.9200000000000004
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.86,
+       2.9200000000000004
+      ],
+      [
+       2.86,
+       3.2600000000000002
+      ],
+      [
+       3.18,
+       3.2600000000000002
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.1799999999999997,
+       3.2600000000000002
+      ],
+      [
+       3.1799999999999997,
+       3.6000000000000005
+      ],
+      [
+       3.5,
+       3.6000000000000005
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": -0.35,
+     "t": "4096 small steps",
+     "h": 0.45,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.8,
+     "y": 3.4,
+     "t": "3300 ÷ 4096",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.8,
+     "y": 2.6,
+     "t": "1 step = 0.8 mV",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.8,
+     "y": 1.4,
+     "t": "250 ÷ 3300 × 4096",
+     "h": 0.45,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "num",
+     "x": 5.8,
+     "y": 0.5,
+     "v": 0,
+     "h": 0.95,
+     "c": "bin",
+     "mv": [
+      [
+       "0.3",
+       {
+        "v": 310
+       },
+       24
+      ]
+     ],
+     "at": "0.3"
+    }
+   ]
+  },
+  "sar": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "tank",
+     "x": -5.9,
+     "y": 1.5,
+     "w": 1.4,
+     "h": 4.6,
+     "v": 0.303,
+     "c": "dec",
+     "t": [
+      "1000 mV"
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -6.9,
+       1.4999999999999998
+      ],
+      [
+       -4.9,
+       1.4999999999999998
+      ]
+     ],
+     "w": 0.1,
+     "c": "red",
+     "glow": 0.8,
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -6.9,
+       0.34999999999999987
+      ],
+      [
+       -4.9,
+       0.34999999999999987
+      ]
+     ],
+     "w": 0.1,
+     "c": "red",
+     "glow": 0.8,
+     "till": "0.3",
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -6.9,
+       0.9249999999999998
+      ],
+      [
+       -4.9,
+       0.9249999999999998
+      ]
+     ],
+     "w": 0.1,
+     "c": "red",
+     "glow": 0.8,
+     "till": "0.4",
+     "at": "0.3"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -6.9,
+       0.6375
+      ],
+      [
+       -4.9,
+       0.6375
+      ]
+     ],
+     "w": 0.1,
+     "c": "red",
+     "glow": 0.8,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": -0.9,
+     "y": 3.7,
+     "w": 5.6,
+     "h": 0.88,
+     "t": "more than 1650 ?",
+     "c": "white",
+     "th": 0.46,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.1,
+     "y": 3.7,
+     "t": "no",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "tile",
+     "x": 4.9,
+     "y": 3.7,
+     "t": "0",
+     "w": 0.72,
+     "c": "bin",
+     "on0": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -0.9,
+     "y": 2.6500000000000004,
+     "w": 5.6,
+     "h": 0.88,
+     "t": "more than 825 ?",
+     "c": "white",
+     "th": 0.46,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.1,
+     "y": 2.6500000000000004,
+     "t": "yes",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "tile",
+     "x": 4.9,
+     "y": 2.6500000000000004,
+     "t": "1",
+     "w": 0.72,
+     "c": "bin",
+     "on0": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -0.9,
+     "y": 1.6,
+     "w": 5.6,
+     "h": 0.88,
+     "t": "more than 1238 ?",
+     "c": "white",
+     "th": 0.46,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.1,
+     "y": 1.6,
+     "t": "no",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "tile",
+     "x": 4.9,
+     "y": 1.6,
+     "t": "0",
+     "w": 0.72,
+     "c": "bin",
+     "on0": 1,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -0.9,
+     "y": 0.5499999999999998,
+     "w": 5.6,
+     "h": 0.88,
+     "t": "more than 1031 ?",
+     "c": "white",
+     "th": 0.46,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 3.1,
+     "y": 0.5499999999999998,
+     "t": "no",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "tile",
+     "x": 4.9,
+     "y": 0.5499999999999998,
+     "t": "0",
+     "w": 0.72,
+     "c": "bin",
+     "on0": 1,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": -0.9,
+     "t": "12 questions → 010011011001 = 1241",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.5"
+    }
+   ]
+  },
+  "adcx": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "ADC says",
+    "× 3300 ÷ 4096",
+    "÷ 10 mV",
+    "or: half battery"
+   ],
+   "cds": [
+    "bin",
+    "dec",
+    "red",
+    "hex"
+   ],
+   "ws": [
+    2.8,
+    4.0,
+    3.2,
+    4.2
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "310",
+     "250 mV",
+     "25 °C",
+     ""
+    ],
+    [
+     "496",
+     "400 mV",
+     "40 °C",
+     ""
+    ],
+    [
+     "2482",
+     "2000 mV",
+     "",
+     "× 2 = 4 V battery"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "dma": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 3.2,
+     "w": 2.8,
+     "h": 1.3,
+     "t": [
+      "ADC",
+      "4001244C"
+     ],
+     "c": "dec",
+     "th": 0.5,
+     "at": "+0.0"
+    },
+    {
+     "k": "grid",
+     "x": 5.2,
+     "y": 2.7,
+     "n": 100,
+     "cols": 10,
+     "w": 0.26,
+     "v": 0,
+     "c": "bin",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 14,
+        "lin": 1
+       },
+       120
+      ],
+      [
+       "0.2",
+       {
+        "v": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "v": 100,
+        "lin": 1
+       },
+       170
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 4.55,
+     "t": "SRAM: 100 values",
+     "h": 0.42,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "chip",
+     "x": 0,
+     "y": 0.7,
+     "w": 1.9,
+     "n": 10,
+     "t": [
+      "core"
+     ],
+     "on": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "on": 0
+       },
+       6
+      ],
+      [
+       "0.4",
+       {
+        "on": 1
+       },
+       4
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.2,
+       3.0
+      ],
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       0.9,
+       1.0
+      ],
+      [
+       3.4,
+       2.6
+      ]
+     ],
+     "c": "dec",
+     "n": 3,
+     "sp": 80,
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.75,
+     "t": "the core carries every value",
+     "h": 0.5,
+     "c": "red",
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 3.2,
+     "w": 2.6,
+     "h": 1.1,
+     "t": [
+      "DMA"
+     ],
+     "c": "bin",
+     "th": 0.6,
+     "on": 1,
+     "at": "0.2"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.1,
+       3.2
+      ],
+      [
+       3.6,
+       3.2
+      ]
+     ],
+     "c": "dec",
+     "n": 9,
+     "sp": 50,
+     "w": 0.16,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.75,
+     "t": "core: free, or asleep",
+     "h": 0.5,
+     "c": "bin",
+     "till": "0.4",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.75,
+     "t": "ready! 1 bell for 100 values",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "dog": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "dog",
+     "x": -5.4,
+     "y": 1.9,
+     "s": 1.3,
+     "on": 0,
+     "at": "+0.0"
+    },
+    {
+     "k": "bar",
+     "x": 1.8,
+     "y": 3.3,
+     "w": 8.6,
+     "h": 0.75,
+     "v": 1,
+     "c": "bin",
+     "t": [
+      "dog counts down"
+     ],
+     "mv": [
+      [
+       "+0.5",
+       {
+        "v": 0.4,
+        "lin": 1
+       },
+       90
+      ],
+      [
+       "0.1",
+       {
+        "v": 1
+       },
+       5
+      ],
+      [
+       "0.1",
+       {
+        "v": 0.35,
+        "lin": 1
+       },
+       90
+      ],
+      [
+       "0.2",
+       {
+        "v": 0.35
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "v": 0,
+        "c": "red",
+        "lin": 1
+       },
+       100
+      ],
+      [
+       "0.3",
+       {
+        "v": 1,
+        "c": "bin"
+       },
+       5
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.0,
+     "t": "program: I am alive!  → full again",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.1,
+     "t": "program hangs … nobody feeds the dog",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 0.2,
+     "t": "0 → RESET, the chip starts again",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0.6,
+     "y": -1.1,
+     "t": "40 kHz ÷ 64 = 625 in 1 s:  625 → 1 s,  1250 → 2 s,  2500 → 4 s",
+     "h": 0.46,
+     "c": "hex",
+     "at": "0.4"
+    }
+   ]
+  },
+  "sleep": {
+   "type": "stab",
+   "acc": "hex",
+   "hd": [
+    "mode",
+    "current",
+    "500 mAh last for",
+    "what still works"
+   ],
+   "cds": [
+    "oct",
+    "dec",
+    "bin",
+    "hex"
+   ],
+   "ws": [
+    2.8,
+    2.6,
+    3.8,
+    5.0
+   ],
+   "ink": 1,
+   "dy": 1.05,
+   "body": [
+    [
+     "Run",
+     "36 mA",
+     "14 hours",
+     "everything"
+    ],
+    [
+     "Sleep",
+     "14.4 mA",
+     "35 hours",
+     "all helpers, core stops"
+    ],
+    [
+     "Stop",
+     "14 µA",
+     "4 years",
+     "SRAM stays, clocks off"
+    ],
+    [
+     "Standby",
+     "2 µA",
+     "28 years",
+     "only a small rest"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "avg": {
+   "type": "stage",
+   "acc": "hex",
+   "o": [
+    {
+     "k": "lm35",
+     "x": -6.2,
+     "y": 2.7,
+     "s": 0.95,
+     "at": "+0.0"
+    },
+    {
+     "k": "batt",
+     "x": 6.3,
+     "y": 2.5,
+     "s": 0.9,
+     "v": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "v": 0.9
+       },
+       40
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -3.6,
+     "y": 3.2,
+     "w": 1.9,
+     "h": 0.55,
+     "t": "sleep",
+     "c": "hex",
+     "th": 0.36,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -1.6,
+     "y": 3.2,
+     "w": 1.9,
+     "h": 0.55,
+     "t": "sleep",
+     "c": "hex",
+     "th": 0.36,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0.3999999999999999,
+     "y": 3.2,
+     "w": 1.9,
+     "h": 0.55,
+     "t": "sleep",
+     "c": "hex",
+     "th": 0.36,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 2.4,
+     "y": 3.2,
+     "w": 1.9,
+     "h": 0.55,
+     "t": "sleep",
+     "c": "hex",
+     "th": 0.36,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": 3.2,
+     "w": 1.9,
+     "h": 0.55,
+     "t": "sleep",
+     "c": "hex",
+     "th": 0.36,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -2.6,
+     "y": 3.55,
+     "w": 0.12,
+     "h": 1.3,
+     "t": "",
+     "c": "red",
+     "bc": "red",
+     "glow": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -0.6000000000000001,
+     "y": 3.55,
+     "w": 0.12,
+     "h": 1.3,
+     "t": "",
+     "c": "red",
+     "bc": "red",
+     "glow": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.4,
+     "y": 3.55,
+     "w": 0.12,
+     "h": 1.3,
+     "t": "",
+     "c": "red",
+     "bc": "red",
+     "glow": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 3.4,
+     "y": 3.55,
+     "w": 0.12,
+     "h": 1.3,
+     "t": "",
+     "c": "red",
+     "bc": "red",
+     "glow": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0.3,
+     "y": 1.9,
+     "t": "awake: 1 s in 10 minutes",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0.3,
+     "y": 0.9,
+     "t": "36 mA ÷ 600 = 0.06 mA    + sleep 0.014 mA",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.3,
+     "y": -0.2,
+     "t": "500 ÷ 0.074 = 6757 hours",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0.3,
+     "y": -1.2,
+     "t": "281 days",
+     "h": 0.95,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "stage",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.9,
+     "y": 2.8,
+     "w": 6.6,
+     "lh": 0.6,
+     "title": "main.c",
+     "lines": [
+      "int ready = 0;",
+      "while (ready == 0) { }",
+      "show();"
+     ],
+     "hl": 1,
+     "till": "0.3",
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": -3.9,
+     "y": 2.8,
+     "w": 6.6,
+     "lh": 0.6,
+     "title": "main.c",
+     "lines": [
+      [
+       "volatile int ready = 0;",
+       "bin"
+      ],
+      "while (ready == 0) { }",
+      "show();"
+     ],
+     "hl": 2,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": 3.4,
+     "w": 5.4,
+     "h": 1.1,
+     "t": [
+      "SRAM: ready = 0"
+     ],
+     "c": "bin",
+     "th": 0.5,
+     "mv": [
+      [
+       "0.1",
+       {
+        "t": [
+         "SRAM: ready = 1"
+        ],
+        "hi": 1
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": 1.7,
+     "w": 5.4,
+     "h": 1.1,
+     "t": [
+      "register: ready = 0"
+     ],
+     "c": "red",
+     "th": 0.5,
+     "till": "0.3",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": 1.7,
+     "w": 5.4,
+     "h": 1.1,
+     "t": [
+      "look in the SRAM every time"
+     ],
+     "c": "bin",
+     "th": 0.5,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "volatile = it can change behind your back",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "stage",
+   "o": [
+    {
+     "k": "wave",
+     "x": 0,
+     "y": 3.4,
+     "w": 13,
+     "h": 0.8,
+     "t": "1111111111111111",
+     "c": "red",
+     "n": "",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 3.4,
+     "w": 11,
+     "h": 0.9,
+     "t": "HAL_Delay(500): the core waits, blind and deaf",
+     "c": "red",
+     "th": 0.46,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -5.2,
+     "y": 1.4,
+     "w": 1.35,
+     "h": 0.9,
+     "t": "LED",
+     "c": "bin",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -3.7,
+     "y": 1.4,
+     "w": 1.35,
+     "h": 0.9,
+     "t": "read",
+     "c": "dec",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -2.2,
+     "y": 1.4,
+     "w": 1.35,
+     "h": 0.9,
+     "t": "show",
+     "c": "oct",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -0.7000000000000002,
+     "y": 1.4,
+     "w": 1.35,
+     "h": 0.9,
+     "t": "LED",
+     "c": "bin",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.7999999999999998,
+     "y": 1.4,
+     "w": 1.35,
+     "h": 0.9,
+     "t": "read",
+     "c": "dec",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 2.3,
+     "y": 1.4,
+     "w": 1.35,
+     "h": 0.9,
+     "t": "show",
+     "c": "oct",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 3.8,
+     "y": 1.4,
+     "w": 1.35,
+     "h": 0.9,
+     "t": "LED",
+     "c": "bin",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 5.3,
+     "y": 1.4,
+     "w": 1.35,
+     "h": 0.9,
+     "t": "read",
+     "c": "dec",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "timer rings, core does many small jobs",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -4.9,
+     "y": 3.3,
+     "w": 4.5,
+     "h": 1.6,
+     "t": [
+      "timer",
+      "counts and rings"
+     ],
+     "c": "dec",
+     "th": 0.62,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.3,
+     "w": 4.5,
+     "h": 1.6,
+     "t": [
+      "PWM",
+      "power and angles"
+     ],
+     "c": "bin",
+     "th": 0.62,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.9,
+     "y": 3.3,
+     "w": 4.5,
+     "h": 1.6,
+     "t": [
+      "interrupt",
+      "the door bell"
+     ],
+     "c": "red",
+     "th": 0.62,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -4.9,
+     "y": 1.2999999999999998,
+     "w": 4.5,
+     "h": 1.6,
+     "t": [
+      "ADC",
+      "voltage → number"
+     ],
+     "c": "oct",
+     "th": 0.62,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 1.2999999999999998,
+     "w": 4.5,
+     "h": 1.6,
+     "t": [
+      "DMA",
+      "carries data"
+     ],
+     "c": "hex",
+     "th": 0.62,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 4.9,
+     "y": 1.2999999999999998,
+     "w": 4.5,
+     "h": 1.6,
+     "t": [
+      "watchdog",
+      "wakes the frozen"
+     ],
+     "c": "red",
+     "th": 0.62,
+     "at": "0.6"
+    },
+    {
+     "k": "pill",
+     "x": 0,
+     "y": -9,
+     "s": 0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "chip",
+     "x": 0,
+     "y": -0.85,
+     "w": 1.2,
+     "n": 8,
+     "t": [
+      "core"
+     ],
+     "on": 1,
+     "at": "+0.0"
+    }
+   ]
+  }
+ },
+ "early": [
+  "tcalc",
+  "pwmx",
+  "adcx",
+  "sleep",
+  "recap",
+  "prio",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "title",
+   "say": "A cook, who only stares at the boiling eggs, can't cut the vegetables. Our blink program is such a cook. While it waits, it does nothing. |In this part, the core gets helpers: a kitchen clock, a door bell, a measuring glass, and a porter.",
+   "cap": ""
+  },
+  {
+   "scene": "timer",
+   "say": "A timer is nothing but a counter. It counts the ticks of the clock, all alone, without the core. |But seventy two million ticks in a second are too many. So first, a prescaler makes them slower. Here it lets only every seven thousand two hundredth tick through. Ten thousand are left in a second. |Now the counter counts them. Zero, one, two, up to nine thousand nine hundred and ninety nine. |Then it starts again from zero, and calls: done! That happens exactly once in a second. |And the core? It was free the whole time.",
+   "cap": "Prescaler makes it slow, counter counts"
+  },
+  {
+   "scene": "tcalc",
+   "say": "Let's calculate four timers. Always in two steps. First make the ticks slow, then ask, how many ticks do I need? |Once in a second. Divide by seven thousand two hundred, ten thousand ticks in a second. So count to ten thousand. |A thousand times in a second. Divide by seventy two. Now one tick is exactly one microsecond, that's very comfortable. Count to one thousand. |Fifty times in a second. The same prescaler, and count to twenty thousand. |Twenty five thousand times. No prescaler, and count to two thousand eight hundred and eighty. In the registers, you always write one less, because the counter starts at zero. So nine thousand nine hundred ninety nine, instead of ten thousand.",
+   "cap": "÷ 72 → 1 tick = 1 µs"
+  },
+  {
+   "scene": "pwm",
+   "say": "A pin knows only on and off. So how can a fan run with a quarter of its power? With a trick. We switch it on and off so fast, that the fan can't follow. |In the timer, there is a second number, the compare value. |As long as the counter is below this number, the pin is on. Above it, off. Here the pin is on for a quarter of the time. The fan turns slowly. |Now we make the compare value bigger. The pin is on for three quarters of the time, and the fan runs fast. |This is called pulse width modulation, or PWM. And you change only one number.",
+   "cap": "Counter below compare → pin on"
+  },
+  {
+   "scene": "pwmx",
+   "say": "Compare is simply a part of the whole period. |An LED with only ten percent. The period is one thousand, so compare is one hundred. |A motor with three quarters of its power. The period is three thousand six hundred, that means twenty thousand times in a second. Your ear can't hear this any more, so the motor is silent. Three quarters of it, two thousand seven hundred. |And a real thing: the fans in a PC with four wires. The fourth wire wants exactly such a signal, twenty five thousand times in a second. Forty percent of two thousand eight hundred eighty is one thousand one hundred and fifty two.",
+   "cap": "Compare = period × percent"
+  },
+  {
+   "scene": "servo",
+   "say": "Robot arms and model planes use servos. A servo is a motor, that goes to an exact angle, and stays there. And it reads the angle from the length of a pulse. |One millisecond, one end. Our tick is one microsecond, so compare is one thousand. |One and a half milliseconds, the middle. One thousand five hundred. |Two milliseconds, the other end. Two thousand. |And this is repeated fifty times in a second. Do you see? The same timer from the table before, and you only write one number, to move an arm.",
+   "cap": "Pulse length = angle"
+  },
+  {
+   "scene": "bell",
+   "say": "How does the core know, that the timer is ready, or that somebody pressed a button? The bad way: ask again and again. Like running to the door every minute, to see if a guest is there. |The good way is a door bell. The core does its work, and doesn't think about the button. |Now somebody presses it. The bell rings, and the core comes at once. This is called an interrupt. |At once means: twelve ticks after the bell, the first command for the guest can start. That's one sixth of a microsecond.",
+   "cap": "Don't ask. Let it ring"
+  },
+  {
+   "scene": "isr",
+   "say": "Let's look closely. The core is in the middle of main, and it has numbers in its registers. The timer rings. |First, the core puts eight of its registers onto the stack, like a bookmark in a book. |In the flash there is a table, with one address for every bell. The core reads the address, |and jumps to your function. There you do the small job, and you tell the timer: I heard you. If you forget to clear this flag, it rings again and again. |Then all registers come back from the stack, and main goes on, as if nothing had happened. |So keep these functions short. A guest, who stays for hours, blocks everybody else.",
+   "cap": "Save → jump → short job → back"
+  },
+  {
+   "scene": "prio",
+   "say": "And if two bells ring at the same time? You give each of them a priority. The core does its normal work in main. |A sensor rings. Main stops, and the core measures. |Suddenly, somebody hits the emergency stop. This is more important, so it even interrupts the measuring. The motor stops. |Then the sensor can finish, |and at last, main goes on. |There are sixteen levels, and the smaller number wins. In a machine, the emergency stop gets zero.",
+   "cap": "The important one goes first"
+  },
+  {
+   "scene": "adc",
+   "say": "The real world has no ones and zeros. A temperature sensor like the LM thirty five gives a voltage. Ten millivolts for every degree. So twenty five degrees are two hundred and fifty millivolts. |The ADC makes a number out of it. It divides the way from zero to three point three volts into four thousand and ninety six small steps. That's twelve bits. |One step is only zero point eight millivolts. |And our sensor? Two hundred fifty, by three thousand three hundred, times four thousand ninety six. The ADC says three hundred and ten.",
+   "cap": "Number = voltage ÷ 3.3 V × 4096"
+  },
+  {
+   "scene": "sar",
+   "say": "And how does it find the number so quickly? It plays a guessing game, like you did as a child. I think of a number, and you may only ask: is it more? One thousand millivolts are at the pin. |Is it more than half, sixteen hundred fifty? No. Write a zero. |More than a quarter? Yes. Write a one. |A bit more, twelve hundred thirty eight? No. |Ten hundred and thirty one? No. |After twelve such questions, all twelve bits are ready. One thousand two hundred and forty one. And the whole game takes only a little more than one microsecond.",
+   "cap": "Half, half, half: 12 questions"
+  },
+  {
+   "scene": "adcx",
+   "say": "In your program, you go the other way. From the number, back to the real thing. |Three hundred and ten. Times three thousand three hundred, divided by four thousand ninety six. Two hundred and fifty millivolts, so twenty five degrees. |Four hundred ninety six, that is four hundred millivolts. Forty degrees. Time for the fan. |And the third one: how full is my battery? It has four volts, that's too much for the pin. So two equal resistors cut the voltage in half. The ADC says two thousand four hundred eighty two, that's two volts. Times two, four volts. Every gadget with a battery picture does something like this.",
+   "cap": "Multiply first, then divide"
+  },
+  {
+   "scene": "dma",
+   "say": "Now imagine, you measure one hundred times. |Without help, the core must carry every single value from the ADC into the SRAM. It runs forward and back, like a professor, who carries boxes. |The DMA is a porter. You tell it only three things: from where, to where, and how many. Then it runs by itself. |The core can calculate something else, or sleep. |And when all hundred values are there, it rings one time. Our chip has seven such porters. That's the secret, why such a small chip can play music, or fill a screen, and still think.",
+   "cap": "From where, to where, how many"
+  },
+  {
+   "scene": "dog",
+   "say": "Your router on the wall, a pump in a village, a traffic light. Nobody is there, to press the reset button, when the program freezes. So the chip has a watchdog. It's a counter, that runs down. |Your program must feed it, again and again. Every time, the counter is full again. |But if the program hangs, nobody feeds the dog. |The counter reaches zero, and the dog bites. The chip makes a reset, and starts fresh. |It has its own small clock with forty kilohertz, so it even works, when the crystal is broken. Divided by sixty four, that's six hundred twenty five steps in a second. For one second, you write six hundred twenty five. For two seconds, twelve hundred fifty. For four, two thousand five hundred.",
+   "cap": "Feed the dog, or it bites"
+  },
+  {
+   "scene": "sleep",
+   "say": "And when there is nothing to do? Then sleep! There are four levels. Again our battery, with five hundred milliampere hours. |Running at full speed, fourteen hours. |In sleep mode, only the core stops. The helpers go on, and any bell wakes it up. |In stop mode, all fast clocks are off. The SRAM keeps its notes. Now it's microampere, a thousand times less. Four years! |And in standby, almost everything is off, even the SRAM. On paper, twenty eight years. In real life, the battery itself gets old before that.",
+   "cap": "Hours = 500 mAh ÷ current"
+  },
+  {
+   "scene": "avg",
+   "say": "So how long does a real sensor live? It sits in the garden, and sleeps almost all the time. |Every ten minutes, it wakes up for one second, measures, and sends the value. |Ten minutes are six hundred seconds. So the thirty six milliampere are spread over six hundred. That's only zero point zero six, plus the small current of the sleep. |Five hundred divided by this, almost seven thousand hours. |Two hundred and eighty one days, from a battery, that lasted fourteen hours before! That's how weather stations and smart meters live for so long.",
+   "cap": "Sleep almost always, wake up shortly"
+  },
+  {
+   "scene": "d1",
+   "say": "This one costs beginners whole nights. Main waits, until ready is one. |The interrupt sets it to one. You are sure. But main waits forever! |The compiler wanted to be clever. It read the value only once, and keeps it in a register. |Write the word volatile in front. Now it looks into the SRAM every time. |Volatile means: careful, this value can change behind your back. Use it for every variable, that you share with an interrupt.",
+   "cap": "Shared with an interrupt → volatile"
+  },
+  {
+   "scene": "d2",
+   "say": "For a first test, a delay is fine. But while it runs, your main program sees no button, and reads no sensor. |In a real product, a timer rings, and the core does many small jobs, one after the other. That's the difference between a toy and a machine.",
+   "cap": "Small jobs instead of long waits"
+  },
+  {
+   "scene": "recap",
+   "say": "Now our cook has a whole team. |The timer counts, and rings. |PWM makes power and angles. |The interrupt is the door bell. |The ADC measures. |The DMA carries. |And the watchdog takes care, that nobody falls asleep forever. The core only thinks. But our chip is still alone. How does it talk to a screen, a phone, or a car? That is part six, the protocols.",
+   "cap": ""
+  }
+ ]
+}
