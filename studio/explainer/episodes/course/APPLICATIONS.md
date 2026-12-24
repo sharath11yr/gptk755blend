@@ -43,6 +43,8 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 33 AND gate | plant that counts two touches (hook), bank locker with two keys, press with two buttons, mask that cuts out a game figure, hand near an open input (doubt) |
 | 34 OR gate | linked smoke alarms (hook), red chain in every coach of a train, stop button of a bus, one lamp of eight with a mask (Arduino), tea or coffee (doubt), two door bells (practice) |
 | 35 NOT gate | train that breaks in two and stops itself (hook), street lamp with a light sensor, ring of three NOTs as clock and thermometer in a chip, USB cable that sends the bit and its opposite, fridge lamp (practice) |
+| 36 NAND gate | NAND flash in a memory card (hook and cells in a string), museum alarm that notices a cut wire, course From Nand to Tetris, two doors of a house (practice) |
+| 37 NOR gate | Moon computer built from one kind of gate (hook), office that switches off when the last one leaves, game over and the zero flag, NOR flash that starts a computer, pool robot (practice) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

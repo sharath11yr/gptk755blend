@@ -48,8 +48,8 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 33. AND Gate (written)
 34. OR Gate (written)
 35. NOT Gate (written)
-36. NAND Gate
-37. NOR Gate
+36. NAND Gate (written)
+37. NOR Gate (written)
 38. XOR Gate
 39. XNOR Gate
 40. NAND as a Universal Gate: NOT, AND, OR, NOR

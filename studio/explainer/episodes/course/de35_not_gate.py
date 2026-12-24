@@ -37,5 +37,5 @@ L.doubts(
 L.scene("home", "Your turn", dict(type="quiz", acc="dec", cards=[["NOT NOT NOT 1 = ?", "bin"], ["7404: how many gates?", "oct"], ["Pressed = 1, lamp = 0: which gate?", "dec"]], steps=["0.1", "0.2", "0.3"], fridgeq=True),
   ("Your turn. |Number one. NOT, NOT, NOT one. What is it? |Number two. How many gates are inside one 7404 chip? And |number three. Open your fridge. There is a small button. The door presses it, and the lamp goes off. Which gate is that? Write your answers in the comments.", "3 questions for you"))
 L.scene("end", "", dict(type="end"), ("Now you know the three basic gates. And you know what the small ball does. In the next lesson, we put it at the AND gate, and we get the most important gate in the world, the NAND. Your memory card is even named after it. This is Get Your Roots. See you there.", "Next: the NAND Gate"))
-L.opening(early=["ball"])
+L.opening(early=["ball", "twin"])
 L.save()
