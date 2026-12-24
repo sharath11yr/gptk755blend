@@ -1,5 +1,5 @@
 # shots.sh <lesson> <fractions> [scenes]   check pictures of one part with 3 browsers, waits, sheets in $WORK/<id>_N.jpg (12 pictures each)
-S=${WORK:-/tmp/getyr}; B=$(cd $(dirname $0) && pwd); cd $B/..; l=$1; id=${l%%_*}; o=$S/sh_$id; rm -rf $o $S/${id}_*.jpg; mkdir -p $o; export SERVE=$(bash $B/bun.sh); [ -z "$SERVE" ] && { tail -5 $S/bun.log; exit 1; }
+export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1 GL=angle-egl; S=${WORK:-/tmp/getyr}; B=$(cd $(dirname $0) && pwd); cd $B/..; l=$1; id=${l%%_*}; o=$S/sh_$id; rm -rf $o $S/${id}_*.jpg; mkdir -p $o; export SERVE=$(bash $B/bun.sh); [ -z "$SERVE" ] && { tail -5 $S/bun.log; exit 1; }
 python3 - $S/est/$l.json "${3:-all}" > $o/g <<'P'
 import json,sys
 e=json.load(open(sys.argv[1]))["ep"]["beats"]; q=sys.argv[2]; n=[str(i) for i,b in enumerate(e) if q=="all" or b["scene"] in q.split(",") or str(i) in q.split(",")]

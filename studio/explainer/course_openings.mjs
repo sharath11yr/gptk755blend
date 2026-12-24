@@ -1,7 +1,7 @@
 // No lesson may talk over an empty stage. Renders each scene 1.5 s after it starts (or just before its first cue, if that comes sooner), every later beat just before its first cue, (and the end of an opening picture) and reports the empty ones.
 // node course_openings.mjs <outdir> <props.json> [props.json ...]
 import { bundle } from "@remotion/bundler"; import { renderStill, selectComposition, openBrowser } from "@remotion/renderer"; import fs from "fs"; import { execFileSync } from "child_process";
-const [out, ...files] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true }); const gl = { gl: "swangle" };
+const [out, ...files] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true }); const gl = { gl: process.env.GL || "swangle" };
 const serveUrl = (process.env.SERVE || await bundle({ entryPoint: "src/index.ts" })), o = { chromiumOptions: gl, timeoutInMilliseconds: 180000 }, puppeteerInstance = await openBrowser("chrome", { chromiumOptions: gl, browserExecutable: process.env.BROWSER });
 const jobs = [], made = [];
 for (const p of files) { const inputProps = JSON.parse(fs.readFileSync(p)), ep = inputProps.ep, composition = await selectComposition({ serveUrl, id: "Course3D", inputProps, puppeteerInstance, ...o }); let at = 0, last = "", i = 0;
