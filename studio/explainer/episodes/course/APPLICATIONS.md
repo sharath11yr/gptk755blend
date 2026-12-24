@@ -46,6 +46,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 36 NAND gate | NAND flash in a memory card (hook and cells in a string), museum alarm that notices a cut wire, course From Nand to Tetris, two doors of a house (practice) |
 | 37 NOR gate | Moon computer built from one kind of gate (hook), office that switches off when the last one leaves, game over and the zero flag, NOR flash that starts a computer, pool robot (practice) |
 | 38 XOR gate | two noise pictures that hide a cat (hook), light on the stairs with two switches, pointer on a screen that is always visible, factory camera that finds a missing part on a board, stairs again (practice) |
+| 39 XNOR gate | satellite code found in the noise (hook and example), Wi-Fi packet that only one phone opens, handwriting read by counting equal pixels (XNOR networks), memory game (practice) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
