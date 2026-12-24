@@ -58,7 +58,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 43. XOR and XNOR from NOR (written)
 44. Gates from Diodes and Resistors (written)
 45. CMOS Inverter and Logic (written)
-46. CMOS NAND and NOR
+46. CMOS NAND and NOR (written)
 47. Threshold Logic
 
 ## Boolean algebra
