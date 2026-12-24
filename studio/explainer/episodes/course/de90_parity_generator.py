@@ -34,6 +34,6 @@ L.doubts(
     ("Because it knows only, that something is wrong, but not where. Each of the five bits could be the bad one. |To find the place, you need more parity bits, and each one watches another group. This is the Hamming code, and you know it from lesson thirty.", "It knows that, but not where")))
 L.scene("home", "Your turn", dict(type="quiz", acc="dec", cards=[["1101: what is P (even)?", "bin"], ["11010 arrives, even: ok?", "oct"], ["matches 1, 2, 3: what do you do?", "red"]], steps=["0.1", "0.2", "0.3"], haq=dict(a="data", b="P", S="?", C="", t="checker")),
   ("Your turn. |Number one. Four bits, one, one, zero, one. What does the even parity generator say? |Number two. These five bits arrive, with even parity. Is the word okay? |Number three. Three rows with one, two, and three matches. Write them in binary, and look at the columns. Do you want to start, or would you rather be second? Write your answers in the comments.", "3 questions for you"))
-L.scene("end", "", dict(type="end"), ("Your calculator thinks in binary, but it shows decimal digits. Somebody must translate, millions of times. How does a machine change one code into another? This is Get Your Roots. See you in the next lesson.", "Next: code converters"))
+L.scene("end", "", dict(type="end"), ("Your phone counts in binary, but it shows you decimal digits. Somebody must translate, all day long. How does a machine change one code into another? This is Get Your Roots. See you in the next lesson.", "Next: code converters"))
 L.opening()
 L.save()

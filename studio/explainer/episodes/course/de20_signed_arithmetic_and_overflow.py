@@ -22,7 +22,7 @@ L.scene("border", "Why? There is a border on the round", {"type": "round", "acc"
   "To understand it, look at |our round from the last lesson. The right half is plus, the left half is minus. And down here, |there is a border. On one side is plus seven, the biggest number. And its neighbour is minus eight, the smallest number.",
   "|One step forward from seven, and you cross the border. Suddenly you are on the minus side. |And five plus six? Start at five, and go six steps forward. You cross the border, and you stop at minus five. It should be eleven. But there is no eleven on this round.",
   ("It works in the other direction, too. |Minus six, minus five. Go five steps back. You cross the border again, and you stop at plus five. It should be minus eleven. So an overflow is nothing magic. You only walked over the border.", "Overflow = you crossed the border"))
-L.scene("detect", "Find it in one second", dict(type="signcases", acc="dec", show="0.1", steps=["0.2", "0.3", "1.1"]),
+L.scene("detect", "Find it in one second", dict(type="signcases", acc="dec", show="0.1", ins="0.1", steps=["0.2", "0.3", "1.1"]),
   ("Now the easy way, to find it. You do not need the round. |Look only at the sign bits. |Plus and plus must be plus. If the answer is a minus, it is an overflow. |Minus and minus must be minus. If the answer is a plus, it is an overflow.", "Same signs in, other sign out = overflow"),
   ("And if you add |one plus and one minus? Then you can relax. This is always correct. There can never be an overflow.", "Plus and minus: never an overflow"))
 L.scene("never", "Why plus and minus always fits", dict(type="lineadd", acc="bin", show="0.1", jumps=[{"at": "0.2", "from": 7, "n": -8}, {"at": "0.3", "from": -8, "n": 7}]),
