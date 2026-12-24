@@ -56,7 +56,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 41. XOR and XNOR from NAND (written)
 42. NOR as a Universal Gate: NOT, OR, AND, NAND (written)
 43. XOR and XNOR from NOR (written)
-44. Gates from Diodes and Resistors
+44. Gates from Diodes and Resistors (written)
 45. CMOS Inverter and Logic
 46. CMOS NAND and NOR
 47. Threshold Logic

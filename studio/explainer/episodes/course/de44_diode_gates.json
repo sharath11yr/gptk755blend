@@ -1,0 +1,373 @@
+{
+ "id": "de44",
+ "title": "Gates from Diodes and Resistors",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "diode": "A diode is a door for one direction",
+  "or": "OR: two diodes and one resistor",
+  "and": "AND: turn the diodes around",
+  "spring": "The door has a spring: 0.7 volts",
+  "volts": "Now with real voltages",
+  "voltsand": "And the AND?",
+  "loss": "Why nobody builds a computer only like this",
+  "clock": "Real example 1: the clock that never stops",
+  "seac": "Real example 2: 10,500 diodes and a baby",
+  "d1": "Common doubt: what is the resistor good for?",
+  "d2": "Common doubt: why can't I build a NOT with diodes?",
+  "d3": "Common doubt: the five volts of A, do they flow back into B?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "pcclock",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 44,
+   "text": "Gates from Diodes and Resistors",
+   "size": 0.75
+  },
+  "diode": {
+   "type": "oneway",
+   "acc": "bin",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "or": {
+   "type": "diodegate",
+   "acc": "bin",
+   "kind": "or",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "00"
+    },
+    {
+     "at": "0.2",
+     "v": "01"
+    },
+    {
+     "at": "0.3",
+     "v": "10"
+    },
+    {
+     "at": "0.4",
+     "v": "11"
+    }
+   ]
+  },
+  "and": {
+   "type": "diodegate",
+   "acc": "hex",
+   "kind": "and",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "00"
+    },
+    {
+     "at": "0.2",
+     "v": "01"
+    },
+    {
+     "at": "0.3",
+     "v": "10"
+    },
+    {
+     "at": "0.4",
+     "v": "11"
+    }
+   ]
+  },
+  "spring": {
+   "type": "oneway",
+   "acc": "dec",
+   "spring": true,
+   "steps": [
+    "0.1",
+    "0.2"
+   ],
+   "lines": [
+    {
+     "at": "0.1",
+     "t": "0.7 V for the spring",
+     "c": "dec",
+     "x": 0,
+     "y": 4.15,
+     "h": 0.5
+    }
+   ]
+  },
+  "volts": {
+   "type": "diodegate",
+   "acc": "dec",
+   "kind": "or",
+   "tab": false,
+   "v0": "00",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "10"
+    }
+   ],
+   "real": "0.2",
+   "lines": [
+    {
+     "at": "0.2",
+     "t": "5 V − 0.7 V = 4.3 V",
+     "c": "dec",
+     "x": 0,
+     "y": -1.5,
+     "h": 0.6
+    }
+   ]
+  },
+  "voltsand": {
+   "type": "diodegate",
+   "acc": "hex",
+   "kind": "and",
+   "tab": false,
+   "v0": "11",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "01"
+    }
+   ],
+   "real": "0.2",
+   "lines": [
+    {
+     "at": "0.2",
+     "t": "0 V + 0.7 V = 0.7 V",
+     "c": "hex",
+     "x": 0,
+     "y": -1.5,
+     "h": 0.6
+    }
+   ]
+  },
+  "loss": {
+   "type": "voltloss",
+   "acc": "red",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "clock": {
+   "type": "pcclock",
+   "acc": "bin",
+   "steps": [
+    "0.1"
+   ],
+   "st": [
+    {
+     "at": "0.2",
+     "v": "0"
+    },
+    {
+     "at": "0.3",
+     "v": "1"
+    }
+   ]
+  },
+  "seac": {
+   "type": "oldbrain",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "diodegate",
+   "kind": "or",
+   "nores": true,
+   "tab": false,
+   "v0": "10",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "00"
+    }
+   ],
+   "lines": [
+    {
+     "at": "0.1",
+     "t": "connected to nothing!",
+     "c": "red",
+     "x": 4.6,
+     "y": 4.1,
+     "h": 0.46
+    }
+   ]
+  },
+  "d2": {
+   "acc": "red",
+   "type": "onlyup",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "d3": {
+   "acc": "bin",
+   "type": "diodegate",
+   "kind": "or",
+   "tab": false,
+   "v0": "00",
+   "st": [
+    {
+     "at": "+1.5",
+     "v": "10"
+    },
+    {
+     "at": "0.1",
+     "v": "10"
+    }
+   ],
+   "lines": [
+    {
+     "at": "0.1",
+     "t": "this door is shut",
+     "c": "oct",
+     "x": -3.6,
+     "y": 0.3,
+     "h": 0.42
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "OR: 5 V in, output = ?",
+     "bin"
+    ],
+    [
+     "3 ORs in a row: 5 V → ?",
+     "oct"
+    ],
+    [
+     "Which gate is this?",
+     "hex"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "diodeq": true
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Look at the clock of a computer. |Now you pull out the plug, for a whole week. And when you switch it on again, the time is still correct! How is that possible? There is a small coin cell inside. But who decides, which one gives the power? Only two tiny diodes, and together, they are an OR gate.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson forty four. |Until now, a gate was a box with a rule. Today, we open the box, and we build an OR and an AND from the cheapest parts of electronics.",
+   "cap": ""
+  },
+  {
+   "scene": "diode",
+   "say": "First, what is a diode? Imagine a water pipe with a door inside. The door can swing only to one side. |If the water comes from the left, it pushes the door open, and the water flows. |If it comes from the right, it pushes the door shut, and nothing flows. A diode does the same with current. In the symbol, the triangle is an arrow, and it shows the direction that is allowed.",
+   "cap": "The triangle shows the allowed direction"
+  },
+  {
+   "scene": "or",
+   "say": "Now we take two of these doors. Both of them lead to the output, and a resistor connects the output to ground. |A and B are zero volts. No current flows, and the resistor holds the output at zero. |B gives five volts. Its door opens, the five volts arrive at the output. One! But the door of A stays shut, so the current cannot run back into A. |A gives five volts. The other door opens, and again, a one. |Both give five volts. One. This is an OR gate!",
+   "cap": "One door open is enough"
+  },
+  {
+   "scene": "and",
+   "say": "For the AND, we turn everything around. The diodes look to the inputs, and the resistor goes up to five volts. |Both inputs are zero volts. The doors are open, and the current runs away, down into the inputs. The output is zero. |B is one now, but A still pulls the output down. Zero. |A is one, but B pulls it down. Zero again. |Both are one. Both doors are shut, nothing runs away, and the resistor lifts the output up to five volts. One! This is an AND.",
+   "cap": "One zero pulls everything down"
+  },
+  {
+   "scene": "spring",
+   "say": "There is one detail, that every exam asks for. The door has a small spring, and to push it open, you must pay. |A diode made of silicon takes about zero point seven volts. |And from the other side, it stays shut, as before. So behind the diode, there is always a little less.",
+   "cap": "Silicon: about 0.7 V are lost"
+  },
+  {
+   "scene": "volts",
+   "say": "Let us calculate it for the OR. |Five volts go into A. |The spring of the diode takes zero point seven, so four point three volts are left at the output. That is still a clear one. In the exam, write four point three volts, and explain the zero point seven. That is the complete answer.",
+   "cap": "5 − 0.7 = 4.3 V"
+  },
+  {
+   "scene": "voltsand",
+   "say": "For the AND, it is the same thing, but at the other end. |A is zero volts, and pulls the output down. But the spring needs its zero point seven volts here too, |so the output is not zero, it is zero point seven volts. That is still below zero point eight, so it is still a zero. But only just!",
+   "cap": "0 + 0.7 = 0.7 V"
+  },
+  {
+   "scene": "loss",
+   "say": "Now a dangerous question. What happens, if you connect many of these OR gates in a row? |Five volts go in. Four point three, three point six, two point nine, two point two. Every gate takes zero point seven volts. |But a safe one needs at least two volts. |After the fifth gate, only one point five volts are left. Our one is dead! So a chain of gates needs something, that makes the signal strong again.",
+   "cap": "Every gate takes 0.7 V"
+  },
+  {
+   "scene": "clock",
+   "say": "Back to the clock in the computer. |The power supply and the coin cell go through two diodes to the same wire. The power supply has the higher voltage, so it wins, its door is open. The door of the coin cell stays shut, and the cell can rest. |You pull the plug. In the same moment, the other door opens, and the coin cell takes over. |Plug in again, and the cell sleeps. That is why it lives for many years. And here, special diodes are used, with a very weak spring.",
+   "cap": "The higher voltage opens its door"
+  },
+  {
+   "scene": "seac",
+   "say": "In nineteen fifty, a computer was built in America, with the name SEAC. |More than ten thousand diodes did all of its logic, and vacuum tubes made the signals strong again. |A few years later, an engineer scanned a photo of his little son with it, one hundred and seventy six by one hundred and seventy six pixels. It was one of the first digital photos in the world! Every photo in your phone goes back to this baby.",
+   "cap": "All logic from diodes, in 1950"
+  },
+  {
+   "scene": "d1",
+   "say": "Let us take it out, and see what happens. With five volts at A, everything looks fine. |But now, both inputs are zero. Both doors are shut, so the output is connected to nothing at all! It hangs in the air, and picks up every disturbance, like an antenna. With the resistor, the output is pulled to a clear zero. A soft hand, that anybody can push away.",
+   "cap": "It gives a clear 0"
+  },
+  {
+   "scene": "d2",
+   "say": "Because a diode is only a door. It can let something through, or not. Look, the input goes up, |and the output can only go up as well, or stay where it is. |A NOT must do the opposite, down, when the input goes up. No door in the world can do that. For this, you need a switch, that is controlled by the input. This is the transistor!",
+   "cap": "A door can pass, but not turn around"
+  },
+  {
+   "scene": "d3",
+   "say": "Good question, because this is exactly the reason for the diodes. If you just joined both wires, five volts from A would run directly into B, a short circuit. |But look at the lower diode. For the current that comes from A, it is the wrong direction, so this door is shut. The diodes keep the two inputs apart, and still, both of them can reach the output.",
+   "cap": "Diodes keep the inputs apart"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Five volts go into an OR gate, made of silicon diodes. How many volts come out? |Number two. Now three of these OR gates in a row. How many volts are left at the end? And |number three. Look at the direction of the diodes, and at the resistor. Which gate is this? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Diodes can do OR and AND, but no NOT, and they lose voltage. In the next lesson, we meet the winner, that is in every chip of today. Two tiny switches, that work like a team. This is Get Your Roots. See you there.",
+   "cap": "Next: the CMOS inverter"
+  }
+ ],
+ "letterA": "gate"
+}
