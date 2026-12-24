@@ -5,7 +5,7 @@ Bx = lambda at, x, y, w, h, t, c="white", **k: O("box", at, x, y, w=w, h=h, t=t,
 Ln = lambda pts, at="+0.0", w=0.1, c="#3a5068", **k: O("line", at, pts=pts, w=w, c=c, **{"glow": 0.2, **k})
 Ar = lambda at, pts, c="dec", **k: O("arrow", at, pts=pts, c=c, **k)
 
-L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 5 of 11", text="The Helpers", size=1.2),
+L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 5 of 13", text="The Helpers", size=1.2),
   "A cook, who only stares at the boiling eggs, can't cut the vegetables. Our blink program is such a cook. While it waits, it does nothing. |In this part, the core gets helpers: a kitchen clock, a door bell, a measuring glass, and a porter.")
 
 L.scene("timer", "The timer: a kitchen clock in the chip", S(

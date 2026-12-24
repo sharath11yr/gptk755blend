@@ -5,7 +5,7 @@ Bx = lambda at, x, y, w, h, t, c="white", **k: O("box", at, x, y, w=w, h=h, t=t,
 Ln = lambda pts, at="+0.0", w=0.1, c="#3a5068", **k: O("line", at, pts=pts, w=w, c=c, **{"glow": 0.2, **k})
 Ar = lambda at, pts, c="dec", **k: O("arrow", at, pts=pts, c=c, **k)
 
-L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 3 of 11", text="The Memory", size=1.3),
+L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 3 of 13", text="The Memory", size=1.3),
   "Many phones have eight gigabytes of memory. Our chip has twenty kilobytes. That is four hundred thousand times less! Is that a mistake? No, and it can still fly a drone. |In this part, you see where every single number lives, and why so little is enough.")
 
 L.scene("units", "What is a kilobyte?", S(

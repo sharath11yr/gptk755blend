@@ -7,7 +7,7 @@ L.scene("hook", "", S(
   O("drone", "+0.0", -5.0, 2.9, s=1.1, bob=0.25, tw=0.06, v=0.7), O("flipper", "0.1", 0.1, 2.9, s=0.85, l=[], t=["HELLO", "123"], sw=0.2), O("playdate", "0.2", 5.2, 2.9, s=0.85, t=["GAME", "START"], sw=0.2),
   *[O("arrow", "0.3", pts=[[x, -0.35], [x, 0.95]], c="dec") for x in (-5.0, 0.1, 5.2)], *[chip("0.3", x, -1.1, 1.15, t=["STM32"], hi=0, mv=[["0.4", dict(hi=1)]]) for x in (-5.0, 0.1, 5.2)], acc="dec"),
   "This small drone stays in the air by itself, even in the wind. |This little gadget reads the card of a door, and opens a garage. |And this is a game console, that you play with a crank. Three completely different things. |But look inside, and you find the same kind of chip in all three. |An STM thirty two. In this course, you learn how such a chip works, from the very first beat, up to your own projects. You don't need to know anything before.")
-L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 1 of 11", text="What is an STM32?", size=1.05),
+L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 1 of 13", text="What is an STM32?", size=1.05),
   "Welcome to Get Your Roots. This is the complete course about the STM thirty two. |In part one, we open the chip, and look at everything that is inside.")
 
 parts = [("CPU", "calculates", "oct"), ("RAM", "remembers now", "bin"), ("SSD", "keeps forever", "hex"), ("ports", "talk to the world", "dec")]

@@ -5,7 +5,7 @@ Bx = lambda at, x, y, w, h, t, c="white", **k: O("box", at, x, y, w=w, h=h, t=t,
 Ln = lambda pts, at="+0.0", w=0.1, c="#3a5068", **k: O("line", at, pts=pts, w=w, c=c, **{"glow": 0.2, **k})
 Ar = lambda at, pts, c="dec", **k: O("arrow", at, pts=pts, c=c, **k)
 
-L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 4 of 11", text="The First Program", size=1.1),
+L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 4 of 13", text="The First Program", size=1.1),
   "You type some words on your laptop. And a few seconds later, a lamp on a small board begins to blink. What happens in between? |In this part, we follow the program on its whole way.")
 
 L.scene("way", "The way of a program", S(
@@ -53,7 +53,7 @@ L.scene("masks", "Three tricks to change only one bit", S(
 code = ["RCC->APB2ENR |= 1 << 4;       // clock for port C", "GPIOC->CRH &= ~(0xF << 20);   // pin 13: empty", "GPIOC->CRH |= 2 << 20;        // pin 13: output", "while (1) {", "  GPIOC->BSRR = 1 << 29;      // pin = 0: lamp on", "  wait();", "  GPIOC->BSRR = 1 << 13;      // pin = 1: lamp off", "  wait();", "}"]
 L.scene("blink", "The whole program: blink!", S(
   O("code", "+0.0", -2.6, 1.6, w=10.4, title="main.c", lh=0.53, lines=code, hl=-1, mv=[["0.1", dict(hl=0), 1], ["0.2", dict(hl=1), 1], ["0.3", dict(hl=2), 1], ["0.4", dict(hl=4), 1], ["0.5", dict(hl=5), 1], ["0.6", dict(hl=6), 1], ["0.7", dict(hl=7), 1], ["0.8", dict(hl=4), 1]]),
-  O("led", "+0.0", 5.6, 2.6, w=1.0, c="bin", on=0, mv=[["0.4", dict(on=1), 1], ["0.6", dict(on=0), 1], ["0.8", dict(on=1, bl=15), 1]]), Lb("+0.0", 5.6, 0.1, "pin C13", 0.5, "soft"), O("num", "0.4", 5.6, -0.8, v=0, dp=1, b=" V", h=0.7, c="dec", mv=[["0.6", dict(v=3.3), 3], ["0.8", dict(v=0), 3]]), acc="bin"),
+  O("led", "+0.0", 5.6, 2.6, w=1.0, c="bin", on=0, mv=[["0.4", dict(on=1), 1], ["0.6", dict(on=0), 1], ["0.8", dict(on=1, bl=15), 1]]), Lb("+0.0", 5.6, -0.25, "pin C13", 0.45, "soft"), O("num", "0.4", 5.6, -0.8, v=0, dp=1, b=" V", h=0.7, c="dec", mv=[["0.6", dict(v=3.3), 3], ["0.8", dict(v=0), 3]]), acc="bin"),
   ("And here is the whole program. Now you understand every line of it. |First the clock for port C. Never forget it. |Then empty the four bits of pin thirteen, |and write a two. Now it is an output. |In the circle: bit twenty nine, the pin goes to zero volts. On our board, that means the lamp is on. |Wait a little. |Bit thirteen, the pin goes up, and the lamp is off. |Wait again, |and start from the top. On, off, on, off. That's your first program, and it runs directly on the chip.", "Clock → output → on, wait, off, wait"))
 
 L.scene("hal", "The same with the ready functions of ST", S(

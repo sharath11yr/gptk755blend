@@ -5,7 +5,7 @@ Bx = lambda at, x, y, w, h, t, c="white", **k: O("box", at, x, y, w=w, h=h, t=t,
 Ln = lambda pts, at="+0.0", w=0.1, c="#3a5068", **k: O("line", at, pts=pts, w=w, c=c, **{"glow": 0.2, **k})
 Ar = lambda at, pts, c="dec", **k: O("arrow", at, pts=pts, c=c, **k)
 
-L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 11 of 11", text="Start Yourself", size=1.2),
+L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 11 of 13", text="Start Yourself", size=1.2),
   "You have seen a lot today. But nobody learns to swim by watching a film! So in the last part, we go to the water. |What do you buy, what do you install, and which mistakes can you skip?")
 
 L.scene("board", "Which board should I buy?", S(
