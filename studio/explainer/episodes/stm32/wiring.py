@@ -1,12 +1,15 @@
 "Two pictures for projects: hw = every part with every wire, trip = the way of one value, station by station."
 from lesson import O, S
+ICON = {"LM35": dict(k="lm35", s=0.5, on=0), "PC fan": dict(k="fan", s=0.42, v=0.15), "OLED": dict(k="oled", s=0.36, t=["28 °C"]), "USB adapter": dict(k="laptop", s=0.26, t=[]), "HC-SR04": dict(k="sonar", s=0.42, on=1), "buzzer": dict(k="buzz", s=0.36, on=1, bl=20), "keypad": dict(k="keypad", s=0.4, key=""), "servo": dict(k="servo", s=0.36, v=60),
+  "coin battery": dict(k="batt", s=0.32, v=0.9), "motor drive": dict(k="motor", s=0.36, v=0.2), "battery ÷ 4": dict(k="batt", s=0.3, v=0.8), "MPU6050": dict(k="chip", w=0.55, n=5), "transistor": dict(k="chip", w=0.45, n=3), "converter": dict(k="chip", w=0.45, n=4), "relay": dict(k="chip", w=0.5, n=4)}
 def _part(cue, side, y, name, col, rows, extra=()):
     "rows: (pin of the part, target, colour). A target such as A0 is a pin of the chip, one that starts with + or is GND is a supply"
-    s = -1 if side == "L" else 1; n = len(rows); h = 0.52 * n + 0.75; out = [O("box", cue, s * 6.35, y - (h - 0.75) / 2 - 0.05, w=2.7, h=h, t="", c=col, z=-0.2), O("lbl", cue, s * 6.35, y + 0.12, t=name, h=0.4, c=col, z=0.15)]
+    s = -1 if side == "L" else 1; n = len(rows); h = 0.55 * n + 0.75; out = [O("box", cue, s * 6.35, y - (h - 0.75) / 2 - 0.05, w=2.7, h=h, t="", c=col, z=-0.2), O("lbl", cue, s * 6.35, y + 0.02, t=name, h=0.4, c=col, z=0.15)]
+    if name in ICON: ic = dict(ICON[name]); k = ic.pop("k"); out.append(O(k, cue, s * 7.2, y - (h - 0.75) / 2 - 0.25, **{"z": 0.35, **ic}))
     for i, (p, to, c) in enumerate(rows):
-        yy = y - 0.42 - i * 0.52; sup = to[0] in "+G"; x0, x1 = s * 4.95, s * (3.95 if sup else 1.75)
-        out += [O("lbl", cue, s * 5.75, yy, t=p, h=0.33, c="white", z=0.15), O("line", cue, pts=[[x0, yy], [x1, yy]], w=0.06, c=c, glow=0.5)]
-        out += [O("box", cue, s * 3.4, yy, w=max(1.1, 0.15 * len(to) + 0.35), h=0.4, t=to.lstrip("+"), c=c, th=0.3)] if sup else [O("lbl", cue, s * 1.2, yy, t=to, h=0.36, c=c, z=0.3), O("flow", cue, pts=[[x0, yy], [x1, yy]][::1 if len(p) and p[-1] != "<" else -1], c=c, n=3, sp=60, w=0.1)]
+        yy = y - 0.5 - i * 0.55; sup = to[0] in "+G"; x0, x1 = s * 4.95, s * (3.95 if sup else 1.75)
+        out += [O("lbl", cue, s * 5.75, yy, t=p.rstrip("<"), h=0.35, c="white", z=0.15), O("line", cue, pts=[[x0, yy], [x1, yy]], w=0.06, c=c, glow=0.5)]
+        out += [O("box", cue, s * 3.4, yy, w=max(1.1, 0.15 * len(to) + 0.35), h=0.4, t=to.lstrip("+"), c=c, th=0.3)] if sup else [O("lbl", cue, s * (1.45 - 0.1 * len(to)), yy, t=to, h=0.38, c=c, z=0.3), O("flow", cue, pts=[[x0, yy], [x1, yy]][::1 if len(p) and p[-1] != "<" else -1], c=c, n=3, sp=60, w=0.1)]
     return out
 def hw(*parts, note=None, acc="oct"):
     return S(O("box", "+0.0", 0, 1.75, w=3.3, h=5.3, t="", c="white", z=-0.25), O("lbl", "+0.0", 0, 4.05, t="STM32", h=0.45, c="white", z=0.15), *[q for p in parts for q in _part(*p)], *([O("lbl", note[0], 0, -1.65, t=note[1], h=0.46, c=note[2])] if note else []), acc=acc)
