@@ -73,6 +73,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 63 Don't care conditions | 105 unplanned commands of the 6502 chip (hook, example with two last bits), joker card, electronic dice with 2 gates, rounding a number |
 | 64 5-variable K-map | road under a flyover and a flat phone map (hook), phone that is quiet from 22 to 6, vowel finder for 26 letters |
 | 65 6-variable K-map | genetic code with 64 words as a map (hook, stop word finder, ring of four for one building block), 64 signs that Leibniz numbered |
+| 66 Quine-McCluskey | typewriter without a question mark (hook), fewest radio towers for six villages, method for people of Charles Ragin (school projects) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
