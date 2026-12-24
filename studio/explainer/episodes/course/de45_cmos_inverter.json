@@ -1,0 +1,368 @@
+{
+ "id": "de45",
+ "title": "The CMOS Inverter",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "mos": "The switch in a chip",
+  "glass": "The plate never touches",
+  "two": "Two kinds: N and P",
+  "inv": "The inverter: a team of two",
+  "never": "Why the clock runs on potatoes",
+  "compare": "Compare it with the old way",
+  "phone": "Real example 1: why the phone gets hot in a game",
+  "spark": "Real example 2: why chips come in silver bags",
+  "d1": "Common doubt: what happens, while the input is changing?",
+  "d2": "Common doubt: can I swap them, N at the top and P at the bottom?",
+  "d3": "Common doubt: how small is such a switch today?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "potato",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 45,
+   "text": "The CMOS Inverter",
+   "size": 1.0
+  },
+  "mos": {
+   "type": "moslook",
+   "acc": "oct",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "1"
+    },
+    {
+     "at": "0.2",
+     "v": "0"
+    }
+   ]
+  },
+  "glass": {
+   "type": "moslook",
+   "acc": "oct",
+   "st": [
+    {
+     "at": "+0.0",
+     "v": "1"
+    }
+   ],
+   "glass": "0.1"
+  },
+  "two": {
+   "type": "moslook",
+   "acc": "dec",
+   "both": true,
+   "st": [
+    {
+     "at": "0.1",
+     "v": "1"
+    },
+    {
+     "at": "0.2",
+     "v": "0"
+    }
+   ]
+  },
+  "inv": {
+   "type": "cmosgate",
+   "acc": "dec",
+   "kind": "not",
+   "v0": "0",
+   "st": [
+    {
+     "at": "0.2",
+     "v": "0"
+    },
+    {
+     "at": "0.3",
+     "v": "1"
+    }
+   ]
+  },
+  "never": {
+   "type": "cmosgate",
+   "acc": "bin",
+   "kind": "not",
+   "tab": false,
+   "x": -3.0,
+   "v0": "1",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "0"
+    },
+    {
+     "at": "0.2",
+     "v": "1"
+    }
+   ],
+   "lines": [
+    {
+     "at": "0.3",
+     "t": "always one switch open",
+     "c": "bin",
+     "x": 4.6,
+     "y": 2.8,
+     "h": 0.5
+    },
+    {
+     "at": "0.3",
+     "t": "no way from 5 V to ground",
+     "c": "bin",
+     "x": 4.6,
+     "y": 1.9,
+     "h": 0.5
+    }
+   ]
+  },
+  "compare": {
+   "type": "swlab",
+   "acc": "red",
+   "mode": "not",
+   "nm": [
+    "A"
+   ],
+   "st": [
+    {
+     "at": "0.1",
+     "v": "1"
+    }
+   ],
+   "lines": [
+    {
+     "at": "0.1",
+     "t": "current flows all the time",
+     "c": "red",
+     "y": 4.35,
+     "h": 0.42
+    }
+   ]
+  },
+  "phone": {
+   "type": "phoneheat",
+   "acc": "red",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "spark": {
+   "type": "sparkbag",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "cmosgate",
+   "kind": "not",
+   "tab": false,
+   "v0": "0",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "h"
+    },
+    {
+     "at": "0.2",
+     "v": "1"
+    }
+   ],
+   "lines": [
+    {
+     "at": "0.1",
+     "t": "both half open!",
+     "c": "red",
+     "x": 5.0,
+     "y": 2.4,
+     "h": 0.5
+    }
+   ]
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "cmosgate",
+   "kind": "not",
+   "swap": true,
+   "tab": false,
+   "v0": "0",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "1"
+    },
+    {
+     "at": "0.2",
+     "v": "0"
+    }
+   ],
+   "lines": [
+    {
+     "at": "0.1",
+     "t": "a weak 1",
+     "c": "oct",
+     "x": 5.4,
+     "y": 3.6,
+     "h": 0.5
+    },
+    {
+     "at": "0.2",
+     "t": "a weak 0",
+     "c": "oct",
+     "x": 5.4,
+     "y": 0.4,
+     "h": 0.5
+    }
+   ]
+  },
+  "d3": {
+   "acc": "bin",
+   "type": "chipsize",
+   "steps": [
+    "+0.0",
+    "+0.0",
+    "0.1"
+   ],
+   "count": 10000000000,
+   "msg": "switches, as big as a fingernail",
+   "lines": [
+    {
+     "at": "0.2",
+     "t": "1 per second: over 300 years",
+     "c": "bin",
+     "x": 4.2,
+     "y": -0.2,
+     "h": 0.44
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "P type, input 0: open or closed?",
+     "oct"
+    ],
+    [
+     "Same speed, double voltage: heat × ?",
+     "red"
+    ],
+    [
+     "Both get a 1. Output = ?",
+     "dec"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "fetq": "not"
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is not a joke. This clock has no battery. It runs on two potatoes! |Two different metals in a potato give a little less than one volt, and only a tiny, tiny current. |But for this clock, some millionths of an ampere are enough. How can a circuit calculate with almost nothing? The answer is the most important circuit of our time.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson forty five. |Inverter is only another word for a NOT gate. But the way, how it is built, changed the whole world. Every phone and every computer is made like this.",
+   "cap": ""
+  },
+  {
+   "scene": "mos",
+   "say": "Last time, we saw that diodes are not enough. We need a switch, that is controlled by a bit. Here it is, a transistor, very big. Two islands, and between them no way through. Above, a metal plate. |Now we give a one to the plate, five volts. It attracts electrons, and they build a bridge between the islands. The current flows. |Take the one away, and the bridge is gone. No finger, no moving part. Only a voltage.",
+   "cap": "The voltage builds a bridge"
+  },
+  {
+   "scene": "glass",
+   "say": "And now the best part. |Between the plate and the silicon, there is a very thin layer of glass. Glass does not let any current through. So the input only looks, it does not drink! That is why such a switch needs almost no energy to stay on. This kind of transistor is called MOS transistor, and the plate is called the gate.",
+   "cap": "The input takes almost no current"
+  },
+  {
+   "scene": "two",
+   "say": "There are two kinds, and they are exact opposites. |Give a one to both. The N type closes, and the current flows. The P type opens. |Give a zero to both. Now the P type closes, and the N type opens. So one of them likes the one, the other one likes the zero.",
+   "cap": "N closes with 1, P closes with 0"
+  },
+  {
+   "scene": "inv",
+   "say": "Now we build the team. A P type at the top, and an N type at the bottom. Both of them get the same input. |In the drawing, the P has a small ball. You know this ball, it means NOT, so it closes with a zero. |A is zero. The top switch is closed, the bottom one is open. The output is connected to five volts. One! |A is one. The top one opens, the bottom one closes. The output is connected to ground. Zero! That is a NOT gate.",
+   "cap": "The ball closes with 0"
+  },
+  {
+   "scene": "never",
+   "say": "Look at both switches, and tell me, when are both closed? |If A is zero, only the top one. |If A is one, only the bottom one. |Never both! So there is never an open way from five volts to ground, and while nothing changes, almost no current flows. This is the big secret of CMOS. The C means complementary, two parts that complete each other, like day and night.",
+   "cap": "At rest, almost no current"
+  },
+  {
+   "scene": "compare",
+   "say": "Do you remember the NOT with a resistor and one switch? |If the switch is closed, a current runs through the resistor the whole time, and only makes heat. With a billion gates, your phone would melt. In nineteen sixty three, the engineer Frank Wanlass replaced the resistor by a second switch. His circuit needed a million times less power at rest, than the usual circuits of that time.",
+   "cap": "The old way wastes energy at rest"
+  },
+  {
+   "scene": "phone",
+   "say": "But if no current flows, why does a phone get hot? Because every switching costs a small portion of charge. |If you read a text, the chip switches slowly, and with a low voltage. |Now you start a game. Ten times faster! And to be so fast, it also needs a higher voltage, one and a half times. |The voltage counts twice. Ten, times one point five, times one point five. Twenty two and a half times more heat! So the phone saves energy, by lowering speed and voltage together.",
+   "cap": "Heat = speed × voltage × voltage"
+  },
+  {
+   "scene": "spark",
+   "say": "Have you ever got a small shock from a door handle? |That was three thousand volts, or even more. For you, it is nothing. |But for the thin glass inside of a transistor, it is a bomb. It burns a hole, and the chip is dead. Often you don't even feel the spark. |So chips are sold in antistatic bags. Before you take one out, touch a grounded metal, and hold the chip at its body, not at the legs.",
+   "cap": "Touch grounded metal first"
+  },
+  {
+   "scene": "d1",
+   "say": "Very good question! The input does not jump, it needs a moment. |In the middle, at two and a half volts, both switches are half closed. For a very short time, a current runs from five volts directly to ground. |Then it is over, and everything is calm again. But if you leave an input open, it may stay in the middle for hours! So connect every free CMOS input to five volts, or to ground.",
+   "cap": "Never leave a CMOS input open"
+  },
+  {
+   "scene": "d2",
+   "say": "Let us try it. |A one goes in. The N closes, and a one comes out, so it is not a NOT any more. And it is weak! The N type can not lift the output up to the full five volts, a part is lost. |A zero goes in, and the P can not pull the output down to a full zero. So everybody does, what he can do best. The P lifts up, and the N pulls down.",
+   "cap": "P lifts up, N pulls down"
+  },
+  {
+   "scene": "d3",
+   "say": "Unbelievably small. A chip in a phone is as big as a fingernail. |But inside, there are more than ten billion of these switches. |If you wanted to count them, one in every second, day and night, you would need more than three hundred years. And because every one of them needs almost no energy at rest, your phone runs a whole day.",
+   "cap": "More than 10 billion switches"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. The input of a P type is zero. Is the switch open or closed? |Number two. The speed stays the same, but the voltage is doubled. How many times more heat is it? And |number three. Both transistors get a one. What comes out? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Two switches make a NOT. And with four switches, you get a NAND or a NOR. Now you will finally see, why the NAND is the favourite of the chip factories. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: NAND and NOR in CMOS"
+  }
+ ],
+ "letterA": "gate"
+}

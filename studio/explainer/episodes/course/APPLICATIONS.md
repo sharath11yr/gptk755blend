@@ -52,6 +52,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 42 NOR universal | block game where a torch is a NOR (hook) and a computer of 842,843 cubes, 130 NOR gates that recognise the command in the chip of the Apple II, free gate instead of a second chip (doubt) |
 | 43 XOR/XNOR from NOR | bacteria on a plate that calculate an XOR (hook and example), missing cake and two children, hall where everybody compares the ticket number at once (network switch), two computers that check each other for one railway signal, bacteria inside a body (doubt) |
 | 44 Diode gates | clock of a PC with plug and coin cell (hook and example), door in a water pipe, SEAC of 1950 with 10,500 diodes and the scanned photo of a baby |
+| 45 CMOS inverter | clock on two potatoes (hook), phone that gets 22.5 times hotter in a game, spark that burns a hole into the thin glass and the antistatic bag, counting 10 billion switches (doubt) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
