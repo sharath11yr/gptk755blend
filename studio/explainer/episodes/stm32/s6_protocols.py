@@ -6,7 +6,7 @@ Ln = lambda pts, at="+0.0", w=0.1, c="#3a5068", **k: O("line", at, pts=pts, w=w,
 Ar = lambda at, pts, c="dec", **k: O("arrow", at, pts=pts, c=c, **k)
 Wv = lambda at, y, t, n, c, **k: O("wave", at, k.pop("x", 0.6), y, w=k.pop("w", 12.0), h=k.pop("h", 0.8), t=t, n=n, c=c, **k)
 
-L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 6 of 8", text="The Protocols", size=1.2),
+L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 6 of 11", text="The Protocols", size=1.2),
   "Two people want to talk through a wall, and they can only knock. What do they need? An agreement! How fast do we knock, who begins, and what means what. |Such an agreement is called a protocol. Today you learn five of them.")
 
 L.scene("serial", "Why not simply 8 wires?", S(

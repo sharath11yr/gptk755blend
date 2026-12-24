@@ -4,7 +4,7 @@ Lb = lambda at, x, y, t, h=0.5, c="white", **k: O("lbl", at, x, y, t=t, h=h, c=c
 Bx = lambda at, x, y, w, h, t, c="white", **k: O("box", at, x, y, w=w, h=h, t=t, c=c, **k)
 Ln = lambda pts, at="+0.0", w=0.1, c="#3a5068", **k: O("line", at, pts=pts, w=w, c=c, **{"glow": 0.2, **k})
 
-L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 2 of 8", text="The Clock", size=1.3),
+L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 2 of 11", text="The Clock", size=1.3),
   "Imagine a rowing boat with eight strong people. If each of them pulls, when he likes, the boat only turns in circles. They need somebody with a drum. |In our chip there are millions of transistors, and they need a drum, too. This is the clock.")
 
 L.scene("beat", "Nothing happens without a tick", S(

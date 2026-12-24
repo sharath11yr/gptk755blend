@@ -5,7 +5,7 @@ Bx = lambda at, x, y, w, h, t, c="white", **k: O("box", at, x, y, w=w, h=h, t=t,
 Ln = lambda pts, at="+0.0", w=0.1, c="#3a5068", **k: O("line", at, pts=pts, w=w, c=c, **{"glow": 0.2, **k})
 Ar = lambda at, pts, c="dec", **k: O("arrow", at, pts=pts, c=c, **k)
 
-L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 4 of 8", text="The First Program", size=1.1),
+L.scene("title", "", dict(type="title", over="STM32 COMPLETE COURSE", sub="Part 4 of 11", text="The First Program", size=1.1),
   "You type some words on your laptop. And a few seconds later, a lamp on a small board begins to blink. What happens in between? |In this part, we follow the program on its whole way.")
 
 L.scene("way", "The way of a program", S(
