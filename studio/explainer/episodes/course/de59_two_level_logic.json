@@ -1,0 +1,502 @@
+{
+ "id": "de59",
+ "title": "Two-Level Logic",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "level": "What is a level?",
+  "grid": "Sixteen pairs",
+  "same": "Two rows, but only one gate",
+  "jump": "The jumping ball",
+  "real": "A real two-level circuit",
+  "all": "All sixteen, without learning by heart",
+  "build": "Worked example 1: only NAND gates",
+  "trap": "The trap: a single letter",
+  "nor": "Worked example 2: only NOR gates",
+  "aoi": "Real example 1: two levels in one cell",
+  "brain": "Real example 2: two levels in your head",
+  "d1": "Common doubt: my website says 6 and 10, not 8 and 8?",
+  "d2": "Common doubt: are two levels always the best?",
+  "d3": "Common doubt: do the NOT gates count as a level?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "tennis",
+   "acc": "dec",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "title": {
+   "type": "title",
+   "n": 59,
+   "text": "Two-Level Logic",
+   "size": 1.15
+  },
+  "level": {
+   "type": "netlev",
+   "acc": "dec",
+   "its": [
+    {
+     "at": "+0.0",
+     "till": "0.2",
+     "G": [
+      {
+       "k": "and",
+       "x": -3.2,
+       "y": 2.7,
+       "i": [
+        "A",
+        "B"
+       ]
+      },
+      {
+       "k": "and",
+       "x": -3.2,
+       "y": 0.3,
+       "i": [
+        "C",
+        "D"
+       ]
+      },
+      {
+       "k": "or",
+       "x": 0.6,
+       "y": 1.5,
+       "i": [
+        0,
+        1
+       ]
+      }
+     ],
+     "run": "0.1",
+     "x0": -5.6
+    },
+    {
+     "at": "0.2",
+     "G": [
+      {
+       "k": "and",
+       "x": -3.8,
+       "y": 2.9,
+       "i": [
+        "A",
+        "B"
+       ]
+      },
+      {
+       "k": "or",
+       "x": -0.6,
+       "y": 1.8,
+       "i": [
+        0,
+        "C"
+       ]
+      },
+      {
+       "k": "and",
+       "x": 2.4,
+       "y": 0.7,
+       "i": [
+        1,
+        "D"
+       ]
+      }
+     ],
+     "run": "0.3",
+     "x0": -6.0
+    }
+   ]
+  },
+  "grid": {
+   "type": "grid16",
+   "acc": "oct",
+   "one": "+9999",
+   "two": "+9999",
+   "hl": [
+    {
+     "at": "0.1",
+     "r": 0,
+     "c": 1
+    },
+    {
+     "at": "0.2",
+     "r": 1,
+     "c": 0
+    }
+   ]
+  },
+  "same": {
+   "type": "bubjump",
+   "acc": "red",
+   "its": [
+    {
+     "g1": "and",
+     "g2": "and",
+     "tt": "AND, then AND",
+     "steps": [
+      "0.1",
+      "0.1",
+      "0.2"
+     ],
+     "res": "one AND with 4 inputs"
+    }
+   ]
+  },
+  "jump": {
+   "type": "bubjump",
+   "acc": "dec",
+   "its": [
+    {
+     "g1": "nand",
+     "g2": "nor",
+     "tt": "NAND, then NOR",
+     "steps": [
+      "0.1",
+      "0.2",
+      "0.3"
+     ],
+     "res": "one AND with 4 inputs"
+    }
+   ]
+  },
+  "real": {
+   "type": "bubjump",
+   "acc": "bin",
+   "its": [
+    {
+     "g1": "nand",
+     "g2": "nand",
+     "tt": "NAND, then NAND",
+     "steps": [
+      "0.1",
+      "0.2",
+      "0.3"
+     ],
+     "res": "AND, then OR: a sum of products"
+    }
+   ]
+  },
+  "all": {
+   "type": "grid16",
+   "acc": "bin",
+   "one": "0.1",
+   "two": "0.2",
+   "hl": [
+    {
+     "at": "0.3",
+     "r": 2,
+     "c": 2
+    },
+    {
+     "at": "0.4",
+     "r": 3,
+     "c": 3
+    },
+    {
+     "at": "0.5",
+     "r": 2,
+     "c": 0
+    }
+   ]
+  },
+  "build": {
+   "type": "bubjump",
+   "acc": "bin",
+   "its": [
+    {
+     "g1": "and",
+     "g2": "or",
+     "tt": "Y = A·B + C·D",
+     "add": true,
+     "steps": [
+      "0.1",
+      "0.2",
+      "0.3"
+     ],
+     "res": "only NAND gates, the same Y"
+    }
+   ]
+  },
+  "trap": {
+   "type": "plan",
+   "acc": "red",
+   "V": "ABC",
+   "tm": [
+    "11-",
+    "--1"
+   ],
+   "g1": "nand",
+   "g2": "nand",
+   "steps": [
+    "+0.0",
+    "0.1",
+    "0.2"
+   ],
+   "st": [
+    {
+     "at": "0.3",
+     "v": "001"
+    },
+    {
+     "at": "0.4",
+     "v": "110"
+    }
+   ]
+  },
+  "nor": {
+   "type": "plan",
+   "acc": "oct",
+   "kind": "pos",
+   "V": "ABCD",
+   "tm": [
+    "00--",
+    "--00"
+   ],
+   "g1": "nor",
+   "g2": "nor",
+   "steps": [
+    "+0.0",
+    "0.1",
+    "0.1"
+   ],
+   "st": [
+    {
+     "at": "0.2",
+     "v": "0110"
+    },
+    {
+     "at": "0.3",
+     "v": "1100"
+    }
+   ]
+  },
+  "aoi": {
+   "type": "aoicell",
+   "acc": "hex",
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "st": [
+    {
+     "at": "0.4",
+     "v": "1100"
+    },
+    {
+     "at": "0.5",
+     "v": "1010"
+    }
+   ]
+  },
+  "brain": {
+   "type": "brain",
+   "acc": "dec",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "100100100"
+    },
+    {
+     "at": "0.2",
+     "v": "111000000"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "boolcalc",
+   "h": 0.9,
+   "eq": -4.6,
+   "y": 3.5,
+   "dy": 1.7,
+   "lx": 5.6,
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "Y = ~[A · B] + ~[C · D]"
+    },
+    {
+     "at": "0.1",
+     "e": "Y = ~A + ~B + ~C + ~D",
+     "law": "De Morgan"
+    },
+    {
+     "at": "0.2",
+     "e": "Y = ~[A · B · C · D]",
+     "law": "one gate!",
+     "c": "bin"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "hex",
+   "type": "gwall",
+   "steps": [
+    "+0.2",
+    "0.1"
+   ]
+  },
+  "d3": {
+   "acc": "oct",
+   "type": "plan",
+   "V": "ABC",
+   "tm": [
+    "10-",
+    "-01"
+   ],
+   "steps": [
+    "+0.0",
+    "+0.0",
+    "+0.0"
+   ],
+   "st": [
+    {
+     "at": "+0.6",
+     "v": "101"
+    },
+    {
+     "at": "0.1",
+     "v": "001"
+    }
+   ]
+  },
+  "home": {
+   "type": "quiz",
+   "acc": "dec",
+   "cards": [
+    [
+     "A·B + NOT C, only NAND",
+     "bin"
+    ],
+    [
+     "OR, then NOR",
+     "oct"
+    ],
+    [
+     "How many levels?",
+     "red"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "tlq": true
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "grid",
+  "d1",
+  "d2",
+  "d3",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "The longest tennis match in history took eleven hours and five minutes. |One player won five hundred and two points. The other one won fewer points, |and went home as the winner! How can that be? |Look at five small games. Green has twelve points, and blue has fourteen. |But now count the games. Three for green, and only two for blue. |Tennis has levels. First, points make a game, and then, games make a match. Levels can change the result. And in electronics, it is the same.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome back to Get Your Roots. This is lesson fifty nine. |Two-level logic. There are sixteen ways to put two rows of gates together. Half of them are a waste of money, and you will see it with one jumping ball.",
+   "cap": ""
+  },
+  {
+   "scene": "level",
+   "say": "A level is one step on the way from the input to the output. |The signal goes through the first gates, and then through the last gate. Two steps. This is a two-level circuit. |And this one? Follow the longest way. |AND, then OR, then AND. Three steps, three levels. Every gate needs a little time. So, more levels means more waiting. That is why two levels are so popular: two steps, and the answer is there.",
+   "cap": "Count gates on the longest way"
+  },
+  {
+   "scene": "grid",
+   "say": "For the first row of gates, we take one of four: AND, OR, NAND or NOR. For the last gate, the same. Four times four are sixteen pairs. |You know two of them already. First AND, then OR. That is a sum of products. |And first OR, then AND, a product of sums. But what do the other fourteen do?",
+   "cap": "4 × 4 = 16 pairs"
+  },
+  {
+   "scene": "same",
+   "say": "Let us begin with the easiest pair. AND, and then again AND. |Y is one, only if A and B are one, and C and D are one. So all four must be one. |But that is simply one AND gate with four inputs! We paid for three gates, and we needed only one. The books call this a degenerate form.",
+   "cap": "Same shape: one gate is enough"
+  },
+  {
+   "scene": "jump",
+   "say": "And NAND, then NOR? Don't write a table. Let the ball jump! |The ball at the end of the NAND runs along the wire, and sits down at the input of the next gate. A NOT is a NOT, it doesn't matter, where it sits on the wire. |Now De Morgan, lesson fifty. Balls at all the inputs change the shape. The NOR becomes an AND. |And now, look. AND, and then AND. The same shape. So again, it is only one gate with four inputs.",
+   "cap": "Ball jumps, the shape changes"
+  },
+  {
+   "scene": "real",
+   "say": "Next one. NAND, and then NAND. |The balls jump. |The second NAND gets balls at the inputs, and becomes an OR. |AND, and then OR. Two different shapes! This cannot become one gate. It is a real two-level circuit, and it is our sum of products.",
+   "cap": "Different shapes: really two levels"
+  },
+  {
+   "scene": "all",
+   "say": "If you do this with all pairs, you get this picture. |Eight pairs are only one gate. Don't build them. |The other eight are real, and they come in twins. |AND OR, and NAND NAND, are the same function. The sum of products. |OR AND, and NOR NOR, are the product of sums. |And the last two families are the same again, with a NOT at the end. AND, OR, invert. And OR, AND, invert.",
+   "cap": "8 are one gate, 8 are real"
+  },
+  {
+   "scene": "build",
+   "say": "An exam question. Build A B plus C D, only with NAND gates. |Draw the normal circuit. And now, put two balls on every wire. Two NOTs cancel each other, so nothing has changed. |One ball sits at the AND, and makes it a NAND. The other one sits at the OR. And an OR with balls at the inputs, is a NAND. |Finished. For a sum of products, simply replace every gate with a NAND. You don't have to calculate.",
+   "cap": "Two balls on every wire"
+  },
+  {
+   "scene": "trap",
+   "say": "But be careful with this one. Y is A B, plus C. |A and B go to a NAND. But the C has no gate, so there is no ball to cancel the other one. |So you must take NOT C. Look at the wire. This is the mistake, that costs the most marks! |Test it. C is one. NOT C is zero, and a NAND with a zero gives one. Correct. |A and B are one. The first NAND gives a zero, and Y is one. Correct, too.",
+   "cap": "Single letter: take the NOT"
+  },
+  {
+   "scene": "nor",
+   "say": "And for a product of sums, you take only NORs. A plus B, times C plus D. |OR, then AND, becomes NOR, then NOR. |B and C are one. Both brackets are true, and Y is one. |A and B are one, but C and D are zero. The second bracket is false, and Y is zero. It works.",
+   "cap": "POS: replace every gate with a NOR"
+  },
+  {
+   "scene": "aoi",
+   "say": "Remember the family, AND, OR, invert? Chip makers love it. |With normal gates, you pay six transistors for every AND, and four for the NOR. Sixteen. |But you can put the switches directly together, in one single cell. |Only eight transistors! And the signal waits only once. |A and B are one. The way to minus is open, and Y is zero. |A and C are one, but no pair is complete. So the way to plus is open, and Y is one. The processor in your phone is full of cells like this one.",
+   "cap": "8 transistors instead of 16"
+  },
+  {
+   "scene": "brain",
+   "say": "And now something really surprising. This is a nerve cell in your brain. It has long thin branches, and a thick body. |Three signals arrive, but on three different branches. Nothing happens. |Now again three signals, but all on the same branch. The branch wakes up, and the whole cell answers! The same number of signals, and another result. Like in tennis! |Scientists calculated this in a computer model. First, every branch decides, and then the body decides. One single brain cell can work like a two-level circuit.",
+   "cap": "First the branch, then the body"
+  },
+  {
+   "scene": "d1",
+   "say": "Good, that you compare! Some pages count NAND, then OR, as a real two-level circuit. Let us test it. |Cut the bars. NOT A, or NOT B, or NOT C, or NOT D. |And that is one single NAND with four inputs. So it belongs to the other group. It is the same with NOR, then AND. So eight and eight is right.",
+   "cap": "Test it, then believe it"
+  },
+  {
+   "scene": "d2",
+   "say": "No. They are fast, but sometimes they are huge. Question: is the number of ones in eight bits odd? With two levels, you need one hundred and twenty eight AND gates, and an OR with one hundred and twenty eight inputs! |With XOR gates, you need only seven. It has three levels of XORs, but it is so much smaller. A good engineer looks for a balance.",
+   "cap": "Fast, or small? Find the balance"
+  },
+  {
+   "scene": "d3",
+   "say": "In most books, no. They say, we have A and NOT A, both for free. That sounds like cheating, but it is often true. |Later, you will learn circuits, that remember a bit. They have two outputs, and give you the letter, and its opposite, at the same time. So the NOT costs no extra time.",
+   "cap": "A and NOT A come together"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |Number one. Build A B, plus NOT C, only with NAND gates. How many do you need? Careful, a single letter! |Number two. OR, and then NOR. Is it a real two-level circuit, or only one gate? |Number three. Count the levels in this picture. Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "You can build every formula now. But how do you find the shortest one? In lesson fifty two we needed laws, luck and a good eye. Next time, you get a map. You only look at it, and you see the answer. This is Get Your Roots. See you in the next lesson.",
+   "cap": "Next: the Karnaugh map"
+  }
+ ],
+ "letterA": "gate"
+}

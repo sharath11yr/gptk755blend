@@ -74,11 +74,11 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 56. SOP Form (written)
 57. POS Form (written)
 58. Canonical and Standard Forms (written)
-59. Two-Level Logic
+59. Two-Level Logic (written)
 
 ## Minimization
 
-60. K-Map: the Idea and 2 Variables
+60. K-Map: the Idea and 2 Variables (written)
 61. 3-Variable K-Map
 62. 4-Variable K-Map
 63. Don't Care Conditions

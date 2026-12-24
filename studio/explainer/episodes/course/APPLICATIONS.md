@@ -66,6 +66,8 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 56 Sum of products | blood groups as 3 bits and the danger circuit (hook, 64 pairs), shopping bill, line following robot, leg before wicket |
 | 57 Product of sums | pizza for three friends and the million dollar question (hook, example), water tank that finds its broken sensor, papers for a bank account |
 | 58 Canonical and standard forms | exam answer that is not in the list (hook), Pentium division table with five missing numbers, router rules with gaps (TCAM) |
+| 59 Two-level logic | the longest tennis match, won with fewer points (hook), AND-OR-invert cell with 8 transistors, nerve cell with branches and body |
+| 60 K-map: the idea | John Snow's cholera map of 1854 (hook), Mendel's purple and white peas, side stand sensor of a motorbike |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
