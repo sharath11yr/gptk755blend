@@ -101,7 +101,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 77. BCD Adder (written)
 78. Multiplexer (written)
 79. Building Bigger Multiplexers (written)
-80. Boolean Functions with a Multiplexer
+80. Boolean Functions with a Multiplexer (written)
 81. Multiplexer as a Universal Gate
 82. Demultiplexer
 83. Decoder

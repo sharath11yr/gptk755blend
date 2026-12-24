@@ -87,6 +87,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 77 BCD Adder | cricket board without a card for fourteen (hook), game chip without five transistors, decimal commands of bank computers |
 | 78 Multiplexer | four trains and one track out (hook), game pad with 8 buttons on 6 wires, plug that fits both ways, Arduino with 6 pins and one measuring part (doubt), two songs mixed or chosen (doubt) |
 | 79 Building Bigger Multiplexers | knockout cup with 7 matches (hook), 96 cells in the battery of an electric car, needle with 960 points and 384 channels in the brain |
+| 80 Boolean Functions with a Multiplexer | exam answers in eight boxes (hook), drum machine with 8 switches, mystery chip in a phone with 3,520 small tables |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
