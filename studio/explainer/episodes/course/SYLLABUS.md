@@ -83,7 +83,7 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 62. 4-Variable K-Map (written)
 63. Don't Care Conditions (written)
 64. 5-Variable K-Map (written)
-65. 6-Variable K-Map
+65. 6-Variable K-Map (written)
 66. Quine-McCluskey Method
 67. Variable Entrant Map
 
