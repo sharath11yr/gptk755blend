@@ -105,9 +105,9 @@ Every topic page of TutorialsPoint and GeeksforGeeks is mapped to a lesson (`syl
 81. Multiplexer as a Universal Gate (written)
 82. Demultiplexer (written)
 83. Decoder (written)
-84. Circuits using a Decoder
-85. Encoder
-86. Priority Encoder
+84. Circuits using a Decoder (written)
+85. Encoder (written)
+86. Priority Encoder (written)
 87. Keyboard Encoder
 88. 7-Segment Display and BCD Decoder
 89. Comparator

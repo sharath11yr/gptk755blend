@@ -91,6 +91,9 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 81 Multiplexer as a Universal Gate | umbrella or sunglasses (hook), dark mode of a phone, step 'choose' of SHA-256 behind the lock in the browser |
 | 82 Demultiplexer | suitcase on the airport belt (hook), 24 calls on one telephone line (T1), bar code out of DNA for four patients, taxi and cash swapped by one place (doubt) |
 | 83 Decoder | glowing number tube of the 1960s (hook, and the number 12 as a doubt), one row of 65,536 in a memory chip, buzzer in the food court, cable with 65,536 wires (doubt) |
+| 84 Circuits using a Decoder | memory of 512 diodes programmed with a cutter (hook), music box and three brothers in Baghdad, running light of a car, machine that knows all squares, music drum = software |
+| 85 Encoder | gear display of a motorbike (hook, and between two gears), lanterns in a church tower in Boston 1775, eight buttons over three wires (doubt) |
+| 86 Priority Encoder | monitor at a hospital bed: loose cable, low pressure, heart stops (hook, example), flash converter that measures at once, interrupts of a processor (power fails before the mouse), waiting for ever or in turns (doubt) |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
