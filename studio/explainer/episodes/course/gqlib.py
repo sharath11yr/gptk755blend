@@ -62,6 +62,8 @@ class G(Lesson):
     def board(s, name, chapter, blocks, *beats, acc="dec", ok=()):
         """ok: names of texts that may touch something"""
         bl = [b for x in blocks for b in (x if isinstance(x, list) else [x])]; s.scene(name, chapter, dict(type="board", acc=acc, blocks=bl), *beats)
+        solid = [str(c) for b in bl for c in (b["t"] if b["k"] in ("tiles", "shift") else [q[0] for q in b["v"]] if b["k"] in ("num", "bits") else [])]  # 3D letters: a missing one becomes "?"
+        lost = {c for w in solid for c in w if c not in _F["glyphs"]}; assert not lost, f"{name}: the 3D font has no {lost}"
         n = [b["say"].count("|") for b in s.ep["beats"] if b["scene"] == name]; A = []
         for b in bl:
             for r in cues(b):

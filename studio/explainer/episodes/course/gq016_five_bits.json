@@ -1,0 +1,1027 @@
+{
+ "id": "gq016",
+ "title": "GATE 2024: A = 01010, B = 11010, which one overflows?",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "read": "First: which numbers are A and B?",
+  "range": "Second: how far may we go?",
+  "test": "Third: try all four",
+  "bits": "What does the computer really do?",
+  "m1": "Other numbers: A = 7, B = −9",
+  "trap": "The mistake: choosing B − A",
+  "real": "Real example: two sounds at the same time",
+  "d1": "Common doubt: Can A + B overflow, when one is minus?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": -2.6,
+     "y": 4.2,
+     "w": 10.861779877012705,
+     "h": 1.2,
+     "at": "0",
+     "c": "#141e29"
+    },
+    {
+     "k": "txt",
+     "t": "5 bits, 2's complement:  which one overflows?",
+     "x": -2.6,
+     "y": 4.2,
+     "at": "0",
+     "c": "white",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "A =",
+     "x": -6.0,
+     "y": 2.6,
+     "at": "0",
+     "c": "white",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "01010",
+     "x": -2.4,
+     "y": 2.6,
+     "at": "0",
+     "w": 0.95,
+     "c": "bin"
+    },
+    {
+     "k": "txt",
+     "t": "B =",
+     "x": -6.0,
+     "y": 1.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "11010",
+     "x": -2.4,
+     "y": 1.0,
+     "at": "0",
+     "w": 0.95,
+     "c": "bin"
+    },
+    {
+     "k": "opts",
+     "t": [
+      "A + B",
+      "A − B",
+      "B − A",
+      "2 × B"
+     ],
+     "ok": [
+      0
+     ],
+     "at": "0",
+     "x": 5.2,
+     "y": 3.9,
+     "w": 4.2
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "top": "GATE QUESTIONS, STEP BY STEP",
+   "sub": "Digital Electronics · GATE 2024 · 1 mark",
+   "n": 1,
+   "text": "Which One Leaves the Range?",
+   "size": 0.77
+  },
+  "read": {
+   "type": "board",
+   "acc": "oct",
+   "blocks": [
+    {
+     "k": "tiles",
+     "t": "01010",
+     "x": -3.6,
+     "y": 3.2,
+     "at": "0",
+     "w": 1.0,
+     "c": "bin",
+     "over": [
+      [
+       "−16",
+       "0.1",
+       "red"
+      ],
+      [
+       "8",
+       "0.1",
+       "oct"
+      ],
+      [
+       "4",
+       "0.1",
+       "oct"
+      ],
+      [
+       "2",
+       "0.1",
+       "oct"
+      ],
+      [
+       "1",
+       "0.1",
+       "oct"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "A = 8 + 2 = 10",
+     "x": 3.6,
+     "y": 3.2,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.75
+    },
+    {
+     "k": "tiles",
+     "t": "11010",
+     "x": -3.6,
+     "y": 0.8,
+     "at": "0",
+     "w": 1.0,
+     "c": "bin",
+     "colors": [
+      "red",
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "B = −16 + 8 + 2 = −6",
+     "x": 3.8,
+     "y": 0.8,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.62
+    }
+   ]
+  },
+  "range": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "nline",
+     "a": -20,
+     "b": 20,
+     "step": 4,
+     "x": 0,
+     "y": 3.2,
+     "w": 14,
+     "at": "0",
+     "zone": [
+      [
+       -16,
+       15,
+       "oct",
+       "0"
+      ]
+     ],
+     "st": [
+      [
+       0,
+       "0"
+      ]
+     ],
+     "marks": [
+      [
+       -16,
+       "−16",
+       "red",
+       "0.1"
+      ],
+      [
+       15,
+       "15",
+       "bin",
+       "0.2"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "5 bits  =  32 codes",
+     "x": 0,
+     "y": 1.4,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "half are minus:  −16 … −1",
+     "x": -3.9,
+     "y": 0.2,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.58
+    },
+    {
+     "k": "txt",
+     "t": "half with the zero:  0 … 15",
+     "x": 3.9,
+     "y": 0.2,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.58
+    },
+    {
+     "k": "txt",
+     "t": "16 is already too much",
+     "x": 0,
+     "y": -0.9,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.68
+    }
+   ]
+  },
+  "test": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "nline",
+     "a": -20,
+     "b": 20,
+     "step": 4,
+     "x": 0,
+     "y": 3.2,
+     "w": 14,
+     "at": "0",
+     "zone": [
+      [
+       -16,
+       15,
+       "oct",
+       "0"
+      ]
+     ],
+     "st": [
+      [
+       0,
+       "0"
+      ],
+      [
+       4,
+       "0.1"
+      ],
+      [
+       16,
+       "0.2"
+      ],
+      [
+       -16,
+       "0.3"
+      ],
+      [
+       -12,
+       "0.4"
+      ]
+     ],
+     "marks": [
+      [
+       -16,
+       "−16",
+       "red",
+       "0"
+      ],
+      [
+       15,
+       "15",
+       "bin",
+       "0"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "A + B = 10 − 6 = 4",
+     "x": -4.3,
+     "y": 1.3,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.56
+    },
+    {
+     "k": "mark",
+     "ok": 1,
+     "x": -0.9499999999999997,
+     "y": 1.3,
+     "at": "0.1",
+     "big": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "A − B = 10 + 6 = 16",
+     "x": 3.5,
+     "y": 1.3,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.56
+    },
+    {
+     "k": "mark",
+     "ok": 0,
+     "x": 6.85,
+     "y": 1.3,
+     "at": "0.2",
+     "big": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "B − A = −6 − 10 = −16",
+     "x": -4.3,
+     "y": 0.10000000000000009,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.56
+    },
+    {
+     "k": "mark",
+     "ok": 1,
+     "x": -0.9499999999999997,
+     "y": 0.10000000000000009,
+     "at": "0.3",
+     "big": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "2 × B = −12",
+     "x": 3.5,
+     "y": 0.10000000000000009,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.56
+    },
+    {
+     "k": "mark",
+     "ok": 1,
+     "x": 6.85,
+     "y": 0.10000000000000009,
+     "at": "0.4",
+     "big": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "answer B:  A − B",
+     "x": 0,
+     "y": -1.2,
+     "at": "0.5",
+     "c": "bin",
+     "h": 0.75
+    }
+   ]
+  },
+  "bits": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "A",
+     "x": -5.2,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.6
+    },
+    {
+     "k": "tiles",
+     "t": "01010",
+     "x": -1.8,
+     "y": 4.0,
+     "at": "0",
+     "w": 0.8,
+     "c": "bin",
+     "colors": [
+      "dec",
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "−B = +6",
+     "x": -5.2,
+     "y": 2.7,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.6
+    },
+    {
+     "k": "tiles",
+     "t": "00110",
+     "x": -1.8,
+     "y": 2.7,
+     "at": "0.1",
+     "w": 0.8,
+     "c": "bin",
+     "colors": [
+      "dec",
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "plate",
+     "x": -1.8,
+     "y": 1.95,
+     "w": 4.8,
+     "h": 0.05,
+     "at": "0.2",
+     "c": "soft"
+    },
+    {
+     "k": "tiles",
+     "t": "10000",
+     "x": -1.8,
+     "y": 1.2,
+     "at": "0.2",
+     "w": 0.8,
+     "c": "bin",
+     "colors": [
+      "red",
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "= −16 ?!",
+     "x": 3.0,
+     "y": 1.2,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.8
+    },
+    {
+     "k": "txt",
+     "t": "plus and plus gave minus:  overflow",
+     "x": 0,
+     "y": -0.5,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.7
+    }
+   ]
+  },
+  "m1": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "nline",
+     "a": -20,
+     "b": 20,
+     "step": 4,
+     "x": 0,
+     "y": 3.2,
+     "w": 14,
+     "at": "0",
+     "zone": [
+      [
+       -16,
+       15,
+       "oct",
+       "0"
+      ]
+     ],
+     "st": [
+      [
+       0,
+       "0"
+      ],
+      [
+       -2,
+       "0.1"
+      ],
+      [
+       16,
+       "0.2"
+      ],
+      [
+       -16,
+       "0.3"
+      ],
+      [
+       -18,
+       "0.4"
+      ]
+     ],
+     "marks": [
+      [
+       -16,
+       "−16",
+       "red",
+       "0"
+      ],
+      [
+       15,
+       "15",
+       "bin",
+       "0"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "7 − 9 = −2",
+     "x": -4.3,
+     "y": 1.3,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.6
+    },
+    {
+     "k": "mark",
+     "ok": 1,
+     "x": -1.2999999999999998,
+     "y": 1.3,
+     "at": "0.1",
+     "big": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "7 + 9 = 16",
+     "x": 3.5,
+     "y": 1.3,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.6
+    },
+    {
+     "k": "mark",
+     "ok": 0,
+     "x": 6.5,
+     "y": 1.3,
+     "at": "0.2",
+     "big": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "−9 − 7 = −16",
+     "x": -4.3,
+     "y": 0.10000000000000009,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.6
+    },
+    {
+     "k": "mark",
+     "ok": 1,
+     "x": -1.2999999999999998,
+     "y": 0.10000000000000009,
+     "at": "0.3",
+     "big": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "2 × −9 = −18",
+     "x": 3.5,
+     "y": 0.10000000000000009,
+     "at": "0.4",
+     "c": "red",
+     "h": 0.6
+    },
+    {
+     "k": "mark",
+     "ok": 0,
+     "x": 6.5,
+     "y": 0.10000000000000009,
+     "at": "0.4",
+     "big": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "too low is also called underflow",
+     "x": 0,
+     "y": -1.2,
+     "at": "0.5",
+     "c": "dec",
+     "h": 0.6
+    }
+   ]
+  },
+  "trap": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "“16 needs 5 bits plus a sign, so −16 is too much, too”",
+     "x": 0,
+     "y": 3.8,
+     "at": "0.1",
+     "c": "soft",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "+16",
+     "x": -3.6,
+     "y": 2.2,
+     "at": "0.2",
+     "c": "red",
+     "h": 1.2
+    },
+    {
+     "k": "txt",
+     "t": "no code for it",
+     "x": -3.6,
+     "y": 1.0,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.58
+    },
+    {
+     "k": "txt",
+     "t": "−16",
+     "x": 3.6,
+     "y": 2.2,
+     "at": "0.3",
+     "c": "bin",
+     "h": 1.2
+    },
+    {
+     "k": "txt",
+     "t": "10000",
+     "x": 3.6,
+     "y": 1.0,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "the minus side is always one longer",
+     "x": 0,
+     "y": -0.5,
+     "at": "0.4",
+     "c": "dec",
+     "h": 0.7
+    }
+   ]
+  },
+  "real": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "sound 1:  +20,000",
+     "x": -4.0,
+     "y": 4.0,
+     "at": "0.1",
+     "c": "oct",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "sound 2:  +15,000",
+     "x": -4.0,
+     "y": 3.1,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "together:  +35,000",
+     "x": -4.0,
+     "y": 2.0,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.66
+    },
+    {
+     "k": "txt",
+     "t": "16 bits end at +32,767",
+     "x": 3.9,
+     "y": 4.0,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "simple adder: −30,536",
+     "x": 3.9,
+     "y": 2.9,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.58
+    },
+    {
+     "k": "txt",
+     "t": "a loud crack!",
+     "x": 3.9,
+     "y": 2.1,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "better: stay at +32,767",
+     "x": 0,
+     "y": 0.7,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.75
+    },
+    {
+     "k": "txt",
+     "t": "QADD16 in ARM processors does this in one step",
+     "x": 0,
+     "y": -0.5,
+     "at": "0.5",
+     "c": "soft",
+     "h": 0.55
+    }
+   ]
+  },
+  "d1": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "nline",
+     "a": -20,
+     "b": 20,
+     "step": 4,
+     "x": 0,
+     "y": 3.2,
+     "w": 14,
+     "at": "0",
+     "zone": [
+      [
+       -16,
+       15,
+       "oct",
+       "0"
+      ]
+     ],
+     "st": [
+      [
+       0,
+       "0"
+      ],
+      [
+       15,
+       "0.1"
+      ],
+      [
+       -1,
+       "0.2"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "+15 and −16:  the two most extreme numbers",
+     "x": 0,
+     "y": 1.4,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "15 − 16 = −1",
+     "x": 0,
+     "y": 0.3,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.85
+    },
+    {
+     "k": "txt",
+     "t": "one step forward, one step back:  never outside",
+     "x": 0,
+     "y": -0.9,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.62
+    }
+   ]
+  },
+  "home": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 3.7,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.1",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 3.7,
+     "size": 0.8,
+     "v": [
+      [
+       "1",
+       "0.1",
+       "white"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "A = 01001,  B = 11001",
+     "x": -2.6,
+     "y": 3.7,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.62
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 1.9500000000000002,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.2",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 1.9500000000000002,
+     "size": 0.8,
+     "v": [
+      [
+       "2",
+       "0.2",
+       "dec"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "A − B : does it fit?",
+     "x": -2.6,
+     "y": 1.9500000000000002,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.62
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 0.20000000000000018,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.3",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 0.20000000000000018,
+     "size": 0.8,
+     "v": [
+      [
+       "3",
+       "0.3",
+       "hex"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "2 × A : does it fit?",
+     "x": -2.6,
+     "y": 0.20000000000000018,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "−16  …  +15",
+     "x": 4.9,
+     "y": 2.6,
+     "at": "0",
+     "c": "oct",
+     "h": 0.75
+    },
+    {
+     "k": "txt",
+     "t": "5 bits",
+     "x": 4.9,
+     "y": 1.5,
+     "at": "0",
+     "c": "soft",
+     "h": 0.55
+    }
+   ]
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "trap",
+  "real",
+  "d1",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.88,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two small numbers, A and B, with five bits. Four calculations, and exactly one of them breaks out of the range. One other answer goes right up to the edge, and that's where most students fall. Let's see it on a number line.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome to Get Your Roots. |Today: GATE two thousand twenty four, overflow or underflow.",
+   "cap": ""
+  },
+  {
+   "scene": "read",
+   "say": "First, read the two numbers. |The first place counts minus sixteen, and then eight, four, two, one. |A is eight plus two: ten. |B is minus sixteen, plus eight, plus two: minus six.",
+   "cap": "A = 10,   B = −6"
+  },
+  {
+   "scene": "range",
+   "say": "Now the range. |Five bits have thirty two codes. Half of them are negative, so we can go down to minus sixteen. |The other half begins with zero, so it ends at fifteen. |Remember these two ends: minus sixteen is allowed, but plus sixteen is not.",
+   "cap": "From −16 to +15"
+  },
+  {
+   "scene": "test",
+   "say": "Now follow the ball. |A plus B is ten minus six: four. That's fine. |A minus B is ten minus minus six, so ten plus six: sixteen. It's just outside! |B minus A is minus six minus ten: minus sixteen. That's the very last number, and it still fits. |Two times B is minus twelve. Fine. |So the answer is A minus B.",
+   "cap": "10 − (−6) = 16: too far"
+  },
+  {
+   "scene": "bits",
+   "say": "Here you see the mistake in the bits. |A minus B is A plus the opposite of B. The opposite of minus six is plus six: zero, zero, one, one, zero. |Add them: one, zero, zero, zero, zero. And that's not sixteen, it's minus sixteen! |Two positive numbers in front, and a negative one comes out. That's the sign of an overflow.",
+   "cap": "Same sign in, other sign out"
+  },
+  {
+   "scene": "m1",
+   "say": "Now the same with other numbers: A is seven, B is minus nine. |A plus B: minus two. Fine. |A minus B: seven plus nine is sixteen. Too far! |B minus A: minus sixteen. It still fits. |And two times B is minus eighteen. This time, it falls out at the left side. |Your question calls this underflow: too far down. In both cases, the number doesn't fit.",
+   "cap": "Too far up, or too far down"
+  },
+  {
+   "scene": "trap",
+   "say": "Many students choose B minus A. |They think, if plus sixteen is too much, then minus sixteen is too much as well. |But plus sixteen has no code with five bits. |And minus sixteen does have one: one, zero, zero, zero, zero. |The minus side is always one longer, because the zero sits on the plus side.",
+   "cap": "−16 fits, +16 doesn't"
+  },
+  {
+   "scene": "real",
+   "say": "Where does it matter? When your phone plays music and a message sound at the same time. |Every moment of a sound is a number with sixteen bits. To mix two sounds, you add them. |But the sum can be bigger than thirty two thousand seven hundred sixty seven. |A simple adder would jump to a big negative number, and you'd hear a loud crack. |So sound programs don't jump. They stay at the biggest number. |Many ARM processors even have a special command for it: add, and stay at the end.",
+   "cap": "Don't jump, stay at the end"
+  },
+  {
+   "scene": "d1",
+   "say": "Let's take the most extreme numbers. |Fifteen steps to the right, |and then sixteen steps to the left. We're at minus one, in the middle. |If one number is positive and the other negative, you go forward and back. So a sum with different signs never overflows. You could cross out answer A without any calculation.",
+   "cap": "Different signs: the sum is always safe"
+  },
+  {
+   "scene": "home",
+   "say": "Now you, again with five bits. |A is zero one zero zero one, and B is one one zero zero one. First find the two numbers. |Then: does A minus B fit? |And does two times A fit? Write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Read the numbers, know both ends of the range, and calculate. This is Get Your Roots. See you in the next question.",
+   "cap": "−16 fits, +16 doesn't"
+  }
+ ]
+}
