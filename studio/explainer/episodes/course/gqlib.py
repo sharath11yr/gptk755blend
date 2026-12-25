@@ -205,10 +205,10 @@ class Net:
             m = len(L); size = h if side in "lr" else w
             for i, e in enumerate(L):
                 e = e if isinstance(e, tuple) else (e,); q = e[1] if len(e) > 1 and e[1] is not None else ((m - 1) / 2 - i) * size / m * (1 if side in "lr" else -1)
-                xy = [x - w / 2, y + q] if side == "l" else [x + w / 2, y + q] if side == "r" else [x + q, y - h / 2] if side == "b" else [x + q, y + h / 2]
+                xy = [x - w / 2, y + q] if side == "l" else [x + w / 2, y + q] if side == "r" else [x + q, y - h / 2 + k.get("mux", 0) * (q + w / 2) / w] if side == "b" else [x + q, y + h / 2]
                 name = e[0].split("|")[0]; lab = e[0].split("|")[-1]; s.p[f"{n}.{name}"] = (round(xy[0], 3), round(xy[1], 3), side); P.append(dict(x=round(xy[0], 3), y=round(xy[1], 3), t="" if name == ">" else lab, s=side, **({"clk": 1} if name == ">" else {}), **({"inv": 1} if len(e) > 2 else {})))
         s.b.append(dict(n=n, x=x, y=y, w=w, h=h, t=t, pins=P, **k)); return s
-    def mux(s, n, x, y, w=1.7, h=None, m=2, t="MUX", sel=("s",), out="Y", **k): return s.box(n, x, y, w, h or 0.75 * m + 0.7, t, [str(i) for i in range(m)] if "l" not in k else k.pop("l"), [out + "|"], sel, th=k.pop("th", 0.36), **k)
+    def mux(s, n, x, y, w=1.7, h=None, m=2, t="MUX", sel=("s",), out="Y", **k): return s.box(n, x, y, w, h or 0.75 * m + 0.7, t, [str(i) for i in range(m)] if "l" not in k else k.pop("l"), [out + "|"], sel, th=k.pop("th", 0.48), **k)
     def ff(s, n, x, y, ins=("D",), w=1.5, h=2.0, t="", clk=-0.55, r=None, **k): return s.box(n, x, y, w, h, t or n, [(ins[0], 0.55), *([(ins[1], 0.0 if clk < -0.6 or clk is None else -0.2)] if len(ins) > 1 else []), *([(">", clk)] if clk is not None else [])], r or [("Q", 0.55)], th=k.pop("th", 0.4), **k)
     def pt(s, a): return s.p[a] if isinstance(a, str) else (*a, "")
     def inp(s, net, x, y, t=None, w=0.8, **k): s.t.append(dict(net=net, x=x, y=y, t=net if t is None else t, w=w, **k)); s.p[net] = (x, y, "i"); return s
@@ -229,7 +229,11 @@ class Net:
         elif abs(y - B[1]) > 0.02:
             if not via and not ver: m = (x + B[0]) / 2; P += [[m, y], [m, B[1]]]
             else: P.append([x, B[1]])
-        P.append([B[0], B[1]]); s.w.append(dict(net=net, pts=[[round(u, 3), round(v, 3)] for u, v in P], **({"at": at} if at else {}), **({"off": off} if off else {}), **({"dots": [list(d) for d in dots]} if dots else {}))); return s
+        P.append([B[0], B[1]])
+        for e, (i, j) in ((A, (0, 1)), (B, (-1, -2))):  # wires begin at the edge of a tile
+            if e[2] == "i":
+                dx, dy = P[j][0] - P[i][0], P[j][1] - P[i][1]; P[i] = [P[i][0] + 0.44 * (dx > 0) - 0.44 * (dx < 0), P[i][1]] if abs(dx) > abs(dy) else [P[i][0], P[i][1] + 0.44 * (dy > 0) - 0.44 * (dy < 0)]
+        s.w.append(dict(net=net, pts=[[round(u, 3), round(v, 3)] for u, v in P], **({"at": at} if at else {}), **({"off": off} if off else {}), **({"dots": [list(d) for d in dots]} if dots else {}))); return s
     def lab(s, t, x, y, h=0.42, c="soft", **k): s.l.append(dict(t=t, x=x, y=y, h=h, c=c, **k)); return s
     def show(s, st=(), at="0", x=0, y=0, sc=1, off=None, dl=9):
         """st = [(cue, dict of inputs, {hot: "nets", hl: "boxes", tick: 1})]"""
