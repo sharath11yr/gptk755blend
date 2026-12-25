@@ -20,3 +20,8 @@ def P(*pts, x=0, y=1.6, w=14.3): return [[round(x + (a - 960) / 1920 * w, 2), ro
 def Cur(at, *pts, c="dec", till=None, **k):
     "current as moving dots over a whole (not zoomed) window, points in pixels"
     return O("flow", at, pts=P(*pts), c=c, n=9, sp=90, **{**({"till": till} if till else {}), **k})
+def _q(x, y): return (x - 100) / 0.75, (y - 130) / 0.75  # stm32 schematic: page (1600 wide) -> 1920 x 1080 window
+def Sx(at="+0.0", z=(), marks=(), **k):
+    "the STM32 schematic. z = [[cue, x, y, zoom]], marks = [[cue, till, x0, y0, x1, y1, colour, text, where]] on the 1600 page"
+    f = lambda m: [m[0], m[1], *_q(m[2], m[3]), (m[4] - m[2]) / 0.75, (m[5] - m[3]) / 0.75, *m[6:]]
+    return Im("sx", at, z=[[c, *_q(x, y), s] for c, x, y, s in z], marks=[f(m) for m in marks], **k)
