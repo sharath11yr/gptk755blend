@@ -16,3 +16,7 @@ def Im(src, at="+0.0", z=(), marks=(), mouse=(), x=0, y=1.6, w=14.3, **k):
     """a real KiCad window. z = [[cue, middle x, middle y, zoom], ...] in pixels of the 1920 x 1080 picture; marks = [[cue, till, x, y, w, h, colour, text]]; mouse = [[cue, x, y, click]]"""
     z = [list(q) for q in z]; first = z.pop(0) if z and z[0][0] == "+0.0" else ["+0.0", 960, 540, 1]
     return O("img", at, x, y, src=f"kicad/{src}.jpg", w=w, zx=first[1], zy=first[2], zs=first[3], mv=[[c, dict(zx=a, zy=b, zs=s), 24] for c, a, b, s in z], marks=[list(m) for m in marks], mouse=[list(m) for m in mouse], len=8, **k)
+def P(*pts, x=0, y=1.6, w=14.3): return [[round(x + (a - 960) / 1920 * w, 2), round(y - (b - 540) / 1920 * w, 2)] for a, b in pts]
+def Cur(at, *pts, c="dec", till=None, **k):
+    "current as moving dots over a whole (not zoomed) window, points in pixels"
+    return O("flow", at, pts=P(*pts), c=c, n=9, sp=90, **{**({"till": till} if till else {}), **k})

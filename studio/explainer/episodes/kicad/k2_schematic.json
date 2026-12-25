@@ -1,0 +1,1392 @@
+{
+ "id": "k2",
+ "title": "The first circuit: a lamp with a button",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "goal": "What do we build? Four parts, one circle",
+  "ohm": "Why 330 ohms? One small calculation",
+  "open": "The schematic editor: your sheet of paper",
+  "add": "Add the first part: the lamp",
+  "names": "Find the other three",
+  "lay": "Put them down, and turn them",
+  "value": "Give the resistor its value",
+  "wire": "Draw the wires",
+  "gnd": "Two GND signs, but no wire between them?",
+  "erc": "Let KiCad check it: the ERC",
+  "flag": "The fix: PWR_FLAG",
+  "foot": "From a symbol to a real part: the footprint",
+  "live": "What happens, when you press the button?",
+  "d1": "Common doubt: which way round does the LED go?",
+  "d2": "Common doubt: must the drawing look like the board?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/l_parts.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "till": "0.1",
+     "at": "+0.0"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/l_wires.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/v3.jpg",
+     "w": 14.3,
+     "zx": 610,
+     "zy": 390,
+     "zs": 1.5,
+     "mv": [],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "KICAD COMPLETE COURSE",
+   "sub": "Part 2 of 10",
+   "text": "Your First Circuit",
+   "size": 1.1
+  },
+  "goal": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/l_full.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       395,
+       440,
+       90,
+       85,
+       "oct",
+       "plug: 5 volts come in",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       715,
+       340,
+       145,
+       150,
+       "bin",
+       "button: a bridge, up or down",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       940,
+       380,
+       130,
+       115,
+       "dec",
+       "resistor: a brake",
+       1
+      ],
+      [
+       "0.4",
+       "0.5",
+       1225,
+       600,
+       130,
+       110,
+       "red",
+       "LED: the lamp",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.1,
+       2.12
+      ],
+      [
+       -1.64,
+       2.12
+      ],
+      [
+       0.19,
+       2.12
+      ],
+      [
+       0.67,
+       2.12
+      ],
+      [
+       2.2,
+       2.12
+      ],
+      [
+       2.2,
+       -0.56
+      ]
+     ],
+     "c": "dec",
+     "n": 9,
+     "sp": 90,
+     "at": "0.5"
+    }
+   ]
+  },
+  "ohm": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 4.0,
+     "w": 3.8,
+     "h": 1.5,
+     "t": [
+      "5 V",
+      "from the plug"
+     ],
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.0,
+     "y": 4.0,
+     "t": "−",
+     "h": 0.9,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -0.6,
+     "y": 4.0,
+     "w": 3.8,
+     "h": 1.5,
+     "t": [
+      "2 V",
+      "the red LED takes"
+     ],
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 4.0,
+     "t": "=",
+     "h": 0.9,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.0,
+     "y": 4.0,
+     "w": 4.6,
+     "h": 1.5,
+     "t": [
+      "3 V",
+      "left for the resistor"
+     ],
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.9,
+     "t": "I = U / R  =  3 V / 330 Ω",
+     "h": 0.75,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.7,
+     "t": "≈ 0.009 A = 9 mA",
+     "h": 0.85,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "without the resistor: too much current, the LED dies",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.5"
+    }
+   ]
+  },
+  "open": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/home.jpg",
+     "w": 14.3,
+     "zx": 700,
+     "zy": 220,
+     "zs": 1.7,
+     "mv": [],
+     "marks": [
+      [
+       "+0.0",
+       "0.1",
+       296,
+       58,
+       310,
+       60,
+       "oct",
+       "click here",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "till": "0.1",
+     "at": "+0.0"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/sch1.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.2",
+       "0.3",
+       1875,
+       95,
+       45,
+       800,
+       "dec"
+      ],
+      [
+       "0.3",
+       "0.4",
+       5,
+       48,
+       1300,
+       45,
+       "bin",
+       "save, zoom, check",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       0,
+       95,
+       300,
+       900,
+       "oct",
+       "properties",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.1"
+    }
+   ]
+  },
+  "add": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/sch2.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 640,
+        "zy": 330,
+        "zs": 1.7
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       305,
+       76,
+       625,
+       34,
+       "dec",
+       "type here",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "till": "0.2",
+     "at": "+0.0"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/sch3.jpg",
+     "w": 14.3,
+     "zx": 640,
+     "zy": 330,
+     "zs": 1.7,
+     "mv": [
+      [
+       "0.3",
+       {
+        "zx": 1150,
+        "zy": 330,
+        "zs": 1.7
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.2",
+       "0.3",
+       305,
+       136,
+       650,
+       32,
+       "bin",
+       "take the simple one",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       970,
+       100,
+       640,
+       450,
+       "oct",
+       "this is, how it looks",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "till": "0.4",
+     "at": "0.2"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/sch4.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.5",
+       {
+        "zx": 1190,
+        "zy": 500,
+        "zs": 3.2
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.5",
+       null,
+       1155,
+       465,
+       85,
+       85,
+       "red",
+       "it hangs on the mouse",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.4"
+    }
+   ]
+  },
+  "names": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "you want",
+    "type this",
+    "you get"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    4.6,
+    5.6,
+    5.4
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "resistor",
+     "R",
+     "Device: R"
+    ],
+    [
+     "button",
+     "SW_Push",
+     "Switch: SW_Push"
+    ],
+    [
+     "plug, 2 pins",
+     "Conn_01x02_Pin",
+     "Connector"
+    ],
+    [
+     "5 V, ground",
+     "P key: +5V, GND",
+     "power symbols"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "lay": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/l_parts.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1660,
+       610,
+       220,
+       230,
+       "red",
+       "R key: turn the lamp",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1665,
+       625,
+       60,
+       45,
+       "dec"
+      ],
+      [
+       "0.2",
+       "0.3",
+       525,
+       440,
+       45,
+       45,
+       "dec",
+       "circle = still open"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "value": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/prop.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 860,
+        "zy": 480,
+        "zs": 1.6
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       418,
+       382,
+       640,
+       36,
+       "oct",
+       "R1: its name"
+      ],
+      [
+       "0.2",
+       "0.3",
+       418,
+       418,
+       640,
+       36,
+       "dec",
+       "330: the value",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       418,
+       454,
+       640,
+       36,
+       "bin",
+       "footprint: its real size",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "wire": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/l_power.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       520,
+       310,
+       45,
+       45,
+       "dec",
+       "click on the circle",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "till": "0.2",
+     "at": "+0.0"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/l_wires.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.2",
+       "0.3",
+       528,
+       322,
+       1200,
+       25,
+       "bin",
+       "green = connected",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       660,
+       310,
+       48,
+       48,
+       "red",
+       "a dot: three wires meet",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.2"
+    }
+   ]
+  },
+  "gnd": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/l_wires.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       null,
+       630,
+       855,
+       110,
+       115,
+       "oct"
+      ],
+      [
+       "0.1",
+       null,
+       1670,
+       855,
+       110,
+       115,
+       "oct"
+      ],
+      [
+       "0.3",
+       null,
+       630,
+       125,
+       110,
+       110,
+       "dec",
+       "+5V: the same trick",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "same name = same wire",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "erc": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/l_wires.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "+0.0",
+       "0.1",
+       1080,
+       50,
+       45,
+       45,
+       "dec",
+       "the check button",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "till": "0.1",
+     "at": "+0.0"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/l_erc2.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       730,
+       705,
+       130,
+       35,
+       "red",
+       "2 errors",
+       1
+      ],
+      [
+       "0.2",
+       null,
+       575,
+       415,
+       740,
+       125,
+       "red",
+       "power input is not driven",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.1"
+    }
+   ]
+  },
+  "flag": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/l_full.jpg",
+     "w": 14.3,
+     "zx": 600,
+     "zy": 560,
+     "zs": 1.8,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       440,
+       395,
+       135,
+       80,
+       "dec",
+       "power comes in here",
+       1
+      ],
+      [
+       "0.1",
+       "0.2",
+       440,
+       635,
+       135,
+       75,
+       "dec"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "till": "0.2",
+     "at": "+0.0"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/l_erc3.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.2",
+       null,
+       730,
+       705,
+       130,
+       35,
+       "bin",
+       "0 errors",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.2"
+    }
+   ]
+  },
+  "foot": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/cv1.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 900,
+        "zy": 200,
+        "zs": 1.7
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       265,
+       107,
+       1220,
+       30,
+       "red",
+       "round, 5 mm",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       265,
+       165,
+       1220,
+       30,
+       "dec",
+       "legs 10.16 mm apart",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       0,
+       95,
+       258,
+       860,
+       "oct"
+      ],
+      [
+       "0.4",
+       null,
+       265,
+       107,
+       1220,
+       120,
+       "bin",
+       "four parts, four footprints",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "live": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/l_full.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.1,
+       2.12
+      ],
+      [
+       -1.64,
+       2.12
+      ]
+     ],
+     "c": "oct",
+     "n": 9,
+     "sp": 90,
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.1,
+       2.12
+      ],
+      [
+       -1.64,
+       2.12
+      ],
+      [
+       0.19,
+       2.12
+      ],
+      [
+       0.67,
+       2.12
+      ],
+      [
+       2.2,
+       2.12
+      ],
+      [
+       2.2,
+       -0.56
+      ]
+     ],
+     "c": "dec",
+     "n": 9,
+     "sp": 90,
+     "till": "0.4",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.3,
+     "y": 3.2,
+     "w": 3.6,
+     "h": 0.8,
+     "t": "9 mA everywhere",
+     "c": "bin",
+     "th": 0.42,
+     "z": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 4.3,
+     "y": 0.6,
+     "w": 3.6,
+     "h": 0.8,
+     "t": "let go: dark",
+     "c": "red",
+     "th": 0.42,
+     "z": 0.3,
+     "at": "0.4"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "stage",
+   "o": [
+    {
+     "k": "led",
+     "x": -4.8,
+     "y": 2.9,
+     "s": 1.3,
+     "v": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 2.2,
+     "y": 4.0,
+     "w": 8.4,
+     "h": 1.1,
+     "t": "long leg = plus, anode",
+     "c": "red",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 2.2,
+     "y": 2.4,
+     "w": 8.4,
+     "h": 1.1,
+     "t": "short leg, flat side = minus, cathode",
+     "c": "oct",
+     "th": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "wrong way round: it stays dark",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "stage",
+   "o": [
+    {
+     "k": "img",
+     "x": -3.8,
+     "y": 2.3,
+     "src": "kicad/l_wires.jpg",
+     "w": 7.2,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    },
+    {
+     "k": "img",
+     "x": 3.8,
+     "y": 2.3,
+     "src": "kicad/p_done.jpg",
+     "w": 7.2,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": -0.7,
+     "t": "who with whom",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": -0.7,
+     "t": "where, how big",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "A",
+      "add a part, type its name"
+     ],
+     "c": "oct",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "E",
+      "value and name"
+     ],
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "W",
+      "wire, a dot = connected"
+     ],
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "same name",
+      "same wire"
+     ],
+     "c": "hex",
+     "th": 0.55,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "ERC",
+      "the check, PWR_FLAG"
+     ],
+     "c": "red",
+     "th": 0.55,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "footprint",
+      "the real size"
+     ],
+     "c": "white",
+     "th": 0.55,
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "ohm",
+  "names",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Four parts, lying around on a sheet. |We connect them with green lines, |and soon after, they sit on a real board. In this part, you draw your first circuit.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part two. We draw a lamp with a button. |Small, but you'll need every single step again for the big board.",
+   "cap": ""
+  },
+  {
+   "scene": "goal",
+   "say": "This is the finished circuit. Let's go through it part by part. |On the left is the plug. Pin one brings five volts. Pin two is the way back, called ground, or G N D. |Then a button. When you press it, it closes a bridge. |Then a resistor. It's a brake for the current. |And the LED, our lamp. |Press the button, and the current runs from five volts, through the button, the brake and the lamp, to ground. A circle. If it's open anywhere, nothing is lit.",
+   "cap": "5 V → button → brake → lamp → ground"
+  },
+  {
+   "scene": "ohm",
+   "say": "Why three hundred and thirty ohms? We have five volts. |A red LED keeps about two volts for itself. |So three volts are left for the resistor. |Current is voltage divided by resistance. Three volts, divided by three hundred and thirty. |That's about nine milliamps. The lamp is bright, and it lives long. |Without the resistor, too much current runs, and the LED dies.",
+   "cap": "3 V / 330 Ω = 9 mA"
+  },
+  {
+   "scene": "open",
+   "say": "In the start window, we click on schematic editor. |An empty sheet of paper opens. |On the right side are the tools. Add a part, draw a wire, write a text. |At the top, you save, make it bigger, and later start the check. |On the left you see, what you've selected right now.",
+   "cap": "Tools right, commands on top"
+  },
+  {
+   "scene": "add",
+   "say": "Press the A key. A like add. This big list has more than twenty thousand parts. |Don't scroll. Type, what you want. |We type L E D. The first line is the simple lamp. |On the right, you see the symbol. The triangle shows, in which direction the current may run. |Press enter, |and the lamp hangs on your mouse. One click puts it down. Then press escape.",
+   "cap": "A, type LED, Enter, click"
+  },
+  {
+   "scene": "names",
+   "say": "You find the others in the same way. The names are only a bit strange. |The resistor is simply an R. |The button is called S W push. S W, like switch. |The plug with two pins is a connector. One row, two pins. |And five volts and ground are no parts, that you can buy. They have their own key, P, like power.",
+   "cap": "R, SW_Push, Conn_01x02"
+  },
+  {
+   "scene": "lay",
+   "say": "Now they're all on the sheet. A good drawing reads like a book. The current comes in on the left, and runs to the right and down. |With the R key, you turn the lamp, so that the arrow looks down. |Do you see the small circles at the ends? They mean, here is nothing connected yet.",
+   "cap": "From left to right, from top to down"
+  },
+  {
+   "scene": "value",
+   "say": "Click on the resistor, and press E. E like edit. |The first line is the name. R one, so the first resistor. You find this name again on the board. |The second line is the value. Here we write three hundred and thirty. |The third one is the footprint, so the real size. We come back to it in a minute.",
+   "cap": "E = edit: name, value, footprint"
+  },
+  {
+   "scene": "wire",
+   "say": "Press W, like wire. |Click on a small circle, and then on the next one. |The green line is the wire, and the circles are gone. That means, connected. |And look at the small dot. Here three wires meet. No dot, no connection! When two lines only cross each other, they don't touch.",
+   "cap": "W, click, click. A dot means connected"
+  },
+  {
+   "scene": "gnd",
+   "say": "Something strange. There are two signs with G N D, but there is no line between them. |Are they connected? |Yes! Everything with the same name is the same wire. KiCad connects it for you. |Five volts works in the same way. So a big circuit stays easy to read, without a hundred crossing lines.",
+   "cap": "Same name, same wire"
+  },
+  {
+   "scene": "erc",
+   "say": "Before we go on, KiCad looks for mistakes. The check is called E R C, electrical rules check. |Click on run. Oh! Two errors. |Input power pin, not driven by any output power pin. That sounds terrible. What does it want to say? |KiCad sees five volts and ground, but nobody told it, where the power comes from. It doesn't know, that a power supply hangs on our plug.",
+   "cap": "ERC = electrical rules check"
+  },
+  {
+   "scene": "flag",
+   "say": "So we tell it. Press P, and search for power flag. |We put one on five volts, and one on ground. It's no real part. It only says, here comes power from outside. |Check again. Zero errors. Now the circuit is ready.",
+   "cap": "PWR_FLAG: the power comes from here"
+  },
+  {
+   "scene": "foot",
+   "say": "A symbol is only a drawing. But how big is the real part? Where are its holes? That's the footprint. |For the lamp, we take the round one with five millimeters. |For the resistor, the one with legs, ten millimeters apart. |KiCad has more than fifteen thousand footprints. On the left are the groups. |Each of the four parts gets one. If you have the real part in your hand, measure it first!",
+   "cap": "Symbol = meaning. Footprint = real size"
+  },
+  {
+   "scene": "live",
+   "say": "Before we build the board, let's watch it work. |Five volts are waiting at the button. The bridge is open, so no current runs. |You press. The bridge closes, and the current runs through the resistor and the lamp, back to ground. |It's the same nine milliamps everywhere. The current isn't used up on the way. |You let go. The circle is open, and the lamp is dark, at once.",
+   "cap": "One circle, one current"
+  },
+  {
+   "scene": "d1",
+   "say": "An LED lets the current through only in one direction. |The long leg is plus. It's called the anode. In the symbol, it's the wide side of the triangle. |The short leg is minus, the cathode. There the plastic has a flat side. |If you turn it round, it simply stays dark. For the resistor, it doesn't matter.",
+   "cap": "Long leg to plus"
+  },
+  {
+   "scene": "d2",
+   "say": "No, not at all. |In the drawing, you put the parts so, that a human understands it quickly. |It only says, who is connected with whom. Where they really sit, you decide later on the board.",
+   "cap": "The drawing is for humans"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |With A, you add a part. |With E, you change name and value. |With W, you draw wires, and a dot means connected. |The same name is the same wire. |The E R C finds mistakes, and the power flag tells it, where the power comes from. |And every part needs a footprint. |In the next part, this drawing becomes a real board.",
+   "cap": ""
+  }
+ ]
+}
