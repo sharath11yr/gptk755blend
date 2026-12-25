@@ -57,5 +57,5 @@ L.doubts(("T is 1. Does that mean the output is 1?", dict(type="friends", acc="o
 L.scene("home", "Your turn", dict(type="quiz", acc="bin", cards=[["start 1 1: after 5 cycles?", "dec"], ["start 1 0: after 2 cycles?", "oct"], ["start 1 1: after 30 cycles?", "hex"]], steps=["0.1", "0.2", "0.3"], haq=dict(a="T", b="D", S="Q1", C="Q0", t="GATE")),
   ("Now you. Take a pencil, and write two columns. |One: start with one, one. What do you have after five cycles? |Two: start with one, zero. What do you have after two cycles? |Three: start with one, one. And after thirty cycles? Write your answers in the comments.", "3 questions for you"))
 L.scene("end", "", dict(type="end"), ("Flipper changes, Copycat copies, and both wait for the clap. This is Get Your Roots. See you in the next question.", "Look, decide, clap"))
-L.opening(early=["same", "ans", "ble"])
+L.opening(early=["meet", "same", "ans", "ble"])
 L.save()
