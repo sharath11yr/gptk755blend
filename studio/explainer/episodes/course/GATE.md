@@ -132,5 +132,5 @@ Make these right after the matching topic of the list above; read the figure in 
 - Q.56: four-variable Boolean function
 
 ## Written so far
-gq001 = no. 82; gq002–gq007 = no. 1, 2, 4, 3, 5, 6; gq008 = 8; gq009 = 9; gq010 = 10; gq011 = 7; gq012 = 11; gq013 = 12; gq014 = 13; gq015 = 14; gq016 = 15; gq017 = 16; gq018 = 17. gq019 = 18 … gq029 = 28 (always number + 1). Next: gq030 = 29 …
-Shorts of the questions: shorts/gate_a.py (1–18), gate_b.py (19–29); one a day at 16:00 IST, the day after the video.
+gq001 = no. 82; gq002–gq007 = no. 1, 2, 4, 3, 5, 6; gq008 = 8; gq009 = 9; gq010 = 10; gq011 = 7; gq012 = 11; gq013 = 12; gq014 = 13; gq015 = 14; gq016 = 15; gq017 = 16; gq018 = 17. gq019 = 18 … gq034 = 33 (number + 1); gq035 = 35; gq036 = 36; gq037 = 34; gq038 = 37; gq039 = 38; gq040 = 39. Next: gq041 = 40 (number + 1).
+Shorts of the questions: shorts/gate_a.py (1–18), gate_b.py (19–29), gate_c.py (30–40); one a day at 16:00 IST, the day after the video.

@@ -9,7 +9,7 @@ def val(s, b):
     a, _, c = s.partition("."); return sum(int(d, 36) * Fr(b) ** i for i, d in enumerate(reversed(a))) + sum(int(d, 36) * Fr(1, b) ** (i + 1) for i, d in enumerate(c))
 _F = json.loads((pathlib.Path(__file__).parents[2] / "src/course/inter600.typeface.json").read_text())
 def wid(t, h): return (sum(_F["glyphs"].get(c, _F["glyphs"]["?"])["ha"] for c in t) / _F["resolution"] * 96 * 1.04) / 136 * h
-V = {"v": 1, "over": 1, "under": 1, "parts": 1, "out": 1, "yes": 1, "hi": 1, "st": 1, "marks": 3, "zone": 3}
+V = {"v": 1, "over": 1, "under": 1, "parts": 1, "out": 1, "yes": 1, "hi": 1, "st": 1, "marks": 3, "zone": 3, "cols": 1, "hl": 1}
 def cues(b):
     for k, v in b.items():
         if k == "set": yield from (r for r in _refs(v) if "." in str(r))
@@ -29,7 +29,7 @@ def boxes(b):
     if k in ("txt", "expr"):
         v = b.get("v") or [[b.get("t", b.get("e")), b.get("at")]]; h = b.get("h", 0.72 if k == "txt" else 0.8)
         for i, q in enumerate(v):
-            if q[0]: w = wid(q[0].replace("'", "") if k == "expr" else q[0], h); yield box(x + (w / 2 if b.get("left") or b.get("al") == "l" else 0), y, w, h * 0.72, T(q[1]), min(end, T(v[i + 1][1]) if i + 1 < len(v) else INF), q[0])
+            if q[0]: w = ew(q[0]) * h * 0.92 if k == "expr" else wid(q[0], h); yield box(x + (w / 2 if b.get("left") or b.get("al") == "l" else 0), y, w, h * 0.72, T(q[1]), min(end, T(v[i + 1][1]) if i + 1 < len(v) else INF), q[0])
     elif k == "rows":
         for i, r in enumerate(b["items"]): h = b.get("h", 0.82); yield box(b.get("x", -1.1 if r.get("r") else 0), y - i * b.get("gap", 1.25), wid(r["t"], h), h * 0.72, T(r["at"]), end, r["t"])
     elif k == "tiles":
@@ -44,6 +44,9 @@ def boxes(b):
     elif k == "num":
         for i, q in enumerate(b["v"]):
             if q[0]: s = min(b.get("size", 1.9), 7.3 / (0.8 * len(q[0]))); yield box(x, y, wid(q[0], s * 1.45), s * 0.8, T(q[1]), min(end, T(b["v"][i + 1][1]) if i + 1 < len(b["v"]) else INF), q[0])
+    elif k == "tt":
+        w, h = b.get("w", 0.6), b.get("hh", 0.5); dy = b.get("dy", w * 1.36); W = [w * 1.35] * len(b["heads"]) + [max(w * 1.6, 0 if q.get("mk") else ew(q["h"]) * h * 0.92 + 0.45) for q in b["cols"]]; Y = b.get("y", 4.3); H = 0.62 * h + dy * (len(b["t"]) + 0.12)
+        yield (x - sum(W) / 2, Y - H, x + sum(W) / 2, Y + 0.5 * h, T(b["at"]), end, "table " + b["heads"])
     elif k == "circle": R = b.get("r", 2.55); yield box(x, b.get("y", 1.75), 2 * R + 1.9, 2 * R + 1.3, T(b["at"]), end, "circle")
     elif k == "shift": G = b.get("w", .7) * 1.12; m = b["n"] * G; yield box(x - m / 2, y, len(b["t"]) * G + abs(m), G * 1.1, T(b["at"]), end, "shift " + b["t"])
     elif k == "block" and b.get("t"): yield box(x, y + b.get("ty", 0), wid(b["t"], b.get("th", 0.5)), b.get("th", 0.5) * 0.7, T(b["at"]), end, b["t"])
@@ -56,6 +59,41 @@ def boxes(b):
                 if X and X + w > W: rows.append(0); hs.append(0); X = 0
                 X += w + .25; rows[-1] = X - .25; hs[-1] = max(hs[-1], math.ceil(n / c) * d + .22)
             g = 0.72 if any(z.get("lab") for z in b["st"][:2]) else 0.25; yield box(x, y - g / 2, max(rows), sum(hs) + g * len(hs), T(q["at"]), min(end, T(b["st"][i + 1]["at"]) if i + 1 < len(b["st"]) else INF), f"balls {i}")
+def ew(e):
+    """width of an expression (as parseE in boolx.tsx): ~A = bar over A, ~[A + B] = bar over all of it"""
+    D = {"=": .95, "+": .8, "·": .5, "⊕": .95, "(": .4, ")": .4, "?": .62, "→": 1, "≠": .95, ",": .3, " ": .12}; return sum(0 if c in "~[]{}<>" else D.get(c, .92 if c in "MWmw" else .42 if c in "Iil" else .74 if c.isalpha() else .4) for c in e)
+def bv(e, env):
+    """value of an expression. + is OR, · or nothing is AND, ⊕ is XOR (put brackets around it), ~ is NOT"""
+    e = re.sub(r"[{}<> ·]", "", e).replace("[", "(").replace("]", ")"); i = 0
+    def un():
+        nonlocal i
+        c = e[i]; i += 1
+        if c == "~": return 1 - un()
+        if c == "(": v = o(); assert e[i] == ")", e; i += 1; return v
+        if c in "01": return int(c)
+        while i < len(e) and e[i].isdigit() and c + e[i] in env: c += e[i]; i += 1
+        return env[c]
+    def a():
+        v = un()
+        while i < len(e) and e[i] not in "+⊕)": v = un() & v
+        return v
+    def o():
+        nonlocal i; v = a(); k = None
+        while i < len(e) and e[i] in "+⊕":
+            q = e[i]; assert k in (None, q), "brackets, please: " + e; k = q; i += 1; w = a(); v = v | w if q == "+" else v ^ w
+        return v
+    v = o(); assert i == len(e), e; return v
+def tr(e, V):
+    """the column of an expression in the truth table of the letters V"""
+    V = list(V); return "".join(str(bv(e, {c: int(b) for c, b in zip(V, f"{r:0{len(V)}b}")})) for r in range(2 ** len(V)))
+def same(a, b, V): return tr(a, V) == tr(b, V)
+def tt(V, cols, x, y=4.3, at="0", off=None, rows=None, **k):
+    """truth table; cols = [(head, cue, colour)] or [(head, cue, colour, "0110")]; the values are calculated from the head. ("=", cue, i, j) = check marks, if column i and j are the same"""
+    n = len(V); R = [f"{r:0{n}b}" for r in (rows if rows is not None else range(2 ** n))]; C = []
+    for q in cols:
+        if q[0] == "=": C.append(dict(h="", mk=1, at=q[1], v="".join("1" if a == b else "0" for a, b in zip(C[q[2]]["v"], C[q[3]]["v"])))); continue
+        v = q[3] if len(q) > 3 else "".join(str(bv(q[0], {c: int(b) for c, b in zip(V, r)})) for r in R); C.append(dict(h=q[0], at=q[1], c=q[2], v=v))
+    return dict(k="tt", heads=V, t=R, cols=C, x=x, y=y, at=at, **({"off": off} if off else {}), **k)
 class G(Lesson):
     def __init__(s, file, id, title, head, sub):
         super().__init__(file, id, title, {}); s.ep["speed"] = 0.88; s.head, s.sub = head, sub
@@ -92,6 +130,10 @@ class G(Lesson):
         first = lambda b: min([T(b["at"])] if b.get("at") else [T(q["at"]) if isinstance(q, dict) else T(q[1]) for q in b.get("v") or b.get("st") or b.get("items") or b.get("parts")])
         empty = [k for k, v in s.ep["sets"].items() if v["type"] == "board" and not any(first(b) == (0, 0) and b["k"] != "plate" for b in v["blocks"])]  # nothing on stage at the start: the first cue comes at once
         s.opening(early=[*early, *[k for k in empty if k not in early]]); s.save()
+ex = lambda e, x, y, at, h=0.8, off=None, **k: dict(k="expr", e=e, x=x, y=y, at=at, h=h, **({"off": off} if off else {}), **k)
+def net(ins, gs, outs, at="0", st=(), x=0, y=0, s=1, off=None, **k):
+    """a circuit out of gates (netlab.tsx): ins = [(name, x, y)], gs = [(name, kind, x, y, [inputs or [name, x of the bend]])], outs = [(gate, name, x, y)], st = [(cue, bits)]"""
+    return dict(k="set", x=x, y=y, s=s, at=at, set=dict(type="netlab", ins=[dict(n=a, x=b, y=c) for a, b, c in ins], gs=[dict(n=g[0], k=g[1], x=g[2], y=g[3], **{"in": g[4]}, **({"at": g[5]} if len(g) > 5 else {})) for g in gs], outs=[dict(of=a, n=b, x=c, y=d) for a, b, c, d in outs], st=[dict(at=a, v=b) for a, b in st], **k), **({"off": off} if off else {}))
 txt = lambda t, x, y, at, c="white", h=0.6, off=None, **k: dict(k="txt", t=t, x=x, y=y, at=at, c=c, h=h, **({"off": off} if off else {}), **k)
 say = lambda v, x, y, h=0.6, c="white", off=None: dict(k="txt", x=x, y=y, h=h, c=c, v=v, **({"off": off} if off else {}))
 tiles = lambda t, x, y, at, w=1.0, c="bin", off=None, **k: dict(k="tiles", t=t, x=x, y=y, at=at, w=w, c=c, **({"off": off} if off else {}), **k)
