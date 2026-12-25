@@ -1,0 +1,9 @@
+from tallkit import *
+S = Shorts(__file__, "de154_full_revision"); T = ("digital electronics", "digital electronics full course", "how it works",)
+S.add("letter", "One letter goes through your phone", "You press A. How many stations?", "12, in less than a second", "3.1", "What Happens When You Send One Letter #shorts", "Twelve stations, and you can understand every one of them.",
+ [pic("154", "hook", {"0.1": "0.1", "0.2": "0.2", "0.3": "1.1", "0.4": "1.2", "0.5": "1.3", "0.6": "1.4", "0.7": "1.5", "0.8": "2.1", "0.9": "2.2", "0.10": "2.3", "0.11": "2.4", "0.12": "2.5", "0.13": "3.1"}), dict(k="txt", y=-2.0, h=0.6, v=[["ADC: your finger", "0.1", "dec"], ["A = 01000001", "0.2", "bin"], ["check bits", "1.1", "oct"], ["a secret key: XOR", "1.2", "hex"], ["the memory", "1.3", "dec"], ["bit by bit: shift register", "1.4", "bin"], ["through the air: modulation", "1.5", "oct"], ["1 or 0? a comparator", "2.1", "dec"], ["a wrong bit? repaired", "2.2", "red"], ["the key again", "2.3", "hex"], ["a decoder finds the shape", "2.4", "oct"], ["DAC: light", "2.5", "dec"], ["there it is: A!", "3.1", "bin"]])],
+ "You press one letter on your phone, and a friend sees it. |Your finger is measured. |The letter becomes a code.",
+ "|Check bits are added. |A secret key is mixed in. |It waits in the memory. |A shift register pushes it out, bit by bit. |And a wave takes it through the air.",
+ "|On the other side, a comparator decides: one, or zero? |A broken bit gets repaired. |The key comes in again. |A decoder looks up the shape of the letter. |And a converter makes light of it.",
+ "|There it is! Twelve stations, in less than a second. No magic, only zeros and ones. And in our course, you can learn every single one of them, from the very beginning.", tags=("smartphone", "engineering", "full course", *T), acc="bin")
+S.save()
