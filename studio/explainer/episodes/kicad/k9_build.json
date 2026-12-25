@@ -1,0 +1,1305 @@
+{
+ "id": "k9",
+ "title": "Build it: parts, soldering, first power",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "bom": "The BOM: your shopping list",
+  "buy": "How to choose the real part",
+  "pnp": "Or let the machine do it",
+  "smd": "Soldering small parts by hand",
+  "lqfp": "The chip with 48 legs",
+  "before": "Before the first power",
+  "power": "The first power, step by step",
+  "prog": "Load the first program",
+  "fail": "It doesn't work. Where do I look?",
+  "d1": "Common doubt: what tools do I need?",
+  "d2": "Common doubt: is lead in the tin dangerous?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/stm_3d.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 960,
+        "zy": 560,
+        "zs": 1.7
+       },
+       24
+      ]
+     ],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "KICAD COMPLETE COURSE",
+   "sub": "Part 9 of 10",
+   "text": "Build It, Switch It On",
+   "size": 1.05
+  },
+  "bom": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/bom2.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 850,
+        "zy": 330,
+        "zs": 1.7
+       },
+       24
+      ],
+      [
+       "0.2",
+       {
+        "zx": 1355,
+        "zy": 330,
+        "zs": 1.7
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       420,
+       215,
+       900,
+       34,
+       "dec",
+       "6 times 100 nF",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1335,
+       145,
+       580,
+       320,
+       "oct",
+       "the size"
+      ],
+      [
+       "0.3",
+       null,
+       1665,
+       66,
+       170,
+       30,
+       "bin",
+       "group the same ones",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "buy": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "on the list",
+    "look for this in the shop",
+    "why?"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    3.8,
+    7.2,
+    4.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "100n, 0603",
+     "X7R, 16 V or more",
+     "keeps its value"
+    ],
+    [
+     "10u, 0805",
+     "X5R or X7R, 10 V or more",
+     "5 V needs reserve"
+    ],
+    [
+     "5.1k, 0603",
+     "1 %",
+     "USB wants it exact"
+    ],
+    [
+     "8 MHz",
+     "3.2 x 2.5 mm, load 12 pF",
+     "fits to 18 pF"
+    ],
+    [
+     "STM32F103",
+     "from a known shop",
+     "many copies around"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "pnp": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "Gerber",
+      "the board"
+     ],
+     "c": "oct",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "BOM",
+      "which part?"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.125,
+       3.0
+      ],
+      [
+       -3.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "position file",
+      "where, which angle?"
+     ],
+     "c": "bin",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -0.375,
+       3.0
+      ],
+      [
+       0.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "paste",
+      "a metal mask"
+     ],
+     "c": "white",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.4",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.375,
+       3.0
+      ],
+      [
+       4.125,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "pick, place",
+      "several per second"
+     ],
+     "c": "hex",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.5",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.625,
+       2.2
+      ],
+      [
+       5.625,
+       1.3
+      ]
+     ],
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "oven",
+      "about 240 °C"
+     ],
+     "c": "red",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.6",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.5"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.125,
+       0.5
+      ],
+      [
+       3.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "camera",
+      "looks at each joint"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [],
+     "at": "0.6"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0.375,
+       0.5
+      ],
+      [
+       -0.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "ball",
+     "x": -5.625,
+     "y": 4.15,
+     "w": 0.24,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.2",
+       {
+        "x": 1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.3",
+       {
+        "x": 5.625,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.4",
+       {
+        "x": 5.625,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.5",
+       {
+        "x": 1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.6",
+       {
+        "x": -1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "smd": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.4,
+     "y": 3.7,
+     "w": 4.9,
+     "h": 1.7,
+     "t": [
+      "1. one pad",
+      "put a little tin on it"
+     ],
+     "c": "dec",
+     "th": 0.52,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.7,
+     "w": 4.9,
+     "h": 1.7,
+     "t": [
+      "2. tweezers",
+      "push the part into it"
+     ],
+     "c": "oct",
+     "th": 0.52,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.4,
+     "y": 3.7,
+     "w": 4.9,
+     "h": 1.7,
+     "t": [
+      "3. other side",
+      "now solder that one"
+     ],
+     "c": "bin",
+     "th": 0.52,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -5.4,
+     "y": 1.5,
+     "w": 4.9,
+     "h": 1.7,
+     "t": [
+      "4. first side",
+      "heat it once more"
+     ],
+     "c": "red",
+     "th": 0.52,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 2.7,
+     "y": 1.5,
+     "t": "small parts first, plugs last",
+     "h": 0.45,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "lqfp": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -3.8,
+     "y": 4.8,
+     "w": 6.8,
+     "h": 0.95,
+     "t": "pin 1 to the triangle",
+     "c": "red",
+     "th": 0.48,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 4.8,
+     "t": "check it three times",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -3.8,
+     "y": 3.5999999999999996,
+     "w": 6.8,
+     "h": 0.95,
+     "t": "two corners",
+     "c": "dec",
+     "th": 0.48,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 3.5999999999999996,
+     "t": "hold the chip in place",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -3.8,
+     "y": 2.4,
+     "w": 6.8,
+     "h": 0.95,
+     "t": "much flux",
+     "c": "bin",
+     "th": 0.48,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 2.4,
+     "t": "it makes the tin flow",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -3.8,
+     "y": 1.2000000000000002,
+     "w": 6.8,
+     "h": 0.95,
+     "t": "pull the iron along",
+     "c": "oct",
+     "th": 0.48,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 1.2000000000000002,
+     "t": "one drop for one side",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": -3.8,
+     "y": 0.0,
+     "w": 6.8,
+     "h": 0.95,
+     "t": "bridge? copper braid",
+     "c": "hex",
+     "th": 0.48,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.0,
+     "t": "it drinks the extra tin",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "before": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": -3.4,
+     "y": 2.6,
+     "src": "kicad/stm_3d.jpg",
+     "w": 8.4,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4.9,
+     "y": 4.6,
+     "w": 5.2,
+     "h": 0.9,
+     "t": "magnifier: bridges? pin 1?",
+     "c": "oct",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 4.9,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 0.9,
+     "t": "5 V to GND: no beep",
+     "c": "dec",
+     "th": 0.4,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.9,
+     "y": 2.4,
+     "w": 5.2,
+     "h": 0.9,
+     "t": "3.3 V to GND: no beep",
+     "c": "dec",
+     "th": 0.4,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 4.9,
+     "y": 1.3,
+     "w": 5.2,
+     "h": 0.9,
+     "t": "supply with a limit: 0.1 A",
+     "c": "red",
+     "th": 0.4,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "a short beep and then silence is fine: the capacitors fill up",
+     "h": 0.45,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "power": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/sx.jpg",
+     "w": 14.3,
+     "zx": 613.3333333333334,
+     "zy": 213.33333333333334,
+     "zs": 2.4,
+     "mv": [
+      [
+       "0.4",
+       {
+        "zx": 1288.0,
+        "zy": 333.3333333333333,
+        "zs": 2.4
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       380.0,
+       140.0,
+       30.666666666666668,
+       44.0,
+       "dec",
+       "5.0 V?",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       696.0,
+       140.0,
+       40.0,
+       44.0,
+       "bin",
+       "3.3 V?",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       762.6666666666666,
+       168.0,
+       82.66666666666667,
+       146.66666666666666,
+       "red",
+       "is it lit?"
+      ],
+      [
+       "0.4",
+       "0.5",
+       1245.3333333333333,
+       266.6666666666667,
+       88.0,
+       72.0,
+       "oct",
+       "3.3 V at the chip?",
+       "r"
+      ],
+      [
+       "0.5",
+       null,
+       1060.0,
+       362.6666666666667,
+       118.66666666666667,
+       24.0,
+       "dec",
+       "reset: 3.3 V?",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "prog": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 3.7,
+     "w": 4.0,
+     "h": 1.6,
+     "t": [
+      "laptop",
+      "STM32CubeIDE"
+     ],
+     "c": "oct",
+     "th": 0.5,
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.5,
+       3.7
+      ],
+      [
+       -2.3,
+       3.7
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 3.7,
+     "w": 4.2,
+     "h": 1.6,
+     "t": [
+      "ST-Link",
+      "4 wires"
+     ],
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.2,
+       3.7
+      ],
+      [
+       3.4,
+       3.7
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 3.7,
+     "w": 4.0,
+     "h": 1.6,
+     "t": [
+      "our board",
+      "SWD plug"
+     ],
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.0,
+     "t": "3V3   DIO   GND   CLK",
+     "h": 0.62,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "code",
+     "x": 0,
+     "y": 0.2,
+     "w": 11.5,
+     "lines": [
+      "HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);",
+      "HAL_Delay(500);"
+     ],
+     "lh": 0.6,
+     "hl": 0,
+     "at": "0.3"
+    },
+    {
+     "k": "led",
+     "x": 6.9,
+     "y": 0.3,
+     "s": 0.8,
+     "bl": 15,
+     "at": "0.4"
+    }
+   ]
+  },
+  "fail": {
+   "type": "stab",
+   "acc": "red",
+   "hd": [
+    "what you see",
+    "probably",
+    "do this"
+   ],
+   "cds": [
+    "red",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    5.0,
+    5.4,
+    5.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "no 5 V",
+     "cable, fuse, CC resistors",
+     "other cable, measure"
+    ],
+    [
+     "no 3.3 V, regulator hot",
+     "short circuit",
+     "power off, search"
+    ],
+    [
+     "ST-Link finds no chip",
+     "reset low, DIO/CLK swapped",
+     "measure, press reset"
+    ],
+    [
+     "only once loadable",
+     "SWD switched off",
+     "BOOT0 = 1, erase"
+    ],
+    [
+     "crystal doesn't start",
+     "solder joint, 18 pF",
+     "use the inner clock"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "stage",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.4,
+     "y": 3.6,
+     "w": 4.9,
+     "h": 1.5,
+     "t": [
+      "iron",
+      "with temperature control"
+     ],
+     "c": "red",
+     "th": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.6,
+     "w": 4.9,
+     "h": 1.5,
+     "t": [
+      "thin tin, flux",
+      "0.5 mm"
+     ],
+     "c": "dec",
+     "th": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.4,
+     "y": 3.6,
+     "w": 4.9,
+     "h": 1.5,
+     "t": [
+      "tweezers, braid",
+      "for small parts"
+     ],
+     "c": "oct",
+     "th": 0.5,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -5.4,
+     "y": 1.6,
+     "w": 4.9,
+     "h": 1.5,
+     "t": [
+      "multimeter",
+      "the most important one"
+     ],
+     "c": "bin",
+     "th": 0.5,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 1.6,
+     "w": 4.9,
+     "h": 1.5,
+     "t": [
+      "ST-Link",
+      "copies cost little"
+     ],
+     "c": "hex",
+     "th": 0.5,
+     "at": "0.5"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "stage",
+   "o": [
+    {
+     "k": "box",
+     "x": -4.2,
+     "y": 3.6,
+     "w": 6.4,
+     "h": 1.6,
+     "t": [
+      "with lead",
+      "melts at about 185 °C"
+     ],
+     "c": "red",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 4.2,
+     "y": 3.6,
+     "w": 6.4,
+     "h": 1.6,
+     "t": [
+      "without lead",
+      "melts at about 220 °C"
+     ],
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.4,
+     "t": "wash your hands, open the window, don't eat there",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "BOM",
+      "the shopping list"
+     ],
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "position file",
+      "for the machine"
+     ],
+     "c": "oct",
+     "th": 0.55,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "SMD",
+      "one pad, then the other"
+     ],
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "chip",
+      "flux, and pull along"
+     ],
+     "c": "red",
+     "th": 0.55,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "first power",
+      "measure, limit, plug in"
+     ],
+     "c": "white",
+     "th": 0.55,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "SWD",
+      "load it, it blinks"
+     ],
+     "c": "hex",
+     "th": 0.55,
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "buy",
+  "fail",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Thirty-four parts, some as small as a grain of rice. |Can you solder that at home? Yes! Or you let a machine do it. We show you both ways, and then comes the most exciting moment. The first power.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part nine. From the files to a board that blinks.",
+   "cap": ""
+  },
+  {
+   "scene": "bom",
+   "say": "Which parts do you have to buy? KiCad writes the list for you. It's called BOM, bill of materials. |Look at this line. A hundred nanofarads, six pieces. |Beside it is the footprint, so the size. |The same parts are put together. With export, you get a table for the shop.",
+   "cap": "BOM = bill of materials"
+  },
+  {
+   "scene": "buy",
+   "say": "A hundred nanofarads alone isn't enough for the shop. It'll show you five thousand of them. |Take X seven R, with sixteen volts or more. That's the material. It keeps its value, even when it gets warm. |For the big one, take ten volts or more. A ceramic capacitor loses a part of its value, when it's near its limit. |The resistors with one percent. |The crystal must fit to your small capacitors. |And buy the chip in a shop that you know. There are many copies around. Always buy a few parts more. The small ones like to fly away.",
+   "cap": "Value + size + voltage + material"
+  },
+  {
+   "scene": "pnp",
+   "say": "Many factories also put the parts on. They need three things. The Gerber files, |the BOM, |and a position file. It says, C seven sits here, and it's turned by ninety degrees. In KiCad, you find it under file, fabrication outputs. |Then a metal mask is laid on the board, and gray solder paste is pressed through the holes. |A machine sucks up the parts, and puts them down, several in a second. |The board drives through an oven. At about two hundred and forty degrees, the paste melts. |And a camera looks at every single joint.",
+   "cap": "Gerber + BOM + position file"
+  },
+  {
+   "scene": "smd",
+   "say": "Now by hand. It's easier than it looks. |Put a little tin on one of the two pads. |Take the part with tweezers. Melt the tin, and push the part into it. Now it holds. |Solder the other side. |Then heat the first side once more, with a little new tin. Done. |Begin with the small flat parts. The high plugs come last, otherwise they're in the way.",
+   "cap": "One pad first, then the other"
+  },
+  {
+   "scene": "lqfp",
+   "say": "And this one, with a leg every half a millimeter? Nobody solders them one by one. |First, the dot on the chip must be at the triangle on the board. Check it three times. |Solder two legs in opposite corners. Is it straight? Good. |Now put on flux, and a lot of it. That's a kind of grease, that makes the tin flow only to the metal. |Put a drop of tin on the iron, and pull it slowly over all the legs. The tin stays exactly, where it should. |If two legs stick together, lay copper braid on them, and heat it. It drinks the extra tin.",
+   "cap": "Flux does the work"
+  },
+  {
+   "scene": "before",
+   "say": "Your heart beats faster now. But first, we measure, without power. |Look at everything with a magnifier. Bridges? Is pin one right? |Measure between five volts and ground. There must be no steady beep. |The same between three point three volts and ground. |If you have a laboratory supply, set the limit to nought point one ampere. Then even a mistake can't burn anything. |A short beep, and then silence, is fine. That's only the capacitors, filling up.",
+   "cap": "Measure first, without power"
+  },
+  {
+   "scene": "power",
+   "say": "Now plug in the cable, and touch the parts carefully. Nothing may get hot. |Measure behind the fuse. Five volts, or a little less? |Behind the regulator. Three point three volts? |The lamp D one is lit. That's a good feeling! |Now directly at the legs of the chip. Three point three? |And the reset line must be up, at three point three volts. If all of that is right, the hardware is alive.",
+   "cap": "5 V → 3.3 V → lamp → chip → reset"
+  },
+  {
+   "scene": "prog",
+   "say": "Now it needs a program. |The ST-Link is the small programmer between the laptop and the board. |Four wires. Three point three volts, data, ground and clock. The names stand on our board, so it's easy. |The program switches the pin P C thirteen over, and waits for half a second. |Load it, and the lamp blinks. On a board, that you've drawn yourself! Remember this moment.",
+   "cap": "ST-Link, 4 wires, blink"
+  },
+  {
+   "scene": "fail",
+   "say": "And if not? Then the detective work begins. It's normal, and you learn the most from it. |No five volts. Try another cable, and measure the two small resistors. |No three point three, and the regulator is hot. That's a short circuit. Power off at once, and search for a bridge. |The programmer finds no chip. Is reset up? Are the two data lines swapped? |It worked once, and then never again. Then your program has switched off the plug. Hold the boot button, press reset, and erase the chip. |The crystal doesn't swing. Use the clock inside the chip for a test. If it runs then, solder the crystal again.",
+   "cap": "Measure from the plug to the chip"
+  },
+  {
+   "scene": "d1",
+   "say": "Fewer than you think. |An iron, where you can set the temperature. |Thin tin, and flux. |Fine tweezers, and copper braid. |A multimeter. If you can only buy one good thing, buy this. |And an ST-Link. That's enough for the first year.",
+   "cap": "Iron, flux, tweezers, meter"
+  },
+  {
+   "scene": "d2",
+   "say": "Be careful with it, but don't be afraid. |Tin with lead melts more easily. Many people learn with it. |Products that you sell must normally be made without lead. It needs a bit more heat. |In both cases, wash your hands afterwards, open a window, and don't eat at that table. The smoke comes from the flux. Don't breathe it in.",
+   "cap": "Wash hands, open the window"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The BOM is your shopping list. |The position file tells the machine, where each part goes. |Small parts by hand, one pad first. |For the chip, flux does the work. |Before the first power, you measure. |And then you load a program, and it blinks. |In the last part, we make our own parts, and look at the whole way once more.",
+   "cap": ""
+  }
+ ]
+}
