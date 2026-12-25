@@ -1,0 +1,2291 @@
+{
+ "id": "e4",
+ "title": "From power on to the first blink",
+ "yt": {},
+ "chapters": {
+  "title": "",
+  "way": "From your code into the chip",
+  "strap": "Start or load? One pin decides",
+  "boot": "Three programs, one after the other",
+  "log": "Read the start on your screen",
+  "blink": "The first program: a lamp blinks",
+  "reg": "What does gpio_set_level really do?",
+  "regx": "Worked examples: which number for which pin?",
+  "clk": "Clock by clock: one blink",
+  "setup": "What do you need?",
+  "d1": "Common doubt: where is the main function?",
+  "d2": "Common doubt: why does it start again and again?",
+  "recap": "From power on to your lamp"
+ },
+ "sets": {
+  "title": {
+   "type": "title",
+   "over": "ESP32 COMPLETE COURSE",
+   "sub": "Part 4 of 10",
+   "text": "Power On!",
+   "size": 1.2
+  },
+  "way": {
+   "type": "stage",
+   "acc": "hex",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "main.c",
+      "you write"
+     ],
+     "c": "white",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "compiler",
+      "makes commands"
+     ],
+     "c": "oct",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.125,
+       3.0
+      ],
+      [
+       -3.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "app.bin",
+      "zeros and ones"
+     ],
+     "c": "hex",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -0.375,
+       3.0
+      ],
+      [
+       0.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "USB",
+      "into the board"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.4",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.375,
+       3.0
+      ],
+      [
+       4.125,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "USB translator",
+      "makes UART"
+     ],
+     "c": "white",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.5",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.625,
+       2.2
+      ],
+      [
+       5.625,
+       1.3
+      ]
+     ],
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "ROM loader",
+      "receives it"
+     ],
+     "c": "bin",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.6",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.5"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.125,
+       0.5
+      ],
+      [
+       3.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "flash",
+      "at 0x10000"
+     ],
+     "c": "hex",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [],
+     "at": "0.6"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0.375,
+       0.5
+      ],
+      [
+       -0.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "ball",
+     "x": -5.625,
+     "y": 4.15,
+     "w": 0.24,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.2",
+       {
+        "x": 1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.3",
+       {
+        "x": 5.625,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.4",
+       {
+        "x": 5.625,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.5",
+       {
+        "x": 1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.6",
+       {
+        "x": -1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "strap": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -3.4,
+     "y": 2.6,
+     "w": 6.84,
+     "h": 3.23,
+     "t": "",
+     "c": "white",
+     "bc": "#14181f",
+     "z": -0.3,
+     "d": 0.16,
+     "th": 0.39899999999999997,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -2.6875,
+     "y": 2.6,
+     "w": 2.375,
+     "h": 2.09,
+     "t": [
+      "ESP32",
+      "WROOM"
+     ],
+     "c": "white",
+     "bc": "#8a939e",
+     "z": 0.05,
+     "d": 0.16,
+     "th": 0.39899999999999997,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -1.0724999999999998,
+     "y": 2.6,
+     "w": 0.9025,
+     "h": 2.09,
+     "t": "",
+     "c": "dec",
+     "bc": "#10261c",
+     "z": 0.0,
+     "d": 0.16,
+     "th": 0.39899999999999997,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.4525000000000001,
+       1.745
+      ],
+      [
+       -0.7400000000000002,
+       1.745
+      ],
+      [
+       -0.7400000000000002,
+       2.087
+      ],
+      [
+       -1.2625000000000002,
+       2.087
+      ],
+      [
+       -1.2625000000000002,
+       2.4290000000000003
+      ],
+      [
+       -0.7400000000000002,
+       2.4290000000000003
+      ],
+      [
+       -0.7400000000000002,
+       2.771
+      ],
+      [
+       -1.2625000000000002,
+       2.771
+      ],
+      [
+       -1.2625000000000002,
+       3.113
+      ],
+      [
+       -0.7400000000000002,
+       3.113
+      ],
+      [
+       -0.7400000000000002,
+       3.455
+      ],
+      [
+       -1.4525000000000001,
+       3.455
+      ]
+     ],
+     "w": 0.0665,
+     "c": "dec",
+     "glow": 0.5,
+     "z": 0.25,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -6.63,
+     "y": 2.6,
+     "w": 0.855,
+     "h": 1.045,
+     "t": "",
+     "c": "white",
+     "bc": "#aab4c0",
+     "z": 0.05,
+     "d": 0.16,
+     "th": 0.39899999999999997,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -5.584999999999999,
+     "y": 3.55,
+     "w": 0.475,
+     "h": 0.475,
+     "t": "",
+     "c": "white",
+     "bc": "#3b4654",
+     "z": 0.05,
+     "d": 0.16,
+     "th": 0.39899999999999997,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 1,
+        "glow": 0.6
+       },
+       10
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -5.584999999999999,
+     "y": 1.6500000000000001,
+     "w": 0.475,
+     "h": 0.475,
+     "t": "",
+     "c": "white",
+     "bc": "#3b4654",
+     "z": 0.05,
+     "d": 0.16,
+     "th": 0.39899999999999997,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 1,
+        "glow": 0.6
+       },
+       10
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.824999999999999,
+     "y": 2.6,
+     "w": 0.7124999999999999,
+     "h": 0.7124999999999999,
+     "t": "",
+     "c": "white",
+     "bc": "#232a34",
+     "z": 0.05,
+     "d": 0.16,
+     "th": 0.39899999999999997,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -3.4,
+     "y": 4.025,
+     "w": 6.27,
+     "h": 0.19,
+     "t": "",
+     "c": "dec",
+     "bc": "#b8923a",
+     "z": 0.05,
+     "d": 0.16,
+     "th": 0.39899999999999997,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -3.4,
+     "y": 1.1750000000000003,
+     "w": 6.27,
+     "h": 0.19,
+     "t": "",
+     "c": "dec",
+     "bc": "#b8923a",
+     "z": 0.05,
+     "d": 0.16,
+     "th": 0.39899999999999997,
+     "at": "+0.0"
+    },
+    {
+     "k": "ball",
+     "x": -5.68,
+     "y": 2.6,
+     "w": 0.1425,
+     "c": "oct",
+     "z": 0.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4.3,
+     "y": 3.6,
+     "w": 6.0,
+     "h": 1.4,
+     "t": [
+      "GPIO 0 is high (1)",
+      "start the program"
+     ],
+     "c": "bin",
+     "th": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 4.3,
+     "y": 1.7,
+     "w": 6.0,
+     "h": 1.4,
+     "t": [
+      "GPIO 0 is low (0)",
+      "wait for a new program"
+     ],
+     "c": "dec",
+     "th": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "the BOOT button pulls GPIO 0 down to 0 volts",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "also asked at the start: GPIO 2, 5, 12, 15",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.4"
+    }
+   ]
+  },
+  "boot": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "reset",
+      "core 0 wakes up"
+     ],
+     "c": "red",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "ROM",
+      "reads the pins"
+     ],
+     "c": "white",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.125,
+       3.0
+      ],
+      [
+       -3.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "bootloader",
+      "from 0x1000"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -0.375,
+       3.0
+      ],
+      [
+       0.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "table",
+      "at 0x8000"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.4",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.375,
+       3.0
+      ],
+      [
+       4.125,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "your app",
+      "RAM is filled"
+     ],
+     "c": "hex",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.5",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.625,
+       2.2
+      ],
+      [
+       5.625,
+       1.3
+      ]
+     ],
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "core 1",
+      "wakes up"
+     ],
+     "c": "bin",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.6",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.5"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.125,
+       0.5
+      ],
+      [
+       3.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "FreeRTOS",
+      "starts"
+     ],
+     "c": "oct",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.7",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.6"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0.375,
+       0.5
+      ],
+      [
+       -0.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "box",
+     "x": -5.625,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "app_main",
+      "your first line"
+     ],
+     "c": "bin",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [],
+     "at": "0.7"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.375,
+       0.5
+      ],
+      [
+       -4.125,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.7"
+    },
+    {
+     "k": "ball",
+     "x": -5.625,
+     "y": 4.15,
+     "w": 0.24,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.2",
+       {
+        "x": 1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.3",
+       {
+        "x": 5.625,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.4",
+       {
+        "x": 5.625,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.5",
+       {
+        "x": 1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.6",
+       {
+        "x": -1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.7",
+       {
+        "x": -5.625,
+        "y": -0.6499999999999999
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 2.3,
+     "w": 13.6,
+     "lines": [
+      "rst:0x1 (POWERON_RESET), boot:0x13 (SPI_FAST_FLASH_BOOT)",
+      "I (31) boot: ESP-IDF 2nd stage bootloader",
+      "I (58) boot: Partition Table:",
+      "I (77) boot:  2 factory   00010000 00100000",
+      "I (296) cpu_start: Starting scheduler",
+      "I (301) main_task: Calling app_main()"
+     ],
+     "lh": 0.68,
+     "hl": -1,
+     "n": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "n": 2,
+        "hl": 1
+       }
+      ],
+      [
+       "0.2",
+       {
+        "n": 4,
+        "hl": 3
+       }
+      ],
+      [
+       "0.3",
+       {
+        "n": 5,
+        "hl": 4
+       }
+      ],
+      [
+       "0.4",
+       {
+        "n": 6,
+        "hl": 5
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "(31) = 31 ms after the start",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "garbage on the screen? set 115,200 baud",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.5"
+    }
+   ]
+  },
+  "blink": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "code",
+     "x": -2.9,
+     "y": 2.2,
+     "w": 8.8,
+     "lines": [
+      "#define LED GPIO_NUM_2",
+      "void app_main(void) {",
+      "  gpio_set_direction(LED, GPIO_MODE_OUTPUT);",
+      "  while (1) {",
+      "    gpio_set_level(LED, 1);",
+      "    vTaskDelay(pdMS_TO_TICKS(500));",
+      "    gpio_set_level(LED, 0);",
+      "    vTaskDelay(pdMS_TO_TICKS(500));",
+      "  }",
+      "}"
+     ],
+     "lh": 0.52,
+     "hl": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 2
+       }
+      ],
+      [
+       "0.2",
+       {
+        "hl": 3
+       }
+      ],
+      [
+       "0.3",
+       {
+        "hl": 4
+       }
+      ],
+      [
+       "0.4",
+       {
+        "hl": 5
+       }
+      ],
+      [
+       "0.5",
+       {
+        "hl": 6
+       }
+      ],
+      [
+       "0.6",
+       {
+        "hl": 7
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "led",
+     "x": 5.0,
+     "y": 2.8,
+     "s": 1.6,
+     "on": 0,
+     "c": "oct",
+     "mv": [
+      [
+       "0.3",
+       {
+        "on": 1
+       }
+      ],
+      [
+       "0.5",
+       {
+        "on": 0
+       }
+      ],
+      [
+       "0.7",
+       {
+        "on": 1
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 0.6,
+     "t": "3.3 V",
+     "h": 0.55,
+     "c": "bin",
+     "till": "0.5",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 0.6,
+     "t": "0 V",
+     "h": 0.55,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "in the Arduino program: digitalWrite(2, HIGH), delay(500)",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.7"
+    }
+   ]
+  },
+  "reg": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 4.3,
+     "t": "GPIO, 0x3FF44000",
+     "h": 0.45,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "mem",
+     "x": -4.0,
+     "y": 2.6,
+     "w": 4.6,
+     "h": 0.72,
+     "mono": 1,
+     "row": -1,
+     "rows": [
+      [
+       "+0x04",
+       "OUT",
+       "white"
+      ],
+      [
+       "+0x08",
+       "set to 1",
+       "bin"
+      ],
+      [
+       "+0x0C",
+       "set to 0",
+       "red"
+      ],
+      [
+       "+0x3C",
+       "IN: read",
+       "oct"
+      ]
+     ],
+     "mv": [
+      [
+       "0.2",
+       {
+        "row": 1
+       }
+      ],
+      [
+       "0.4",
+       {
+        "row": 2
+       }
+      ],
+      [
+       "0.5",
+       {
+        "row": 3
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 4.3,
+     "t": "bit 2 = pin 2",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "bits",
+     "x": 3.6,
+     "y": 3.3,
+     "t": "00000100",
+     "w": 0.62,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 2.1,
+     "t": "write it to 0x3FF44008: lamp on",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 1.2,
+     "t": "write it to 0x3FF4400C: lamp off",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "led",
+     "x": 6.6,
+     "y": -0.4,
+     "s": 0.9,
+     "on": 0,
+     "c": "oct",
+     "mv": [
+      [
+       "0.2",
+       {
+        "on": 1
+       }
+      ],
+      [
+       "0.4",
+       {
+        "on": 0
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -0.8,
+     "y": -0.2,
+     "t": "only bits with 1 count, other pins stay",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -0.8,
+     "y": -1.2,
+     "t": "1 << 2 = 4",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.5"
+    }
+   ]
+  },
+  "regx": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "pin",
+    "calculation",
+    "number",
+    "address for ON"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "hex",
+    "bin"
+   ],
+   "ws": [
+    2.6,
+    4.2,
+    4.2,
+    4.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "2",
+     "1 << 2",
+     "0x00000004",
+     "0x3FF44008"
+    ],
+    [
+     "5",
+     "1 << 5",
+     "0x00000020",
+     "0x3FF44008"
+    ],
+    [
+     "18",
+     "1 << 18",
+     "0x00040000",
+     "0x3FF44008"
+    ],
+    [
+     "2 and 5",
+     "4 + 32 = 36",
+     "0x00000024",
+     "0x3FF44008"
+    ],
+    [
+     "33",
+     "1 << (33 − 32)",
+     "0x00000002",
+     "0x3FF44014"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "clk": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 3.15,
+     "t": "core 1",
+     "h": 0.4,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       2.8331999999999997
+      ],
+      [
+       7.6000000000000005,
+       2.8331999999999997
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.2524,
+     "y": 3.15,
+     "w": 0.07,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "oct",
+     "bc": "oct",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 2.2699999999999996,
+     "t": "core 0",
+     "h": 0.4,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       1.9531999999999996
+      ],
+      [
+       7.6000000000000005,
+       1.9531999999999996
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.27025,
+     "y": 2.2699999999999996,
+     "w": 0.07,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "bin",
+     "bc": "bin",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.6797500000000003,
+     "y": 2.2699999999999996,
+     "w": 0.07,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "bin",
+     "bc": "bin",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 1.3899999999999997,
+     "t": "tick, 10 ms",
+     "h": 0.4,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       1.0731999999999997
+      ],
+      [
+       7.6000000000000005,
+       1.0731999999999997
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.2286,
+     "y": 1.3899999999999997,
+     "w": 0.09280000000000026,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "dec",
+     "bc": "dec",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -3.0385999999999997,
+     "y": 1.3899999999999997,
+     "w": 0.09279999999999981,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "dec",
+     "bc": "dec",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -1.8485999999999998,
+     "y": 1.3899999999999997,
+     "w": 0.09280000000000026,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "dec",
+     "bc": "dec",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -0.6585999999999999,
+     "y": 1.3899999999999997,
+     "w": 0.09280000000000026,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "dec",
+     "bc": "dec",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 0.5314000000000001,
+     "y": 1.3899999999999997,
+     "w": 0.09280000000000026,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "dec",
+     "bc": "dec",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 1.7214000000000005,
+     "y": 1.3899999999999997,
+     "w": 0.09280000000000026,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "dec",
+     "bc": "dec",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 2.9114,
+     "y": 1.3899999999999997,
+     "w": 0.09280000000000026,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "dec",
+     "bc": "dec",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 4.101400000000001,
+     "y": 1.3899999999999997,
+     "w": 0.09280000000000115,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "dec",
+     "bc": "dec",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 5.2914,
+     "y": 1.3899999999999997,
+     "w": 0.09280000000000115,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "dec",
+     "bc": "dec",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 6.481400000000001,
+     "y": 1.3899999999999997,
+     "w": 0.09279999999999937,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "dec",
+     "bc": "dec",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 0.5099999999999993,
+     "t": "pin 2",
+     "h": 0.4,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       0.19319999999999932
+      ],
+      [
+       7.6000000000000005,
+       0.19319999999999932
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -1.3249999999999997,
+     "y": 0.5099999999999993,
+     "w": 5.9,
+     "h": 0.5456000000000001,
+     "t": "3.3 V",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 4.625,
+     "y": 0.5099999999999993,
+     "w": 5.9,
+     "h": 0.5456000000000001,
+     "t": "0 V",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": -0.37000000000000055,
+     "t": "both cores",
+     "h": 0.4,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       -0.6868000000000005
+      ],
+      [
+       7.6000000000000005,
+       -0.6868000000000005
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -1.2654999999999998,
+     "y": -0.37000000000000055,
+     "w": 5.7334,
+     "h": 0.5456000000000001,
+     "t": "idle: nothing to do",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.666650000000001,
+     "y": -0.37000000000000055,
+     "w": 5.8167,
+     "h": 0.5456000000000001,
+     "t": "idle: nothing to do",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "num",
+     "x": 0,
+     "y": 4.25,
+     "v": 0,
+     "b": " ms",
+     "h": 0.6,
+     "c": "red",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 5,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.2",
+       {
+        "v": 499,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.3",
+       {
+        "v": 505,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.4",
+       {
+        "v": 1000,
+        "lin": 1
+       },
+       45
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.3,
+     "y": 1.138,
+     "w": 0.05,
+     "h": 5.1240000000000006,
+     "t": "",
+     "c": "red",
+     "bc": "red",
+     "glow": 0.9,
+     "z": 0.3,
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -4.2405,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.2",
+       {
+        "x": 1.6381000000000006,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.3",
+       {
+        "x": 1.7095000000000002,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.4",
+       {
+        "x": 7.6000000000000005,
+        "lin": 1
+       },
+       45
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.3,
+     "y": -1.4240000000000004,
+     "t": "0",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6500000000000004,
+     "y": -1.4240000000000004,
+     "t": "500",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 7.6000000000000005,
+     "y": -1.4240000000000004,
+     "t": "1000 ms",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    }
+   ]
+  },
+  "setup": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.4,
+     "y": 3.0,
+     "w": 4.9,
+     "h": 2.2,
+     "t": [
+      "board",
+      "ESP32 DevKit + cable"
+     ],
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.0,
+     "w": 4.9,
+     "h": 2.2,
+     "t": [
+      "Arduino IDE",
+      "easy, quick start"
+     ],
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.4,
+     "y": 3.0,
+     "w": 4.9,
+     "h": 2.2,
+     "t": [
+      "ESP-IDF",
+      "everything, for products"
+     ],
+     "c": "oct",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.7,
+     "t": "the cable must carry data, not only power!",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "“Connecting …”  →  hold BOOT until it starts",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.5"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "stage",
+   "o": [
+    {
+     "k": "box",
+     "x": -4.4,
+     "y": 3.0,
+     "w": 5.4,
+     "h": 1.6,
+     "t": [
+      "app_main",
+      "task on core 0"
+     ],
+     "c": "bin",
+     "th": 0.6,
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.5,
+       3.0
+      ],
+      [
+       1.3,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 4.2,
+     "y": 3.0,
+     "w": 5.4,
+     "h": 1.6,
+     "t": [
+      "Arduino: setup, loop",
+      "task on core 1"
+     ],
+     "c": "oct",
+     "th": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "app_main may end: the other tasks go on",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "main itself is hidden: the start code runs before you",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "red",
+   "type": "stage",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.0,
+     "y": 3.2,
+     "w": 4.4,
+     "h": 1.5,
+     "t": [
+      "brownout",
+      "power too weak"
+     ],
+     "c": "red",
+     "th": 0.55,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 3.2,
+     "w": 4.4,
+     "h": 1.5,
+     "t": [
+      "Guru Meditation",
+      "wrong address"
+     ],
+     "c": "red",
+     "th": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 5.0,
+     "y": 3.2,
+     "w": 4.4,
+     "h": 1.5,
+     "t": [
+      "task watchdog",
+      "nobody pauses"
+     ],
+     "c": "red",
+     "th": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 1.9,
+     "t": "better cable, capacitor",
+     "h": 0.38,
+     "c": "bin",
+     "at": "0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.9,
+     "t": "pointer, array too long",
+     "h": 0.38,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 1.9,
+     "t": "add vTaskDelay",
+     "h": 0.38,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "read the first line after the crash!",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "pins",
+      "0 decides: run or load"
+     ],
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "ROM",
+      "first program"
+     ],
+     "c": "white",
+     "th": 0.55,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "bootloader",
+      "reads the table"
+     ],
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "RTOS",
+      "starts both cores"
+     ],
+     "c": "oct",
+     "th": 0.55,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "app_main",
+      "your first line"
+     ],
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "register",
+      "one bit = one pin"
+     ],
+     "c": "hex",
+     "th": 0.55,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "Next: all the helpers",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.7"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "regx",
+  "setup",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "title",
+   "say": "You connect the USB cable. Less than a second later, a lamp blinks. |What happens in between? In this part, we follow the start step by step, and then we write our first program, and look at what it does in the registers.",
+   "cap": ""
+  },
+  {
+   "scene": "way",
+   "say": "First, how does the program get into the chip? You write a text, that people can read. |The compiler turns it into commands, that the core understands. |The result is a file, full of zeros and ones. |It goes through the USB cable, |and a small chip on the board translates it into a simple serial signal. |In the ESP, a tiny program from the factory is already waiting. It takes the bytes, |and writes them into the flash. For our app, that's the address hex one zero thousand.",
+   "cap": "Text → commands → flash"
+  },
+  {
+   "scene": "strap",
+   "say": "But how does the chip know, whether it should start, or load? It looks at one pin, at the moment of the reset. |Is pin zero high? Then it starts your program. |Is it low? Then it waits for a new one. |That's what the BOOT button does. It simply pulls pin zero down to zero volts. On most boards, the USB cable does it automatically. |Four more pins are asked at the start. Two, five, twelve and fifteen. If a sensor holds one of them at the wrong level, the board may not start. Remember that, it saves you hours.",
+   "cap": "Pin 0: high = run, low = load"
+  },
+  {
+   "scene": "boot",
+   "say": "Now the power is on. Core zero wakes up. Core one still sleeps. |The first program lies in the ROM. It looks at the pins, and decides to start. |It fetches the second program from the flash, at hex one thousand. The bootloader. |The bootloader reads the partition table. Where is the app? |There! It copies the start values into the RAM, and connects the flash with the cache. |Now your app takes over, and wakes up core one. |Then a small operating system starts, FreeRTOS. It's always there in an ESP program. |And at last, it calls app main. That's the first line, that you have written yourself.",
+   "cap": "ROM → bootloader → your app"
+  },
+  {
+   "scene": "log",
+   "say": "The chip even tells you about it. Open the serial monitor on your laptop, and press the EN button. The first line says, why it has started. Here, power on. |The bootloader says hello. The number in brackets is the time in milliseconds, since the start. |Then the partition table. You can read it now! The app is at one zero thousand, and has one megabyte. |The scheduler starts. |And after three hundred and one milliseconds, in this example, your own program begins. |If you see only garbage, the speed is wrong. Set it to one hundred fifteen thousand two hundred.",
+   "cap": "The start tells you, what happens"
+  },
+  {
+   "scene": "blink",
+   "say": "Here is the first program. We give pin two the name LED. On many boards, a small lamp sits there. |This line says, the pin is an output. It gives, it doesn't listen. |While one means, repeat forever. |Level one. The pin goes to three point three volts, and the lamp is on. |Now wait five hundred milliseconds. But the core doesn't stand still and count! It gives its time to others. |Level zero, and the lamp is off. |Wait again, and from the beginning. |In the Arduino program, the same lines are called digital write, and delay. They do exactly the same.",
+   "cap": "On, wait, off, wait"
+  },
+  {
+   "scene": "reg",
+   "say": "What's behind this function? The pins have their own registers. Drawers with an address. |Every bit belongs to one pin. Bit two is pin two. |If you write a one there, into the register, set to one, the pin goes high. |All bits with a zero do nothing. So the other pins stay, as they are. Very practical, because the other core may use them at the same moment! |The next register does the opposite. A one switches the pin off. |And if you want to read a button, you look into the register IN. That's the whole secret. One number, to one address.",
+   "cap": "One bit to one address"
+  },
+  {
+   "scene": "regx",
+   "say": "Let's calculate four more. |Pin two. The one moves two places to the left. Four. |Pin five. Five places. That's thirty two, or hex twenty. |Pin eighteen. Hex four, and four zeros. |Pin two and five together? Four plus thirty two. Both go on in the same moment. |And pin thirty three? A register has only thirty two bits, from zero to thirty one. So there's a second one for the rest. Pin thirty three is bit one there.",
+   "cap": "Move the 1 to the place of the pin"
+  },
+  {
+   "scene": "clk",
+   "say": "Now look at it on the clock, one whole second. |At zero, the program switches the pin on. That takes less than a millionth of a second. Then it says, wake me in five hundred milliseconds, and goes to sleep. |Meanwhile, a tick rings every ten milliseconds. The operating system looks, whom it has to wake up. Not yet. |After fifty ticks, it's time. The program wakes up, switches the pin off, and sleeps again. |So for more than ninety nine percent of the time, both cores have nothing to do. There is a lot of room for Wi-Fi, sensors and screens!",
+   "cap": "A blink costs almost nothing"
+  },
+  {
+   "scene": "setup",
+   "say": "What do you need to try it yourself? |A board, called ESP thirty two dev kit, and a USB cable. |For the program, you can take the Arduino software. In ten minutes, your lamp blinks. |Or ESP IDF, the toolbox of the maker. It takes longer to learn, but you see everything. |Two typical problems. Some cables only carry power, for charging. Then your laptop finds nothing. |And if it says connecting, and nothing happens, hold the BOOT button, until the loading begins.",
+   "cap": "Board, data cable, software"
+  },
+  {
+   "scene": "d1",
+   "say": "In ESP IDF, it's called app main, and it is already a task of the operating system. It runs on core zero. |With Arduino, you write setup and loop. They run in a task on core one, so that the radio on core zero isn't disturbed. |And something surprising. App main is allowed to end! The other tasks simply go on. |The real start of the program was much earlier. You have just seen it.",
+   "cap": "app_main is a task"
+  },
+  {
+   "scene": "d2",
+   "say": "Look at the screen, it tells you the reason. Brownout means, the voltage has dropped. When the radio starts, it needs a lot of current. Take a better cable, and put a capacitor next to the board. |Guru meditation error sounds funny. It means, your program has touched a wrong address. Often a pointer, or an array, that is too short. |Task watchdog means, one task never pauses, and nobody else gets a turn. Give it a small delay. |So don't guess. Read the first line after the crash.",
+   "cap": "The chip tells you why"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Pin zero decides, run or load. |The ROM is the first program. |The bootloader reads the table, and fills the memory. |The operating system wakes up both cores. |Then comes app main, your first line. |And a lamp is only one bit, at one address. |In the next part, we use all the other helpers. Voltages, brightness, touch, and exact pulses.",
+   "cap": ""
+  }
+ ]
+}

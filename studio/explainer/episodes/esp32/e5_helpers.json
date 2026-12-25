@@ -1,0 +1,2509 @@
+{
+ "id": "e5",
+ "title": "Pins and helpers: ADC, PWM, touch, timers, pulses",
+ "yt": {},
+ "chapters": {
+  "title": "",
+  "pins": "Which pins may I use?",
+  "matrix": "Any helper to any pin: the GPIO matrix",
+  "adc": "ADC: from a voltage to a number",
+  "adcx": "Worked examples, and one big trap",
+  "pwm": "PWM: how can on and off make it darker?",
+  "ledc": "Who makes the PWM? The helper LEDC",
+  "ledcx": "Worked examples: faster or finer?",
+  "touch": "Touch: the pin feels your finger",
+  "rmt": "RMT: pulses, exact to a millionth of a second",
+  "wires": "UART, SPI, I2C: talk to other chips",
+  "i2cx": "Worked example: ask a sensor for the heat",
+  "irq": "A button without waiting",
+  "clk": "Clock by clock: five helpers, and two bored cores",
+  "d1": "Common doubt: may I connect a motor to a pin?",
+  "d2": "Common doubt: my sensor has 5 volts, what now?",
+  "recap": "The helpers in your head"
+ },
+ "sets": {
+  "title": {
+   "type": "title",
+   "over": "ESP32 COMPLETE COURSE",
+   "sub": "Part 5 of 10",
+   "text": "Pins and Helpers",
+   "size": 1.15
+  },
+  "pins": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "pins",
+    "what is special?",
+    "use them?"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    5.0,
+    6.6,
+    3.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "4, 13, 14, 18, 19, 21–23, 25–27, 32, 33",
+     "nothing",
+     "yes, first choice"
+    ],
+    [
+     "34, 35, 36, 39",
+     "only input, no pull-up",
+     "for sensors"
+    ],
+    [
+     "0, 2, 5, 12, 15",
+     "asked at the start",
+     "with care"
+    ],
+    [
+     "1, 3",
+     "USB messages",
+     "better not"
+    ],
+    [
+     "6 to 11",
+     "connected to the flash",
+     "never!"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "matrix": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.8,
+     "y": 3.9,
+     "w": 3.0,
+     "h": 0.9,
+     "t": "UART 2, TX",
+     "c": "oct",
+     "th": 0.42,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -5.8,
+     "y": 2.75,
+     "w": 3.0,
+     "h": 0.9,
+     "t": "PWM 0",
+     "c": "bin",
+     "th": 0.42,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -5.8,
+     "y": 1.6,
+     "w": 3.0,
+     "h": 0.9,
+     "t": "I2C, SDA",
+     "c": "dec",
+     "th": 0.42,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -5.8,
+     "y": 0.4500000000000002,
+     "w": 3.0,
+     "h": 0.9,
+     "t": "RMT",
+     "c": "hex",
+     "th": 0.42,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 2.2,
+     "w": 3.6,
+     "h": 4.5,
+     "t": "",
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.6,
+     "t": "GPIO matrix",
+     "h": 0.45,
+     "c": "white",
+     "z": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 5.8,
+     "y": 3.9,
+     "w": 3.0,
+     "h": 0.9,
+     "t": "pin 4",
+     "c": "white",
+     "th": 0.42,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 5.8,
+     "y": 2.75,
+     "w": 3.0,
+     "h": 0.9,
+     "t": "pin 18",
+     "c": "white",
+     "th": 0.42,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 5.8,
+     "y": 1.6,
+     "w": 3.0,
+     "h": 0.9,
+     "t": "pin 21",
+     "c": "white",
+     "th": 0.42,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 5.8,
+     "y": 0.4500000000000002,
+     "w": 3.0,
+     "h": 0.9,
+     "t": "pin 27",
+     "c": "white",
+     "th": 0.42,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       3.9
+      ],
+      [
+       -1.7,
+       3.9
+      ],
+      [
+       1.7,
+       2.75
+      ],
+      [
+       4.3,
+       2.75
+      ]
+     ],
+     "c": "oct",
+     "w": 0.09,
+     "z": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       2.75
+      ],
+      [
+       -1.7,
+       2.75
+      ],
+      [
+       1.7,
+       3.9
+      ],
+      [
+       4.3,
+       3.9
+      ]
+     ],
+     "c": "bin",
+     "w": 0.09,
+     "z": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       1.6
+      ],
+      [
+       -1.7,
+       1.6
+      ],
+      [
+       1.7,
+       0.4500000000000002
+      ],
+      [
+       4.3,
+       0.4500000000000002
+      ]
+     ],
+     "c": "dec",
+     "w": 0.09,
+     "z": 0.2,
+     "at": "0.3"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       0.4500000000000002
+      ],
+      [
+       -1.7,
+       0.4500000000000002
+      ],
+      [
+       1.7,
+       1.6
+      ],
+      [
+       4.3,
+       1.6
+      ]
+     ],
+     "c": "hex",
+     "w": 0.09,
+     "z": 0.2,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "wrong wire on your board? change one number in the program",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "adc": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.0,
+     "y": 3.0,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "light sensor",
+      "1.65 V"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.0,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "pin 34",
+      "input only"
+     ],
+     "c": "white",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.875,
+       3.0
+      ],
+      [
+       -2.125,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 5.0,
+     "y": 3.0,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "ADC 1",
+      "12 bits: 0 to 4095"
+     ],
+     "c": "oct",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.125,
+       3.0
+      ],
+      [
+       2.875,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.0,
+     "y": 0.5,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "number",
+      "about 2048"
+     ],
+     "c": "bin",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.4",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.0,
+       2.2
+      ],
+      [
+       5.0,
+       1.3
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 0.5,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "program",
+      "÷ 4095 × 3.3"
+     ],
+     "c": "hex",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.5",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.875,
+       0.5
+      ],
+      [
+       2.125,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": -5.0,
+     "y": 0.5,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "result",
+      "1.65 V"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [],
+     "at": "0.5"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.125,
+       0.5
+      ],
+      [
+       -2.875,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "ball",
+     "x": -5.0,
+     "y": 4.15,
+     "w": 0.24,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": 0.0,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.2",
+       {
+        "x": 5.0,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.3",
+       {
+        "x": 5.0,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.4",
+       {
+        "x": 0.0,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.5",
+       {
+        "x": -5.0,
+        "y": -0.6499999999999999
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "adcx": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "voltage",
+    "calculation",
+    "number"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    3.6,
+    7.0,
+    4.0
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "0.33 V",
+     "0.33 ÷ 3.3 × 4095",
+     "410"
+    ],
+    [
+     "1.0 V",
+     "1.0 ÷ 3.3 × 4095",
+     "1241"
+    ],
+    [
+     "2.5 V",
+     "2.5 ÷ 3.3 × 4095",
+     "3102"
+    ],
+    [
+     "with Wi-Fi on",
+     "ADC 2: pins 0, 2, 4, 12–15, 25–27",
+     "doesn't work!"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "pwm": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 3.8,
+     "t": "10 %",
+     "h": 0.5,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "wave",
+     "x": -0.6,
+     "y": 3.8,
+     "w": 9.6,
+     "h": 0.8,
+     "t": "1000000000100000000010000000001000000000",
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "led",
+     "x": 6.0,
+     "y": 3.85,
+     "s": 0.75,
+     "on": 0.12,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 2.4,
+     "t": "50 %",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "wave",
+     "x": -0.6,
+     "y": 2.4,
+     "w": 9.6,
+     "h": 0.8,
+     "t": "1111100000111110000011111000001111100000",
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "led",
+     "x": 6.0,
+     "y": 2.45,
+     "s": 0.75,
+     "on": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 1.0,
+     "t": "90 %",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "wave",
+     "x": -0.6,
+     "y": 1.0,
+     "w": 9.6,
+     "h": 0.8,
+     "t": "1111111110111111111011111111101111111110",
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "led",
+     "x": 6.0,
+     "y": 1.0500000000000003,
+     "s": 0.75,
+     "on": 1,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "5000 times in a second: the eye sees only the average",
+     "h": 0.55,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "50 % of 3.3 V = 1.65 V",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.5"
+    }
+   ]
+  },
+  "ledc": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.0,
+     "y": 3.0,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "clock",
+      "80 MHz"
+     ],
+     "c": "white",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.0,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "divider",
+      "÷ 1.953"
+     ],
+     "c": "oct",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.875,
+       3.0
+      ],
+      [
+       -2.125,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 5.0,
+     "y": 3.0,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "counter",
+      "0 to 8191"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.125,
+       3.0
+      ],
+      [
+       2.875,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.0,
+     "y": 0.5,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "comparator",
+      "smaller than 4096?"
+     ],
+     "c": "bin",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.4",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.0,
+       2.2
+      ],
+      [
+       5.0,
+       1.3
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 0.5,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "matrix",
+      "pin 18"
+     ],
+     "c": "hex",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.5",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.875,
+       0.5
+      ],
+      [
+       2.125,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": -5.0,
+     "y": 0.5,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "lamp",
+      "50 %, 5000 Hz"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [],
+     "at": "0.5"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.125,
+       0.5
+      ],
+      [
+       -2.875,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "ball",
+     "x": -5.0,
+     "y": 4.15,
+     "w": 0.24,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": 0.0,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.2",
+       {
+        "x": 5.0,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.3",
+       {
+        "x": 5.0,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.4",
+       {
+        "x": 0.0,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.5",
+       {
+        "x": -5.0,
+        "y": -0.6499999999999999
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "ledcx": {
+   "type": "stab",
+   "acc": "bin",
+   "hd": [
+    "speed",
+    "steps = 80 MHz ÷ speed",
+    "bits you can use"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    4.4,
+    6.2,
+    4.4
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "5,000 Hz, lamp",
+     "16,000 steps",
+     "13 bits: 8192"
+    ],
+    [
+     "20,000 Hz, motor",
+     "4000 steps",
+     "11 bits: 2048"
+    ],
+    [
+     "1,000,000 Hz",
+     "80 steps",
+     "6 bits: 64"
+    ],
+    [
+     "50 Hz, servo",
+     "1,600,000 steps",
+     "16 bits: 65,536"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "touch": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -4.6,
+     "y": 2.2,
+     "w": 2.6,
+     "h": 2.6,
+     "t": [
+      "T0",
+      "pin 4"
+     ],
+     "c": "dec",
+     "th": 0.6,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 1,
+        "on": 1
+       }
+      ],
+      [
+       "0.4",
+       {
+        "hi": 0,
+        "on": 0
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "ball",
+     "x": -4.6,
+     "y": 4.2,
+     "w": 0.5,
+     "c": "#e0a98a",
+     "till": "0.4",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.4,
+     "t": "finger = more charge fits in",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "wave",
+     "x": 3.4,
+     "y": 3.4,
+     "w": 7.4,
+     "h": 0.9,
+     "t": "101010101010101010101010",
+     "c": "oct",
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "wave",
+     "x": 3.4,
+     "y": 3.4,
+     "w": 7.4,
+     "h": 0.9,
+     "t": "1100110011001100",
+     "c": "red",
+     "till": "0.4",
+     "at": "0.2"
+    },
+    {
+     "k": "wave",
+     "x": 3.4,
+     "y": 3.4,
+     "w": 7.4,
+     "h": 0.9,
+     "t": "101010101010101010101010",
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "num",
+     "x": 3.4,
+     "y": 1.8,
+     "a": "count: ",
+     "v": 80,
+     "h": 0.8,
+     "c": "bin",
+     "mv": [
+      [
+       "0.2",
+       {
+        "v": 20
+       },
+       15
+      ],
+      [
+       "0.4",
+       {
+        "v": 80
+       },
+       15
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 0.6,
+     "t": "smaller than 40? touched!",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "10 touch pins: no button, no hole, works through plastic",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "rmt": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -5.6,
+     "y": 4.0,
+     "t": "bit 0",
+     "h": 0.5,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "wave",
+     "x": 0.6,
+     "y": 4.0,
+     "w": 9.0,
+     "h": 0.8,
+     "t": "111000000000",
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 6.6,
+     "y": 4.0,
+     "t": "0.3 µs on",
+     "h": 0.38,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.6,
+     "y": 2.6,
+     "t": "bit 1",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "wave",
+     "x": 0.6,
+     "y": 2.6,
+     "w": 9.0,
+     "h": 0.8,
+     "t": "111111111000",
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 6.6,
+     "y": 2.6,
+     "t": "0.9 µs on",
+     "h": 0.38,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "ball",
+     "x": -4.8,
+     "y": 1.1,
+     "w": 0.42,
+     "c": "#ff5555",
+     "glow": 1.2,
+     "at": "0.3"
+    },
+    {
+     "k": "ball",
+     "x": -3.1999999999999997,
+     "y": 1.1,
+     "w": 0.42,
+     "c": "#ffaa33",
+     "glow": 1.2,
+     "at": "0.3"
+    },
+    {
+     "k": "ball",
+     "x": -1.5999999999999996,
+     "y": 1.1,
+     "w": 0.42,
+     "c": "#ffee55",
+     "glow": 1.2,
+     "at": "0.3"
+    },
+    {
+     "k": "ball",
+     "x": 8.881784197001252e-16,
+     "y": 1.1,
+     "w": 0.42,
+     "c": "#55dd66",
+     "glow": 1.2,
+     "at": "0.3"
+    },
+    {
+     "k": "ball",
+     "x": 1.6000000000000005,
+     "y": 1.1,
+     "w": 0.42,
+     "c": "#55aaff",
+     "glow": 1.2,
+     "at": "0.3"
+    },
+    {
+     "k": "ball",
+     "x": 3.2,
+     "y": 1.1,
+     "w": 0.42,
+     "c": "#8866ff",
+     "glow": 1.2,
+     "at": "0.3"
+    },
+    {
+     "k": "ball",
+     "x": 4.800000000000002,
+     "y": 1.1,
+     "w": 0.42,
+     "c": "#ff66cc",
+     "glow": 1.2,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.1,
+     "t": "24 bits for each lamp: 8 green, 8 red, 8 blue",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "60 lamps × 24 × 1.25 µs = 1.8 ms",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.5"
+    }
+   ]
+  },
+  "wires": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "wire",
+    "how many",
+    "speed, for example",
+    "for"
+   ],
+   "cds": [
+    "oct",
+    "white",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    2.6,
+    5.0,
+    4.0,
+    4.0
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "UART",
+     "2: TX, RX",
+     "115,200 bit/s",
+     "text, GPS"
+    ],
+    [
+     "I2C",
+     "2: SDA, SCL + address",
+     "400,000 bit/s",
+     "small sensors"
+    ],
+    [
+     "SPI",
+     "4: clock, out, in, select",
+     "40 million bit/s",
+     "screen, SD card"
+    ],
+    [
+     "I2S",
+     "3: clock, side, data",
+     "1.4 million bit/s",
+     "music"
+    ],
+    [
+     "TWAI = CAN",
+     "2, + a driver chip",
+     "500,000 bit/s",
+     "cars, machines"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "i2cx": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "box",
+     "x": -6.3,
+     "y": 3.3,
+     "w": 2.35,
+     "h": 1.5,
+     "t": [
+      "start",
+      "attention!"
+     ],
+     "c": "red",
+     "th": 0.42,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -3.78,
+     "y": 3.3,
+     "w": 2.35,
+     "h": 1.5,
+     "t": [
+      "0x76",
+      "address, write"
+     ],
+     "c": "dec",
+     "th": 0.42,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -1.2599999999999998,
+     "y": 3.3,
+     "w": 2.35,
+     "h": 1.5,
+     "t": [
+      "0xFA",
+      "“heat, please”"
+     ],
+     "c": "oct",
+     "th": 0.42,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 1.2600000000000007,
+     "y": 3.3,
+     "w": 2.35,
+     "h": 1.5,
+     "t": [
+      "0x76",
+      "address, read"
+     ],
+     "c": "dec",
+     "th": 0.42,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 3.7800000000000002,
+     "y": 3.3,
+     "w": 2.35,
+     "h": 1.5,
+     "t": [
+      "3 bytes",
+      "the answer"
+     ],
+     "c": "bin",
+     "th": 0.42,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 6.3,
+     "y": 3.3,
+     "w": 2.35,
+     "h": 1.5,
+     "t": [
+      "stop",
+      "thank you"
+     ],
+     "c": "red",
+     "th": 0.42,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.4,
+     "t": "about 7 bytes × 9 bits = 63 bits",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.7"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.3,
+     "t": "63 ÷ 400,000 = 0.16 ms",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.8"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "in this time: 38,000 steps of one core, free for others",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.9"
+    }
+   ]
+  },
+  "irq": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.4,
+     "y": 2.4,
+     "w": 7.8,
+     "lines": [
+      "void IRAM_ATTR on_press(void *a) {",
+      "  xSemaphoreGiveFromISR(bell, NULL);",
+      "}",
+      "",
+      "void task(void *a) {",
+      "  while (1) {",
+      "    xSemaphoreTake(bell, portMAX_DELAY);",
+      "    toggle_lamp();",
+      "  }",
+      "}"
+     ],
+     "lh": 0.5,
+     "hl": -1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hl": 0
+       }
+      ],
+      [
+       "0.3",
+       {
+        "hl": 1
+       }
+      ],
+      [
+       "0.4",
+       {
+        "hl": 6
+       }
+      ],
+      [
+       "0.5",
+       {
+        "hl": 7
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "btn",
+     "x": 4.8,
+     "y": 3.3,
+     "s": 1.1,
+     "v": 0,
+     "mv": [
+      [
+       "0.2",
+       {
+        "v": 1
+       },
+       6
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "led",
+     "x": 4.8,
+     "y": 0.9,
+     "s": 1.1,
+     "on": 0,
+     "c": "dec",
+     "mv": [
+      [
+       "0.5",
+       {
+        "on": 1
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": 4.5,
+     "t": "asking all the time? no!",
+     "h": 0.4,
+     "c": "red",
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": 4.5,
+     "t": "the pin rings",
+     "h": 0.4,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "a button bounces: ignore it for 50 ms",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.6"
+    }
+   ]
+  },
+  "clk": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 3.15,
+     "t": "LEDC",
+     "h": 0.4,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       2.886
+      ],
+      [
+       7.6000000000000005,
+       2.886
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 1.6500000000000004,
+     "y": 3.15,
+     "w": 11.85,
+     "h": 0.4546666666666667,
+     "t": "PWM, all the time",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 2.4166666666666665,
+     "t": "ADC",
+     "h": 0.4,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       2.1526666666666667
+      ],
+      [
+       7.6000000000000005,
+       2.1526666666666667
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.180999999999999,
+     "y": 2.4166666666666665,
+     "w": 0.18800000000000044,
+     "h": 0.4546666666666667,
+     "t": "",
+     "c": "oct",
+     "bc": "oct",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.7690000000000006,
+     "y": 2.4166666666666665,
+     "w": 0.18800000000000044,
+     "h": 0.4546666666666667,
+     "t": "",
+     "c": "oct",
+     "bc": "oct",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 1.6833333333333331,
+     "t": "I2C",
+     "h": 0.4,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       1.4193333333333331
+      ],
+      [
+       7.6000000000000005,
+       1.4193333333333331
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -2.8125,
+     "y": 1.6833333333333331,
+     "w": 0.5450000000000002,
+     "h": 0.4546666666666667,
+     "t": "",
+     "c": "dec",
+     "bc": "dec",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 0.9499999999999997,
+     "t": "RMT",
+     "h": 0.4,
+     "c": "hex",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       0.6859999999999997
+      ],
+      [
+       7.6000000000000005,
+       0.6859999999999997
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -0.7894999999999996,
+     "y": 0.9499999999999997,
+     "w": 1.0210000000000001,
+     "h": 0.4546666666666667,
+     "t": "60 lamps",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 0.21666666666666634,
+     "t": "touch",
+     "h": 0.4,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       -0.04733333333333367
+      ],
+      [
+       7.6000000000000005,
+       -0.04733333333333367
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0.7575000000000003,
+     "y": 0.21666666666666634,
+     "w": 0.5450000000000006,
+     "h": 0.4546666666666667,
+     "t": "",
+     "c": "red",
+     "bc": "red",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 6.7075000000000005,
+     "y": 0.21666666666666634,
+     "w": 0.5449999999999988,
+     "h": 0.4546666666666667,
+     "t": "",
+     "c": "red",
+     "bc": "red",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": -0.516666666666667,
+     "t": "core 1",
+     "h": 0.4,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       -0.7806666666666671
+      ],
+      [
+       7.6000000000000005,
+       -0.7806666666666671
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.21075,
+     "y": -0.516666666666667,
+     "w": 0.12849999999999967,
+     "h": 0.4546666666666667,
+     "t": "",
+     "c": "white",
+     "bc": "white",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -1.9199999999999997,
+     "y": -0.516666666666667,
+     "w": 1.14,
+     "h": 0.4546666666666667,
+     "t": "colours",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 2.0665000000000004,
+     "y": -0.516666666666667,
+     "w": 0.30699999999999933,
+     "h": 0.4546666666666667,
+     "t": "",
+     "c": "white",
+     "bc": "white",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "num",
+     "x": 0,
+     "y": 4.25,
+     "v": 0,
+     "b": " ms",
+     "h": 0.6,
+     "c": "red",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 0.4,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.2",
+       {
+        "v": 3,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.3",
+       {
+        "v": 7,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.4",
+       {
+        "v": 20,
+        "lin": 1
+       },
+       45
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.3,
+     "y": 1.123333333333333,
+     "w": 0.05,
+     "h": 5.153333333333334,
+     "t": "",
+     "c": "red",
+     "bc": "red",
+     "glow": 0.9,
+     "z": 0.3,
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -4.061999999999999,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.2",
+       {
+        "x": -2.5149999999999997,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.3",
+       {
+        "x": -0.1349999999999998,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.4",
+       {
+        "x": 7.6000000000000005,
+        "lin": 1
+       },
+       45
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.3,
+     "y": -1.4533333333333336,
+     "t": "0",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6500000000000004,
+     "y": -1.4533333333333336,
+     "t": "10",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 7.6000000000000005,
+     "y": -1.4533333333333336,
+     "t": "20 ms",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "stage",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.2,
+     "y": 3.0,
+     "w": 3.8,
+     "h": 1.5,
+     "t": [
+      "pin",
+      "20 mA, better less"
+     ],
+     "c": "red",
+     "th": 0.45,
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.2,
+       3.0
+      ],
+      [
+       -1.9,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 3.0,
+     "w": 3.6,
+     "h": 1.5,
+     "t": [
+      "transistor",
+      "or motor driver"
+     ],
+     "c": "dec",
+     "th": 0.45,
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.9,
+       3.0
+      ],
+      [
+       3.3,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "motor",
+     "x": 5.2,
+     "y": 3.0,
+     "s": 0.9,
+     "v": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 1.6,
+     "t": "500 mA",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "GND of all parts must be connected",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "a diode catches the kick of the coil",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "red",
+   "type": "stage",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.4,
+     "y": 3.4,
+     "w": 3.2,
+     "h": 1.2,
+     "t": [
+      "sensor",
+      "5 V"
+     ],
+     "c": "red",
+     "th": 0.5,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.8,
+       3.4
+      ],
+      [
+       -1.0,
+       3.4
+      ]
+     ],
+     "w": 0.1,
+     "c": "red",
+     "glow": 0.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0.2,
+     "y": 3.4,
+     "w": 2.2,
+     "h": 0.7,
+     "t": "10 kΩ",
+     "c": "dec",
+     "th": 0.42,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.3,
+       3.4
+      ],
+      [
+       4.0,
+       3.4
+      ]
+     ],
+     "w": 0.1,
+     "c": "bin",
+     "glow": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 2.4,
+     "y": 1.9,
+     "w": 1.0,
+     "h": 1.7,
+     "t": "20 kΩ",
+     "c": "dec",
+     "th": 0.32,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.4,
+       3.4
+      ],
+      [
+       2.4,
+       2.75
+      ]
+     ],
+     "w": 0.1,
+     "c": "bin",
+     "glow": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 0.7,
+     "t": "GND",
+     "h": 0.4,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 3.4,
+     "w": 3.2,
+     "h": 1.2,
+     "t": [
+      "pin",
+      "3.3 V"
+     ],
+     "c": "bin",
+     "th": 0.5,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.3,
+     "t": "5 × 20 ÷ (10 + 20) = 3.33 V",
+     "h": 0.65,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "power can be 5 V, the signal must be 3.3 V",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "GPIO matrix",
+      "any helper, any pin"
+     ],
+     "c": "white",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "ADC 1",
+      "pins 32 to 39"
+     ],
+     "c": "oct",
+     "th": 0.55,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "LEDC",
+      "PWM for lamps, servos"
+     ],
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "touch",
+      "10 pins feel a finger"
+     ],
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "RMT",
+      "exact pulses"
+     ],
+     "c": "hex",
+     "th": 0.55,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "wires",
+      "UART, I2C, SPI, I2S, CAN"
+     ],
+     "c": "red",
+     "th": 0.55,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "Next: the radio",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.7"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "adcx",
+  "ledcx",
+  "wires",
+  "pins",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "title",
+   "say": "A lamp is only on or off. But the world is not like that. It has brightness, heat, sound, and speed. |In this part, you meet the helpers, that measure it, and control it. Without any effort for the cores.",
+   "cap": ""
+  },
+  {
+   "scene": "pins",
+   "say": "The chip has thirty four pins, but they aren't all the same. |These here are free, and can do nearly everything. Take them first. |Thirty four to thirty nine can only listen. They can't switch a lamp, and they have no pull up inside. Good for sensors. |These five are asked at the start. Use them only, if you know, what is connected. |One and three carry the messages to your laptop. |And six to eleven belong to the flash chip. If you touch them, your program disappears under the core, and everything crashes. Never use them.",
+   "cap": "First the free ones, never 6 to 11"
+  },
+  {
+   "scene": "matrix",
+   "say": "In many chips, a helper is tied to certain pins. Here it's different. |Between the helpers and the pins, there is a big switch board, the GPIO matrix. |You say, the serial port should come out at pin eighteen, and the PWM at pin four. |I two C on twenty seven? No problem. |So if you have soldered a wire to the wrong pin, you just change one number in your program. Only the voltage helpers, ADC, DAC and touch, have fixed pins.",
+   "cap": "You decide, where it comes out"
+  },
+  {
+   "scene": "adc",
+   "say": "How can a chip measure a voltage? With the ADC. That means, analog to digital converter. Here is a light sensor. It gives one point six five volts. |It goes into pin thirty four. |The ADC compares it with steps, like a ladder. It has twelve bits, that are four thousand ninety six steps, from zero to four thousand ninety five. |One point six five is the middle of three point three. So the number is about two thousand forty eight. |The program calculates it back. |And we know the voltage again. But be careful. On this chip, the ladder is a bit crooked, above all near zero, and near three point three volts. For exact values, use the calibration of the maker, and stay in the middle.",
+   "cap": "0 to 3.3 V becomes 0 to 4095"
+  },
+  {
+   "scene": "adcx",
+   "say": "Three examples, with a perfect ladder. |Zero point three three volts is one tenth. Four hundred ten. |One volt, one thousand two hundred forty one. |Two and a half volts, three thousand one hundred two. |And now the big trap. There are two ADCs. The second one is also used by the Wi-Fi. So when the Wi-Fi is on, the pins of ADC two give nothing. Many beginners look for this mistake for days! Take the pins thirty two to thirty nine. They belong to ADC one, and always work.",
+   "cap": "Wi-Fi on? Only pins 32 to 39"
+  },
+  {
+   "scene": "pwm",
+   "say": "A pin knows only on and off. How can a lamp be half bright? With a trick. We switch it on and off very fast. |Ten percent of the time on, ninety percent off. It looks dark. |Half of the time. It looks half bright. |Ninety percent. Almost full. |If you do that five thousand times in a second, your eye can't follow. It sees only the average. This trick is called PWM. |A motor feels it in the same way. Fifty percent of three point three volts work like one point six five volts.",
+   "cap": "Longer on = brighter"
+  },
+  {
+   "scene": "ledc",
+   "say": "Of course, the core shouldn't switch the pin five thousand times in a second. There is a helper for that, called LEDC. It begins with eighty megahertz. |A divider makes it slower. |A counter counts from zero to eight thousand one hundred ninety one, and begins again. That are thirteen bits. |A comparator asks at each step, is it still smaller than four thousand ninety six? If yes, on. If no, off. |The switch board brings it to your pin, |and the lamp has fifty percent. You only write one number, and the helper goes on forever, even while both cores are busy.",
+   "cap": "Count, compare, switch"
+  },
+  {
+   "scene": "ledcx",
+   "say": "How fine can the brightness be? It depends on the speed. |Eighty million, divided by five thousand, gives sixteen thousand steps. Thirteen bits are eight thousand one hundred ninety two, that fits. |For a motor, you want twenty thousand, because nobody can hear that. Four thousand steps are left. Eleven bits. |With one million, only eighty steps. Six bits. |And a servo needs only fifty in a second. There, sixteen bits are easy. |One end is at one millisecond, that's one twentieth of the time. Sixty five thousand five hundred thirty six divided by twenty, makes three thousand two hundred seventy seven. So, the faster, the coarser.",
+   "cap": "Faster means fewer steps"
+  },
+  {
+   "scene": "touch",
+   "say": "The next helper seems like magic. A piece of metal on a pin feels your finger. |The chip fills the metal with charge, and empties it again, very fast, and counts, how often it can do that in a short time. In our example, eighty times. |Now your finger comes. With it, more charge fits into the metal. So filling takes longer, and the count falls to twenty. |The program asks, is it smaller than forty? Then somebody touches it. |The finger goes away, and the number goes up again. |There are ten such pins. You need no button, and no hole in the case. It even works through thin plastic.",
+   "cap": "Finger near = smaller count"
+  },
+  {
+   "scene": "rmt",
+   "say": "Do you know these LED strips, where every lamp has its own colour? They have only one data wire. The length of a pulse decides, what it means. |A short pulse is a zero. In our example, zero point three microseconds. |A long one is a one. Zero point nine. |If you are a bit too late, the lamp shows a wrong colour. And a core can always be disturbed by a bell. That's why there is RMT. You write a list, so long on, so long off, and the helper sends it exactly. |Each lamp gets twenty four bits. Eight for green, eight for red, eight for blue. |Sixty lamps, times twenty four bits, times one and a quarter microseconds, that's one point eight milliseconds for the whole strip. By the way, RMT was made for the remote control of a television.",
+   "cap": "A list of pulses, sent exactly"
+  },
+  {
+   "scene": "wires",
+   "say": "Many parts are chips themselves. How does the ESP talk to them? There are five usual ways. |UART has one wire for each direction. No clock, both sides must know the speed. Three of them are inside. |I two C has two wires for many chips. Each chip has an address, and you call it by its number. |SPI is the fast one. A clock, one wire out, one wire in, and one select wire for each chip. For screens and SD cards. |I two S is only for sound. |And CAN, that the maker calls TWAI, is for cars and machines. There you also need a small driver chip outside. In our STM course, you can see every single bit on these wires. Here, they work in the same way.",
+   "cap": "Few bytes: I2C. Many: SPI"
+  },
+  {
+   "scene": "i2cx",
+   "say": "Let's look at one question on I two C. The sensor is a BME two eighty, for heat, water in the air, and pressure. |The ESP says, attention. |It calls the address hex seventy six. All other chips stay quiet. |It writes the number of the drawer, where the heat begins. |It calls again, but now it wants to read. |The sensor answers with three bytes. |And stop. |Every byte has eight bits, and one bit for, I got it. So about sixty three bits. |With four hundred thousand bits in a second, that takes zero point one six milliseconds. |In this time, a core could do thirty eight thousand steps. That's why a helper does it, and the core works on something else.",
+   "cap": "Call, ask, read, stop"
+  },
+  {
+   "scene": "irq",
+   "say": "How do you notice a button? You could ask it all the time. |Are you pressed? Are you pressed? That wastes a whole core. |Better, the pin rings a bell. The core jumps into this small function. It lies in the IRAM, you know why. |It does only one thing. It gives a signal, called a semaphore. Then it goes back at once. |A task was sleeping, and waiting for exactly this signal. |It wakes up, and switches the lamp. |And one more thing. The metal in a button jumps a few times, when you press it. So ignore everything in the next fifty milliseconds. That's called debouncing.",
+   "cap": "Ring, signal, sleep on"
+  },
+  {
+   "scene": "clk",
+   "say": "Now all together, in twenty milliseconds. |The PWM runs all the time. The ADC measures quickly, and the core takes the number. |I two C asks the sensor. The core only gives the order, and sleeps, until the answer is there. |Then it calculates new colours, and RMT sends them to the strip. |In between, the touch helper looks for your finger. And look at the last line. Core one has worked only about three of twenty milliseconds. That's the art. Give orders, and let the helpers work.",
+   "cap": "Give orders, don't carry"
+  },
+  {
+   "scene": "d1",
+   "say": "No! A pin can give only a few thousandths of an ampere. Enough for a small lamp with a resistor. |So the pin only opens a transistor, or a motor driver. |And this one lets the big current through, from its own battery. |Connect the minus wires of all parts. Without a common ground, nothing works. |And when you switch off a motor, its coil gives a kick back. A diode catches it. Without the diode, it can kill the transistor.",
+   "cap": "The pin only gives the order"
+  },
+  {
+   "scene": "d2",
+   "say": "The pins can take only three point three volts. |With two resistors, you make the voltage smaller. One with ten kiloohms in the way, and one with twenty kiloohms down to ground. |They share the voltage. Five, times twenty, divided by thirty, is three point three volts. |The sensor itself may still get its five volts as power. Only the signal wire has to be smaller.",
+   "cap": "Two resistors share the voltage"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The matrix brings any helper to any pin. |With Wi-Fi, measure voltages only with ADC one. |LEDC makes PWM. |Touch pins feel your finger. |RMT sends exact pulses. |And five kinds of wires talk to other chips. |But the best helper of this chip needs no wire at all. In the next part, we switch on the radio.",
+   "cap": ""
+  }
+ ]
+}

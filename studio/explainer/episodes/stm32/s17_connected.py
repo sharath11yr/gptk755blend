@@ -48,5 +48,5 @@ L.doubts(
     ("You will, and that's completely normal. |Nobody knows all the addresses and bits by heart. They are in the manual. |But the ideas stay. |Every house has a clock, an address, and registers. Every task has a card and a stack, and they talk with queues. If you know that, you find everything else in a minute. And the chapters of this course will still be here.", "Keep the ideas, look up the numbers")))
 L.scene("end", "You can see through the chip", S(O("pill", "+0.0", 0, 2.7, s=1.25, on=1, bl=15), Lb("0.1", 0, 0.4, "electron → bit → register → task → robot", 0.6, "oct"), Lb("0.2", 0, -0.7, "nothing in there is magic any more", 0.6, "dec"), Lb("0.3", 0, -1.7, "now build something of your own", 0.65, "bin"), acc="bin"),
   ("At the beginning, there was only a small board, with a lamp that blinks. |Now you can look right through it. You see the electrons, the bits, the registers, the tasks, and how they all work together. |Nothing in there is magic any more. |So take a board, connect one lamp, and build something of your own.", "Everything is connected"))
-L.opening(early=["focx", "where", "wake"])
+L.opening(early=["ladder", "big1", "focx", "where", "wake"])
 L.save()
