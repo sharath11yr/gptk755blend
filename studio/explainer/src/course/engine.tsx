@@ -45,12 +45,18 @@ export const D3: React.FC<{ t: string; pos?: V3; size?: number; color?: string; 
   s <= 0.001 || !t.trim() ? null : <mesh geometry={digitGeo(t, size, depth ?? size * 0.12)} position={pos} rotation={rot} scale={s} castShadow>
     <meshStandardMaterial color={color} emissive={color} emissiveIntensity={glow} roughness={0.38} metalness={0.2} /></mesh>;
 
+const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁱⁿᶠᵉˣˀ", SUPN = "0123456789+−infex?", SUB = "₀₁₂₃₄₅₆₇₈₉", SUBN = "0123456789";
 const texs = new Map<string, { t: THREE.Texture; r: number }>();
 const textTex = (text: string, color: string, weight: number, mono = false) => {
   const k = `${text}|${color}|${weight}|${mono}`; let e = texs.get(k); if (e) return e;
   const c = document.createElement("canvas"), g = c.getContext("2d")!, F = mono ? `500 96px "JetBrains Mono", monospace` : `${weight} 96px Inter, Arial, sans-serif`;
-  g.font = F; const w = Math.ceil(g.measureText(text).width) + 32; c.width = w; c.height = 136;
-  g.font = F; g.fillStyle = color; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, w / 2, 70);
+  // small raised and lowered signs come from different fonts, so they are drawn as normal letters: smaller, higher or lower
+  const runs: [string, number][] = []; if (!mono && /[⁰¹²³⁴-⁹⁺⁻ⁱⁿᶠᵉˣˀ₀-₉⅛]/.test(text)) for (const ch of text.replace(/⅛/g, "¹⁄₈")) { const a = SUP.indexOf(ch), b = SUB.indexOf(ch), m = a >= 0 ? 1 : b >= 0 ? -1 : 0, q = m > 0 ? SUPN[a] : m < 0 ? SUBN[b] : ch, l = runs[runs.length - 1]; if (l && l[1] === m) l[0] += q; else runs.push([q, m]); }
+  const FS = F.replace("96px", "60px"), rw = (r: [string, number]) => { g.font = r[1] ? FS : F; return g.measureText(r[0]).width + (r[1] ? 3 : 0); };
+  g.font = F; const w = Math.ceil(runs.length ? runs.reduce((a, r) => a + rw(r), 0) : g.measureText(text).width) + 32; c.width = w; c.height = 136;
+  g.font = F; g.fillStyle = color; g.textBaseline = "middle";
+  if (runs.length) { g.textAlign = "left"; let x = 16; for (const r of runs) { const d = rw(r); g.fillText(r[0], x, 70 - r[1] * (r[1] > 0 ? 30 : 24)); x += d; } }
+  else { g.textAlign = "center"; g.fillText(text, w / 2, 70); }
   const t = new THREE.CanvasTexture(c); t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace; e = { t, r: w / 136 }; texs.set(k, e); return e;
 };
 // flat sharp text; h = line height in scene units

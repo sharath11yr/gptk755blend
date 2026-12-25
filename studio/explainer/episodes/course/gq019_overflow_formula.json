@@ -1,0 +1,1367 @@
+{
+ "id": "gq019",
+ "title": "GATE 2017: the overflow formula",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "names": "First: what do the names mean?",
+  "plus": "Case 1:  plus + plus",
+  "minus": "Case 2:  minus + minus",
+  "say": "Now write these two cases as a formula",
+  "ans": "The answer",
+  "fast": "In the exam: read the formula like a sentence",
+  "trap": "The mistake: believing the last carry",
+  "m1": "Test it: 64 + 64",
+  "m2": "Test it: −64 − 64",
+  "real": "Real example: Java, the language of many Android apps",
+  "d1": "Common doubt: I've learned: compare the last two carries. Is that wrong?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": -3.5,
+     "y": 3.7750000000000004,
+     "w": 8.32638739987054,
+     "h": 2.05,
+     "at": "0",
+     "c": "#141e29"
+    },
+    {
+     "k": "txt",
+     "t": "A + B = S, 8 bits, 2's complement",
+     "x": -3.5,
+     "y": 4.2,
+     "at": "0",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "When is there an overflow?",
+     "x": -3.5,
+     "y": 3.35,
+     "at": "0",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "opts",
+     "t": [
+      "C7 = 1",
+      "all carry bits are 1",
+      "A7 B7 S7' + A7' B7' S7 = 1",
+      "A0 B0 S0' + A0' B0' S0 = 1"
+     ],
+     "ok": [
+      2
+     ],
+     "at": "0",
+     "x": 3.9,
+     "y": 2.0,
+     "w": 7.3,
+     "h": 0.44,
+     "dy": 1.05
+    },
+    {
+     "k": "txt",
+     "t": "A7 … A0",
+     "x": -5.3,
+     "y": 1.9,
+     "at": "0",
+     "c": "oct",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "+  B7 … B0",
+     "x": -5.55,
+     "y": 1.0,
+     "at": "0",
+     "c": "oct",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "=  S7 … S0",
+     "x": -5.55,
+     "y": 0.1,
+     "at": "0",
+     "c": "bin",
+     "h": 0.6
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "top": "GATE QUESTIONS, STEP BY STEP",
+   "sub": "Digital Electronics · GATE 2017 · 1 mark",
+   "n": 1,
+   "text": "The Formula That Finds an Overflow",
+   "size": 0.64
+  },
+  "names": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "A",
+     "x": -5.2,
+     "y": 3.9,
+     "at": "0",
+     "c": "oct",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "01100100",
+     "x": 0.6,
+     "y": 3.9,
+     "at": "0",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "oct",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "B",
+     "x": -5.2,
+     "y": 2.5,
+     "at": "0",
+     "c": "oct",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "00110010",
+     "x": 0.6,
+     "y": 2.5,
+     "at": "0",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "oct",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "S",
+     "x": -5.2,
+     "y": 0.8,
+     "at": "0",
+     "c": "bin",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "10010110",
+     "x": 0.6,
+     "y": 0.8,
+     "at": "0",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "oct",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "ring",
+     "x": -2.25,
+     "y": 3.9,
+     "w": 0.95,
+     "h": 1.1,
+     "at": "0.1",
+     "c": "dec"
+    },
+    {
+     "k": "ring",
+     "x": -2.25,
+     "y": 2.5,
+     "w": 0.95,
+     "h": 1.1,
+     "at": "0.1",
+     "c": "dec"
+    },
+    {
+     "k": "ring",
+     "x": -2.25,
+     "y": 0.8,
+     "w": 0.95,
+     "h": 1.1,
+     "at": "0.1",
+     "c": "dec"
+    },
+    {
+     "k": "txt",
+     "t": "A7",
+     "x": -3.6,
+     "y": 3.9,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "B7",
+     "x": -3.6,
+     "y": 2.5,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "S7",
+     "x": -3.6,
+     "y": 0.8,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "0 = plus,   1 = minus",
+     "x": 0,
+     "y": -0.8,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.72
+    }
+   ]
+  },
+  "plus": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "100",
+     "x": -5.4,
+     "y": 3.9,
+     "at": "0",
+     "c": "oct",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "01100100",
+     "x": 0.6,
+     "y": 3.9,
+     "at": "0",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "dec",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "+ 50",
+     "x": -5.55,
+     "y": 2.6,
+     "at": "0.1",
+     "c": "oct",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "00110010",
+     "x": 0.6,
+     "y": 2.6,
+     "at": "0.1",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "dec",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "= 150?",
+     "x": -5.5,
+     "y": 1.0,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.72
+    },
+    {
+     "k": "tiles",
+     "t": "10010110",
+     "x": 0.6,
+     "y": 1.0,
+     "at": "0.2",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "red",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "−106 !",
+     "x": 5.7,
+     "y": 1.0,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.85
+    },
+    {
+     "k": "txt",
+     "t": "8 bits end at +127",
+     "x": 0.6,
+     "y": -0.5,
+     "at": "0.4",
+     "c": "dec",
+     "h": 0.66
+    }
+   ]
+  },
+  "minus": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "−100",
+     "x": -5.4,
+     "y": 3.9,
+     "at": "0",
+     "c": "oct",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "10011100",
+     "x": 0.6,
+     "y": 3.9,
+     "at": "0",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "dec",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "− 50",
+     "x": -5.45,
+     "y": 2.6,
+     "at": "0.1",
+     "c": "oct",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "11001110",
+     "x": 0.6,
+     "y": 2.6,
+     "at": "0.1",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "dec",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "= −150?",
+     "x": -5.5,
+     "y": 1.0,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.72
+    },
+    {
+     "k": "tiles",
+     "t": "01101010",
+     "x": 0.6,
+     "y": 1.0,
+     "at": "0.2",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "red",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "+106 !",
+     "x": 5.7,
+     "y": 1.0,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.85
+    },
+    {
+     "k": "txt",
+     "t": "8 bits end at −128",
+     "x": 0.6,
+     "y": -0.5,
+     "at": "0.4",
+     "c": "dec",
+     "h": 0.66
+    }
+   ]
+  },
+  "say": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "A is minus,  B is minus,  S is plus",
+     "x": 0,
+     "y": 4.1,
+     "at": "0",
+     "c": "white",
+     "h": 0.68
+    },
+    {
+     "k": "txt",
+     "t": "A7 = 1",
+     "x": -4.2,
+     "y": 3.0,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "B7 = 1",
+     "x": 0,
+     "y": 3.0,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "S7 = 0",
+     "x": 4.2,
+     "y": 3.0,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.62
+    },
+    {
+     "k": "expr",
+     "e": "A7 · B7 · S7'",
+     "x": 0,
+     "y": 1.9,
+     "h": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "txt",
+     "t": "A is plus,  B is plus,  S is minus",
+     "x": 0,
+     "y": 0.5,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.68
+    },
+    {
+     "k": "expr",
+     "e": "A7' · B7' · S7",
+     "x": 0,
+     "y": -0.7,
+     "h": 0.9,
+     "at": "0.4"
+    }
+   ]
+  },
+  "ans": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "expr",
+     "e": "A7 · B7 · S7'  +  A7' · B7' · S7",
+     "x": 0,
+     "y": 4.0,
+     "h": 0.85,
+     "at": "0"
+    },
+    {
+     "k": "txt",
+     "t": "− and − gives +",
+     "x": -3.2,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.56
+    },
+    {
+     "k": "txt",
+     "t": "+ and + gives −",
+     "x": 3.4,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.56
+    },
+    {
+     "k": "opts",
+     "t": [
+      "C7 = 1",
+      "all carry bits are 1",
+      "A7 B7 S7' + A7' B7' S7 = 1",
+      "A0 B0 S0' + A0' B0' S0 = 1"
+     ],
+     "ok": [
+      2
+     ],
+     "at": "0.2",
+     "x": 0,
+     "y": 1.7,
+     "w": 8.6,
+     "h": 0.5,
+     "dy": 0.98,
+     "fin": "0.3"
+    }
+   ]
+  },
+  "fast": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "opts",
+     "t": [
+      "C7 = 1",
+      "all carry bits are 1",
+      "A7 B7 S7' + A7' B7' S7 = 1",
+      "A0 B0 S0' + A0' B0' S0 = 1"
+     ],
+     "ok": [
+      2
+     ],
+     "at": "0",
+     "x": -3.4,
+     "y": 3.9,
+     "w": 7.6,
+     "h": 0.46,
+     "dy": 1.1,
+     "out": [
+      [
+       3,
+       "0.1"
+      ],
+      [
+       0,
+       "0.2"
+      ],
+      [
+       1,
+       "0.3"
+      ]
+     ],
+     "yes": [
+      [
+       2,
+       "0.4"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "place 0: not the sign",
+     "x": 4.0,
+     "y": 0.6,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "−5 − 3: carry, but fine",
+     "x": 4.0,
+     "y": 3.9,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "−1 − 1: carry, but fine",
+     "x": 4.0,
+     "y": 2.8,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "signs in, wrong sign out",
+     "x": 4.0,
+     "y": 1.7,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "overflow is about signs: look for place 7",
+     "x": 0,
+     "y": -0.9,
+     "at": "0.5",
+     "c": "dec",
+     "h": 0.68
+    }
+   ]
+  },
+  "trap": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "−5",
+     "x": -5.3,
+     "y": 3.9,
+     "at": "0",
+     "c": "oct",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "11111011",
+     "x": 0.6,
+     "y": 3.9,
+     "at": "0",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "dec",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "− 3",
+     "x": -5.4,
+     "y": 2.6,
+     "at": "0",
+     "c": "oct",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "11111101",
+     "x": 0.6,
+     "y": 2.6,
+     "at": "0",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "dec",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "= −8",
+     "x": -5.4,
+     "y": 1.0,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "1",
+     "x": -3.35,
+     "y": 1.0,
+     "at": "0.1",
+     "w": 0.72,
+     "c": "red"
+    },
+    {
+     "k": "tiles",
+     "t": "11111000",
+     "x": 0.6,
+     "y": 1.0,
+     "at": "0.2",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "bin",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "carry C7 = 1,  and −8 is correct",
+     "x": 0,
+     "y": -0.35,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "100 + 50:  carry C7 = 0,  and it's wrong",
+     "x": 0,
+     "y": -1.25,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.62
+    }
+   ]
+  },
+  "m1": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "64",
+     "x": -5.3,
+     "y": 3.9,
+     "at": "0",
+     "c": "oct",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "01000000",
+     "x": 0.6,
+     "y": 3.9,
+     "at": "0",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "dec",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "+ 64",
+     "x": -5.5,
+     "y": 2.6,
+     "at": "0",
+     "c": "oct",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "01000000",
+     "x": 0.6,
+     "y": 2.6,
+     "at": "0",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "dec",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "=",
+     "x": -5.3,
+     "y": 1.0,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "10000000",
+     "x": 0.6,
+     "y": 1.0,
+     "at": "0.1",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "red",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "expr",
+     "e": "A7' · B7' · S7  =  1 · 1 · 1  =  1",
+     "x": 0,
+     "y": -0.4,
+     "h": 0.72,
+     "at": "0.2"
+    },
+    {
+     "k": "txt",
+     "t": "overflow: we read −128",
+     "x": 0,
+     "y": -1.4,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.62
+    }
+   ]
+  },
+  "m2": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "−64",
+     "x": -5.3,
+     "y": 3.9,
+     "at": "0",
+     "c": "oct",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "11000000",
+     "x": 0.6,
+     "y": 3.9,
+     "at": "0",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "dec",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "− 64",
+     "x": -5.5,
+     "y": 2.6,
+     "at": "0",
+     "c": "oct",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "11000000",
+     "x": 0.6,
+     "y": 2.6,
+     "at": "0",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "dec",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "=",
+     "x": -5.3,
+     "y": 1.0,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "10000000",
+     "x": 0.6,
+     "y": 1.0,
+     "at": "0.1",
+     "w": 0.72,
+     "c": "bin",
+     "colors": [
+      "bin",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "k": "expr",
+     "e": "A7 · B7 · S7'  =  1 · 1 · 0  =  0",
+     "x": 0,
+     "y": -0.4,
+     "h": 0.72,
+     "at": "0.2"
+    },
+    {
+     "k": "txt",
+     "t": "no overflow: −128 just fits",
+     "x": 0,
+     "y": -1.4,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.62
+    }
+   ]
+  },
+  "real": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": 0,
+     "y": 3.35,
+     "w": 14.2,
+     "h": 1.15,
+     "at": "0",
+     "c": "#101722"
+    },
+    {
+     "k": "txt",
+     "t": "if (((x ^ r) & (y ^ r)) < 0)   overflow!",
+     "x": 0,
+     "y": 3.35,
+     "at": "0",
+     "c": "bin",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "x ^ r :   is the sign of x different from r?",
+     "x": 0,
+     "y": 1.9,
+     "at": "0.1",
+     "c": "oct",
+     "h": 0.58
+    },
+    {
+     "k": "txt",
+     "t": "y ^ r :   is the sign of y different from r?",
+     "x": 0,
+     "y": 1.0,
+     "at": "0.2",
+     "c": "oct",
+     "h": 0.58
+    },
+    {
+     "k": "txt",
+     "t": "both different: overflow",
+     "x": 0,
+     "y": 0.0,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.72
+    },
+    {
+     "k": "txt",
+     "t": "Math.addExact: the program stops instead of a wrong sum",
+     "x": 0,
+     "y": -1.1,
+     "at": "0.4",
+     "c": "dec",
+     "h": 0.54
+    }
+   ]
+  },
+  "d1": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "100 + 50",
+     "x": -4.6,
+     "y": 4.1,
+     "at": "0",
+     "c": "oct",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "carry into place 7:  1",
+     "x": -3.6,
+     "y": 3.1,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "carry out of place 7:  0",
+     "x": -3.6,
+     "y": 2.2,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "different: overflow",
+     "x": -3.6,
+     "y": 1.1,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "−5 − 3",
+     "x": 4.6,
+     "y": 4.1,
+     "at": "0.3",
+     "c": "oct",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "carry into place 7:  1",
+     "x": 3.7,
+     "y": 3.1,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "carry out of place 7:  1",
+     "x": 3.7,
+     "y": 2.2,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "the same: fine",
+     "x": 3.7,
+     "y": 1.1,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "two ways to look, always the same answer",
+     "x": 0,
+     "y": -0.6,
+     "at": "0.4",
+     "c": "dec",
+     "h": 0.68
+    }
+   ]
+  },
+  "home": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 3.7,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.1",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 3.7,
+     "size": 0.8,
+     "v": [
+      [
+       "1",
+       "0.1",
+       "dec"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "0110 0000 + 0100 0000 ?",
+     "x": -2.6,
+     "y": 3.7,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.514430840771995
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 1.9500000000000002,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.2",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 1.9500000000000002,
+     "size": 0.8,
+     "v": [
+      [
+       "2",
+       "0.2",
+       "hex"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "1100 0000 + 1110 0000 ?",
+     "x": -2.6,
+     "y": 1.9500000000000002,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.5349978968905684
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 0.20000000000000018,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.3",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 0.20000000000000018,
+     "size": 0.8,
+     "v": [
+      [
+       "3",
+       "0.3",
+       "bin"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "1000 0000 + 1000 0000 ?",
+     "x": -2.6,
+     "y": 0.20000000000000018,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.5047291275949362
+    },
+    {
+     "k": "txt",
+     "t": "same signs in,",
+     "x": 4.9,
+     "y": 3.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "other sign out?",
+     "x": 4.9,
+     "y": 2.1,
+     "at": "0",
+     "c": "red",
+     "h": 0.55
+    }
+   ]
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "d1",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.88,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "The computer adds two numbers with eight bits. Sometimes the result is too big, and what comes out is wrong. Which of these four formulas finds out, that it went wrong? They look difficult. But one of them just says a sentence that you can understand at once.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome to Get Your Roots. |Today: GATE two thousand seventeen, the formula of the overflow.",
+   "cap": ""
+  },
+  {
+   "scene": "names",
+   "say": "Here's an addition with eight bits: A plus B gives S. |The formula only looks at the first bit of every number. |They're called A seven, B seven and S seven, because we count the places from the right side: zero, one, two, up to seven. |And in two's complement, this first bit shows the sign. Zero means plus, one means minus.",
+   "cap": "A7, B7, S7: the three signs"
+  },
+  {
+   "scene": "plus",
+   "say": "How can it go wrong? Take one hundred. |Add fifty. |We expect one hundred fifty. Look at the bits that come out: |the first one is a one. So the computer reads a negative number, minus one hundred six! |Why? With eight bits, the biggest number is one hundred twenty seven. One hundred fifty has no place. Plus and plus gave a minus.",
+   "cap": "Plus and plus gave a minus"
+  },
+  {
+   "scene": "minus",
+   "say": "And on the other side, take minus one hundred. |And minus fifty. |We expect minus one hundred fifty. |But the first bit is a zero, so the computer reads plus one hundred six. |The smallest number is minus one hundred twenty eight, so this doesn't fit either. Minus and minus gave a plus. And there's no third way to go wrong. If one number is plus and the other one is minus, the result lies between them, and it always fits.",
+   "cap": "Minus and minus gave a plus"
+  },
+  {
+   "scene": "say",
+   "say": "Now we only translate it. The first sentence: A is minus, and B is minus, and S is plus. |So A seven is one, B seven is one, and S seven is zero. |In Boolean algebra, a zero gets a bar, and then we write an and between them. That's the first part. |The second sentence: A is plus, and B is plus, and S is minus. |Here, the bars are on A seven and B seven. That's the second part.",
+   "cap": "A bar means: this bit is 0"
+  },
+  {
+   "scene": "ans",
+   "say": "Put an or between the two sentences. |Either minus and minus gives a plus, or plus and plus gives a minus. If one of them is true, the formula becomes one. |Now find it in the answers. |It's answer C. Answer D looks nearly the same, but it uses A zero, B zero and S zero. That's the last place, and it only shows if a number is even or odd.",
+   "cap": "Answer C"
+  },
+  {
+   "scene": "fast",
+   "say": "The fast way: don't calculate, just read. |D talks about place zero. That's not the sign, cross it out. |A says, a carry is an overflow. But minus five plus minus three has a carry, and the result is fine. |B: minus one plus minus one has nearly only carries, and minus two is correct as well. |C talks about three signs. That's it. |When you read overflow, think of the signs, and look for the first place.",
+   "cap": "Overflow = a wrong sign"
+  },
+  {
+   "scene": "trap",
+   "say": "The most dangerous answer is A, because many people feel that a carry means trouble. Minus five, plus minus three. |A one falls out at the left. That's the carry C seven. |But the eight bits that stay are minus eight, and that's correct! |And one hundred plus fifty from before? There, no carry came out, and it was still wrong. So this carry alone tells you nothing about an overflow.",
+   "cap": "C7 alone tells you nothing"
+  },
+  {
+   "scene": "m1",
+   "say": "Let's test the formula with other numbers. Sixty four plus sixty four. |The result is a one, and seven zeros. |A seven is zero, with its bar it's one. The same for B seven. And S seven is one. One and one and one is one. |So the formula shouts: overflow! And it's right, because one hundred twenty eight doesn't fit. It's only one too many.",
+   "cap": "+ and + gives −: overflow"
+  },
+  {
+   "scene": "m2",
+   "say": "And minus sixty four, minus sixty four? |The same bits come out: a one, and seven zeros. |But now A seven and B seven are one. S seven is one too, so with its bar it's zero. The whole product is zero, and the other part is zero as well. |No overflow! Minus one hundred twenty eight is the last number that fits. The same result bits, but one time wrong and one time right. That's why the formula needs all three signs.",
+   "cap": "The same bits, but now it's right"
+  },
+  {
+   "scene": "real",
+   "say": "And here's this question inside real software. Java has a function to add safely, called add exact. This is the line that checks the sum. x and y are the two numbers, and r is the result. |The little roof is an X or. It gives a one where two bits are different. So the first part asks: does x have another sign than the result? |The second part asks the same for y. |And if both are different, it's an overflow. It's our formula, only written in another way! |Then the program reports an error, instead of going on with a wrong sum of money.",
+   "cap": "The same three signs in Java"
+  },
+  {
+   "scene": "d1",
+   "say": "No, that's correct, too! Look at the first place. |In one hundred plus fifty, a carry goes in, but no carry comes out. |They're different: overflow. |In minus five minus three, a carry goes in, and a carry comes out. The same: everything is fine. |So you need two carries for this test, never only one. Answer A forgets the second one. Take the way that you understand better. Both always give the same answer.",
+   "cap": "Two carries work, one doesn't"
+  },
+  {
+   "scene": "home",
+   "say": "Now you. Is there an overflow, yes or no? |One: ninety six plus sixty four, zero one one, and zero one zero in front. |Two: minus sixty four, plus minus thirty two. |Three: minus one hundred twenty eight, plus the same again. Look at the three signs, and write your answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Same signs in, other sign out. The formula says nothing else. This is Get Your Roots. See you in the next question.",
+   "cap": "Three signs, one sentence"
+  }
+ ]
+}

@@ -34,3 +34,11 @@ Pictures can be changed without recording again: the render takes the newest set
 - **Show exactly where.** At least one real example of every lesson goes into the machine and points at the place where the topic sits: which part of a processor, memory, phone or meter, with the real codes, numbers or part names (for example the real binary codes of a small 8085 program, and the program counter that remembers the line). Everyday pictures are only a help for understanding, never the only application.
 - **Draw a circuit exactly like the figure in the exam (owner, 25 December 2026).** Inputs and the clock triangle on the left side, outputs on the right side. The name of an output (Q1, Q0) stands on its own wire, never under a number inside of the box, and the value now stands on that wire, too. The student must be able to follow with a finger where every wire begins and where it ends. Compare the drawing with the original figure before the render.
 - **GATE questions (owner, 25 December 2026, after two samples):** no story, no game, no invented characters: "just time waste". Show the question and the correct circuit at once, read the circuit wire by wire, give the small rules of the parts, then solve it clock cycle by clock cycle, one thing at a time, slow voice (0.88). Then the answer, the pencil method, the common mistake, other starting values, one real use, one doubt, practice. Never say or show "one question, one video" in a video.
+
+## What the owner's reference video does well (helicopter Reel, 25 December 2026): for the GATE videos from gq019 on and all new Shorts
+1. One thing stays on the stage from the start to the end, and it only grows or changes. No new picture for each sentence.
+2. Every new step answers a problem that the viewer has just SEEN (it goes wrong, then comes the part or the rule that repairs it). No rule without its reason.
+3. Let the wrong way run first, for a few seconds, and show what breaks.
+4. Only the part that is spoken about has the strong colour, everything else stays quiet. Few words on the screen, one of them yellow.
+5. A comparison from daily life only where it helps, short, and then it goes away.
+Do not copy its drawings or its story. Our look, voice and "no invented characters" stay.

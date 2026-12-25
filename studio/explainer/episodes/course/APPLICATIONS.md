@@ -164,6 +164,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 154 GATE and placement revision | the letter A from your thumb to a friend's screen through twelve stations (hook), real GATE questions of 2014, 2015 and 2025, interview question of Texas Instruments, power-of-two trick, curve of forgetting |
 
 | GATE Q1–Q18 | Q2: three voltages of GDDR7 graphics memory; Q3: Game Boy picture, 4 shades; Q4: `od` program and the byte @; Q5: PDP-11 lamps in octal; Q6: 8.2 hours on a pay slip; Q7: raw picture with unknown width; Q8: space shuttle height map, Death Valley −86 m; Q9: USB mouse, 28 steps to the left = E4; Q10: motion sensor ADXL345, 10 bits in 16; Q11: list of 8-byte addresses, LSL #3; Q12: JPEG brightness − 128; Q13: −0 in the browser console; Q14: 9-bit differences in a video; Q15: first Ariane 5; Q16: mixing two sounds, QADD16; Q17: 4-bit weights of an AI on a phone; Q18: IBM 7090 and John Glenn |
+| GATE Q19–Q29 | Q19: Java Math.addExact; Q20: DS18B20 thermometer, 1/16 °C; Q21: Doom positions 16.16; Q22: half see-through glass in a game (3F000000); Q23: energy meter of a solar house, minus = power goes out; Q24: view angle in a Minecraft file; Q25: triangles of a 3D-printer file; Q26: mass of the Milky Way is too big for a float; Q27: sorting game objects by the bits of their distance; Q28: Quake III, 0x5f3759df; Q29: 32-bit float sound recorder |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |

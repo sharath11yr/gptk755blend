@@ -60,7 +60,7 @@ def next_():
         if t not in busy: todo.append((stage, ep))
         return True
     drawn = sorted((x for x in R if x["displayTitle"].startswith(("render", "shorts"))), key=lambda x: x["createdAt"]); G, D = J(C / "publish_gate.json"), J(C / "publish.json")
-    for L in D + G if drawn and drawn[-1]["displayTitle"].startswith("render gq") else G + D:  # lessons and GATE questions take turns
+    for L in D + G if drawn and " gq" in drawn[-1]["displayTitle"] else G + D:  # lessons and GATE questions take turns
         ep = L["ep"]
         if not L.get("ready"): continue
         if voices >= 4 and render: break

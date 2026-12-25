@@ -61,7 +61,10 @@ class G(Lesson):
         super().__init__(file, id, title, {}); s.ep["speed"] = 0.88; s.head, s.sub = head, sub
     def board(s, name, chapter, blocks, *beats, acc="dec", ok=()):
         """ok: names of texts that may touch something"""
-        bl = [b for x in blocks for b in (x if isinstance(x, list) else [x])]; s.scene(name, chapter, dict(type="board", acc=acc, blocks=bl), *beats)
+        bl = [b for x in blocks for b in (x if isinstance(x, list) else [x])]
+        for b in bl:  # answers that are too long get smaller letters
+            if b["k"] == "opts": b["h"] = round(min(b.get("h", 0.52), 0.99 * (b.get("w", 5.2) - 1.3) / max(wid(t, 1) for t in b["t"])), 3); assert b["h"] > 0.33, (name, b["h"])
+        s.scene(name, chapter, dict(type="board", acc=acc, blocks=bl), *beats)
         solid = [str(c) for b in bl for c in (b["t"] if b["k"] in ("tiles", "shift") else [q[0] for q in b["v"]] if b["k"] in ("num", "bits") else [])]  # 3D letters: a missing one becomes "?"
         lost = {c for w in solid for c in w if c not in _F["glyphs"]}; assert not lost, f"{name}: the 3D font has no {lost}"
         n = [b["say"].count("|") for b in s.ep["beats"] if b["scene"] == name]; A = []
@@ -99,3 +102,12 @@ def quest(lines, at="0", x=0, y=4.2, h=0.56, dy=0.85, off=None, w=None):
     L = [(l, "white") if isinstance(l, str) else l for l in lines]; w = w or max(wid(t, h) for t, _ in L) + 0.9; n = len(L)
     return [plate(x, y - (n - 1) * dy / 2, w, n * dy + 0.35, at, off), *[txt(t, x, y - i * dy, at, c, h, off) for i, (t, c) in enumerate(L)]]
 def opts(t, ok, at="0", x=4.6, y=3.9, **k): return dict(k="opts", t=t, ok=ok if isinstance(ok, list) else [ok], at=at, x=x, y=y, **k)
+def f32(x):
+    import struct; return "".join(f"{b:08b}" for b in struct.pack(">f", x))
+def unf32(b):
+    import struct; return struct.unpack(">f", int(b, 2).to_bytes(4, "big"))[0]
+def flt(b, y, at, lab=None, w=0.385, off=None, e="dec", f="oct"):
+    """the 32 bits of a float in three colours: sign, exponent, fraction. lab = cue of the three names below"""
+    p = w * 1.13; X = -(32 * p + 0.6) / 2; L = [tiles(b[0], X + p / 2, y, at, w, "red", off, colors=["red"]), tiles(b[1:9], X + p + 0.3 + 4 * p, y, at, w, e, off, colors=[e] * 8), tiles(b[9:], X + 9 * p + 0.6 + 11.5 * p, y, at, w, f, off, colors=[f] * 23)]
+    if lab: L += [txt("sign", X + 0.35, y - 0.6, lab, "red", 0.4, off), txt("exponent: 8 bits", X + p + 0.35 + 4 * p, y - 0.6, lab, e, 0.4, off), txt("fraction: 23 bits", X + 9 * p + 0.6 + 11.5 * p, y - 0.6, lab, f, 0.4, off)]
+    return L

@@ -1,0 +1,1351 @@
+{
+ "id": "gq028",
+ "title": "GATE 2023: multiply two floats",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "p": "First look at P",
+  "idea": "What does × 16 do to a float?",
+  "q": "Now do it with Q",
+  "sign": "And the sign",
+  "fast": "In the exam: cross out by looking",
+  "trap": "The mistake: adding both exponent fields",
+  "m1": "Another one: 5 × 4",
+  "m2": "And with a real multiplication: 5 × 1.25",
+  "real": "Real example: a famous trick in a 1999 game",
+  "d1": "Common doubt: Where does the hidden 1 go when we multiply?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": 0,
+     "y": 4.4,
+     "w": 11.479970820859295,
+     "h": 1.2,
+     "at": "0",
+     "c": "#141e29"
+    },
+    {
+     "k": "txt",
+     "t": "Two floats (IEEE 754, 32 bits). P × Q = ?",
+     "x": 0,
+     "y": 4.4,
+     "at": "0",
+     "c": "white",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "P",
+     "x": -6.4,
+     "y": 2.6,
+     "at": "0",
+     "c": "dec",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "C1800000",
+     "x": -2.4,
+     "y": 2.6,
+     "at": "0",
+     "w": 0.78,
+     "c": "hex"
+    },
+    {
+     "k": "txt",
+     "t": "Q",
+     "x": -6.4,
+     "y": 1.2,
+     "at": "0",
+     "c": "dec",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "3F5C2EF4",
+     "x": -2.4,
+     "y": 1.2,
+     "at": "0",
+     "w": 0.78,
+     "c": "hex"
+    },
+    {
+     "k": "opts",
+     "t": [
+      "404C2EF4",
+      "405C2EF4",
+      "C15C2EF4",
+      "C14C2EF4"
+     ],
+     "ok": [
+      2
+     ],
+     "at": "0",
+     "x": 4.9,
+     "y": 3.0,
+     "w": 4.6,
+     "h": 0.56,
+     "dy": 1.02
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "top": "GATE QUESTIONS, STEP BY STEP",
+   "sub": "Digital Electronics · GATE 2023 · 1 mark",
+   "n": 1,
+   "text": "Multiply Without Multiplying",
+   "size": 0.83
+  },
+  "p": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "tiles",
+     "t": "1",
+     "x": -7.0432749999999995,
+     "y": 4.0,
+     "at": "0",
+     "w": 0.385,
+     "c": "red",
+     "colors": [
+      "red"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "10000011",
+     "x": -4.78555,
+     "y": 4.0,
+     "at": "0",
+     "w": 0.385,
+     "c": "dec",
+     "colors": [
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "00000000000000000000000",
+     "x": 2.257725,
+     "y": 4.0,
+     "at": "0",
+     "w": 0.385,
+     "c": "oct",
+     "colors": [
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct"
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "sign",
+     "x": -6.9108,
+     "y": 3.4,
+     "at": "0",
+     "c": "red",
+     "h": 0.4
+    },
+    {
+     "k": "txt",
+     "t": "exponent: 8 bits",
+     "x": -4.73555,
+     "y": 3.4,
+     "at": "0",
+     "c": "dec",
+     "h": 0.4
+    },
+    {
+     "k": "txt",
+     "t": "fraction: 23 bits",
+     "x": 2.257725,
+     "y": 3.4,
+     "at": "0",
+     "c": "oct",
+     "h": 0.4
+    },
+    {
+     "k": "txt",
+     "t": "minus",
+     "x": -5.6,
+     "y": 2.1,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.75
+    },
+    {
+     "k": "txt",
+     "t": "131 − 127 = 4",
+     "x": -0.8,
+     "y": 2.1,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.75
+    },
+    {
+     "k": "txt",
+     "t": "1.000",
+     "x": 4.6,
+     "y": 2.1,
+     "at": "0.1",
+     "c": "oct",
+     "h": 0.8
+    },
+    {
+     "k": "txt",
+     "t": "P  =  −1.0 × 2⁴  =  −16",
+     "x": 0,
+     "y": 0.6,
+     "at": "0.2",
+     "c": "bin",
+     "h": 1.0
+    },
+    {
+     "k": "txt",
+     "t": "the fraction is empty: a power of 2",
+     "x": 0,
+     "y": -0.8,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.65
+    }
+   ]
+  },
+  "idea": {
+   "type": "board",
+   "acc": "oct",
+   "blocks": [
+    {
+     "k": "tiles",
+     "t": "1.1011",
+     "x": -3.6,
+     "y": 3.7,
+     "at": "0",
+     "w": 0.8,
+     "c": "oct"
+    },
+    {
+     "k": "txt",
+     "t": "× 2⁻¹",
+     "x": 1.6,
+     "y": 3.7,
+     "at": "0",
+     "c": "dec",
+     "h": 0.9
+    },
+    {
+     "k": "txt",
+     "t": "× 2⁴",
+     "x": 5.2,
+     "y": 3.7,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.9
+    },
+    {
+     "k": "arrow",
+     "a": [
+      1.6,
+      3.0
+     ],
+     "b": [
+      1.6,
+      1.9
+     ],
+     "at": "0.2",
+     "c": "dec",
+     "w": 0.08
+    },
+    {
+     "k": "txt",
+     "t": "+ 4",
+     "x": 3.0,
+     "y": 2.45,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.75
+    },
+    {
+     "k": "tiles",
+     "t": "1.1011",
+     "x": -3.6,
+     "y": 1.2,
+     "at": "0.2",
+     "w": 0.8,
+     "c": "oct"
+    },
+    {
+     "k": "txt",
+     "t": "× 2³",
+     "x": 1.6,
+     "y": 1.2,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.9
+    },
+    {
+     "k": "txt",
+     "t": "the digits stay, only the exponent grows",
+     "x": 0,
+     "y": -0.4,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.68
+    }
+   ]
+  },
+  "q": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "tiles",
+     "t": "0",
+     "x": -7.0432749999999995,
+     "y": 4.0,
+     "at": "0",
+     "w": 0.385,
+     "c": "red",
+     "colors": [
+      "red"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "01111110",
+     "x": -4.78555,
+     "y": 4.0,
+     "at": "0",
+     "w": 0.385,
+     "c": "dec",
+     "colors": [
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "10111000010111011110100",
+     "x": 2.257725,
+     "y": 4.0,
+     "at": "0",
+     "w": 0.385,
+     "c": "oct",
+     "colors": [
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct"
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "sign",
+     "x": -6.9108,
+     "y": 3.4,
+     "at": "0",
+     "c": "red",
+     "h": 0.4
+    },
+    {
+     "k": "txt",
+     "t": "exponent: 8 bits",
+     "x": -4.73555,
+     "y": 3.4,
+     "at": "0",
+     "c": "dec",
+     "h": 0.4
+    },
+    {
+     "k": "txt",
+     "t": "fraction: 23 bits",
+     "x": 2.257725,
+     "y": 3.4,
+     "at": "0",
+     "c": "oct",
+     "h": 0.4
+    },
+    {
+     "k": "txt",
+     "t": "126",
+     "x": -5.0,
+     "y": 2.1,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.95
+    },
+    {
+     "k": "txt",
+     "t": "+ 4",
+     "x": -2.6,
+     "y": 2.1,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.95
+    },
+    {
+     "k": "txt",
+     "t": "= 130 = 10000010",
+     "x": 2.0,
+     "y": 2.1,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.8
+    },
+    {
+     "k": "tiles",
+     "t": "0",
+     "x": -7.0432749999999995,
+     "y": 0.4,
+     "at": "0.3",
+     "w": 0.385,
+     "c": "red",
+     "colors": [
+      "red"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "10000010",
+     "x": -4.78555,
+     "y": 0.4,
+     "at": "0.3",
+     "w": 0.385,
+     "c": "dec",
+     "colors": [
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "10111000010111011110100",
+     "x": 2.257725,
+     "y": 0.4,
+     "at": "0.3",
+     "w": 0.385,
+     "c": "oct",
+     "colors": [
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct"
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "the fraction is the same",
+     "x": 2.4,
+     "y": -0.5,
+     "at": "0.3",
+     "c": "oct",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "+4 in the field, no need for −127",
+     "x": 0,
+     "y": -1.4,
+     "at": "0.2",
+     "c": "soft",
+     "h": 0.5
+    }
+   ]
+  },
+  "sign": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "plus  ×  minus  =  minus",
+     "x": 0,
+     "y": 4.3,
+     "at": "0",
+     "c": "red",
+     "h": 0.75
+    },
+    {
+     "k": "tiles",
+     "t": "1",
+     "x": -7.0432749999999995,
+     "y": 3.0,
+     "at": "0.1",
+     "w": 0.385,
+     "c": "red",
+     "colors": [
+      "red"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "10000010",
+     "x": -4.78555,
+     "y": 3.0,
+     "at": "0.1",
+     "w": 0.385,
+     "c": "dec",
+     "colors": [
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec",
+      "dec"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "10111000010111011110100",
+     "x": 2.257725,
+     "y": 3.0,
+     "at": "0.1",
+     "w": 0.385,
+     "c": "oct",
+     "colors": [
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct",
+      "oct"
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "sign",
+     "x": -6.9108,
+     "y": 2.4,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.4
+    },
+    {
+     "k": "txt",
+     "t": "exponent: 8 bits",
+     "x": -4.73555,
+     "y": 2.4,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.4
+    },
+    {
+     "k": "txt",
+     "t": "fraction: 23 bits",
+     "x": 2.257725,
+     "y": 2.4,
+     "at": "0.1",
+     "c": "oct",
+     "h": 0.4
+    },
+    {
+     "k": "tiles",
+     "t": "C",
+     "x": -5.95,
+     "y": 1.2,
+     "at": "0.2",
+     "w": 0.85,
+     "c": "hex",
+     "colors": [
+      "hex"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "1",
+     "x": -4.25,
+     "y": 1.2,
+     "at": "0.2",
+     "w": 0.85,
+     "c": "hex",
+     "colors": [
+      "hex"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "5",
+     "x": -2.5500000000000003,
+     "y": 1.2,
+     "at": "0.2",
+     "w": 0.85,
+     "c": "hex",
+     "colors": [
+      "hex"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "C",
+     "x": -0.8500000000000005,
+     "y": 1.2,
+     "at": "0.2",
+     "w": 0.85,
+     "c": "hex",
+     "colors": [
+      "hex"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "2",
+     "x": 0.8499999999999996,
+     "y": 1.2,
+     "at": "0.2",
+     "w": 0.85,
+     "c": "hex",
+     "colors": [
+      "hex"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "E",
+     "x": 2.55,
+     "y": 1.2,
+     "at": "0.2",
+     "w": 0.85,
+     "c": "hex",
+     "colors": [
+      "hex"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "F",
+     "x": 4.249999999999999,
+     "y": 1.2,
+     "at": "0.2",
+     "w": 0.85,
+     "c": "hex",
+     "colors": [
+      "hex"
+     ]
+    },
+    {
+     "k": "tiles",
+     "t": "4",
+     "x": 5.95,
+     "y": 1.2,
+     "at": "0.2",
+     "w": 0.85,
+     "c": "hex",
+     "colors": [
+      "hex"
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "answer C:  C15C2EF4",
+     "x": 0,
+     "y": -0.4,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.95
+    }
+   ]
+  },
+  "fast": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "opts",
+     "t": [
+      "404C2EF4",
+      "405C2EF4",
+      "C15C2EF4",
+      "C14C2EF4"
+     ],
+     "ok": [
+      2
+     ],
+     "at": "0",
+     "x": -4.6,
+     "y": 3.9,
+     "w": 4.8,
+     "h": 0.6,
+     "dy": 1.12,
+     "out": [
+      [
+       0,
+       "0.1"
+      ],
+      [
+       1,
+       "0.1"
+      ],
+      [
+       3,
+       "0.2"
+      ]
+     ],
+     "yes": [
+      [
+       2,
+       "0.3"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "starts with 4: plus.  But we need minus",
+     "x": 2.9,
+     "y": 3.35,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "4C… is not 5C…: the fraction changed",
+     "x": 2.9,
+     "y": 0.54,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "minus, and the same 5C2EF4",
+     "x": 2.9,
+     "y": 1.66,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "P is a power of 2, so the end must stay 5C2EF4",
+     "x": 0,
+     "y": -0.9,
+     "at": "0.4",
+     "c": "dec",
+     "h": 0.6
+    }
+   ]
+  },
+  "trap": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "131 + 126 = 257 ?!",
+     "x": 0,
+     "y": 3.9,
+     "at": "0",
+     "c": "red",
+     "h": 0.95
+    },
+    {
+     "k": "txt",
+     "t": "in both fields, 127 is already added",
+     "x": 0,
+     "y": 2.7,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.65
+    },
+    {
+     "k": "txt",
+     "t": "131 + 126 − 127 = 130",
+     "x": 0,
+     "y": 1.4,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.95
+    },
+    {
+     "k": "txt",
+     "t": "or:   4 + (−1) = 3,   3 + 127 = 130",
+     "x": 0,
+     "y": 0.0,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.72
+    },
+    {
+     "k": "txt",
+     "t": "take away one of the two 127s",
+     "x": 0,
+     "y": -1.1,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.62
+    }
+   ]
+  },
+  "m1": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "5",
+     "x": -6.2,
+     "y": 3.9,
+     "at": "0",
+     "c": "dec",
+     "h": 0.85
+    },
+    {
+     "k": "tiles",
+     "t": "40A00000",
+     "x": -1.8,
+     "y": 3.9,
+     "at": "0",
+     "w": 0.75,
+     "c": "hex"
+    },
+    {
+     "k": "txt",
+     "t": "field 129",
+     "x": 5.2,
+     "y": 3.9,
+     "at": "0",
+     "c": "white",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "× 4 = × 2²:  add 2",
+     "x": 0,
+     "y": 2.5,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.72
+    },
+    {
+     "k": "txt",
+     "t": "20",
+     "x": -6.2,
+     "y": 1.1,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.85
+    },
+    {
+     "k": "tiles",
+     "t": "41A00000",
+     "x": -1.8,
+     "y": 1.1,
+     "at": "0.2",
+     "w": 0.75,
+     "c": "hex"
+    },
+    {
+     "k": "txt",
+     "t": "field 131",
+     "x": 5.2,
+     "y": 1.1,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "the end A00000 stays",
+     "x": 0,
+     "y": -0.4,
+     "at": "0.3",
+     "c": "oct",
+     "h": 0.68
+    }
+   ]
+  },
+  "m2": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "1.01 × 2²",
+     "x": -3.8,
+     "y": 3.9,
+     "at": "0",
+     "c": "white",
+     "h": 0.8
+    },
+    {
+     "k": "txt",
+     "t": "×   1.01 × 2⁰",
+     "x": 2.2,
+     "y": 3.9,
+     "at": "0",
+     "c": "white",
+     "h": 0.8
+    },
+    {
+     "k": "txt",
+     "t": "exponents:  2 + 0 = 2",
+     "x": 0,
+     "y": 2.6,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.72
+    },
+    {
+     "k": "txt",
+     "t": "digits:  1.25 × 1.25 = 1.5625 = 1.1001",
+     "x": 0,
+     "y": 1.4,
+     "at": "0.2",
+     "c": "oct",
+     "h": 0.66
+    },
+    {
+     "k": "txt",
+     "t": "1.1001 × 2²  =  110.01  =  6.25",
+     "x": 0,
+     "y": 0.1,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.8
+    },
+    {
+     "k": "txt",
+     "t": "no power of 2: now the fractions multiply, too",
+     "x": 0,
+     "y": -1.1,
+     "at": "0.4",
+     "c": "soft",
+     "h": 0.52
+    }
+   ]
+  },
+  "real": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": 0,
+     "y": 3.7,
+     "w": 9.6,
+     "h": 1.1,
+     "at": "0",
+     "c": "#101722"
+    },
+    {
+     "k": "txt",
+     "t": "i = 0x5f3759df − ( i >> 1 );",
+     "x": 0,
+     "y": 3.7,
+     "at": "0",
+     "c": "bin",
+     "h": 0.65
+    },
+    {
+     "k": "txt",
+     "t": "Quake III: light on every surface",
+     "x": 0,
+     "y": 2.4,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "it needs 1 ÷ √x, millions of times a second",
+     "x": 0,
+     "y": 1.5,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "bits of the float, taken as a whole number",
+     "x": 0,
+     "y": 0.5,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "half the exponent, with minus: a good first guess",
+     "x": 0,
+     "y": -0.3,
+     "at": "0.3",
+     "c": "oct",
+     "h": 0.56
+    },
+    {
+     "k": "txt",
+     "t": "one small correction, and the error is below 0.2 %",
+     "x": 0,
+     "y": -1.2,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.54
+    }
+   ]
+  },
+  "d1": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "1.0  ×  1.F  =  1.F",
+     "x": 0,
+     "y": 4.0,
+     "at": "0",
+     "c": "bin",
+     "h": 0.95
+    },
+    {
+     "k": "txt",
+     "t": "P has 1.0:  nothing changes",
+     "x": 0,
+     "y": 2.8,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.66
+    },
+    {
+     "k": "txt",
+     "t": "1.5  ×  1.5  =  2.25",
+     "x": 0,
+     "y": 1.5,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.85
+    },
+    {
+     "k": "txt",
+     "t": "not between 1 and 2!",
+     "x": 0,
+     "y": 0.5,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.65
+    },
+    {
+     "k": "txt",
+     "t": "= 1.125 × 2¹   →  exponent + 1",
+     "x": 0,
+     "y": -0.8,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.75
+    }
+   ]
+  },
+  "home": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 3.7,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.1",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 3.7,
+     "size": 0.8,
+     "v": [
+      [
+       "1",
+       "0.1",
+       "dec"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "40400000 × 2 = ?",
+     "x": -2.6,
+     "y": 3.7,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.62
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 1.9500000000000002,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.2",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 1.9500000000000002,
+     "size": 0.8,
+     "v": [
+      [
+       "2",
+       "0.2",
+       "hex"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "40400000 × (−8) = ?",
+     "x": -2.6,
+     "y": 1.9500000000000002,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.6185721966431078
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 0.20000000000000018,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.3",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 0.20000000000000018,
+     "size": 0.8,
+     "v": [
+      [
+       "3",
+       "0.3",
+       "bin"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "41C00000 ÷ 4 = ?",
+     "x": -2.6,
+     "y": 0.20000000000000018,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "× 2:  exponent + 1",
+     "x": 4.9,
+     "y": 3.2,
+     "at": "0",
+     "c": "dec",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "÷ 2:  exponent − 1",
+     "x": 4.9,
+     "y": 2.3,
+     "at": "0",
+     "c": "oct",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "−:  flip the sign",
+     "x": 4.9,
+     "y": 1.4,
+     "at": "0",
+     "c": "red",
+     "h": 0.52
+    }
+   ]
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "d1",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.88,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Multiply these two floats. And Q has an ugly fraction: five, C, two, E, F, four. Nobody wants to calculate with that! But look at P. It's a very special number, and because of it, you won't have to multiply anything.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome to Get Your Roots. |Today: GATE two thousand twenty three, the product of two floats.",
+   "cap": ""
+  },
+  {
+   "scene": "p",
+   "say": "Open P. |The sign is minus. The exponent field is one hundred thirty one, so four. And the fraction is zero, that's one point zero. |So P is minus sixteen. |And this is the point: a fraction with only zeros means a power of two. And in binary, multiplying by a power of two is no work at all.",
+   "cap": "P = −16, a power of 2"
+  },
+  {
+   "scene": "idea",
+   "say": "What happens to a float, when we multiply it by sixteen? Take any digits, with an exponent of minus one. |Now multiply it with two to the four. |The powers of two simply add up: minus one plus four is three. |And the digits in front? They stay exactly as they were! So the ugly fraction of Q isn't touched.",
+   "cap": "Only the exponent changes"
+  },
+  {
+   "scene": "q",
+   "say": "Here's Q. |The exponent field is one hundred twenty six. |Add four: one hundred thirty. You don't even need to subtract one hundred twenty seven, because four more is four more, with or without it. |Write the new exponent, and copy the fraction, bit by bit.",
+   "cap": "126 + 4 = 130"
+  },
+  {
+   "scene": "sign",
+   "say": "Q is positive, and P is negative. So the product is negative. |The first bit becomes a one. |Now close the bits in groups of four: one one zero zero is C, zero zero zero one is one, and then five, C, two, E, F, four, as before. |It's answer C.",
+   "cap": "Answer C: C15C2EF4"
+  },
+  {
+   "scene": "fast",
+   "say": "With this idea, you need only ten seconds. |A and B begin with a four, so they're positive. But plus times minus is minus. Out! |D ends with four C, and Q ends with five C. The fraction has changed, but it mustn't. Out! |C is left. |You didn't calculate the exponent. The sign and the fraction were enough.",
+   "cap": "Sign and fraction are enough"
+  },
+  {
+   "scene": "trap",
+   "say": "What if you simply add the two fields? One hundred thirty one plus one hundred twenty six is two hundred fifty seven. That doesn't even fit into eight bits! |The reason: each field already contains an extra one hundred twenty seven. So now you have it twice. |Take one away, and you get one hundred thirty. |Or use the real exponents: four and minus one is three. |Both ways are fine, but don't mix them.",
+   "cap": "Subtract 127 once"
+  },
+  {
+   "scene": "m1",
+   "say": "Another one, with easy numbers. Five is four zero A, and zeros. Its field is one hundred twenty nine. |Times four, so add two. |One hundred thirty one gives four one A, and zeros. That's twenty! |In hexadecimal, plus two in the exponent is plus one in the second digit. And the end stays the same.",
+   "cap": "5 × 4 = 20"
+  },
+  {
+   "scene": "m2",
+   "say": "And if none of them is a power of two? Five times one point two five. |Add the exponents: two plus zero. |Now you really have to multiply the digits: one point two five times one point two five. |With the exponent, it's six point two five. Correct! |So the general way is: exponents add, digits multiply, and the signs decide about plus or minus.",
+   "cap": "Exponents add, digits multiply"
+  },
+  {
+   "scene": "real",
+   "say": "Playing with the exponent made history. This line is from the source code of Quake three, a game from nineteen ninety nine. |For the light, the game needed one divided by a square root, again and again. That was slow. |So the programmers took the bits of the float, as if they were a whole number. |Pushing them one place to the right cuts the exponent in half, and the minus turns it over. That's already nearly the answer! |One small correction later, the mistake is less than two tenths of a percent.",
+   "cap": "Work on the exponent, not on the digits"
+  },
+  {
+   "scene": "d1",
+   "say": "You always multiply the full numbers, with their hidden one in front. |P is one point zero, so the digits of Q don't change. |But one point five times one point five is two point two five. That's too big for the place in front of the point. |So the computer moves the point back by one step, and adds one to the exponent. This is called normalizing. Then there's a one in front again, and it can be hidden.",
+   "cap": "Then the point moves back"
+  },
+  {
+   "scene": "home",
+   "say": "Now you. Multiply without multiplying! |One: three, written as four zero four, and zeros. Times two. |Two: the same number, times minus eight. |Three: four one C, and zeros. Divided by four. Write the patterns in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Times a power of two: only the exponent moves, and the fraction stays. This is Get Your Roots. See you in the next question.",
+   "cap": "The fraction stays"
+  }
+ ]
+}
