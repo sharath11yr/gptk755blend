@@ -5,3 +5,5 @@
 - Sources: Espressif ESP-IDF v5.3 manual and header files on GitHub (memory map, startup, partitions, NVS, GPIO, FreeRTOS, watchdogs, sleep, OTA), ESP32 datasheet.
 - Upload private: `esp32_upload.yml` in aptk752zx, state/esp32_course.json. Public only when the owner says yes.
 - Do not change the spoken text of a part after its voice is made; pictures may change.
+
+DONE: all 10 parts rendered and checked, joined (1:11:04) and uploaded as PRIVATE: https://youtu.be/kqf-FYd3DbY . Public only when the owner says yes.
