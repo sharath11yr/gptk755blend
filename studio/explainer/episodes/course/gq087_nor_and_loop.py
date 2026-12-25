@@ -9,7 +9,7 @@ def pqr(st, look=(), x=0, y=0, sc=0.9, at="0", dl=2):
     # P: up, over the top, to the LOWER input of the NOR gate; R: right side, up, to D of P and the UPPER input of the NOR gate
     n.P("P", 1.85, 4.3, 3.2, 4.3, 3.2, 5.4, -4.2, 5.4, -4.2, N1[1], N1[0], N1[1], dots=[(2.5, 4.3)]).P("R", 1.85, -0.5, 4.6, -0.5, 4.6, 5.05, -3.5, 5.05, -3.5, N0[1], N0[0], N0[1], dots=[(-3.5, 4.3), (2.5, -0.5)]).P("R", -3.5, 4.3, 0.15, 4.3)
     n.P("Q", 1.85, 1.9, 3.9, 1.9, 3.9, -2.5, -4.2, -2.5, -4.2, A0[1], A0[0], A0[1], dots=[(2.5, 1.9)]).P("nr", 1.85, -1.3, 2.9, -1.3, 2.9, -2.15, -3.5, -2.15, -3.5, A1[1], A1[0], A1[1])
-    for a, yy, c in (("P", 4.3, "dec"), ("Q", 1.9, "oct"), ("R", -0.5, "bin")): n.t.append(dict(net=a, x=2.5, y=yy - 0.62, t=a, w=0.62, c=c, lx=0.62, ly=0, h=0.5)); n.P(a, 2.5, yy, 2.5, yy - 0.3)
+    for a, yy, c in (("P", 4.3, "dec"), ("Q", 1.9, "oct"), ("R", -0.5, "bin")): u = 1 if a == "R" else -1; n.t.append(dict(net=a, x=2.5, y=yy + 0.62 * u, t=a, w=0.62, c=c, lx=0.62, ly=0, h=0.5)); n.P(a, 2.5, yy, 2.5, yy + 0.3 * u)
     return n.go(st, look, at, x, y, sc, dl=dl)
 if __name__ == "__main__":
     L = G(__file__, "gq087", "GATE 2011: PQR after the clock edge", "Look at Three Inputs, Then Click Once", "Digital Electronics · GATE 2011 · 2 marks")

@@ -198,7 +198,7 @@ def strip(name, on, y, at, c="bin", n=16, x=-5.2, w=0.76, h=0.62, off=None, prev
     return L
 class Net:
     """a circuit out of boxes and gates (boxnet.tsx). Pins are named "M1.0"; wires are drawn from pin to pin exactly like in the figure of the exam; f(inputs) gives the value of every wire."""
-    def __init__(s, f, order=()): s.f, s.b, s.w, s.t, s.g, s.l, s.p, s.dep = f, [], [], [], [], [], {}, {n: i for i, g in enumerate(order) for n in g.split()}
+    def __init__(s, f, order=()): s.fe = []; s.f, s.b, s.w, s.t, s.g, s.l, s.p, s.dep = f, [], [], [], [], [], {}, {n: i for i, g in enumerate(order) for n in g.split()}
     def box(s, n, x, y, w, h, t="", l=(), r=(), b=(), top=(), **k):
         P = []
         for side, L in (("l", l), ("r", r), ("b", b), ("t", top)):
@@ -210,6 +210,7 @@ class Net:
         s.b.append(dict(n=n, x=x, y=y, w=w, h=h, t=t, pins=P, **k)); return s
     def mux(s, n, x, y, w=1.7, h=None, m=2, t="MUX", sel=("s",), out="Y", **k): return s.box(n, x, y, w, h or 0.75 * m + 0.7, t, [str(i) for i in range(m)] if "l" not in k else k.pop("l"), [out + "|"], sel, th=k.pop("th", 0.48), **k)
     def ff(s, n, x, y, ins=("D",), w=1.5, h=2.0, t="", clk=-0.55, r=None, **k): return s.box(n, x, y, w, h, t or n, [(ins[0], 0.55), *([(ins[1], 0.0 if clk < -0.6 or clk is None else -0.2)] if len(ins) > 1 else []), *([(">", clk)] if clk is not None else [])], r or [("Q", 0.55)], th=k.pop("th", 0.4), **k)
+    def fet(s, n, k, x, y, g): """transistor like in the exam: gate wire ends at x - 0.62, legs at x + 0.28, y +- 0.62"""; s.fe.append(dict(n=n, k=k, x=x, y=y, g=g)); return s
     def pt(s, a): return s.p[a] if isinstance(a, str) else (*a, "")
     def inp(s, net, x, y, t=None, w=0.8, **k): s.t.append(dict(net=net, x=x, y=y, t=net if t is None else t, w=w, **k)); s.p[net] = (x, y, "i"); return s
     def out(s, net, x, y, t=None, w=0.9, c="dec", **k): k = {"lx": 0, "ly": 0.8, **k}; s.t.append(dict(net=net, x=x, y=y, t=net if t is None else t, w=w, c=c, **k)); s.p["=" + net] = (x, y, "i"); return s
@@ -242,4 +243,4 @@ class Net:
             v = s.f(dict(e[1])) if e[1] is not None else {}; o = e[2] if len(e) > 2 else {}
             S.append(dict(at=e[0], v={a: str(b) for a, b in v.items()}, **{a: (b.split() if isinstance(b, str) else b) for a, b in o.items()}))
         for w in s.w: assert not S or not S[-1]["v"] or w["net"] in S[-1]["v"], w["net"]
-        return dict(k="set", x=x, y=y, s=sc, at=at, set=dict(type="boxnet", bx=s.b, wr=s.w, tl=s.t, gs=s.g, labs=s.l, st=S, dep=s.dep, dl=dl), **({"off": off} if off else {}))
+        return dict(k="set", x=x, y=y, s=sc, at=at, set=dict(type="boxnet", bx=s.b, wr=s.w, tl=s.t, gs=s.g, labs=s.l, **({"fets": s.fe} if s.fe else {}), st=S, dep=s.dep, dl=dl), **({"off": off} if off else {}))

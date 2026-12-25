@@ -1,8 +1,8 @@
 from tallkit import *
 S = Shorts(__file__, "de46_cmos_nand_nor"); T = ("cmos", "nand gate", "vlsi")
-S.add("build", "Draw every CMOS gate", "CMOS NAND: how do you start?", "when must Y be 0?", "0.1", "Draw Any CMOS Gate With One Question #shorts", "AND is in a row, OR is side by side, and the top is the mirror.",
- [pic("46", "build", {}, steps=["1.1", "2.1"], lines=[]), dict(k="txt", y=-1.75, h=0.7, v=[["when must Y be 0?", "0.1", "dec"], ["if A AND B are 1", "1.1", "oct"], ["AND = one behind the other", "1.2", "oct"], ["the top is the mirror", "2.1", "dec"], ["side by side, with P switches", "2.2", "dec"], ["4 switches: finished!", "2.3", "bin"], ["NOR: OR = side by side", "3.1", "hex"], ["and the top in a row", "3.2", "hex"]])],
- "Exams love this drawing, and students learn it by heart. Don't! Ask only one question: |when must the output be zero?",
+S.add("build", "Draw every CMOS gate", "CMOS NAND: how do you start?", "when must Y be 0?", "0.2", "Draw Any CMOS Gate With One Question #shorts", "AND is in a row, OR is side by side, and the top is the mirror.",
+ [pic("46", "build", {}, steps=["1.1", "2.1"], lines=[]), dict(k="txt", y=-1.75, h=0.7, v=[["when must Y be 0?", "0.2", "dec"], ["if A AND B are 1", "1.1", "oct"], ["AND = one behind the other", "1.2", "oct"], ["the top is the mirror", "2.1", "dec"], ["side by side, with P switches", "2.2", "dec"], ["4 switches: finished!", "2.3", "bin"], ["NOR: OR = side by side", "3.1", "hex"], ["and the top in a row", "3.2", "hex"]])],
+ "|Exams love this drawing, and students learn it by heart. Don't! Ask only one question: |when must the output be zero?",
  "|For a NAND: if A and B are one. |And means, one behind the other. So put two N switches in a row, down to ground.",
  "|Now the top. It's always the mirror. |In a row becomes side by side, with two P switches. |Four switches, and the NAND is finished!",
  "Try the NOR. |When is it zero? If A or B is one. Or means side by side. |So at the top, they're in a row. You can draw every gate like this.", tags=("exam", "cmos nand", "drawing", *T), acc="oct", letterA="gate")
