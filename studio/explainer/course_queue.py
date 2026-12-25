@@ -59,7 +59,8 @@ def next_():
         if fails(t) >= 2: print(f"::error::{t} failed twice, somebody has to look at it"); return False
         if t not in busy: todo.append((stage, ep))
         return True
-    for L in J(C / "publish.json"):
+    drawn = sorted((x for x in R if x["displayTitle"].startswith(("render", "shorts"))), key=lambda x: x["createdAt"]); G, D = J(C / "publish_gate.json"), J(C / "publish.json")
+    for L in D + G if drawn and drawn[-1]["displayTitle"].startswith("render gq") else G + D:  # lessons and GATE questions take turns
         ep = L["ep"]
         if not L.get("ready"): continue
         if voices >= 4 and render: break
