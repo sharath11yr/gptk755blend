@@ -1,0 +1,975 @@
+{
+ "id": "k8",
+ "title": "Test it: rules, checks, design review",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "two": "Three nets for mistakes",
+  "erc": "How does the ERC think? Every pin has a type",
+  "drc": "One moved capacitor: read the messages",
+  "mean": "What the messages mean, in simple words",
+  "par": "Do the drawing and the board still fit?",
+  "blind": "What can KiCad not see?",
+  "rev": "The design review: a list, not a feeling",
+  "col": "The trick with the marker pen",
+  "ver": "Rev 1.0: give every version a number",
+  "d1": "Common doubt: may I switch off an error?",
+  "d2": "Common doubt: what is a test point?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/b_done.jpg",
+     "w": 14.3,
+     "zx": 920,
+     "zy": 560,
+     "zs": 1.35,
+     "mv": [],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "till": "0.1",
+     "at": "+0.0"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/sb1.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "zx": 480,
+        "zy": 760,
+        "zs": 2.0
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.2",
+       null,
+       200,
+       975,
+       135,
+       36,
+       "red",
+       "11 errors"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "KICAD COMPLETE COURSE",
+   "sub": "Part 8 of 10",
+   "text": "Test It Like a Pro",
+   "size": 1.1
+  },
+  "two": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.4,
+     "y": 3.4,
+     "w": 4.8,
+     "h": 1.9,
+     "t": [
+      "ERC",
+      "is the drawing logical?"
+     ],
+     "c": "oct",
+     "th": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.4,
+     "w": 4.8,
+     "h": 1.9,
+     "t": [
+      "DRC",
+      "can the factory build it?"
+     ],
+     "c": "dec",
+     "th": 0.6,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.4,
+     "y": 3.4,
+     "w": 4.8,
+     "h": 1.9,
+     "t": [
+      "review",
+      "does a human agree?"
+     ],
+     "c": "bin",
+     "th": 0.6,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.1,
+     "t": "each one catches something else",
+     "h": 0.6,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "erc": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "pin meets pin",
+    "ERC says",
+    "why?"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    5.6,
+    3.8,
+    6.4
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "output + input",
+     "OK",
+     "one talks, one listens"
+    ],
+    [
+     "output + output",
+     "error",
+     "both push: a fight"
+    ],
+    [
+     "input alone",
+     "error",
+     "nobody drives it"
+    ],
+    [
+     "power input, no source",
+     "error",
+     "PWR_FLAG is missing"
+    ],
+    [
+     "pin without wire",
+     "error",
+     "forgotten, or put a cross"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "drc": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/sb1.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 960,
+        "zy": 440,
+        "zs": 3.0
+       },
+       24
+      ],
+      [
+       "0.2",
+       {
+        "zx": 480,
+        "zy": 760,
+        "zs": 2.0
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       905,
+       408,
+       115,
+       62,
+       "red",
+       "C7 sits on other copper",
+       1
+      ],
+      [
+       "0.2",
+       "0.4",
+       42,
+       658,
+       884,
+       190,
+       "dec",
+       "GND touches +3.3V",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       42,
+       930,
+       400,
+       26,
+       "oct",
+       "courtyards overlap"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "mean": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "message",
+    "simple words",
+    "do this"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    5.6,
+    5.2,
+    5.0
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "clearance violation",
+     "too close",
+     "move the track"
+    ],
+    [
+     "track has unconnected end",
+     "goes to nowhere",
+     "delete the rest"
+    ],
+    [
+     "courtyards overlap",
+     "parts collide",
+     "move a part"
+    ],
+    [
+     "isolated copper fill",
+     "a lonely island",
+     "delete or connect it"
+    ],
+    [
+     "silkscreen over copper",
+     "text on a pad",
+     "move the text"
+    ],
+    [
+     "missing connection",
+     "wire forgotten",
+     "draw it"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ]
+  },
+  "par": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -4.8,
+     "y": 3.4,
+     "w": 5.2,
+     "h": 1.7,
+     "t": [
+      "schematic",
+      "R5 = 10k"
+     ],
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4.8,
+     "y": 3.4,
+     "w": 5.2,
+     "h": 1.7,
+     "t": [
+      "board",
+      "R5 = 10k"
+     ],
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.1,
+       3.7
+      ],
+      [
+       2.1,
+       3.7
+      ]
+     ],
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.2,
+     "t": "F8",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.4,
+     "t": "tick: test for parity between PCB and schematic",
+     "h": 0.55,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "changed something? F8, then DRC again",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "blind": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -3.8,
+     "y": 4.8,
+     "w": 6.6,
+     "h": 0.95,
+     "t": "TX and RX swapped",
+     "c": "red",
+     "th": 0.48,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 4.8,
+     "t": "both are only wires",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -3.8,
+     "y": 3.5999999999999996,
+     "w": 6.6,
+     "h": 0.95,
+     "t": "wrong footprint",
+     "c": "red",
+     "th": 0.48,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 3.5999999999999996,
+     "t": "the part doesn't fit",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -3.8,
+     "y": 2.4,
+     "w": 6.6,
+     "h": 0.95,
+     "t": "plug mirrored",
+     "c": "red",
+     "th": 0.48,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 2.4,
+     "t": "pin 1 is on the other side",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -3.8,
+     "y": 1.2000000000000002,
+     "w": 6.6,
+     "h": 0.95,
+     "t": "wrong value",
+     "c": "red",
+     "th": 0.48,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 1.2000000000000002,
+     "t": "100 Ω instead of 100 kΩ",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": -3.8,
+     "y": 0.0,
+     "w": 6.6,
+     "h": 0.95,
+     "t": "5 V on a 3.3 V pin",
+     "c": "red",
+     "th": 0.48,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.0,
+     "t": "allowed for KiCad",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "rev": {
+   "type": "stab",
+   "acc": "bin",
+   "hd": [
+    "look at",
+    "ask yourself",
+    "our board"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    3.8,
+    7.2,
+    4.6
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "supply",
+     "every VDD pin? every capacitor?",
+     "yes, 7 pieces"
+    ],
+    [
+     "reset, boot",
+     "is there a clear level?",
+     "10 kΩ to ground"
+    ],
+    [
+     "crystal",
+     "value from the data sheet?",
+     "18 pF"
+    ],
+    [
+     "plugs",
+     "pin 1? names? order?",
+     "printed on it"
+    ],
+    [
+     "voltages",
+     "5 V only where allowed?",
+     "PA0: 3.3 V only"
+    ],
+    [
+     "loading",
+     "can I get the program in?",
+     "SWD, BOOT0"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ]
+  },
+  "col": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "kicad/sx.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 1288.0,
+        "zy": 613.3333333333334,
+        "zs": 1.6
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.2",
+       "0.3",
+       1178.6666666666667,
+       266.6666666666667,
+       221.33333333333334,
+       72.0,
+       "bin",
+       "checked"
+      ],
+      [
+       "0.3",
+       null,
+       1178.6666666666667,
+       362.6666666666667,
+       221.33333333333334,
+       522.6666666666666,
+       "dec",
+       "pin by pin, with the data sheet",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "ver": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.2,
+     "y": 3.6,
+     "w": 4.4,
+     "h": 1.6,
+     "t": [
+      "rev 1.0",
+      "first order"
+     ],
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.8,
+       3.6
+      ],
+      [
+       -1.6,
+       3.6
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.7,
+     "y": 3.6,
+     "w": 4.2,
+     "h": 1.6,
+     "t": [
+      "list",
+      "what was wrong?"
+     ],
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.0,
+       3.6
+      ],
+      [
+       4.0,
+       3.6
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 6.0,
+     "y": 3.6,
+     "w": 3.6,
+     "h": 1.6,
+     "t": [
+      "rev 1.1",
+      "better"
+     ],
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.4,
+     "t": "Git: every step is saved, you can always go back",
+     "h": 0.58,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "stage",
+   "o": [
+    {
+     "k": "box",
+     "x": -4.2,
+     "y": 3.6,
+     "w": 6.4,
+     "h": 1.6,
+     "t": [
+      "exclude",
+      "right click, with a reason"
+     ],
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 4.2,
+     "y": 3.6,
+     "w": 6.4,
+     "h": 1.6,
+     "t": [
+      "change the rule",
+      "only if the factory agrees"
+     ],
+     "c": "oct",
+     "th": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.4,
+     "t": "never only because it's annoying",
+     "h": 0.6,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "stage",
+   "o": [
+    {
+     "k": "ball",
+     "x": -5.4,
+     "y": 3.2,
+     "w": 0.6,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 1.4,
+     "y": 4.0,
+     "w": 9.6,
+     "h": 1.1,
+     "t": "a bare copper dot, for the tip of your meter",
+     "c": "dec",
+     "th": 0.48,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.4,
+     "y": 2.5,
+     "w": 9.6,
+     "h": 1.1,
+     "t": "good at: 5 V, 3.3 V, GND, reset",
+     "c": "bin",
+     "th": 0.48,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "in the factory, needles test there in seconds",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "ERC",
+      "pin types"
+     ],
+     "c": "oct",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "DRC",
+      "fix the first one"
+     ],
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "parity",
+      "F8 before you order"
+     ],
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "blind spots",
+      "TX/RX, values, volts"
+     ],
+     "c": "red",
+     "th": 0.55,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "review",
+      "list, paper, marker"
+     ],
+     "c": "hex",
+     "th": 0.55,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "revision",
+      "number and Git"
+     ],
+     "c": "white",
+     "th": 0.55,
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "erc",
+  "mean",
+  "rev",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Our board is ready, and everything is fine. |Now we move one single capacitor by two and a half millimeters. |Eleven errors! Today you learn to read them, and to find the mistakes, that no program can find.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part eight. Before the money leaves your pocket. |We use the two checks of KiCad, and then the best check of all, your own eyes.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "Think of three fishing nets, one after the other. |The E R C looks at the drawing. Is it logical? |The D R C looks at the board. Can the factory build it? |And the review is a human. Is it really, what we wanted? |Each net catches mistakes, that the others let through.",
+   "cap": "ERC, DRC, and a human"
+  },
+  {
+   "scene": "erc",
+   "say": "How can a program know, if a circuit is logical? Every pin in KiCad has a type. |An output and an input, that's fine. One talks, the other one listens. |Two outputs on one wire, that's an error. One pushes up, one pulls down, and both get hot. |An input alone is in the air. |A power pin without a source, you know that one already. |And a pin without a wire is either forgotten, or not needed. If you don't need it, put a cross on it with the key Q.",
+   "cap": "Pin types make the check possible"
+  },
+  {
+   "scene": "drc",
+   "say": "Back to our broken board. |The capacitor C seven has moved. Now it sits on a ground via, and on its neighbour. |Read the first message slowly. Solder mask aperture bridges items with different nets. In simple words, here solder would connect two different wires. |Which ones? The lines below it tell you. Ground, and three point three volts. That's a short circuit! |Further down, courtyards overlap. Two parts sit on each other. |And here's the good news. Many errors often have one single reason. Put C seven back, and all of them are gone. So always repair the first one, and check again.",
+   "cap": "Fix the first error, then check again"
+  },
+  {
+   "scene": "mean",
+   "say": "These six messages come nearly every time. |Clearance violation. Two coppers are too close. |Track has unconnected end. A small rest is left, that goes nowhere. |Courtyards overlap. Two parts want the same place. |Isolated copper fill. A small island of copper, that hangs on nothing. |Silkscreen over copper. Your white text lies on a pad. That's only ugly. |And missing connection. That one is deadly. You've forgotten a wire.",
+   "cap": "Red = must fix. Yellow = look at it"
+  },
+  {
+   "scene": "par",
+   "say": "You change something in the drawing, at eleven in the evening. |And you forget to press F eight. Now the board is old! |The D R C has a tick for that. Test for parity. Then it compares both, part by part. |So the last thing before you order is always the same. F eight, then D R C, then the files.",
+   "cap": "F8 → DRC → Gerber, always in this order"
+  },
+  {
+   "scene": "blind",
+   "say": "Zero errors doesn't mean, that the board works. KiCad doesn't know, what you want. |If you swap T X and R X, for KiCad that's only two wires. |If you choose a wrong footprint, it doesn't know, which part you'll buy. |A mirrored plug is a classic mistake. |A wrong value. One letter is missing, and nothing works. |Or five volts on a pin, that can only stand three point three. KiCad finds nothing wrong with that.",
+   "cap": "0 errors ≠ it works"
+  },
+  {
+   "scene": "rev",
+   "say": "In companies, nobody orders a board without a review. Two or three people sit down together, with a list. |Supply. Does every supply pin get its voltage, and its capacitor? |Reset and boot. Is there always a clear level? |The crystal. Do the values come from the data sheet? |The plugs. Where is pin one, and does the name stand beside it? |The voltages. Do five volts only go to pins, that can stand it? |And can I get my program into the chip at all? That sounds silly, but it's been forgotten before.",
+   "cap": "Go through a list, point by point"
+  },
+  {
+   "scene": "col",
+   "say": "Here's an old trick, that really works. |Print the drawing on paper. Put the data sheet of the chip beside it. |Take a marker, and go from pin to pin. Read the number in the data sheet, look at the drawing, and colour the line, if it's right. |When everything is yellow, you're done. It takes half an hour, and finds nearly every mistake. And let a friend do it as well. You no longer see your own mistakes.",
+   "cap": "Paper, data sheet, marker pen"
+  },
+  {
+   "scene": "ver",
+   "say": "Print a number on the board. Revision one point zero. |When it arrives, you write a list of everything, that you'd do differently. |Then you make revision one point one. Nearly no board in the world is perfect in the first round. That's normal. |The files of KiCad are simple text files. So they fit perfectly into Git. Every step is saved, and you can always go back.",
+   "cap": "Number on the board, files in Git"
+  },
+  {
+   "scene": "d1",
+   "say": "You can. The question is, if you should. |With a right click, you can exclude a single message. Write a reason beside it. |You can also change a rule, if your factory is able to do it. |But never do it, only because the message is annoying. The one that you switch off is often the one, that costs you the board.",
+   "cap": "Only with a good reason"
+  },
+  {
+   "scene": "d2",
+   "say": "It's a small, bare dot of copper on a wire. |There you can put the tip of your multimeter, without slipping off. |Put one on each supply, on ground, and on important signals. |In a factory, a machine with many needles presses on them, and tests each board in a few seconds. On our board, the pins of the plugs do this job.",
+   "cap": "A place for the tip of the meter"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The E R C knows the types of the pins. |In the D R C, repair the first error, and check again. |Press F eight, before you order. |Some mistakes KiCad can't see. |For them, there's the review, with a list and a marker. |And every version has a number. |In the next part, the board goes to the factory, and we switch it on.",
+   "cap": ""
+  }
+ ]
+}
