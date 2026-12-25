@@ -69,5 +69,5 @@ L.doubts(
     ("No. |The calculator on your laptop has a mode for programmers. Type in one number, and it shows you all the others. |And in your program, you can write forty four, or zero x two C. The compiler understands both. |You should only get a feeling for it. Four bits are one sign, eight bits are one byte, thirty two bits are one word for our chip.", "Understand it, then let the machine calculate")))
 L.scene("recap", "Your tool box is full", tiles([("volt", "how strong it pushes", "oct"), ("ampere", "volt ÷ ohm", "dec"), ("GND", "the way back", "white"), ("transistor", "a switch, no finger", "hex"), ("bit, byte", "0 and 1, 8 together", "bin"), ("hex", "4 bits = 1 sign", "hex")], ("0.7", "Part 1: we open the chip"), n0=1),
   "Let's look into your new tool box. |Voltage is the push. |Current is, how much runs. Voltage divided by resistor. |Ground is the way back. |A transistor is a switch without a finger. |Zero and one make bits, and bytes. |And hex is only a short way to write them. |More you don't need. Now we open the chip.")
-L.opening(early=["volt", "ohmx", "units", "power", "binx", "hexx", "logic"])
+L.opening(early=["recap", "volt", "ohmx", "units", "power", "binx", "hexx", "logic"])
 L.save()

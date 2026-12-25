@@ -29,5 +29,5 @@ L.doubts(("4 MB of flash, why is my program too big?", S(O("bar", "+0.0", 0, 3.6
     ("The stack is like a pile of plates. A function puts its values on the top, and when it's finished, they are gone. |The heap is like a room, that you rent. You decide when, and how big. But you must give it back. |Every task has its own stack, and you say, how big it is. |If you put too much on it, for example a big array, you get the message stack overflow, and the chip starts again.", "Stack clears itself, heap doesn't")))
 L.scene("recap", "Now you know every place", tiles([("DRAM", "values, heap, stacks", "bin"), ("IRAM", "fast code, bells", "hex"), ("cache", "desk for the flash", "dec"), ("flash", "program, texts, NVS", "hex"), ("RTC memory", "survives deep sleep", "white"), ("PSRAM", "pictures, sound", "red")], ("0.7", "Next: from power on to the first blink")),
   "Let's put it together. |Values live in the DRAM. |Fast functions live in the IRAM. |The cache is the desk for the slow flash. |The flash keeps your program, and your settings. |The RTC memory survives the sleep. |And PSRAM is extra room, if you need it. |But who brings all this to its place, when you switch on the power? Let's watch it, in the next part.")
-L.opening(early=["kinds", "cachex"])
+L.opening(early=["recap", "kinds", "cachex"])
 L.save()

@@ -58,5 +58,5 @@ L.doubts(
     ("If it has no radio and no network, no. |But as soon as it is connected with the internet, yes! Even a lamp is a door into your home network. |It has really happened. Thousands of simple cameras with standard passwords were taken over, and together they attacked big websites. |So do at least three things. An own password for every device, signed updates, and an own key. Then even your lamp is a hard nut.", "Connected means protected")))
 L.scene("recap", "Every small word has a meaning", tiles([("parity", "even number of 1", "dec"), ("RS485", "2 wires, 1200 m", "bin"), ("SPI mode", "rest and edge", "oct"), ("120 Ω", "no echo: 60 together", "red"), ("watchpoint", "catches the thief", "hex"), ("signature", "is it my program?", "white")], ("0.7", "Next: the whole RTOS")),
   "Now no data sheet can frighten you any more. |Parity counts the ones. |RS485 goes far. |The SPI mode says, where the clock rests, and when we read. |Two times one hundred twenty ohms stop the echo. |The watchpoint catches, who destroys your values. |And the signature proves, that the program is yours. |In the next part, we open the operating system, and look at every single gear.")
-L.opening(early=["spim", "fd", "which", "swo"])
+L.opening(early=["recap", "spim", "fd", "which", "swo"])
 L.save()

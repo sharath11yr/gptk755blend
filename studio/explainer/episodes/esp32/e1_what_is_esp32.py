@@ -24,5 +24,5 @@ L.doubts(("ESP32 or Arduino, what is the difference?", S(Bx("+0.0", -4, 3.0, 6.4
     ("Yes! Nobody needs the internet for that. |Your phone can talk to the ESP directly, over Bluetooth, |or the ESP makes its own small Wi-Fi, and your phone joins it. |And if you switch the radio off completely, it is a normal microcontroller, and a very fast one.", "Internet is only one of its ways")))
 L.scene("recap", "What you know now", tiles([("computer", "CPU, RAM, flash, helpers", "oct"), ("radio", "Wi-Fi + Bluetooth", "red"), ("module", "chip + flash + antenna", "dec"), ("name", "N4 = 4 MB flash", "hex"), ("job", "read, decide, send", "bin"), ("careful", "3.3 V pins, hungry radio", "red")], ("0.7", "Next: we open the metal box")),
   "Let's put it together. |An ESP thirty two is a whole computer in one chip. |With a radio, for Wi-Fi and Bluetooth. |On the module, there are also the flash and the antenna. |The name tells you, how much memory it has. |And all day long, it reads, decides, and sends. |Be careful with five volts, and with small batteries. |Now we take off the metal box, and walk into the chip.")
-L.opening(early=["name", "fam", "mcu", "use"])
+L.opening(early=["recap", "name", "fam", "mcu", "use"])
 L.save()

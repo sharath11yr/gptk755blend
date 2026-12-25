@@ -55,5 +55,5 @@ L.doubts(
     ("Yes! And it's one of the best exercises there is. You need an array with cards and stacks. |A SysTick, that chooses the next one. |And a PendSV, that changes the registers. In assembler, these are about fifteen lines. |With one hundred lines, two lamps blink as two tasks. |But for a real product, take a system, that thousands of people have already tested. FreeRTOS runs in millions of devices.", "Build it once, then you understand it")))
 L.scene("recap", "The whole boss on one page", tiles([("card + stack", "one per task", "bin"), ("lists", "one row per priority", "oct"), ("SysTick", "wakes the boss", "dec"), ("PendSV", "changes 16 registers", "hex"), ("SVC", "the very first start", "red"), ("buffers", "stream, message, sets", "white")], ("0.7", "Last part: everything connected")),
   "So this is the whole boss. |Every task has a card and a stack. |The lists show, who is ready. |The SysTick wakes him up. |PendSV changes the registers. |SVC starts the very first task. |And for every kind of data, there is the right buffer. |Now only one thing is missing. We put everything together, in one single picture.")
-L.opening(early=["arch", "cmsis", "life", "why"])
+L.opening(early=["recap", "pend", "arch", "cmsis", "life", "why"])
 L.save()
