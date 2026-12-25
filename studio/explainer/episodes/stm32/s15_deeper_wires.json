@@ -1,0 +1,2513 @@
+{
+ "id": "s15",
+ "title": "Protocols in depth, debugging and security",
+ "yt": {},
+ "chapters": {
+  "title": "",
+  "par": "Parity: one bit that checks the others",
+  "rs": "UART goes far: RS232 and RS485",
+  "de": "RS485: who may talk now?",
+  "spim": "SPI: the four modes",
+  "stretch": "I2C: “wait, I'm not ready!”",
+  "term": "Why 120 ohms at both ends?",
+  "canbt": "CAN: one bit is cut into slices",
+  "fd": "CAN FD: the bigger bus",
+  "which": "Worked examples: which wire do I take?",
+  "prf": "printf: let the chip talk to you",
+  "swo": "SWD, JTAG and the fast way out",
+  "hunt": "Worked example: hunt a mistake in 5 steps",
+  "enc": "Encryption: nobody can read it",
+  "sign": "Secure boot: is this really my program?",
+  "tz": "Two worlds in one chip",
+  "d1": "Common doubt: which mistake is the most common of all?",
+  "d2": "Common doubt: do I need security for a small lamp?",
+  "recap": "Every small word has a meaning"
+ },
+ "sets": {
+  "title": {
+   "type": "title",
+   "over": "STM32 COMPLETE COURSE",
+   "sub": "Deeper part 2 of 4",
+   "text": "Deeper Wires",
+   "size": 1.2
+  },
+  "par": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "bits",
+     "x": -2.2,
+     "y": 3.4,
+     "t": "01000011",
+     "w": 0.9,
+     "c": "oct",
+     "mv": [
+      [
+       "0.3",
+       {
+        "t": "01000111"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "bits",
+     "x": 4.6,
+     "y": 3.4,
+     "t": "1",
+     "w": 0.9,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -2.2,
+     "y": 4.4,
+     "t": "letter C = 67",
+     "h": 0.45,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 4.4,
+     "t": "parity",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.1,
+     "t": "three 1, plus one more = four: even",
+     "h": 0.52,
+     "c": "bin",
+     "till": "0.3",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.1,
+     "t": "now five 1: odd → something is wrong!",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.7,
+     "t": "8N1 = 8 bits, no parity, 1 stop",
+     "h": 0.55,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "8E1 = 8 bits, even parity, 1 stop",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "2 wrong bits? not seen. Then take a CRC",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.5"
+    }
+   ]
+  },
+  "rs": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 3.8,
+     "t": "UART",
+     "h": 0.45,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "wave",
+     "x": 1.4,
+     "y": 3.8,
+     "w": 11.0,
+     "h": 0.7,
+     "t": "1100101101",
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 3.3,
+     "t": "0 / 3.3 V",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 2.3,
+     "t": "RS232",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "wave",
+     "x": 1.4,
+     "y": 2.3,
+     "w": 11.0,
+     "h": 0.7,
+     "t": "0011010010",
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 1.8,
+     "t": "about ± 10 V",
+     "h": 0.34,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 0.7,
+     "t": "RS485 A",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "wave",
+     "x": 1.4,
+     "y": 0.7,
+     "w": 11.0,
+     "h": 0.7,
+     "t": "1100101101",
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": -0.35,
+     "t": "RS485 B",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "wave",
+     "x": 1.4,
+     "y": -0.35,
+     "w": 11.0,
+     "h": 0.7,
+     "t": "0011010010",
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.45,
+     "t": "2 wires, 1200 m, 32 devices: elevators, solar, machines",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "de": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 2.8,
+     "w": 3.2,
+     "h": 1.6,
+     "t": [
+      "STM32",
+      "TX, RX, one pin"
+     ],
+     "c": "oct",
+     "th": 0.48,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -0.6,
+     "y": 2.8,
+     "w": 3.2,
+     "h": 1.6,
+     "t": [
+      "driver chip",
+      "DE pin"
+     ],
+     "c": "dec",
+     "th": 0.48,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.0,
+       3.1
+      ],
+      [
+       7.2,
+       3.1
+      ]
+     ],
+     "w": 0.12,
+     "c": "bin",
+     "glow": 0.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.0,
+       2.5
+      ],
+      [
+       7.2,
+       2.5
+      ]
+     ],
+     "w": 0.12,
+     "c": "bin",
+     "glow": 0.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.0,
+       2.8
+      ],
+      [
+       -2.2,
+       2.8
+      ]
+     ],
+     "w": 0.1,
+     "c": "dec",
+     "glow": 0.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "switch",
+     "x": -0.6,
+     "y": 1.4,
+     "on": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "on": 1
+       }
+      ],
+      [
+       "0.3",
+       {
+        "on": 0
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.0,
+       2.8
+      ],
+      [
+       7.2,
+       2.8
+      ]
+     ],
+     "c": "bin",
+     "n": 6,
+     "till": "0.3",
+     "at": "0.1"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       7.2,
+       2.8
+      ],
+      [
+       1.0,
+       2.8
+      ]
+     ],
+     "c": "oct",
+     "n": 6,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -0.6,
+     "y": 0.6,
+     "t": "DE = 1: I talk",
+     "h": 0.48,
+     "c": "bin",
+     "till": "0.3",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -0.6,
+     "y": 0.6,
+     "t": "DE = 0: I listen",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "wait for the last bit, not only for the last byte!",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "Modbus: “device 7, give me your value”",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.5"
+    }
+   ]
+  },
+  "spim": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -6.6,
+     "y": 3.9,
+     "t": "mode 0",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "wave",
+     "x": -1.6,
+     "y": 3.9,
+     "w": 7.2,
+     "h": 0.7,
+     "t": "0101010100",
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 3.9,
+     "t": "rests low, read going up",
+     "h": 0.4,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -6.6,
+     "y": 2.5999999999999996,
+     "t": "mode 1",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "wave",
+     "x": -1.6,
+     "y": 2.5999999999999996,
+     "w": 7.2,
+     "h": 0.7,
+     "t": "0101010100",
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 2.5999999999999996,
+     "t": "rests low, read going down",
+     "h": 0.4,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -6.6,
+     "y": 1.2999999999999998,
+     "t": "mode 2",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "wave",
+     "x": -1.6,
+     "y": 1.2999999999999998,
+     "w": 7.2,
+     "h": 0.7,
+     "t": "1010101011",
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 1.2999999999999998,
+     "t": "rests high, read going down",
+     "h": 0.4,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -6.6,
+     "y": -4.440892098500626e-16,
+     "t": "mode 3",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "wave",
+     "x": -1.6,
+     "y": -4.440892098500626e-16,
+     "w": 7.2,
+     "h": 0.7,
+     "t": "1010101011",
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": -4.440892098500626e-16,
+     "t": "rests high, read going up",
+     "h": 0.4,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "look into the data sheet: mode 0 or 3 is usual",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.5"
+    }
+   ]
+  },
+  "stretch": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 3.8,
+     "t": "SCL, chip",
+     "h": 0.45,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "wave",
+     "x": 1.4,
+     "y": 3.8,
+     "w": 11.0,
+     "h": 0.7,
+     "t": "010101010101010101",
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 2.3,
+     "t": "SCL, wire",
+     "h": 0.45,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "wave",
+     "x": 1.4,
+     "y": 2.3,
+     "w": 11.0,
+     "h": 0.7,
+     "t": "010101010000010101",
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 0.8,
+     "t": "SDA",
+     "h": 0.45,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "wave",
+     "x": 1.4,
+     "y": 0.8,
+     "w": 11.0,
+     "h": 0.7,
+     "t": "110011001111110011",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.9,
+     "y": 1.6,
+     "t": "the sensor holds it down",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "nobody can push up, so the chip must wait",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "too long? set a time limit, then send 9 clock pulses",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "term": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -6.4,
+       3.4
+      ],
+      [
+       6.4,
+       3.4
+      ]
+     ],
+     "w": 0.12,
+     "c": "dec",
+     "glow": 0.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -6.4,
+       2.6
+      ],
+      [
+       6.4,
+       2.6
+      ]
+     ],
+     "w": 0.12,
+     "c": "oct",
+     "glow": 0.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.4,
+     "y": 1.4,
+     "w": 1.8,
+     "h": 0.8,
+     "t": "engine",
+     "c": "white",
+     "th": 0.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 1.4,
+     "w": 1.8,
+     "h": 0.8,
+     "t": "brake",
+     "c": "white",
+     "th": 0.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": 1.4,
+     "w": 1.8,
+     "h": 0.8,
+     "t": "radio",
+     "c": "white",
+     "th": 0.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.4,
+       1.8
+      ],
+      [
+       -4.4,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0,
+       1.8
+      ],
+      [
+       0,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.4,
+       1.8
+      ],
+      [
+       4.4,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "go",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -6.0,
+       3.0
+      ],
+      [
+       6.2,
+       3.0
+      ],
+      [
+       -4.0,
+       3.0
+      ]
+     ],
+     "t": "1",
+     "c": "red",
+     "ln": 80,
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -6.9,
+     "y": 3.0,
+     "w": 0.8,
+     "h": 1.5,
+     "t": "120",
+     "c": "bin",
+     "th": 0.36,
+     "z": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 6.9,
+     "y": 3.0,
+     "w": 0.8,
+     "h": 1.5,
+     "t": "120",
+     "c": "bin",
+     "th": 0.36,
+     "z": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "go",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -6.0,
+       3.0
+      ],
+      [
+       6.2,
+       3.0
+      ]
+     ],
+     "t": "1",
+     "c": "bin",
+     "ln": 50,
+     "gone": 1,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.4,
+     "t": "echo from the open end",
+     "h": 0.48,
+     "c": "red",
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.4,
+     "t": "the end swallows the wave",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "power off, measure H to L: 60 Ω = right",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "120 Ω = one is missing     40 Ω = one too many",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.4"
+    }
+   ]
+  },
+  "canbt": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -6.2,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "red",
+     "glow": 0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -5.470000000000001,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -4.74,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -4.01,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -3.2800000000000002,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -2.5500000000000003,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -1.8200000000000003,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -1.0900000000000007,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -0.3600000000000003,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.3700000000000001,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.0999999999999996,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.8299999999999992,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 2.5599999999999996,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 3.29,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 4.019999999999999,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "dec",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.749999999999999,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "dec",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.4799999999999995,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "dec",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 6.21,
+     "y": 3.2,
+     "w": 0.66,
+     "h": 1.1,
+     "t": "",
+     "c": "white",
+     "bc": "dec",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -6.2,
+     "y": 4.3,
+     "t": "1: sync",
+     "h": 0.42,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -1.1,
+     "y": 4.3,
+     "t": "13 slices: wait for the wire",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 4.3,
+     "t": "4 slices",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.65,
+       1.5
+      ],
+      [
+       3.65,
+       2.5
+      ]
+     ],
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.65,
+     "y": 1.1,
+     "t": "read here: 78 %",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.1,
+     "t": "36 MHz ÷ 4 = 9 MHz,   9 MHz ÷ 18 slices = 500 kbit/s",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "÷ 8 instead of ÷ 4 → 250 kbit/s     ÷ 2 → 1 Mbit/s",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.5"
+    }
+   ]
+  },
+  "fd": {
+   "type": "stab",
+   "acc": "bin",
+   "hd": [
+    "",
+    "CAN",
+    "CAN FD"
+   ],
+   "cds": [
+    "white",
+    "oct",
+    "bin"
+   ],
+   "ws": [
+    5.0,
+    4.6,
+    5.0
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "bytes in one frame",
+     "up to 8",
+     "up to 64"
+    ],
+    [
+     "who wins?",
+     "1 Mbit/s",
+     "1 Mbit/s"
+    ],
+    [
+     "the data",
+     "1 Mbit/s",
+     "up to 8 Mbit/s"
+    ],
+    [
+     "64 bytes need",
+     "8 frames",
+     "1 frame"
+    ],
+    [
+     "found in",
+     "F1, F4",
+     "G4, H7, L5, U5"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "which": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "the job",
+    "take",
+    "why?"
+   ],
+   "cds": [
+    "white",
+    "bin",
+    "oct"
+   ],
+   "ws": [
+    5.6,
+    3.6,
+    5.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "heat sensor, 5 cm away",
+     "I2C",
+     "2 wires, slow is fine"
+    ],
+    [
+     "colour screen",
+     "SPI",
+     "much data, short way"
+    ],
+    [
+     "GPS module",
+     "UART",
+     "it only talks"
+    ],
+    [
+     "30 meters in a factory",
+     "RS485",
+     "1 km, noise"
+    ],
+    [
+     "brake in a car",
+     "CAN",
+     "priority, safe"
+    ],
+    [
+     "keyboard for a laptop",
+     "USB",
+     "the laptop knows it"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ]
+  },
+  "prf": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.4,
+     "y": 2.7,
+     "w": 8.0,
+     "lines": [
+      "int _write(int f, char *p, int n) {",
+      "  HAL_UART_Transmit(&huart1, p, n, 100);",
+      "  return n;",
+      "}",
+      "printf(\"heat = %d\\n\", heat);"
+     ],
+     "lh": 0.6,
+     "hl": -1,
+     "title": "main.c",
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 4
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "laptop",
+     "x": 5.0,
+     "y": 2.6,
+     "s": 0.8,
+     "t": [],
+     "mv": [
+      [
+       "0.2",
+       {
+        "t": [
+         "heat = 28",
+         "heat = 29"
+        ]
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.0,
+     "t": "10 letters at 115,200 = 0.87 ms",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "in an interrupt: never. In a fast loop: with DMA",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "swo": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "",
+    "wires",
+    "what can it do?"
+   ],
+   "cds": [
+    "dec",
+    "oct",
+    "white"
+   ],
+   "ws": [
+    3.0,
+    5.0,
+    7.0
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "JTAG",
+     "4 or 5",
+     "old, many chips in one chain"
+    ],
+    [
+     "SWD",
+     "2: A13, A14",
+     "the same with only 2 wires"
+    ],
+    [
+     "SWO",
+     "1 more: B3",
+     "letters out, nearly without waiting"
+    ],
+    [
+     "breakpoint",
+     "–",
+     "stop at this line"
+    ],
+    [
+     "watchpoint",
+     "–",
+     "stop, when this value changes"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "hunt": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.0,
+     "y": 3.0,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "motor stops",
+      "after 3 minutes"
+     ],
+     "c": "red",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.0,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "can I repeat it?",
+      "yes, always"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.875,
+       3.0
+      ],
+      [
+       -2.125,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 5.0,
+     "y": 3.0,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "cut in half",
+      "without radio: ok"
+     ],
+     "c": "oct",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.125,
+       3.0
+      ],
+      [
+       2.875,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.0,
+     "y": 0.5,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "look",
+      "watchpoint: speed"
+     ],
+     "c": "hex",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.4",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.0,
+       2.2
+      ],
+      [
+       5.0,
+       1.3
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 0.5,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "found",
+      "text too long"
+     ],
+     "c": "red",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.5",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.875,
+       0.5
+      ],
+      [
+       2.125,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": -5.0,
+     "y": 0.5,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "repaired",
+      "snprintf, 16"
+     ],
+     "c": "bin",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [],
+     "at": "0.5"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.125,
+       0.5
+      ],
+      [
+       -2.875,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "ball",
+     "x": -5.0,
+     "y": 4.15,
+     "w": 0.24,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": 0.0,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.2",
+       {
+        "x": 5.0,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.3",
+       {
+        "x": 5.0,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.4",
+       {
+        "x": 0.0,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.5",
+       {
+        "x": -5.0,
+        "y": -0.6499999999999999
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "enc": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.4,
+     "y": 3.2,
+     "w": 3.8,
+     "h": 1.4,
+     "t": [
+      "“open door”",
+      "16 bytes"
+     ],
+     "c": "white",
+     "th": 0.48,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 3.2,
+     "w": 3.6,
+     "h": 1.4,
+     "t": [
+      "AES",
+      "+ secret key"
+     ],
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 5.4,
+     "y": 3.2,
+     "w": 3.8,
+     "h": 1.4,
+     "t": [
+      "7F A2 91 …",
+      "garbage"
+     ],
+     "c": "red",
+     "th": 0.48,
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.4,
+       3.2
+      ],
+      [
+       -1.9,
+       3.2
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.9,
+       3.2
+      ],
+      [
+       3.4,
+       3.2
+      ]
+     ],
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lock",
+     "x": 0,
+     "y": 1.3,
+     "s": 0.5,
+     "v": 0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.0,
+     "t": "128 bits = 340,000,000,000,000,000,000,000,000,000,000,000,000 keys",
+     "h": 0.42,
+     "c": "hex",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "same message, same garbage? add a counter",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "sign": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.0,
+     "y": 3.0,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "reset",
+      "first code: locked"
+     ],
+     "c": "white",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.0,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "program",
+      "60 KB"
+     ],
+     "c": "oct",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.875,
+       3.0
+      ],
+      [
+       -2.125,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 5.0,
+     "y": 3.0,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "fingerprint",
+      "SHA-256: 32 bytes"
+     ],
+     "c": "hex",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.125,
+       3.0
+      ],
+      [
+       2.875,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.0,
+     "y": 0.5,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "signature",
+      "from the maker"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.4",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.0,
+       2.2
+      ],
+      [
+       5.0,
+       1.3
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 0.5,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "check",
+      "with public key"
+     ],
+     "c": "red",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.5",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.875,
+       0.5
+      ],
+      [
+       2.125,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": -5.0,
+     "y": 0.5,
+     "w": 4.25,
+     "h": 1.5,
+     "t": [
+      "same?",
+      "start it!"
+     ],
+     "c": "bin",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [],
+     "at": "0.5"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.125,
+       0.5
+      ],
+      [
+       -2.875,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "ball",
+     "x": -5.0,
+     "y": 4.15,
+     "w": 0.24,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": 0.0,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.2",
+       {
+        "x": 5.0,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.3",
+       {
+        "x": 5.0,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.4",
+       {
+        "x": 0.0,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.5",
+       {
+        "x": -5.0,
+        "y": -0.6499999999999999
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "tz": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "box",
+     "x": -4.0,
+     "y": 2.5,
+     "w": 6.8,
+     "h": 3.2,
+     "t": "",
+     "c": "bin",
+     "z": -0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4.0,
+     "y": 2.5,
+     "w": 6.8,
+     "h": 3.2,
+     "t": "",
+     "c": "red",
+     "z": -0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 3.7,
+     "t": "normal world",
+     "h": 0.5,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 3.7,
+     "t": "secure world",
+     "h": 0.5,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.0,
+     "y": 2.2,
+     "w": 5.4,
+     "h": 1.0,
+     "t": "app, radio, screen",
+     "c": "white",
+     "th": 0.45,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4.0,
+     "y": 2.2,
+     "w": 5.4,
+     "h": 1.0,
+     "t": "keys, signatures",
+     "c": "white",
+     "th": 0.45,
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.2,
+       1.4
+      ],
+      [
+       1.2,
+       1.4
+      ]
+     ],
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.5,
+     "t": "only through one door",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "TrustZone: in L5, U5, H5",
+     "h": 0.55,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "F103: read protection, and no secrets that hurt",
+     "h": 0.5,
+     "c": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "red",
+   "type": "stage",
+   "o": [
+    {
+     "k": "box",
+     "x": 0,
+     "y": 4.0,
+     "w": 11.0,
+     "h": 0.95,
+     "t": "1. no common GND",
+     "c": "red",
+     "th": 0.46,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 2.85,
+     "w": 11.0,
+     "h": 0.95,
+     "t": "2. TX to TX",
+     "c": "dec",
+     "th": 0.46,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 1.7000000000000002,
+     "w": 11.0,
+     "h": 0.95,
+     "t": "3. clock of the house is off",
+     "c": "oct",
+     "th": 0.46,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 0.5500000000000003,
+     "w": 11.0,
+     "h": 0.95,
+     "t": "4. wrong speed or wrong mode",
+     "c": "hex",
+     "th": 0.46,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": -0.5999999999999996,
+     "w": 11.0,
+     "h": 0.95,
+     "t": "5. pull-up resistors forgotten",
+     "c": "bin",
+     "th": 0.46,
+     "at": "0.4"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "red",
+   "type": "stage",
+   "o": [
+    {
+     "k": "led",
+     "x": -4.8,
+     "y": 2.6,
+     "on": 1,
+     "w": 0.8,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "waves",
+     "x": -3.4,
+     "y": 2.6,
+     "n": 3,
+     "at": "0.1"
+    },
+    {
+     "k": "house",
+     "x": 3.4,
+     "y": 2.4,
+     "s": 1.0,
+     "t": [
+      "wifi",
+      ""
+     ],
+     "on": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.3,
+     "t": "simple cameras once attacked big websites",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "own password, signed updates, own key",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "parity",
+      "even number of 1"
+     ],
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "RS485",
+      "2 wires, 1200 m"
+     ],
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "SPI mode",
+      "rest and edge"
+     ],
+     "c": "oct",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "120 Ω",
+      "no echo: 60 together"
+     ],
+     "c": "red",
+     "th": 0.55,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "watchpoint",
+      "catches the thief"
+     ],
+     "c": "hex",
+     "th": 0.55,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "signature",
+      "is it my program?"
+     ],
+     "c": "white",
+     "th": 0.55,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "Next: the whole RTOS",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.7"
+    }
+   ]
+  }
+ },
+ "early": [
+  "spim",
+  "fd",
+  "which",
+  "swo",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "title",
+   "say": "UART, SPI, I2C and CAN, you know them already. But the data sheets are full of small words. Parity, clock polarity, stretching, termination. |In this part, you understand every one of them. And then we learn, how to find mistakes, and how to protect your device against thieves.",
+   "cap": ""
+  },
+  {
+   "scene": "par",
+   "say": "A byte travels through a long, noisy wire. How does the receiver know, that nothing was destroyed? |The sender counts the ones. Here, there are three. It adds one more bit, so that the number becomes even. Four. This is the parity bit. |The receiver counts again. |If a noise has changed one bit, the count is odd. Something is wrong! |In the settings, you see this as eight N one. Eight data bits, no parity, one stop bit. That's the usual one. With E, it is even parity. |But if two bits are wrong, the count is even again, and nobody sees it. So for important data, you take the CRC from part twelve.",
+   "cap": "Count the ones, make it even"
+  },
+  {
+   "scene": "rs",
+   "say": "The UART of our chip speaks with zero and three point three volts. On your desk, that's perfect. But through a big hall? |The old way is RS232. A small extra chip makes about plus and minus ten volts out of it, and turns it around. A one is negative. You still find it at old machines and in laboratories. |The strong way is RS485. Again a small extra chip. It uses two wires, and one is always the opposite of the other, just like in CAN. |So noise can't disturb it. It reaches twelve hundred metres, and thirty two devices can hang on the same two wires. You find it in elevators, solar systems, and factories.",
+   "cap": "Same bytes, stronger wires"
+  },
+  {
+   "scene": "de",
+   "say": "With two wires for thirty two devices, only one can talk at a time. The driver chip has a small switch for that, called DE. |Set the pin to one, and you talk. All others listen. |When you're finished, switch it off. But be careful! Wait until the last bit has really left the chip. The UART has a flag for this, transmission complete. |Then you listen, |and the other one can answer. Forget this, and you cut off your own last letter. A classic mistake. |And who calls whom? The most famous rule book is called Modbus. The master says, device seven, give me your value. And only number seven answers.",
+   "cap": "One switch: talk or listen"
+  },
+  {
+   "scene": "spim",
+   "say": "In SPI, one side gives the beat. But when exactly does the other side read the data wire? There are four ways, and both sides must take the same one. |Mode zero. The clock rests low, and we read, when it goes up. |Mode one. It also rests low, but we read, when it comes down again. |Mode two. It rests high, and we read, when it goes down. |And mode three. It rests high, and we read, when it goes up. |In the settings, these are called CPOL and CPHA. Polarity, where does the clock rest, and phase, first or second edge. If you only get garbage from a sensor, this is the first thing to check. Most chips want mode zero or three.",
+   "cap": "Where does it rest, when do we read?"
+  },
+  {
+   "scene": "stretch",
+   "say": "In I2C, the chip gives the beat. But what if a sensor needs more time? |It simply holds the clock wire down. And because of the open drain, nobody can push it up. |So the chip sees, the wire is still low, and waits. This is called clock stretching. When the sensor lets go, everything goes on. |But sometimes, a sensor hangs after a reset, and holds a wire forever. So always set a time limit. And here's a trick, that saves many projects. Send nine clock pulses by hand. Then the sensor can finish its byte, and lets the wire go.",
+   "cap": "Hold the clock = please wait"
+  },
+  {
+   "scene": "term",
+   "say": "In CAN and in RS485, you see one hundred twenty ohms at both ends of the cable. Why? |A bit runs along the wire like a wave in a rope. At an open end, it comes back as an echo, and disturbs the next bit. |A resistor with the right size swallows the wave. Now it's quiet. |And here is a very practical test. Switch everything off, and measure between the two wires. Two times one hundred twenty, side by side, that's sixty ohms. Good! |If you see one hundred twenty, one end is missing. If you see forty, somebody has put in a third one. Many car mechanics do exactly this test.",
+   "cap": "Both ends 120, together 60"
+  },
+  {
+   "scene": "canbt",
+   "say": "Every CAN device has its own crystal, and no clock wire. So how do they stay together? They cut each bit into small slices. |The first slice is for finding the edge. Then thirteen slices, in which the signal can travel, and become calm. |And four more at the end. |Between these two parts, the wire is read. Here at seventy eight percent of the bit. This is the sample point. |Let's calculate. Our CAN unit gets thirty six megahertz. Divided by four, nine megahertz. Eighteen slices for one bit, that's five hundred thousand bits a second. A usual speed in cars. |Divide by eight, and you have half of it. Divide by two, and you have one million.",
+   "cap": "Clock ÷ prescaler ÷ slices = speed"
+  },
+  {
+   "scene": "fd",
+   "say": "Modern cars have so much data, that the old CAN became too small. So there is a new one, called CAN FD. |In one frame, there is place for sixty four bytes, instead of eight. |The first part, where they find out who wins, runs as slow as before. |But then, when only one is talking, it shifts up a gear. Up to eight million bits a second. |So for sixty four bytes, you need one frame instead of eight. |You find it in the newer families, for example in a G4 or an H7. Our small chip has only the old one.",
+   "cap": "Slow for the race, fast for the data"
+  },
+  {
+   "scene": "which",
+   "say": "Now you know all of them. So which one do you take? Six real jobs. |A heat sensor on the same board. I2C, two wires, done. |A colour screen needs a lot of data over a short way. SPI. |A GPS module only talks and talks. UART. |Thirty power meters in a factory, one kilometre of cable. RS485. |The brake in a car. It must win against the radio, and it must be safe. CAN. |And a keyboard for a laptop is USB, because the laptop already knows it. So always ask, how far, how much, how many, and how safe.",
+   "cap": "How far, how much, how many, how safe?"
+  },
+  {
+   "scene": "prf",
+   "say": "The oldest way to find a mistake is still a good one. Print the value. But our chip has no screen. |So we tell printf, where the letters should go. In this small function, we give them to the UART. |From now on, every printf appears on your laptop. |But it has a price. Ten letters take nearly one millisecond, and in this time, the core waits. The mistake can even disappear, only because you are watching! |So never print inside an interrupt. And in a fast loop, let the DMA carry the letters.",
+   "cap": "Easy, but it costs time"
+  },
+  {
+   "scene": "swo",
+   "say": "How does the programmer reach the inside of the chip? |The old way is JTAG, with four or five wires. Many chips can hang in one chain, and factories use it to test whole boards. |The usual way is SWD. It can do the same, but needs only two wires. |With one more wire, the SWO, the chip can throw out letters, and the core nearly doesn't have to wait. |A breakpoint stops the program at one line. You have seen it. |And a watchpoint is the detective. It stops in the moment, when somebody changes this one value. So if a number is destroyed, and you don't know by whom, set a watchpoint, and you catch it.",
+   "cap": "Watchpoint: who changed my value?"
+  },
+  {
+   "scene": "hunt",
+   "say": "A real hunt. After three minutes, a motor stops, and nobody knows why. |First question, can I repeat it? Yes, always after three minutes. Good, then we can catch it. |Second, cut the problem in half. Switch off the radio, and it runs for hours. So it has to do with the radio. |Third, look, don't guess. We set a watchpoint on the speed value. |It stops, inside the radio code! A text of twenty letters is written into a place for sixteen. The last four fall on the neighbour, and the neighbour is the speed. |So we limit the text to sixteen, and the motor runs. Repeat, halve, look, repair. This way always works.",
+   "cap": "Repeat, halve, look, repair"
+  },
+  {
+   "scene": "enc",
+   "say": "Your door lock gets its orders over the radio. And everybody can listen to a radio! |So we mix the message with a secret number, the key. The rule for this mixing is called AES, and the whole world uses it. |What comes out looks like garbage. Only somebody with the same key can turn it back. |Can a thief try all keys? With one hundred twenty eight bits, there are so many, that all computers of the world together would never finish. |But he could record the garbage, and send it again tomorrow! So put a counter into every message, and never accept an old number. Some STM thirty two have an extra helper for AES, for the others, it's done in the program.",
+   "cap": "Key secret, counter always new"
+  },
+  {
+   "scene": "sign",
+   "say": "And how does the chip know, that its program is really yours, and not one from a thief? |The answer is secure boot. After the reset, a small, locked program starts first. It looks at the big one. |It makes a fingerprint of it, thirty two bytes long. This one is much stronger than a CRC, nobody can make a second program with the same fingerprint. |With every update comes a signature. Only the maker can write it, with his private key. |The chip checks it with the public key. This key can only check, but not sign. So it doesn't matter, if somebody reads it out. |Is everything right? Then start. If not, the chip stays in the small program, and waits for a good one.",
+   "cap": "Private key signs, public key checks"
+  },
+  {
+   "scene": "tz",
+   "say": "Newer chips go one step further. They split themselves into two worlds. The normal one, with your app, and a secure one, with the keys. |The normal world can never look into the other one. It can only knock at one door, and ask, please sign this for me. |ARM calls this TrustZone, and you find it for example in the L5, the U5, and the H5. |Our small chip has none of this. So use its read protection, and never store a secret in it, that would open a thousand other devices. Every device should have its own key.",
+   "cap": "Keys never leave the safe"
+  },
+  {
+   "scene": "d1",
+   "say": "Here is my list, from many projects. Number one, no common ground between two boards. |Number two, TX is connected with TX. It must be crossed. |Number three, the clock of the house is off. |Number four, the speed, or the SPI mode, is different on both sides. |And number five, the pull up resistors for I2C are missing. |Before you search in your program for hours, check these five. It takes two minutes.",
+   "cap": "Two minutes that save two hours"
+  },
+  {
+   "scene": "d2",
+   "say": "If it has no radio and no network, no. |But as soon as it is connected with the internet, yes! Even a lamp is a door into your home network. |It has really happened. Thousands of simple cameras with standard passwords were taken over, and together they attacked big websites. |So do at least three things. An own password for every device, signed updates, and an own key. Then even your lamp is a hard nut.",
+   "cap": "Connected means protected"
+  },
+  {
+   "scene": "recap",
+   "say": "Now no data sheet can frighten you any more. |Parity counts the ones. |RS485 goes far. |The SPI mode says, where the clock rests, and when we read. |Two times one hundred twenty ohms stop the echo. |The watchpoint catches, who destroys your values. |And the signature proves, that the program is yours. |In the next part, we open the operating system, and look at every single gear.",
+   "cap": ""
+  }
+ ]
+}
