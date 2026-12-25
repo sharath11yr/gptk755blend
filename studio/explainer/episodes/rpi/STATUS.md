@@ -1,0 +1,7 @@
+# Raspberry Pi course (separate video, owner's wish: complete architecture, end to end)
+- 10 parts: r1_what_is_pi, r2_architecture, r3_memory, r4_boot, r5_linux, r6_pins, r7_together, r8_camera_net_ai, r9_projects, r10_connected. Raspberry Pi 5, about 70 minutes.
+- Voice, render, join: workflow `rpi.yml` in gptk753c (stages voice, render, final; release `rpi-course`). It reads this branch.
+- Tools: `COURSE=rpi bash tools/est1.sh <part>`, pictures `bash tools/shots.sh <part> 0.93`, openings `tools/opall.sh`.
+- Sources: Raspberry Pi documentation, Raspberry Pi Linux 6.12 (bcm2712.dtsi, rp1.dtsi, rp1.h, pinctrl-rp1.c, bcm2712_defconfig), raspberrypi.com news, Cortex-A76 numbers from AnandTech and WikiChip. Times marked as examples in the text are typical values.
+- Upload private: `rpi_upload.yml` in aptk752zx, state/rpi_course.json. Public only when the owner says yes.
+- Do not change the spoken text of a part after its voice is made; pictures may change.
