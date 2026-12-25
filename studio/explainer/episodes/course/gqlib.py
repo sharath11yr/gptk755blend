@@ -45,7 +45,7 @@ def boxes(b):
         for i, q in enumerate(b["v"]):
             if q[0]: s = min(b.get("size", 1.9), 7.3 / (0.8 * len(q[0]))); yield box(x, y, wid(q[0], s * 1.45), s * 0.8, T(q[1]), min(end, T(b["v"][i + 1][1]) if i + 1 < len(b["v"]) else INF), q[0])
     elif k == "circle": R = b.get("r", 2.55); yield box(x, b.get("y", 1.75), 2 * R + 1.9, 2 * R + 1.3, T(b["at"]), end, "circle")
-    elif k == "shift": yield box(x, y, len(b["t"]) * b.get("w", .7) * 1.12, b.get("w", .7) * 1.22, T(b["at"]), end, "shift " + b["t"])
+    elif k == "shift": G = b.get("w", .7) * 1.12; m = b["n"] * G; yield box(x - m / 2, y, len(b["t"]) * G + abs(m), G * 1.1, T(b["at"]), end, "shift " + b["t"])
     elif k == "block" and b.get("t"): yield box(x, y + b.get("ty", 0), wid(b["t"], b.get("th", 0.5)), b.get("th", 0.5) * 0.7, T(b["at"]), end, b["t"])
     elif k == "regroup":
         import math; d = b.get("r", 0.17) * 2.3; W = b.get("W", 9)

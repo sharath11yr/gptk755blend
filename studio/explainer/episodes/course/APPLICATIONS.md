@@ -163,7 +163,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | 153 Modulation | antenna higher than Mount Everest (hook, calculated), clouds of points in your Wi-Fi, bank card that answers by eating the field, number of the caller between two rings (FSK), satellite and cable TV with the same 55 Mbit/s |
 | 154 GATE and placement revision | the letter A from your thumb to a friend's screen through twelve stations (hook), real GATE questions of 2014, 2015 and 2025, interview question of Texas Instruments, power-of-two trick, curve of forgetting |
 
-| GATE Q1–Q8 | Q2: three voltages of GDDR7 graphics memory; Q3: Game Boy picture, 4 shades; Q4: `od` program and the byte @; Q5: PDP-11 lamps in octal; Q6: 8.2 hours on a pay slip; Q7: raw picture with unknown width; Q8: space shuttle height map, Death Valley −86 m |
+| GATE Q1–Q11 | Q2: three voltages of GDDR7 graphics memory; Q3: Game Boy picture, 4 shades; Q4: `od` program and the byte @; Q5: PDP-11 lamps in octal; Q6: 8.2 hours on a pay slip; Q7: raw picture with unknown width; Q8: space shuttle height map, Death Valley −86 m; Q9: USB mouse, 28 steps to the left = E4; Q10: motion sensor ADXL345, 10 bits in 16; Q11: list of 8-byte addresses, LSL #3 |
 
 ## Ideas for the next topics (check the facts first)
 | Topic | Ideas |
