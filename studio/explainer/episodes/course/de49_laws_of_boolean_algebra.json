@@ -15,7 +15,9 @@
   "absorb": "The museum law",
   "red": "The bar that nobody needs",
   "twins": "Learn half, get the other half free",
-  "example": "Worked example: six gates become one",
+  "example": "Worked example 1: six gates become one",
+  "exb": "Worked example 2: a gate becomes a wire",
+  "exc": "Worked example 3: three letters",
   "code": "Real example 1: the translator in your phone",
   "bank": "Real example 2: ten million customers",
   "d1": "Common doubt: which law do I use first?",
@@ -294,6 +296,93 @@
     }
    ]
   },
+  "exb": {
+   "type": "boolcalc",
+   "acc": "dec",
+   "h": 0.95,
+   "eq": -5.2,
+   "y": 3.7,
+   "dy": 1.4,
+   "lx": 2.9,
+   "gx": 6.1,
+   "gts": [
+    {
+     "at": "+0.0",
+     "k": "not or or and"
+    }
+   ],
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "Y = {(A + B) · (A + ~B)}"
+    },
+    {
+     "at": "0.1",
+     "e": "= A + <{B · ~B}>",
+     "law": "the strange law"
+    },
+    {
+     "at": "0.2",
+     "e": "= {A + <0>}",
+     "law": "B · NOT B = 0"
+    },
+    {
+     "at": "0.3",
+     "e": "= <A>",
+     "law": "only a wire!",
+     "c": "bin"
+    }
+   ]
+  },
+  "exc": {
+   "type": "boolcalc",
+   "acc": "oct",
+   "h": 0.78,
+   "eq": -6.4,
+   "y": 3.9,
+   "dy": 1.15,
+   "lx": 3.1,
+   "gx": 6.3,
+   "gts": [
+    {
+     "at": "+0.0",
+     "k": "not not and and and or"
+    },
+    {
+     "at": "0.4",
+     "k": "or and"
+    }
+   ],
+   "rows": [
+    {
+     "at": "+0.0",
+     "e": "Y = {A · B · C + A · ~B · C} + A · B · ~C"
+    },
+    {
+     "at": "0.1",
+     "e": "= <A · C> · ({B + ~B}) + A · B · ~C",
+     "law": "take A · C out",
+     "lx": 3.35,
+     "lh": 0.34
+    },
+    {
+     "at": "0.2",
+     "e": "= {A} · C + {A} · B · ~C",
+     "law": "lucky pair = 1"
+    },
+    {
+     "at": "0.3",
+     "e": "= <A> · ({C + B · ~C})",
+     "law": "take A out"
+    },
+    {
+     "at": "0.4",
+     "e": "= A · <(C + B)>",
+     "law": "the bus law",
+     "c": "bin"
+    }
+   ]
+  },
   "code": {
    "type": "codeshrink",
    "acc": "hex",
@@ -497,6 +586,16 @@
    "scene": "example",
    "say": "Now a real task. Two NOT gates, three AND gates and an OR. What can we save? First we look for the same letter. A stands in the first two parts, |so we take it out. In the brackets, there is B plus B bar. |Our lucky pair! That is one. |A times one is A. Now look what is left. A plus A bar times B. |That is the law of the lazy friend. A plus B! Six gates have become one single OR gate. Same lamp, same result, but a sixth of the parts.",
    "cap": "Common letter, lucky pair, done"
+  },
+  {
+   "scene": "exb",
+   "say": "The second one has brackets. A plus B, times A plus NOT B. |A stands in both brackets. So we use the strange law, and take it out: A plus B times NOT B. |A letter times its opposite is zero. |And A plus zero is A. Stop, look at that! Four gates, and all they do is what a simple wire can do. Test it with your eyes: B can change as often as it wants, Y always follows A.",
+   "cap": "4 gates = 1 wire"
+  },
+  {
+   "scene": "exc",
+   "say": "And now with three letters. Don't be afraid, we ask the same questions. |The first two parts both have A and C. Take them out. In the brackets, B plus NOT B. |The lucky pair is one, and it disappears. Now A stands in both parts. |Take it out, too. C plus B times NOT C. |That is the law of the lazy friend again! C plus B. So Y is A, times B plus C. Six gates before, two gates now.",
+   "cap": "6 gates become 2"
   },
   {
    "scene": "code",

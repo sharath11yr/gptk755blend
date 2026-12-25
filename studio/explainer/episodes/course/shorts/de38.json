@@ -1,0 +1,618 @@
+{
+ "lesson": "de38_xor_gate",
+ "shorts": [
+  {
+   "id": "de38s_cat",
+   "title": "Two Pictures of Noise Hide a Cat #shorts",
+   "desc": "One gate compares them, pixel by pixel.",
+   "tags": [
+    "encryption",
+    "secret",
+    "cryptography",
+    "xor gate",
+    "logic gates"
+   ],
+   "ep": {
+    "id": "de38s_cat",
+    "small": "Only noise? Look again",
+    "ask": "Noise XOR noise = ?",
+    "ans": "a cat!",
+    "ansAt": "1.1",
+    "acc": "hex",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "noisepic",
+       "acc": "hex",
+       "a": "mixd",
+       "b": "key",
+       "c": "pic",
+       "nm": [
+        "picture 1",
+        "picture 2",
+        "a cat!"
+       ],
+       "steps": [
+        "1.1"
+       ],
+       "d": 120
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.6,
+      "h": 0.7,
+      "v": [
+       [
+        "two pictures of noise",
+        "0.1",
+        "soft"
+       ],
+       [
+        "the same → black",
+        "1.1",
+        "soft"
+       ],
+       [
+        "different → white",
+        "1.2",
+        "bin"
+       ],
+       [
+        "cat XOR key = noise",
+        "2.1",
+        "red"
+       ],
+       [
+        "noise XOR key = cat",
+        "2.2",
+        "bin"
+       ],
+       [
+        "without the key: nothing",
+        "3.1",
+        "red"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "Here are |two pictures. Look as long as you want: you'll find only noise in both of them.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "Now one gate compares them, pixel by pixel. |The same becomes black. |Different becomes white. There was a cat inside!",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "How was it hidden? One picture is a random key. |The cat was mixed with the key by XOR, and it looks like noise. |Mix it with the same key again, and the cat is back.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|Without the key, nobody can see it. Banks, chats and Wi-Fi need exactly this gate, when they lock and unlock your messages.",
+      "cap": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "de38s_stairs",
+   "title": "Two Switches, One Lamp: The Gate in Your House #shorts",
+   "desc": "Your stairs use an XOR gate made of copper wires.",
+   "tags": [
+    "two way switch",
+    "staircase wiring",
+    "house wiring",
+    "xor gate",
+    "logic gates"
+   ],
+   "ep": {
+    "id": "de38s_stairs",
+    "small": "The light on the stairs",
+    "ask": "2 switches, 1 lamp. How?",
+    "ans": "different = on",
+    "ansAt": "1.2",
+    "acc": "dec",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "stairs",
+       "acc": "dec",
+       "st": [
+        {
+         "at": "0.2",
+         "v": "10",
+         "man": 1
+        },
+        {
+         "at": "0.3",
+         "v": "11",
+         "man": 1
+        }
+       ]
+      },
+      "off": "1.1"
+     },
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "1.1",
+      "set": {
+       "type": "twoway",
+       "acc": "dec",
+       "st": [
+        {
+         "at": "1.2",
+         "v": "10"
+        },
+        {
+         "at": "2.1",
+         "v": "11"
+        },
+        {
+         "at": "2.2",
+         "v": "01"
+        }
+       ]
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.6,
+      "h": 0.7,
+      "v": [
+       [
+        "it's dark",
+        "0.1",
+        "soft"
+       ],
+       [
+        "press A: light on",
+        "0.2",
+        "dec"
+       ],
+       [
+        "upstairs, press B: off",
+        "0.3",
+        "soft"
+       ],
+       [
+        "inside the wall: two wires",
+        "1.1",
+        "dec"
+       ],
+       [
+        "both on one wire: on",
+        "1.2",
+        "bin"
+       ],
+       [
+        "B changes: off",
+        "2.1",
+        "red"
+       ],
+       [
+        "A changes, too: on",
+        "2.2",
+        "bin"
+       ],
+       [
+        "every press changes it: XOR",
+        "3.1",
+        "dec"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "|You're downstairs, and it's dark. |You press A, the light goes on, and you walk up. |There, you press B, and it goes off. How can two switches do that?",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|In the wall, there are two wires, and each switch chooses one of them. |Now both have chosen the same wire. The way is closed, and the lamp is on.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|B changes to the other wire. The way is broken. |A changes, too, and they meet again. The lamp is on.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|Every single press changes the light, wherever you are. That's an XOR gate, and it's in your house, made only of copper.",
+      "cap": ""
+     }
+    ],
+    "letterA": "gate"
+   }
+  },
+  {
+   "id": "de38s_flip",
+   "title": "The XOR Trick Engineers Love #shorts",
+   "desc": "XOR with zero: nothing changes. XOR with one: it turns around.",
+   "tags": [
+    "toggle",
+    "programming",
+    "xor gate",
+    "logic gates"
+   ],
+   "ep": {
+    "id": "de38s_flip",
+    "small": "A NOT gate with a button",
+    "ask": "A XOR 1 = ?",
+    "ans": "the opposite of A",
+    "ansAt": "2.2",
+    "acc": "hex",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "netlab",
+       "acc": "hex",
+       "ins": [
+        {
+         "n": "A",
+         "x": -5.6,
+         "y": 2.7
+        },
+        {
+         "n": "K",
+         "x": -5.6,
+         "y": 1.2
+        }
+       ],
+       "gs": [
+        {
+         "n": "g1",
+         "k": "xor",
+         "x": -1.6,
+         "y": 1.95,
+         "s": 1.25,
+         "c": "hex",
+         "in": [
+          "A",
+          "K"
+         ]
+        }
+       ],
+       "outs": [
+        {
+         "of": "g1",
+         "n": "Y",
+         "x": 2.4,
+         "y": 1.95
+        }
+       ],
+       "st": [
+        {
+         "at": "1.1",
+         "v": "00"
+        },
+        {
+         "at": "1.2",
+         "v": "10"
+        },
+        {
+         "at": "2.1",
+         "v": "01"
+        },
+        {
+         "at": "2.2",
+         "v": "11"
+        }
+       ],
+       "tab": {
+        "x": 6.0,
+        "y": 3.2,
+        "heads": [
+         "A",
+         "K",
+         "Y"
+        ],
+        "w": 0.72,
+        "dy": 0.95
+       },
+       "v0": "10",
+       "labs": []
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.6,
+      "h": 0.7,
+      "v": [
+       [
+        "K is a button",
+        "0.1",
+        "soft"
+       ],
+       [
+        "K = 0:  0 → 0",
+        "1.1",
+        "bin"
+       ],
+       [
+        "K = 0:  1 → 1",
+        "1.2",
+        "bin"
+       ],
+       [
+        "K = 1:  0 → 1",
+        "2.1",
+        "red"
+       ],
+       [
+        "K = 1:  1 → 0",
+        "2.2",
+        "red"
+       ],
+       [
+        "LED on/off:  x = x ^ 1",
+        "3.1",
+        "oct"
+       ],
+       [
+        "one circuit adds and subtracts",
+        "3.2",
+        "dec"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "Can you switch a NOT gate on and off? Yes! Take an XOR, and |use the second input as a button, K.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "K is zero. |Zero goes in, zero comes out. |One goes in, one comes out. The bit simply goes through.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "Now press the button, K is one. |Zero goes in, one comes out. |And one goes in, zero comes out. The bit is turned around!",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "You need this all the time. |A blinking L E D: XOR with one, again and again. |And in a processor, this trick turns an adder into a subtractor.",
+      "cap": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "de38s_board",
+   "title": "How a Factory Finds a Mistake in One Second #shorts",
+   "desc": "Everything that's the same disappears.",
+   "tags": [
+    "quality control",
+    "pcb",
+    "factory",
+    "xor gate",
+    "logic gates"
+   ],
+   "ep": {
+    "id": "de38s_board",
+    "small": "Find the mistake in one second",
+    "ask": "Good board XOR new board = ?",
+    "ans": "only the mistakes",
+    "ansAt": "1.2",
+    "acc": "red",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "boarddiff",
+       "acc": "red",
+       "steps": [
+        "0.1",
+        "1.1"
+       ]
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.6,
+      "h": 0.7,
+      "v": [
+       [
+        "perfect, and new",
+        "0.1",
+        "soft"
+       ],
+       [
+        "the same = 0 = black",
+        "1.1",
+        "soft"
+       ],
+       [
+        "only the difference stays",
+        "1.2",
+        "red"
+       ],
+       [
+        "one part is missing",
+        "2.1",
+        "red"
+       ],
+       [
+        "one part isn't straight",
+        "2.2",
+        "red"
+       ],
+       [
+        "it never gets tired",
+        "3.1",
+        "bin"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "Here's a perfect board, |and a new one from the machine. Two mistakes are in it. Can you find them?",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "It's hard for your eyes, but easy for an XOR. It compares pixel by pixel. |Everything that's the same becomes black. |And only the difference stays!",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|One part is missing. |And another one isn't straight.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "A camera in the factory takes the picture, and the comparison needs less than a second. |It looks at thousands of boards a day, and it never gets tired.",
+      "cap": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "de38s_pointer",
+   "title": "Why You Never Lost the Mouse Pointer #shorts",
+   "desc": "And the second XOR brings the old picture back.",
+   "tags": [
+    "mouse pointer",
+    "computer history",
+    "graphics",
+    "xor gate",
+    "logic gates"
+   ],
+   "ep": {
+    "id": "de38s_pointer",
+    "small": "The arrow you always see",
+    "ask": "Black on black = invisible?",
+    "ans": "XOR turns every pixel",
+    "ansAt": "1.2",
+    "acc": "hex",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "cursorxor",
+       "acc": "hex",
+       "steps": [
+        "1.2",
+        "1.3"
+       ]
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.6,
+      "h": 0.7,
+      "v": [
+       [
+        "black on black?",
+        "0.1",
+        "red"
+       ],
+       [
+        "pixel XOR 1 = the opposite",
+        "1.1",
+        "dec"
+       ],
+       [
+        "on black: white",
+        "1.2",
+        "bin"
+       ],
+       [
+        "on letters: you see it, too",
+        "1.3",
+        "bin"
+       ],
+       [
+        "XOR once more …",
+        "2.1",
+        "dec"
+       ],
+       [
+        "… the old picture is back",
+        "2.2",
+        "bin"
+       ],
+       [
+        "no copy, no extra memory",
+        "3.1",
+        "oct"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "On old computers, there was a problem. A white arrow is invisible on white, and |a black one is invisible on black. What would you do?",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|Take an XOR! The pointer sends a one, and turns every pixel around. |On black, it becomes white. |And even on top of letters, you can see it.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "And now the best part. When the pointer moves away, |the XOR comes a second time. |Twice turned around is the old picture again!",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|So the computer didn't have to save the picture under the arrow. In a time when memory was very expensive, that was brilliant.",
+      "cap": ""
+     }
+    ]
+   }
+  }
+ ]
+}

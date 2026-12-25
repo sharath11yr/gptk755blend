@@ -1,0 +1,127 @@
+{
+ "lesson": "de86_priority_encoder",
+ "shorts": [
+  {
+   "id": "de86s_alarm",
+   "title": "How a Hospital Monitor Chooses the Right Alarm #shorts",
+   "desc": "A priority encoder: the highest input wins.",
+   "tags": [
+    "hospital",
+    "medicine",
+    "interrupt",
+    "priority encoder",
+    "digital electronics"
+   ],
+   "ep": {
+    "id": "de86s_alarm",
+    "small": "Three alarms at the same time",
+    "ask": "Which one does the screen show?",
+    "ans": "the most important one",
+    "ansAt": "2.1",
+    "acc": "red",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "monitor",
+       "acc": "red",
+       "st": [
+        {
+         "at": "0.1",
+         "on": [
+          0
+         ]
+        },
+        {
+         "at": "1.1",
+         "on": [
+          0,
+          1
+         ]
+        },
+        {
+         "at": "1.2",
+         "on": [
+          0,
+          1,
+          2
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.6,
+      "h": 0.7,
+      "v": [
+       [
+        "a loose cable: blue",
+        "0.1",
+        "oct"
+       ],
+       [
+        "the blood pressure falls: yellow",
+        "1.1",
+        "dec"
+       ],
+       [
+        "the heart stops: red!",
+        "1.2",
+        "red"
+       ],
+       [
+        "the highest one wins",
+        "2.1",
+        "bin"
+       ],
+       [
+        "1 X X → heart",
+        "2.2",
+        "red"
+       ],
+       [
+        "0 1 X → blood pressure",
+        "2.3",
+        "dec"
+       ],
+       [
+        "a normal encoder: nonsense",
+        "3.1",
+        "soft"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "A bed in a hospital. A small machine watches the heart. |The cable of the thermometer is loose. It says so, in blue.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|Now the blood pressure falls. That's more important, so it turns yellow. |And now the heart stops! Three alarms at the same time.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|But the screen shows only the most important one. |If the heart is one, it doesn't look at the others at all. |Only if the heart is fine, it looks at the blood pressure.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|A normal encoder would mix the numbers, and show nonsense. This one is called a priority encoder, and it's also in every processor, when many devices call at once.",
+      "cap": ""
+     }
+    ]
+   }
+  }
+ ]
+}

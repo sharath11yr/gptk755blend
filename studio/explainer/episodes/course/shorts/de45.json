@@ -1,0 +1,351 @@
+{
+ "lesson": "de45_cmos_inverter",
+ "shorts": [
+  {
+   "id": "de45s_potato",
+   "title": "Why This Clock Runs on Two Potatoes #shorts",
+   "desc": "CMOS: one of the two switches is always open.",
+   "tags": [
+    "potato clock",
+    "low power",
+    "cmos",
+    "transistor",
+    "inverter"
+   ],
+   "ep": {
+    "id": "de45s_potato",
+    "small": "A clock that runs on potatoes",
+    "ask": "2 potatoes, no battery. How?",
+    "ans": "never an open way to ground",
+    "ansAt": "2.3",
+    "acc": "dec",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "potato",
+       "acc": "dec",
+       "steps": [
+        "0.1",
+        "1.1"
+       ]
+      },
+      "off": "2.1"
+     },
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "2.1",
+      "set": {
+       "type": "cmosgate",
+       "acc": "bin",
+       "kind": "not",
+       "tab": false,
+       "x": -3.0,
+       "v0": "1",
+       "st": [
+        {
+         "at": "2.1",
+         "v": "0"
+        },
+        {
+         "at": "2.2",
+         "v": "1"
+        }
+       ],
+       "lines": []
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.6,
+      "h": 0.7,
+      "v": [
+       [
+        "no battery!",
+        "0.1",
+        "dec"
+       ],
+       [
+        "some millionths of an ampere",
+        "1.1",
+        "red"
+       ],
+       [
+        "it's enough!",
+        "1.2",
+        "bin"
+       ],
+       [
+        "A = 0: only the top is closed",
+        "2.1",
+        "bin"
+       ],
+       [
+        "A = 1: only the bottom",
+        "2.2",
+        "dec"
+       ],
+       [
+        "never both!",
+        "2.3",
+        "bin"
+       ],
+       [
+        "C = complementary",
+        "3.1",
+        "oct"
+       ],
+       [
+        "like day and night",
+        "3.2",
+        "soft"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "This isn't a joke. This clock |has no battery. It runs on two potatoes!",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "A potato with two metals gives you |only some millionths of an ampere. |But for this clock, it's enough. How can that be?",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "Look at one gate. There are two switches. |If A is zero, only the top one is closed. |If A is one, only the bottom one. |Never both! So there's never an open way from the voltage to ground, and almost no current flows.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "That's CMOS. |The C means complementary: two parts that complete each other, |like day and night. And every chip in your phone works like that.",
+      "cap": ""
+     }
+    ],
+    "letterA": "gate"
+   }
+  },
+  {
+   "id": "de45s_heat",
+   "title": "Why Your Phone Gets So Hot in a Game #shorts",
+   "desc": "The voltage counts twice.",
+   "tags": [
+    "smartphone",
+    "battery",
+    "gaming",
+    "cmos",
+    "transistor",
+    "inverter"
+   ],
+   "ep": {
+    "id": "de45s_heat",
+    "small": "Why your phone gets hot in a game",
+    "ask": "10 × faster, 1.5 × the voltage = ?",
+    "ans": "22.5 × the heat",
+    "ansAt": "2.2",
+    "acc": "red",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "phoneheat",
+       "acc": "red",
+       "steps": [
+        "1.1",
+        "1.2",
+        "2.1"
+       ]
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.6,
+      "h": 0.7,
+      "v": [
+       [
+        "every switching costs charge",
+        "0.1",
+        "dec"
+       ],
+       [
+        "reading: slow, low voltage",
+        "1.1",
+        "bin"
+       ],
+       [
+        "a game: 10 × faster",
+        "1.2",
+        "red"
+       ],
+       [
+        "and 1.5 × the voltage",
+        "1.3",
+        "red"
+       ],
+       [
+        "the voltage counts twice",
+        "2.1",
+        "dec"
+       ],
+       [
+        "10 × 1.5 × 1.5 = 22.5",
+        "2.2",
+        "red"
+       ],
+       [
+        "half the voltage = ¼ of the heat",
+        "3.1",
+        "bin"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "A chip needs almost no current, when nothing changes. So why does your phone get hot? Because |every switching costs a small portion of charge.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|You are reading a text: the chip switches slowly, and with a low voltage. |Now you start a game. Ten times faster! |And to be so fast, it also needs one and a half times the voltage.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|In the formula, the voltage counts twice. |Ten, times one point five, times one point five. It's more than twenty two times the heat!",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "And that's how your phone saves its battery. |Half the voltage, and only one quarter of the heat. So it goes down with the speed and the voltage, whenever it can.",
+      "cap": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "de45s_spark",
+   "title": "Why Chips Come in Silver Bags #shorts",
+   "desc": "For you, it's nothing. For a transistor, it's a bomb.",
+   "tags": [
+    "esd",
+    "antistatic",
+    "electronics tips",
+    "cmos",
+    "transistor",
+    "inverter"
+   ],
+   "ep": {
+    "id": "de45s_spark",
+    "small": "The spark that you don't feel",
+    "ask": "A door handle: how many volts?",
+    "ans": "3,000 V and more",
+    "ansAt": "1.1",
+    "acc": "dec",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "sparkbag",
+       "acc": "dec",
+       "steps": [
+        "1.1",
+        "2.1",
+        "3.1"
+       ]
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.6,
+      "h": 0.7,
+      "v": [
+       [
+        "a small shock",
+        "0.1",
+        "soft"
+       ],
+       [
+        "3,000 volts, or more!",
+        "1.1",
+        "red"
+       ],
+       [
+        "for you, it's nothing",
+        "1.2",
+        "soft"
+       ],
+       [
+        "the glass in a chip: very thin",
+        "2.1",
+        "oct"
+       ],
+       [
+        "a hole: the chip is dead",
+        "2.2",
+        "red"
+       ],
+       [
+        "touch grounded metal first",
+        "3.1",
+        "bin"
+       ],
+       [
+        "hold the body, not the legs",
+        "3.2",
+        "bin"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "Have you ever got |a small shock from a door handle?",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|That was three thousand volts, or even more. |For you, it's nothing, because the current is tiny and very short.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "But inside of every transistor, there's a very thin layer of glass. |For this glass, your spark is a bomb. |It burns a hole, and the chip is dead. Often you don't even feel it.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "That's why chips come in silver bags. Before you take one out, |touch some grounded metal. |And hold the chip at its body, not at the legs. Your next project will thank you.",
+      "cap": ""
+     }
+    ]
+   }
+  }
+ ]
+}
