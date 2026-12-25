@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { BIN, Ball, Box, Cam, D3, DEC, HEX, Lbl, OCT, RED, Tile, V3, WHITE, Wire, along, mix, pop } from "./engine";
 import { P, at, cam, col, cue, range } from "./helpers";
 import { Cyl } from "./system";
+import { Shot } from "./shot";
 const SOFT = "#9fb0c4", OFF = "#2a3543", DARK = "#1a2a3b", PI = Math.PI, cl = (x: number) => Math.max(0, Math.min(1, x)), sm = (x: number) => { const u = cl(x); return u * u * (3 - 2 * u); };
 const fit = (t: string, w: number, h: number) => Math.min(h, (w * 2.1) / Math.max(2, t.length));
 // program text: the font would melt "->" and "|=" into one sign, a tiny letter spacing stops that
@@ -68,6 +69,7 @@ const One: React.FC<{ T: any; o: O }> = ({ T, o }) => {
   const p = at(T), f = T.f, a0 = p(o.at || "+0.0", o.len || 14), off = o.till ? p(o.till, 10) : 0; if (a0 <= 0 || off >= 1) return null;
   const q = now(T, o), k = q.k as string, c = col(q.c || "white"), glide = ["line", "flow", "go", "arrow", "wave", "ana", "lbl"].includes(k), sc = q.s * (glide ? 1 : pop(a0) * (1 - off)), O1 = q.o * a0 * (1 - off), w = q.w as number, h = q.h as number, L = (Array.isArray(q.t) ? q.t : q.t != null ? [q.t] : []) as string[];
   const body = (() => { switch (k) {
+    case "img": return <Shot T={T} q={q} a={a0 * (1 - off)} />;
     case "lbl": return q.mono ? <Mono t={String(q.t)} pos={[0, 0, 0.1]} h={h || 0.5} color={c} o={O1} left={q.left} /> : <Lbl t={String(q.t)} pos={[0, 0, 0.1]} h={h || 0.5} color={c} o={O1} left={q.left} />;
     case "d3": return <D3 t={String(q.t)} size={h || 1} color={c} glow={0.3} />;
     case "num": return <Lbl t={`${q.a || ""}${(+q.v).toLocaleString("en-US", { minimumFractionDigits: q.dp || 0, maximumFractionDigits: q.dp || 0 })}${q.b || ""}`} pos={[0, 0, 0.1]} h={h || 0.7} color={c} mono={q.mono} left={q.left} />;

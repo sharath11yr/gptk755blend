@@ -3,3 +3,6 @@ Viewer has never used KiCad. Real program windows + 3D pictures. Two real projec
 Both are made by the scripts in `tools/` (paths point to the scratchpad work folder); schematic check (ERC) and board check (DRC) are clean.
 Plan, 10 parts: 1 what is a board, install, first start / 2 lamp schematic / 3 lamp board / 4 check, Gerber, order / 5 STM32 schematic / 6 placement / 7 tracks, ground plane, EMC / 8 rules, ERC, DRC, design review / 9 factory, BOM, soldering, first power / 10 own symbol and footprint, recap, questions.
 Next: window pictures of every step, picture kind for the lessons (new file), then write part 1.
+
+Pictures: `tools/gui.sh` starts the real program on the virtual screen (GDK_DPI_SCALE=1.45), `snap` saves; clean copies are in `public/kicad`. Lessons show them with `Im(...)` from head.py (new picture kind `img` in src/course/shot.tsx: zoom, frames, labels).
+Part 1 `k1_start.py` written, pictures checked.
