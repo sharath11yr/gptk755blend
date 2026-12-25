@@ -1,0 +1,5 @@
+# KiCad course (separate video, KiCad 10.0.9)
+Viewer has never used KiCad. Real program windows + 3D pictures. Two real projects: `project/lamp` (5 V, button, 330 ohm, LED) and `project/stm32board` (USB-C, 3.3 V, STM32F103C8T6, SWD, I2C, UART).
+Both are made by the scripts in `tools/` (paths point to the scratchpad work folder); schematic check (ERC) and board check (DRC) are clean.
+Plan, 10 parts: 1 what is a board, install, first start / 2 lamp schematic / 3 lamp board / 4 check, Gerber, order / 5 STM32 schematic / 6 placement / 7 tracks, ground plane, EMC / 8 rules, ERC, DRC, design review / 9 factory, BOM, soldering, first power / 10 own symbol and footprint, recap, questions.
+Next: window pictures of every step, picture kind for the lessons (new file), then write part 1.
