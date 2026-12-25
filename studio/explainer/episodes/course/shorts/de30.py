@@ -1,0 +1,33 @@
+from tallkit import *
+S = Shorts(__file__, "de30_hamming_code"); T = ("hamming code", "error correction")
+S.add("find", "One bit is wrong. Which one?", "1001111 came in", "1 + 2 = seat 3 is wrong", "2.1", "Find the Wrong Bit by Adding 1 and 2 #shorts", "Three guards, and their sum is the place.",
+ [pic("30", "find", {"0.1": "0.2", "0.2": "1.1", "0.3": "1.2", "0.4": "1.3", "1.1": "2.1", "1.2": "2.2"}), dict(k="txt", y=-1.7, h=0.68, v=[["7 seats, 3 guards: 1, 2, 4", "0.1", "soft"], ["one bit flips", "0.2", "red"], ["guard 1: three ones. Shouts!", "1.1", "red"], ["guard 2: three ones. Shouts!", "1.2", "red"], ["guard 4: two ones. Fine", "1.3", "bin"], ["1 + 2 = 3", "2.1", "dec"], ["flip seat 3 back", "2.2", "bin"], ["1 and 4 shout: seat 5", "3.1", "oct"]])],
+ "Seven bits, and three of them are guards: |one, two and four. |Now one bit flips. Can you find it?",
+ "Every guard counts the ones in its group. |Guard one: three ones. That's odd, so he shouts! |Guard two: three ones, he shouts, too. |Guard four: two ones, everything's fine.",
+ "Now add the guards who shout. |One plus two is three. |So seat three is wrong. Flip it back, and the word is perfect again!",
+ "|When one and four shout, it's seat five. The sum of the guards is always the place. And nobody has to send the word again.", tags=("error detection", *T), acc="red")
+S.add("liar", "Catch the liar", "Think of a number from 0 to 15", "2 + 4 = card 6 was the lie", "2.2", "This Game Always Finds the Lie #shorts", "Seven questions, one lie, and a Hamming code.",
+ [pic("30", "lie", {"0.1": "0", "0.2": "0.2", "1.1": "1.1"}, off="2.1", speed=18), pic("30", "lie2", {"0.1": "2.1", "0.2": "2.1", "0.3": "2.2", "1.1": "2.2", "1.2": "3.1"}, at="2.1"), dict(k="txt", y=-1.7, h=0.68, v=[["7 cards: is your number on it?", "0.1", "soft"], ["one time, you may lie", "0.2", "red"], ["yes = 1,  no = 0", "1.1", "dec"], ["1 1 1 0 1 0 1", "1.2", "dec"], ["guard 2 and guard 4 shout", "2.1", "red"], ["2 + 4 = 6: you lied here!", "2.2", "red"], ["seats 7 6 5 3: 1011 = 11", "3.1", "bin"]])],
+ "Think of a number. I have |seven cards, and I ask: is your number on this card? |But one time, you may lie.",
+ "|Yes, yes, yes, no, yes, no, yes. |Every yes is a one, and every no is a zero.",
+ "Now three guards count the ones in their groups. |Guard two and guard four shout. |Two plus four is six. You lied at card six!",
+ "|Flip it back, and read the four data seats. One zero one one. Your number is eleven! Each card is one bit of a Hamming code, and in the long video, you can see how to build the cards.", tags=("game", "math trick", *T), acc="hex")
+S.add("saturn", "No technician at Saturn", "50 wrong bits every hour?", "it repaired itself", "2.2", "The Memory That Repaired Itself at Saturn #shorts", "Cassini: 32 data bits, and 7 guards.",
+ [pic("30", "cass", {"0.1": "0", "0.2": "1.1", "0.3": "0.2", "1.1": "2.1"}), dict(k="txt", y=-1.6, h=0.7, v=[["more than 1 billion km away", "0.1", "soft"], ["particles hit the memory", "0.2", "red"], ["32 data bits", "1.1", "dec"], ["+ 7 guards", "1.2", "bin"], ["25 to 50 flips an hour", "2.1", "red"], ["found, and flipped back", "2.2", "bin"], ["13 years at Saturn", "3.1", "oct"]])],
+ "The spacecraft Cassini flew around Saturn, |more than one billion kilometers away. And out there, |tiny particles hit its memory, again and again.",
+ "In the memory, always |thirty two data bits sat together |with seven guards. Six normal guards, and one boss.",
+ "In a normal hour, |between twenty five and fifty bits flipped. |The guards found them, and flipped them back.",
+ "|That worked for thirteen years, without any technician. A small Hamming code protected its memory all the time.", tags=("cassini", "nasa", "saturn", "space", *T), acc="dec")
+S.add("count", "How many guards do you need?", "64 data bits: guards = ?", "7 guards", "2.2", "How Many Hamming Bits for 64 Data Bits? #shorts", "Every guard can shout or be silent.",
+ [pic("30", "count", {"0.1": "0.1", "0.2": "0.2", "0.3": "0.3"}, off="2.1", steps=["0.1", "0.2", "0.3", "1.2"]), dict(k="rows", y=2.5, gap=1.1, h=0.8, items=[dict(t="6 guards: 64 ways", at="2.1", c="soft"), dict(t="64 + 6 + 1 = 71: too many", at="2.1", c="red"), dict(t="7 guards: 128 ways", at="2.2", c="soft"), dict(t="64 + 7 + 1 = 72: fits!", at="2.2", c="bin")]), dict(k="txt", y=-1.9, h=0.68, v=[["3 guards: 8 different shouts", "0.1", "dec"], ["1 way means: all fine", "0.2", "bin"], ["7 ways point to 7 seats", "0.3", "dec"], ["7 seats − 3 guards = 4 data bits", "1.1", "soft"], ["2ᵏ ≥ data + k + 1", "1.2", "oct"], ["", "2.1"], ["+ 1 boss = 8:  72 bits", "3.1", "oct"], ["9 chips on the memory", "3.2", "oct"]])],
+ "Each guard can shout, or be silent. |So three guards have eight different ways. |One way means: all fine. |The other seven point to seven seats.",
+ "|Three seats are for the guards, so four are left for the data. |And that's the whole formula in your book.",
+ "Now sixty four data bits. |Six guards have sixty four ways. But they need seventy one. Too few! |Seven guards have one hundred twenty eight ways. That's enough.",
+ "Add one more guard, the boss, |and you have eight. Sixty four plus eight is seventy two. |Look at the memory of a server: you find nine chips, and not eight. Now you know why.", tags=("ecc memory", "server", *T), acc="dec")
+S.add("angry", "An angry engineer, 1947", "Why can't it repair itself?", "today, it does", "3.1", "The Weekend That Gave Us Error Correction #shorts", "Richard Hamming lost one weekend, and changed computers.",
+ [pic("30", "hook", {"0.1": "0", "0.2": "0.2", "1.1": "1.1"}, off="3.1"), pic("30", "ram", {"0.1": "3.1", "0.2": "3.1", "0.3": "3.2", "0.4": "3.2"}, at="3.1", steps=["3.1", "3.2", "3.2"]), dict(k="txt", y=-1.6, h=0.7, v=[["a long calculation on Friday", "0.1", "soft"], ["Monday: no result!", "0.2", "red"], ["“it finds the mistake …”", "1.1", "soft"], ["“… why not the place?”", "1.2", "dec"], ["1950: the Hamming code", "2.1", "bin"], ["in your new laptop: DDR5", "3.1", "oct"], ["128 data bits, 8 guards", "3.2", "bin"]])],
+ "It's Friday, in nineteen forty seven. Richard Hamming |gives his computer a long calculation for the weekend. On Monday, |there's no result. It found one mistake, and gave up.",
+ "He was angry. |If the machine can find out that there's a mistake, |why can't it find the place, and repair it?",
+ "Three years later, |he published the answer: the Hamming code.",
+ "And today? |It's inside the memory of new laptops. |Always one hundred twenty eight bits, with eight guards. Maybe your laptop has repaired itself while you were watching this.", tags=("richard hamming", "history", "ddr5", *T), acc="red")
+S.save()

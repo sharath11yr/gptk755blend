@@ -11,6 +11,7 @@ import { BG, BIN, Ball, Box, D3, DEC, Lbl, Meter, OCT, RED, Rig, Studio, Tile, V
 import { P, at, col, range } from "./helpers";
 import { LcdShow, kitSet } from "./kit";
 import { Rib } from "./signals";
+const wide = (s: string) => [...s].reduce((a, c) => a + (/[A-Z=+−→]/.test(c) ? 0.7 : /[0-9]/.test(c) ? 0.61 : /[ .,:;'|!()ilj]/.test(c) ? 0.31 : 0.55), 0); // about how wide a text is, in letters heights
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 type B = React.FC<{ T: any; b: any; p: ReturnType<typeof at> }>;
 const last = (v: any[], p: any) => { let k = -1; v.forEach((q, i) => { if (p(q[1], 1) > 0) k = i; }); return k; };
@@ -41,7 +42,7 @@ const K: Record<string, B> = {
   mark: ({ b, p }) => <Mark ok={!!b.ok} x={b.x || 0} y={b.y || 0} s={p(b.at, 14) * (1 - p(b.off, 8))} k={b.big} />,
   plate: ({ b, p }) => <Box size={[b.w, b.h, 0.12]} pos={[b.x || 0, b.y || 0, -0.25]} color={col(b.c || "#182231")} r={0.16} metal={0.3} s={pop(p(b.at, 16))} o={1 - p(b.off, 10)} />,
   // a strip that grows piece by piece: parts = [[length, cue, colour, text], ...], u = size of one
-  strip: ({ b, p }) => { const L = b.parts.reduce((s: number, q: any) => s + q[0], 0) * b.u; let x = (b.x || 0) - L / 2; return <>{b.parts.map(([n, c, q, t]: any, i: number) => { const o = p(c, 18), w = n * b.u, x0 = x; x += w; return o <= 0 ? null : <group key={i}><Box size={[Math.max(0.05, w * o - 0.04), b.h || 1, 0.7]} pos={[x0 + (w * o) / 2, b.y || 0, 0]} color={col(q)} r={0.05} metal={0.15} /><Lbl t={t} pos={[x0 + w / 2, (b.y || 0) + (w < 0.8 ? (b.h || 1) * (i % 2 ? -0.95 : 0.95) : 0), 0.42]} h={0.62} color={w < 0.8 ? col(q) : "#0b1017"} o={o} /></group>; })}</>; },
+  strip: ({ b, p }) => { const gone = 1 - p(b.off, 12); if (gone <= 0.01) return null; const L = b.parts.reduce((s: number, q: any) => s + q[0], 0) * b.u; let x = (b.x || 0) - L / 2; return <>{b.parts.map(([n, c, q, t]: any, i: number) => { const o = p(c, 18) * gone, w = n * b.u, x0 = x; x += w; return o <= 0 ? null : <group key={i}><Box size={[Math.max(0.05, w * o - 0.04), b.h || 1, 0.7]} pos={[x0 + (w * o) / 2, b.y || 0, 0]} color={col(q)} r={0.05} metal={0.15} /><Lbl t={t} pos={[x0 + w / 2, (b.y || 0) + (w < 0.8 ? (b.h || 1) * (i % 2 ? -0.95 : 0.95) : 0), 0.42]} h={0.62} color={w < 0.8 ? col(q) : "#0b1017"} o={o} /></group>; })}</>; },
   // a voltage cut into k levels; the signal sits on level v and shakes after the cue `noise`
   levels: ({ T, b, p }) => { const W = b.w || 6.4, H = b.h || 4.6, h = H / b.n, y0 = (b.y || 0) - H / 2, x = b.x || 0, o = p(b.at, 16) * (1 - p(b.off, 10)), nz = p(b.noise, 20), A = nz * (b.amp || 0.42), v = y0 + (b.v + (b.real ?? 0.5)) * h; if (o <= 0.01) return null; const pts = range(140).map((i) => { const u = i / 139, t = u * 40 - T.f * 0.5; return [x - W / 2 + u * W, v + A * (Math.sin(t * 1.7) * 0.5 + Math.sin(t * 3.1 + 1) * 0.32 + Math.sin(t * 0.63) * 0.35)] as [number, number]; }); const hit = b.hitAt ? p(b.hitAt) : 0;
     return <group scale={[1, o, 1]}>{range(b.n).map((i) => <group key={i}><Box size={[W, h - 0.05, 0.2]} pos={[x, y0 + (i + 0.5) * h, -0.12]} color={i === b.v ? "#1d5a49" : i === b.hit && hit > 0 ? "#7a2730" : i % 2 ? "#16202e" : "#1b2738"} r={0.02} /><Lbl t={b.names ? b.names[i] : String(i)} pos={[x - W / 2 - 0.42, y0 + (i + 0.5) * h, 0.1]} h={Math.min(0.75, h * 0.95)} color={i === b.v ? BIN : i === b.hit && hit > 0 ? RED : "#a9b6c6"} /></group>)}<Rib pts={pts} w={0.09} color={b.hit != null && hit > 0 ? RED : "#fff"} z={0.15} /></group>; },
@@ -63,7 +64,7 @@ export const TallShort: React.FC<{ ep: any }> = ({ ep }) => { const f = useCurre
   const [ready, setReady] = useState(false); const [h] = useState(() => delayRender("fonts"));
   useEffect(() => { Promise.all([...[500, 600, 700].map((w) => `${w} 96px Inter`), '500 96px "JetBrains Mono"'].map((x) => document.fonts.load(x))).then(() => { setReady(true); continueRender(h); }); }, [h]);
   const T = makeClock(ep.beats, f, true), p = at(T), acc = col(ep.acc || "bin"), a = p(ep.ansAt, 12), starts: number[] = []; let s0 = 0; for (const b of ep.beats) { starts.push(s0); s0 += b.frames; }
-  const cur = pieces(ep.beats[T.b]).filter(([, k]) => T.bf >= k - 2).pop() || pieces(ep.beats[T.b])[0]; const ask = a > 0.3 ? ep.ans : ep.ask, big = Math.min(132, 960 / (Math.max(ep.ans.length, ep.ask.length) * 0.56));
+  const cur = pieces(ep.beats[T.b]).filter(([, k]) => T.bf >= k - 2).pop() || pieces(ep.beats[T.b])[0]; const ask = a > 0.3 ? ep.ans : ep.ask, big = Math.min(132, 960 / Math.max(wide(ep.ans), wide(ep.ask)));
   return <AbsoluteFill style={{ background: BG, fontFamily: SANS }}>
     {ready && <ThreeCanvas width={1080} height={1920} shadows={{ type: THREE.PCFSoftShadowMap } as any} camera={{ fov: 52, near: 0.1, far: 120 }} gl={{ antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.15 } as any}>
       <Studio floor={-4.6} acc={acc} /><Rig keys={(ep.cam || [["0.0", 0, 0.7, 15.4, 0, 0, 0]]) as any} T={T} />{ep.blocks.map((b: any, i: number) => { const C = K[b.k]; if (!C) throw new Error("no block " + b.k); return <C key={i} T={T} b={b} p={p} />; })}</ThreeCanvas>}

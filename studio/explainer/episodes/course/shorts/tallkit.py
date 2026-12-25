@@ -17,7 +17,7 @@ def cues(o, nested=False):
 class Shorts:
     def __init__(s, file, lesson): s.p, s.lesson, s.L = pathlib.Path(file).with_suffix(".json"), lesson, []
     def add(s, name, small, ask, ans, ansAt, title, desc, blocks, *say, tags=(), acc="bin", letterA=False):   # letterA: a hexadecimal Short, A is the letter and not the article
-        id = f"{s.lesson[:4]}s_{name}"; beats = [dict(scene="s", say=" ".join(b.split()), cap="") for b in say]; n = [b["say"].count("|") for b in beats]; w = sum(len(b["say"].replace("|", "").split()) for b in beats)
+        id = f"{s.lesson.split(chr(95))[0]}s_{name}"; beats = [dict(scene="s", say=" ".join(b.split()), cap="") for b in say]; n = [b["say"].count("|") for b in beats]; w = sum(len(b["say"].replace("|", "").split()) for b in beats)
         for r in [ansAt, *cues({"items": blocks})]:
             if r == "0": continue
             assert CUE.match(r), f"{id}: cue {r!r}"; b, c = map(int, r.split(".")); assert b < len(n) and c <= n[b], f"{id}: no cue {r}, beats have {n}"
@@ -41,4 +41,6 @@ def pic(lesson, scene, cues, y=1.05, s=0.5, at="0", x=0, off=None, drop=(), **ov
         if isinstance(v, list): return [b for b in (go(a, k) for a in v) if b is not None]
         if isinstance(v, str) and (k in TIMES or k in LISTS) and C.match(v): return cues.get(v, "0" if v == "+0.0" else None)
         return v
-    d = go(e["sets"][scene]); d.update(over); return dict(k="set", x=x, y=y, s=s, at=at, set=d, **({"off": off} if off else {}))
+    src = e["sets"][scene]; d = go(src); d.update(over); lost = [k for k, v in src.items() if k not in drop and (k not in d or k == "steps" and len(d[k]) < len(v))]
+    if lost: print(f"  LOST in {lesson} {scene}: {lost}")  # a cue of the lesson without a cue here: mostly the picture stays away
+    return dict(k="set", x=x, y=y, s=s, at=at, set=d, **({"off": off} if off else {}))

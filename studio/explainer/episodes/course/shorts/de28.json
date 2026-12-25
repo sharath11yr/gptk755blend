@@ -1,0 +1,467 @@
+{
+ "lesson": "de28_code_conversion",
+ "shorts": [
+  {
+   "id": "de28s_scale",
+   "title": "Why Does This Scale Show 27 Instead of 39? #shorts",
+   "desc": "Nothing is broken. The display speaks another language.",
+   "tags": [
+    "display",
+    "binary to bcd",
+    "code conversion",
+    "bcd"
+   ],
+   "ep": {
+    "id": "de28s_scale",
+    "small": "39 grams, and it shows 27",
+    "ask": "What's wrong with this scale?",
+    "ans": "100111 = 39, or “27” in hex",
+    "ansAt": "2.2",
+    "acc": "red",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "kscale",
+       "acc": "red",
+       "show": "0",
+       "bread": "0.1",
+       "bitsAt": "1.1",
+       "wrong": "0.2",
+       "ok": "3.1"
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.6,
+      "h": 0.7,
+      "v": [
+       [
+        "39 g of bread",
+        "0.1",
+        "soft"
+       ],
+       [
+        "the display says 27 !",
+        "0.2",
+        "red"
+       ],
+       [
+        "32 + 4 + 2 + 1 = 39",
+        "1.1",
+        "dec"
+       ],
+       [
+        "the display cuts: 10 | 0111",
+        "2.1",
+        "red"
+       ],
+       [
+        "2, and 7",
+        "2.2",
+        "red"
+       ],
+       [
+        "it wants BCD: 0011 1001",
+        "3.1",
+        "bin"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "On this kitchen scale lies |a piece of bread, thirty nine grams. |But the display shows twenty seven! What's wrong?",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "The chip inside knows the right number: |one zero zero, one one one. That's thirty nine.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "But the display always takes four bits for one digit. |It cuts one zero, and zero one one one. |Two, and seven!",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "Nothing is broken. They only speak two languages. |The display wants B C D: zero zero one one, one zero zero one. So the chip needs a small translator.",
+      "cap": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "de28s_dabble",
+   "title": "Double Dabble: Binary to BCD Without Division #shorts",
+   "desc": "Is the digit five or more? Then add three before the push.",
+   "tags": [
+    "double dabble",
+    "fpga",
+    "code conversion",
+    "bcd"
+   ],
+   "ep": {
+    "id": "de28s_dabble",
+    "small": "Dividing without dividing",
+    "ask": "How does a chip find 3 and 9?",
+    "ans": "shift, and add 3",
+    "ansAt": "2.4",
+    "acc": "oct",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "dabble",
+       "acc": "oct",
+       "dgts": "100111",
+       "show": "0",
+       "ops": [
+        {
+         "at": "1.1",
+         "k": "s"
+        },
+        {
+         "at": "1.1",
+         "k": "s",
+         "d": 24
+        },
+        {
+         "at": "1.1",
+         "k": "s",
+         "d": 48
+        },
+        {
+         "at": "1.2",
+         "k": "s"
+        },
+        {
+         "at": "2.1",
+         "k": "a"
+        },
+        {
+         "at": "2.2",
+         "k": "s"
+        },
+        {
+         "at": "2.3",
+         "k": "a"
+        },
+        {
+         "at": "2.4",
+         "k": "s"
+        }
+       ]
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.7,
+      "h": 0.68,
+      "v": [
+       [
+        "100111, but no division",
+        "0.1",
+        "soft"
+       ],
+       [
+        "push the bits: 1, 2, 4",
+        "1.1",
+        "dec"
+       ],
+       [
+        "push: 9",
+        "1.2",
+        "dec"
+       ],
+       [
+        "9 is 5 or more: + 3 = 12",
+        "2.1",
+        "red"
+       ],
+       [
+        "push: 1 and 9",
+        "2.2",
+        "dec"
+       ],
+       [
+        "9 again: + 3",
+        "2.3",
+        "red"
+       ],
+       [
+        "push: 3 and 9!",
+        "2.4",
+        "bin"
+       ],
+       [
+        "+3, then doubled: +6",
+        "3.1",
+        "oct"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "A chip has thirty nine in binary, and |it needs the digits three and nine. But it can't divide. What now?",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|It pushes the bits into a box, one after the other. One, two, four, |nine.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "Before each push, it asks: is a digit five or more? |Nine, yes, so add three. |Push: one and nine. |Nine again, add three. |Push: three and nine. Finished!",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "Why three? |The push makes it double, so it becomes six. And six is exactly the jump over the forbidden codes. This trick is called shift and add three.",
+      "cap": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "de28s_qr",
+   "title": "How a QR Code Saves Two Bits Every Time #shorts",
+   "desc": "Three digits together, as one binary number.",
+   "tags": [
+    "qr code",
+    "code conversion",
+    "bcd"
+   ],
+   "ep": {
+    "id": "de28s_qr",
+    "small": "Every bit is expensive",
+    "ask": "3 digits in how many bits?",
+    "ans": "a QR code needs only 10",
+    "ansAt": "2.2",
+    "acc": "oct",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "qrnum",
+       "acc": "oct",
+       "dgts": "973",
+       "show": "0",
+       "steps": [
+        "0",
+        "1.1",
+        "2.1"
+       ]
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.6,
+      "h": 0.7,
+      "v": [
+       [
+        "973 from a ticket",
+        "0.1",
+        "soft"
+       ],
+       [
+        "BCD: 4 bits for a digit",
+        "1.1",
+        "soft"
+       ],
+       [
+        "3 × 4 = 12 bits",
+        "1.2",
+        "red"
+       ],
+       [
+        "one number up to 999",
+        "2.1",
+        "dec"
+       ],
+       [
+        "2¹⁰ = 1,024: 10 bits!",
+        "2.2",
+        "bin"
+       ],
+       [
+        "biggest QR code: 7,089 digits",
+        "3.1",
+        "oct"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "A QR code should store |the digits nine, seven, three. How many bits does it need?",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "In B C D, |each digit has four bits. |Three digits: twelve bits.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "But a QR code takes |all three together, as one number. It's never bigger than nine hundred ninety nine. |And ten bits can count to one thousand twenty three. So ten bits are enough!",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "Two bits saved, again and again. |So the biggest QR code can store more than seven thousand digits. Look at your next train ticket.",
+      "cap": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "de28s_trip",
+   "title": "Excess-3 to Gray in Three Small Steps #shorts",
+   "desc": "Four houses, three bridges. You just walk.",
+   "tags": [
+    "excess 3 to gray",
+    "code conversion",
+    "bcd"
+   ],
+   "ep": {
+    "id": "de28s_trip",
+    "small": "An exam question without a table",
+    "ask": "Excess-3 1000 0101 → Gray?",
+    "ans": "101110",
+    "ansAt": "2.2",
+    "acc": "red",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "fourhouses",
+       "acc": "red",
+       "from": 3,
+       "vals": [
+        "101110",
+        "110100",
+        "01010010",
+        "10000101"
+       ],
+       "trip": [
+        {
+         "at": "1.1",
+         "to": 2
+        },
+        {
+         "at": "1.2",
+         "to": 1
+        },
+        {
+         "at": "2.1",
+         "to": 0
+        }
+       ],
+       "how": [
+        "neighbours",
+        "52",
+        "− 3"
+       ],
+       "says": [
+        "",
+        "52",
+        "5 and 2",
+        "8 and 5"
+       ]
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.6,
+      "h": 0.7,
+      "v": [
+       [
+        "four codes, three bridges",
+        "0.1",
+        "soft"
+       ],
+       [
+        "8 and 5, − 3 each: 5 and 2",
+        "1.1",
+        "dec"
+       ],
+       [
+        "52 = 32 + 16 + 4 = 110100",
+        "1.2",
+        "bin"
+       ],
+       [
+        "same = 0, different = 1",
+        "2.1",
+        "soft"
+       ],
+       [
+        "101110",
+        "2.2",
+        "oct"
+       ],
+       [
+        "and back: the same bridges",
+        "3.1",
+        "bin"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "Convert this Excess three number to Gray code. |Many students look for a big table. You just walk over three bridges.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|The first bridge: eight and five, take three away from each digit. Five and two. |The second bridge: fifty two in binary, one one zero, one zero zero.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|The third bridge: look at the neighbours. Copy the one. The same, different, different, different, the same: |one zero one, one one zero.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|And the way back uses the same bridges in the other direction. Three small steps, and you never need a table.",
+      "cap": ""
+     }
+    ]
+   }
+  }
+ ]
+}
