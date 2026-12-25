@@ -121,3 +121,15 @@ Real questions from the GeeksforGeeks quiz pages (2010 to 2026). Each answer is 
 97. GATE 2026: Consider a 2-bit saturating up/down counter that performs the saturating up count when the input P is 0, and the saturating down count when P is 1. The Next State table o… **Key: [Tex]\begin{aligned} D_1 &= \bar{P}Q_1 + \bar{P}Q_0 + Q_1Q_0**
 98. GATE 2023 (picture): Consider a sequential digital circuit consisting of T flip-flops and D flip-flops as shown in the figure. CLKIN is the clock input to the circuit. At the beginning, Q1, Q… **Key: (0, 0, 1)**
 99. GATE 2018 (picture): Consider the sequential circuit shown in the figure, where both flip-flops used are positive edge-triggered D flip-flops. Flip Flops The number of states in the state tra… **Key: 2**
+
+## Official GATE ECE 2026 paper (from gate2027.iitm.ac.in; figures and keys: ec2026.pdf, eck2026.pdf)
+Make these right after the matching topic of the list above; read the figure in the PDF, never draw it from memory.
+- Q.20: logic function of a circuit with the inputs A and B (figure)
+- Q.27: flip-flops of a ripple counter that counts from 0 to 64 (more than one answer)
+- Q.35: negative edge triggered JK flip-flop, J = K = 1, 10 cycles a second (figure)
+- Q.48: f(x,y,z) built with a 4:1 multiplexer (figure)
+- Q.49: shift-left register and a D flip-flop on one clock, content after the 5th edge (figure)
+- Q.56: four-variable Boolean function
+
+## Written so far
+gq001 = no. 82; gq002–gq007 = no. 1, 2, 4, 3, 5, 6; gq008 = 8; gq009 = 9; gq010 = 10; gq011 = 7; gq012 = 11; gq013 = 12; gq014 = 13; gq015 = 14; gq016 = 15; gq017 = 16; gq018 = 17. Next: gq019 = 18 (overflow formula), gq020 = 19 …
