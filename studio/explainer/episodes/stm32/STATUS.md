@@ -4,3 +4,5 @@
 - Every part: voice, check, render (one after another, workflow `stm32.yml` in `gptk753c`, release `stm32-course`). Then stage `final` with all 13 names in order, then the private upload (`stm32_upload.yml` in `aptk752zx`).
 - DONE: all 13 parts rendered, checked and joined (2:33:31), uploaded as PRIVATE: https://youtu.be/OSbX4J3SjNc . It becomes public only when the owner says yes.
 - VERSION 2 (owner: add what was missing, from the very base, whole architecture of chip and RTOS, connect everything): new parts s0_from_zero (first), then after s13: s14_architecture, s15_deeper_wires, s16_rtos_inside, s17_connected. Join all 18 in this order, upload again as private (state/stm32_course_v2.json). The first private upload stays until the owner deletes it.
+
+Version 2 (18 parts, 3:28:10) uploaded as private: https://youtu.be/7eW0Wf4uOQ4 . Public only after the owner's yes. The older private upload OSbX4J3SjNc may be deleted by the owner.
