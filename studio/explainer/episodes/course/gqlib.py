@@ -20,7 +20,7 @@ def cues(b):
         elif k == "items": 
             for q in v: yield from cues(q)
         elif k in ("lit", "ptr"): yield from (x for x in v if x)
-        elif isinstance(v, str) and (k in ("at", "off", "rat", "noise", "on", "till", "hot", "cool", "fin", "ho") or k.endswith("At") or k == "ptrOff"): yield v
+        elif isinstance(v, str) and (k in ("at", "off", "rat", "noise", "on", "till", "hot", "cool", "fin", "ho", "go", "border") or k.endswith("At") or k == "ptrOff"): yield v
 T = lambda c: (0, 0) if c in (None, "0") or str(c)[0] == "+" else tuple(map(int, c.split(".")))
 def boxes(b):
     """(x0, y0, x1, y1, from, to, name) of the things that carry text"""
@@ -44,6 +44,8 @@ def boxes(b):
     elif k == "num":
         for i, q in enumerate(b["v"]):
             if q[0]: s = min(b.get("size", 1.9), 7.3 / (0.8 * len(q[0]))); yield box(x, y, wid(q[0], s * 1.45), s * 0.8, T(q[1]), min(end, T(b["v"][i + 1][1]) if i + 1 < len(b["v"]) else INF), q[0])
+    elif k == "circle": R = b.get("r", 2.55); yield box(x, b.get("y", 1.75), 2 * R + 1.9, 2 * R + 1.3, T(b["at"]), end, "circle")
+    elif k == "shift": yield box(x, y, len(b["t"]) * b.get("w", .7) * 1.12, b.get("w", .7) * 1.22, T(b["at"]), end, "shift " + b["t"])
     elif k == "block" and b.get("t"): yield box(x, y + b.get("ty", 0), wid(b["t"], b.get("th", 0.5)), b.get("th", 0.5) * 0.7, T(b["at"]), end, b["t"])
     elif k == "regroup":
         import math; d = b.get("r", 0.17) * 2.3; W = b.get("W", 9)
@@ -82,7 +84,9 @@ class G(Lesson):
         s.board("home", "Your turn", bl + pic, (say, f"{len(cards)} questions for you"), acc="bin")
     def end(s, say, cap): s.scene("end", "", dict(type="end"), (say + " This is Get Your Roots. See you in the next question.", cap))
     def done(s, early=()):
-        s.opening(early=list(early)); s.save()
+        first = lambda b: min([T(b["at"])] if b.get("at") else [T(q["at"]) if isinstance(q, dict) else T(q[1]) for q in b.get("v") or b.get("st") or b.get("items") or b.get("parts")])
+        empty = [k for k, v in s.ep["sets"].items() if v["type"] == "board" and not any(first(b) == (0, 0) and b["k"] != "plate" for b in v["blocks"])]  # nothing on stage at the start: the first cue comes at once
+        s.opening(early=[*early, *[k for k in empty if k not in early]]); s.save()
 txt = lambda t, x, y, at, c="white", h=0.6, off=None, **k: dict(k="txt", t=t, x=x, y=y, at=at, c=c, h=h, **({"off": off} if off else {}), **k)
 say = lambda v, x, y, h=0.6, c="white", off=None: dict(k="txt", x=x, y=y, h=h, c=c, v=v, **({"off": off} if off else {}))
 tiles = lambda t, x, y, at, w=1.0, c="bin", off=None, **k: dict(k="tiles", t=t, x=x, y=y, at=at, w=w, c=c, **({"off": off} if off else {}), **k)

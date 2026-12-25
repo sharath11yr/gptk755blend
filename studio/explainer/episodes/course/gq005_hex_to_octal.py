@@ -26,4 +26,4 @@ L.doubt("Can I add the zeros at the right side?", [tiles("1", -5.4, 3.6, "0", 1.
 L.turn([["FFFF in hex → octal?", "hex"], ["52 in octal → hex?", "oct"], ["A5 in hex → octal?", "bin"]], "Now you. |One: F, F, F, F in octal. |Two: and now the other way. Five, two in octal. What is it in hexadecimal? |Three: A five in octal. Write your answers in the comments.",
   [tiles("????", 4.9, 3.0, "0", 0.85, "bin"), txt("hex: 4 bits", 4.9, 1.9, "0", "hex", 0.5), tiles("???", 4.9, 0.7, "0", 0.85, "bin"), txt("octal: 3 bits", 4.9, -0.4, "0", "oct", 0.5)])
 L.end("Open in fours, close in threes, from the right side.", "Open in 4, close in 3")
-L.done()
+L.done(["m1"])
