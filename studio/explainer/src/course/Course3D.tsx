@@ -48,5 +48,5 @@ export const CourseThumb: React.FC<{ ep: any; t: any }> = ({ ep, t }) => { const
   <AbsoluteFill style={{ WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%)", transform: `translate(${t.x ?? 0}%, ${t.y ?? 13}%) scale(${t.scale ?? 0.94})` }}><Course3D ep={{ ...ep, bare: true }} /></AbsoluteFill>
   <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 250, background: `linear-gradient(180deg, ${BG} 0%, ${BG} 72%, transparent 100%)` }} />
   <div style={{ position: "absolute", left: 0, right: 0, top: 34, textAlign: "center", whiteSpace: "nowrap", fontWeight: 700, letterSpacing: -2, lineHeight: 1.1, fontSize: t.size ?? Math.min(130, 1130 / (n * 0.635)) }}><span style={{ color: "#fff" }}>{t.lines[0]} </span><span style={{ color: "#ffb547" }}>{t.lines[1]}</span></div>
-  <div style={{ position: "absolute", left: 40, bottom: 30, background: "#ffb547", color: "#0b0f16", borderRadius: 10, padding: "8px 22px", fontSize: 34, fontWeight: 700 }}>Lesson {t.n}</div>
+  <div style={{ position: "absolute", left: 40, bottom: 30, background: "#ffb547", color: "#0b0f16", borderRadius: 10, padding: "8px 22px", fontSize: 34, fontWeight: 700 }}>{t.word || "Lesson"} {t.n}</div>
 </AbsoluteFill>; };

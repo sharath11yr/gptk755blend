@@ -117,15 +117,16 @@ def check(video, props):
 
 
 def info(ep, props):
-    P = next(x for x in J(C / "publish.json") if x["ep"] == ep); e = J(props)["ep"]; t = 0; ch = []; last = None
+    gate = ep.startswith("gq"); P = next(x for x in J(C / ("publish_gate.json" if gate else "publish.json")) if x["ep"] == ep); e = J(props)["ep"]; t = 0; ch = []; last = None
     for b in e["beats"]:
-        name = e["chapters"].get(b["scene"]) or ("Introduction" if not ch else "Next lesson" if b["scene"] == "end" else None)
+        name = e["chapters"].get(b["scene"]) or ("Introduction" if not ch else ("Next question" if ep.startswith("gq") else "Next lesson") if b["scene"] == "end" else None)
         if b["scene"] != last and name and (not ch or (name != ch[-1][1] and t / 30 - ch[-1][0] >= 10)): ch.append((t / 30, name))
         last = b["scene"]; t += b["frames"]
     if len(ch) > 1 and t / 30 - ch[-1][0] < 10: ch.pop()
     ts = "\n".join(f"{int(s) // 60}:{int(s) % 60:02d} {n[0].upper() + n[1:]}" for s, n in ch); n = P["n"]
     desc = f"{P['desc']}\n\nIn this lesson:\n{ts}\n\nThis is lesson {n} of the complete Digital Electronics course by GetYr (Get Your Roots), for diploma and engineering students. We start from zero, one topic at a time, with 3D pictures, worked examples, real devices and the doubts that students usually have. Watch the lessons in order: every lesson builds on the last one.\n\nWrite your answers to the practice questions in the comments.\n\n#digitalelectronics #electronics #engineering"
-    print(json.dumps(dict(ep=ep, n=n, title=P["title"][:100], description=desc[:4900], tags=P["tags"] + ["digital electronics", "digital electronics full course", "ece", "gate ece", "diploma electronics", "getyr"], playlist="Digital Electronics: Complete Course", seconds=round(t / 30), key=videokey(ep)), ensure_ascii=False, indent=1))
+    if gate: desc = f"{P['desc']}\n\nIn this video:\n{ts}\n\nThis is question {n} of GATE Questions, Step by Step by GetYr (Get Your Roots): one question, one video, explained from zero with 3D pictures. New to the topic? Start with our complete Digital Electronics course.\n\nWrite your answers to the practice questions in the comments.\n\n#gate #digitalelectronics #engineering"
+    print(json.dumps(dict(ep=ep, n=n, title=P["title"][:100], description=desc[:4900], tags=P["tags"] + ["digital electronics", "digital electronics full course", "ece", "gate ece", "diploma electronics", "getyr"], playlist="GATE Digital Electronics: One Question, One Video" if gate else "Digital Electronics: Complete Course", seconds=round(t / 30), key=videokey(ep)), ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
