@@ -1,0 +1,971 @@
+{
+ "id": "gq063",
+ "title": "GATE 2019: the minimum number of NOR gates",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "wrong": "The usual way: ring the ones",
+  "zeros": "Better: ring the zeros",
+  "build": "Every bracket is one gate",
+  "less": "Are two gates possible?",
+  "fast": "The fast way: which gates do I have?",
+  "trap": "The mistake: XNOR needs 4 NOR gates",
+  "m1": "The exclusive OR with NOR gates",
+  "m2": "F = X + Y·Z with NOR gates",
+  "real": "The same idea in Minecraft: everything from torches",
+  "d1": "Common doubt: Why do two NORs make an AND at the end?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "set",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "at": "0",
+     "set": {
+      "type": "kmap",
+      "acc": "bin",
+      "vars": "PQRS",
+      "ys": "1010010110100101",
+      "X": -3.7,
+      "Y": 1.6,
+      "w": 1.25,
+      "h": 1.0,
+      "grs": [],
+      "mark": "0"
+     }
+    },
+    {
+     "k": "txt",
+     "t": "Σm(0,2,5,7,8,10,13,15)",
+     "x": 4.5,
+     "y": 3.8,
+     "at": "0",
+     "c": "dec",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "2-input NOR gates,",
+     "x": 4.5,
+     "y": 2.5,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "bars are for free",
+     "x": 4.5,
+     "y": 1.8,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "minimum number = ?",
+     "x": 4.5,
+     "y": 0.6,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.56
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "top": "GATE QUESTIONS, STEP BY STEP",
+   "sub": "Digital Electronics · GATE 2019 · 2 marks",
+   "n": 1,
+   "text": "Three Gates for Eight Ones",
+   "size": 0.86
+  },
+  "wrong": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "set",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "at": "0",
+     "set": {
+      "type": "kmap",
+      "acc": "bin",
+      "vars": "PQRS",
+      "ys": "1010010110100101",
+      "X": -3.7,
+      "Y": 1.6,
+      "w": 1.25,
+      "h": 1.0,
+      "grs": [
+       {
+        "at": "0.1",
+        "m": [
+         0,
+         2,
+         8,
+         10
+        ],
+        "c": "oct"
+       },
+       {
+        "at": "0.1",
+        "m": [
+         5,
+         7,
+         13,
+         15
+        ],
+        "c": "bin"
+       }
+      ],
+      "mark": "0"
+     }
+    },
+    {
+     "k": "expr",
+     "e": "Q·S + ~Q·~S",
+     "x": 4.5,
+     "y": 3.7,
+     "at": "0.1",
+     "h": 0.72
+    },
+    {
+     "k": "txt",
+     "t": "NOR for Q·S",
+     "x": 4.5,
+     "y": 2.6,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "NOR for Q̅·S̅",
+     "x": 4.5,
+     "y": 1.9,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "then an OR = 2 NORs",
+     "x": 4.5,
+     "y": 1.0,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "2 + 2  =  4 gates.    Can we do better?",
+     "x": 0,
+     "y": -1.4,
+     "at": "0.4",
+     "c": "dec",
+     "h": 0.65
+    }
+   ]
+  },
+  "zeros": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "set",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "at": "0",
+     "set": {
+      "type": "kmap",
+      "acc": "bin",
+      "vars": "PQRS",
+      "ys": "1010010110100101",
+      "X": -3.7,
+      "Y": 1.6,
+      "w": 1.25,
+      "h": 1.0,
+      "grs": [
+       {
+        "at": "0.2",
+        "m": [
+         4,
+         6,
+         12,
+         14
+        ],
+        "c": "red"
+       },
+       {
+        "at": "0.3",
+        "m": [
+         1,
+         3,
+         9,
+         11
+        ],
+        "c": "dec"
+       }
+      ],
+      "mark": "0"
+     }
+    },
+    {
+     "k": "txt",
+     "t": "NOR-NOR = OR-AND",
+     "x": 4.5,
+     "y": 3.8,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.56
+    },
+    {
+     "k": "txt",
+     "t": "so we want brackets",
+     "x": 4.5,
+     "y": 3.0,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "expr",
+     "e": "(~Q + S)",
+     "x": 4.5,
+     "y": 1.8,
+     "at": "0.2",
+     "h": 0.85
+    },
+    {
+     "k": "expr",
+     "e": "(Q + ~S)",
+     "x": 4.5,
+     "y": 0.6,
+     "at": "0.3",
+     "h": 0.85
+    },
+    {
+     "k": "expr",
+     "e": "F = (~Q + S)·(Q + ~S)",
+     "x": 0,
+     "y": -1.3,
+     "at": "0.4",
+     "h": 0.88
+    }
+   ]
+  },
+  "build": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "set",
+     "x": -1.2,
+     "y": 2.2,
+     "s": 0.95,
+     "at": "0",
+     "set": {
+      "type": "netlab",
+      "ins": [
+       {
+        "n": "Q'",
+        "x": -4.6,
+        "y": 1.9
+       },
+       {
+        "n": "S",
+        "x": -4.6,
+        "y": 1.0
+       },
+       {
+        "n": "Q",
+        "x": -4.6,
+        "y": -1.0
+       },
+       {
+        "n": "S'",
+        "x": -4.6,
+        "y": -1.9
+       }
+      ],
+      "gs": [
+       {
+        "n": "a",
+        "k": "nor",
+        "x": -1.2,
+        "y": 1.45,
+        "in": [
+         "Q'",
+         "S"
+        ]
+       },
+       {
+        "n": "b",
+        "k": "nor",
+        "x": -1.2,
+        "y": -1.45,
+        "in": [
+         "Q",
+         "S'"
+        ]
+       },
+       {
+        "n": "c",
+        "k": "nor",
+        "x": 2.6,
+        "y": 0,
+        "in": [
+         [
+          "a",
+          0.9
+         ],
+         [
+          "b",
+          0.9
+         ]
+        ]
+       }
+      ],
+      "outs": [
+       {
+        "of": "c",
+        "n": "F",
+        "x": 5.4,
+        "y": 0
+       }
+      ],
+      "st": [
+       {
+        "at": "0",
+        "v": "1010"
+       },
+       {
+        "at": "0.1",
+        "v": "1100"
+       },
+       {
+        "at": "0.2",
+        "v": "0011"
+       },
+       {
+        "at": "0.3",
+        "v": "0101"
+       }
+      ]
+     }
+    },
+    {
+     "k": "txt",
+     "t": "2 brackets:  2 NOR",
+     "x": 5.7,
+     "y": 4.2,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "together:  1 NOR",
+     "x": 5.7,
+     "y": 3.4,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "3 gates",
+     "x": 5.7,
+     "y": 2.2,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "the bars in the middle cancel each other",
+     "x": 0,
+     "y": -0.7,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.62
+    }
+   ]
+  },
+  "less": {
+   "type": "board",
+   "acc": "oct",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "F needs   Q,  Q̅,  S  and  S̅",
+     "x": 0,
+     "y": 4.0,
+     "at": "0",
+     "c": "dec",
+     "h": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "2 gates have only 3 free inputs",
+     "x": 0,
+     "y": 2.7,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.68
+    },
+    {
+     "k": "txt",
+     "t": "one input is used for the connection",
+     "x": 0,
+     "y": 1.7,
+     "at": "0.1",
+     "c": "soft",
+     "h": 0.58
+    },
+    {
+     "k": "txt",
+     "t": "F is one for 00 and 11,  and that isn't enough wires",
+     "x": 0,
+     "y": 0.4,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.56
+    },
+    {
+     "k": "txt",
+     "t": "so 3 is really the minimum",
+     "x": 0,
+     "y": -0.9,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.72
+    }
+   ]
+  },
+  "fast": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "only NOR gates:   ring the ZEROS",
+     "x": 0,
+     "y": 4.0,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.72
+    },
+    {
+     "k": "txt",
+     "t": "only NAND gates:   ring the ONES",
+     "x": 0,
+     "y": 2.8,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.72
+    },
+    {
+     "k": "txt",
+     "t": "gates  =  number of brackets  +  1",
+     "x": 0,
+     "y": 1.3,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "2 brackets  +  1  =  3",
+     "x": 0,
+     "y": 0.2,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.75
+    },
+    {
+     "k": "txt",
+     "t": "(2 letters in every bracket, bars are free)",
+     "x": 0,
+     "y": -1.0,
+     "at": "0.3",
+     "c": "soft",
+     "h": 0.55
+    }
+   ]
+  },
+  "trap": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "a book says:   XNOR  =  4 NOR gates",
+     "x": 0,
+     "y": 4.0,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.68
+    },
+    {
+     "k": "txt",
+     "t": "true, if there are NO free bars",
+     "x": 0,
+     "y": 2.8,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.68
+    },
+    {
+     "k": "txt",
+     "t": "here:  Q̅ and S̅ are given",
+     "x": 0,
+     "y": 1.6,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.68
+    },
+    {
+     "k": "txt",
+     "t": "so 3 gates are enough",
+     "x": 0,
+     "y": 0.6,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.68
+    },
+    {
+     "k": "txt",
+     "t": "one sentence in the text changes the answer",
+     "x": 0,
+     "y": -0.9,
+     "at": "0.4",
+     "c": "red",
+     "h": 0.62
+    }
+   ]
+  },
+  "m1": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "expr",
+     "e": "Q ⊕ S = (~Q + ~S)·(Q + S)",
+     "x": 0,
+     "y": 4.1,
+     "at": "0",
+     "h": 0.88
+    },
+    {
+     "k": "txt",
+     "t": "zeros:  1 1  and  0 0",
+     "x": 0,
+     "y": 2.8,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.68
+    },
+    {
+     "k": "txt",
+     "t": "NOR(Q̅, S̅)     NOR(Q, S)",
+     "x": 0,
+     "y": 1.5,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "and one NOR behind them",
+     "x": 0,
+     "y": 0.4,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "3 gates again",
+     "x": 0,
+     "y": -0.9,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.75
+    }
+   ]
+  },
+  "m2": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "expr",
+     "e": "X + Y·Z",
+     "x": 0,
+     "y": 4.1,
+     "at": "0",
+     "h": 0.95
+    },
+    {
+     "k": "txt",
+     "t": "brackets!",
+     "x": 0,
+     "y": 3.0,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.62
+    },
+    {
+     "k": "expr",
+     "e": "= (X + Y)·(X + Z)",
+     "x": 0,
+     "y": 1.9,
+     "at": "0.1",
+     "h": 0.95
+    },
+    {
+     "k": "txt",
+     "t": "2 brackets  +  1  =  3 gates",
+     "x": 0,
+     "y": 0.5,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "no bar is needed this time",
+     "x": 0,
+     "y": -0.7,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.62
+    }
+   ]
+  },
+  "real": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "a redstone torch glows,",
+     "x": 0,
+     "y": 4.3,
+     "at": "0",
+     "c": "white",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "only if its block gets NO power",
+     "x": 0,
+     "y": 3.4,
+     "at": "0",
+     "c": "white",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "one line on the block:   NOT",
+     "x": 0,
+     "y": 2.1,
+     "at": "0.1",
+     "c": "oct",
+     "h": 0.66
+    },
+    {
+     "k": "txt",
+     "t": "two lines on the block:   NOR",
+     "x": 0,
+     "y": 1.1,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "doors, calculators, whole computers",
+     "x": 0,
+     "y": -0.2,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "players count torches, like we count gates",
+     "x": 0,
+     "y": -1.4,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.6
+    }
+   ]
+  },
+  "d1": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "the last NOR says 1,  if both inputs are 0",
+     "x": 0,
+     "y": 4.0,
+     "at": "0",
+     "c": "dec",
+     "h": 0.65
+    },
+    {
+     "k": "txt",
+     "t": "input 0 comes from NOR(Q̅, S)",
+     "x": 0,
+     "y": 2.7,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "that means:   Q̅ + S  is 1",
+     "x": 0,
+     "y": 1.8,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.65
+    },
+    {
+     "k": "txt",
+     "t": "the same with the other one",
+     "x": 0,
+     "y": 0.7,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "both brackets are 1:   that's AND",
+     "x": 0,
+     "y": -0.6,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.7
+    }
+   ]
+  },
+  "home": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 3.7,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.1",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 3.7,
+     "size": 0.8,
+     "v": [
+      [
+       "1",
+       "0.1",
+       "dec"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "(A + B)·(C + D) : NORs ?",
+     "x": -2.6,
+     "y": 3.7,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.5471994846068451
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 1.9500000000000002,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.2",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 1.9500000000000002,
+     "size": 0.8,
+     "v": [
+      [
+       "2",
+       "0.2",
+       "hex"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "Q·S + Q'·S' : NANDs, free bars ?",
+     "x": -2.6,
+     "y": 1.9500000000000002,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.4002997278220864
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 0.20000000000000018,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.3",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 0.20000000000000018,
+     "size": 0.8,
+     "v": [
+      [
+       "3",
+       "0.3",
+       "bin"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "X·(Y + Z) with NORs, free bars ?",
+     "x": -2.6,
+     "y": 0.20000000000000018,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.4067345274452096
+    },
+    {
+     "k": "txt",
+     "t": "NOR : zeros",
+     "x": 5.5,
+     "y": 3.2,
+     "at": "0",
+     "c": "red",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "NAND : ones",
+     "x": 5.5,
+     "y": 2.3,
+     "at": "0",
+     "c": "bin",
+     "h": 0.55
+    }
+   ]
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "fast",
+  "trap",
+  "d1",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.88,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Eight ones in a beautiful pattern. |Build it only with NOR gates that have two inputs. The letters with a bar are free. How few gates are enough? If you ring the ones, like always, you walk into a trap, and you need too many gates.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome to Get Your Roots. |Today: GATE two thousand nineteen, a function with NOR gates only.",
+   "cap": ""
+  },
+  {
+   "scene": "wrong",
+   "say": "Let the usual way run first. |The corners and the middle: Q and S, or not Q and not S. |Each product is one NOR gate. |But then we need an OR. A NOR gives the OR with a bar, so you need one more NOR to turn it around. That's two gates. |Together four. Not bad, but not the minimum. The last gate doesn't fit.",
+   "cap": "4 gates: one too many"
+  },
+  {
+   "scene": "zeros",
+   "say": "Think of the gates first. |Two levels of NOR do: first OR, then AND. So we need brackets that are multiplied. And brackets come from the zeros! |Left and right: Q is one, and S is zero. Turned around: not Q, or S. |Up and down in the middle: Q is zero, and S is one. Turned around: Q, or not S. |Two brackets, multiplied. This form fits the NOR gates perfectly.",
+   "cap": "Zeros give brackets"
+  },
+  {
+   "scene": "build",
+   "say": "Now build it. The upper gate gets Q bar and S. The lower gate gets Q and S bar. |Q and S are both one: both gates say zero, and the last one says one. |They're both zero: again it's one. |But if they're different, for example Q is one and S is zero, one of the two gates says one, and the output is zero. |Three gates. The bars in the middle cancel, because NOR behind NOR is OR, and then AND.",
+   "cap": "3 NOR gates"
+  },
+  {
+   "scene": "less",
+   "say": "Minimum means, we have to be sure that two aren't enough. |Two gates with two inputs each have four inputs. But one of them is used to connect both gates. So only three are left for letters. |Our function needs Q in both forms, and S in both forms: with Q one, it's S. With Q zero, it's S bar. That's four wires. |It doesn't fit. So three is really the minimum.",
+   "cap": "2 gates have too few inputs"
+  },
+  {
+   "scene": "fast",
+   "say": "The rule for the exam: first look at the gates. |Only NOR gates? Ring the zeros. Only NAND gates? Ring the ones. |Then count: one gate for each bracket, and one gate that joins them. |Two brackets plus one is three. That works, if there are two letters in every bracket, two brackets, and the bars are free, like here.",
+   "cap": "NOR: zeros. NAND: ones"
+  },
+  {
+   "scene": "trap",
+   "say": "F is one if Q and S are equal, so it's an exclusive NOR. |And many students remember: an exclusive NOR needs four NOR gates. |That's true, if you only have Q and S. |But here, the letters with a bar are given for free, and so three are enough. |A number that you've learned by heart is dangerous. One small sentence in the text changes the answer. If you can build it, you don't need to remember it.",
+   "cap": "Free bars: 3, not 4"
+  },
+  {
+   "scene": "m1",
+   "say": "The exclusive or works the same way. |Its zeros are at one one and at zero zero. So the brackets are: not Q or not S, and, Q or S. |One NOR for each bracket, and one behind them. |Three gates again. Only the wires at the inputs are different.",
+   "cap": "XOR: also 3"
+  },
+  {
+   "scene": "m2",
+   "say": "And X or, Y and Z. |This isn't in brackets yet. X is the ticket: X or Y, and, X or Z. |Two brackets plus one: three NOR gates. |And this time you don't even need a letter with a bar. So the form decides how many gates you need.",
+   "cap": "Brackets first, then NOR"
+  },
+  {
+   "scene": "real",
+   "say": "Millions of children build with NOR gates, and don't know it. In the game Minecraft, there's a red torch. It glows, only if the block under it gets no power. |With one wire on the block, it's a NOT. With two wires, it's a NOR! |From these torches, players have built secret doors, calculators, and even whole computers inside of the game. |And they have the same problem as we do. Fewer torches mean less space, and a faster circuit.",
+   "cap": "A torch is a NOR gate"
+  },
+  {
+   "scene": "d1",
+   "say": "There's no AND gate anywhere. So where does the AND come from? |The last NOR says one, only if both of its inputs are zero. |But a zero from the first NOR means: its bracket is one. |The same with the second. |So the output is one, if both brackets are one. And both, that's just another word for AND.",
+   "cap": "Both brackets 1 = AND"
+  },
+  {
+   "scene": "home",
+   "say": "Now you. |One: A or B, and, C or D. How many NOR gates? |Two: our function from today, but only with NAND gates, and free bars. |Three: X, and, Y or Z, with NOR gates and free bars. Careful, one bracket has only one letter! Write the numbers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Only NOR gates? Then ring the zeros. One gate for every bracket, and one more at the end. This is Get Your Roots. See you in the next question.",
+   "cap": "NOR: ring the zeros"
+  }
+ ]
+}

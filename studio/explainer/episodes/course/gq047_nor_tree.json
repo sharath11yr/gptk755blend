@@ -1,0 +1,1603 @@
+{
+ "id": "gq047",
+ "title": "GATE 2010: seven NOR gates",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "trick": "Two levels of NOR",
+  "names": "Step 1: the names after two levels",
+  "ticket": "Step 2: shorten both",
+  "last": "Step 3: the last NOR",
+  "test": "Does P really do nothing?",
+  "fast": "The fast way: one single test",
+  "trap": "The mistake: getting lost in bars",
+  "m1": "All seven gates are NAND now",
+  "m2": "Three NORs with A and B",
+  "real": "Real example: cleaning up a big chip",
+  "d1": "Common doubt: Why do the circles in the middle cancel?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "set",
+     "x": -2.7,
+     "y": 0.9,
+     "s": 0.76,
+     "at": "0",
+     "set": {
+      "type": "netlab",
+      "ins": [
+       {
+        "n": "P0",
+        "x": -6.6,
+        "y": 4.3,
+        "t": "P"
+       },
+       {
+        "n": "Q1",
+        "x": -6.6,
+        "y": 3.7,
+        "t": "Q"
+       },
+       {
+        "n": "Q2",
+        "x": -6.6,
+        "y": 2.7,
+        "t": "Q"
+       },
+       {
+        "n": "R3",
+        "x": -6.6,
+        "y": 2.1,
+        "t": "R"
+       },
+       {
+        "n": "P4",
+        "x": -6.6,
+        "y": 0.9,
+        "t": "P"
+       },
+       {
+        "n": "R5",
+        "x": -6.6,
+        "y": 0.3,
+        "t": "R"
+       },
+       {
+        "n": "Q6",
+        "x": -6.6,
+        "y": -0.7,
+        "t": "Q"
+       },
+       {
+        "n": "R7",
+        "x": -6.6,
+        "y": -1.3,
+        "t": "R"
+       }
+      ],
+      "gs": [
+       {
+        "n": "a",
+        "k": "nor",
+        "x": -3.8,
+        "y": 4.0,
+        "in": [
+         "P0",
+         "Q1"
+        ],
+        "s": 0.6
+       },
+       {
+        "n": "b",
+        "k": "nor",
+        "x": -3.8,
+        "y": 2.4,
+        "in": [
+         "Q2",
+         "R3"
+        ],
+        "s": 0.6
+       },
+       {
+        "n": "c",
+        "k": "nor",
+        "x": -3.8,
+        "y": 0.6,
+        "in": [
+         "P4",
+         "R5"
+        ],
+        "s": 0.6
+       },
+       {
+        "n": "d",
+        "k": "nor",
+        "x": -3.8,
+        "y": -1.0,
+        "in": [
+         "Q6",
+         "R7"
+        ],
+        "s": 0.6
+       },
+       {
+        "n": "e",
+        "k": "nor",
+        "x": 0.2,
+        "y": 3.2,
+        "in": [
+         [
+          "a",
+          -1.7
+         ],
+         [
+          "b",
+          -1.7
+         ]
+        ],
+        "s": 0.7
+       },
+       {
+        "n": "g",
+        "k": "nor",
+        "x": 0.2,
+        "y": -0.2,
+        "in": [
+         [
+          "c",
+          -1.7
+         ],
+         [
+          "d",
+          -1.7
+         ]
+        ],
+        "s": 0.7
+       },
+       {
+        "n": "h",
+        "k": "nor",
+        "x": 4.2,
+        "y": 1.5,
+        "in": [
+         [
+          "e",
+          2.2
+         ],
+         [
+          "g",
+          2.2
+         ]
+        ],
+        "s": 0.7
+       }
+      ],
+      "outs": [
+       {
+        "of": "h",
+        "n": "f",
+        "x": 7.0,
+        "y": 1.5
+       }
+      ],
+      "st": [
+       {
+        "at": "0",
+        "v": "01100010"
+       },
+       {
+        "at": "0.1",
+        "v": "10001000"
+       }
+      ]
+     }
+    },
+    {
+     "k": "txt",
+     "t": "f = ?",
+     "x": 5.6,
+     "y": 4.4,
+     "at": "0",
+     "c": "white",
+     "h": 0.6
+    },
+    {
+     "k": "opts",
+     "t": [
+      "~[Q + R]",
+      "~[P + Q]",
+      "~[P + R]",
+      "~[P + Q + R]"
+     ],
+     "ok": [
+      0
+     ],
+     "at": "0",
+     "x": 5.9,
+     "y": 3.4,
+     "w": 3.8,
+     "h": 0.419,
+     "dy": 1.0,
+     "expr": 1
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "top": "GATE QUESTIONS, STEP BY STEP",
+   "sub": "Digital Electronics · GATE 2010 · 2 marks",
+   "n": 1,
+   "text": "Seven Gates, and P Disappears",
+   "size": 0.75
+  },
+  "trick": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "set",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "at": "0",
+     "set": {
+      "type": "netlab",
+      "ins": [
+       {
+        "n": "A",
+        "x": -6.8,
+        "y": 4.2
+       },
+       {
+        "n": "B",
+        "x": -6.8,
+        "y": 3.4
+       },
+       {
+        "n": "C",
+        "x": -6.8,
+        "y": 2.0
+       },
+       {
+        "n": "D",
+        "x": -6.8,
+        "y": 1.2
+       }
+      ],
+      "gs": [
+       {
+        "n": "a",
+        "k": "nor",
+        "x": -4.0,
+        "y": 3.8,
+        "in": [
+         "A",
+         "B"
+        ]
+       },
+       {
+        "n": "b",
+        "k": "nor",
+        "x": -4.0,
+        "y": 1.6,
+        "in": [
+         "C",
+         "D"
+        ]
+       },
+       {
+        "n": "c",
+        "k": "nor",
+        "x": 0.0,
+        "y": 2.7,
+        "in": [
+         [
+          "a",
+          -1.9
+         ],
+         [
+          "b",
+          -1.9
+         ]
+        ]
+       }
+      ],
+      "outs": [
+       {
+        "of": "c",
+        "n": "Y",
+        "x": 3.2,
+        "y": 2.7
+       }
+      ],
+      "st": [
+       {
+        "at": "0.1",
+        "v": "1000"
+       },
+       {
+        "at": "0.2",
+        "v": "1001"
+       }
+      ]
+     }
+    },
+    {
+     "k": "expr",
+     "e": "(A + B)·(C + D)",
+     "x": 5.2,
+     "y": 0.9,
+     "at": "0.3",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "1 only if both groups have a 1",
+     "x": 0,
+     "y": -0.3,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "NOR behind NOR:   first OR, then AND",
+     "x": 0,
+     "y": -1.4,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.68
+    }
+   ]
+  },
+  "names": {
+   "type": "board",
+   "acc": "oct",
+   "blocks": [
+    {
+     "k": "set",
+     "x": -1.6,
+     "y": 1.0,
+     "s": 0.8,
+     "at": "0",
+     "set": {
+      "type": "netlab",
+      "ins": [
+       {
+        "n": "P0",
+        "x": -6.6,
+        "y": 4.3,
+        "t": "P"
+       },
+       {
+        "n": "Q1",
+        "x": -6.6,
+        "y": 3.7,
+        "t": "Q"
+       },
+       {
+        "n": "Q2",
+        "x": -6.6,
+        "y": 2.7,
+        "t": "Q"
+       },
+       {
+        "n": "R3",
+        "x": -6.6,
+        "y": 2.1,
+        "t": "R"
+       },
+       {
+        "n": "P4",
+        "x": -6.6,
+        "y": 0.9,
+        "t": "P"
+       },
+       {
+        "n": "R5",
+        "x": -6.6,
+        "y": 0.3,
+        "t": "R"
+       },
+       {
+        "n": "Q6",
+        "x": -6.6,
+        "y": -0.7,
+        "t": "Q"
+       },
+       {
+        "n": "R7",
+        "x": -6.6,
+        "y": -1.3,
+        "t": "R"
+       }
+      ],
+      "gs": [
+       {
+        "n": "a",
+        "k": "nor",
+        "x": -3.8,
+        "y": 4.0,
+        "in": [
+         "P0",
+         "Q1"
+        ],
+        "s": 0.6
+       },
+       {
+        "n": "b",
+        "k": "nor",
+        "x": -3.8,
+        "y": 2.4,
+        "in": [
+         "Q2",
+         "R3"
+        ],
+        "s": 0.6
+       },
+       {
+        "n": "c",
+        "k": "nor",
+        "x": -3.8,
+        "y": 0.6,
+        "in": [
+         "P4",
+         "R5"
+        ],
+        "s": 0.6
+       },
+       {
+        "n": "d",
+        "k": "nor",
+        "x": -3.8,
+        "y": -1.0,
+        "in": [
+         "Q6",
+         "R7"
+        ],
+        "s": 0.6
+       },
+       {
+        "n": "e",
+        "k": "nor",
+        "x": 0.2,
+        "y": 3.2,
+        "in": [
+         [
+          "a",
+          -1.7
+         ],
+         [
+          "b",
+          -1.7
+         ]
+        ],
+        "s": 0.7
+       },
+       {
+        "n": "g",
+        "k": "nor",
+        "x": 0.2,
+        "y": -0.2,
+        "in": [
+         [
+          "c",
+          -1.7
+         ],
+         [
+          "d",
+          -1.7
+         ]
+        ],
+        "s": 0.7
+       },
+       {
+        "n": "h",
+        "k": "nor",
+        "x": 4.2,
+        "y": 1.5,
+        "in": [
+         [
+          "e",
+          2.2
+         ],
+         [
+          "g",
+          2.2
+         ]
+        ],
+        "s": 0.7
+       }
+      ],
+      "outs": [
+       {
+        "of": "h",
+        "n": "f",
+        "x": 7.0,
+        "y": 1.5
+       }
+      ],
+      "st": [
+       {
+        "at": "0",
+        "v": "01100010"
+       }
+      ]
+     }
+    },
+    {
+     "k": "expr",
+     "e": "(P + Q)·(Q + R)",
+     "x": 4.6,
+     "y": 4.2,
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "expr",
+     "e": "(P + R)·(Q + R)",
+     "x": 4.6,
+     "y": 0.1,
+     "at": "0.2",
+     "h": 0.62
+    },
+    {
+     "k": "txt",
+     "t": "no bars at all after the second level",
+     "x": 0,
+     "y": -1.5,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.62
+    }
+   ]
+  },
+  "ticket": {
+   "type": "board",
+   "acc": "oct",
+   "blocks": [
+    {
+     "k": "expr",
+     "e": "(P + Q)·(Q + R)",
+     "x": -3.8,
+     "y": 4.0,
+     "at": "0",
+     "h": 0.85
+    },
+    {
+     "k": "expr",
+     "e": "= Q + P·R",
+     "x": 3.6,
+     "y": 4.0,
+     "at": "0.1",
+     "h": 0.95
+    },
+    {
+     "k": "txt",
+     "t": "Q stands in both brackets",
+     "x": 0,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.58
+    },
+    {
+     "k": "expr",
+     "e": "(P + R)·(Q + R)",
+     "x": -3.8,
+     "y": 1.5,
+     "at": "0",
+     "h": 0.85
+    },
+    {
+     "k": "expr",
+     "e": "= R + P·Q",
+     "x": 3.6,
+     "y": 1.5,
+     "at": "0.2",
+     "h": 0.95
+    },
+    {
+     "k": "txt",
+     "t": "R stands in both brackets",
+     "x": 0,
+     "y": 0.4,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.58
+    },
+    {
+     "k": "txt",
+     "t": "the common letter alone, the others with ·",
+     "x": 0,
+     "y": -1.0,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.6
+    }
+   ]
+  },
+  "last": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "expr",
+     "e": "f = ~[Q + P·R + R + P·Q]",
+     "x": 0,
+     "y": 4.1,
+     "at": "0",
+     "h": 0.92
+    },
+    {
+     "k": "txt",
+     "t": "a lonely Q swallows P·Q",
+     "x": -3.8,
+     "y": 2.8,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.56
+    },
+    {
+     "k": "txt",
+     "t": "a lonely R swallows P·R",
+     "x": 3.8,
+     "y": 2.8,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.56
+    },
+    {
+     "k": "expr",
+     "e": "f = ~[Q + R]",
+     "x": 0,
+     "y": 1.3,
+     "at": "0.3",
+     "h": 1.15
+    },
+    {
+     "k": "txt",
+     "t": "P has disappeared!",
+     "x": 0,
+     "y": 0.0,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.7
+    },
+    {
+     "k": "txt",
+     "t": "answer A",
+     "x": 0,
+     "y": -1.2,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.75
+    }
+   ]
+  },
+  "test": {
+   "type": "board",
+   "acc": "oct",
+   "blocks": [
+    {
+     "k": "set",
+     "x": -1.6,
+     "y": 0.9,
+     "s": 0.78,
+     "at": "0",
+     "set": {
+      "type": "netlab",
+      "ins": [
+       {
+        "n": "P0",
+        "x": -6.6,
+        "y": 4.3,
+        "t": "P"
+       },
+       {
+        "n": "Q1",
+        "x": -6.6,
+        "y": 3.7,
+        "t": "Q"
+       },
+       {
+        "n": "Q2",
+        "x": -6.6,
+        "y": 2.7,
+        "t": "Q"
+       },
+       {
+        "n": "R3",
+        "x": -6.6,
+        "y": 2.1,
+        "t": "R"
+       },
+       {
+        "n": "P4",
+        "x": -6.6,
+        "y": 0.9,
+        "t": "P"
+       },
+       {
+        "n": "R5",
+        "x": -6.6,
+        "y": 0.3,
+        "t": "R"
+       },
+       {
+        "n": "Q6",
+        "x": -6.6,
+        "y": -0.7,
+        "t": "Q"
+       },
+       {
+        "n": "R7",
+        "x": -6.6,
+        "y": -1.3,
+        "t": "R"
+       }
+      ],
+      "gs": [
+       {
+        "n": "a",
+        "k": "nor",
+        "x": -3.8,
+        "y": 4.0,
+        "in": [
+         "P0",
+         "Q1"
+        ],
+        "s": 0.6
+       },
+       {
+        "n": "b",
+        "k": "nor",
+        "x": -3.8,
+        "y": 2.4,
+        "in": [
+         "Q2",
+         "R3"
+        ],
+        "s": 0.6
+       },
+       {
+        "n": "c",
+        "k": "nor",
+        "x": -3.8,
+        "y": 0.6,
+        "in": [
+         "P4",
+         "R5"
+        ],
+        "s": 0.6
+       },
+       {
+        "n": "d",
+        "k": "nor",
+        "x": -3.8,
+        "y": -1.0,
+        "in": [
+         "Q6",
+         "R7"
+        ],
+        "s": 0.6
+       },
+       {
+        "n": "e",
+        "k": "nor",
+        "x": 0.2,
+        "y": 3.2,
+        "in": [
+         [
+          "a",
+          -1.7
+         ],
+         [
+          "b",
+          -1.7
+         ]
+        ],
+        "s": 0.7
+       },
+       {
+        "n": "g",
+        "k": "nor",
+        "x": 0.2,
+        "y": -0.2,
+        "in": [
+         [
+          "c",
+          -1.7
+         ],
+         [
+          "d",
+          -1.7
+         ]
+        ],
+        "s": 0.7
+       },
+       {
+        "n": "h",
+        "k": "nor",
+        "x": 4.2,
+        "y": 1.5,
+        "in": [
+         [
+          "e",
+          2.2
+         ],
+         [
+          "g",
+          2.2
+         ]
+        ],
+        "s": 0.7
+       }
+      ],
+      "outs": [
+       {
+        "of": "h",
+        "n": "f",
+        "x": 7.0,
+        "y": 1.5
+       }
+      ],
+      "st": [
+       {
+        "at": "0",
+        "v": "00000000"
+       },
+       {
+        "at": "0.1",
+        "v": "10001000"
+       },
+       {
+        "at": "0.2",
+        "v": "01100010"
+       },
+       {
+        "at": "0.3",
+        "v": "11101010"
+       }
+      ]
+     }
+    },
+    {
+     "k": "txt",
+     "t": "Q = 0, R = 0",
+     "x": 5.8,
+     "y": 4.2,
+     "at": "0",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "P moves:  f stays 1",
+     "x": 5.4,
+     "y": 3.4,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "Q = 1, R = 0",
+     "x": 5.8,
+     "y": 0.4,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "P moves:  f stays 0",
+     "x": 5.4,
+     "y": -0.4,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "the wires inside change, but f doesn't",
+     "x": 0,
+     "y": -1.7,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.56
+    }
+   ]
+  },
+  "fast": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "opts",
+     "t": [
+      "~[Q + R]",
+      "~[P + Q]",
+      "~[P + R]",
+      "~[P + Q + R]"
+     ],
+     "ok": [
+      0
+     ],
+     "at": "0",
+     "x": -4.6,
+     "y": 3.9,
+     "w": 5.2,
+     "h": 0.6,
+     "dy": 1.1,
+     "expr": 1,
+     "out": [
+      [
+       1,
+       "0.2"
+      ],
+      [
+       2,
+       "0.2"
+      ],
+      [
+       3,
+       "0.2"
+      ]
+     ],
+     "yes": [
+      [
+       0,
+       "0.3"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "P = 1,  Q = 0,  R = 0",
+     "x": 3.6,
+     "y": 3.9,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.65
+    },
+    {
+     "k": "txt",
+     "t": "first level:   0  1  0  1",
+     "x": 3.6,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "second level:   0  0",
+     "x": 3.6,
+     "y": 2.1,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "last gate:   1",
+     "x": 3.6,
+     "y": 1.3,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "B, C, D give 0 for P = 1",
+     "x": 3.6,
+     "y": 0.2,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "a NOR is 0 as soon as one input is 1",
+     "x": 0,
+     "y": -1.1,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.6
+    }
+   ]
+  },
+  "trap": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "expr",
+     "e": "~[~[~[P+Q] + ~[Q+R]] + ~[~[P+R] + ~[Q+R]]]",
+     "x": 0,
+     "y": 3.9,
+     "at": "0.1",
+     "h": 0.72
+    },
+    {
+     "k": "txt",
+     "t": "7 bars. One wrong cut, and it's over",
+     "x": 0,
+     "y": 2.4,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.65
+    },
+    {
+     "k": "txt",
+     "t": "pairs of levels:   NOR NOR  =  OR AND",
+     "x": 0,
+     "y": 1.0,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.68
+    },
+    {
+     "k": "txt",
+     "t": "NAND NAND  =  AND OR",
+     "x": 0,
+     "y": -0.1,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.68
+    },
+    {
+     "k": "txt",
+     "t": "the circles between two levels cancel",
+     "x": 0,
+     "y": -1.3,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.6
+    }
+   ]
+  },
+  "m1": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "expr",
+     "e": "P·Q + Q·R",
+     "x": -4.0,
+     "y": 4.0,
+     "at": "0.1",
+     "h": 0.75
+    },
+    {
+     "k": "txt",
+     "t": "first two levels:  AND, then OR",
+     "x": 3.6,
+     "y": 4.0,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "expr",
+     "e": "P·R + Q·R",
+     "x": -4.0,
+     "y": 2.7,
+     "at": "0.2",
+     "h": 0.75
+    },
+    {
+     "k": "expr",
+     "e": "f = ~[(P·Q + Q·R)·(P·R + Q·R)]",
+     "x": 0,
+     "y": 1.3,
+     "at": "0.3",
+     "h": 0.82
+    },
+    {
+     "k": "expr",
+     "e": "f = ~[Q·R]",
+     "x": 0,
+     "y": -0.1,
+     "at": "0.4",
+     "h": 1.1
+    },
+    {
+     "k": "txt",
+     "t": "again without P",
+     "x": 0,
+     "y": -1.4,
+     "at": "0.4",
+     "c": "dec",
+     "h": 0.62
+    }
+   ]
+  },
+  "m2": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "set",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "at": "0",
+     "set": {
+      "type": "netlab",
+      "ins": [
+       {
+        "n": "A",
+        "x": -6.8,
+        "y": 4.2
+       },
+       {
+        "n": "B",
+        "x": -6.8,
+        "y": 3.4
+       }
+      ],
+      "gs": [
+       {
+        "n": "n",
+        "k": "not",
+        "x": -4.6,
+        "y": 1.2,
+        "in": [
+         [
+          "B",
+          -6.0
+         ]
+        ]
+       },
+       {
+        "n": "a",
+        "k": "nor",
+        "x": -1.8,
+        "y": 3.8,
+        "in": [
+         "A",
+         "B"
+        ]
+       },
+       {
+        "n": "b",
+        "k": "nor",
+        "x": -1.8,
+        "y": 1.6,
+        "in": [
+         [
+          "A",
+          -5.6
+         ],
+         [
+          "n",
+          -3.3
+         ]
+        ]
+       },
+       {
+        "n": "c",
+        "k": "nor",
+        "x": 2.0,
+        "y": 2.7,
+        "in": [
+         [
+          "a",
+          0.2
+         ],
+         [
+          "b",
+          0.2
+         ]
+        ]
+       }
+      ],
+      "outs": [
+       {
+        "of": "c",
+        "n": "Y",
+        "x": 5.2,
+        "y": 2.7
+       }
+      ],
+      "st": [
+       {
+        "at": "0",
+        "v": "10"
+       },
+       {
+        "at": "0.2",
+        "v": "11"
+       },
+       {
+        "at": "0.3",
+        "v": "01"
+       }
+      ]
+     }
+    },
+    {
+     "k": "expr",
+     "e": "Y = (A + B)·(A + ~B)",
+     "x": -3.4,
+     "y": -0.5,
+     "at": "0.1",
+     "h": 0.72
+    },
+    {
+     "k": "expr",
+     "e": "= A",
+     "x": 3.8,
+     "y": -0.5,
+     "at": "0.2",
+     "h": 0.9
+    },
+    {
+     "k": "txt",
+     "t": "only a wire from A to Y",
+     "x": 0,
+     "y": -1.7,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.55
+    }
+   ]
+  },
+  "real": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "a team wants to add one small function",
+     "x": 0,
+     "y": 4.3,
+     "at": "0",
+     "c": "white",
+     "h": 0.6
+    },
+    {
+     "k": "txt",
+     "t": "7 NOR gates",
+     "x": -4.4,
+     "y": 3.0,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.65
+    },
+    {
+     "k": "txt",
+     "t": "28 transistors",
+     "x": -4.4,
+     "y": 2.1,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.55
+    },
+    {
+     "k": "arrow",
+     "a": [
+      -1.6,
+      2.6
+     ],
+     "b": [
+      1.2,
+      2.6
+     ],
+     "at": "0.2",
+     "c": "dec",
+     "w": 0.08
+    },
+    {
+     "k": "txt",
+     "t": "1 NOR gate",
+     "x": 4.4,
+     "y": 3.0,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.65
+    },
+    {
+     "k": "txt",
+     "t": "4 transistors",
+     "x": 4.4,
+     "y": 2.1,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "the same f, but 7 times smaller, and 3 times shorter way",
+     "x": 0,
+     "y": 0.6,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "a phone chip has billions of transistors:",
+     "x": 0,
+     "y": -0.6,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "programs search for such places all night long",
+     "x": 0,
+     "y": -1.4,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.55
+    }
+   ]
+  },
+  "d1": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "the first gate says:   NOBODY is there",
+     "x": 0,
+     "y": 4.0,
+     "at": "0",
+     "c": "oct",
+     "h": 0.65
+    },
+    {
+     "k": "txt",
+     "t": "the last gate says:   I got no message",
+     "x": 0,
+     "y": 2.8,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.65
+    },
+    {
+     "k": "txt",
+     "t": "no \"nobody is there\"  =  somebody is there",
+     "x": 0,
+     "y": 1.4,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.68
+    },
+    {
+     "k": "txt",
+     "t": "both rooms:   somebody here AND somebody there",
+     "x": 0,
+     "y": 0.1,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.53
+    },
+    {
+     "k": "expr",
+     "e": "(A + B)·(C + D)",
+     "x": 0,
+     "y": -1.2,
+     "at": "0.3",
+     "h": 0.8
+    }
+   ]
+  },
+  "home": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 3.7,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.1",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 3.7,
+     "size": 0.8,
+     "v": [
+      [
+       "1",
+       "0.1",
+       "dec"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "NOR(NOR(A, B), NOR(A, C)) = ?",
+     "x": -2.6,
+     "y": 3.7,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.4207766783700393
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 1.9500000000000002,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.2",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 1.9500000000000002,
+     "size": 0.8,
+     "v": [
+      [
+       "2",
+       "0.2",
+       "hex"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "NAND(NAND(A, B), NAND(C, D)) = ?",
+     "x": -2.6,
+     "y": 1.9500000000000002,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.3638027684172475
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 0.20000000000000018,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.3",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 0.20000000000000018,
+     "size": 0.8,
+     "v": [
+      [
+       "3",
+       "0.3",
+       "bin"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "NOR(NOR(X, X), Y) = ?",
+     "x": -2.6,
+     "y": 0.20000000000000018,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.5832188611771645
+    },
+    {
+     "k": "txt",
+     "t": "NOR NOR",
+     "x": 5.5,
+     "y": 3.2,
+     "at": "0",
+     "c": "white",
+     "h": 0.55
+    },
+    {
+     "k": "txt",
+     "t": "= OR AND",
+     "x": 5.5,
+     "y": 2.3,
+     "at": "0",
+     "c": "bin",
+     "h": 0.55
+    }
+   ]
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "trap",
+  "m1",
+  "d1",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.88,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Seven gates, and all of them are NORs. What's the output f? |If you write down everything, you get bars over bars over bars. But two NOR levels together do something very friendly. And at the end, one of the three letters simply disappears.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome to Get Your Roots. |Today: GATE two thousand ten, a circuit of seven NOR gates.",
+   "cap": ""
+  },
+  {
+   "scene": "trick",
+   "say": "First, look at only three NOR gates. |A is one, but C and D are zero. The lower gate gives a one, so the last gate says zero. |Now D is one as well. Both gates on the left give zero, and the last one gives a one. |So the output is one only if both groups have a one in them: A or B, and, C or D. |The small circles in the middle cancel each other. Two NOR levels are just an OR, and then an AND.",
+   "cap": "NOR-NOR = OR-AND"
+  },
+  {
+   "scene": "names",
+   "say": "Now use it in our circuit. Take the upper three gates. |P or Q, and, Q or R. |The lower three gates: P or R, and, Q or R. |After the second level, there's no bar at all! That's much nicer than writing four bars.",
+   "cap": "After 2 levels: no bars"
+  },
+  {
+   "scene": "ticket",
+   "say": "Shorten them. In the upper one, |Q stands in both brackets. So it's Q, or P and R. |In the lower one, R stands in both. So it's R, or P and Q. |The common letter stands alone, and the others are multiplied.",
+   "cap": "Q + PR   and   R + PQ"
+  },
+  {
+   "scene": "last",
+   "say": "The last gate is a NOR: an OR of both, and then a bar. |In this line, there's a lonely Q. It swallows P and Q. |And a lonely R. It swallows P and R. |What's left is Q or R, with a bar. P has disappeared completely! |Answer A. Seven gates do the job of a single NOR gate.",
+   "cap": "7 gates = 1 NOR"
+  },
+  {
+   "scene": "test",
+   "say": "Let's test it. All inputs are zero: f is one. |Now switch P on. Look at the gates: some wires inside change. But f stays one! |Q is one: f is zero. |P off, P on: f stays zero. |So P makes some noise inside of the circuit, but nothing reaches the output.",
+   "cap": "P moves, f doesn't care"
+  },
+  {
+   "scene": "fast",
+   "say": "Even faster: a single test. Three of the answers have a P in them, only one doesn't. |So let P be one, and the others zero. First level: zero, one, zero, one. Second level: zero, zero. The last gate gives a one. |B, C and D all give zero, if P is one. Out! |Only A is left. Pick the test that separates the answers, and you save the whole calculation.",
+   "cap": "One test: P = 1"
+  },
+  {
+   "scene": "trap",
+   "say": "The mistake is to write down everything. |Seven bars, and three of them lie on top of each other. One wrong cut, and it's over. |So always take two levels at once. NOR behind NOR is OR, then AND. |And NAND behind NAND is AND, then OR. |The circles between the two levels cancel. Then you can forget about most of the bars.",
+   "cap": "Take two levels at once"
+  },
+  {
+   "scene": "m1",
+   "say": "What if all seven gates are NANDs? |The first two levels are AND, then OR: P and Q, or Q and R. |And the lower part: P and R, or Q and R. |The last gate is a NAND of both. |Q and R stands in both of them, so it's the ticket. The rest needs P, Q and R, and it's swallowed. What's left is Q and R, with a bar. A single NAND, and again without P!",
+   "cap": "7 NANDs = 1 NAND"
+  },
+  {
+   "scene": "m2",
+   "say": "A smaller circuit. The upper NOR gets A and B, the lower one gets A and not B. |Two levels: A or B, and, A or not B. |A stands in both, and B and not B is never one. So Y is just A. |B can change as long as it likes: Y follows A. Always ask which letter stands in both brackets.",
+   "cap": "Y = A"
+  },
+  {
+   "scene": "real",
+   "say": "Is such a circuit only an exam idea? No, it happens in every chip project. Different people write different parts, and when the parts are put together, there are signals that aren't needed anymore, like our P. |A NOR gate with two inputs has four transistors. Seven of them are twenty eight. |After the shortening, there's one gate with four transistors. |It's seven times smaller, and the signal only passes one gate, and not three. |In a chip with billions of transistors, nobody can do this by hand. So programs search for such places all night long, with the same rules that you've just used.",
+   "cap": "28 transistors become 4"
+  },
+  {
+   "scene": "d1",
+   "say": "Imagine two rooms, each with a guard. The guard only calls, if nobody is in the room. That's a NOR. |The boss gives a green light, only if no guard has called. That's also a NOR. |No call, nobody is here, means: somebody is here! Two nos make a yes. |And the boss needs it from both rooms. Somebody in the first room, and somebody in the second room. |OR in every room, and then AND. The two nos have disappeared.",
+   "cap": "Two nos make a yes"
+  },
+  {
+   "scene": "home",
+   "say": "Now you. |One: a NOR of two NORs. The first has A and B, the second has A and C. |Two: a NAND of two NANDs, with A and B, and C and D. |Three: a NOR of Y, and a NOR that gets X two times. Take two levels at once, and write the answers in the comments.",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Take two levels of NOR at once: OR, then AND. And look for the letter that disappears. This is Get Your Roots. See you in the next question.",
+   "cap": "NOR-NOR = OR-AND"
+  }
+ ]
+}

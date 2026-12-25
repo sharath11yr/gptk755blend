@@ -139,6 +139,13 @@ say = lambda v, x, y, h=0.6, c="white", off=None: dict(k="txt", x=x, y=y, h=h, c
 tiles = lambda t, x, y, at, w=1.0, c="bin", off=None, **k: dict(k="tiles", t=t, x=x, y=y, at=at, w=w, c=c, **({"off": off} if off else {}), **k)
 arrow = lambda a, b, at, c="dec", off=None, w=0.08: dict(k="arrow", a=a, b=b, at=at, c=c, w=w, **({"off": off} if off else {}))
 def plate(x, y, w, h, at="0", off=None, c="#141e29"): return dict(k="plate", x=x, y=y, w=w, h=h, at=at, c=c, **({"off": off} if off else {}))
+def wav(name, ch, y, at, end, x=-5.4, u=1.0, h=0.8, c="#62e6b1", off=None, lab=True, w=0.09):
+    """a signal over the time: ch = [(time, 0/1), ...] the changes, end = last time, x = place of time 0, u = width of one time unit"""
+    L = [txt(name, x - 0.7, y + h / 2, at, "white", 0.55, off)] if lab else []
+    for i, (t, v) in enumerate(ch):
+        e = ch[i + 1][0] if i + 1 < len(ch) else end; L.append(plate(x + (t + e) / 2 * u, y + v * h, (e - t) * u + w, w, at, off, c if v else "#5d6f84"))
+        if i: L.append(plate(x + t * u, y + h / 2, w, h + w, at, off, c))
+    return L
 def quest(lines, at="0", x=0, y=4.2, h=0.56, dy=0.85, off=None, w=None):
     """the question as in the exam: lines = text or [text, colour]"""
     L = [(l, "white") if isinstance(l, str) else l for l in lines]; w = w or max(wid(t, h) for t, _ in L) + 0.9; n = len(L)
@@ -153,3 +160,82 @@ def flt(b, y, at, lab=None, w=0.385, off=None, e="dec", f="oct"):
     p = w * 1.13; X = -(32 * p + 0.6) / 2; L = [tiles(b[0], X + p / 2, y, at, w, "red", off, colors=["red"]), tiles(b[1:9], X + p + 0.3 + 4 * p, y, at, w, e, off, colors=[e] * 8), tiles(b[9:], X + 9 * p + 0.6 + 11.5 * p, y, at, w, f, off, colors=[f] * 23)]
     if lab: L += [txt("sign", X + 0.35, y - 0.6, lab, "red", 0.4, off), txt("exponent: 8 bits", X + p + 0.35 + 4 * p, y - 0.6, lab, e, 0.4, off), txt("fraction: 23 bits", X + 9 * p + 0.6 + 11.5 * p, y - 0.6, lab, f, 0.4, off)]
     return L
+
+# ---- Karnaugh maps ----
+def _cov(p, m): return all(a == "-" or a == b for a, b in zip(p, m))
+def primes(ys):
+    """all prime implicants of a column of 0, 1, x as patterns like 1-0-"""
+    import itertools
+    n = len(ys).bit_length() - 1; ok = {f"{i:0{n}b}" for i, c in enumerate(ys) if c != "0"}; al = []
+    for q in itertools.product("01-", repeat=n):
+        q = "".join(q)
+        if all(m in ok for m in (f"{i:0{n}b}" for i in range(2 ** n)) if _cov(q, m)): al.append(q)
+    big = [q for q in al if not any(r != q and all(a == "-" or a == b for a, b in zip(r, q)) for r in al)]
+    return [q for q in big if any(ys[i] == "1" and _cov(q, f"{i:0{n}b}") for i in range(2 ** n))]
+def covers(ys):
+    """all smallest sums of products (fewest parts, then fewest letters) as sets of patterns"""
+    import itertools
+    n = len(ys).bit_length() - 1; P = primes(ys); on = [f"{i:0{n}b}" for i, c in enumerate(ys) if c == "1"]
+    for k in range(1, len(P) + 1):
+        L = [c for c in itertools.combinations(P, k) if all(any(_cov(p, m) for p in c) for m in on)]
+        if L: b = min(sum(n - p.count("-") for p in c) for c in L); return [frozenset(c) for c in L if sum(n - p.count("-") for p in c) == b]
+def essent(ys):
+    n = len(ys).bit_length() - 1; P = primes(ys); return [p for p in P if any(c == "1" and _cov(p, f"{i:0{n}b}") and sum(_cov(q, f"{i:0{n}b}") for q in P) == 1 for i, c in enumerate(ys))]
+def cells(p): n = len(p); return [i for i in range(2 ** n) if _cov(p, f"{i:0{n}b}")]
+def term(p, V): return "·".join(("~" if c == "0" else "") + v for c, v in zip(p, V) if c != "-")
+def sig(n, on, dc=()): return "".join("1" if i in on else "x" if i in dc else "0" for i in range(2 ** n))
+def km(V, ys, grs=(), at="0", X=-3.7, Y=1.6, w=None, h=None, rds=(), x=0, y=0, s=1, off=None, **k):
+    """map with rings: grs = [(cue, pattern or list of cells, colour[, till])], rds = [(cue, strike cue, result cue, pattern[, till])] the reading of a ring at the right"""
+    n = len(V); w = w or {2: 1.9, 3: 1.45, 4: 1.25}[n]; h = h or {2: 1.5, 3: 1.35, 4: 1.0}[n]; c_ = lambda p: cells(p) if isinstance(p, str) else p
+    G = [dict(at=g[0], m=c_(g[1]), c=g[2], **({"till": g[3]} if len(g) > 3 else {})) for g in grs]; R = [dict(at=r[0], steps=[r[1], r[2]], m=c_(r[3]), x=4.6, y=1.5, sc=1.05, **({"till": r[4]} if len(r) > 4 else {})) for r in rds]
+    d = dict(type="kmap", acc="bin", vars=V, ys=ys, X=X, Y=Y, w=w, h=h, grs=G, **k)
+    if R: d["rds"] = R
+    return dict(k="set", x=x, y=y, s=s, at=at, set=d, **({"off": off} if off else {}))
+def strip(name, on, y, at, c="bin", n=16, x=-5.2, w=0.76, h=0.62, off=None, prev=(), numat=None):
+    """a list of numbers as a row of n little lamps; on = the numbers that glow"""
+    col = {"bin": "#1f6b52", "oct": "#274a7a", "dec": "#7a5a17", "red": "#7a1f2a", "hex": "#4b3a7a"}[c]; L = [txt(name, x - 1.35, y, at, c, 0.52, off)]
+    for i in range(n): L += [plate(x + i * w, y, w * 0.92, h, at, off, col if i in on else "#151d27"), txt(str(i), x + i * w, y, at, "white" if i in on else "soft", 0.34 if i in on else 0.26, off)]
+    return L
+class Net:
+    """a circuit out of boxes and gates (boxnet.tsx). Pins are named "M1.0"; wires are drawn from pin to pin exactly like in the figure of the exam; f(inputs) gives the value of every wire."""
+    def __init__(s, f, order=()): s.f, s.b, s.w, s.t, s.g, s.l, s.p, s.dep = f, [], [], [], [], [], {}, {n: i for i, g in enumerate(order) for n in g.split()}
+    def box(s, n, x, y, w, h, t="", l=(), r=(), b=(), top=(), **k):
+        P = []
+        for side, L in (("l", l), ("r", r), ("b", b), ("t", top)):
+            m = len(L); size = h if side in "lr" else w
+            for i, e in enumerate(L):
+                e = e if isinstance(e, tuple) else (e,); q = e[1] if len(e) > 1 and e[1] is not None else ((m - 1) / 2 - i) * size / m * (1 if side in "lr" else -1)
+                xy = [x - w / 2, y + q] if side == "l" else [x + w / 2, y + q] if side == "r" else [x + q, y - h / 2] if side == "b" else [x + q, y + h / 2]
+                name = e[0].split("|")[0]; lab = e[0].split("|")[-1]; s.p[f"{n}.{name}"] = (round(xy[0], 3), round(xy[1], 3), side); P.append(dict(x=round(xy[0], 3), y=round(xy[1], 3), t="" if name == ">" else lab, s=side, **({"clk": 1} if name == ">" else {}), **({"inv": 1} if len(e) > 2 else {})))
+        s.b.append(dict(n=n, x=x, y=y, w=w, h=h, t=t, pins=P, **k)); return s
+    def mux(s, n, x, y, w=1.7, h=None, m=2, t="MUX", sel=("s",), out="Y", **k): return s.box(n, x, y, w, h or 0.75 * m + 0.7, t, [str(i) for i in range(m)] if "l" not in k else k.pop("l"), [out + "|"], sel, th=k.pop("th", 0.36), **k)
+    def ff(s, n, x, y, ins=("D",), w=1.5, h=2.0, t="", clk=-0.55, r=None, **k): return s.box(n, x, y, w, h, t or n, [(ins[0], 0.55), *([(ins[1], 0.0 if clk < -0.6 or clk is None else -0.2)] if len(ins) > 1 else []), *([(">", clk)] if clk is not None else [])], r or [("Q", 0.55)], th=k.pop("th", 0.4), **k)
+    def pt(s, a): return s.p[a] if isinstance(a, str) else (*a, "")
+    def inp(s, net, x, y, t=None, w=0.8, **k): s.t.append(dict(net=net, x=x, y=y, t=net if t is None else t, w=w, **k)); s.p[net] = (x, y, "i"); return s
+    def out(s, net, x, y, t=None, w=0.9, c="dec", **k): k = {"lx": 0, "ly": 0.8, **k}; s.t.append(dict(net=net, x=x, y=y, t=net if t is None else t, w=w, c=c, **k)); s.p["=" + net] = (x, y, "i"); return s
+    def gate(s, n, k, x, y, ins, out, sz=0.7, L=0.3, **kw):
+        m = len(ins); one = k in ("not", "buf"); ori = k in ("or", "nor", "xor", "xnor"); s.g.append(dict(k=k, x=x, y=y, s=sz, L=L, out=out, **{"in": list(ins)}, **kw))
+        for i, d in enumerate([0] if one else [0.5, -0.5] if m == 2 else [0.6, 0, -0.6]): s.p[f"{n}.{i}"] = (round(x - sz * ((0.86 if ori else 1.0) + L), 3), round(y + d * sz, 3), "l")
+        s.p[f"{n}.Y"] = (round(x + sz * ((0.95 if one else 1.1) + (0.3 if k in ("not", "nand", "nor", "xnor") else 0) + L), 3), y, "r"); return s
+    def wire(s, net, a, b, *via, at=None, off=None, dots=()):
+        """via: numbers = x (then y, then x ...) of the bends; without via: one bend"""
+        A, B = s.pt(a), s.pt(b); P = [[A[0], A[1]]]; x, y = A[0], A[1]; ver = A[2] in ("t", "b")
+        for i, v in enumerate(via):
+            if ver: y = v
+            else: x = v
+            ver = not ver; P.append([x, y])
+        if B[2] in ("t", "b"):
+            if x != B[0]: P.append([B[0], y] if not ver or not via else [B[0], y])
+        elif abs(y - B[1]) > 0.02:
+            if not via and not ver: m = (x + B[0]) / 2; P += [[m, y], [m, B[1]]]
+            else: P.append([x, B[1]])
+        P.append([B[0], B[1]]); s.w.append(dict(net=net, pts=[[round(u, 3), round(v, 3)] for u, v in P], **({"at": at} if at else {}), **({"off": off} if off else {}), **({"dots": [list(d) for d in dots]} if dots else {}))); return s
+    def lab(s, t, x, y, h=0.42, c="soft", **k): s.l.append(dict(t=t, x=x, y=y, h=h, c=c, **k)); return s
+    def show(s, st=(), at="0", x=0, y=0, sc=1, off=None, dl=9):
+        """st = [(cue, dict of inputs, {hot: "nets", hl: "boxes", tick: 1})]"""
+        S = []
+        for e in st:
+            v = s.f(dict(e[1])) if e[1] is not None else {}; o = e[2] if len(e) > 2 else {}
+            S.append(dict(at=e[0], v={a: str(b) for a, b in v.items()}, **{a: (b.split() if isinstance(b, str) else b) for a, b in o.items()}))
+        for w in s.w: assert not S or not S[-1]["v"] or w["net"] in S[-1]["v"], w["net"]
+        return dict(k="set", x=x, y=y, s=sc, at=at, set=dict(type="boxnet", bx=s.b, wr=s.w, tl=s.t, gs=s.g, labs=s.l, st=S, dep=s.dep, dl=dl), **({"off": off} if off else {}))
