@@ -1,0 +1,111 @@
+{
+ "lesson": "de115_pipo_shift_register",
+ "shorts": [
+  {
+   "id": "de115s_hour",
+   "title": "The Clock Was Right, and the Time Was Wrong #shorts",
+   "desc": "Read all bits at the same moment, or you get nonsense.",
+   "tags": [
+    "rtc",
+    "arduino clock",
+    "bug",
+    "register",
+    "pipo",
+    "real time clock"
+   ],
+   "ep": {
+    "id": "de115s_hour",
+    "small": "One whole hour wrong!",
+    "ask": "9:59:59 → read → 9:00. Why?",
+    "ans": "the clock jumped in between",
+    "ansAt": "1.2",
+    "acc": "red",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "clockread",
+       "ta": "09:59:59",
+       "tb": "10:00:00",
+       "rh": "0.2",
+       "rm": "1.2",
+       "how": "1 hour too early!",
+       "jump": "1.1",
+       "res": "2.1"
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.6,
+      "h": 0.7,
+      "v": [
+       [
+        "1 second before 10",
+        "0.1",
+        "soft"
+       ],
+       [
+        "it reads the hours: 9",
+        "0.2",
+        "dec"
+       ],
+       [
+        "now it jumps to 10!",
+        "1.1",
+        "red"
+       ],
+       [
+        "it reads the minutes: 00",
+        "1.2",
+        "dec"
+       ],
+       [
+        "it believes: 9:00",
+        "2.1",
+        "red"
+       ],
+       [
+        "first copy everything at once",
+        "3.1",
+        "bin"
+       ],
+       [
+        "then read the copy, slowly",
+        "3.2",
+        "bin"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "A small computer wants to know the time. |It's one second before ten. |First, it reads the hours: nine.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|And exactly now, the clock jumps to ten! |Then it reads the minutes: zero, zero.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|So it believes, it's nine o'clock. One whole hour wrong! And nobody made a mistake. The clock was right, and the program was right, too.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "The solution is a register. |In one single moment, it copies the hours, the minutes and the seconds. |Then the computer can read the copy as slowly as it wants. Good clock chips have it inside.",
+      "cap": ""
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "lesson": "de121_synchronous_counter",
+ "shorts": [
+  {
+   "id": "de121s_park",
+   "title": "Why This Parking Sensor Saw a Wall That Wasn't There #shorts",
+   "desc": "The danger of a ripple counter, and the cure.",
+   "tags": [
+    "parking sensor",
+    "car",
+    "ultrasonic",
+    "synchronous counter",
+    "ripple counter",
+    "counter"
+   ],
+   "ep": {
+    "id": "de121s_park",
+    "small": "The car brakes for nothing",
+    "ask": "63 → 64. Why does it read 0?",
+    "ans": "the bits flip one by one",
+    "ansAt": "1.2",
+    "acc": "red",
+    "kokoro_voice": "af_heart",
+    "speed": 1.0,
+    "blocks": [
+     {
+      "k": "set",
+      "x": 0,
+      "y": 1.05,
+      "s": 0.5,
+      "at": "0",
+      "set": {
+       "type": "echopark",
+       "per": 62,
+       "its": [
+        {
+         "at": "0.1",
+         "cm": 128
+        },
+        {
+         "at": "0.2",
+         "cm": 64
+        },
+        {
+         "at": "1.1",
+         "cm": 64,
+         "bad": 1
+        }
+       ]
+      }
+     },
+     {
+      "k": "txt",
+      "y": -1.6,
+      "h": 0.7,
+      "v": [
+       [
+        "128 clocks = 128 cm",
+        "0.1",
+        "dec"
+       ],
+       [
+        "closer: 64 cm",
+        "0.2",
+        "dec"
+       ],
+       [
+        "suddenly: 0 cm!",
+        "1.1",
+        "red"
+       ],
+       [
+        "63, 62, 60, 56, 48, 32, 0, 64",
+        "1.2",
+        "red"
+       ],
+       [
+        "ripple: one after the other",
+        "2.1",
+        "red"
+       ],
+       [
+        "one clock for all of them",
+        "3.1",
+        "bin"
+       ],
+       [
+        "all flip together: synchronous",
+        "3.2",
+        "bin"
+       ]
+      ]
+     }
+    ],
+    "beats": [
+     {
+      "scene": "s",
+      "say": "The parking sensor sends out a sound, and a counter counts until it comes back. |One hundred twenty eight clocks: one hundred twenty eight centimeters. |Closer: sixty four.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|And suddenly it reads zero! The car brakes hard, for nothing. |Because from sixty three to sixty four, all seven bits must flip, and in this counter, they flip one after the other.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "|The first one wakes the second, the second one wakes the third. In between, you can read wrong numbers, even a zero.",
+      "cap": ""
+     },
+     {
+      "scene": "s",
+      "say": "The cure: |give all flip-flops the same clock. |Then they all flip at the same moment, and nobody can read nonsense. That's a synchronous counter.",
+      "cap": ""
+     }
+    ]
+   }
+  }
+ ]
+}
