@@ -5,3 +5,5 @@
 - Sources: Raspberry Pi documentation, Raspberry Pi Linux 6.12 (bcm2712.dtsi, rp1.dtsi, rp1.h, pinctrl-rp1.c, bcm2712_defconfig), raspberrypi.com news, Cortex-A76 numbers from AnandTech and WikiChip. Times marked as examples in the text are typical values.
 - Upload private: `rpi_upload.yml` in aptk752zx, state/rpi_course.json. Public only when the owner says yes.
 - Do not change the spoken text of a part after its voice is made; pictures may change.
+
+New parts (owner's wish: from the base, and everything inside): r0_from_zero, r0b_first_day, r9b_inside, and a new opening of r1. Order: r0, r0b, r1..r9, r9b, r10. r0 is made by episodes/make_zero.py.
