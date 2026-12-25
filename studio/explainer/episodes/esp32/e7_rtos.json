@@ -1,0 +1,2124 @@
+{
+ "id": "e7",
+ "title": "FreeRTOS on two cores",
+ "yt": {},
+ "chapters": {
+  "title": "",
+  "why": "One long loop, or many tasks?",
+  "arch": "The complete architecture of the RTOS",
+  "prio": "Who is who? The tasks, that are already there",
+  "make": "Make a task",
+  "sched": "Worked example: who runs on which core?",
+  "switch": "How does a task fall asleep in the middle of a line?",
+  "queue": "A queue: letters between tasks",
+  "race": "The danger: both cores at the same moment",
+  "lock": "Two kinds of locks",
+  "tools": "All the tools of the boss",
+  "delay": "Worked examples: how exact is a delay?",
+  "dogs": "Two watchdogs, that bark",
+  "d1": "Common doubt: how big must the stack be?",
+  "d2": "Common doubt: should I pin every task to a core?",
+  "recap": "The boss of two cores"
+ },
+ "sets": {
+  "title": {
+   "type": "title",
+   "over": "ESP32 COMPLETE COURSE",
+   "sub": "Part 7 of 10",
+   "text": "Many Tasks, Two Cores",
+   "size": 0.97
+  },
+  "why": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -4.0,
+     "y": 2.4,
+     "w": 6.6,
+     "h": 4.2,
+     "t": "",
+     "c": "red",
+     "z": -0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 4.1,
+     "t": "one loop",
+     "h": 0.5,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.0,
+     "y": 3.3,
+     "w": 5.6,
+     "h": 0.75,
+     "t": "read sensor: 5 ms",
+     "c": "dec",
+     "th": 0.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.0,
+     "y": 2.3499999999999996,
+     "w": 5.6,
+     "h": 0.75,
+     "t": "load web page: 2000 ms",
+     "c": "red",
+     "th": 0.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.0,
+     "y": 1.4,
+     "w": 5.6,
+     "h": 0.75,
+     "t": "button: too late!",
+     "c": "white",
+     "th": 0.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4.0,
+     "y": 2.4,
+     "w": 6.6,
+     "h": 4.2,
+     "t": "",
+     "c": "bin",
+     "z": -0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 4.1,
+     "t": "three tasks",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.0,
+     "y": 3.3,
+     "w": 5.6,
+     "h": 0.75,
+     "t": "sensor task",
+     "c": "dec",
+     "th": 0.4,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.0,
+     "y": 2.3499999999999996,
+     "w": 5.6,
+     "h": 0.75,
+     "t": "web task: may wait",
+     "c": "oct",
+     "th": 0.4,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.0,
+     "y": 1.4,
+     "w": 5.6,
+     "h": 0.75,
+     "t": "button task: at once",
+     "c": "bin",
+     "th": 0.4,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "who waits, gives the core to the others",
+     "h": 0.58,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "arch": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "box",
+     "x": 0,
+     "y": 1.9,
+     "w": 15.2,
+     "h": 5.8,
+     "t": "",
+     "c": "white",
+     "z": -0.5,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 3.9,
+     "w": 3.5,
+     "h": 1.1,
+     "t": [
+      "tick",
+      "every 10 ms"
+     ],
+     "c": "dec",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 2.3,
+     "w": 3.5,
+     "h": 1.1,
+     "t": [
+      "lists",
+      "ready, waiting"
+     ],
+     "c": "oct",
+     "th": 0.4,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -1.7,
+     "y": 3.9,
+     "w": 3.5,
+     "h": 1.1,
+     "t": [
+      "scheduler",
+      "for core 0"
+     ],
+     "c": "red",
+     "th": 0.4,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -1.7,
+     "y": 2.3,
+     "w": 3.5,
+     "h": 1.1,
+     "t": [
+      "scheduler",
+      "for core 1"
+     ],
+     "c": "red",
+     "th": 0.4,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 2.2,
+     "y": 3.1,
+     "w": 3.4,
+     "h": 2.7,
+     "t": [
+      "tasks",
+      "each: a card",
+      "and a stack"
+     ],
+     "c": "bin",
+     "th": 0.45,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 5.8,
+     "y": 3.9,
+     "w": 3.1,
+     "h": 1.1,
+     "t": [
+      "idle 0, idle 1",
+      "clean up, sleep"
+     ],
+     "c": "white",
+     "th": 0.36,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 5.8,
+     "y": 2.3,
+     "w": 3.1,
+     "h": 1.1,
+     "t": [
+      "timer task",
+      "small alarms"
+     ],
+     "c": "white",
+     "th": 0.36,
+     "at": "0.6"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 0.75,
+     "w": 14.4,
+     "h": 0.8,
+     "t": "queues · semaphores · mutexes · event groups · notifications",
+     "c": "dec",
+     "th": 0.42,
+     "at": "0.7"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": -0.3,
+     "w": 14.4,
+     "h": 0.8,
+     "t": "heap: here live all cards, stacks and queues",
+     "c": "hex",
+     "th": 0.42,
+     "at": "0.8"
+    }
+   ]
+  },
+  "prio": {
+   "type": "stab",
+   "acc": "red",
+   "hd": [
+    "task",
+    "priority",
+    "core"
+   ],
+   "cds": [
+    "white",
+    "red",
+    "oct"
+   ],
+   "ws": [
+    6.4,
+    3.4,
+    4.2
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "Wi-Fi, Bluetooth",
+     "23",
+     "0"
+    ],
+    [
+     "esp_timer: exact alarms",
+     "22",
+     "0"
+    ],
+    [
+     "events",
+     "20",
+     "0"
+    ],
+    [
+     "TCP/IP",
+     "18",
+     "both"
+    ],
+    [
+     "your tasks",
+     "about 2 to 17",
+     "you choose"
+    ],
+    [
+     "app_main",
+     "1",
+     "0"
+    ],
+    [
+     "idle",
+     "0",
+     "one on each"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6",
+    "0.7"
+   ]
+  },
+  "make": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 2.6,
+     "w": 12.4,
+     "lines": [
+      "xTaskCreatePinnedToCore(",
+      "    read_sensor,   // the function",
+      "    \"sensor\",      // a name for you",
+      "    4096,          // its stack, in bytes",
+      "    NULL,          // a gift for the start",
+      "    5,             // priority",
+      "    NULL,          // handle",
+      "    1);            // core 1"
+     ],
+     "lh": 0.55,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 1
+       }
+      ],
+      [
+       "0.2",
+       {
+        "hl": 2
+       }
+      ],
+      [
+       "0.3",
+       {
+        "hl": 3
+       }
+      ],
+      [
+       "0.4",
+       {
+        "hl": 5
+       }
+      ],
+      [
+       "0.5",
+       {
+        "hl": 7
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "no core given: it may run on both",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "a task never returns: loop, or vTaskDelete(NULL)",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.7"
+    }
+   ]
+  },
+  "sched": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 3.15,
+     "t": "radio 23, core 0",
+     "h": 0.4,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       2.8331999999999997
+      ],
+      [
+       7.6000000000000005,
+       2.8331999999999997
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -3.705,
+     "y": 3.15,
+     "w": 1.14,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "red",
+     "bc": "red",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 3.435,
+     "y": 3.15,
+     "w": 1.1400000000000003,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "red",
+     "bc": "red",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 2.2699999999999996,
+     "t": "motor 10, core 1",
+     "h": 0.4,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       1.9531999999999996
+      ],
+      [
+       7.6000000000000005,
+       1.9531999999999996
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.0024999999999995,
+     "y": 2.2699999999999996,
+     "w": 0.5449999999999997,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "bin",
+     "bc": "bin",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -1.6224999999999998,
+     "y": 2.2699999999999996,
+     "w": 0.5450000000000002,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "bin",
+     "bc": "bin",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 0.7575000000000003,
+     "y": 2.2699999999999996,
+     "w": 0.5450000000000006,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "bin",
+     "bc": "bin",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 3.1375,
+     "y": 2.2699999999999996,
+     "w": 0.5450000000000006,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "bin",
+     "bc": "bin",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 5.5175,
+     "y": 2.2699999999999996,
+     "w": 0.5450000000000006,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "bin",
+     "bc": "bin",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 1.3899999999999997,
+     "t": "web 5, core 0",
+     "h": 0.4,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       1.0731999999999997
+      ],
+      [
+       7.6000000000000005,
+       1.0731999999999997
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -0.135,
+     "y": 1.3899999999999997,
+     "w": 5.8999999999999995,
+     "h": 0.5456000000000001,
+     "t": "page",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 5.220000000000001,
+     "y": 1.3899999999999997,
+     "w": 2.330000000000001,
+     "h": 0.5456000000000001,
+     "t": "page",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 0.5099999999999993,
+     "t": "screen 3, core 1",
+     "h": 0.4,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       0.19319999999999932
+      ],
+      [
+       7.6000000000000005,
+       0.19319999999999932
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -2.8125,
+     "y": 0.5099999999999993,
+     "w": 1.735,
+     "h": 0.5456000000000001,
+     "t": "paint",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -0.4324999999999999,
+     "y": 0.5099999999999993,
+     "w": 1.7349999999999997,
+     "h": 0.5456000000000001,
+     "t": "paint",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 1.9475000000000002,
+     "y": 0.5099999999999993,
+     "w": 1.7349999999999992,
+     "h": 0.5456000000000001,
+     "t": "paint",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 4.030000000000001,
+     "y": 0.5099999999999993,
+     "w": 1.1400000000000003,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "dec",
+     "bc": "dec",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": -0.37000000000000055,
+     "t": "idle",
+     "h": 0.4,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       -0.6868000000000005
+      ],
+      [
+       7.6000000000000005,
+       -0.6868000000000005
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4.9225,
+     "y": -0.37000000000000055,
+     "w": 0.5449999999999988,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "white",
+     "bc": "white",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 6.7075000000000005,
+     "y": -0.37000000000000055,
+     "w": 1.735,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "white",
+     "bc": "white",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.5"
+    },
+    {
+     "k": "num",
+     "x": 0,
+     "y": 4.25,
+     "v": 0,
+     "b": " ms",
+     "h": 0.6,
+     "c": "red",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 10,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.2",
+       {
+        "v": 20,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.3",
+       {
+        "v": 60,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.4",
+       {
+        "v": 75,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.5",
+       {
+        "v": 100,
+        "lin": 1
+       },
+       45
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.3,
+     "y": 1.138,
+     "w": 0.05,
+     "h": 5.1240000000000006,
+     "t": "",
+     "c": "red",
+     "bc": "red",
+     "glow": 0.9,
+     "z": 0.3,
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -3.11,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.2",
+       {
+        "x": -1.92,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.3",
+       {
+        "x": 2.84,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.4",
+       {
+        "x": 4.625000000000001,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.5",
+       {
+        "x": 7.6000000000000005,
+        "lin": 1
+       },
+       45
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.3,
+     "y": -1.4240000000000004,
+     "t": "0",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6500000000000004,
+     "y": -1.4240000000000004,
+     "t": "50",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 7.6000000000000005,
+     "y": -1.4240000000000004,
+     "t": "100 ms",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    }
+   ]
+  },
+  "switch": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "web task",
+      "a2 = 17, line 40"
+     ],
+     "c": "oct",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "bell",
+      "radio!"
+     ],
+     "c": "red",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.125,
+       3.0
+      ],
+      [
+       -3.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "save",
+      "drawers → its stack"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -0.375,
+       3.0
+      ],
+      [
+       0.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "card",
+      "stack address"
+     ],
+     "c": "white",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.4",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.375,
+       3.0
+      ],
+      [
+       4.125,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "load",
+      "radio's drawers"
+     ],
+     "c": "hex",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.5",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.625,
+       2.2
+      ],
+      [
+       5.625,
+       1.3
+      ]
+     ],
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "radio task",
+      "works 10 ms"
+     ],
+     "c": "red",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.6",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.5"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.125,
+       0.5
+      ],
+      [
+       3.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "back",
+      "a2 = 17, line 40"
+     ],
+     "c": "bin",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [],
+     "at": "0.6"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0.375,
+       0.5
+      ],
+      [
+       -0.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "ball",
+     "x": -5.625,
+     "y": 4.15,
+     "w": 0.24,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.2",
+       {
+        "x": 1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.3",
+       {
+        "x": 5.625,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.4",
+       {
+        "x": 5.625,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.5",
+       {
+        "x": 1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.6",
+       {
+        "x": -1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "queue": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -6.0,
+     "y": 3.0,
+     "w": 2.8,
+     "h": 1.4,
+     "t": [
+      "sensor",
+      "core 1"
+     ],
+     "c": "dec",
+     "th": 0.45,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -2.6,
+     "y": 3.0,
+     "w": 1.2,
+     "h": 1.2,
+     "t": "",
+     "c": "white",
+     "mv": [
+      [
+       "0.3",
+       {
+        "t": "29"
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "t": ""
+       },
+       1
+      ]
+     ],
+     "th": 0.6,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -1.3,
+     "y": 3.0,
+     "w": 1.2,
+     "h": 1.2,
+     "t": "",
+     "c": "white",
+     "mv": [
+      [
+       "0.2",
+       {
+        "t": "28"
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "t": "28"
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "t": "29"
+       },
+       1
+      ],
+      [
+       "0.5",
+       {
+        "t": ""
+       },
+       1
+      ]
+     ],
+     "th": 0.6,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.0,
+     "w": 1.2,
+     "h": 1.2,
+     "t": "",
+     "c": "white",
+     "mv": [
+      [
+       "0.1",
+       {
+        "t": "27"
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "t": "27"
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "t": "28"
+       },
+       1
+      ],
+      [
+       "0.5",
+       {
+        "t": "29"
+       },
+       1
+      ]
+     ],
+     "th": 0.6,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 1.3000000000000003,
+     "y": 3.0,
+     "w": 1.2,
+     "h": 1.2,
+     "t": "",
+     "c": "white",
+     "mv": [
+      [
+       "0.4",
+       {
+        "t": "27"
+       },
+       1
+      ],
+      [
+       "0.5",
+       {
+        "t": "28"
+       },
+       1
+      ]
+     ],
+     "th": 0.6,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 3.0,
+     "w": 2.8,
+     "h": 1.4,
+     "t": [
+      "web",
+      "core 0"
+     ],
+     "c": "oct",
+     "th": 0.45,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.6,
+     "y": 1.7,
+     "t": "takes the oldest",
+     "h": 0.4,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "empty? the web task sleeps, it costs nothing",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "full? the sensor waits, or throws one away",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "10 numbers × 4 bytes = 40 bytes + a small card, on the heap",
+     "h": 0.46,
+     "c": "hex",
+     "at": "0.7"
+    }
+   ]
+  },
+  "race": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.4,
+     "t": "counter = 5, both want + 1",
+     "h": 0.55,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4,
+     "y": 3.3,
+     "w": 5.2,
+     "h": 0.95,
+     "t": "core 0: reads 5",
+     "c": "oct",
+     "th": 0.42,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 4,
+     "y": 3.3,
+     "w": 5.2,
+     "h": 0.95,
+     "t": "core 1: reads 5",
+     "c": "bin",
+     "th": 0.42,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -4,
+     "y": 2.1,
+     "w": 5.2,
+     "h": 0.95,
+     "t": "calculates 6",
+     "c": "oct",
+     "th": 0.42,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4,
+     "y": 2.1,
+     "w": 5.2,
+     "h": 0.95,
+     "t": "calculates 6",
+     "c": "bin",
+     "th": 0.42,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -4,
+     "y": 0.9,
+     "w": 5.2,
+     "h": 0.95,
+     "t": "writes 6",
+     "c": "oct",
+     "th": 0.42,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 4,
+     "y": 0.9,
+     "w": 5.2,
+     "h": 0.95,
+     "t": "writes 6",
+     "c": "bin",
+     "th": 0.42,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "6, but it should be 7!",
+     "h": 0.7,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "two cores: this can really happen in the same tick",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.5"
+    }
+   ]
+  },
+  "lock": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -4.0,
+     "y": 2.9,
+     "w": 7.0,
+     "h": 2.9,
+     "t": [
+      "mutex",
+      "a key on the wall",
+      "who waits, sleeps"
+     ],
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 4.0,
+     "y": 2.9,
+     "w": 7.0,
+     "h": 2.9,
+     "t": [
+      "spinlock",
+      "a turnstile",
+      "who waits, turns around"
+     ],
+     "c": "red",
+     "th": 0.55,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 0.9,
+     "t": "long work: SD card, screen",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 0.9,
+     "t": "a few steps: counter, bells",
+     "h": 0.45,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "portENTER_CRITICAL(&lock);  counter++;  portEXIT_CRITICAL(&lock);",
+     "h": 0.4,
+     "c": "dec",
+     "mono": 1,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "with 2 cores, switching off the bells is not enough",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "tools": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "tool",
+    "like in real life",
+    "take it for"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "bin"
+   ],
+   "ws": [
+    4.2,
+    5.6,
+    5.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "queue",
+     "a letter box",
+     "values from task to task"
+    ],
+    [
+     "semaphore",
+     "a bell",
+     "“it has happened”"
+    ],
+    [
+     "mutex",
+     "one key",
+     "one device, many tasks"
+    ],
+    [
+     "event group",
+     "a list with ticks",
+     "wait for Wi-Fi AND time"
+    ],
+    [
+     "notification",
+     "a tap on the shoulder",
+     "one task, very fast"
+    ],
+    [
+     "stream buffer",
+     "a water pipe",
+     "sound, serial bytes"
+    ],
+    [
+     "software timer",
+     "an egg timer",
+     "“in 5 seconds, …”"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6",
+    "0.7"
+   ]
+  },
+  "delay": {
+   "type": "stab",
+   "acc": "oct",
+   "hd": [
+    "you write",
+    "ticks of 10 ms",
+    "real time"
+   ],
+   "cds": [
+    "white",
+    "dec",
+    "bin"
+   ],
+   "ws": [
+    6.0,
+    4.4,
+    4.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "vTaskDelay: 500 ms",
+     "50",
+     "490 to 500 ms"
+    ],
+    [
+     "vTaskDelay: 15 ms",
+     "1 (rounded down)",
+     "up to 10 ms!"
+    ],
+    [
+     "vTaskDelay: 5 ms",
+     "0",
+     "no pause at all!"
+    ],
+    [
+     "tick set to 1000 Hz, 5 ms",
+     "5",
+     "4 to 5 ms"
+    ],
+    [
+     "esp_timer: 250 µs",
+     "no ticks",
+     "very exact"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "dogs": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "dog",
+     "x": -4.4,
+     "y": 2.9,
+     "s": 1.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 1.3,
+     "t": "task watchdog: 5 s",
+     "h": 0.5,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.5,
+     "t": "idle never gets a turn?",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "dog",
+     "x": 4.4,
+     "y": 2.9,
+     "s": 1.3,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 1.3,
+     "t": "interrupt watchdog: 300 ms",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.5,
+     "t": "bells switched off too long?",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "they tell you the name of the guilty task",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "oct",
+   "type": "stage",
+   "o": [
+    {
+     "k": "tank",
+     "x": -4.8,
+     "y": 2.4,
+     "w": 1.8,
+     "h": 3.8,
+     "v": 0.62,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 4.7,
+     "t": "4096 bytes",
+     "h": 0.42,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.8,
+     "t": "start with 4096",
+     "h": 0.55,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.7,
+     "t": "let it run, try everything",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.6,
+     "t": "uxTaskGetStackHighWaterMark → 1556 free",
+     "h": 0.42,
+     "c": "dec",
+     "mono": 1,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 0.4,
+     "t": "used 2540, + 30 % = about 3300",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "printf and TLS need much more",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.5"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "stage",
+   "o": [
+    {
+     "k": "box",
+     "x": -4.0,
+     "y": 3.0,
+     "w": 6.8,
+     "h": 2.2,
+     "t": [
+      "pin it",
+      "motor, exact measuring",
+      "→ core 1"
+     ],
+     "c": "bin",
+     "th": 0.5,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4.0,
+     "y": 3.0,
+     "w": 6.8,
+     "h": 2.2,
+     "t": [
+      "leave it free",
+      "web, files, log",
+      "→ where there is room"
+     ],
+     "c": "oct",
+     "th": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "a task with point numbers stays on its core by itself",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "2 pinned tasks on one core, the other one empty? bad plan",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "task",
+      "own loop, card, stack"
+     ],
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "scheduler",
+      "one for each core"
+     ],
+     "c": "red",
+     "th": 0.55,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "priority",
+      "radio 23, idle 0"
+     ],
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "queue",
+      "values between tasks"
+     ],
+     "c": "oct",
+     "th": 0.55,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "spinlock",
+      "against races"
+     ],
+     "c": "red",
+     "th": 0.55,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "tick",
+      "10 ms, then rounded"
+     ],
+     "c": "white",
+     "th": 0.55,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "Next: sleep, safety and updates",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.7"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "arch",
+  "prio",
+  "tools",
+  "delay",
+  "lock",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "title",
+   "say": "The radio wants to work. The screen wants to be painted. The sensor wants to be read. All at the same time. |Who brings order into this? A small boss, that is already in every ESP program. FreeRTOS.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "In a simple program, everything stands in one loop. Read the sensor. Load a web page. Look at the button. But the web page needs two seconds. |In this time, nobody looks at the button. You press it, and nothing happens. |So we cut the program into tasks. Each one is a small program of its own, with its own loop. |And when a task has to wait, for the internet, or for the time, it gives the core to the others. That's the whole idea.",
+   "cap": "Waiting must not block the others"
+  },
+  {
+   "scene": "arch",
+   "say": "Here is the complete boss, piece by piece. |A tick rings every ten milliseconds. That's the heartbeat of the system. |Lists say, which tasks are ready, and which ones are waiting. |And here is something special. Each core has its own scheduler. It decides, who may work on this core. |Every task has a card, with its name, its priority, and the address of its stack. |When there is nothing to do, the idle task of the core runs. It cleans up, and can let the core sleep. |A timer task takes care of small alarms. |With queues, semaphores, and all these, the tasks talk to each other. |And everything of it lives in the heap, in the SRAM.",
+   "cap": "One boss, but one scheduler for each core"
+  },
+  {
+   "scene": "prio",
+   "say": "When your program starts, it isn't alone. A bigger number means, more important. |At the top is the radio, with twenty three. If it comes too late, the connection is lost. |Right below, the exact timer. |Then the messengers for events. |The TCP IP task may run on both cores. |In between is your room. For example, five for the sensor, and ten for a motor. |App main has only one. |And idle has zero. It works only, when really nobody else wants to.",
+   "cap": "Radio on top, idle at the bottom"
+  },
+  {
+   "scene": "make",
+   "say": "Making a task is one call. |First the function, that it should run. |A name, so that you find it, when something goes wrong. |Four thousand ninety six bytes for its stack. Careful, in other systems this number means words, here it means bytes. |Its priority, five. |And here, the core. One. |If you use the simple form, without a core, the task may run on both, wherever there is room. |And a task must never just end. It runs in a loop, or it deletes itself.",
+   "cap": "Function, name, stack, priority, core"
+  },
+  {
+   "scene": "sched",
+   "say": "Let's watch four tasks on two cores. The radio starts on core zero. At the same moment, the motor starts on core one. |The radio is ready. Now the web task may use core zero. |The motor needs its core every twenty milliseconds, very exactly. In between, the screen paints. |Then the radio rings again. It is more important, so the web page has to wait, in the middle of its work. It doesn't notice anything. |The screen is finished. |And when nobody wants the core any more, idle takes it. Look at the motor. Always on time, whatever the radio does. That's why it lives on the other core.",
+   "cap": "Each core picks its most important task"
+  },
+  {
+   "scene": "switch",
+   "say": "How can a task be stopped in the middle, and go on later, as if nothing had happened? The web task is in line forty, and has a seventeen in its drawer. |The bell rings. |The boss takes all the drawers of the web task, and puts them on its stack. |The address of this stack is written on its card. |Then the boss loads the drawers of the radio task. |Now the radio task works. |And at the end, everything goes back. The seventeen is in the same drawer, and line forty goes on. That's called a context switch. It takes only a few millionths of a second.",
+   "cap": "Save the drawers, load the others"
+  },
+  {
+   "scene": "queue",
+   "say": "The sensor task on core one has a number, and the web task on core zero needs it. How do they give it to each other? With a queue. |The sensor puts in twenty seven. |Then twenty eight. |Then twenty nine. It doesn't wait, until somebody takes them. |The web task takes the oldest one first. |If the queue is empty, the web task sleeps, and wakes up, as soon as a letter comes. |If it's full, the sensor waits a moment, or leaves one out. |The numbers are copied into the queue. For ten numbers, that's only forty bytes, and a small card. And it works between the two cores in the same way.",
+   "cap": "First in, first out"
+  },
+  {
+   "scene": "race",
+   "say": "Now comes the most important danger with two cores. A counter is five. Both cores want to add one. |Both read it, at the same moment. Five. |Both calculate, six. |Both write six. |But it should be seven! One count is lost. This is called a race. |With one core, it happens seldom. With two cores, it can happen at any time. And such a mistake appears only once in an hour, or once in a week. That makes it so nasty. So what can we do?",
+   "cap": "Read, add, write: not in one step"
+  },
+  {
+   "scene": "lock",
+   "say": "We need a lock. There are two kinds. |A mutex is like a key on the wall. You take it, work, and bring it back. If it's gone, you sleep, until it's there again. |A spinlock is like a turnstile. If the other core is inside, you turn around in front of it, and try again, until it's free. You don't sleep. |So a mutex is good for long work, like writing to a card. A spinlock only for a few steps. |This is how it looks in the program. Enter, count, exit. |On a chip with one core, it's enough to switch off the bells for a moment. Here not, because the other core simply goes on. That's why there is the spinlock.",
+   "cap": "Long: mutex. Very short: spinlock"
+  },
+  {
+   "scene": "tools",
+   "say": "Here are all the tools, that you need. |A queue is a letter box, for values. |A semaphore is a bell. It says only, something has happened. Often it comes from an interrupt. |A mutex is a key, when many tasks need the same device. |An event group is a list with ticks. You can wait, until the Wi-Fi is ready, and the clock is set. |A notification is a tap on the shoulder. It goes to exactly one task, and it's the fastest of all. |A stream buffer is a pipe for bytes, for example sound. |And a software timer is an egg timer. In five seconds, do this. If you know these seven, you can build everything.",
+   "cap": "Seven tools, everything else is built from them"
+  },
+  {
+   "scene": "delay",
+   "say": "How exact is a delay? The boss looks at the clock only at every tick, and in ESP IDF, that's every ten milliseconds. |Five hundred milliseconds are fifty ticks. Good. |Fifteen milliseconds? One and a half ticks don't exist. So it's rounded down to one. |Five milliseconds become zero. The task doesn't pause at all! Many people have been surprised by that. |You can make the tick faster, one thousand times in a second. With Arduino, that's already done. |And for very short times, there is the exact timer. It counts microseconds, and doesn't need ticks.",
+   "cap": "Below one tick, a delay is zero"
+  },
+  {
+   "scene": "dogs",
+   "say": "What, if a task never pauses? Then the less important ones starve. Two watchdogs take care of that. |The first one watches the idle task. If idle doesn't get a turn for five seconds, the dog barks. Somebody eats the whole core. |The second one is stricter. If the bells of a core are switched off for longer than three hundred milliseconds, it restarts the chip. |And on the screen, you read, which task was running. So now you know, whom to give a small delay.",
+   "cap": "5 s for tasks, 300 ms for bells"
+  },
+  {
+   "scene": "d1",
+   "say": "Nobody can say it exactly before. So measure it. |Start with four thousand ninety six bytes. |Let the program run, and try all its functions. |Then ask the boss, how much was never used. In this example, one thousand five hundred fifty six bytes. |So two thousand five hundred forty were used. Add about thirty percent, for safety, and take three thousand three hundred. |Be generous with tasks, that print long texts, or open locked connections. They need much more.",
+   "cap": "Measure, then add 30 %"
+  },
+  {
+   "scene": "d2",
+   "say": "Only, when there is a reason. A motor, or an exact measurement, should live on core one, away from the radio. |The others can stay free. Then the boss puts them, where there is room. |By the way, as soon as a task calculates with point numbers, it's pinned to its core automatically. |And don't put everything on one core, while the other one is sleeping. Look at both.",
+   "cap": "Pin what must be exact"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A task has its own loop, its card, and its stack. |Each core has its own scheduler. |The biggest priority wins, and the radio is at the top. |Queues carry values from task to task. |Spinlocks protect you, when both cores want the same. |And the tick decides, how exact a delay is. |Now our device works. But can it live for a year on a battery? And can it update itself? Let's see.",
+   "cap": ""
+  }
+ ]
+}
