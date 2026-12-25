@@ -23,5 +23,5 @@ L.doubts(("why does my board need 10 mA in deep sleep?", S(*board("+0.0", -3.8, 
     ("Light sleep is like a nap in the chair. You are awake at once, and still know everything. |Deep sleep is like a night in bed. It takes time to get up, and you have forgotten most of it. |So for a pause of some seconds, take the light sleep. For minutes and hours, the deep one. |Eighty times less current is worth the longer way up.", "Nap or night")))
 L.scene("recap", "Ready for the real world", tiles([("deep sleep", "10 µA, starts from zero", "bin"), ("RTC memory", "what it still knows", "dec"), ("ULP", "watches in the night", "hex"), ("OTA", "2 slots, a way back", "oct"), ("3 locks", "encrypt, sign, TLS", "red"), ("crash", "read it like a doctor", "white")], ("0.7", "Next: we build real projects")),
   "Let's put it together. |In deep sleep, the battery lives for months. |The RTC memory keeps, what is important. |The ULP watches, while the others sleep. |OTA brings a new program through the air, and there is always a way back. |Three locks protect your product. |And a crash message is a friend, not an enemy. |Now you know all the pieces. Let's build something with them!")
-L.opening(early=["recap", "modes", "batt"])
+L.opening(early=["recap", "modes", "batt", "sec"])
 L.save()

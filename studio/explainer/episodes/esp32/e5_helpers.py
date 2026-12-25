@@ -35,5 +35,5 @@ L.doubts(("may I connect a motor to a pin?", S(Bx("+0.0", -5.2, 3.0, 3.8, 1.5, [
     ("The pins can take only three point three volts. |With two resistors, you make the voltage smaller. One with ten kiloohms in the way, and one with twenty kiloohms down to ground. |They share the voltage. Five, times twenty, divided by thirty, is three point three volts. |The sensor itself may still get its five volts as power. Only the signal wire has to be smaller.", "Two resistors share the voltage")))
 L.scene("recap", "The helpers in your head", tiles([("GPIO matrix", "any helper, any pin", "white"), ("ADC 1", "pins 32 to 39", "oct"), ("LEDC", "PWM for lamps, servos", "bin"), ("touch", "10 pins feel a finger", "dec"), ("RMT", "exact pulses", "hex"), ("wires", "UART, I2C, SPI, I2S, CAN", "red")], ("0.7", "Next: the radio")),
   "Let's put it together. |The matrix brings any helper to any pin. |With Wi-Fi, measure voltages only with ADC one. |LEDC makes PWM. |Touch pins feel your finger. |RMT sends exact pulses. |And five kinds of wires talk to other chips. |But the best helper of this chip needs no wire at all. In the next part, we switch on the radio.")
-L.opening(early=["recap", "adcx", "ledcx", "wires", "pins"])
+L.opening(early=["recap", "adcx", "ledcx", "wires", "pins", "pwm", "rmt", "i2cx"])
 L.save()

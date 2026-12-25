@@ -31,5 +31,5 @@ L.doubts(("are two cores twice as fast?", S(*[q for r, (n, a, b, c) in enumerate
     ("There isn't any, and it doesn't need one. |A small screen gets its picture over a few wires, and one of the cores paints it. |If you want to save many files, you connect an SD card. |Everything, that isn't needed, stays away. That's why the chip is so small, and so cheap.", "Nothing that you don't need")))
 L.scene("recap", "The whole city in your head", tiles([("2 cores", "240 MHz, 32 bits", "oct"), ("cache", "32 KB for each core", "hex"), ("SRAM, ROM", "520 KB, 448 KB", "dec"), ("helpers", "pins, PWM, wires, 80 MHz", "bin"), ("radio", "Wi-Fi + Bluetooth", "red"), ("RTC", "clock, ULP, 16 KB", "white")], ("0.7", "Next: where does everything lie?")),
   "This is the whole city. |Two cores, with two hundred forty megahertz. |Each one with its own cache. |The SRAM for the values, and the ROM for the first start. |The helpers, with eighty megahertz. |The radio, |and the night watch, for sleeping. |But where exactly does your program lie, and where are your values? That's the most important question, and it gets its own part.")
-L.opening(early=["recap", "clockx", "addr", "two"])
+L.opening(early=["recap", "clockx", "addr", "two", "map2"])
 L.save()
