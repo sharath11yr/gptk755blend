@@ -2,14 +2,17 @@
 // zx, zy = middle of the view in pixels, zs = zoom (1 = everything). marks: [[at, till, x, y, w, h, colour, text]], mouse: [[at, x, y, click]]
 import React from "react";
 import * as THREE from "three";
+import { useThree } from "@react-three/fiber";
 import { continueRender, delayRender, staticFile } from "remotion";
 import { Box, Lbl } from "./engine";
 import { col, cue } from "./helpers";
 const cache = new Map<string, THREE.Texture>(), cl = (x: number) => Math.max(0, Math.min(1, x)), sm = (x: number) => { const u = cl(x); return u * u * (3 - 2 * u); };
 const useTex = (src: string) => {
-  const [t, set] = React.useState<THREE.Texture | null>(cache.get(src) || null), [h] = React.useState(() => (cache.has(src) ? null : delayRender(`picture ${src}`)));
-  React.useEffect(() => { if (cache.has(src)) { set(cache.get(src)!); if (h !== null) continueRender(h); return; }
-    new THREE.TextureLoader().load(staticFile(src), (x) => { x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; x.generateMipmaps = true; x.minFilter = THREE.LinearMipmapLinearFilter; cache.set(src, x); set(x); if (h !== null) continueRender(h); }, undefined, () => { throw new Error(`picture ${src} is missing`); }); }, [src]);
+  const gl = useThree((s) => s.gl), inv = useThree((s) => s.invalidate), [t, set] = React.useState<THREE.Texture | null>(cache.get(src) || null), [h] = React.useState(() => delayRender(`picture ${src}`));
+  React.useEffect(() => { if (cache.has(src)) { set(cache.get(src)!); return; }
+    new THREE.TextureLoader().load(staticFile(src), (x) => { x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; x.generateMipmaps = true; x.minFilter = THREE.LinearMipmapLinearFilter; cache.set(src, x); set(x); }, undefined, () => { throw new Error(`picture ${src} is missing`); }); }, [src]);
+  // the frame is only taken after the picture is on the graphics card and everything was drawn once more
+  React.useEffect(() => { if (!t) return; gl.initTexture(t); inv(); let n = 0; const go = () => { inv(); if (++n > 3) { gl.getContext().finish(); continueRender(h); } else requestAnimationFrame(go); }; requestAnimationFrame(go); }, [t]);
   return t;
 };
 export const Shot: React.FC<{ T: any; q: any; a: number }> = ({ T, q, a }) => {
