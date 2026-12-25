@@ -1,0 +1,1904 @@
+{
+ "id": "e3",
+ "title": "Memory: where does everything live?",
+ "yt": {},
+ "chapters": {
+  "title": "",
+  "kinds": "Five kinds of memory",
+  "why": "Why isn't all the memory inside?",
+  "sram": "The 520 KB, cut into pieces",
+  "where": "Where does each line of your code go?",
+  "cache": "How can a slow flash feed a fast core?",
+  "cachex": "Worked examples: hits and misses",
+  "isr": "The famous crash: flash is busy",
+  "part": "The flash is cut into partitions",
+  "nvs": "How are settings saved, without wearing out the flash?",
+  "rows": "Where is the number 28 right now?",
+  "d1": "Common doubt: 4 MB of flash, why is my program too big?",
+  "d2": "Common doubt: stack, heap, what is the difference?",
+  "recap": "Now you know every place"
+ },
+ "sets": {
+  "title": {
+   "type": "title",
+   "over": "ESP32 COMPLETE COURSE",
+   "sub": "Part 3 of 10",
+   "text": "The Memory",
+   "size": 1.2
+  },
+  "kinds": {
+   "type": "stab",
+   "acc": "hex",
+   "hd": [
+    "memory",
+    "how much",
+    "speed",
+    "without power"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "oct",
+    "red"
+   ],
+   "ws": [
+    4.4,
+    3.8,
+    3.8,
+    3.4
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "SRAM",
+     "520 KB",
+     "very fast",
+     "gone"
+    ],
+    [
+     "flash, outside",
+     "usually 4 MB",
+     "slow, with cache fast",
+     "stays"
+    ],
+    [
+     "ROM",
+     "448 KB",
+     "fast",
+     "stays, fixed"
+    ],
+    [
+     "RTC memory",
+     "8 + 8 KB",
+     "slower",
+     "survives sleep"
+    ],
+    [
+     "PSRAM, extra",
+     "2 to 8 MB",
+     "slower",
+     "gone"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "why": {
+   "type": "stage",
+   "acc": "hex",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 3.6,
+     "t": "SRAM: 1 bit",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "grid",
+     "x": -1.0,
+     "y": 3.6,
+     "n": 6,
+     "cols": 6,
+     "w": 0.55,
+     "v": 6,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 3.6,
+     "t": "6 transistors",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 1.9000000000000001,
+     "t": "flash: 1 bit",
+     "h": 0.45,
+     "c": "hex",
+     "at": "0.2"
+    },
+    {
+     "k": "grid",
+     "x": -1.0,
+     "y": 1.9000000000000001,
+     "n": 1,
+     "cols": 6,
+     "w": 0.55,
+     "v": 1,
+     "c": "hex",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 1.9000000000000001,
+     "t": "1 transistor",
+     "h": 0.5,
+     "c": "hex",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "4 MB as SRAM: 33.5 million bits × 6 = 201 million transistors",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "so: small and fast inside, big and cheap outside",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "sram": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "bar",
+     "x": 0,
+     "y": 4.0,
+     "w": 14,
+     "h": 0.8,
+     "v": 1,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -2.7,
+     "y": 4.0,
+     "w": 8.6,
+     "h": 0.85,
+     "t": "320 KB for values: DRAM",
+     "c": "bin",
+     "th": 0.45,
+     "z": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 4.35,
+     "y": 4.0,
+     "w": 5.3,
+     "h": 0.85,
+     "t": "200 KB: IRAM",
+     "c": "hex",
+     "th": 0.42,
+     "z": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 2.8,
+     "y": 2.4,
+     "w": 3.4,
+     "h": 1.2,
+     "t": [
+      "64 KB",
+      "2 caches"
+     ],
+     "c": "dec",
+     "th": 0.42,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 6.2,
+     "y": 2.4,
+     "w": 2.8,
+     "h": 1.2,
+     "t": [
+      "fast code",
+      "128 KB"
+     ],
+     "c": "hex",
+     "th": 0.42,
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.3,
+       3.5
+      ],
+      [
+       2.9,
+       3.1
+      ]
+     ],
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.8,
+       3.5
+      ],
+      [
+       6.2,
+       3.1
+      ]
+     ],
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": -5.0,
+     "y": 2.4,
+     "w": 4.0,
+     "h": 1.2,
+     "t": [
+      "160 KB",
+      "fixed variables"
+     ],
+     "c": "bin",
+     "th": 0.42,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": -0.95,
+     "y": 2.4,
+     "w": 3.6,
+     "h": 1.2,
+     "t": [
+      "heap",
+      "all the rest"
+     ],
+     "c": "oct",
+     "th": 0.42,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.7,
+     "t": "with Wi-Fi or Bluetooth, a part is taken by the radio",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.7"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "ask the chip: esp_get_free_heap_size()",
+     "h": 0.5,
+     "c": "dec",
+     "mono": 1,
+     "at": "0.8"
+    }
+   ]
+  },
+  "where": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.6,
+     "y": 2.3,
+     "w": 7.4,
+     "lines": [
+      "const char name[] = \"room 1\";",
+      "int limit = 27;",
+      "int log_[100];",
+      "RTC_DATA_ATTR int starts = 0;",
+      "void app_main() {",
+      "  int t = 28;",
+      "  char *p = malloc(500);",
+      "}"
+     ],
+     "lh": 0.55,
+     "hl": -1,
+     "n": 8,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       }
+      ],
+      [
+       "0.2",
+       {
+        "hl": 1
+       }
+      ],
+      [
+       "0.3",
+       {
+        "hl": 2
+       }
+      ],
+      [
+       "0.4",
+       {
+        "hl": 3
+       }
+      ],
+      [
+       "0.5",
+       {
+        "hl": 4
+       }
+      ],
+      [
+       "0.6",
+       {
+        "hl": 5
+       }
+      ],
+      [
+       "0.7",
+       {
+        "hl": 6
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": 4.35,
+     "w": 5.8,
+     "h": 0.7,
+     "t": "flash: text, stays",
+     "c": "hex",
+     "th": 0.38,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": 3.53,
+     "w": 5.8,
+     "h": 0.7,
+     "t": "DRAM, start value in flash",
+     "c": "bin",
+     "th": 0.38,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": 2.71,
+     "w": 5.8,
+     "h": 0.7,
+     "t": "DRAM, 400 bytes of zeros",
+     "c": "bin",
+     "th": 0.38,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": 1.8899999999999997,
+     "w": 5.8,
+     "h": 0.7,
+     "t": "RTC memory: survives sleep",
+     "c": "dec",
+     "th": 0.38,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": 1.0699999999999998,
+     "w": 5.8,
+     "h": 0.7,
+     "t": "flash: the commands",
+     "c": "hex",
+     "th": 0.38,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": 0.25,
+     "w": 5.8,
+     "h": 0.7,
+     "t": "stack of this task",
+     "c": "oct",
+     "th": 0.38,
+     "at": "0.6"
+    },
+    {
+     "k": "box",
+     "x": 4.4,
+     "y": -0.5700000000000003,
+     "w": 5.8,
+     "h": 0.7,
+     "t": "heap: 500 bytes borrowed",
+     "c": "red",
+     "th": 0.38,
+     "at": "0.7"
+    }
+   ]
+  },
+  "cache": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.5,
+     "y": 2.8,
+     "w": 3.2,
+     "h": 1.6,
+     "t": [
+      "core",
+      "240 MHz"
+     ],
+     "c": "oct",
+     "th": 0.5,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 2.8,
+     "w": 3.8,
+     "h": 1.6,
+     "t": [
+      "cache",
+      "32 KB"
+     ],
+     "c": "dec",
+     "th": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.5,
+     "y": 2.8,
+     "w": 3.2,
+     "h": 1.6,
+     "t": [
+      "flash",
+      "4 MB, 4 wires"
+     ],
+     "c": "hex",
+     "th": 0.45,
+     "at": "+0.0"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.8,
+       3.4
+      ],
+      [
+       2.0,
+       3.4
+      ]
+     ],
+     "c": "hex",
+     "n": 3,
+     "sp": 130,
+     "at": "0.1"
+    },
+    {
+     "k": "flow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.0,
+       2.8
+      ],
+      [
+       -3.8,
+       2.8
+      ]
+     ],
+     "c": "bin",
+     "n": 8,
+     "sp": 40,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.5,
+     "y": 1.5,
+     "t": "slow",
+     "h": 0.45,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -2.8,
+     "y": 1.5,
+     "t": "fast",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.6,
+     "t": "is it on the desk? yes: hit",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.3,
+     "t": "no: miss, the core waits for the flash",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "a loop runs from the desk",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.6"
+    }
+   ]
+  },
+  "cachex": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "100 commands",
+    "hits",
+    "misses",
+    "time in steps"
+   ],
+   "cds": [
+    "white",
+    "bin",
+    "red",
+    "dec"
+   ],
+   "ws": [
+    4.0,
+    3.4,
+    3.6,
+    4.4
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "all on the desk",
+     "100 × 1",
+     "0",
+     "100"
+    ],
+    [
+     "99 on the desk",
+     "99 × 1",
+     "1 × 200",
+     "299"
+    ],
+    [
+     "95 on the desk",
+     "95 × 1",
+     "5 × 200",
+     "1095"
+    ],
+    [
+     "in IRAM",
+     "100 × 1",
+     "never",
+     "100"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4"
+   ]
+  },
+  "isr": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 3.15,
+     "t": "flash",
+     "h": 0.4,
+     "c": "hex",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       2.79
+      ],
+      [
+       7.6000000000000005,
+       2.79
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -3.11,
+     "y": 3.15,
+     "w": 2.33,
+     "h": 0.62,
+     "t": "gives code",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.65,
+     "y": 3.15,
+     "w": 7.09,
+     "h": 0.62,
+     "t": "is being erased",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 6.41,
+     "y": 3.15,
+     "w": 2.330000000000001,
+     "h": 0.62,
+     "t": "gives code",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 2.15,
+     "t": "caches",
+     "h": 0.4,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       1.79
+      ],
+      [
+       7.6000000000000005,
+       1.79
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -3.11,
+     "y": 2.15,
+     "w": 2.33,
+     "h": 0.62,
+     "t": "on",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.65,
+     "y": 2.15,
+     "w": 7.09,
+     "h": 0.62,
+     "t": "OFF",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 6.41,
+     "y": 2.15,
+     "w": 2.330000000000001,
+     "h": 0.62,
+     "t": "on",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 1.15,
+     "t": "bell in flash",
+     "h": 0.4,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       0.7899999999999999
+      ],
+      [
+       7.6000000000000005,
+       0.7899999999999999
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 2.84,
+     "y": 1.15,
+     "w": 4.71,
+     "h": 0.62,
+     "t": "must wait",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 0.1499999999999999,
+     "t": "bell in IRAM",
+     "h": 0.4,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       -0.21000000000000008
+      ],
+      [
+       7.6000000000000005,
+       -0.21000000000000008
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 0.7575000000000003,
+     "y": 0.1499999999999999,
+     "w": 0.5450000000000006,
+     "h": 0.62,
+     "t": "",
+     "c": "bin",
+     "bc": "bin",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "num",
+     "x": 0,
+     "y": 4.25,
+     "v": 0,
+     "b": " ms",
+     "h": 0.6,
+     "c": "red",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 8,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.2",
+       {
+        "v": 16,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.3",
+       {
+        "v": 18,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.4",
+       {
+        "v": 40,
+        "lin": 1
+       },
+       45
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.3,
+     "y": 1.35,
+     "w": 0.05,
+     "h": 4.7,
+     "t": "",
+     "c": "red",
+     "bc": "red",
+     "glow": 0.9,
+     "z": 0.3,
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -1.92,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.2",
+       {
+        "x": 0.45999999999999996,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.3",
+       {
+        "x": 1.0550000000000006,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.4",
+       {
+        "x": 7.6000000000000005,
+        "lin": 1
+       },
+       45
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.3,
+     "y": -1.0,
+     "t": "0",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -1.92,
+     "y": -1.0,
+     "t": "8",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.22,
+     "y": -1.0,
+     "t": "32",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 7.6000000000000005,
+     "y": -1.0,
+     "t": "40 ms",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    }
+   ]
+  },
+  "part": {
+   "type": "stage",
+   "acc": "hex",
+   "o": [
+    {
+     "k": "mem",
+     "x": -3.4,
+     "y": 2.0,
+     "w": 5.6,
+     "h": 0.72,
+     "mono": 1,
+     "row": -1,
+     "rows": [
+      [
+       "0x1000",
+       "bootloader",
+       "white"
+      ],
+      [
+       "0x8000",
+       "partition table",
+       "dec"
+      ],
+      [
+       "0x9000",
+       "nvs: settings",
+       "bin"
+      ],
+      [
+       "0xF000",
+       "radio values",
+       "red"
+      ],
+      [
+       "0x10000",
+       "your program, 1 MB",
+       "hex"
+      ],
+      [
+       "…",
+       "free, or files",
+       "soft"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "row": 0
+       }
+      ],
+      [
+       "0.2",
+       {
+        "row": 1
+       }
+      ],
+      [
+       "0.3",
+       {
+        "row": 2
+       }
+      ],
+      [
+       "0.4",
+       {
+        "row": 3
+       }
+      ],
+      [
+       "0.5",
+       {
+        "row": 4
+       }
+      ],
+      [
+       "0.6",
+       {
+        "row": 5
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 3.8,
+     "t": "starts your program",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 3.08,
+     "t": "the table of contents",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 2.36,
+     "t": "Wi-Fi name, password",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 1.6399999999999997,
+     "t": "fine tuning of the antenna",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.9199999999999999,
+     "t": "commands and texts",
+     "h": 0.42,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.20000000000000018,
+     "t": "web pages, sounds",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.6"
+    }
+   ]
+  },
+  "nvs": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mem",
+     "x": -4.4,
+     "y": 2.4,
+     "w": 4.4,
+     "h": 0.72,
+     "mono": 1,
+     "row": -1,
+     "rows": [
+      [
+       "entry 1",
+       "—",
+       "soft"
+      ],
+      [
+       "entry 2",
+       "—",
+       "soft"
+      ],
+      [
+       "entry 3",
+       "—",
+       "soft"
+      ],
+      [
+       "entry 4",
+       "—",
+       "soft"
+      ]
+     ],
+     "set": [
+      [
+       "0.1",
+       0,
+       "limit = 27",
+       "bin"
+      ],
+      [
+       "0.2",
+       0,
+       "limit = 27  old",
+       "soft"
+      ],
+      [
+       "0.2",
+       1,
+       "limit = 30",
+       "bin"
+      ],
+      [
+       "0.3",
+       1,
+       "limit = 30  old",
+       "soft"
+      ],
+      [
+       "0.3",
+       2,
+       "limit = 25",
+       "bin"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "row": 0
+       }
+      ],
+      [
+       "0.2",
+       {
+        "row": 1
+       }
+      ],
+      [
+       "0.3",
+       {
+        "row": 2
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 3.8,
+     "t": "1 page = 4096 bytes",
+     "h": 0.5,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 2.9,
+     "t": "126 entries, 32 bytes each",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 1.6,
+     "t": "full? take the next page,",
+     "h": 0.45,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 0.9,
+     "t": "copy the new ones, erase the old",
+     "h": 0.45,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "100,000 erases × 126 changes = 12.6 million",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.6"
+    }
+   ]
+  },
+  "rows": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "sensor",
+      "a voltage"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "ADC",
+      "register, 0x3FF…"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.125,
+       3.0
+      ],
+      [
+       -3.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "core",
+      "drawer a2"
+     ],
+     "c": "oct",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -0.375,
+       3.0
+      ],
+      [
+       0.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "stack",
+      "int t = 28, DRAM"
+     ],
+     "c": "bin",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.4",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.375,
+       3.0
+      ],
+      [
+       4.125,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "queue",
+      "copy on the heap"
+     ],
+     "c": "red",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.5",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.625,
+       2.2
+      ],
+      [
+       5.625,
+       1.3
+      ]
+     ],
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "Wi-Fi buffer",
+      "DRAM"
+     ],
+     "c": "white",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.6",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.5"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.125,
+       0.5
+      ],
+      [
+       3.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "NVS",
+      "in the flash"
+     ],
+     "c": "hex",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [],
+     "at": "0.6"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0.375,
+       0.5
+      ],
+      [
+       -0.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "ball",
+     "x": -5.625,
+     "y": 4.15,
+     "w": 0.24,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.2",
+       {
+        "x": 1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.3",
+       {
+        "x": 5.625,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.4",
+       {
+        "x": 5.625,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.5",
+       {
+        "x": 1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.6",
+       {
+        "x": -1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "hex",
+   "type": "stage",
+   "o": [
+    {
+     "k": "bar",
+     "x": 0,
+     "y": 3.6,
+     "w": 13,
+     "h": 0.9,
+     "v": 0.25,
+     "c": "hex",
+     "mv": [
+      [
+       "0.2",
+       {
+        "v": 0.75
+       },
+       30
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.9,
+     "y": 4.5,
+     "t": "1 MB for you",
+     "h": 0.45,
+     "c": "hex",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.2,
+     "t": "Wi-Fi, Bluetooth, web: several 100 KB of ready code",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.1,
+     "t": "choose another partition table",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.0,
+     "t": "not the chip is full, only its shelf",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "oct",
+   "type": "stage",
+   "o": [
+    {
+     "k": "box",
+     "x": -4,
+     "y": 2.9,
+     "w": 6.4,
+     "h": 2.8,
+     "t": [
+      "stack",
+      "a pile of plates",
+      "clears itself"
+     ],
+     "c": "oct",
+     "th": 0.6,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4,
+     "y": 2.9,
+     "w": 6.4,
+     "h": 2.8,
+     "t": [
+      "heap",
+      "a room to rent",
+      "you must give it back"
+     ],
+     "c": "red",
+     "th": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.5,
+     "t": "every task has its own stack, for example 4096 bytes",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "too much on it: “stack overflow”, restart",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "DRAM",
+      "values, heap, stacks"
+     ],
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "IRAM",
+      "fast code, bells"
+     ],
+     "c": "hex",
+     "th": 0.55,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "cache",
+      "desk for the flash"
+     ],
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "flash",
+      "program, texts, NVS"
+     ],
+     "c": "hex",
+     "th": 0.55,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "RTC memory",
+      "survives deep sleep"
+     ],
+     "c": "white",
+     "th": 0.55,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "PSRAM",
+      "pictures, sound"
+     ],
+     "c": "red",
+     "th": 0.55,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "Next: from power on to the first blink",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.7"
+    }
+   ]
+  }
+ },
+ "early": [
+  "kinds",
+  "cachex",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "title",
+   "say": "Where is your program? Where is a number, that you have just measured? And what is left, when the battery is empty? |In this part, we look into every kind of memory in the ESP thirty two.",
+   "cap": ""
+  },
+  {
+   "scene": "kinds",
+   "say": "There are five kinds, and each one has another job. |The SRAM is inside the chip. It's very fast, but it forgets everything, when the power goes. |The flash is a separate chip. It is big, and never forgets. But it is slower. |The ROM comes from the factory. You can only read it. |The RTC memory is very small, but it stays awake, when the chip sleeps. |And some modules have PSRAM, extra memory for pictures and sound. It's bigger, but also slower than the SRAM.",
+   "cap": "Fast and forgetful, or slow and faithful"
+  },
+  {
+   "scene": "why",
+   "say": "Why don't they simply put four megabytes of fast memory inside? |One bit of SRAM is a small circle of six transistors, that hold each other. |One bit of flash needs only one special transistor, that locks up some electrons. |Let's calculate. Four megabytes are thirty three point five million bits. With six transistors each, that's two hundred million transistors, only for the program. The chip would be huge, and expensive. |So they do it cleverly. A small and fast memory inside, and a big and cheap one outside.",
+   "cap": "6 transistors or 1"
+  },
+  {
+   "scene": "sram",
+   "say": "Five hundred twenty kilobytes sound like much. But the chip cuts them into pieces. |Three hundred twenty are for values. This is called DRAM, data RAM. |Two hundred are for commands, IRAM. I means instruction, and an instruction is a command. |From these, sixty four belong to the two caches. |And most of the rest is for functions, that must be very fast. |In the DRAM, up to one hundred sixty kilobytes can hold your fixed variables. Those, that exist the whole time. |What is left, is the heap. From there, a program can borrow memory, while it is running. |And the radio needs its own piece, too. So with Wi-Fi on, you have clearly less. |You don't have to guess. This function tells you, how much is free just now.",
+   "cap": "320 for values, 200 for commands"
+  },
+  {
+   "scene": "where",
+   "say": "Here is a small program. Let's ask at every line, where does it go? |The name never changes. So it stays in the flash, and doesn't cost any RAM. |The limit is twenty seven, but it may change. It lives in the DRAM. Its first value waits in the flash, and is copied at the start. |One hundred numbers, four bytes each, are four hundred bytes of DRAM, filled with zeros. |This one has a special word in front. It goes into the RTC memory, and is still there after deep sleep. |The commands of app main lie in the flash. |The number t is only needed inside the function. It lives on the stack, and disappears at the end. |And malloc borrows five hundred bytes from the heap. If you never give them back, the memory gets less and less, until the chip crashes.",
+   "cap": "Every line has a place"
+  },
+  {
+   "scene": "cache",
+   "say": "Now a riddle. The program lies outside, in the slow flash. How can the core run with two hundred forty megahertz? |The flash is connected with only a few wires. If the core had to wait for every command, it would be terribly slow. |That's why there is the cache. It's like a desk. You bring one page from the library, and put it on the desk. |The core reads from the desk, and that's fast. |Is the next command already there? That's called a hit. |If not, it's a miss. Then the core waits, until the new page comes from the flash. |Most programs repeat the same lines again and again, in a loop. So nearly everything is a hit.",
+   "cap": "Library outside, desk inside"
+  },
+  {
+   "scene": "cachex",
+   "say": "How expensive is a miss? As an example, we say, a hit costs one step, and a miss two hundred. |All one hundred commands on the desk. One hundred steps. |Only one is missing. Ninety nine, plus two hundred. That's already three times longer! |Five are missing. More than one thousand steps. |And if a function lies in the IRAM, it can never miss. It always needs the same time. That's why functions, that must be fast, are put there, with the small word IRAM ATTR.",
+   "cap": "One miss can cost more than 100 hits"
+  },
+  {
+   "scene": "isr",
+   "say": "Now something, that surprises many people. Sometimes your program saves a value into the flash. |While the flash is erasing, nobody can read it. So both caches are switched off. In our example, for twenty four milliseconds. |In this moment, a bell rings. If its function lies in the flash, it has to wait, until the flash is ready again. |But if it lies in the IRAM, together with its values, it runs at once. |So the rule is, put the functions of important bells into IRAM. And if such a function still touches something in the flash, the chip stops with the message, cache disabled but cached memory region accessed. Now you know, what that means!",
+   "cap": "Important bells live in IRAM"
+  },
+  {
+   "scene": "part",
+   "say": "The four megabytes of flash are like a long shelf. It's divided into partitions. |At hex one thousand lies the bootloader. That's a small program, that starts yours. |At eight thousand, there is the partition table. The table of contents of the shelf. |Then NVS. A small place for settings, like the name and the password of your Wi-Fi. |Some values for the fine tuning of the radio. |And from hex one zero thousand, your own program. In the normal table, it gets one megabyte. |The rest is free. You can put files there, for example web pages, or a second program for updates. We will need that later.",
+   "cap": "A table of contents at 0x8000"
+  },
+  {
+   "scene": "nvs",
+   "say": "Flash has a weakness. It can only be erased in whole pages, and not endlessly often. So how does NVS save a setting? |You save, limit is twenty seven. It is written into the first free line. |Now you change it to thirty. The old line isn't erased. It only gets a mark, old. And the new value comes into the next line. |Twenty five? Again one line further. |One page has four thousand ninety six bytes, and room for one hundred twenty six lines. |Only when the page is full, the valid lines go to the next page, and the old page is erased. |A typical flash can do that one hundred thousand times. So one page is enough for more than twelve million changes. If you save once in every minute, that's twenty four years.",
+   "cap": "Write behind it, erase seldom"
+  },
+  {
+   "scene": "rows",
+   "say": "Now let's follow one value through all the memories. The sensor gives a voltage. |The ADC makes a number out of it. It lies in a register of the helper, at an address with three F F. |The core takes it into one of its drawers. |From there it goes onto the stack, as the variable t. |A task sends it to another task. So a copy goes into a queue, on the heap. |The radio packs it into its own buffer, |and once in an hour, you save it into the flash. The same number was in seven places. And only in the last one, it survives without power.",
+   "cap": "One value, seven places"
+  },
+  {
+   "scene": "d1",
+   "say": "Because in the normal table, the program gets only one of the four megabytes. |And the ready code for Wi-Fi, Bluetooth and web pages is big. |So choose another partition table, with a bigger shelf for the program. In the Arduino program, that's one click. |The chip isn't full. Only your shelf was too small.",
+   "cap": "Make the shelf bigger"
+  },
+  {
+   "scene": "d2",
+   "say": "The stack is like a pile of plates. A function puts its values on the top, and when it's finished, they are gone. |The heap is like a room, that you rent. You decide when, and how big. But you must give it back. |Every task has its own stack, and you say, how big it is. |If you put too much on it, for example a big array, you get the message stack overflow, and the chip starts again.",
+   "cap": "Stack clears itself, heap doesn't"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Values live in the DRAM. |Fast functions live in the IRAM. |The cache is the desk for the slow flash. |The flash keeps your program, and your settings. |The RTC memory survives the sleep. |And PSRAM is extra room, if you need it. |But who brings all this to its place, when you switch on the power? Let's watch it, in the next part.",
+   "cap": ""
+  }
+ ]
+}
