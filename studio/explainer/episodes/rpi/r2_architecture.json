@@ -1,0 +1,2005 @@
+{
+ "id": "r2",
+ "title": "The architecture of the hardware",
+ "yt": {},
+ "chapters": {
+  "title": "",
+  "map1": "Step 1: four chips and their roads",
+  "map2": "Step 2: inside the brain, BCM2712",
+  "map3": "Step 3: inside the hands, RP1",
+  "clock": "Who gives the beat?",
+  "core": "Inside one core: a factory with many workers",
+  "ooo": "Worked example: four lines, two at a time",
+  "neon": "One command, many numbers",
+  "power": "Who makes the small voltages?",
+  "d1": "Common doubt: why are the pins in a second chip?",
+  "d2": "Common doubt: does it need a fan?",
+  "recap": "The map in your head"
+ },
+ "sets": {
+  "title": {
+   "type": "title",
+   "over": "RASPBERRY PI COMPLETE COURSE",
+   "sub": "Part 2 of 10",
+   "text": "Inside the Chips",
+   "size": 1.1
+  },
+  "map1": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "box",
+     "x": -2.4,
+     "y": 3.2,
+     "w": 4.0,
+     "h": 2.2,
+     "t": [
+      "BCM2712",
+      "the brain"
+     ],
+     "c": "oct",
+     "th": 0.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -2.4,
+     "y": -0.4,
+     "w": 4.0,
+     "h": 1.3,
+     "t": [
+      "RAM",
+      "up to 16 GB"
+     ],
+     "c": "bin",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.4,
+       2.1
+      ],
+      [
+       -2.4,
+       0.25
+      ]
+     ],
+     "w": 0.3,
+     "c": "bin",
+     "glow": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -0.5,
+     "y": 1.2,
+     "t": "17 GB/s",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 4.2,
+     "y": 3.2,
+     "w": 3.4,
+     "h": 2.2,
+     "t": [
+      "RP1",
+      "the hands"
+     ],
+     "c": "red",
+     "th": 0.4,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -0.4,
+       3.2
+      ],
+      [
+       2.5,
+       3.2
+      ]
+     ],
+     "w": 0.22,
+     "c": "dec",
+     "glow": 0.2,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 1.05,
+     "y": 3.8,
+     "t": "PCI Express",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 1.05,
+     "y": 2.7,
+     "t": "2 GB/s",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 4.2,
+     "y": -0.4,
+     "w": 3.8,
+     "h": 1.3,
+     "t": [
+      "PMIC",
+      "5 V → small voltages"
+     ],
+     "c": "white",
+     "th": 0.4,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": -6.7,
+     "y": 3.2,
+     "w": 2.4,
+     "h": 1.6,
+     "t": [
+      "SD card",
+      "Linux, files"
+     ],
+     "c": "hex",
+     "th": 0.4,
+     "at": "0.5"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -5.5,
+       3.2
+      ],
+      [
+       -4.4,
+       3.2
+      ]
+     ],
+     "w": 0.15,
+     "c": "hex",
+     "glow": 0.2,
+     "at": "0.5"
+    }
+   ]
+  },
+  "map2": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "box",
+     "x": 0,
+     "y": 1.55,
+     "w": 15.4,
+     "h": 6.2,
+     "t": "",
+     "c": "oct",
+     "z": -0.5,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -6.0,
+     "y": 4.0,
+     "w": 2.1,
+     "h": 0.8,
+     "t": "core 0",
+     "c": "oct",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -3.65,
+     "y": 4.0,
+     "w": 2.1,
+     "h": 0.8,
+     "t": "core 1",
+     "c": "oct",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -1.2999999999999998,
+     "y": 4.0,
+     "w": 2.1,
+     "h": 0.8,
+     "t": "core 2",
+     "c": "oct",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.0500000000000007,
+     "y": 4.0,
+     "w": 2.1,
+     "h": 0.8,
+     "t": "core 3",
+     "c": "oct",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -6.0,
+     "y": 3.05,
+     "w": 2.1,
+     "h": 0.7,
+     "t": "64 + 64 KB",
+     "c": "hex",
+     "th": 0.4,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -3.65,
+     "y": 3.05,
+     "w": 2.1,
+     "h": 0.7,
+     "t": "64 + 64 KB",
+     "c": "hex",
+     "th": 0.4,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -1.2999999999999998,
+     "y": 3.05,
+     "w": 2.1,
+     "h": 0.7,
+     "t": "64 + 64 KB",
+     "c": "hex",
+     "th": 0.4,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 1.0500000000000007,
+     "y": 3.05,
+     "w": 2.1,
+     "h": 0.7,
+     "t": "64 + 64 KB",
+     "c": "hex",
+     "th": 0.4,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -6.0,
+     "y": 2.2,
+     "w": 2.1,
+     "h": 0.7,
+     "t": "L2: 512 KB",
+     "c": "hex",
+     "th": 0.4,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -3.65,
+     "y": 2.2,
+     "w": 2.1,
+     "h": 0.7,
+     "t": "L2: 512 KB",
+     "c": "hex",
+     "th": 0.4,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -1.2999999999999998,
+     "y": 2.2,
+     "w": 2.1,
+     "h": 0.7,
+     "t": "L2: 512 KB",
+     "c": "hex",
+     "th": 0.4,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 1.0500000000000007,
+     "y": 2.2,
+     "w": 2.1,
+     "h": 0.7,
+     "t": "L2: 512 KB",
+     "c": "hex",
+     "th": 0.4,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -2.47,
+     "y": 1.3,
+     "w": 9.2,
+     "h": 0.75,
+     "t": "L3: 2 MB, for all four cores",
+     "c": "hex",
+     "th": 0.4,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 5.0,
+     "y": 3.75,
+     "w": 4.0,
+     "h": 1.3,
+     "t": [
+      "VideoCore VII",
+      "3D graphics"
+     ],
+     "c": "red",
+     "th": 0.4,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 5.0,
+     "y": 2.2,
+     "w": 4.0,
+     "h": 1.3,
+     "t": [
+      "HEVC, ISP",
+      "video, camera"
+     ],
+     "c": "dec",
+     "th": 0.4,
+     "at": "0.6"
+    },
+    {
+     "k": "box",
+     "x": 5.0,
+     "y": 0.65,
+     "w": 4.0,
+     "h": 0.9,
+     "t": [
+      "2 × HDMI, 4K60"
+     ],
+     "c": "white",
+     "th": 0.4,
+     "at": "0.7"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": -0.35,
+     "w": 14.8,
+     "h": 0.55,
+     "t": "main road",
+     "c": "white",
+     "on": 1,
+     "th": 0.38,
+     "at": "0.8"
+    },
+    {
+     "k": "box",
+     "x": -4.6,
+     "y": -1.15,
+     "w": 3.4,
+     "h": 0.65,
+     "t": "to the RAM",
+     "c": "bin",
+     "th": 0.4,
+     "at": "0.8"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": -1.15,
+     "w": 3.4,
+     "h": 0.65,
+     "t": "to RP1",
+     "c": "red",
+     "th": 0.4,
+     "at": "0.8"
+    },
+    {
+     "k": "box",
+     "x": 4.6,
+     "y": -1.15,
+     "w": 3.4,
+     "h": 0.65,
+     "t": "SD card, Wi-Fi",
+     "c": "hex",
+     "th": 0.4,
+     "at": "0.8"
+    },
+    {
+     "k": "lbl",
+     "x": -2.47,
+     "y": 0.4,
+     "t": "small and near = fast",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "map3": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "box",
+     "x": 0,
+     "y": 1.9,
+     "w": 15.2,
+     "h": 5.4,
+     "t": "",
+     "c": "red",
+     "z": -0.5,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 3.8,
+     "w": 3.4,
+     "h": 1.15,
+     "t": [
+      "GPIO",
+      "28 pins"
+     ],
+     "c": "dec",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -1.8499999999999996,
+     "y": 3.8,
+     "w": 3.4,
+     "h": 1.15,
+     "t": [
+      "PWM",
+      "exact pulses"
+     ],
+     "c": "dec",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.9000000000000004,
+     "y": 3.8,
+     "w": 3.4,
+     "h": 1.15,
+     "t": [
+      "UART, I2C",
+      "to other chips"
+     ],
+     "c": "oct",
+     "th": 0.4,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.65,
+     "y": 3.8,
+     "w": 3.4,
+     "h": 1.15,
+     "t": [
+      "SPI, I2S",
+      "screens, sound"
+     ],
+     "c": "oct",
+     "th": 0.4,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 2.4499999999999997,
+     "w": 3.4,
+     "h": 1.15,
+     "t": [
+      "USB 3 and 2",
+      "keyboard, disk"
+     ],
+     "c": "hex",
+     "th": 0.4,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -1.8499999999999996,
+     "y": 2.4499999999999997,
+     "w": 3.4,
+     "h": 1.15,
+     "t": [
+      "Ethernet",
+      "1 Gbit/s"
+     ],
+     "c": "hex",
+     "th": 0.4,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 1.9000000000000004,
+     "y": 2.4499999999999997,
+     "w": 3.4,
+     "h": 1.15,
+     "t": [
+      "camera, display",
+      "2 ribbon cables"
+     ],
+     "c": "bin",
+     "th": 0.4,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 5.65,
+     "y": 2.4499999999999997,
+     "w": 3.4,
+     "h": 1.15,
+     "t": [
+      "DMA",
+      "carries bytes"
+     ],
+     "c": "white",
+     "th": 0.4,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 1.0999999999999996,
+     "w": 3.4,
+     "h": 1.15,
+     "t": [
+      "2 × Cortex-M3",
+      "tiny cores"
+     ],
+     "c": "red",
+     "th": 0.4,
+     "at": "0.6"
+    },
+    {
+     "k": "box",
+     "x": -1.8499999999999996,
+     "y": 1.0999999999999996,
+     "w": 3.4,
+     "h": 1.15,
+     "t": [
+      "64 KB SRAM",
+      "fast memory"
+     ],
+     "c": "red",
+     "th": 0.4,
+     "at": "0.6"
+    },
+    {
+     "k": "box",
+     "x": 1.9000000000000004,
+     "y": 1.0999999999999996,
+     "w": 3.4,
+     "h": 1.15,
+     "t": [
+      "PIO",
+      "tiny pulse programs"
+     ],
+     "c": "bin",
+     "th": 0.4,
+     "at": "0.7"
+    },
+    {
+     "k": "box",
+     "x": 5.65,
+     "y": 1.1,
+     "w": 3.4,
+     "h": 1.15,
+     "t": [
+      "PCI Express",
+      "to the brain"
+     ],
+     "c": "white",
+     "th": 0.4,
+     "at": "0.8"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.55,
+     "t": "a pin is not in the brain any more: it is one road away",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.8"
+    }
+   ]
+  },
+  "clock": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "crystal",
+      "54 MHz"
+     ],
+     "c": "white",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "PLL",
+      "makes it faster"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.125,
+       3.0
+      ],
+      [
+       -3.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "core",
+      "up to 2400 MHz"
+     ],
+     "c": "oct",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -0.375,
+       3.0
+      ],
+      [
+       0.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "one step",
+      "0.42 ns"
+     ],
+     "c": "bin",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.4",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.375,
+       3.0
+      ],
+      [
+       4.125,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "light in it",
+      "12.5 cm"
+     ],
+     "c": "hex",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.5",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.625,
+       2.2
+      ],
+      [
+       5.625,
+       1.3
+      ]
+     ],
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "nothing to do",
+      "1500 MHz"
+     ],
+     "c": "white",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.6",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.5"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.125,
+       0.5
+      ],
+      [
+       3.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "80 °C",
+      "slower, to cool down"
+     ],
+     "c": "red",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [],
+     "at": "0.6"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0.375,
+       0.5
+      ],
+      [
+       -0.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "ball",
+     "x": -5.625,
+     "y": 4.15,
+     "w": 0.24,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.2",
+       {
+        "x": 1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.3",
+       {
+        "x": 5.625,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.4",
+       {
+        "x": 5.625,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.5",
+       {
+        "x": 1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.6",
+       {
+        "x": -1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "core": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.9,
+     "y": 3.5,
+     "w": 2.8,
+     "h": 1.3,
+     "t": [
+      "fetch",
+      "4 at once"
+     ],
+     "c": "hex",
+     "th": 0.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.4,
+       3.5
+      ],
+      [
+       -3.9,
+       3.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -2.4,
+     "y": 3.5,
+     "w": 2.8,
+     "h": 1.3,
+     "t": [
+      "decode",
+      "what is it?"
+     ],
+     "c": "dec",
+     "th": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -0.9,
+       3.5
+      ],
+      [
+       -0.4,
+       3.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 1.1,
+     "y": 3.5,
+     "w": 2.8,
+     "h": 1.3,
+     "t": [
+      "waiting room",
+      "128 places"
+     ],
+     "c": "white",
+     "th": 0.4,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.4,
+     "y": 4.35,
+     "w": 4.2,
+     "h": 0.7,
+     "t": "calculate, 3 workers",
+     "c": "oct",
+     "th": 0.4,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 5.4,
+     "y": 3.4999999999999996,
+     "w": 4.2,
+     "h": 0.7,
+     "t": "point numbers, 2 workers",
+     "c": "hex",
+     "th": 0.4,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 5.4,
+     "y": 2.6499999999999995,
+     "w": 4.2,
+     "h": 0.7,
+     "t": "load and store, 2 workers",
+     "c": "bin",
+     "th": 0.4,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 5.4,
+     "y": 1.7999999999999998,
+     "w": 4.2,
+     "h": 0.7,
+     "t": "jump, 1 worker",
+     "c": "red",
+     "th": 0.4,
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.6,
+       3.5
+      ],
+      [
+       3.2,
+       3.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -2.0,
+     "y": 1.3,
+     "t": "whoever has everything it needs, may go first",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "the results are put back into the right order",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.1,
+     "t": "31 drawers with 64 bits each: x0 to x30",
+     "h": 0.52,
+     "c": "oct",
+     "at": "0.6"
+    }
+   ]
+  },
+  "ooo": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "code",
+     "x": -4.3,
+     "y": 2.7,
+     "w": 6.2,
+     "lines": [
+      "a = memory[100]",
+      "b = a + 1",
+      "c = 5 + 3",
+      "d = c * 2"
+     ],
+     "lh": 0.75,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       }
+      ],
+      [
+       "0.2",
+       {
+        "hl": 1
+       }
+      ],
+      [
+       "0.3",
+       {
+        "hl": 2
+       }
+      ],
+      [
+       "0.4",
+       {
+        "hl": 3
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 2.9,
+     "y": 4.0,
+     "w": 3.6,
+     "h": 0.65,
+     "t": "a: waits for the memory",
+     "c": "bin",
+     "th": 0.34,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 6.3,
+     "y": 3.15,
+     "w": 2.0,
+     "h": 0.65,
+     "t": "b: after a",
+     "c": "dec",
+     "th": 0.34,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 1.6,
+     "y": 2.3,
+     "w": 1.0,
+     "h": 0.65,
+     "t": "c",
+     "c": "oct",
+     "th": 0.34,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 2.75,
+     "y": 1.4500000000000002,
+     "w": 1.0,
+     "h": 0.65,
+     "t": "d",
+     "c": "hex",
+     "th": 0.34,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0,
+     "t": "c and d are finished, before a has arrived",
+     "h": 0.58,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.1,
+     "t": "nobody stands around",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.6"
+    }
+   ]
+  },
+  "neon": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "box",
+     "x": -4.5,
+     "y": 4.0,
+     "w": 2.6,
+     "h": 0.85,
+     "t": "10",
+     "c": "oct",
+     "th": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -4.5,
+     "y": 2.9,
+     "w": 2.6,
+     "h": 0.85,
+     "t": "+ 5",
+     "c": "dec",
+     "th": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -4.5,
+     "y": 1.5,
+     "w": 2.6,
+     "h": 0.95,
+     "t": "15",
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -1.5,
+     "y": 4.0,
+     "w": 2.6,
+     "h": 0.85,
+     "t": "20",
+     "c": "oct",
+     "th": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -1.5,
+     "y": 2.9,
+     "w": 2.6,
+     "h": 0.85,
+     "t": "+ 5",
+     "c": "dec",
+     "th": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": -1.5,
+     "y": 1.5,
+     "w": 2.6,
+     "h": 0.95,
+     "t": "25",
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 1.5,
+     "y": 4.0,
+     "w": 2.6,
+     "h": 0.85,
+     "t": "30",
+     "c": "oct",
+     "th": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.5,
+     "y": 2.9,
+     "w": 2.6,
+     "h": 0.85,
+     "t": "+ 5",
+     "c": "dec",
+     "th": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 1.5,
+     "y": 1.5,
+     "w": 2.6,
+     "h": 0.95,
+     "t": "35",
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 4.5,
+     "y": 4.0,
+     "w": 2.6,
+     "h": 0.85,
+     "t": "40",
+     "c": "oct",
+     "th": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 4.5,
+     "y": 2.9,
+     "w": 2.6,
+     "h": 0.85,
+     "t": "+ 5",
+     "c": "dec",
+     "th": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 4.5,
+     "y": 1.5,
+     "w": 2.6,
+     "h": 0.95,
+     "t": "45",
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "NEON: 128 bits = 4 numbers with 32 bits, or 16 with 8 bits",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "make a picture brighter: 16 values with one command",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.5"
+    }
+   ]
+  },
+  "power": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "power supply",
+      "5 V, 5 A"
+     ],
+     "c": "red",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "PMIC",
+      "power chip"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.125,
+       3.0
+      ],
+      [
+       -3.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "cores",
+      "below 1 V"
+     ],
+     "c": "oct",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -0.375,
+       3.0
+      ],
+      [
+       0.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "RAM",
+      "about 1.1 V"
+     ],
+     "c": "bin",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.4",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.375,
+       3.0
+      ],
+      [
+       4.125,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "pins",
+      "3.3 V"
+     ],
+     "c": "hex",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.5",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.625,
+       2.2
+      ],
+      [
+       5.625,
+       1.3
+      ]
+     ],
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "USB",
+      "5 V directly"
+     ],
+     "c": "white",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.6",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.5"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.125,
+       0.5
+      ],
+      [
+       3.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "too weak?",
+      "warning at 4.63 V"
+     ],
+     "c": "red",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [],
+     "at": "0.6"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0.375,
+       0.5
+      ],
+      [
+       -0.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "ball",
+     "x": -5.625,
+     "y": 4.15,
+     "w": 0.24,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.2",
+       {
+        "x": 1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.3",
+       {
+        "x": 5.625,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.4",
+       {
+        "x": 5.625,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.5",
+       {
+        "x": 1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.6",
+       {
+        "x": -1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "oct",
+   "type": "stage",
+   "o": [
+    {
+     "k": "box",
+     "x": -4.0,
+     "y": 3.0,
+     "w": 6.4,
+     "h": 2.0,
+     "t": [
+      "brain: made very fine",
+      "16 nanometers, below 1 V"
+     ],
+     "c": "oct",
+     "th": 0.48,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4.0,
+     "y": 3.0,
+     "w": 6.4,
+     "h": 2.0,
+     "t": [
+      "hands: made bigger",
+      "3.3 volts are no problem"
+     ],
+     "c": "red",
+     "th": 0.48,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.9,
+     "t": "new brain every few years, the hands can stay",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "price: every pin order travels over the road",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "red",
+   "type": "stage",
+   "o": [
+    {
+     "k": "fan",
+     "x": -4.8,
+     "y": 2.6,
+     "s": 0.9,
+     "v": 0.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 4.2,
+     "t": "below 50 °C: fan off",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 3.25,
+     "t": "50 °C: slowly",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 2.3000000000000003,
+     "t": "80 °C: the cores get slower",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 1.3500000000000005,
+     "t": "85 °C: cores and graphics",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "no damage, but slower. long work = cooler",
+     "h": 0.55,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "recap": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "BCM2712",
+      "4 cores, graphics"
+     ],
+     "c": "oct",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "caches",
+      "64 KB, 512 KB, 2 MB"
+     ],
+     "c": "hex",
+     "th": 0.55,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "RAM",
+      "17 GB per second"
+     ],
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "RP1",
+      "pins, USB, LAN, camera"
+     ],
+     "c": "red",
+     "th": 0.55,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "PCI Express",
+      "road between them"
+     ],
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "PMIC",
+      "all voltages"
+     ],
+     "c": "white",
+     "th": 0.55,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "Next: the memory",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.7"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "map3",
+  "neon",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "title",
+   "say": "You know the board from outside. |Now we build up the complete map, house by house. Processor, caches, graphics, memory, and the second chip. And then we look into one single core.",
+   "cap": ""
+  },
+  {
+   "scene": "map1",
+   "say": "Four chips do nearly everything. The biggest one is the brain. Its name is B C M twenty seven twelve. |Right beside it is the RAM. The road between them is very wide. Seventeen gigabytes go through it in one second. |The second chip is RP one. It's like the hands of the Pi. Pins, USB, network cable, cameras. |Between the brain and the hands is another road. PCI Express. Two gigabytes per second. That's the same technology, that connects a graphics card in a big computer. |The PMIC makes several small voltages out of five volts. The cores for example need less than one volt. |And the SD card, where Linux and all your files are.",
+   "cap": "Brain, memory, hands, power"
+  },
+  {
+   "scene": "map2",
+   "say": "Now we go into the brain. |First, the four cores. Each one is a complete processor. The type is called Cortex A seventy six, and it was designed by ARM. |Each core has its own small desk, the L one cache. Sixty four kilobytes for commands, and sixty four for data. |Behind it, a bigger one, L two, with half a megabyte. |And one for all four together, L three, two megabytes. We will soon see, why we need so many. |Next to them, the graphics, called VideoCore seven. It paints three D pictures. |This part unpacks videos, and makes good pictures out of the data of a camera. |And this one sends the picture to two screens. |A main road connects all of them, with exits to the RAM, to RP one, to the SD card, and to the Wi-Fi.",
+   "cap": "4 cores, 3 levels of cache, graphics"
+  },
+  {
+   "scene": "map3",
+   "say": "And this is the second chip, RP one. The makers of the Raspberry Pi have designed it themselves. |In it are the pins, and a helper, that makes exact pulses. |UART, I two C, SPI, and I two S. That are wires to sensors, screens and sound. |The USB sockets, and the network cable. |The ribbon cables for cameras and displays. |DMA is a porter, that carries bytes without a processor. |There are even two tiny cores inside, of the type Cortex M three. You know it from the STM thirty two! They manage the chip. |And PIO, small machines for special pulses. |Everything goes over PCI Express to the brain. That's important. If a program wants to switch a pin, the order has to travel over this road.",
+   "cap": "RP1: every pin, USB, network cable"
+  },
+  {
+   "scene": "clock",
+   "say": "All chips need a beat. It begins with a crystal, that swings fifty four million times in a second. |A PLL makes it faster. |A core gets up to two thousand four hundred megahertz. |So one step takes zero point four two nanoseconds. |How short is that? In this time, even light only comes twelve and a half centimeters far. As long as your hand! |If there is nothing to do, Linux makes the beat slower, for example fifteen hundred. That saves power. |And if the chip is hotter than eighty degrees, it's also slowed down, so that nothing breaks. That's why a small fan is a good idea.",
+   "cap": "2.4 billion steps in a second"
+  },
+  {
+   "scene": "core",
+   "say": "What does such a core do? The same as every processor. It takes a command, |looks what it means, and does it. But this one takes four commands at the same time! |They go into a waiting room, with space for one hundred twenty eight. |Behind it are eight workers. Three calculate, two are for point numbers, two carry values from and to the memory, and one takes care of jumps. |And now the trick. A command doesn't have to wait for its turn. Whoever has everything it needs, may go first. This is called out of order. |At the end, the results are put into the right order again. Your program notices nothing of it. |Its own values are in thirty one drawers, called registers. Each one holds sixty four bits.",
+   "cap": "Many commands at the same time"
+  },
+  {
+   "scene": "ooo",
+   "say": "Here is a small example. Four lines. |The first one wants a value from the memory. That can take a long time. |The second line needs this value. So it must wait. |But the third line doesn't need it. It can start at once! |And the fourth one needs only c. So it comes right after it. |When a arrives from the memory, c and d are already finished. |In a simple microcontroller, all of them would wait in a line. This is one reason, why this core is so much faster, even with the same beat.",
+   "cap": "Out of order, but the result is right"
+  },
+  {
+   "scene": "neon",
+   "say": "There is one more trick. Imagine you have a picture, and want to make it brighter. You have to add five to millions of numbers. |A core can put four numbers side by side, |add five to all of them, |and get four results, with one single command. |This is called NEON. It's one hundred twenty eight bits wide. So four big numbers fit in, or sixteen small ones. |The values of a picture are small, eight bits. So it can do sixteen at once. Cameras, sound and artificial intelligence live from this trick.",
+   "cap": "One command, 16 values"
+  },
+  {
+   "scene": "power",
+   "say": "Where does the energy go? The power supply gives five volts, and up to five amperes. |The PMIC, the power chip, makes small voltages out of it, and switches them on in the right order. |The cores get less than one volt. The faster they run, the more they get. |The RAM needs about one point one volts, |and the pins three point three. |The five volts go directly to the USB sockets. |If the voltage falls below four point six three volts, you get a warning. Then your power supply, or the cable, is too weak. That's the most common reason for strange crashes!",
+   "cap": "Good power supply, no strange crashes"
+  },
+  {
+   "scene": "d1",
+   "say": "The brain is made very fine. Its parts are only some nanometers small. That's fast, but such fine parts don't like three point three volts. |The hands need no fine parts. They must be strong. |And a new brain can come every few years, while the hands stay the same. |The price is, that every order to a pin has to travel over the road, and back.",
+   "cap": "Fine for thinking, strong for pins"
+  },
+  {
+   "scene": "d2",
+   "say": "For short work, no. |The official fan stays off below fifty degrees. |Then it turns slowly. |At eighty degrees, the Pi makes its cores slower. |At eighty five, also the graphics. |So it doesn't break, it only gets slow. If it has to work hard for a long time, give it a cooler.",
+   "cap": "It protects itself"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The brain has four cores, and the graphics. |Three levels of cache stand between the cores and the RAM. |The road to the RAM is very wide. |RP one has all the hands, |and PCI Express connects the two. |The PMIC feeds everybody. |In the next part, we follow one value through all these memories.",
+   "cap": ""
+  }
+ ]
+}

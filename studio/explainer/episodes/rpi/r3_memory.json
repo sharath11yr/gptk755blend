@@ -1,0 +1,1827 @@
+{
+ "id": "r3",
+ "title": "The memory: where does everything live?",
+ "yt": {},
+ "chapters": {
+  "title": "",
+  "stairs": "Five places, from fast to big",
+  "human": "How long does that feel?",
+  "line": "The cache brings 64 bytes at once",
+  "virt": "Every program believes, it is alone",
+  "page": "The translation table: pages of 16 kilobytes",
+  "levels": "Worked example: one address, four pieces",
+  "fault": "The page is not there! What now?",
+  "map": "Where does each line of your program live?",
+  "clk": "Clock by clock: one line reads a value",
+  "d1": "Common doubt: what if the RAM is full?",
+  "d2": "Common doubt: 32 bits or 64 bits?",
+  "recap": "The memory in your head"
+ },
+ "sets": {
+  "title": {
+   "type": "title",
+   "over": "RASPBERRY PI COMPLETE COURSE",
+   "sub": "Part 3 of 10",
+   "text": "The Memory",
+   "size": 1.3
+  },
+  "stairs": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": 0,
+     "y": 4.25,
+     "w": 7.2,
+     "h": 0.82,
+     "t": "",
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -2.6,
+     "y": 4.25,
+     "t": "registers",
+     "h": 0.42,
+     "c": "red",
+     "z": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.25,
+     "t": "31 × 8 bytes",
+     "h": 0.4,
+     "c": "white",
+     "z": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.7,
+     "y": 4.25,
+     "t": "at once",
+     "h": 0.38,
+     "c": "red",
+     "z": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 3.27,
+     "w": 8.7,
+     "h": 0.82,
+     "t": "",
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.0,
+     "y": 3.27,
+     "t": "L1 cache",
+     "h": 0.42,
+     "c": "dec",
+     "z": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.27,
+     "t": "64 KB",
+     "h": 0.4,
+     "c": "white",
+     "z": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.1,
+     "y": 3.27,
+     "t": "4 steps, 1.7 ns",
+     "h": 0.38,
+     "c": "dec",
+     "z": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 2.29,
+     "w": 10.2,
+     "h": 0.82,
+     "t": "",
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4000000000000004,
+     "y": 2.29,
+     "t": "L2 cache",
+     "h": 0.42,
+     "c": "dec",
+     "z": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.29,
+     "t": "512 KB",
+     "h": 0.4,
+     "c": "white",
+     "z": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.5,
+     "y": 2.29,
+     "t": "9 steps, 4 ns",
+     "h": 0.38,
+     "c": "dec",
+     "z": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 1.31,
+     "w": 11.7,
+     "h": 0.82,
+     "t": "",
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8000000000000003,
+     "y": 1.31,
+     "t": "L3 cache",
+     "h": 0.42,
+     "c": "hex",
+     "z": 0.3,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.31,
+     "t": "2 MB",
+     "h": 0.4,
+     "c": "white",
+     "z": 0.3,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 3.9000000000000004,
+     "y": 1.31,
+     "t": "about 30 steps, 13 ns",
+     "h": 0.38,
+     "c": "hex",
+     "z": 0.3,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 0.33000000000000007,
+     "w": 13.2,
+     "h": 0.82,
+     "t": "",
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.33000000000000007,
+     "t": "RAM",
+     "h": 0.42,
+     "c": "bin",
+     "z": 0.3,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.33000000000000007,
+     "t": "up to 16 GB",
+     "h": 0.4,
+     "c": "white",
+     "z": 0.3,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 4.300000000000001,
+     "y": 0.33000000000000007,
+     "t": "about 100 ns",
+     "h": 0.38,
+     "c": "bin",
+     "z": 0.3,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": -0.6500000000000004,
+     "w": 14.7,
+     "h": 0.82,
+     "t": "",
+     "c": "oct",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": -0.6500000000000004,
+     "t": "SD card",
+     "h": 0.42,
+     "c": "oct",
+     "z": 0.3,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6500000000000004,
+     "t": "64 GB",
+     "h": 0.4,
+     "c": "white",
+     "z": 0.3,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 4.7,
+     "y": -0.6500000000000004,
+     "t": "about 500,000 ns",
+     "h": 0.38,
+     "c": "oct",
+     "z": 0.3,
+     "at": "0.6"
+    }
+   ]
+  },
+  "human": {
+   "type": "stab",
+   "acc": "dec",
+   "hd": [
+    "the value is in",
+    "real time",
+    "if one step were 1 second"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "red"
+   ],
+   "ws": [
+    4.8,
+    4.6,
+    6.2
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "L1 cache",
+     "1.7 ns",
+     "4 seconds: on your desk"
+    ],
+    [
+     "L2 cache",
+     "4 ns",
+     "9 seconds: on the shelf"
+    ],
+    [
+     "L3 cache",
+     "13 ns",
+     "30 seconds: in the next room"
+    ],
+    [
+     "RAM",
+     "100 ns",
+     "4 minutes: in the shop"
+    ],
+    [
+     "SD card",
+     "0.5 ms",
+     "14 days: a letter by ship"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ]
+  },
+  "line": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "grid",
+     "x": 0,
+     "y": 3.6,
+     "n": 32,
+     "cols": 16,
+     "w": 0.6,
+     "v": 0,
+     "c": "bin",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 1
+       },
+       5
+      ],
+      [
+       "0.2",
+       {
+        "v": 16
+       },
+       25
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.4,
+     "t": "I want number 0",
+     "h": 0.45,
+     "c": "dec",
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.4,
+     "t": "one line = 64 bytes = 16 numbers",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.3,
+     "t": "for (i = 0; i < 16; i++) sum += a[i];",
+     "h": 0.45,
+     "c": "white",
+     "mono": 1,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.3,
+     "t": "1 way to the shop, 15 hits on the desk",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "100 + 15 × 1.7 = 126 ns   instead of 1600 ns",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.5"
+    }
+   ]
+  },
+  "virt": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.4,
+     "y": 3.3,
+     "w": 4.2,
+     "h": 2.0,
+     "t": [
+      "program A",
+      "address 1000: 5"
+     ],
+     "c": "oct",
+     "th": 0.46,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -5.4,
+     "y": 0.8,
+     "w": 4.2,
+     "h": 2.0,
+     "t": [
+      "program B",
+      "address 1000: 99"
+     ],
+     "c": "dec",
+     "th": 0.46,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0,
+     "y": 2.05,
+     "w": 3.0,
+     "h": 2.4,
+     "t": [
+      "MMU",
+      "translates"
+     ],
+     "c": "red",
+     "th": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.2,
+       3.3
+      ],
+      [
+       -1.6,
+       2.5
+      ]
+     ],
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.2,
+       0.8
+      ],
+      [
+       -1.6,
+       1.6
+      ]
+     ],
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "mem",
+     "x": 5.3,
+     "y": 3.6,
+     "w": 3.4,
+     "h": 0.72,
+     "mono": 1,
+     "row": -1,
+     "rows": [
+      [
+       "40,000",
+       "5",
+       "oct"
+      ],
+      [
+       "56,000",
+       "Linux",
+       "red"
+      ],
+      [
+       "72,000",
+       "99",
+       "dec"
+      ],
+      [
+       "88,000",
+       "free",
+       "soft"
+      ]
+     ],
+     "mv": [
+      [
+       "0.3",
+       {
+        "row": 0
+       }
+      ],
+      [
+       "0.4",
+       {
+        "row": 2
+       }
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.6,
+       2.5
+      ],
+      [
+       2.7,
+       3.5
+      ]
+     ],
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.6,
+       1.6
+      ],
+      [
+       2.7,
+       2.1
+      ]
+     ],
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "nobody can even see the memory of the other one",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.5"
+    }
+   ]
+  },
+  "page": {
+   "type": "stage",
+   "acc": "oct",
+   "o": [
+    {
+     "k": "mem",
+     "x": -4.2,
+     "y": 3.6,
+     "w": 4.6,
+     "h": 0.72,
+     "mono": 1,
+     "row": -1,
+     "rows": [
+      [
+       "page 0",
+       "→ frame 9",
+       "oct"
+      ],
+      [
+       "page 1",
+       "→ frame 4",
+       "oct"
+      ],
+      [
+       "page 2",
+       "not there",
+       "red"
+      ],
+      [
+       "page 3",
+       "→ frame 7",
+       "oct"
+      ]
+     ],
+     "mv": [
+      [
+       "0.3",
+       {
+        "row": 3
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 4.2,
+     "t": "1 page = 16,384 bytes",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 3.2,
+     "t": "address 50,000 ÷ 16,384",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 2.3,
+     "t": "= page 3, rest 848",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 1.3,
+     "t": "7 × 16,384 + 848 = 115,536",
+     "h": 0.5,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "4 GB ÷ 16 KB = 262,144 pages",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "used often? the TLB remembers the translation",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.6"
+    }
+   ]
+  },
+  "levels": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.8,
+     "y": 3.4,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "11 bits",
+      "table 1"
+     ],
+     "c": "red",
+     "th": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": -2.6,
+     "y": 3.4,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "11 bits",
+      "table 2"
+     ],
+     "c": "dec",
+     "th": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 0.6,
+     "y": 3.4,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "11 bits",
+      "table 3"
+     ],
+     "c": "bin",
+     "th": 0.5,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 4.5,
+     "y": 3.4,
+     "w": 4.2,
+     "h": 1.5,
+     "t": [
+      "14 bits",
+      "place in the page"
+     ],
+     "c": "oct",
+     "th": 0.5,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.7,
+     "t": "2 × 2 × 2 … 11 times = 2048 lines in each table",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.7,
+     "t": "2 × 2 × 2 … 14 times = 16,384 bytes",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.3,
+     "t": "11 + 11 + 11 + 14 = 47 bits",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "47 bits = 128 terabytes for each program",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.6"
+    }
+   ]
+  },
+  "fault": {
+   "type": "stage",
+   "acc": "red",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "program",
+      "wants page 2"
+     ],
+     "c": "oct",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "MMU",
+      "not in the table!"
+     ],
+     "c": "red",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.125,
+       3.0
+      ],
+      [
+       -3.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "core",
+      "calls Linux"
+     ],
+     "c": "dec",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -0.375,
+       3.0
+      ],
+      [
+       0.375,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 3.0,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "Linux",
+      "is it allowed?"
+     ],
+     "c": "white",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.4",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.375,
+       3.0
+      ],
+      [
+       4.125,
+       3.0
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": 5.625,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "SD card",
+      "load 16 KB"
+     ],
+     "c": "hex",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.5",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.625,
+       2.2
+      ],
+      [
+       5.625,
+       1.3
+      ]
+     ],
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "table",
+      "page 2 → frame 5"
+     ],
+     "c": "bin",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [
+      [
+       "0.6",
+       {
+        "hi": 0
+       },
+       8
+      ]
+     ],
+     "at": "0.5"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.125,
+       0.5
+      ],
+      [
+       3.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": -1.875,
+     "y": 0.5,
+     "w": 3.0,
+     "h": 1.5,
+     "t": [
+      "program",
+      "the same line again"
+     ],
+     "c": "oct",
+     "th": 0.56,
+     "hi": 1,
+     "mv": [],
+     "at": "0.6"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0.375,
+       0.5
+      ],
+      [
+       -0.375,
+       0.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "ball",
+     "x": -5.625,
+     "y": 4.15,
+     "w": 0.24,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.2",
+       {
+        "x": 1.875,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.3",
+       {
+        "x": 5.625,
+        "y": 4.15
+       },
+       14
+      ],
+      [
+       "0.4",
+       {
+        "x": 5.625,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.5",
+       {
+        "x": 1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ],
+      [
+       "0.6",
+       {
+        "x": -1.875,
+        "y": -0.6499999999999999
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "map": {
+   "type": "stab",
+   "acc": "hex",
+   "hd": [
+    "in your program",
+    "it lives in",
+    "example"
+   ],
+   "cds": [
+    "dec",
+    "white",
+    "hex"
+   ],
+   "ws": [
+    5.8,
+    5.0,
+    4.8
+   ],
+   "ink": 1,
+   "body": [
+    [
+     "the commands",
+     "text, read only",
+     "main(), loop"
+    ],
+    [
+     "fixed texts",
+     "read only data",
+     "\"hello\""
+    ],
+    [
+     "global values",
+     "data",
+     "int counter = 0;"
+    ],
+    [
+     "values in a function",
+     "stack",
+     "int i;"
+    ],
+    [
+     "big lists, pictures",
+     "heap",
+     "malloc, Python lists"
+    ],
+    [
+     "libraries",
+     "shared by all",
+     "one copy for 100 programs"
+    ]
+   ],
+   "steps": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ]
+  },
+  "clk": {
+   "type": "stage",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 3.15,
+     "t": "core",
+     "h": 0.4,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       2.8331999999999997
+      ],
+      [
+       7.6000000000000005,
+       2.8331999999999997
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.172499999999999,
+     "y": 3.15,
+     "w": 0.2049999999999999,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "oct",
+     "bc": "oct",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 7.2175,
+     "y": 3.15,
+     "w": 0.7150000000000005,
+     "h": 0.5456000000000001,
+     "t": "goes on",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 2.2699999999999996,
+     "t": "TLB",
+     "h": 0.4,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       1.9531999999999996
+      ],
+      [
+       7.6000000000000005,
+       1.9531999999999996
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -3.96,
+     "y": 2.2699999999999996,
+     "w": 0.11999999999999993,
+     "h": 0.5456000000000001,
+     "t": "",
+     "c": "red",
+     "bc": "red",
+     "th": 0.36,
+     "glow": 0.5,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 1.3899999999999997,
+     "t": "L1, L2",
+     "h": 0.4,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       1.0731999999999997
+      ],
+      [
+       7.6000000000000005,
+       1.0731999999999997
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -3.5774999999999997,
+     "y": 1.3899999999999997,
+     "w": 0.5450000000000002,
+     "h": 0.5456000000000001,
+     "t": "no",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 6.4525,
+     "y": 1.3899999999999997,
+     "w": 0.7150000000000005,
+     "h": 0.5456000000000001,
+     "t": "copy",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": 0.5099999999999993,
+     "t": "L3",
+     "h": 0.4,
+     "c": "hex",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       0.19319999999999932
+      ],
+      [
+       7.6000000000000005,
+       0.19319999999999932
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -2.7275,
+     "y": 0.5099999999999993,
+     "w": 1.055,
+     "h": 0.5456000000000001,
+     "t": "no",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -6.3,
+     "y": -0.37000000000000055,
+     "t": "RAM",
+     "h": 0.4,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       -0.6868000000000005
+      ],
+      [
+       7.6000000000000005,
+       -0.6868000000000005
+      ]
+     ],
+     "w": 0.03,
+     "c": "#33475c",
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 1.9474999999999998,
+     "y": -0.37000000000000055,
+     "w": 8.194999999999999,
+     "h": 0.5456000000000001,
+     "t": "64 bytes",
+     "c": "white",
+     "bc": null,
+     "th": 0.36,
+     "glow": 0.1,
+     "d": 0.2,
+     "at": "0.3"
+    },
+    {
+     "k": "num",
+     "x": 0,
+     "y": 4.25,
+     "v": 0,
+     "b": " ns",
+     "h": 0.6,
+     "c": "red",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 5,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.2",
+       {
+        "v": 12,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.3",
+       {
+        "v": 25,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.4",
+       {
+        "v": 122,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.5",
+       {
+        "v": 140,
+        "lin": 1
+       },
+       45
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": -4.3,
+     "y": 1.138,
+     "w": 0.05,
+     "h": 5.1240000000000006,
+     "t": "",
+     "c": "red",
+     "bc": "red",
+     "glow": 0.9,
+     "z": 0.3,
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -3.875,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.2",
+       {
+        "x": -3.28,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.3",
+       {
+        "x": -2.175,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.4",
+       {
+        "x": 6.069999999999999,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "0.5",
+       {
+        "x": 7.6000000000000005,
+        "lin": 1
+       },
+       45
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.3,
+     "y": -1.4240000000000004,
+     "t": "0",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6500000000000004,
+     "y": -1.4240000000000004,
+     "t": "70",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 7.6000000000000005,
+     "y": -1.4240000000000004,
+     "t": "140 ns",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "stage",
+   "o": [
+    {
+     "k": "tank",
+     "x": -5.2,
+     "y": 2.5,
+     "w": 2.2,
+     "h": 3.4,
+     "v": 0.55,
+     "c": "bin",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 0.98
+       },
+       40
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 4.0,
+     "t": "1. throw away copies of files",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 2.9,
+     "t": "2. pack old pages, or put them into swap",
+     "h": 0.5,
+     "c": "hex",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 1.8,
+     "t": "3. end the fattest program",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "look for yourself:  free -h   and   htop",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.5"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "stage",
+   "o": [
+    {
+     "k": "box",
+     "x": -4.0,
+     "y": 3.0,
+     "w": 6.4,
+     "h": 1.8,
+     "t": [
+      "32-bit address",
+      "4 GB at most"
+     ],
+     "c": "dec",
+     "th": 0.52,
+     "at": "+0.0"
+    },
+    {
+     "k": "box",
+     "x": 4.0,
+     "y": 3.0,
+     "w": 6.4,
+     "h": 1.8,
+     "t": [
+      "64-bit address",
+      "more than enough"
+     ],
+     "c": "bin",
+     "th": 0.52,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "2 × 2 × 2 … 32 times = 4,294,967,296",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "and calculates with bigger numbers in one step",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "stage",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "cache",
+      "near, small, fast"
+     ],
+     "c": "dec",
+     "th": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "line",
+      "64 bytes at once"
+     ],
+     "c": "bin",
+     "th": 0.55,
+     "at": "0.2"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 3.5,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "MMU",
+      "virtual → real"
+     ],
+     "c": "red",
+     "th": 0.55,
+     "at": "0.3"
+    },
+    {
+     "k": "box",
+     "x": -5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "page",
+      "16 KB"
+     ],
+     "c": "oct",
+     "th": 0.55,
+     "at": "0.4"
+    },
+    {
+     "k": "box",
+     "x": 0.0,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "page fault",
+      "load it now"
+     ],
+     "c": "hex",
+     "th": 0.55,
+     "at": "0.5"
+    },
+    {
+     "k": "box",
+     "x": 5.6,
+     "y": 1.5999999999999999,
+     "w": 5.2,
+     "h": 1.6,
+     "t": [
+      "stack, heap",
+      "small, big"
+     ],
+     "c": "white",
+     "th": 0.55,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "Next: press the power button",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.7"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "stairs",
+  "map",
+  "levels",
+  "human",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "title",
+   "say": "A Raspberry Pi has gigabytes of memory, and hundreds of programs share it. |How does it find every value so fast? And why can't one program read the password of another one? That's what we look at now.",
+   "cap": ""
+  },
+  {
+   "scene": "stairs",
+   "say": "A value can live in many places. The rule is always the same. What is fast is small, and what is big is slow. |The registers are directly in the core. There is no waiting at all. |The L one cache. Four steps of the core. |L two. Nine steps. |L three, about thirty steps. |The RAM. Roughly one hundred nanoseconds. In this time, the core could do more than two hundred steps. |And the SD card. Roughly half a millisecond. That's five thousand times slower than the RAM. These are rounded numbers, but the big differences are what counts.",
+   "cap": "Fast is small, big is slow"
+  },
+  {
+   "scene": "human",
+   "say": "Nobody can imagine a nanosecond. So let's pretend, that one step of the core takes one whole second. |Then a value from L one takes four seconds. It lies on your desk. |L two, nine seconds. You take it from the shelf. |L three, half a minute. You go to the next room. |The RAM, four minutes. You have to go to the shop. |And the SD card? Fourteen days! A letter, that travels by ship. Now you understand, why a computer does everything, to avoid the SD card.",
+   "cap": "Desk, shelf, room, shop, ship"
+  },
+  {
+   "scene": "line",
+   "say": "If you go to the shop for one egg, you take the whole box. The cache does the same. |A program wants number zero of a list. |The cache doesn't bring only this one. It brings a line, sixty four bytes. That are sixteen numbers. |Usually, the program wants number one next, and then number two. |So only the first one was slow. The other fifteen are already on the desk. |One hundred nanoseconds, plus fifteen times one point seven. That's one hundred twenty six, instead of sixteen hundred. Nearly thirteen times faster, and you did nothing for it.",
+   "cap": "Take the whole box of eggs"
+  },
+  {
+   "scene": "virt",
+   "say": "Now it gets interesting. Here is program A. At its address one thousand, there is a five. |Program B also uses address one thousand. But there is a ninety nine! How can that be? |Because these addresses are not real. They are called virtual. Between the core and the memory sits a translator, the MMU. |For program A, it turns address one thousand into the real place, for example forty thousand. |For program B, into another one. |So no program knows, where it really is in the RAM. And it can't even see the memory of another one. That's why a crash in your browser doesn't destroy your bank program.",
+   "cap": "Virtual address → real address"
+  },
+  {
+   "scene": "page",
+   "say": "How does the translator know, where everything is? It has a table for each program. |It doesn't translate every single byte, but whole pages. On the Pi five, one page has sixteen kilobytes. |Let's calculate. The program wants address fifty thousand. Divided by the size of a page, |that's page three, and a rest of eight hundred forty eight. |The table says, page three lies in frame seven. So seven times the page size, plus the rest. That's the real address. |With four gigabytes of RAM, there are more than two hundred sixty thousand pages. |Looking into the table each time would be slow. So the core remembers the last translations in a small list, the TLB.",
+   "cap": "Page number is translated, the rest stays"
+  },
+  {
+   "scene": "levels",
+   "say": "One huge table would need too much space. So there are three small ones, one behind the other, like country, city and street. |The first eleven bits of the address choose a line in the first table. |This line says, where the second table is. Eleven bits can choose one of two thousand forty eight lines. |The next eleven bits, the third table. There is the number of the page. |And the last fourteen bits are the place in the page. |Together, that are forty seven bits. |So every program has a space of one hundred twenty eight terabytes for itself. Of course, only the parts, that it really uses, get real RAM.",
+   "cap": "Country, city, street, house"
+  },
+  {
+   "scene": "fault",
+   "say": "Sometimes, the page is not in the RAM. |The translator finds nothing in the table, and stops. That's called a page fault. It's not an error. It's normal. |The core puts the program aside, and calls Linux. |Linux looks. Is this address allowed for the program? If not, the program is ended. You see the famous words, segmentation fault. |If it's allowed, Linux loads the page from the SD card, |writes it into the table, |and the program tries the same line once more. It has noticed nothing. That's why a big program starts quickly. Only the pages, that are really needed, are loaded.",
+   "cap": "Load it only, when it is needed"
+  },
+  {
+   "scene": "map",
+   "say": "Now to your own program. Where does each part live? |The commands are in a part called text. It's read only, so nobody can change them by mistake. |Fixed texts are read only, too. |Global values are in the data part. |The values inside a function are on the stack. When the function ends, they are gone. |Everything, that you ask for while it's running, comes from the heap. In Python, that's nearly everything. |And libraries, that many programs use, are in the RAM only once. In the tables of all programs, there is the same frame. Clever, isn't it?",
+   "cap": "Text, data, stack, heap, libraries"
+  },
+  {
+   "scene": "clk",
+   "say": "Now we follow one line, that reads a value from the RAM. The core says the address, and the TLB translates it at once. |L one and L two look into their drawers. No, not here. |L three looks, too. Also no. |So the order goes to the RAM. That takes by far the longest time. The whole line of sixty four bytes comes back. |On the way, it's put into the caches. |After about one hundred thirty nanoseconds, the core has its value. And the next fifteen numbers are now on the desk.",
+   "cap": "Search near first, then far"
+  },
+  {
+   "scene": "d1",
+   "say": "Linux uses free RAM for copies of files from the SD card. So it always looks nearly full. |That's good, not bad. |If a program needs space, these copies are thrown away first. |Then old pages are packed smaller, or put on the SD card. This is called swap. Now everything gets slow. |And if nothing helps, Linux ends the program, that uses the most. |You can look for yourself with the commands free, and htop.",
+   "cap": "Copies first, then swap, then the end"
+  },
+  {
+   "scene": "d2",
+   "say": "An address with thirty two bits has a problem. |It can only count to about four billion. So a program can't use more than four gigabytes. |Here you see why. Thirty two times doubled. |With sixty four bits, there is enough space for a long time. And the core can also calculate with big numbers in one step. So take the sixty four bit version of the system.",
+   "cap": "32 bits end at 4 GB"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Caches keep near, what you need often. |They always bring sixty four bytes. |The MMU translates every address, so the programs can't see each other. |It works with pages of sixteen kilobytes. |If a page is missing, Linux brings it. |Small values are on the stack, big ones on the heap. |Now you're ready for the next question. What happens, when you switch it on?",
+   "cap": ""
+  }
+ ]
+}
