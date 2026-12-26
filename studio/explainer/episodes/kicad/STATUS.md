@@ -10,3 +10,5 @@ Part 1 `k1_start.py` written, pictures checked.
 All 10 parts are written and their pictures checked (length about 65 min). Voices run with `kicad.yml` in gptk753c. info.json and thumb.jpg are ready, upload workflow `kicad_upload.yml` is in aptk752zx. Next: render after the Raspberry Pi parts, check each part, final join, private upload.
 
 Parts 1 and 3 drawn and checked. Part 2 must be drawn again after part 10 (label in scene gnd moved), then join and upload.
+
+DONE: part 2 drawn again, joined (57:54, 10 chapters) and uploaded as PRIVATE: https://youtu.be/j7X49tfZ3WU
