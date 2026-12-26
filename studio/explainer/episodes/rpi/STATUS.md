@@ -9,3 +9,5 @@
 New parts (owner's wish: from the base, and everything inside): r0_from_zero, r0b_first_day, r9b_inside, and a new opening of r1. Order: r0, r0b, r1..r9, r9b, r10. r0 is made by episodes/make_zero.py.
 
 The drawing queue now runs on GitHub: `course_line.yml` in gptk753c draws all remaining parts (Raspberry Pi, ESP32 new version, KiCad) one after another. `tools/course_runs/watchline.sh` checks each finished part. Parts 0, 0b, 1 to 5 are drawn and checked.
+
+DONE: joined (1:28:36, 13 chapters) and uploaded as PRIVATE: https://youtu.be/ND8XW9m3VCo
