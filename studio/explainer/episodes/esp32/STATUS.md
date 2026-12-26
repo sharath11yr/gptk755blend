@@ -9,3 +9,5 @@
 DONE: all 10 parts rendered and checked, joined (1:11:04) and uploaded as PRIVATE: https://youtu.be/kqf-FYd3DbY . Public only when the owner says yes.
 
 VERSION 2 (owner's wish: from the base, and everything inside): 3 new parts e0_from_zero, e0b_first_program, e9b_inside, and a new opening of e1. Order: e0, e0b, e1..e9, e9b, e10. e0 is made by episodes/make_zero.py. Uploads with state/esp32_course_v2.json; the old video stays private until the owner decides.
+
+DONE: new version from the base joined (1:39:22, 13 chapters) and uploaded as PRIVATE: https://youtu.be/jqauTNxao1s (first version kqf-FYd3DbY stays private until the owner decides).
