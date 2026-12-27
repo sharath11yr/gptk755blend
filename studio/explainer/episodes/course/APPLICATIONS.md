@@ -203,3 +203,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an12 Charging and discharging | start delay at the pin EN of an ESP32 board (10 kΩ, 1 µF), pause of the wiper in older cars, touch button from foil and 1 MΩ, spark when a charger is plugged in |
 | an13 Types of capacitors | 100 nF beside every chip and the can at the power input (store room and lunch box), capacitor of a ceiling fan 2.5 µF, bus in Shanghai with supercapacitors, old monitor with a round can |
 | an14 Capacitors in series and parallel | six supercapacitors that start a truck in winter, 18 small capacitors behind a graphics chip, pen that beeps near a live wire (body as a capacitor), bipolar capacitor in a loudspeaker box |
+| an15 Inside the inductor | wire loop in the road that sees a car at the traffic light, ferrite lump on a charger cable, pickup of an electric guitar |
