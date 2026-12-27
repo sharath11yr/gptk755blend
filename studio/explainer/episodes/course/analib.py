@@ -12,7 +12,8 @@ class A(G):
             if isinstance(o, dict): [walk(v) for v in o.values()]
             elif isinstance(o, (list, tuple)): [walk(v) for v in o]
             elif isinstance(o, str) and re.fullmatch(r"\d\.\d+", o): i, c = map(int, o.split(".")); assert i < len(n) and c <= n[i], f"{name}: no cue {o}, beats have {n}"
-        walk([b for b in s.ep["sets"][name]["blocks"] if b["k"] in ("rect", "avg", "radio")])
+        walk([b for b in s.ep["sets"][name]["blocks"] if b["k"] in ("rect", "avg", "radio", "torch", "wirein", "cellin", "tank", "bird", "car", "usb", "pack")])
     def title(s, say): s.scene("title", "", dict(type="title", top="ANALOG ELECTRONICS", sub=s.sub, n=1, text=s.head, size=1.0), "Welcome to Get Your Roots. |" + say)
     def end(s, say, cap): s.scene("end", "", dict(type="end"), (say + " This is Get Your Roots. See you there.", cap))
 def f(x, d=1): return f"{x:.{d}f}"
+def bk(k, at="0", **q): return dict(k=k, at=at, **q)

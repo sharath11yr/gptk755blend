@@ -189,3 +189,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | Lesson | Applications used |
 |---|---|
 | an_half_wave | toy fan on an alternating voltage; low switch of a hair dryer (series diode, half the heat); crystal radio without a battery (germanium detector) |
+| an01 Voltage and current | torch with 1 to 3 cells (hook), car battery: dashboard lamp 0.4 A and starter motor 150 A at the same 12 V, phone charger 5 V max. 2 A while the phone fills, bird on an 11,000 V wire |

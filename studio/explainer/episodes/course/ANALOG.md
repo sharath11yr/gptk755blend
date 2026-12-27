@@ -2,11 +2,12 @@
 
 Rules: RULES.md (all of it, also "What the owner's reference video does well"), plus: **explain cycle by cycle**. The circuit and its scope stand side by side (`rect` and its relatives in `src/course/anakit.tsx`), the source runs, stops at the peak, is explained, and runs on. First half, second half, second cycle as a guess for the viewer, then full speed.
 Every calculating lesson: at least three different numbers and one interview or exam question. Conventional current everywhere, electrons once per device.
-**Status: sample = an_half_wave. Nothing else is written, rendered in the queue or uploaded before the owner says yes.**
+**Status: half-wave style approved in general; the owner wants a BASE sample first = an01_voltage_and_current. Nothing else is written, rendered in the queue or uploaded before the owner says yes.**
 Sources: TutorialsPoint (Basic Electronics, Electronic Circuits, Amplifiers, Sinusoidal Oscillators, Pulse Circuits, Linear Integrated Circuits), GeeksforGeeks analog list, the owner's own list (numericals of BJT, MOSFET, op-amp; bypass and coupling capacitors). ADC and DAC are finished in the Digital playlist.
 
 ## A. The start: voltage, current and the parts
-1 voltage, current, resistance (water picture) · 2 Ohm's law with numbers · 3 power and heat · 4 resistors in series, voltage divider · 5 resistors in parallel, current divider · 6 Kirchhoff's two laws · 7 Thevenin and Norton · 8 resistor types, colour code, thermistor, LDR, varistor · 9 AC: cycle, frequency, peak, peak-to-peak, RMS · 10 the capacitor, charging moment by moment · 11 capacitors in series, parallel, types, polarity · 12 the inductor and its field · 13 inductors in series, parallel, mutual inductance, types · 14 the transformer · 15 transformer types, losses, efficiency · 16 reactance and impedance · 17 how to read an oscilloscope
+1 voltage and current, inside the wire and the battery (BASE SAMPLE an01) · 2 inside the resistor: what resistance is · 3 Ohm's law with numbers · 4 power and heat · 5 resistors in series, voltage divider · 6 resistors in parallel, current divider · 7 Kirchhoff's two laws · 8 Thevenin and Norton · 9 resistor types, colour code, thermistor, LDR, varistor · 10 AC: cycle, frequency, peak, RMS · 11 inside the capacitor · 12 charging and discharging moment by moment · 13 capacitors in series, parallel, types, polarity · 14 inside the inductor, the magnetic field · 15 inductors in series, parallel, mutual inductance, types · 16 the transformer · 17 transformer types, losses, efficiency · 18 reactance and impedance · 19 how to read an oscilloscope
+(The numbers after this part move by two; the final numbers come from the order in publish_analog.json.)
 ## B. Semiconductors and the diode
 18 conductor, insulator, semiconductor, energy bands · 19 intrinsic and doped silicon, N and P · 20 drift, diffusion, Hall effect · 21 the PN junction · 22 forward bias · 23 reverse bias, breakdown (avalanche, Zener) · 24 the diode curve, 0.7 V, temperature · 25 diode models and diode numericals · 26 static and dynamic resistance, load line of a diode · 27 capacitance and switching time, diode as a switch · 28 Zener diode · 29 Schottky diode · 30 LED · 31 photodiode and solar cell · 32 varactor, tunnel, PIN, laser diode · 33 how to read a datasheet, test a diode
 ## C. Rectifiers and power supplies
@@ -31,3 +32,13 @@ Sources: TutorialsPoint (Basic Electronics, Electronic Circuits, Amplifiers, Sin
 153 transistor as a switch: rise, storage, fall time · 154 astable · 155 monostable · 156 bistable · 157 sweep and time base · 158 bootstrap and Miller sweep · 159 UJT and relaxation oscillator · 160 blocking oscillator · 161 synchronization · 162 sampling gates · 163 555 inside · 164 555 astable · 165 555 monostable · 166 555 bistable, PWM, numericals · 167 square, triangle, function generator · 168 phase locked loop
 ## M. The end
 169 AM and FM detector, a complete radio, part by part · 170 how to find a fault in a circuit · 171 interview questions: diodes · 172 interview questions: transistors · 173 interview questions: op-amps
+
+## Order inside every lesson (owner, 27 December 2026, after the half-wave sample: "representation and explanation are very clear")
+Go from the base to the advanced level, nothing is taken for granted, also not what Digital already touched.
+1. **Where is it connected?** Build the circuit part by part, so that everybody sees the place.
+2. **The concept:** what it does there, with something you can see (more voltage: the lamp glows brighter).
+3. **Inside:** open the part (wire, battery, resistor, capacitor, diode …) and show how it works in the material.
+4. **How do we get exactly this much?** Numbers, at least three.
+5. **Where is it really used?** Name the device AND the place in it. Not only "the output looks like this", but who needs this output.
+6. Common doubts, one interview question, your turn.
+Length: as long as the topic needs, but no repetition (the sample of 13 minutes was "a bit lengthy, but doesn't feel lengthy").
