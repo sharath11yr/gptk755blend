@@ -201,3 +201,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an10 Alternating current | LED lamp that flickers in a slow motion video, label of a phone charger and its 400 V parts, 400 Hz in airplanes, musicians' tone at 440 Hz |
 | an11 Inside the capacitor | touch screen (finger as a plate), microphone in a phone (membrane, gap), defibrillator (32 µF, 3000 V, 144 J), camera flash 4.5 J |
 | an12 Charging and discharging | start delay at the pin EN of an ESP32 board (10 kΩ, 1 µF), pause of the wiper in older cars, touch button from foil and 1 MΩ, spark when a charger is plugged in |
+| an13 Types of capacitors | 100 nF beside every chip and the can at the power input (store room and lunch box), capacitor of a ceiling fan 2.5 µF, bus in Shanghai with supercapacitors, old monitor with a round can |
