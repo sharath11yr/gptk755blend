@@ -6,3 +6,5 @@
 - VERSION 2 (owner: add what was missing, from the very base, whole architecture of chip and RTOS, connect everything): new parts s0_from_zero (first), then after s13: s14_architecture, s15_deeper_wires, s16_rtos_inside, s17_connected. Join all 18 in this order, upload again as private (state/stm32_course_v2.json). The first private upload stays until the owner deletes it.
 
 Version 2 (18 parts, 3:28:10) uploaded as private: https://youtu.be/7eW0Wf4uOQ4 . Public only after the owner's yes. The older private upload OSbX4J3SjNc may be deleted by the owner.
+
+Version 3 (owner: real pictures instead of boxes, no RTOS, no motor part): 14 parts n0 to n13, 2:24:39, uploaded as private: https://youtu.be/eRDEy9pxUVM . Made by `tools/stm32_short.py`, pictures from `show.py`, `pics.py`, `pic.txt` and `src/course/stm2.tsx`. Public only after the owner's yes. The two older private uploads stay until the owner decides.
