@@ -24,16 +24,16 @@ def box(key, q):
     c, x, y, at = q.get("c", "white"), q["x"], q["y"], q.get("at"); mv = [[a, {k: v for k, v in d.items() if k == "hi"}, *r] for a, d, *r in q.get("mv", []) if "hi" in d]
     bar = {**keep, "k": "box", "x": x, "y": round(y - h / 2 + 0.03, 3), "w": w, "h": 0.07, "d": 0.5, "t": "", "c": c, "bc": c, "glow": 0.5}
     if w - h * 1.2 >= 1.5:  # beside
-        s = min(h * 1.08, 1.9) / 2.45; mx = x - w / 2 + s * 1.35; x0 = mx + s * 1.45; tw = x + w / 2 - x0; cx = (x0 + x + w / 2) / 2; th = min(q.get("th") or 0.5, h * 0.9 / len(L))
-        return [bar, {**Mo(at, mx, y + 0.06, round(s, 3), c=c, **split(m)), **keep, "hi": 0}, *[{**Lb(at, round(cx, 3), round(y + ((len(L) - 1) / 2 - i) * th * 1.15 + 0.03, 3), t, fit(t, tw, th) * (0.85 if i else 1), "soft" if i else c), **keep, **({"mono": 1} if q.get("mono") else {})} for i, t in enumerate(L)]]
-    s = h * 0.66 / 2.45; th = min(0.4, h * 0.34 / len(L))  # above
-    return [bar, {**Mo(at, x, round(y + h * 0.2, 3), round(s * 1.15, 3), c=c, **split(m)), **keep}, *[{**Lb(at, x, round(y - h * 0.24 - i * th, 3), t, fit(t, w * 0.95, th) * (0.85 if i else 1), "soft" if i else c), **keep} for i, t in enumerate(L)]]
+        s = min(h * 1.08, 1.9) / 2.45; mx = x - w / 2 + s * 1.25; x0 = mx + s * 1.3; tw = x + w / 2 - x0; cx = (x0 + x + w / 2) / 2; th = min(q.get("th") or 0.5, h * 0.9 / len(L))
+        return [bar, {**Mo(at, mx, y + 0.06, round(s, 3), c=c, **split(m)), **keep, "hi": 0}, *[{**Lb(at, round(cx, 3), round(y + ((len(L) - 1) / 2 - i) * th * 1.15 + 0.03, 3), t, fit(t, tw, th * (0.88 if i else 1)), "soft" if i else c), **keep, **({"mono": 1} if q.get("mono") else {})} for i, t in enumerate(L)]]
+    n = len(L); th = 0.34; y0 = y - h / 2 + 0.22 + (n - 1) * 0.35; s = max(h * 0.72, 0.95) / 2.45  # above
+    return [bar, {**Mo(at, x, round(y0 + 0.2 + s * 1.25, 3), round(s, 3), c=c, **split(m)), **keep}, *[{**Lb(at, x, round(y0 - i * 0.35, 3), t, fit(t, w * 0.98, th), "soft" if i else c), **keep} for i, t in enumerate(L)]]
 def trip(steps, acc="bin", key=""):
     "one value walks from station to station: every station is a model on a small stand"
-    n = len(steps); k = (n + 1) // 2; dx = 15.4 / k; P = [(-7.7 + dx * (i + 0.5), 3.35) if i < k else (-7.7 + dx * (2 * k - 1 - i + 0.5), 0.45) for i in range(n)]; s = 0.62; out = []
+    n = len(steps); k = (n + 1) // 2; dx = 15.4 / k; P = [(-7.7 + dx * (i + 0.5), 3.5) if i < k else (-7.7 + dx * (2 * k - 1 - i + 0.5), 0.5) for i in range(n)]; s = 0.62; out = []
     for i, ((cue, t, v, c), (x, y)) in enumerate(zip(steps, P)):
         m = pic(key, f"{t} / {v}") or "gears"; nx = steps[i + 1][0] if i + 1 < n else None
-        out += [Mo(cue, x, y, s, c=c, ped=1, hi=1, mv=[[cue, dict(s=s * 1.18), 8], *([[nx, dict(hi=0, s=s), 10]] if nx else [])], **split(m)), Lb(cue, x, y - 1.2, t, fit(t, dx - 0.5, 0.4), c), Lb(cue, x, y - 1.62, v, fit(v, dx - 0.3, 0.34), "soft")]
+        out += [Mo(cue, x, y, s, c=c, ped=1, hi=1, mv=[[cue, dict(s=s * 1.18), 8], *([[nx, dict(hi=0, s=s), 10]] if nx else [])], **split(m)), Lb(cue, x, y - 1.36, t, fit(t, dx - 0.5, 0.4), c), Lb(cue, x, y - 1.77, v, fit(v, dx - 0.3, 0.34), "soft")]
         if i: a, b = P[i - 1], (x, y); out.append(O("arrow", cue, pts=[[a[0] + 1.0, a[1] - 0.35], [b[0] - 1.0, b[1] - 0.35]] if b[0] > a[0] and a[1] == b[1] else [[a[0] - 1.0, a[1] - 0.35], [b[0] + 1.0, b[1] - 0.35]] if a[1] == b[1] else [[a[0] + 1.15, a[1] - 0.2], [a[0] + 1.45, a[1] - 0.6], [a[0] + 1.45, b[1] + 0.2], [b[0] + 1.05, b[1] - 0.1]], c=c, w=0.06))
     out.append(O("ball", steps[0][0], P[0][0] + 0.75, P[0][1] + 0.6, z=0.6, w=0.17, c="dec", mv=[[q[0], dict(x=p[0] + 0.75, y=p[1] + 0.6), 16] for q, p in zip(steps[1:], P[1:])]))
     return S(*out, acc=acc)
