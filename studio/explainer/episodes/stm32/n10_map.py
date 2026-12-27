@@ -83,4 +83,5 @@ L.doubts(
 L.scene("recap", "The whole chip in your head", tiles([("start", "power, clock, reset, core", "red"), ("3 roads", "commands, tables, values", "hex"), ("2 streets", "APB2 fast, APB1 slow", "dec"), ("core", "16 drawers, 2 modes, 2 stacks", "oct"), ("15 bells", "of the core itself", "bin"), ("ADC", "sampling, injected, 16 values", "white")], ("0.7", "Next: the protocols in depth")),
   "Now you have the whole map in your head. |The chip wakes up in a fixed order. |Three roads leave the core. |Two streets lead to the helpers. |The core has sixteen drawers, two modes, and two stacks. |The first fifteen bells belong to the core itself. |And the ADC can do much more than one simple measurement. |In the next part, we go deeper into the wires between the chips.")
 L.opening(early=["recap", "map1", "map3", "addrm", "regs", "exc", "clkn", "sampx", "roads", "inj"])
+import show; show.up(L)
 L.save()

@@ -25,4 +25,5 @@ L.doubts(
   ("what if I forget half of it?", S(O("grid", "+0.0", 0, 2.7, n=60, cols=20, w=0.55, v=60, c="bin", mv=[["0.1", dict(v=25), 40], ["0.2", dict(v=60), 40]]), Lb("0.1", 0, 0.6, "names and numbers: look them up", 0.55, "dec"), Lb("0.2", 0, -0.5, "ideas: they stay", 0.6, "bin"), Lb("0.3", 0, -1.6, "clock, address, registers", 0.55, "white"), acc="bin"),
     ("You will, and that's completely normal. |Nobody knows all the addresses and bits by heart. They are in the manual. |But the ideas stay. |Every house has a clock, an address, and registers. If you know that, you find everything else in a minute. And the chapters of this course will still be here. Now only one thing is missing. Your own hands.", "Keep the ideas, look up the numbers")))
 L.opening(early=["ladder", "big1", "where", "wake"])
+import show; show.up(L)
 L.save()

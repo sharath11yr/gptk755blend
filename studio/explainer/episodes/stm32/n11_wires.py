@@ -59,4 +59,5 @@ L.doubts(
 L.scene("recap", "Every small word has a meaning", tiles([("parity", "even number of 1", "dec"), ("RS485", "2 wires, 1200 m", "bin"), ("SPI mode", "rest and edge", "oct"), ("120 Ω", "no echo: 60 together", "red"), ("watchpoint", "catches the thief", "hex"), ("signature", "is it my program?", "white")], ("0.7", "Next: everything connected")),
   "Now no data sheet can frighten you any more. |Parity counts the ones. |RS485 goes far. |The SPI mode says, where the clock rests, and when we read. |Two times one hundred twenty ohms stop the echo. |The watchpoint catches, who destroys your values. |And the signature proves, that the program is yours. |In the next part, we connect everything. One press of a button, followed through the whole chip.")
 L.opening(early=["recap", "spim", "fd", "which", "swo"])
+import show; show.up(L)
 L.save()

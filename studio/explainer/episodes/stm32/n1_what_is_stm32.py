@@ -96,4 +96,5 @@ L.doubts(
 L.scene("recap", "What you know now", S(O("chip", "+0.0", -4.7, 2.0, w=3.2, t=["STM32"], on=1), *[O("box", f"0.{i+1}", 2.6, 4.0 - i * 1.1, w=7.6, h=0.95, t=t, c=c, th=0.46) for i, (t, c) in enumerate([("a whole computer in one chip", "oct"), ("core + memories + helpers", "hex"), ("fetch, decode, execute", "bin")])], O("xtal", "0.4", 2.6, 0.3, on=1, s=0.75), O("lbl", "0.4", 2.6, -1.5, t="but who gives the beat?", h=0.55, c="dec"), acc="oct"),
   "Let's put it together. |An STM thirty two is a whole computer in one chip. |It has a core, memories, and many helpers, and they are connected with roads. |And the core only fetches, decodes, and executes. |But one thing is missing. Who tells the core, when to take the next step? That is the heartbeat of the chip, and it comes in part two.")
 L.opening(early=["name", "names2", "bits32", "board"])
+import show; show.up(L)
 L.save()

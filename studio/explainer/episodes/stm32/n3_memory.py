@@ -111,4 +111,5 @@ L.doubts(
 L.scene("recap", "What you know now", S(O("tile", "+0.0", -6.3, 2.8, t="1", w=1.5, c="bin", tw=0.1), Lb("+0.0", -6.3, 1.4, "1 bit", 0.6, "bin"), Lb("+0.0", -6.3, 4.3, "memory", 0.6, "dec"), *[Bx(f"0.{i+1}", 1.2, 4.0 - i * 1.12, 10.6, 0.92, t, c, th=0.48) for i, (t, c) in enumerate([("flash 08…: the program, stays for years", "hex"), ("SRAM 20…: variables and stack, gone without power", "bin"), ("helpers 40…: writing there makes something happen", "dec"), ("KB: small, cheap, saves power, and enough", "oct")])], O("led", "0.5", 1.2, -1.0, w=0.4, c="bin", on=1, bl=12), acc="bin"),
   "Let's collect it. |The flash is the book. It keeps your program for years. |The SRAM is the blackboard, for variables and the stack. |And at four zero, you don't store numbers. You switch things. |Why kilobytes? Because it is small, cheap, it saves power, and it is enough. |Now you know the chip, its heartbeat, and its memory. In part four, we write our first program, and bring it to life.")
 L.opening(early=["street", "ends", "wear", "fits", "why1"])
+import show; show.up(L)
 L.save()

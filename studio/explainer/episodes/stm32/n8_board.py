@@ -58,4 +58,5 @@ L.doubts(
 L.scene("recap", "From loose wires to a product", tiles([("power", "lost volts × A = heat", "red"), ("100 nF", "beside every supply pin", "dec"), ("filter", "159 Hz with 10k, 100n", "bin"), ("board", "ground plate, small loops", "oct"), ("bring-up", "limit, measure, blink", "hex"), ("papers", "wish, test, result", "white")], ("0.7", "Part 9: the secret corners of the chip", -1.1)),
   "What do you take with you? |Lost volts times amperes, that's heat. |A small capacitor beside every supply pin. |A resistor and a capacitor make a noisy sensor calm. |A full plate of ground is your best friend. |At the first power, use a limit, and measure before you program. |And for every wish, write down a test and a result. |In the next part, we open the last secret corners of the chip. The things, that professionals use every day, and beginners never see.")
 L.opening(early=["choose", "rcx", "width", "rise", "recap", "test"])
+import show; show.up(L)
 L.save()

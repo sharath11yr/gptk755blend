@@ -73,4 +73,5 @@ L.doubts(
 L.scene("recap", "What you know now", S(O("xtal", "+0.0", -5.6, 2.8, on=1, s=0.9), *[Bx(f"0.{i+1}", 1.6, 4.0 - i * 1.15, 9.6, 0.95, t, c, th=0.48) for i, (t, c) in enumerate([("crystal 8 MHz × 9 = 72 MHz", "dec"), ("one tick = 1000 ÷ 72 = 13.9 ns", "oct"), ("slow streets get less, slow flash gets waits", "hex"), ("first switch on the clock, then the rest", "bin")])], Lb("0.5", 1.6, -1.1, "Where are the numbers kept?", 0.6, "dec"), acc="dec"),
   "Four things to take with you. |A crystal gives eight megahertz, and the PLL makes seventy two. |One tick is almost fourteen nanoseconds. |Slow parts get a slower clock, or the core waits for them. |And every helper needs its clock switched on. |Now our chip is alive. But where does it keep all its numbers? And why has it only twenty kilobytes for them, when your phone has millions? Part three, the memory.")
 L.opening(early=["speeds", "ticks", "tree", "power"])
+import show; show.up(L)
 L.save()

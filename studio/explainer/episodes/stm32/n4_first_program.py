@@ -77,4 +77,5 @@ L.doubts(
 L.scene("recap", "Where is everything now?", S(O("chip", "+0.0", 0, 1.6, w=5.4, n=16, t=[]), *[Bx(f"0.{i+1}", x, y, w, 1.05, t, c, z=0.4, th=0.42) for i, (x, y, w, t, c) in enumerate([(0, 3.4, 4.4, ["flash: 160 bytes", "the program"], "hex"), (0, 2.2, 4.4, ["SRAM: 1 number", "the counter of wait"], "bin"), (0, 1.0, 4.4, ["RCC: bit 4", "clock of port C"], "oct"), (0, -0.2, 4.4, ["GPIOC: pin 13", "lamp on or off"], "dec")])], O("led", "+0.0", 5.6, 1.8, w=0.7, c="bin", on=1, bl=15), Ln([[3.6, 1.2], [4.8, 1.2]], c="bin", glow=0.5), acc="bin"),
   "Let's look one last time into the chip, while the lamp blinks. |The program sits in the flash, one hundred and sixty bytes. |In the SRAM there is only one small number, the counter of the waiting function. |In the switch register, bit four is on. |And pin thirteen goes up and down. That is all! But there is a problem. While our program waits, it can do nothing else. In part five, the helpers take over, and the core can even sleep.")
 L.opening(early=["line", "masks", "modes", "resistor", "way"])
+import show; show.up(L)
 L.save()

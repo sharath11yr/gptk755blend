@@ -76,4 +76,5 @@ L.doubts(
 L.scene("recap", "All doors are open", tiles([("table", "(16 + number) × 4", "bin"), ("RTC", "time on a coin battery", "dec"), ("guards", "reset flags, PVD, dogs", "red"), ("CRC, ID", "fingerprint and name", "hex"), ("loader", "update without fear", "oct"), ("HardFault", "the PC shows the line", "white")], ("0.7", "Part 10: the complete map of the chip", -1.1)),
   "Look, how many doors we have opened. |The phone book of the bells, and you can calculate every line. |A clock, that lives on a coin battery. |Guards for the voltage and for a hanging program. |A fingerprint for the program, and a name for every chip. |A loader, that never kills the device. |And a trap, that shows you the line of the crash. |Now you know this chip better than many, who work with it every day. But we have always seen only one room at a time. So in the next part, we draw the complete map.")
 L.opening(early=["temp", "wd", "map", "hal", "big", "recap", "adcp"])
+import show; show.up(L)
 L.save()

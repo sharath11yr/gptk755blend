@@ -78,4 +78,5 @@ L.doubts(
 L.scene("recap", "Five languages", S(*[Bx(f"0.{i+1}", -6.0 + i * 3.0, 3.0, 2.7, 1.7, [n, d], c, th=0.62) for i, (n, d, c) in enumerate([("UART", "same watch", "oct"), ("SPI", "clock wire", "dec"), ("I2C", "addresses", "bin"), ("CAN", "difference", "red"), ("USB", "host asks", "hex")])], O("chip", "+0.0", 0, 0.3, w=1.7, n=10, t=["STM32"], on=1), *[Ln([[(-6.0 + i * 3.0) * 0.16, 1.35], [-6.0 + i * 3.0, 2.0]], f"0.{i+1}", c=c, glow=0.5) for i, c in enumerate(["oct", "dec", "bin", "red", "hex"])], Lb("0.6", 0, -1.4, "Part 7: we build!", 0.65, "dec"), acc="oct"),
   "Five protocols, and five ideas. |UART: both have the same watch. |SPI: one gives the beat. |I2C: everybody has an address. |CAN: only the difference counts. |And USB: the laptop asks. |Now you have everything. The chip, the clock, the memory, the helpers, and the languages. In part seven, we put it together, and build real projects.")
 L.opening(early=["uartx", "which", "i2cx", "uart", "recap", "screen"])
+import show; show.up(L)
 L.save()

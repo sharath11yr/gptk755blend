@@ -77,4 +77,5 @@ L.doubts(
 L.scene("recap", "Everybody has a job", S(*[q for i, (a, n, d, c) in enumerate([("0.1", "timer", "counts and rings", "dec"), ("0.2", "PWM", "power and angles", "bin"), ("0.3", "interrupt", "the door bell", "red"), ("0.4", "ADC", "voltage → number", "oct"), ("0.5", "DMA", "carries data", "hex"), ("0.6", "watchdog", "wakes the frozen", "red")]) for q in (Bx(a, -4.9 + (i % 3) * 4.9, 3.3 - (i // 3) * 2.0, 4.5, 1.6, [n, d], c, th=0.62),)], O("pill", "+0.0", 0, -9, s=0.3), O("chip", "+0.0", 0, -0.85, w=1.2, n=8, t=["core"], on=1), acc="dec"),
   "Now our cook has a whole team. |The timer counts, and rings. |PWM makes power and angles. |The interrupt is the door bell. |The ADC measures. |The DMA carries. |And the watchdog takes care, that nobody falls asleep forever. The core only thinks. But our chip is still alone. How does it talk to a screen, a phone, or a car? That is part six, the protocols.")
 L.opening(early=["tcalc", "pwmx", "adcx", "sleep", "recap", "prio"])
+import show; show.up(L)
 L.save()

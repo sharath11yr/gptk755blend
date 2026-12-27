@@ -84,4 +84,5 @@ L.doubts(
 L.scene("recap", "The same three questions", S(*[Bx(f"0.{i+1}", -5.2 + i * 5.2, 3.0, 4.6, 1.9, t, c, th=0.55) for i, (t, c) in enumerate([(["fan", "ADC → PWM"], "dec"), (["parking", "timer → beep"], "oct"), (["lock", "SRAM = flash?"], "bin")])], Lb("0.4", 0, 0.7, "Which pin?   How fast?   Stored where?", 0.7, "white"), Lb("0.5", 0, -1.2, "Part 8: your own board", 0.6, "dec"), acc="dec"),
   "Three projects, always the same way. |The fan: ADC in, PWM out. |The parking helper: a timer measures, a timer beeps. |The lock: SRAM against flash. |And always the three questions. Which pin, how fast, and where is it stored? |Now you know, how it works. In part eight, we leave the loose wires behind, and make our own board.")
 L.opening(early=["fancalc", "parkmem", "log", "trick", "recap", "newpw"])
+import show; show.up(L)
 L.save()

@@ -46,4 +46,5 @@ L.scene("all", "The whole city, one last time", S(
 L.scene("last", "Now it's your turn", S(O("pill", "+0.0", 0, 2.7, s=0.95, hp="led", on=1, bl=15), Lb("0.1", 0, 0.3, "a clock beats, a program runs, numbers move", 0.55, "oct"), Lb("0.2", 0, -0.9, "make your first lamp blink", 0.8, "bin"), acc="bin"),
   ("The next time you see a drone, or a washing machine, or a door lock, you know what happens inside. |A clock beats, a program runs, and small numbers move from house to house. |So take a board, and make your first lamp blink. Everything else grows from there.", "Everything starts with one lamp"))
 L.opening(early=["pick", "fam", "vs", "mist", "board", "path"])
+import show; show.up(L)
 L.save()
