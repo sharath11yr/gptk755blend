@@ -207,3 +207,6 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an16 Switching an inductor | ignition coil of a scooter (12 V to 25 000 V), white LED torch on one 1.5 V cell, diode beside a relay on an Arduino board, spark of a mixer or vacuum cleaner in its switch |
 | an17 Coils together | phone on a wireless charging plate (k about 0.5), common mode choke behind the plug of a power supply, induction cooker (the pan is a coil with one turn) |
 | an18 Transformer | grey box on a pole (11 000 V to 230 V), power line with 400 000 V, small transformer in a modern charger (100 000 times per second), welding machine 23 V 200 A, shaver socket in a hotel bathroom |
+| an19 Transformer losses | oil and fins of the street transformer, induction stove (eddy currents wanted), current transformer 1000 A to 1 A, old charger 2 W all year |
+| an20 Reactance | speaker crossover (0.42 mH, 6.6 uF), ferrite ring on a laptop cable, body fat scale |
+| an21 Oscilloscope | heartbeat on a hospital monitor, bits of a remote control, bouncing push button |
