@@ -194,3 +194,6 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an03 Ohm's law | heated rear window of a car 10 A, shunt in an electric bike 30 A, spark from a sweater against a car battery |
 | an04 Power and heat | kettle 2000 W and the electricity bill, fast charger 9 V instead of 5 V, high voltage line to a village, brake resistor of an elevator |
 | an05 Series, voltage divider | old festival lights in series, car battery meter on a 3.3 V board (40 k and 10 k), stick of a game controller |
+| an06 Parallel, current divider | kitchen power strip with oven, iron and kettle at 23 A, LED rows in a bus rear light with a warning, two cables for a concert speaker |
+| an07 Kirchhoff | residual current switch (30 mA), dark garden lamp on a thin cable, generator, lights and battery in a driving car |
+| an08 Thevenin and Norton | old car battery under load, electric guitar at the wrong input, matching of antennas |

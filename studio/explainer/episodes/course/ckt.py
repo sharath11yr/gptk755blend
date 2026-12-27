@@ -14,7 +14,7 @@ def eng(v, u, d=None):
     if v == 0: return f"0 {u}"
     a = abs(v)
     for s, n in ((1e9, "G"), (1e6, "M"), (1e3, "k"), (1, ""), (1e-3, "m"), (1e-6, "µ"), (1e-9, "n"), (1e-12, "p")):
-        if a >= s * 0.99999: q = v / s; t = f"{q:.{d}f}" if d is not None else f"{q:.4g}"; return f"{t} {n}{u}"
+        if a >= s * 0.99999: q = v / s; t = f"{q:.{d}f}" if d is not None else f"{q:.6g}"; return f"{t} {n}{u}"
     return f"{v} {u}"
 UNIT = dict(R="Ω", POT="Ω", C="F", CP="F", L="H", V="V", BAT="V", I="A", Z="V", NTC="Ω", LDR="Ω")
 class Ckt:
@@ -92,7 +92,7 @@ class Ckt:
         comp = {p: f(p) for p in pts}; ids = {}; gs = {comp[g] for g, _ in s.G}
         for c in sorted(set(comp.values())): ids[c] = 0 if c in gs else None
         if not gs:  # no ground drawn: the minus of the first source is the reference
-            q = next((p for p in s.P if p["t"] in ("BAT", "V", "AC", "PULSE", "TR")), s.P[0]); ids[comp[q["pins"][1 if q["t"] != "TR" else 3]]] = 0
+            q = next((p for p in s.P if p["t"] in ("BAT", "V", "AC", "PULSE", "TR", "I")), s.P[0]); ids[comp[q["pins"][{"TR": 3, "I": 0}.get(q["t"], 1)]]] = 0
         n = 1
         for c in ids:
             if ids[c] is None: ids[c] = n; n += 1
@@ -380,7 +380,7 @@ class Ckt:
 def _b64(a):
     import base64
     m = float(np.max(np.abs(a))) or 1.0; return [_r(m), base64.b64encode(np.round(np.asarray(a) / _r(m) * 32000).astype("<i2").tobytes()).decode()]
-def _r(v): return float(f"{v:.4g}") if abs(v) > 1e-9 else 0
+def _r(v): return float(f"{v:.6g}") if abs(v) > 1e-9 else 0
 sine = lambda A, f=1, off=0, ph=0: (lambda t: off + A * math.sin(2 * math.pi * f * t + ph))
 square = lambda hi, lo=0, f=1, d=.5: (lambda t: hi if (t * f) % 1 < d else lo)
 def _boxes(b):
@@ -421,3 +421,4 @@ def plot(x, y, w, h, xr, yr, curves=(), at="0", pts=(), xt=(), yt=(), xn="", yn=
         if "f" in c: f = c.pop("f"); a, z = c.pop("r", xr); N = c.pop("N", 160); c["p"] = [(a + (z - a) * i / N, f(a + (z - a) * i / N)) for i in range(N + 1)]
         c["p"] = [[_r(a), _r(min(max(b, yr[0]), yr[1]))] for a, b in c["p"] if xr[0] - 1e-9 <= a <= xr[1] + 1e-9 and yr[0] - (yr[1] - yr[0]) * .02 <= b <= yr[1] + (yr[1] - yr[0]) * .02]; C.append(c)
     return dict(k="plot", x=x, y=y, w=w, h=h, xr=list(xr), yr=list(yr), curves=C, at=at, pts=list(pts), xt=[list(q) for q in xt], yt=[list(q) for q in yt], xn=xn, yn=yn, lines=list(lines), labs=[list(q) for q in labs], **({"off": off} if off else {}), **k)
+gqlib.EXT["loop"] = gqlib.EXT["walk"] = lambda b: []
