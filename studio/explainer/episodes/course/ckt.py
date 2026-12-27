@@ -136,7 +136,7 @@ class Ckt:
                 if isinstance(v, str): continue  # "x": this part is broken
                 if t_ in ("R", "POT", "LAMP", "MOT", "SPK", "NTC", "LDR", "FUSE", "BOX", "X"): g(*N, 1 / max(v or K.get("r", 1e3), 1e-6))
                 elif t_ == "SW": g(*N, 1 / (1e-3 if v else 1e10))
-                elif t_ == "VM": g(*N, 1e-9)
+                elif t_ == "VM": g(*N, 1 / v if v else 1e-9)
                 elif t_ == "OPEN": pass
                 elif t_ in ("C", "CP"): G = v / dt; g(*N, G); i(*N, -G * st.get(n, 0.0))
                 elif t_ == "I": i(*N, v)
@@ -222,7 +222,7 @@ class Ckt:
             if isinstance(v, str): O[n] = [0] * len(N)
             elif t_ in ("R", "POT", "LAMP", "MOT", "SPK", "NTC", "LDR", "FUSE", "BOX", "X"): I = u / max(v or K.get("r", 1e3), 1e-6); O[n] = [I, -I]
             elif t_ == "SW": I = u / (1e-3 if v else 1e10); O[n] = [I, -I]
-            elif t_ == "VM": O[n] = [0, 0]
+            elif t_ == "VM": I = u / v if v else 0; O[n] = [I, -I]
             elif t_ == "OPEN": O[n] = [0, 0]
             elif t_ in ("C", "CP"): I = v / dt * (u - st.get(n, 0.0)) if dt < 1e6 else 0.0; O[n] = [I, -I]
             elif t_ == "I": O[n] = [v, -v]

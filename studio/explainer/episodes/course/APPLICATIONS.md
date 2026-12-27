@@ -193,3 +193,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an02 Inside the resistor | red light of a router with 200 Ω, strain gauge on a railway bridge, hot cable reel, laser trimming in the factory |
 | an03 Ohm's law | heated rear window of a car 10 A, shunt in an electric bike 30 A, spark from a sweater against a car battery |
 | an04 Power and heat | kettle 2000 W and the electricity bill, fast charger 9 V instead of 5 V, high voltage line to a village, brake resistor of an elevator |
+| an05 Series, voltage divider | old festival lights in series, car battery meter on a 3.3 V board (40 k and 10 k), stick of a game controller |
