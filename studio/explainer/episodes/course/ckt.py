@@ -351,6 +351,7 @@ class Ckt:
         s.X, s.I = np.array(XX), II; S, ref, d = s._pack(s.X, s.I); sws = {p["n"]: s._sw(p, st) for p in s.P if p["t"] == "SW"}
         for p in d["parts"]:
             if p["t"] == "SW": p["sw"] = sws[p["n"]]
+            if p["t"] in ("R", "POT"): p["bd"] = [["0", bands(s.vals[p["n"]])]] + [[a, bands(ch[p["n"]])] for a, ch in st if p["n"] in ch and not isinstance(ch[p["n"]], str)]
             for a, ch in st:
                 if p["n"] in ch: p.pop("dead", 0)
                 if isinstance(ch.get(p["n"]), str): p["dead"] = a
@@ -365,6 +366,8 @@ class Ckt:
         rows = [dict(q="V(out)", n="output", c="bin", hi=10, lo=-10, at=cue, also=[("V(in)", "dec")])]; sc = dict(x, w, y, h) place of the scope"""
         per = per or T; n = n or max(120, min(600, int(120 * T / per))); dt = dt or T / n / 8; sub = max(1, int(round(T / n / dt))); dt = T / n / sub; s._L = s.labs
         ts, X, I = s.solve(vals, T=T, dt=dt, ic=ic, warm=warm); X, I = X[::sub], I[::sub]; s.X, s.I, s.ts = X, I, ts[::sub]; S, ref, d = s._pack(X, I); R = []
+        for p in d["parts"]:
+            if p["t"] in ("R", "POT"): p["bd"] = [["0", bands({**s.vals, **(vals or {})}[p["n"]])]]
         for r in rows:
             q = dict(r); q["r"] = ref(s._sig(r["q"], X, I) * r.get("k", 1)); q["also"] = [[ref(s._sig(a, X, I) * r.get("k", 1)), c] for a, c in r.get("also", [])]
             for z in [q["r"]] + [a for a, _ in q["also"]]:
@@ -380,6 +383,13 @@ class Ckt:
 def _b64(a):
     import base64
     m = float(np.max(np.abs(a))) or 1.0; return [_r(m), base64.b64encode(np.round(np.asarray(a) / _r(m) * 32000).astype("<i2").tobytes()).decode()]
+def bands(v):
+    """the colour rings of a resistor: two digits and the exponent (-1 gold, -2 silver); no rings when it is a cable or an open end"""
+    if isinstance(v, str) or v is None or not .1 <= v < 1e9: return None
+    e = math.floor(math.log10(v) + 1e-9) - 1; q = round(v / 10 ** e)
+    if q == 100: q, e = 10, e + 1
+    return [q // 10, q % 10, e]
+assert bands(200) == [2, 0, 1] and bands(4700) == [4, 7, 2] and bands(4.7) == [4, 7, -1] and bands(1e6) == [1, 0, 5]
 def _r(v): return float(f"{v:.6g}") if abs(v) > 1e-9 else 0
 sine = lambda A, f=1, off=0, ph=0: (lambda t: off + A * math.sin(2 * math.pi * f * t + ph))
 square = lambda hi, lo=0, f=1, d=.5: (lambda t: hi if (t * f) % 1 < d else lo)
@@ -422,3 +432,4 @@ def plot(x, y, w, h, xr, yr, curves=(), at="0", pts=(), xt=(), yt=(), xn="", yn=
         c["p"] = [[_r(a), _r(min(max(b, yr[0]), yr[1]))] for a, b in c["p"] if xr[0] - 1e-9 <= a <= xr[1] + 1e-9 and yr[0] - (yr[1] - yr[0]) * .02 <= b <= yr[1] + (yr[1] - yr[0]) * .02]; C.append(c)
     return dict(k="plot", x=x, y=y, w=w, h=h, xr=list(xr), yr=list(yr), curves=C, at=at, pts=list(pts), xt=[list(q) for q in xt], yt=[list(q) for q in yt], xn=xn, yn=yn, lines=list(lines), labs=[list(q) for q in labs], **({"off": off} if off else {}), **k)
 gqlib.EXT["loop"] = gqlib.EXT["walk"] = lambda b: []
+gqlib.EXT["bigr"] = lambda b: [(b.get("x", 0) - 4.8 * b.get("s", 1), b.get("y", 2) - .95 * b.get("s", 1), b.get("x", 0) + 4.8 * b.get("s", 1), b.get("y", 2) + .95 * b.get("s", 1), _T(b.get("at")), _T(b["off"]) if b.get("off") else INF, "bigr")]
