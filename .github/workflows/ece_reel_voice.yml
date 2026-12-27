@@ -12,6 +12,9 @@ jobs:
     steps:
       - run: |
           mkdir p && cd p
-          for r in $RUNS; do [[ $r =~ ^[0-9]+$ ]] || exit 1; for j in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$r/jobs?per_page=60" -q '.jobs[]|select(.name|startswith("speak"))|.id'); do gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$j/logs" | sed 's/^[^ ]* //' | grep -E "score|clear|heard|line|take" | grep -v "matrix\|##\[" >> $r.txt || true; done; done
+          for r in $RUNS; do [[ $r =~ ^[0-9]+$ ]] || exit 1
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$r/logs" > /tmp/$r.zip 2> $r.err || true; mkdir /tmp/$r; unzip -q -o /tmp/$r.zip -d /tmp/$r 2>> $r.err || true
+            ls /tmp/$r | head -40 >> $r.err; grep -rhE "take [0-9]|line " /tmp/$r --include="*speak*" | sed 's/^[^ ]* //' | sort -u > $r.txt || true
+          done
           wc -l *; git init -q; git checkout -q -b x; git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A; git commit -qm scores
           git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" x:reel-voice
