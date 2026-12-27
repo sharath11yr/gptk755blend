@@ -1,0 +1,17 @@
+# the scores of the spoken lines of a Reel (heard text, clearness, chosen take) -> branch reel-voice
+name: ECE Reel - voice scores
+on:
+  workflow_dispatch:
+    inputs: {runs: {description: "run ids of ece_reel, separated by spaces", type: string}}
+permissions: {contents: write, actions: read}
+jobs:
+  scores:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: {GH_TOKEN: "${{ github.token }}", RUNS: "${{ inputs.runs }}"}
+    steps:
+      - run: |
+          mkdir p && cd p
+          for r in $RUNS; do [[ $r =~ ^[0-9]+$ ]] || exit 1; for j in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$r/jobs?per_page=60" -q '.jobs[]|select(.name|startswith("speak"))|.id'); do gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$j/logs" | sed 's/^[^ ]* //' | grep -E "score|clear|heard|line|take" | grep -v "matrix\|##\[" >> $r.txt || true; done; done
+          wc -l *; git init -q; git checkout -q -b x; git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A; git commit -qm scores
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" x:reel-voice
