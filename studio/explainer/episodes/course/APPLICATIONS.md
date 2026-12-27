@@ -210,3 +210,5 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an19 Transformer losses | oil and fins of the street transformer, induction stove (eddy currents wanted), current transformer 1000 A to 1 A, old charger 2 W all year |
 | an20 Reactance | speaker crossover (0.42 mH, 6.6 uF), ferrite ring on a laptop cable, body fat scale |
 | an21 Oscilloscope | heartbeat on a hospital monitor, bits of a remote control, bouncing push button |
+| an22 Semiconductor | germanium lens of a thermal camera, pixel of a phone camera, GaN charger, SiC in electric cars |
+| an23 Doping | ion implanter in a chip factory, Peltier cooling box in the car, tyre pressure sensor |
