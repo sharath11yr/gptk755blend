@@ -4,7 +4,7 @@ from lesson import O, S
 Mo = lambda at, x, y, s, m, **k: O("mo", at, x, y, s=s, m=m, **k)
 Lb = lambda at, x, y, t, h=0.5, c="white", **k: O("lbl", at, x, y, t=t, h=h, c=c, **k)
 def split(m): a, *b = m.split(":"); return dict(m=a, **({"t": b[0].replace("_", " ")} if b else {}))
-fit = lambda t, w, h: round(min(h, w * 1.95 / max(2, len(t))), 3)
+fit = lambda t, w, h: round(min(h, w * 2.35 / max(2, len(t))), 3)
 # ---- text of a box -> model. The first rule that fits wins
 PIC = [(re.compile(a, re.I), b) for a, b in [q.split(" => ") for q in open(__file__.replace("show.py", "pic.txt")).read().splitlines() if " => " in q and q[0] != "#"]]
 SCENE, SKIN, TAB, EXTRA, SKIP = {}, {}, {}, {}, set()
@@ -17,7 +17,7 @@ def box(key, q):
     "a box with text becomes a model with text beside or below it"
     L = q["t"] if isinstance(q.get("t"), list) else [q["t"]] if q.get("t") else []; w, h = q.get("w") or 2.4, q.get("h") or 1.2; keep = {k: q[k] for k in ("at", "till", "z") if k in q}
     for a, skin in SKIN.get(key, {}).items():
-        if re.search(a, L[0] if L else "", re.I): return [{**q, "k": "mo", "m": skin, "w": w, "h": h, "t": L}]
+        if L and re.search(a, L[0], re.I): return [{**q, "k": "mo", "m": skin, "w": w, "h": h, "t": L}]
     if not L or w < 1.85 or h < 0.75 or any(set(m[1]) & {"x", "y", "t"} for m in q.get("mv", [])): return [q]
     m = pic(key, " / ".join(L))
     if not m or m == "-": return [q]
@@ -42,10 +42,10 @@ def tab(key, s):
     B, hd, cd, st = s["body"], s["hd"], s["cds"], s["steps"]; n = len(B); Ms = TAB[key].split(); assert len(Ms) == n, (key, len(Ms), n); out = []; dx = 15.6 / n; nc = len(hd) - 1
     for j, (r, m) in enumerate(zip(B, Ms)):
         nx = {"till": st[j + 1]} if j + 1 < n else {}; a = "+0.0" if j == 0 else st[j]; bad = s.get("bad") == j; x = -7.8 + dx * (j + 0.5); lead = r[0] or r[1]
-        out += [Mo(a, -4.5, 2.35, 1.32, ped=1, hi=1, c="red" if bad else cd[0], **split(m), **nx), O("lbl", st[j] if j else "+0.0", 3.1, 4.25, t=lead, h=fit(lead, 9.0, 0.8), c=cd[0], **nx)]
-        V = [(hd[k], r[k], cd[k]) for k in range(1, nc + 1) if r[k] and not (k == 1 and not r[0])]; dy = min(1.35, 3.5 / len(V))
+        out += [Mo(a, -4.5, 2.35, 1.32, ped=1, hi=1, c="red" if bad else cd[0], **split(m), **nx), O("lbl", st[j] if j else "+0.0", -0.9, 4.2, t=lead, h=fit(lead, 8.6, 0.85), c=cd[0], left=1, **nx)]
+        V = [(hd[k], r[k], cd[k]) for k in range(1, nc + 1) if r[k] and not (k == 1 and not r[0])]; dy = min(1.35, 3.45 / len(V))
         for i, (h, v, c) in enumerate(V):
-            y = 3.05 - i * dy; out += [O("lbl", st[j], -0.9, y, t=h or lead, h=0.4, c="soft", left=1, **nx) if h else None, O("lbl", st[j], -0.9 if len(v) * 0.6 * 0.5 > 5 or len(h) > 18 else 3.1, y - (0.56 if len(v) * 0.3 > 5 or len(h) > 18 else 0), t=v, h=fit(v, 8.4 if len(v) * 0.3 > 5 or len(h) > 18 else 4.8, 0.8), c="red" if bad else c, left=1, **nx)]
+            y = 3.35 - i * dy; out += [O("lbl", st[j], -0.9, y, t=h or lead, h=0.36, c="soft", left=1, **nx), O("lbl", st[j], -0.9, y - 0.52, t=v, h=fit(v, 8.6, 0.74), c="red" if bad else c, left=1, **nx)]
         out += [Mo("+0.0", x, -0.72, 0.36, c=cd[0], still=1, mv=[[st[j], dict(s=0.44), 8], *([[st[j + 1], dict(s=0.36), 8]] if j + 1 < n else [])], **split(m)), Lb("+0.0", x, -1.42, lead, fit(lead, dx * 0.95, 0.36), "soft"), O("lbl", st[j], x, -1.84, t=r[-1] or r[-2], h=fit(r[-1] or r[-2], dx * 0.95, 0.34), c="red" if bad else cd[-1])]
     return S(*[q for q in out if q], O("line", "+0.0", pts=[[-7.8, -1.2], [7.8, -1.2]], c="#33475c", w=0.05), acc=s.get("acc", "bin"))
 def istrip(o): return any(q["k"] == "ball" and len(q.get("mv", [])) == len([b for b in o if b["k"] == "box"]) - 1 for q in o) and all(isinstance(q.get("t"), list) and len(q["t"]) == 2 for q in o if q["k"] == "box") and sum(q["k"] == "box" for q in o) > 4
