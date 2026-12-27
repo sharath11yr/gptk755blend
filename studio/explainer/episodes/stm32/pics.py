@@ -22,3 +22,21 @@ SCENE.update({"n7.locktrip": {"servo / open": "key", "servo / closed": "safe", "
 SCENE.update({"n0.loop": {"^330": "-"}})
 SCENE.update({"n1.pipe": {"": "-"}, "n13.quiz": {"^72 MHz": "counter", "^ADC": "scope", "^int count": "board", "^UART": "laptop", "": "-"}, "n13.shop": {"^potent": "knob", "^LEDs": "leds"}})
 EXTRA["n1.pipe"] = [Mo("+0.0", 6.85, 3.0, 0.68, "belt", still=1)]
+# models beside scenes that show only numbers
+A = "+0.0"
+EXTRA.update({
+ "n3.poweroff": [Mo(A, -1.35, 0.55, 0.55, "shelf"), Mo(A, 1.35, 0.55, 0.55, "board", v=1)],
+ "n3.stack": [Mo(A, 6.7, 1.2, 0.85, "stack")],
+ "n3.why2": [Mo(A, 6.7, 1.3, 0.55, "bucket"), Mo(A, 7.1, 3.6, 0.45, "camera")],
+ "n6.cana": [Mo(A, 5.6, 3.9, 0.42, "brake"), Mo(A, 5.6, 2.65, 0.42, "engine"), Mo(A, 5.6, 1.4, 0.42, "speaker")],
+ "n6.i2cx": [Mo(A, 7.35, 3.6, 0.42, "screen"), Mo(A, 7.35, 1.95, 0.36, "ball", c="hex"), Mo(A, 7.35, 0.3, 0.42, "chip", t="50")],
+ "n0.bin": [Mo(A, -5.6, 1.0, 0.7, "bulb"), Mo(A, 5.6, 1.0, 0.7, "counter", c="bin")],
+ "n0.neg": [Mo(A, -6.0, 2.3, 0.8, "counter"), Mo(A, 6.0, 2.2, 0.75, "thermo", c="oct")],
+ "n4.line": [Mo(A, 6.7, 2.9, 0.75, "code"), Mo(A, 6.7, 0.7, 0.75, "gears", c="dec")],
+ "n10.endian": [Mo(A, 6.7, 2.4, 0.8, "train", c="bin")],
+ "n10.eep": [Mo(A, 6.9, 0.3, 0.55, "chip", t="EEPROM"), Mo(A, -6.6, -0.3, 0.55, "pen")],
+ "n10.over": [Mo(A, -6.3, 0.4, 0.6, "calc"), Mo(A, 6.6, 0.3, 0.6, "scale")],
+ "n9.bitb": [Mo(A, -6.3, 0.9, 0.75, "house", c="bin", t="bit 13"), Mo(A, 6.3, 0.9, 0.75, "houses")],
+ "n11.par": [Mo(A, -6.4, 1.0, 0.7, "letter"), Mo(A, 6.4, 1.0, 0.7, "magnifier")],
+ "n11.stretch": [Mo(A, -6.6, -1.0, 0.42, "thermo"), Mo(A, 6.8, -0.9, 0.45, "glass")],
+})
