@@ -8,3 +8,5 @@
 Version 2 (18 parts, 3:28:10) uploaded as private: https://youtu.be/7eW0Wf4uOQ4 . Public only after the owner's yes. The older private upload OSbX4J3SjNc may be deleted by the owner.
 
 Version 3 (owner: real pictures instead of boxes, no RTOS, no motor part): 14 parts n0 to n13, 2:24:39, uploaded as private: https://youtu.be/eRDEy9pxUVM . Made by `tools/stm32_short.py`, pictures from `show.py`, `pics.py`, `pic.txt` and `src/course/stm2.tsx`. Public only after the owner's yes. The two older private uploads stay until the owner decides.
+
+Version 3 made PUBLIC after the owner's yes (workflow stm32_public.yml in aptk752zx).
