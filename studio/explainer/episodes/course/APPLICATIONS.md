@@ -204,3 +204,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an13 Types of capacitors | 100 nF beside every chip and the can at the power input (store room and lunch box), capacitor of a ceiling fan 2.5 µF, bus in Shanghai with supercapacitors, old monitor with a round can |
 | an14 Capacitors in series and parallel | six supercapacitors that start a truck in winter, 18 small capacitors behind a graphics chip, pen that beeps near a live wire (body as a capacitor), bipolar capacitor in a loudspeaker box |
 | an15 Inside the inductor | wire loop in the road that sees a car at the traffic light, ferrite lump on a charger cable, pickup of an electric guitar |
+| an16 Switching an inductor | ignition coil of a scooter (12 V to 25 000 V), white LED torch on one 1.5 V cell, diode beside a relay on an Arduino board, spark of a mixer or vacuum cleaner in its switch |
