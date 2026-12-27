@@ -118,7 +118,7 @@ def check(video, props):
 
 
 def info(ep, props):
-    gate, ana = ep.startswith("gq"), ep.startswith("an_"); P = next(x for x in J(C / ("publish_gate.json" if gate else "publish_analog.json" if ana else "publish.json")) if x["ep"] == ep); e = J(props)["ep"]; t = 0; ch = []; last = None
+    gate, ana = ep.startswith("gq"), ep.startswith("an"); P = next(x for x in J(C / ("publish_gate.json" if gate else "publish_analog.json" if ana else "publish.json")) if x["ep"] == ep); e = J(props)["ep"]; t = 0; ch = []; last = None
     for b in e["beats"]:
         name = e["chapters"].get(b["scene"]) or ("Introduction" if not ch else ("Next question" if ep.startswith("gq") else "Next lesson") if b["scene"] == "end" else None)
         if b["scene"] != last and name and (not ch or (name != ch[-1][1] and t / 30 - ch[-1][0] >= 10)): ch.append((t / 30, name))
