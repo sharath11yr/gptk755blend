@@ -433,3 +433,4 @@ def plot(x, y, w, h, xr, yr, curves=(), at="0", pts=(), xt=(), yt=(), xn="", yn=
     return dict(k="plot", x=x, y=y, w=w, h=h, xr=list(xr), yr=list(yr), curves=C, at=at, pts=list(pts), xt=[list(q) for q in xt], yt=[list(q) for q in yt], xn=xn, yn=yn, lines=list(lines), labs=[list(q) for q in labs], **({"off": off} if off else {}), **k)
 gqlib.EXT["loop"] = gqlib.EXT["walk"] = lambda b: []
 gqlib.EXT["bigr"] = lambda b: [(b.get("x", 0) - 4.8 * b.get("s", 1), b.get("y", 2) - .95 * b.get("s", 1), b.get("x", 0) + 4.8 * b.get("s", 1), b.get("y", 2) + .95 * b.get("s", 1), _T(b.get("at")), _T(b["off"]) if b.get("off") else INF, "bigr")]
+gqlib.EXT["gen"] = lambda b: [(b.get("x", 0) - 6.4, b.get("y", 1.8) - 1.75, b.get("x", 0) + b.get("sx", -.6) + b.get("w", 7.2) + .2, b.get("y", 1.8) + 1.75, _T(b.get("at")), _T(b["off"]) if b.get("off") else INF, "gen")]

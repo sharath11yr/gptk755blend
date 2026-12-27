@@ -198,3 +198,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an07 Kirchhoff | residual current switch (30 mA), dark garden lamp on a thin cable, generator, lights and battery in a driving car |
 | an08 Thevenin and Norton | old car battery under load, electric guitar at the wrong input, matching of antennas |
 | an09 Types of resistors | night light and solar garden lamp (LDR), nozzle of a 3D printer (NTC), USB socket of a computer (PTC), power strip with surge protection (varistor), 0 Ω bridge |
+| an10 Alternating current | LED lamp that flickers in a slow motion video, label of a phone charger and its 400 V parts, 400 Hz in airplanes, musicians' tone at 440 Hz |
