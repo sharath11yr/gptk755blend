@@ -2,7 +2,7 @@
 
 Rules: RULES.md (all of it, also "What the owner's reference video does well"), plus: **explain cycle by cycle**. The circuit and its scope stand side by side (`rect` and its relatives in `src/course/anakit.tsx`), the source runs, stops at the peak, is explained, and runs on. First half, second half, second cycle as a guess for the viewer, then full speed.
 Every calculating lesson: at least three different numbers and one interview or exam question. Conventional current everywhere, electrons once per device.
-**Status: half-wave style approved in general; the owner wants a BASE sample first = an01_voltage_and_current. Nothing else is written, rendered in the queue or uploaded before the owner says yes.**
+**Status: base sample an01 APPROVED on 27 December 2026: write the whole playlist, in this order. The queue renders it behind Digital and GATE. Nothing of Analog is uploaded before the owner names the start date. Division is written ÷, never a colon.**
 Sources: TutorialsPoint (Basic Electronics, Electronic Circuits, Amplifiers, Sinusoidal Oscillators, Pulse Circuits, Linear Integrated Circuits), GeeksforGeeks analog list, the owner's own list (numericals of BJT, MOSFET, op-amp; bypass and coupling capacitors). ADC and DAC are finished in the Digital playlist.
 
 ## A. The start: voltage, current and the parts

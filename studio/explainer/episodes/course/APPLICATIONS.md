@@ -190,3 +190,6 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 |---|---|
 | an_half_wave | toy fan on an alternating voltage; low switch of a hair dryer (series diode, half the heat); crystal radio without a battery (germanium detector) |
 | an01 Voltage and current | torch with 1 to 3 cells (hook), car battery: dashboard lamp 0.4 A and starter motor 150 A at the same 12 V, phone charger 5 V max. 2 A while the phone fills, bird on an 11,000 V wire |
+| an02 Inside the resistor | red light of a router with 200 Ω, strain gauge on a railway bridge, hot cable reel, laser trimming in the factory |
+| an03 Ohm's law | heated rear window of a car 10 A, shunt in an electric bike 30 A, spark from a sweater against a car battery |
+| an04 Power and heat | kettle 2000 W and the electricity bill, fast charger 9 V instead of 5 V, high voltage line to a village, brake resistor of an elevator |

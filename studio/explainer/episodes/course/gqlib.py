@@ -11,6 +11,7 @@ _F = json.loads((pathlib.Path(__file__).parents[2] / "src/course/inter600.typefa
 def wid(t, h): return (sum(_F["glyphs"].get(c, _F["glyphs"]["?"])["ha"] for c in t) / _F["resolution"] * 96 * 1.04) / 136 * h
 V = {"v": 1, "over": 1, "under": 1, "parts": 1, "out": 1, "yes": 1, "hi": 1, "st": 1, "marks": 3, "zone": 3, "cols": 1, "hl": 1}
 def cues(b):
+    if b['k'] in EXT: yield from (b[k] for k in ('at', 'off') if b.get(k)); return  # the rest is checked in analib.py
     for k, v in b.items():
         if k == "set": yield from (r for r in _refs(v) if "." in str(r))
         elif k in V and isinstance(v, list):
@@ -22,8 +23,10 @@ def cues(b):
         elif k in ("lit", "ptr"): yield from (x for x in v if x)
         elif isinstance(v, str) and (k in ("at", "off", "rat", "noise", "on", "till", "hot", "cool", "fin", "ho", "go", "border") or k.endswith("At") or k == "ptrOff"): yield v
 T = lambda c: (0, 0) if c in (None, "0") or str(c)[0] == "+" else tuple(map(int, c.split(".")))
+EXT = {}  # boxes of blocks that live in other files (ckt.py)
 def boxes(b):
     """(x0, y0, x1, y1, from, to, name) of the things that carry text"""
+    if b["k"] in EXT: yield from EXT[b["k"]](b); return
     k, x, y, end = b["k"], b.get("x", 0), b.get("y", 0), T(b["off"]) if b.get("off") else INF
     box = lambda cx, cy, w, h, a, z, n: (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, a, z, n)
     if k in ("txt", "expr"):

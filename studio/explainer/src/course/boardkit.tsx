@@ -7,6 +7,7 @@ import { Expr, parseE } from "./boolx";
 import { K as TK } from "./tall";
 import { ANB } from "./anakit";
 import { BSK } from "./basekit";
+import { CKB } from "./cktkit";
 const SOFT = "#9fb0c4", cl = (x: number) => Math.max(0, Math.min(1, x));
 type B = React.FC<{ T: any; b: any; p: ReturnType<typeof at> }>;
 const lastV = (v: any[], p: any, k = 1) => v.reduce((a: number, q: any, i: number) => (p(q[k], 1) > 0 ? i : a), -1);
@@ -54,5 +55,5 @@ const BK: Record<string, B> = {
   block: ({ b, p }) => { const o = p(b.at, 14) * (1 - p(b.off, 8)), h = p(b.hot, 10) * (1 - p(b.cool, 10)); return o <= 0.01 ? null : <group position={[b.x || 0, b.y || 0, 0]} scale={pop(o)}><Box size={[b.w, b.h, 0.3]} pos={[0, 0, -0.2]} color={h > 0.5 ? "#28537a" : b.bg || "#1b3047"} r={0.1} glow={0.08 + 0.3 * h} />{b.t && <Lbl t={b.t} pos={[0, b.ty || 0, 0.1]} h={b.th || 0.5} color={col(b.c || "white")} />}</group>; },
 };
 void OCT;
-const Board: React.FC<P> = ({ T, s }) => { const p = at(T); return <>{(s.blocks as any[]).map((b, i) => { const C = BK[b.k] || ANB[b.k] || BSK[b.k] || TK[b.k]; if (!C) throw new Error("no block " + b.k); return <C key={i} T={T} b={b} p={p} />; })}</>; };
+const Board: React.FC<P> = ({ T, s }) => { const p = at(T); return <>{(s.blocks as any[]).map((b, i) => { const C = BK[b.k] || ANB[b.k] || BSK[b.k] || CKB[b.k] || TK[b.k]; if (!C) throw new Error("no block " + b.k); return <C key={i} T={T} b={b} p={p} />; })}</>; };
 export const BRD: Record<string, [React.FC<P>, Cam[]]> = { board: [Board, cam(15.8, 1.6, 1.4)] };

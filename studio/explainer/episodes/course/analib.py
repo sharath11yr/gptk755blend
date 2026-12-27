@@ -2,7 +2,9 @@
 rect(): source, diode, load and the voltages over the time. st = [(cue, phase, seconds)]: at the cue the source runs to that phase (1 = one full cycle) and waits there."""
 import math, re
 from gqlib import *
+from ckt import Ckt, plot, sine, square, eng, inner
 def rect(st=(), at="0", **k): return dict(k="rect", at=at, st=[dict(at=a, to=b, sec=c) for a, b, c in st], **k)
+OWN = {"rect", "avg", "radio", "torch", "wirein", "cellin", "tank", "bird", "car", "usb", "pack", "ckt", "plot", "bar"}  # blocks with cues inside: they are checked here
 class A(G):
     def __init__(s, file, id, title, head, sub="Cycle by cycle"):
         super().__init__(file, id, title, head, sub); s.ep["speed"] = 0.9
@@ -12,7 +14,9 @@ class A(G):
             if isinstance(o, dict): [walk(v) for v in o.values()]
             elif isinstance(o, (list, tuple)): [walk(v) for v in o]
             elif isinstance(o, str) and re.fullmatch(r"\d\.\d+", o): i, c = map(int, o.split(".")); assert i < len(n) and c <= n[i], f"{name}: no cue {o}, beats have {n}"
-        walk([b for b in s.ep["sets"][name]["blocks"] if b["k"] in ("rect", "avg", "radio", "torch", "wirein", "cellin", "tank", "bird", "car", "usb", "pack")])
+        [inner(b, name) for b in s.ep["sets"][name]["blocks"] if b["k"] == "ckt"]
+        cut = lambda b: {k: ([dict(l, v=[q[1] for q in l["v"]]) for l in v] if k == "labs" and b["k"] == "ckt" else [l[3] for l in v] if k == "labs" else v) for k, v in b.items() if k not in ("S", "xt", "yt", "t", "parts" if b["k"] == "plot" else "")}
+        walk([cut(b) for b in s.ep["sets"][name]["blocks"] if b["k"] in OWN])
     def title(s, say): s.scene("title", "", dict(type="title", top="ANALOG ELECTRONICS", sub=s.sub, n=1, text=s.head, size=1.0), "Welcome to Get Your Roots. |" + say)
     def end(s, say, cap): s.scene("end", "", dict(type="end"), (say + " This is Get Your Roots. See you there.", cap))
 def f(x, d=1): return f"{x:.{d}f}"
