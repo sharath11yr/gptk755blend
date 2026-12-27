@@ -118,7 +118,7 @@ def check(video, props):
 
 
 def info(ep, props):
-    gate = ep.startswith("gq"); P = next(x for x in J(C / ("publish_gate.json" if gate else "publish.json")) if x["ep"] == ep); e = J(props)["ep"]; t = 0; ch = []; last = None
+    gate, ana = ep.startswith("gq"), ep.startswith("an_"); P = next(x for x in J(C / ("publish_gate.json" if gate else "publish_analog.json" if ana else "publish.json")) if x["ep"] == ep); e = J(props)["ep"]; t = 0; ch = []; last = None
     for b in e["beats"]:
         name = e["chapters"].get(b["scene"]) or ("Introduction" if not ch else ("Next question" if ep.startswith("gq") else "Next lesson") if b["scene"] == "end" else None)
         if b["scene"] != last and name and (not ch or (name != ch[-1][1] and t / 30 - ch[-1][0] >= 10)): ch.append((t / 30, name))
@@ -127,7 +127,8 @@ def info(ep, props):
     ts = "\n".join(f"{int(s) // 60}:{int(s) % 60:02d} {n[0].upper() + n[1:]}" for s, n in ch); n = P["n"]
     desc = f"{P['desc']}\n\nIn this lesson:\n{ts}\n\nThis is lesson {n} of the complete Digital Electronics course by GetYr (Get Your Roots), for diploma and engineering students. We start from zero, one topic at a time, with 3D pictures, worked examples, real devices and the doubts that students usually have. Watch the lessons in order: every lesson builds on the last one.\n\nWrite your answers to the practice questions in the comments.\n\n#digitalelectronics #electronics #engineering"
     if gate: desc = f"{P['desc']}\n\nIn this video:\n{ts}\n\nThis is question {n} of GATE Questions, Step by Step by GetYr (Get Your Roots), explained from zero with 3D pictures. New to the topic? Start with our complete Digital Electronics course.\n\nWrite your answers to the practice questions in the comments.\n\n#gate #digitalelectronics #engineering"
-    print(json.dumps(dict(ep=ep, n=n, title=P["title"][:100], description=desc[:4900], tags=P["tags"] + ["digital electronics", "digital electronics full course", "ece", "gate ece", "diploma electronics", "getyr"], playlist="GATE Digital Electronics: Questions Solved Step by Step" if gate else "Digital Electronics: Complete Course", seconds=round(t / 30), key=videokey(ep)), ensure_ascii=False, indent=1))
+    if ana: desc = desc.replace("Digital Electronics", "Analog Electronics").replace("#digitalelectronics", "#analogelectronics")
+    print(json.dumps(dict(ep=ep, n=n, title=P["title"][:100], description=desc[:4900], tags=P["tags"] + (["analog electronics", "analog electronics full course"] if ana else ["digital electronics", "digital electronics full course"]) + [ "ece", "gate ece", "diploma electronics", "getyr"], playlist="GATE Digital Electronics: Questions Solved Step by Step" if gate else "Analog Electronics: Complete Course" if ana else "Digital Electronics: Complete Course", seconds=round(t / 30), key=videokey(ep)), ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

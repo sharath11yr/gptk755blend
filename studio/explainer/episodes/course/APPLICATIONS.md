@@ -184,3 +184,8 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | memory | why a phone forgets RAM but keeps photos, SIM card |
 | ADC, DAC | weighing scale, ECG, music from a phone |
 | logic families, timers | why a phone gets warm, blinking indicator of a car, tone of a toy |
+
+## Analog Electronics
+| Lesson | Applications used |
+|---|---|
+| an_half_wave | toy fan on an alternating voltage; low switch of a hair dryer (series diode, half the heat); crystal radio without a battery (germanium detector) |
