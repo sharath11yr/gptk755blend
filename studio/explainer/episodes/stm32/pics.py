@@ -25,7 +25,7 @@ EXTRA["n1.pipe"] = [Mo("+0.0", 6.85, 3.0, 0.68, "belt", still=1)]
 # models beside scenes that show only numbers
 A = "+0.0"
 EXTRA.update({
- "n3.poweroff": [Mo(A, -1.35, 0.55, 0.55, "shelf"), Mo(A, 1.35, 0.55, 0.55, "board", v=1)],
+ "n3.poweroff": [Mo(A, -0.75, -0.3, 0.42, "shelf"), Mo(A, 0.75, -0.3, 0.42, "board", v=1)],
  "n3.stack": [Mo(A, 6.7, 1.2, 0.85, "stack")],
  "n3.why2": [Mo(A, 6.7, 1.3, 0.55, "bucket"), Mo(A, 7.1, 3.6, 0.45, "camera")],
  "n6.cana": [Mo(A, 5.6, 3.9, 0.42, "brake"), Mo(A, 5.6, 2.65, 0.42, "engine"), Mo(A, 5.6, 1.4, 0.42, "speaker")],
@@ -40,3 +40,4 @@ EXTRA.update({
  "n11.par": [Mo(A, -6.4, 1.0, 0.7, "letter"), Mo(A, 6.4, 1.0, 0.7, "magnifier")],
  "n11.stretch": [Mo(A, -6.6, -1.0, 0.42, "thermo"), Mo(A, 6.8, -0.9, 0.45, "glass")],
 })
+SCENE["n8.way"] = {"^board": "bigchip:PCB"}
