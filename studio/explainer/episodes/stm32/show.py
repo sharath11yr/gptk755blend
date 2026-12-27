@@ -14,11 +14,22 @@ def pic(key, t):
         if re.search(a, t, re.I): return b
     return next((b for a, b in PIC if a.search(t)), None)
 def box(key, q):
+    "models follow the moves of the old box (x, y, s)"
+    out = box0(key, q); M = [(a, d, r) for a, d, *r in q.get("mv", []) if set(d) & {"x", "y", "s", "o"}]
+    if out == [q] or not M or out[0].get("m") in ("hall", "drawer", "road", "layer"): return out
+    for z in out:
+        px, py, s0, X, Y, K = z["x"] - q["x"], z["y"] - q["y"], z.get("s", 1), q["x"], q["y"], q.get("s", 1); add = []; z["x"], z["y"] = X + px * K, Y + py * K
+        if K != 1: z["s"] = s0 * K
+        for a, d, r in M:
+            X, Y, K = d.get("x", X), d.get("y", Y), d.get("s", K); add.append([a, {"x": round(X + px * K, 3), "y": round(Y + py * K, 3), "s": round(s0 * K, 3), **({"o": d["o"]} if "o" in d else {})}, *r])
+        z["mv"] = z.get("mv", []) + add
+    return out
+def box0(key, q):
     "a box with text becomes a model with text beside or below it"
     L = q["t"] if isinstance(q.get("t"), list) else [q["t"]] if q.get("t") else []; w, h = q.get("w") or 2.4, q.get("h") or 1.2; keep = {k: q[k] for k in ("at", "till", "z") if k in q}
     for a, skin in SKIN.get(key, {}).items():
         if L and re.search(a, L[0], re.I): return [{**q, "k": "mo", "m": skin, "w": w, "h": h, "t": L}]
-    if not L or w < 1.85 or h < 0.75 or any(set(m[1]) & {"x", "y", "t"} for m in q.get("mv", [])): return [q]
+    if not L or w < 1.85 or h < 0.75 or any("t" in m[1] for m in q.get("mv", [])): return [q]
     m = pic(key, " / ".join(L))
     if not m or m == "-": return [q]
     c, x, y, at = q.get("c", "white"), q["x"], q["y"], q.get("at"); mv = [[a, {k: v for k, v in d.items() if k == "hi"}, *r] for a, d, *r in q.get("mv", []) if "hi" in d]

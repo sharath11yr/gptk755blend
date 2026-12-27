@@ -19,3 +19,6 @@ SKIN.update({"n1.city": CITY, "n1.trip": {"": "hall"}, "n2.tree": {"^PLL": "hall
  "n10.regs": {"": "drawer"}, "n8.pcb": {"^(top|ground|3.3 V|bottom)": "layer"}, "n0.recap": {}, "n9.exti": {"^[ABC]0": "hall"}, "n9.many": {"": "hall"}})
 SCENE.update({"n5.timer": {"^counter": "-"}})
 SCENE.update({"n7.locktrip": {"servo / open": "key", "servo / closed": "safe", "^pins": "electron"}, "n7.parktrip": {"^pin A1": "bell", "^pin B6 up": "watch", "^pin B6 down": "watch"}, "n7.fantrip": {"^pin A0": "electron", "^pin A8": "electron"}})
+SCENE.update({"n0.loop": {"^330": "-"}})
+SCENE.update({"n1.pipe": {"": "-"}, "n13.quiz": {"^72 MHz": "counter", "^ADC": "scope", "^int count": "board", "^UART": "laptop", "": "-"}, "n13.shop": {"^potent": "knob", "^LEDs": "leds"}})
+EXTRA["n1.pipe"] = [Mo("+0.0", 6.85, 3.0, 0.68, "belt", still=1)]
