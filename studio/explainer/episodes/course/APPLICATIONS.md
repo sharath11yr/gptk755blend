@@ -199,3 +199,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an08 Thevenin and Norton | old car battery under load, electric guitar at the wrong input, matching of antennas |
 | an09 Types of resistors | night light and solar garden lamp (LDR), nozzle of a 3D printer (NTC), USB socket of a computer (PTC), power strip with surge protection (varistor), 0 Ω bridge |
 | an10 Alternating current | LED lamp that flickers in a slow motion video, label of a phone charger and its 400 V parts, 400 Hz in airplanes, musicians' tone at 440 Hz |
+| an11 Inside the capacitor | touch screen (finger as a plate), microphone in a phone (membrane, gap), defibrillator (32 µF, 3000 V, 144 J), camera flash 4.5 J |
