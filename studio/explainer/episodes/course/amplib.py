@@ -85,3 +85,14 @@ def WIL(v=12, rr=10700, rl=2000, b=100, va=None):
     c = Ckt().BAT((1.0, 4.7), (1.0, -.8), "V", v, nm="", vt=f"{v:g} V").wire((1.0, 4.7), (-1.6, 4.7)).wire((-1.6, 4.7), (-5.6, 4.7)).R((-5.6, 4.7), (-5.6, 2.5), "RR", rr, nm="", vt=R_(rr)).R((-1.6, 4.7), (-1.6, 3.4), "RL", rl, nm="", vt=R_(rl))
     c.NPN((-5.25, .7), "Q1", nm="Q1", b=b, fl=-1, va=va, lx=-6.55).NPN((-1.95, .7), "Q2", nm="Q2", b=b, va=va).NPN((-1.95, 2.5), "Q3", nm="Q3", b=b, va=va).wire((-5.6, 2.5), (-5.6, 1.6)).wire((-5.6, 2.5), (-2.85, 2.5))
     return c.wire((-5.6, -.2), (-5.6, -.8)).wire((-1.6, -.2), (-1.6, -.8)).wire((-3.6, .7), (-4.35, .7)).wire((-3.6, .7), (-2.85, .7)).wire((-1.6, 1.6), (-3.6, 1.6)).wire((-3.6, 1.6), (-3.6, .7)).wire((-5.6, -.8), (-1.6, -.8)).wire((-1.6, -.8), (1.0, -.8))
+def DIF(a1=.005, a2=-.005, dc1=0, dc2=0, fr=1000, rc=5600, re=5650, i=None, b=100, src="AC", com=0, cf=1000, lab=True, va=None):
+    """differential amplifier between +12 V and -12 V: S1 at the base of Q1, S2 at the base of Q2; com = hum on both; i = current source instead of RE"""
+    t = lambda q: q if lab else ""
+    s = lambda a, d: (d if src == "DC" else (lambda x: a * math.sin(2 * math.pi * fr * x) + com * math.sin(2 * math.pi * cf * x) + d))
+    c = Ckt().BAT((1.5, 4.5), (1.5, 1.8), "V", 12, nm="", vt="").BAT((1.5, 1.8), (1.5, -.9), "VN", 12, nm="", vt="").text("+12 V", .2, 4.82, .4, "dec").text("−12 V", -.6, -1.22, .4, "hex").gnd((1.5, 1.8)).wire((1.5, 4.5), (-1.55, 4.5)).wire((-1.55, 4.5), (-4.25, 4.5))
+    c.R((-4.25, 4.5), (-4.25, 2.8), "RC1", rc, nm="", vt=t(R_(rc)), side=-1).R((-1.55, 4.5), (-1.55, 2.8), "RC2", rc, nm="", vt=t(R_(rc)))
+    c.NPN((-4.6, 1.9), "Q1", nm="Q1", b=b, va=va, lx=-3.4).NPN((-1.2, 1.9), "Q2", nm="Q2", b=b, fl=-1, va=va, lx=-2.4).wire((-4.25, 1.0), (-2.9, 1.0)).wire((-2.9, 1.0), (-1.55, 1.0))
+    if i: c.I((-2.9, 1.0), (-2.9, -.9), "IE", i, nm="", vt="")
+    else: c.R((-2.9, 1.0), (-2.9, -.9), "RE", re, nm="", vt=t(R_(re)))
+    for x, n, q, d in ((-6.6, "S1", a1, dc1), (.3, "S2", a2, dc2)): (c.BAT if src == "DC" else c.AC)((x, 1.9), (x, .2), n, s(q, d), nm="", vt=""); c.gnd((x, .2))
+    return c.wire((-6.6, 1.9), (-5.5, 1.9)).wire((-.3, 1.9), (.3, 1.9)).wire((1.5, -.9), (-2.9, -.9))
