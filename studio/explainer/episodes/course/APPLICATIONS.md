@@ -279,3 +279,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an88 Three circuits compared | FM radio of the seventies (CB behind the antenna, CE in the middle, followers at the speaker), crystal strip under the strings of an acoustic guitar |
 | an89 Input and output resistance | three meters show three different voltages (10x probe), one song for four headphones on an old mixer and on a phone |
 | an90 CE problems | electronic stethoscope (2 mV to 240 mV), which part is guilty when the gain is wrong |
+| an91 Low-frequency response | listening stations for elephant calls (14 to 35 Hz), helicopter radio, station announcements and tweeter amplifiers that cut the bass on purpose |
