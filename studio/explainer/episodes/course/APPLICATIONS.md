@@ -261,3 +261,9 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an70 Transistor switch | Wi-Fi socket (chip, transistor, relay, 2300 W), shaking game controller |
 | an71 Load line, Q point | hot class A hi-fi amplifier (72 mW for silence), baby monitor on two old cells |
 | an72 Q moves | ballast resistors in the transistor of a radio mast, germanium car radio in the summer sun |
+| an73 Fixed bias | toy lie detector (skin is the base resistor), little screw in old transistor radios |
+| an74 Collector feedback | antenna amplifier at the mast (frost and heat), 1 MΩ over the inverter of a crystal oscillator |
+| an75 Emitter bias | platinum thermometer in a dairy with exactly 1 mA, two transistors at the door of a measuring device |
+| an76 Voltage divider bias | intercom microphone at the front door, megaphone that croaks on weak batteries |
+| an77 Bias compensation | spy transistor screwed on a hi-fi cooler, one reference current mirrored through a whole chip |
+| an78 BJT problems | voltages printed on the plan of an old radio, repair with a voltmeter |
