@@ -267,3 +267,6 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an76 Voltage divider bias | intercom microphone at the front door, megaphone that croaks on weak batteries |
 | an77 Bias compensation | spy transistor screwed on a hi-fi cooler, one reference current mirrored through a whole chip |
 | an78 BJT problems | voltages printed on the plan of an old radio, repair with a voltmeter |
+| an79 How it amplifies | geophone that hears footsteps and earthquakes, needle of a record player |
+| an80 Coupling capacitors | one cable to a satellite dish (18 V up, 1 mV down), the pop of an old stereo |
+| an81 Bypass capacitor | treble booster pedal, old radio that got quiet though all voltages are right |
