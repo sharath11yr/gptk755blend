@@ -232,3 +232,5 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an41 Rectifiers compared | train motor and ripple, DC welding, multimeter test of a charger |
 | an42 Smoothing capacitor | LED that glows after plug out, dried-out capacitors in monitors and routers, 325 V danger in a device |
 | an43 LC, pi | cubes on a laptop board, ferrite bump on a cable, DC sea cable coil |
+| an44 Rectifier problems | old heavy wall adapters against light regulated ones |
+| an45 Zener regulator | motion lamp with a capacitor instead of a transformer, Zener barrier in a refinery, gate protection in a scooter |
