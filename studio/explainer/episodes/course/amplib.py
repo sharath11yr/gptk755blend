@@ -56,7 +56,7 @@ def CCA(peak=2, fr=1000, r1=1e5, r2=15e4, re=2200, b=100, v=12, c1=1e-5, c2=1e-3
 def RUN(c, st, rows, fr=1000, cyc=2, at="0", ir=2e-3, warm=20): return c.tr(cyc / fr, st, per=1 / fr, warm=warm / fr, n=60 * cyc, dt=1 / fr / 60, rows=[dict(q=q, k=1e3 if q[0] == "I" or n.endswith("mV") else 1, n=n, c=c_, lo=lo, hi=hi) for q, n, c_, lo, hi in rows], sc=SCO, at=at, ir=ir)
 def CAS(peak=.005, fr=1000, rs=1000, cbc=None, cbe=None, rl=1e4, bias=True):
     """cascode: Q1 (common emitter) below, Q2 (common base) on top of it"""
-    c = Ckt().BAT((1.0, 4.8), (1.0, -1.4), "V", 15, nm="", vt="15 V").wire((1.0, 4.8), (-2.65, 4.8)).R((-2.65, 4.8), (-2.65, 3.4), "RC", 4700, nm="", vt="4.7 kΩ", side=-1 if rl else 1)
+    c = Ckt().BAT((1.0, 4.8), (1.0, -1.4), "V", 15, nm="", vt="15 V").wire((1.0, 4.8), (-2.65, 4.8)).R((-2.65, 4.8), (-2.65, 3.4), "RC", 4700, nm="", vt="")
     c.NPN((-3.0, 2.5), "Q2", nm="Q2", b=150).NPN((-3.0, .7), "Q1", nm="Q1", b=150).R((-2.65, -.2), (-2.65, -1.4), "RE", 1200, nm="", vt="").wire((-2.65, -.2), (-1.2, -.2)).C((-1.2, -.2), (-1.2, -1.4), "CE", 1e-4, nm="", vt="")
     c.wire((-2.65, 4.8), (-4.6, 4.8)).wire((-4.6, 4.8), (-5.7, 4.8)).R((-5.7, 4.8), (-5.7, 2.5), "R1", 24e3, nm="", vt="", side=-1).R((-5.7, 2.5), (-5.7, .7), "R2", 8200, nm="", vt="", side=-1).R((-5.7, .7), (-5.7, -1.4), "R3", 6800, nm="", vt="")
     c.wire((-5.7, 2.5), (-4.6, 2.5)).wire((-4.6, 2.5), (-3.9, 2.5)).C((-4.6, 4.8), (-4.6, 2.5), "CB", 1e-5, nm="", vt="").wire((-5.7, .7), (-3.9, .7))
@@ -68,3 +68,11 @@ def CAS(peak=.005, fr=1000, rs=1000, cbc=None, cbe=None, rl=1e4, bias=True):
         if v: c.C(P[a], P[b], n, v, nm="", vt="")   # inside the transistors: calculated, not drawn
     return c
 def hid(d): d["parts"] = [q for q in d["parts"] if q["n"] not in ("K1", "K2", "K3", "K4")]; return d
+def MIR(v=12, rr=11300, rl=2000, b=100, area=1, va=None, link=True, lr=None, lo=None, re2=None, b2=None):
+    """current mirror: Q1 as a diode at the left, Q2 copies its current through the load"""
+    c = Ckt().BAT((1.0, 4.6), (1.0, -.8), "V", v, nm="", vt=f"{v:g} V").wire((1.0, 4.6), (-1.6, 4.6)).wire((-1.6, 4.6), (-5.6, 4.6)).R((-5.6, 4.6), (-5.6, 2.7), "RR", rr, nm="", vt=R_(rr) if lr is None else lr)
+    c.NPN((-5.25, 1.0), "Q1", nm="Q1", b=b, fl=-1, va=va, lx=-6.55).NPN((-1.95, 1.0), "Q2", nm="Q2", b=b2 or b, va=va, **{"is": 1.5e-14 * area}).wire((-5.6, 2.7), (-5.6, 1.9)).wire((-5.6, .1), (-5.6, -.8)).wire((-3.6, 1.0), (-4.35, 1.0)).wire((-3.6, 1.0), (-2.85, 1.0))
+    c.wire((-5.6, 2.7), (-3.6, 2.7)).wire((-3.6, 2.7), (-3.6, 1.0)) if link else None
+    c.R((-1.6, 4.6), (-1.6, 1.9), "RL", rl, nm="", vt=R_(rl) if lo is None else lo)
+    c.R((-1.6, .1), (-1.6, -.8), "RE", re2, nm="", vt=R_(re2)) if re2 else c.wire((-1.6, .1), (-1.6, -.8))
+    return c.wire((-5.6, -.8), (-1.6, -.8)).wire((-1.6, -.8), (1.0, -.8))

@@ -284,3 +284,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an93 High-frequency response | bat detector (flat to 150 kHz), receiver at the end of a glass fiber (1 and 10 Gbit/s) |
 | an94 Darlington | coils of a pinball machine, MIDI socket of keyboards (light over a gap, 5 mA) |
 | an95 Cascode | first amplifier of the satellite receiver in a phone (1575 MHz), GaN switch above a 30 V silicon switch in a charger |
+| an96 Current mirror | dead brake light found by a 1 to 1000 copy in the switch chip, LED rows behind a laptop screen |
