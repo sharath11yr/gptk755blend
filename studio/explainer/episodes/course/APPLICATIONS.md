@@ -227,3 +227,8 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an36 Special diodes | laser distance meter and mirrors on the moon, CD/DVD/Blu-ray, phase locked loop with a varactor |
 | an37 Datasheet | SMD codes M7/SS34/T4, inrush current of a charger, fake diodes |
 | an38 Half-wave | hair dryer on low, last diode of a phone charger, fairy lights that flash 50 times per second |
+| an39 Center tap | 12 V 40 A output of a computer supply, rectifier tube of a guitar amplifier, plus/minus 15 V supply |
+| an40 Bridge | devices that work with swapped wires (telephone, power over network cable), induction cooker, six diodes of a car alternator |
+| an41 Rectifiers compared | train motor and ripple, DC welding, multimeter test of a charger |
+| an42 Smoothing capacitor | LED that glows after plug out, dried-out capacitors in monitors and routers, 325 V danger in a device |
+| an43 LC, pi | cubes on a laptop board, ferrite bump on a cable, DC sea cable coil |

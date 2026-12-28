@@ -382,7 +382,7 @@ class Ckt:
     def wave(s, q): return s._sig(q, s.X, s.I)
 def _b64(a):
     import base64
-    m = float(np.max(np.abs(a))) or 1.0; return [_r(m), base64.b64encode(np.round(np.asarray(a) / _r(m) * 32000).astype("<i2").tobytes()).decode()]
+    m = float(np.max(np.abs(a))) or 1.0; m = m if _r(m) else 1.0; return [_r(m), base64.b64encode(np.round(np.asarray(a) / _r(m) * 32000).astype("<i2").tobytes()).decode()]
 def bands(v):
     """the colour rings of a resistor: two digits and the exponent (-1 gold, -2 silver); no rings when it is a cable or an open end"""
     if isinstance(v, str) or v is None or not .1 <= v < 1e9: return None
