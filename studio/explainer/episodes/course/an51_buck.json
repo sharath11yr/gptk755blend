@@ -1,0 +1,4435 @@
+{
+ "id": "an51_buck",
+ "title": "The Buck Converter: 12 V In, 5 V Out, Almost No Heat",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "parts": "Four parts, four jobs",
+  "on": "Phase 1:  switch closed",
+  "off": "Phase 2:  switch open",
+  "bal": "Why exactly 5 volts?",
+  "three": "Three outputs",
+  "coil": "Choose the coil",
+  "cap": "And the capacitor?",
+  "loss": "Where does the last bit of energy go?",
+  "ex1": "Real example 1:  100 ampere for your processor",
+  "ex2": "Real example 2:  a solar panel that always finds its best point",
+  "d1": "Common doubt: how can more current come out than goes in?",
+  "d2": "Common doubt: what happens when the load is almost nothing?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [],
+     "S": [
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJL8="
+      ],
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDGYP3g9WEs4WRhm+HTogsiQuK6YrIi6eMho1kjkOPIpABkeCRv5Kek36UXZU8lhuX+pfamLmZmJp4m1ecNp0VnvWe1J+zoJOhcqJRozCkEKXvpc6mraeMqGupSqopqwis5qzFraSugq9hsD+xHrL8stqzubSXtXW2UrcwuA657LnJuqa7hLxhvT6+2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDdYNShDCFDobshsqHqIiHiWWKQ4sijACN3429jpyPe5BZkTiSF5P2k9WUtJWTlnKXUZgwmQ+a7prNm6yci51qnkmfKKAHoeahxaKko4OkYqVBpiCn/6fdqLypm6p6q1isN60VrvSu0q+wsI6xbbJLsym0BrXktcK2oLd9uFu5OLoVu/K7z7ysvYm+JL8="
+      ],
+      [
+       0.972615,
+       "HoQuhD2ETIRahGiEdISBhIyEl4ShhKqEs4S7hMOEyYTPhNWE2YTdhOGE5ITmhOeE6ITohOeE5oTkhOKE3oTbhNaE0YTLhMWEvoS2hK2EpISbhJCEhoR6hG6EYYRThEWENoQnhBeEB4T3g+eD2IPKg7yDr4Oig5WDiYN+g3ODaYNfg1WDTINEgzyDNYMugyeDIYMcgxeDEoMOgwuDCIMFgwODAoMBgwCDAIMAgwGDA4MEgweDCoMNgxGDFYMZgx+DJIMqgzGDOIM/g0eDUINZg2KDbIN2g4GDjIOYg6SDsYO+g8yD2YPog/eDBoQWhCaEN4RHhFeEZoR0hIKEj4SbhKeEsoS8hMaEz4TXhN6E5YTrhPGE9oT6hP6EAYUDhQSFBYUGhQWFBIUChQCF/YT5hPWE8ITqhOSE3YTVhM2ExIS7hLGEpoSahI6EgoR0hGaEWIRIhDiEKIQYhAmE+oPsg96D0YPEg7iDrIOhg5aDjIOCg3mDcINog2CDWYNSg0uDRoNAgzuDN4MzgzCDLYMrgymDJ4MmgyaDJoMmgyeDKYMrgy2DMIMzgzeDPINAg0aDS4NSg1iDYINng2+DeIOBg4qDlIOfg6qDtYPBg82D2oPng/WDA4QRhCCEMIQ/hFCEYYQ="
+      ],
+      [
+       4.86307,
+       "43vSe8N7tHume5h7jHt/e3R7aXtfe1Z7TXtFez57N3sxeyt7J3sjex97HHsaexl7GHsYexl7Gnscex57Insleyp7L3s1ezt7QntKe1N7XHtle3B7e3uGe5J7n3ute7t7ynvZe+l7+XsJfBl8KHw2fER8UXxefGt8d3yCfI18l3yhfKt8tHy8fMR8y3zSfNl833zkfOl87nzyfPV8+Hz7fP18/nz/fAB9AH0Aff98/Xz8fPl893zzfPB863znfOF83HzWfM98yHzBfLl8sHynfJ58lHyKfH98dHxofFx8T3xCfDV8J3wYfAl8+nvqe9p7yXu5e6l7mnuMe357cXtle1l7TntEezp7MXspeyJ7G3sVew97CnsGewJ7/3r9evx6+3r6evt6/Hr+egB7A3sHewt7EHsWexx7I3srezN7PHtFe097Wntme3J7fnuMe5p7qHu4e8h72Hvoe/d7BnwUfCJ8L3w8fEh8VHxffGp8dHx+fId8kHyYfKB8p3yufLV8unzAfMV8yXzNfNB803zVfNd82XzafNp82nzafNl813zVfNN80HzNfMl8xHzAfLp8tXyufKh8oHyZfJF8iHx/fHZ8bHxhfFZ8S3w/fDN8JnwZfAx8/Xvve+B70HvBe7B7n3s="
+      ],
+      [
+       11.9993,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH3/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5P7lPuU+5X7lfuW+5b7l/uX+5j7mfuZ+5r7mvub+5v7nPuc+537nfue+5/7n/ug+6D7ofuh+6L7o/uj+6T7pful+6b7pvun+6j7qPup+6r7qvur+6z7rPut+677r/uv+7D7sfuy+7L7s/u0+7X7tfu2+7f7uPu5+7r7uvu7+7z7vfu++7/7AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0Aff98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5T7lPuV+5X7lvuW+5f7l/uY+5j7mfuZ+5r7mvub+5v7nPud+537nvue+5/7n/ug+6H7ofui+6L7o/uk+6T7pful+6b7p/un+6j7qfup+6r7q/ur+6z7rfut+677r/uw+7D7sfuy+7P7s/u0+7X7tvu3+7f7uPu5+7r7u/u8+7z7vfu++7/7AH0="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       1.26049,
+       "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0ifER7ZXqHeal4ynfrdg12LnVPdHBzkXKycdNw9G8VbzZuVm13bJhruGrZafpoGmg7Z1tmfGWcZL1j3WL+YR9hP2BgX4BeoV3BXOJbA1sjWkRZZViGV6ZWx1XoVAlUKlNLUmxRjlCvT9BO8k0TTTVMVkt4SppJvEjeRwBHIkZFRWdEikOsQs9BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApHzGe+h6CnoseU54b3eRdrN11HT1cxdzOHJZcXpwnG+9bt5t/2wgbEFrYWqCaaNoxGflZgZmJmVHZGhjiWKpYcpg618MXy1eTV1uXI9bsFrRWfJYE1g0V1VWdlWXVLlT2lL7UR1RPlBgT4FOo03FTOdLCEsqSk1Jb0iRR7RG1kX5RBtEPkNhQoRBAAA="
+      ],
+      [
+       0.307348,
+       "/4QQiiCPLpQ6mUSeTaNTqFitW7Jct1y8WcFUxk7LRdA71S/aIN8Q5P7o6e3T8rv3oPyDAWUGRAshEPwU1RmsHoAjUigiLfAxvDaFO0xAEUXUSZROUlMOWMdcfmEzZuVqlW9CdO14U3iSdNJwE21VaZll3mEkXmtatFb+UklPlkvkRzREhEDWPCo5fzXVMS0uhirhJj0jmh/5G1oYvBQfEYQN6wlTBr0CKP+V+wP4c/Tl8FjtzelD5rviNd+w2y3YrNQt0a/NM8q4xkDDyb9TvOC4brX/sZGuJKu6p1Gk66CGnSOawZZikwSQqYxPifeFr4PBiNKN4ZLvl/qcBKIMpxKsFrEZthm7GMAUxQ/KCM//0/TY593Y4sfntOyf8Yf2bvtTADUFFgr0DtETqxiDHVkiLCf9K80wmjVkOi0/80O3SHhNOFL1Vq9baGAeZdFpgm4xc953RXeFc8ZvCWxMaJFk2GAfXWhZslX9UUpOmErnRjhDij/eOzM4iTThMDotlCnwJU4irR4NG28X0hM3EJ4MBglvBdoBR/61+iX3lvMJ8H7s9Ohs5eXhYN7d2lzX3NNe0OHMZsntxXbCAb+Nuxu4q7Q8sdCtZar8ppWjL6DMnGqZCpasklCP9oueiEeFAIM="
+      ],
+      [
+       1.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "before the coil",
+       "c": "dec",
+       "hi": 13,
+       "lo": -1,
+       "r": 5,
+       "also": []
+      },
+      {
+       "n": "coil current",
+       "c": "hex",
+       "hi": 1.4,
+       "lo": -0.02,
+       "r": -2,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.0,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.0,
+         -0.8
+        ],
+        [
+         -2.8,
+         -0.8
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         3.6
+        ],
+        [
+         -1.0,
+         3.6
+        ]
+       ],
+       "i": -3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.0,
+        3.6
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "B",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        6,
+        0
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ]
+      },
+      {
+       "t": "SW",
+       "n": "S",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        6,
+        5
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "swr": 9
+      },
+      {
+       "t": "SCH",
+       "n": "D",
+       "i": [
+        7,
+        -7
+       ],
+       "v": [
+        0,
+        5
+       ],
+       "a": [
+        -5.0,
+        -0.8
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "u": -5
+      },
+      {
+       "t": "L",
+       "n": "L",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -5.0,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        3.6
+       ]
+      },
+      {
+       "t": "CP",
+       "n": "C",
+       "i": [
+        8,
+        -8
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -2.8,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        -0.8
+       ],
+       "u": 4
+      },
+      {
+       "t": "R",
+       "n": "RL",
+       "i": [
+        -3,
+        3
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.0,
+        3.6
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          5,
+          0,
+          -1
+         ]
+        ]
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.98,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.332,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "D",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -3.9,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "L",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.129,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "run": [
+      "0",
+      0.25
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "12 V in   →   5 V out",
+     "x": 4.4,
+     "y": 0.6,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "93 %  of the energy arrives",
+     "x": 4.4,
+     "y": -0.15000000000000002,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.48
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "top": "ANALOG ELECTRONICS",
+   "sub": "Analog Electronics · Lesson 51",
+   "n": 1,
+   "text": "The Buck Converter",
+   "size": 1.0
+  },
+  "parts": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0.1",
+       "to": 0.02,
+       "sec": 0.3
+      }
+     ],
+     "S": [
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJL8="
+      ],
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDGYP3g9WEs4WRhm+HTogsiQuK6YrIi6eMho1kjkOPIpABkeCRv5Kek36UXZU8lhuX+pfamLmZmJp4m1ecNp0VnvWe1J+zoJOhcqJRozCkEKXvpc6mraeMqGupSqopqwis5qzFraSugq9hsD+xHrL8stqzubSXtXW2UrcwuA657LnJuqa7hLxhvT6+2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDdYNShDCFDobshsqHqIiHiWWKQ4sijACN3429jpyPe5BZkTiSF5P2k9WUtJWTlnKXUZgwmQ+a7prNm6yci51qnkmfKKAHoeahxaKko4OkYqVBpiCn/6fdqLypm6p6q1isN60VrvSu0q+wsI6xbbJLsym0BrXktcK2oLd9uFu5OLoVu/K7z7ysvYm+JL8="
+      ],
+      [
+       0.972615,
+       "HoQuhD2ETIRahGiEdISBhIyEl4ShhKqEs4S7hMOEyYTPhNWE2YTdhOGE5ITmhOeE6ITohOeE5oTkhOKE3oTbhNaE0YTLhMWEvoS2hK2EpISbhJCEhoR6hG6EYYRThEWENoQnhBeEB4T3g+eD2IPKg7yDr4Oig5WDiYN+g3ODaYNfg1WDTINEgzyDNYMugyeDIYMcgxeDEoMOgwuDCIMFgwODAoMBgwCDAIMAgwGDA4MEgweDCoMNgxGDFYMZgx+DJIMqgzGDOIM/g0eDUINZg2KDbIN2g4GDjIOYg6SDsYO+g8yD2YPog/eDBoQWhCaEN4RHhFeEZoR0hIKEj4SbhKeEsoS8hMaEz4TXhN6E5YTrhPGE9oT6hP6EAYUDhQSFBYUGhQWFBIUChQCF/YT5hPWE8ITqhOSE3YTVhM2ExIS7hLGEpoSahI6EgoR0hGaEWIRIhDiEKIQYhAmE+oPsg96D0YPEg7iDrIOhg5aDjIOCg3mDcINog2CDWYNSg0uDRoNAgzuDN4MzgzCDLYMrgymDJ4MmgyaDJoMmgyeDKYMrgy2DMIMzgzeDPINAg0aDS4NSg1iDYINng2+DeIOBg4qDlIOfg6qDtYPBg82D2oPng/WDA4QRhCCEMIQ/hFCEYYQ="
+      ],
+      [
+       4.86307,
+       "43vSe8N7tHume5h7jHt/e3R7aXtfe1Z7TXtFez57N3sxeyt7J3sjex97HHsaexl7GHsYexl7Gnscex57Insleyp7L3s1ezt7QntKe1N7XHtle3B7e3uGe5J7n3ute7t7ynvZe+l7+XsJfBl8KHw2fER8UXxefGt8d3yCfI18l3yhfKt8tHy8fMR8y3zSfNl833zkfOl87nzyfPV8+Hz7fP18/nz/fAB9AH0Aff98/Xz8fPl893zzfPB863znfOF83HzWfM98yHzBfLl8sHynfJ58lHyKfH98dHxofFx8T3xCfDV8J3wYfAl8+nvqe9p7yXu5e6l7mnuMe357cXtle1l7TntEezp7MXspeyJ7G3sVew97CnsGewJ7/3r9evx6+3r6evt6/Hr+egB7A3sHewt7EHsWexx7I3srezN7PHtFe097Wntme3J7fnuMe5p7qHu4e8h72Hvoe/d7BnwUfCJ8L3w8fEh8VHxffGp8dHx+fId8kHyYfKB8p3yufLV8unzAfMV8yXzNfNB803zVfNd82XzafNp82nzafNl813zVfNN80HzNfMl8xHzAfLp8tXyufKh8oHyZfJF8iHx/fHZ8bHxhfFZ8S3w/fDN8JnwZfAx8/Xvve+B70HvBe7B7n3s="
+      ],
+      [
+       11.9993,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH3/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5P7lPuU+5X7lfuW+5b7l/uX+5j7mfuZ+5r7mvub+5v7nPuc+537nfue+5/7n/ug+6D7ofuh+6L7o/uj+6T7pful+6b7pvun+6j7qPup+6r7qvur+6z7rPut+677r/uv+7D7sfuy+7L7s/u0+7X7tfu2+7f7uPu5+7r7uvu7+7z7vfu++7/7AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0Aff98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5T7lPuV+5X7lvuW+5f7l/uY+5j7mfuZ+5r7mvub+5v7nPud+537nvue+5/7n/ug+6H7ofui+6L7o/uk+6T7pful+6b7p/un+6j7qfup+6r7q/ur+6z7rfut+677r/uw+7D7sfuy+7P7s/u0+7X7tvu3+7f7uPu5+7r7u/u8+7z7vfu++7/7AH0="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       1.26049,
+       "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0ifER7ZXqHeal4ynfrdg12LnVPdHBzkXKycdNw9G8VbzZuVm13bJhruGrZafpoGmg7Z1tmfGWcZL1j3WL+YR9hP2BgX4BeoV3BXOJbA1sjWkRZZViGV6ZWx1XoVAlUKlNLUmxRjlCvT9BO8k0TTTVMVkt4SppJvEjeRwBHIkZFRWdEikOsQs9BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApHzGe+h6CnoseU54b3eRdrN11HT1cxdzOHJZcXpwnG+9bt5t/2wgbEFrYWqCaaNoxGflZgZmJmVHZGhjiWKpYcpg618MXy1eTV1uXI9bsFrRWfJYE1g0V1VWdlWXVLlT2lL7UR1RPlBgT4FOo03FTOdLCEsqSk1Jb0iRR7RG1kX5RBtEPkNhQoRBAAA="
+      ],
+      [
+       0.307348,
+       "/4QQiiCPLpQ6mUSeTaNTqFitW7Jct1y8WcFUxk7LRdA71S/aIN8Q5P7o6e3T8rv3oPyDAWUGRAshEPwU1RmsHoAjUigiLfAxvDaFO0xAEUXUSZROUlMOWMdcfmEzZuVqlW9CdO14U3iSdNJwE21VaZll3mEkXmtatFb+UklPlkvkRzREhEDWPCo5fzXVMS0uhirhJj0jmh/5G1oYvBQfEYQN6wlTBr0CKP+V+wP4c/Tl8FjtzelD5rviNd+w2y3YrNQt0a/NM8q4xkDDyb9TvOC4brX/sZGuJKu6p1Gk66CGnSOawZZikwSQqYxPifeFr4PBiNKN4ZLvl/qcBKIMpxKsFrEZthm7GMAUxQ/KCM//0/TY593Y4sfntOyf8Yf2bvtTADUFFgr0DtETqxiDHVkiLCf9K80wmjVkOi0/80O3SHhNOFL1Vq9baGAeZdFpgm4xc953RXeFc8ZvCWxMaJFk2GAfXWhZslX9UUpOmErnRjhDij/eOzM4iTThMDotlCnwJU4irR4NG28X0hM3EJ4MBglvBdoBR/61+iX3lvMJ8H7s9Ohs5eXhYN7d2lzX3NNe0OHMZsntxXbCAb+Nuxu4q7Q8sdCtZar8ppWjL6DMnGqZCpasklCP9oueiEeFAIM="
+      ],
+      [
+       1.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "before the coil",
+       "c": "dec",
+       "hi": 13,
+       "lo": -1,
+       "r": 5,
+       "also": []
+      },
+      {
+       "n": "coil current",
+       "c": "hex",
+       "hi": 1.4,
+       "lo": -0.02,
+       "r": -2,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.0,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.0,
+         -0.8
+        ],
+        [
+         -2.8,
+         -0.8
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         3.6
+        ],
+        [
+         -1.0,
+         3.6
+        ]
+       ],
+       "i": -3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.0,
+        3.6
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "B",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        6,
+        0
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ]
+      },
+      {
+       "t": "SW",
+       "n": "S",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        6,
+        5
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "swr": 9
+      },
+      {
+       "t": "SCH",
+       "n": "D",
+       "i": [
+        7,
+        -7
+       ],
+       "v": [
+        0,
+        5
+       ],
+       "a": [
+        -5.0,
+        -0.8
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "u": -5
+      },
+      {
+       "t": "L",
+       "n": "L",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -5.0,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        3.6
+       ]
+      },
+      {
+       "t": "CP",
+       "n": "C",
+       "i": [
+        8,
+        -8
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -2.8,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        -0.8
+       ],
+       "u": 4
+      },
+      {
+       "t": "R",
+       "n": "RL",
+       "i": [
+        -3,
+        3
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.0,
+        3.6
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          5,
+          0,
+          -1
+         ]
+        ]
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.98,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.332,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "D",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -3.9,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "L",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.129,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": []
+    },
+    {
+     "k": "txt",
+     "t": "switch:   chops",
+     "x": 4.4,
+     "y": 0.8,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "coil:   holds the current",
+     "x": 4.4,
+     "y": 0.18000000000000005,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "diode:   the way in the gaps",
+     "x": 4.4,
+     "y": -0.43999999999999995,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "capacitor:   takes the rest of the ripple",
+     "x": 4.4,
+     "y": -1.0599999999999998,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.38
+    }
+   ]
+  },
+  "on": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0.1",
+       "to": 0.405,
+       "sec": 6
+      }
+     ],
+     "S": [
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJL8="
+      ],
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDGYP3g9WEs4WRhm+HTogsiQuK6YrIi6eMho1kjkOPIpABkeCRv5Kek36UXZU8lhuX+pfamLmZmJp4m1ecNp0VnvWe1J+zoJOhcqJRozCkEKXvpc6mraeMqGupSqopqwis5qzFraSugq9hsD+xHrL8stqzubSXtXW2UrcwuA657LnJuqa7hLxhvT6+2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDdYNShDCFDobshsqHqIiHiWWKQ4sijACN3429jpyPe5BZkTiSF5P2k9WUtJWTlnKXUZgwmQ+a7prNm6yci51qnkmfKKAHoeahxaKko4OkYqVBpiCn/6fdqLypm6p6q1isN60VrvSu0q+wsI6xbbJLsym0BrXktcK2oLd9uFu5OLoVu/K7z7ysvYm+JL8="
+      ],
+      [
+       0.972615,
+       "HoQuhD2ETIRahGiEdISBhIyEl4ShhKqEs4S7hMOEyYTPhNWE2YTdhOGE5ITmhOeE6ITohOeE5oTkhOKE3oTbhNaE0YTLhMWEvoS2hK2EpISbhJCEhoR6hG6EYYRThEWENoQnhBeEB4T3g+eD2IPKg7yDr4Oig5WDiYN+g3ODaYNfg1WDTINEgzyDNYMugyeDIYMcgxeDEoMOgwuDCIMFgwODAoMBgwCDAIMAgwGDA4MEgweDCoMNgxGDFYMZgx+DJIMqgzGDOIM/g0eDUINZg2KDbIN2g4GDjIOYg6SDsYO+g8yD2YPog/eDBoQWhCaEN4RHhFeEZoR0hIKEj4SbhKeEsoS8hMaEz4TXhN6E5YTrhPGE9oT6hP6EAYUDhQSFBYUGhQWFBIUChQCF/YT5hPWE8ITqhOSE3YTVhM2ExIS7hLGEpoSahI6EgoR0hGaEWIRIhDiEKIQYhAmE+oPsg96D0YPEg7iDrIOhg5aDjIOCg3mDcINog2CDWYNSg0uDRoNAgzuDN4MzgzCDLYMrgymDJ4MmgyaDJoMmgyeDKYMrgy2DMIMzgzeDPINAg0aDS4NSg1iDYINng2+DeIOBg4qDlIOfg6qDtYPBg82D2oPng/WDA4QRhCCEMIQ/hFCEYYQ="
+      ],
+      [
+       4.86307,
+       "43vSe8N7tHume5h7jHt/e3R7aXtfe1Z7TXtFez57N3sxeyt7J3sjex97HHsaexl7GHsYexl7Gnscex57Insleyp7L3s1ezt7QntKe1N7XHtle3B7e3uGe5J7n3ute7t7ynvZe+l7+XsJfBl8KHw2fER8UXxefGt8d3yCfI18l3yhfKt8tHy8fMR8y3zSfNl833zkfOl87nzyfPV8+Hz7fP18/nz/fAB9AH0Aff98/Xz8fPl893zzfPB863znfOF83HzWfM98yHzBfLl8sHynfJ58lHyKfH98dHxofFx8T3xCfDV8J3wYfAl8+nvqe9p7yXu5e6l7mnuMe357cXtle1l7TntEezp7MXspeyJ7G3sVew97CnsGewJ7/3r9evx6+3r6evt6/Hr+egB7A3sHewt7EHsWexx7I3srezN7PHtFe097Wntme3J7fnuMe5p7qHu4e8h72Hvoe/d7BnwUfCJ8L3w8fEh8VHxffGp8dHx+fId8kHyYfKB8p3yufLV8unzAfMV8yXzNfNB803zVfNd82XzafNp82nzafNl813zVfNN80HzNfMl8xHzAfLp8tXyufKh8oHyZfJF8iHx/fHZ8bHxhfFZ8S3w/fDN8JnwZfAx8/Xvve+B70HvBe7B7n3s="
+      ],
+      [
+       11.9993,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH3/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5P7lPuU+5X7lfuW+5b7l/uX+5j7mfuZ+5r7mvub+5v7nPuc+537nfue+5/7n/ug+6D7ofuh+6L7o/uj+6T7pful+6b7pvun+6j7qPup+6r7qvur+6z7rPut+677r/uv+7D7sfuy+7L7s/u0+7X7tfu2+7f7uPu5+7r7uvu7+7z7vfu++7/7AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0Aff98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5T7lPuV+5X7lvuW+5f7l/uY+5j7mfuZ+5r7mvub+5v7nPud+537nvue+5/7n/ug+6H7ofui+6L7o/uk+6T7pful+6b7p/un+6j7qfup+6r7q/ur+6z7rfut+677r/uw+7D7sfuy+7P7s/u0+7X7tvu3+7f7uPu5+7r7u/u8+7z7vfu++7/7AH0="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       1.26049,
+       "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0ifER7ZXqHeal4ynfrdg12LnVPdHBzkXKycdNw9G8VbzZuVm13bJhruGrZafpoGmg7Z1tmfGWcZL1j3WL+YR9hP2BgX4BeoV3BXOJbA1sjWkRZZViGV6ZWx1XoVAlUKlNLUmxRjlCvT9BO8k0TTTVMVkt4SppJvEjeRwBHIkZFRWdEikOsQs9BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApHzGe+h6CnoseU54b3eRdrN11HT1cxdzOHJZcXpwnG+9bt5t/2wgbEFrYWqCaaNoxGflZgZmJmVHZGhjiWKpYcpg618MXy1eTV1uXI9bsFrRWfJYE1g0V1VWdlWXVLlT2lL7UR1RPlBgT4FOo03FTOdLCEsqSk1Jb0iRR7RG1kX5RBtEPkNhQoRBAAA="
+      ],
+      [
+       0.307348,
+       "/4QQiiCPLpQ6mUSeTaNTqFitW7Jct1y8WcFUxk7LRdA71S/aIN8Q5P7o6e3T8rv3oPyDAWUGRAshEPwU1RmsHoAjUigiLfAxvDaFO0xAEUXUSZROUlMOWMdcfmEzZuVqlW9CdO14U3iSdNJwE21VaZll3mEkXmtatFb+UklPlkvkRzREhEDWPCo5fzXVMS0uhirhJj0jmh/5G1oYvBQfEYQN6wlTBr0CKP+V+wP4c/Tl8FjtzelD5rviNd+w2y3YrNQt0a/NM8q4xkDDyb9TvOC4brX/sZGuJKu6p1Gk66CGnSOawZZikwSQqYxPifeFr4PBiNKN4ZLvl/qcBKIMpxKsFrEZthm7GMAUxQ/KCM//0/TY593Y4sfntOyf8Yf2bvtTADUFFgr0DtETqxiDHVkiLCf9K80wmjVkOi0/80O3SHhNOFL1Vq9baGAeZdFpgm4xc953RXeFc8ZvCWxMaJFk2GAfXWhZslX9UUpOmErnRjhDij/eOzM4iTThMDotlCnwJU4irR4NG28X0hM3EJ4MBglvBdoBR/61+iX3lvMJ8H7s9Ohs5eXhYN7d2lzX3NNe0OHMZsntxXbCAb+Nuxu4q7Q8sdCtZar8ppWjL6DMnGqZCpasklCP9oueiEeFAIM="
+      ],
+      [
+       1.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "before the coil",
+       "c": "dec",
+       "hi": 13,
+       "lo": -1,
+       "r": 5,
+       "also": []
+      },
+      {
+       "n": "coil current",
+       "c": "hex",
+       "hi": 1.4,
+       "lo": -0.02,
+       "r": -2,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.0,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.0,
+         -0.8
+        ],
+        [
+         -2.8,
+         -0.8
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         3.6
+        ],
+        [
+         -1.0,
+         3.6
+        ]
+       ],
+       "i": -3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.0,
+        3.6
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "B",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        6,
+        0
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ]
+      },
+      {
+       "t": "SW",
+       "n": "S",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        6,
+        5
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "swr": 9
+      },
+      {
+       "t": "SCH",
+       "n": "D",
+       "i": [
+        7,
+        -7
+       ],
+       "v": [
+        0,
+        5
+       ],
+       "a": [
+        -5.0,
+        -0.8
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "u": -5
+      },
+      {
+       "t": "L",
+       "n": "L",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -5.0,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        3.6
+       ]
+      },
+      {
+       "t": "CP",
+       "n": "C",
+       "i": [
+        8,
+        -8
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -2.8,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        -0.8
+       ],
+       "u": 4
+      },
+      {
+       "t": "R",
+       "n": "RL",
+       "i": [
+        -3,
+        3
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.0,
+        3.6
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          5,
+          0,
+          -1
+         ]
+        ]
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.98,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.332,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "D",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -3.9,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "L",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.129,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": []
+    },
+    {
+     "k": "txt",
+     "t": "coil:   12 − 5  =  7 V",
+     "x": 4.4,
+     "y": 0.6,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "current climbs   0.7 → 1.3 A",
+     "x": 4.4,
+     "y": -0.15000000000000002,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "diode is shut",
+     "x": 4.4,
+     "y": -0.9,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.46
+    }
+   ]
+  },
+  "off": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0.1",
+       "to": 0.985,
+       "sec": 7
+      }
+     ],
+     "S": [
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJL8="
+      ],
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDGYP3g9WEs4WRhm+HTogsiQuK6YrIi6eMho1kjkOPIpABkeCRv5Kek36UXZU8lhuX+pfamLmZmJp4m1ecNp0VnvWe1J+zoJOhcqJRozCkEKXvpc6mraeMqGupSqopqwis5qzFraSugq9hsD+xHrL8stqzubSXtXW2UrcwuA657LnJuqa7hLxhvT6+2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDdYNShDCFDobshsqHqIiHiWWKQ4sijACN3429jpyPe5BZkTiSF5P2k9WUtJWTlnKXUZgwmQ+a7prNm6yci51qnkmfKKAHoeahxaKko4OkYqVBpiCn/6fdqLypm6p6q1isN60VrvSu0q+wsI6xbbJLsym0BrXktcK2oLd9uFu5OLoVu/K7z7ysvYm+JL8="
+      ],
+      [
+       0.972615,
+       "HoQuhD2ETIRahGiEdISBhIyEl4ShhKqEs4S7hMOEyYTPhNWE2YTdhOGE5ITmhOeE6ITohOeE5oTkhOKE3oTbhNaE0YTLhMWEvoS2hK2EpISbhJCEhoR6hG6EYYRThEWENoQnhBeEB4T3g+eD2IPKg7yDr4Oig5WDiYN+g3ODaYNfg1WDTINEgzyDNYMugyeDIYMcgxeDEoMOgwuDCIMFgwODAoMBgwCDAIMAgwGDA4MEgweDCoMNgxGDFYMZgx+DJIMqgzGDOIM/g0eDUINZg2KDbIN2g4GDjIOYg6SDsYO+g8yD2YPog/eDBoQWhCaEN4RHhFeEZoR0hIKEj4SbhKeEsoS8hMaEz4TXhN6E5YTrhPGE9oT6hP6EAYUDhQSFBYUGhQWFBIUChQCF/YT5hPWE8ITqhOSE3YTVhM2ExIS7hLGEpoSahI6EgoR0hGaEWIRIhDiEKIQYhAmE+oPsg96D0YPEg7iDrIOhg5aDjIOCg3mDcINog2CDWYNSg0uDRoNAgzuDN4MzgzCDLYMrgymDJ4MmgyaDJoMmgyeDKYMrgy2DMIMzgzeDPINAg0aDS4NSg1iDYINng2+DeIOBg4qDlIOfg6qDtYPBg82D2oPng/WDA4QRhCCEMIQ/hFCEYYQ="
+      ],
+      [
+       4.86307,
+       "43vSe8N7tHume5h7jHt/e3R7aXtfe1Z7TXtFez57N3sxeyt7J3sjex97HHsaexl7GHsYexl7Gnscex57Insleyp7L3s1ezt7QntKe1N7XHtle3B7e3uGe5J7n3ute7t7ynvZe+l7+XsJfBl8KHw2fER8UXxefGt8d3yCfI18l3yhfKt8tHy8fMR8y3zSfNl833zkfOl87nzyfPV8+Hz7fP18/nz/fAB9AH0Aff98/Xz8fPl893zzfPB863znfOF83HzWfM98yHzBfLl8sHynfJ58lHyKfH98dHxofFx8T3xCfDV8J3wYfAl8+nvqe9p7yXu5e6l7mnuMe357cXtle1l7TntEezp7MXspeyJ7G3sVew97CnsGewJ7/3r9evx6+3r6evt6/Hr+egB7A3sHewt7EHsWexx7I3srezN7PHtFe097Wntme3J7fnuMe5p7qHu4e8h72Hvoe/d7BnwUfCJ8L3w8fEh8VHxffGp8dHx+fId8kHyYfKB8p3yufLV8unzAfMV8yXzNfNB803zVfNd82XzafNp82nzafNl813zVfNN80HzNfMl8xHzAfLp8tXyufKh8oHyZfJF8iHx/fHZ8bHxhfFZ8S3w/fDN8JnwZfAx8/Xvve+B70HvBe7B7n3s="
+      ],
+      [
+       11.9993,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH3/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5P7lPuU+5X7lfuW+5b7l/uX+5j7mfuZ+5r7mvub+5v7nPuc+537nfue+5/7n/ug+6D7ofuh+6L7o/uj+6T7pful+6b7pvun+6j7qPup+6r7qvur+6z7rPut+677r/uv+7D7sfuy+7L7s/u0+7X7tfu2+7f7uPu5+7r7uvu7+7z7vfu++7/7AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0Aff98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5T7lPuV+5X7lvuW+5f7l/uY+5j7mfuZ+5r7mvub+5v7nPud+537nvue+5/7n/ug+6H7ofui+6L7o/uk+6T7pful+6b7p/un+6j7qfup+6r7q/ur+6z7rfut+677r/uw+7D7sfuy+7P7s/u0+7X7tvu3+7f7uPu5+7r7u/u8+7z7vfu++7/7AH0="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       1.26049,
+       "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0ifER7ZXqHeal4ynfrdg12LnVPdHBzkXKycdNw9G8VbzZuVm13bJhruGrZafpoGmg7Z1tmfGWcZL1j3WL+YR9hP2BgX4BeoV3BXOJbA1sjWkRZZViGV6ZWx1XoVAlUKlNLUmxRjlCvT9BO8k0TTTVMVkt4SppJvEjeRwBHIkZFRWdEikOsQs9BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApHzGe+h6CnoseU54b3eRdrN11HT1cxdzOHJZcXpwnG+9bt5t/2wgbEFrYWqCaaNoxGflZgZmJmVHZGhjiWKpYcpg618MXy1eTV1uXI9bsFrRWfJYE1g0V1VWdlWXVLlT2lL7UR1RPlBgT4FOo03FTOdLCEsqSk1Jb0iRR7RG1kX5RBtEPkNhQoRBAAA="
+      ],
+      [
+       0.307348,
+       "/4QQiiCPLpQ6mUSeTaNTqFitW7Jct1y8WcFUxk7LRdA71S/aIN8Q5P7o6e3T8rv3oPyDAWUGRAshEPwU1RmsHoAjUigiLfAxvDaFO0xAEUXUSZROUlMOWMdcfmEzZuVqlW9CdO14U3iSdNJwE21VaZll3mEkXmtatFb+UklPlkvkRzREhEDWPCo5fzXVMS0uhirhJj0jmh/5G1oYvBQfEYQN6wlTBr0CKP+V+wP4c/Tl8FjtzelD5rviNd+w2y3YrNQt0a/NM8q4xkDDyb9TvOC4brX/sZGuJKu6p1Gk66CGnSOawZZikwSQqYxPifeFr4PBiNKN4ZLvl/qcBKIMpxKsFrEZthm7GMAUxQ/KCM//0/TY593Y4sfntOyf8Yf2bvtTADUFFgr0DtETqxiDHVkiLCf9K80wmjVkOi0/80O3SHhNOFL1Vq9baGAeZdFpgm4xc953RXeFc8ZvCWxMaJFk2GAfXWhZslX9UUpOmErnRjhDij/eOzM4iTThMDotlCnwJU4irR4NG28X0hM3EJ4MBglvBdoBR/61+iX3lvMJ8H7s9Ohs5eXhYN7d2lzX3NNe0OHMZsntxXbCAb+Nuxu4q7Q8sdCtZar8ppWjL6DMnGqZCpasklCP9oueiEeFAIM="
+      ],
+      [
+       1.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "before the coil",
+       "c": "dec",
+       "hi": 13,
+       "lo": -1,
+       "r": 5,
+       "also": []
+      },
+      {
+       "n": "coil current",
+       "c": "hex",
+       "hi": 1.4,
+       "lo": -0.02,
+       "r": -2,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.0,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.0,
+         -0.8
+        ],
+        [
+         -2.8,
+         -0.8
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         3.6
+        ],
+        [
+         -1.0,
+         3.6
+        ]
+       ],
+       "i": -3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.0,
+        3.6
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "B",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        6,
+        0
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ]
+      },
+      {
+       "t": "SW",
+       "n": "S",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        6,
+        5
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "swr": 9
+      },
+      {
+       "t": "SCH",
+       "n": "D",
+       "i": [
+        7,
+        -7
+       ],
+       "v": [
+        0,
+        5
+       ],
+       "a": [
+        -5.0,
+        -0.8
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "u": -5
+      },
+      {
+       "t": "L",
+       "n": "L",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -5.0,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        3.6
+       ]
+      },
+      {
+       "t": "CP",
+       "n": "C",
+       "i": [
+        8,
+        -8
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -2.8,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        -0.8
+       ],
+       "u": 4
+      },
+      {
+       "t": "R",
+       "n": "RL",
+       "i": [
+        -3,
+        3
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.0,
+        3.6
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          5,
+          0,
+          -1
+         ]
+        ]
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.98,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.332,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "D",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -3.9,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "L",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.129,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "ph0": 0.43
+    },
+    {
+     "k": "txt",
+     "t": "coil pushes on,  through the diode",
+     "x": 4.4,
+     "y": 0.6,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.4
+    },
+    {
+     "k": "txt",
+     "t": "coil:   − 5 V   (− 0.4)",
+     "x": 4.4,
+     "y": -0.15000000000000002,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "current falls   1.3 → 0.7 A",
+     "x": 4.4,
+     "y": -0.9,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.46
+    }
+   ]
+  },
+  "bal": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "plot",
+     "x": -3.7,
+     "y": 1.6,
+     "w": 6.4,
+     "h": 4.2,
+     "xr": [
+      0,
+      1
+     ],
+     "yr": [
+      -7,
+      9
+     ],
+     "curves": [
+      {
+       "p": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.0
+        ],
+        [
+         0.42,
+         7.0
+        ],
+        [
+         0.42,
+         0
+        ]
+       ],
+       "c": "bin",
+       "at": "0.1"
+      },
+      {
+       "p": [
+        [
+         0.42,
+         0
+        ],
+        [
+         0.42,
+         -5.0
+        ],
+        [
+         1.0,
+         -5.0
+        ],
+        [
+         1.0,
+         0
+        ]
+       ],
+       "c": "red",
+       "at": "0.2"
+      }
+     ],
+     "at": "0",
+     "pts": [],
+     "xt": [],
+     "yt": [
+      [
+       7,
+       "+ 7 V"
+      ],
+      [
+       0,
+       "0"
+      ],
+      [
+       -5,
+       "− 5 V"
+      ]
+     ],
+     "xn": "",
+     "yn": "",
+     "lines": [],
+     "labs": []
+    },
+    {
+     "k": "txt",
+     "t": "up:   7 V · 42 %   =   2.9",
+     "x": 4.4,
+     "y": 3.5,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "down:   5 V · 58 %   =   2.9",
+     "x": 4.4,
+     "y": 2.4,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "the same!   so it stays",
+     "x": 4.4,
+     "y": 1.3,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "out  =  duty cycle · in",
+     "x": 4.4,
+     "y": 0,
+     "at": "0.4",
+     "c": "dec",
+     "h": 0.54
+    }
+   ]
+  },
+  "three": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [],
+     "S": [
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJL8="
+      ],
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDGYP3g9WEs4WRhm+HTogsiQuK6YrIi6eMho1kjkOPIpABkeCRv5Kek36UXZU8lhuX+pfamLmZmJp4m1ecNp0VnvWe1J+zoJOhcqJRozCkEKXvpc6mraeMqGupSqopqwis5qzFraSugq9hsD+xHrL8stqzubSXtXW2UrcwuA657LnJuqa7hLxhvT6+2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDdYNShDCFDobshsqHqIiHiWWKQ4sijACN3429jpyPe5BZkTiSF5P2k9WUtJWTlnKXUZgwmQ+a7prNm6yci51qnkmfKKAHoeahxaKko4OkYqVBpiCn/6fdqLypm6p6q1isN60VrvSu0q+wsI6xbbJLsym0BrXktcK2oLd9uFu5OLoVu/K7z7ysvYm+JL8="
+      ],
+      [
+       0.972615,
+       "HoQuhD2ETIRahGiEdISBhIyEl4ShhKqEs4S7hMOEyYTPhNWE2YTdhOGE5ITmhOeE6ITohOeE5oTkhOKE3oTbhNaE0YTLhMWEvoS2hK2EpISbhJCEhoR6hG6EYYRThEWENoQnhBeEB4T3g+eD2IPKg7yDr4Oig5WDiYN+g3ODaYNfg1WDTINEgzyDNYMugyeDIYMcgxeDEoMOgwuDCIMFgwODAoMBgwCDAIMAgwGDA4MEgweDCoMNgxGDFYMZgx+DJIMqgzGDOIM/g0eDUINZg2KDbIN2g4GDjIOYg6SDsYO+g8yD2YPog/eDBoQWhCaEN4RHhFeEZoR0hIKEj4SbhKeEsoS8hMaEz4TXhN6E5YTrhPGE9oT6hP6EAYUDhQSFBYUGhQWFBIUChQCF/YT5hPWE8ITqhOSE3YTVhM2ExIS7hLGEpoSahI6EgoR0hGaEWIRIhDiEKIQYhAmE+oPsg96D0YPEg7iDrIOhg5aDjIOCg3mDcINog2CDWYNSg0uDRoNAgzuDN4MzgzCDLYMrgymDJ4MmgyaDJoMmgyeDKYMrgy2DMIMzgzeDPINAg0aDS4NSg1iDYINng2+DeIOBg4qDlIOfg6qDtYPBg82D2oPng/WDA4QRhCCEMIQ/hFCEYYQ="
+      ],
+      [
+       4.86307,
+       "43vSe8N7tHume5h7jHt/e3R7aXtfe1Z7TXtFez57N3sxeyt7J3sjex97HHsaexl7GHsYexl7Gnscex57Insleyp7L3s1ezt7QntKe1N7XHtle3B7e3uGe5J7n3ute7t7ynvZe+l7+XsJfBl8KHw2fER8UXxefGt8d3yCfI18l3yhfKt8tHy8fMR8y3zSfNl833zkfOl87nzyfPV8+Hz7fP18/nz/fAB9AH0Aff98/Xz8fPl893zzfPB863znfOF83HzWfM98yHzBfLl8sHynfJ58lHyKfH98dHxofFx8T3xCfDV8J3wYfAl8+nvqe9p7yXu5e6l7mnuMe357cXtle1l7TntEezp7MXspeyJ7G3sVew97CnsGewJ7/3r9evx6+3r6evt6/Hr+egB7A3sHewt7EHsWexx7I3srezN7PHtFe097Wntme3J7fnuMe5p7qHu4e8h72Hvoe/d7BnwUfCJ8L3w8fEh8VHxffGp8dHx+fId8kHyYfKB8p3yufLV8unzAfMV8yXzNfNB803zVfNd82XzafNp82nzafNl813zVfNN80HzNfMl8xHzAfLp8tXyufKh8oHyZfJF8iHx/fHZ8bHxhfFZ8S3w/fDN8JnwZfAx8/Xvve+B70HvBe7B7n3s="
+      ],
+      [
+       11.9993,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH3/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5P7lPuU+5X7lfuW+5b7l/uX+5j7mfuZ+5r7mvub+5v7nPuc+537nfue+5/7n/ug+6D7ofuh+6L7o/uj+6T7pful+6b7pvun+6j7qPup+6r7qvur+6z7rPut+677r/uv+7D7sfuy+7L7s/u0+7X7tfu2+7f7uPu5+7r7uvu7+7z7vfu++7/7AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0Aff98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5T7lPuV+5X7lvuW+5f7l/uY+5j7mfuZ+5r7mvub+5v7nPud+537nvue+5/7n/ug+6H7ofui+6L7o/uk+6T7pful+6b7p/un+6j7qfup+6r7q/ur+6z7rfut+677r/uw+7D7sfuy+7P7s/u0+7X7tvu3+7f7uPu5+7r7u/u8+7z7vfu++7/7AH0="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       1.26049,
+       "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0ifER7ZXqHeal4ynfrdg12LnVPdHBzkXKycdNw9G8VbzZuVm13bJhruGrZafpoGmg7Z1tmfGWcZL1j3WL+YR9hP2BgX4BeoV3BXOJbA1sjWkRZZViGV6ZWx1XoVAlUKlNLUmxRjlCvT9BO8k0TTTVMVkt4SppJvEjeRwBHIkZFRWdEikOsQs9BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApHzGe+h6CnoseU54b3eRdrN11HT1cxdzOHJZcXpwnG+9bt5t/2wgbEFrYWqCaaNoxGflZgZmJmVHZGhjiWKpYcpg618MXy1eTV1uXI9bsFrRWfJYE1g0V1VWdlWXVLlT2lL7UR1RPlBgT4FOo03FTOdLCEsqSk1Jb0iRR7RG1kX5RBtEPkNhQoRBAAA="
+      ],
+      [
+       0.307348,
+       "/4QQiiCPLpQ6mUSeTaNTqFitW7Jct1y8WcFUxk7LRdA71S/aIN8Q5P7o6e3T8rv3oPyDAWUGRAshEPwU1RmsHoAjUigiLfAxvDaFO0xAEUXUSZROUlMOWMdcfmEzZuVqlW9CdO14U3iSdNJwE21VaZll3mEkXmtatFb+UklPlkvkRzREhEDWPCo5fzXVMS0uhirhJj0jmh/5G1oYvBQfEYQN6wlTBr0CKP+V+wP4c/Tl8FjtzelD5rviNd+w2y3YrNQt0a/NM8q4xkDDyb9TvOC4brX/sZGuJKu6p1Gk66CGnSOawZZikwSQqYxPifeFr4PBiNKN4ZLvl/qcBKIMpxKsFrEZthm7GMAUxQ/KCM//0/TY593Y4sfntOyf8Yf2bvtTADUFFgr0DtETqxiDHVkiLCf9K80wmjVkOi0/80O3SHhNOFL1Vq9baGAeZdFpgm4xc953RXeFc8ZvCWxMaJFk2GAfXWhZslX9UUpOmErnRjhDij/eOzM4iTThMDotlCnwJU4irR4NG28X0hM3EJ4MBglvBdoBR/61+iX3lvMJ8H7s9Ohs5eXhYN7d2lzX3NNe0OHMZsntxXbCAb+Nuxu4q7Q8sdCtZar8ppWjL6DMnGqZCpasklCP9oueiEeFAIM="
+      ],
+      [
+       1.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "output",
+       "c": "bin",
+       "hi": 13,
+       "lo": 0,
+       "r": 4,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 1.6
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.0,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.0,
+         -0.8
+        ],
+        [
+         -2.8,
+         -0.8
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         3.6
+        ],
+        [
+         -1.0,
+         3.6
+        ]
+       ],
+       "i": -3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.0,
+        3.6
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "B",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        6,
+        0
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ]
+      },
+      {
+       "t": "SW",
+       "n": "S",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        6,
+        5
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "swr": 9
+      },
+      {
+       "t": "SCH",
+       "n": "D",
+       "i": [
+        7,
+        -7
+       ],
+       "v": [
+        0,
+        5
+       ],
+       "a": [
+        -5.0,
+        -0.8
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "u": -5
+      },
+      {
+       "t": "L",
+       "n": "L",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -5.0,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        3.6
+       ]
+      },
+      {
+       "t": "CP",
+       "n": "C",
+       "i": [
+        8,
+        -8
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -2.8,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        -0.8
+       ],
+       "u": 4
+      },
+      {
+       "t": "R",
+       "n": "RL",
+       "i": [
+        -3,
+        3
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.0,
+        3.6
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          5,
+          0,
+          -1
+         ]
+        ]
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.98,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.332,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "D",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -3.9,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "L",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.129,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "run": [
+      "0",
+      0.25
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "25 %   →   12 · 0.25  =  3 V",
+     "x": 4.4,
+     "y": 1.9,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "42 %   →   12 · 0.42  =  5 V",
+     "x": 4.4,
+     "y": 0.9,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "75 %   →   12 · 0.75  =  9 V",
+     "x": 4.4,
+     "y": -0.1,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "real:   0.2 V less,  the controller corrects",
+     "x": 4.4,
+     "y": -1.1,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.36
+    }
+   ]
+  },
+  "coil": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "frequency",
+     "x": -5.2,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "coil",
+     "x": -1.4,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "7 V · 0.42 ÷ (f · L)",
+     "x": 3.9,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "100 kHz",
+     "x": -5.2,
+     "y": 2.8,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "50 µH",
+     "x": -1.4,
+     "y": 2.8,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "0.6 A up and down",
+     "x": 3.9,
+     "y": 2.8,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "100 kHz",
+     "x": -5.2,
+     "y": 1.6,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "100 µH",
+     "x": -1.4,
+     "y": 1.6,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "0.3 A",
+     "x": 3.9,
+     "y": 1.6,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "500 kHz",
+     "x": -5.2,
+     "y": 0.40000000000000036,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "50 µH",
+     "x": -1.4,
+     "y": 0.40000000000000036,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "0.12 A",
+     "x": 3.9,
+     "y": 0.40000000000000036,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "rule:   ripple about 30 % of the load current",
+     "x": 0,
+     "y": -0.9,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.46
+    }
+   ]
+  },
+  "cap": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [],
+     "S": [
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJL8="
+      ],
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDGYP3g9WEs4WRhm+HTogsiQuK6YrIi6eMho1kjkOPIpABkeCRv5Kek36UXZU8lhuX+pfamLmZmJp4m1ecNp0VnvWe1J+zoJOhcqJRozCkEKXvpc6mraeMqGupSqopqwis5qzFraSugq9hsD+xHrL8stqzubSXtXW2UrcwuA657LnJuqa7hLxhvT6+2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDdYNShDCFDobshsqHqIiHiWWKQ4sijACN3429jpyPe5BZkTiSF5P2k9WUtJWTlnKXUZgwmQ+a7prNm6yci51qnkmfKKAHoeahxaKko4OkYqVBpiCn/6fdqLypm6p6q1isN60VrvSu0q+wsI6xbbJLsym0BrXktcK2oLd9uFu5OLoVu/K7z7ysvYm+JL8="
+      ],
+      [
+       0.972615,
+       "HoQuhD2ETIRahGiEdISBhIyEl4ShhKqEs4S7hMOEyYTPhNWE2YTdhOGE5ITmhOeE6ITohOeE5oTkhOKE3oTbhNaE0YTLhMWEvoS2hK2EpISbhJCEhoR6hG6EYYRThEWENoQnhBeEB4T3g+eD2IPKg7yDr4Oig5WDiYN+g3ODaYNfg1WDTINEgzyDNYMugyeDIYMcgxeDEoMOgwuDCIMFgwODAoMBgwCDAIMAgwGDA4MEgweDCoMNgxGDFYMZgx+DJIMqgzGDOIM/g0eDUINZg2KDbIN2g4GDjIOYg6SDsYO+g8yD2YPog/eDBoQWhCaEN4RHhFeEZoR0hIKEj4SbhKeEsoS8hMaEz4TXhN6E5YTrhPGE9oT6hP6EAYUDhQSFBYUGhQWFBIUChQCF/YT5hPWE8ITqhOSE3YTVhM2ExIS7hLGEpoSahI6EgoR0hGaEWIRIhDiEKIQYhAmE+oPsg96D0YPEg7iDrIOhg5aDjIOCg3mDcINog2CDWYNSg0uDRoNAgzuDN4MzgzCDLYMrgymDJ4MmgyaDJoMmgyeDKYMrgy2DMIMzgzeDPINAg0aDS4NSg1iDYINng2+DeIOBg4qDlIOfg6qDtYPBg82D2oPng/WDA4QRhCCEMIQ/hFCEYYQ="
+      ],
+      [
+       4.86307,
+       "43vSe8N7tHume5h7jHt/e3R7aXtfe1Z7TXtFez57N3sxeyt7J3sjex97HHsaexl7GHsYexl7Gnscex57Insleyp7L3s1ezt7QntKe1N7XHtle3B7e3uGe5J7n3ute7t7ynvZe+l7+XsJfBl8KHw2fER8UXxefGt8d3yCfI18l3yhfKt8tHy8fMR8y3zSfNl833zkfOl87nzyfPV8+Hz7fP18/nz/fAB9AH0Aff98/Xz8fPl893zzfPB863znfOF83HzWfM98yHzBfLl8sHynfJ58lHyKfH98dHxofFx8T3xCfDV8J3wYfAl8+nvqe9p7yXu5e6l7mnuMe357cXtle1l7TntEezp7MXspeyJ7G3sVew97CnsGewJ7/3r9evx6+3r6evt6/Hr+egB7A3sHewt7EHsWexx7I3srezN7PHtFe097Wntme3J7fnuMe5p7qHu4e8h72Hvoe/d7BnwUfCJ8L3w8fEh8VHxffGp8dHx+fId8kHyYfKB8p3yufLV8unzAfMV8yXzNfNB803zVfNd82XzafNp82nzafNl813zVfNN80HzNfMl8xHzAfLp8tXyufKh8oHyZfJF8iHx/fHZ8bHxhfFZ8S3w/fDN8JnwZfAx8/Xvve+B70HvBe7B7n3s="
+      ],
+      [
+       11.9993,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH3/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5P7lPuU+5X7lfuW+5b7l/uX+5j7mfuZ+5r7mvub+5v7nPuc+537nfue+5/7n/ug+6D7ofuh+6L7o/uj+6T7pful+6b7pvun+6j7qPup+6r7qvur+6z7rPut+677r/uv+7D7sfuy+7L7s/u0+7X7tfu2+7f7uPu5+7r7uvu7+7z7vfu++7/7AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0Aff98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5T7lPuV+5X7lvuW+5f7l/uY+5j7mfuZ+5r7mvub+5v7nPud+537nvue+5/7n/ug+6H7ofui+6L7o/uk+6T7pful+6b7p/un+6j7qfup+6r7q/ur+6z7rfut+677r/uw+7D7sfuy+7P7s/u0+7X7tvu3+7f7uPu5+7r7u/u8+7z7vfu++7/7AH0="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       1.26049,
+       "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0ifER7ZXqHeal4ynfrdg12LnVPdHBzkXKycdNw9G8VbzZuVm13bJhruGrZafpoGmg7Z1tmfGWcZL1j3WL+YR9hP2BgX4BeoV3BXOJbA1sjWkRZZViGV6ZWx1XoVAlUKlNLUmxRjlCvT9BO8k0TTTVMVkt4SppJvEjeRwBHIkZFRWdEikOsQs9BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApHzGe+h6CnoseU54b3eRdrN11HT1cxdzOHJZcXpwnG+9bt5t/2wgbEFrYWqCaaNoxGflZgZmJmVHZGhjiWKpYcpg618MXy1eTV1uXI9bsFrRWfJYE1g0V1VWdlWXVLlT2lL7UR1RPlBgT4FOo03FTOdLCEsqSk1Jb0iRR7RG1kX5RBtEPkNhQoRBAAA="
+      ],
+      [
+       0.307348,
+       "/4QQiiCPLpQ6mUSeTaNTqFitW7Jct1y8WcFUxk7LRdA71S/aIN8Q5P7o6e3T8rv3oPyDAWUGRAshEPwU1RmsHoAjUigiLfAxvDaFO0xAEUXUSZROUlMOWMdcfmEzZuVqlW9CdO14U3iSdNJwE21VaZll3mEkXmtatFb+UklPlkvkRzREhEDWPCo5fzXVMS0uhirhJj0jmh/5G1oYvBQfEYQN6wlTBr0CKP+V+wP4c/Tl8FjtzelD5rviNd+w2y3YrNQt0a/NM8q4xkDDyb9TvOC4brX/sZGuJKu6p1Gk66CGnSOawZZikwSQqYxPifeFr4PBiNKN4ZLvl/qcBKIMpxKsFrEZthm7GMAUxQ/KCM//0/TY593Y4sfntOyf8Yf2bvtTADUFFgr0DtETqxiDHVkiLCf9K80wmjVkOi0/80O3SHhNOFL1Vq9baGAeZdFpgm4xc953RXeFc8ZvCWxMaJFk2GAfXWhZslX9UUpOmErnRjhDij/eOzM4iTThMDotlCnwJU4irR4NG28X0hM3EJ4MBglvBdoBR/61+iX3lvMJ8H7s9Ohs5eXhYN7d2lzX3NNe0OHMZsntxXbCAb+Nuxu4q7Q8sdCtZar8ppWjL6DMnGqZCpasklCP9oueiEeFAIM="
+      ],
+      [
+       1.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "coil current",
+       "c": "hex",
+       "hi": 1.4,
+       "lo": -0.02,
+       "r": -2,
+       "also": []
+      },
+      {
+       "n": "output",
+       "c": "bin",
+       "hi": 13,
+       "lo": 0,
+       "r": 4,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.0,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.0,
+         -0.8
+        ],
+        [
+         -2.8,
+         -0.8
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         3.6
+        ],
+        [
+         -1.0,
+         3.6
+        ]
+       ],
+       "i": -3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.0,
+        3.6
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "B",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        6,
+        0
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ]
+      },
+      {
+       "t": "SW",
+       "n": "S",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        6,
+        5
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "swr": 9
+      },
+      {
+       "t": "SCH",
+       "n": "D",
+       "i": [
+        7,
+        -7
+       ],
+       "v": [
+        0,
+        5
+       ],
+       "a": [
+        -5.0,
+        -0.8
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "u": -5
+      },
+      {
+       "t": "L",
+       "n": "L",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -5.0,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        3.6
+       ]
+      },
+      {
+       "t": "CP",
+       "n": "C",
+       "i": [
+        8,
+        -8
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -2.8,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        -0.8
+       ],
+       "u": 4
+      },
+      {
+       "t": "R",
+       "n": "RL",
+       "i": [
+        -3,
+        3
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.0,
+        3.6
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          5,
+          0,
+          -1
+         ]
+        ]
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.98,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.332,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "D",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -3.9,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "L",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.129,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "run": [
+      "0",
+      0.25
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "0.6 A ÷ (8 · 100 kHz · 10 µF)",
+     "x": 4.4,
+     "y": 0.6,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.42
+    },
+    {
+     "k": "txt",
+     "t": "=  0.07 V of ripple",
+     "x": 4.4,
+     "y": -0.15000000000000002,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "at 50 Hz:   thousands of times more",
+     "x": 4.4,
+     "y": -0.9,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.4
+    }
+   ]
+  },
+  "loss": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "diode",
+     "x": -4.6,
+     "y": 3.9,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "0.4 V · 1 A · 58 %  =  0.23 W",
+     "x": 3.0,
+     "y": 3.9,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "second transistor instead",
+     "x": -4.6,
+     "y": 2.75,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "0.03 V · 1 A · 58 %  =  0.02 W",
+     "x": 3.0,
+     "y": 2.75,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "5 W out",
+     "x": -4.6,
+     "y": 1.6,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "about 0.4 W lost   →   93 %",
+     "x": 3.0,
+     "y": 1.6,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "linear regulator",
+     "x": -4.6,
+     "y": 0.4500000000000002,
+     "at": "0.4",
+     "c": "dec",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "7 W lost   →   42 %",
+     "x": 3.0,
+     "y": 0.4500000000000002,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.48
+    }
+   ]
+  },
+  "ex1": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [],
+     "S": [
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJL8="
+      ],
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDGYP3g9WEs4WRhm+HTogsiQuK6YrIi6eMho1kjkOPIpABkeCRv5Kek36UXZU8lhuX+pfamLmZmJp4m1ecNp0VnvWe1J+zoJOhcqJRozCkEKXvpc6mraeMqGupSqopqwis5qzFraSugq9hsD+xHrL8stqzubSXtXW2UrcwuA657LnJuqa7hLxhvT6+2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDdYNShDCFDobshsqHqIiHiWWKQ4sijACN3429jpyPe5BZkTiSF5P2k9WUtJWTlnKXUZgwmQ+a7prNm6yci51qnkmfKKAHoeahxaKko4OkYqVBpiCn/6fdqLypm6p6q1isN60VrvSu0q+wsI6xbbJLsym0BrXktcK2oLd9uFu5OLoVu/K7z7ysvYm+JL8="
+      ],
+      [
+       0.972615,
+       "HoQuhD2ETIRahGiEdISBhIyEl4ShhKqEs4S7hMOEyYTPhNWE2YTdhOGE5ITmhOeE6ITohOeE5oTkhOKE3oTbhNaE0YTLhMWEvoS2hK2EpISbhJCEhoR6hG6EYYRThEWENoQnhBeEB4T3g+eD2IPKg7yDr4Oig5WDiYN+g3ODaYNfg1WDTINEgzyDNYMugyeDIYMcgxeDEoMOgwuDCIMFgwODAoMBgwCDAIMAgwGDA4MEgweDCoMNgxGDFYMZgx+DJIMqgzGDOIM/g0eDUINZg2KDbIN2g4GDjIOYg6SDsYO+g8yD2YPog/eDBoQWhCaEN4RHhFeEZoR0hIKEj4SbhKeEsoS8hMaEz4TXhN6E5YTrhPGE9oT6hP6EAYUDhQSFBYUGhQWFBIUChQCF/YT5hPWE8ITqhOSE3YTVhM2ExIS7hLGEpoSahI6EgoR0hGaEWIRIhDiEKIQYhAmE+oPsg96D0YPEg7iDrIOhg5aDjIOCg3mDcINog2CDWYNSg0uDRoNAgzuDN4MzgzCDLYMrgymDJ4MmgyaDJoMmgyeDKYMrgy2DMIMzgzeDPINAg0aDS4NSg1iDYINng2+DeIOBg4qDlIOfg6qDtYPBg82D2oPng/WDA4QRhCCEMIQ/hFCEYYQ="
+      ],
+      [
+       4.86307,
+       "43vSe8N7tHume5h7jHt/e3R7aXtfe1Z7TXtFez57N3sxeyt7J3sjex97HHsaexl7GHsYexl7Gnscex57Insleyp7L3s1ezt7QntKe1N7XHtle3B7e3uGe5J7n3ute7t7ynvZe+l7+XsJfBl8KHw2fER8UXxefGt8d3yCfI18l3yhfKt8tHy8fMR8y3zSfNl833zkfOl87nzyfPV8+Hz7fP18/nz/fAB9AH0Aff98/Xz8fPl893zzfPB863znfOF83HzWfM98yHzBfLl8sHynfJ58lHyKfH98dHxofFx8T3xCfDV8J3wYfAl8+nvqe9p7yXu5e6l7mnuMe357cXtle1l7TntEezp7MXspeyJ7G3sVew97CnsGewJ7/3r9evx6+3r6evt6/Hr+egB7A3sHewt7EHsWexx7I3srezN7PHtFe097Wntme3J7fnuMe5p7qHu4e8h72Hvoe/d7BnwUfCJ8L3w8fEh8VHxffGp8dHx+fId8kHyYfKB8p3yufLV8unzAfMV8yXzNfNB803zVfNd82XzafNp82nzafNl813zVfNN80HzNfMl8xHzAfLp8tXyufKh8oHyZfJF8iHx/fHZ8bHxhfFZ8S3w/fDN8JnwZfAx8/Xvve+B70HvBe7B7n3s="
+      ],
+      [
+       11.9993,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH3/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5P7lPuU+5X7lfuW+5b7l/uX+5j7mfuZ+5r7mvub+5v7nPuc+537nfue+5/7n/ug+6D7ofuh+6L7o/uj+6T7pful+6b7pvun+6j7qPup+6r7qvur+6z7rPut+677r/uv+7D7sfuy+7L7s/u0+7X7tfu2+7f7uPu5+7r7uvu7+7z7vfu++7/7AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0Aff98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5T7lPuV+5X7lvuW+5f7l/uY+5j7mfuZ+5r7mvub+5v7nPud+537nvue+5/7n/ug+6H7ofui+6L7o/uk+6T7pful+6b7p/un+6j7qfup+6r7q/ur+6z7rfut+677r/uw+7D7sfuy+7P7s/u0+7X7tvu3+7f7uPu5+7r7u/u8+7z7vfu++7/7AH0="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       1.26049,
+       "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0ifER7ZXqHeal4ynfrdg12LnVPdHBzkXKycdNw9G8VbzZuVm13bJhruGrZafpoGmg7Z1tmfGWcZL1j3WL+YR9hP2BgX4BeoV3BXOJbA1sjWkRZZViGV6ZWx1XoVAlUKlNLUmxRjlCvT9BO8k0TTTVMVkt4SppJvEjeRwBHIkZFRWdEikOsQs9BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApHzGe+h6CnoseU54b3eRdrN11HT1cxdzOHJZcXpwnG+9bt5t/2wgbEFrYWqCaaNoxGflZgZmJmVHZGhjiWKpYcpg618MXy1eTV1uXI9bsFrRWfJYE1g0V1VWdlWXVLlT2lL7UR1RPlBgT4FOo03FTOdLCEsqSk1Jb0iRR7RG1kX5RBtEPkNhQoRBAAA="
+      ],
+      [
+       0.307348,
+       "/4QQiiCPLpQ6mUSeTaNTqFitW7Jct1y8WcFUxk7LRdA71S/aIN8Q5P7o6e3T8rv3oPyDAWUGRAshEPwU1RmsHoAjUigiLfAxvDaFO0xAEUXUSZROUlMOWMdcfmEzZuVqlW9CdO14U3iSdNJwE21VaZll3mEkXmtatFb+UklPlkvkRzREhEDWPCo5fzXVMS0uhirhJj0jmh/5G1oYvBQfEYQN6wlTBr0CKP+V+wP4c/Tl8FjtzelD5rviNd+w2y3YrNQt0a/NM8q4xkDDyb9TvOC4brX/sZGuJKu6p1Gk66CGnSOawZZikwSQqYxPifeFr4PBiNKN4ZLvl/qcBKIMpxKsFrEZthm7GMAUxQ/KCM//0/TY593Y4sfntOyf8Yf2bvtTADUFFgr0DtETqxiDHVkiLCf9K80wmjVkOi0/80O3SHhNOFL1Vq9baGAeZdFpgm4xc953RXeFc8ZvCWxMaJFk2GAfXWhZslX9UUpOmErnRjhDij/eOzM4iTThMDotlCnwJU4irR4NG28X0hM3EJ4MBglvBdoBR/61+iX3lvMJ8H7s9Ohs5eXhYN7d2lzX3NNe0OHMZsntxXbCAb+Nuxu4q7Q8sdCtZar8ppWjL6DMnGqZCpasklCP9oueiEeFAIM="
+      ],
+      [
+       1.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "coil current",
+       "c": "hex",
+       "hi": 1.4,
+       "lo": -0.02,
+       "r": -2,
+       "also": []
+      },
+      {
+       "n": "before the coil",
+       "c": "dec",
+       "hi": 13,
+       "lo": -1,
+       "r": 5,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.0,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.0,
+         -0.8
+        ],
+        [
+         -2.8,
+         -0.8
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         3.6
+        ],
+        [
+         -1.0,
+         3.6
+        ]
+       ],
+       "i": -3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.0,
+        3.6
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "B",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        6,
+        0
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ]
+      },
+      {
+       "t": "SW",
+       "n": "S",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        6,
+        5
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "swr": 9
+      },
+      {
+       "t": "SCH",
+       "n": "D",
+       "i": [
+        7,
+        -7
+       ],
+       "v": [
+        0,
+        5
+       ],
+       "a": [
+        -5.0,
+        -0.8
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "u": -5
+      },
+      {
+       "t": "L",
+       "n": "L",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -5.0,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        3.6
+       ]
+      },
+      {
+       "t": "CP",
+       "n": "C",
+       "i": [
+        8,
+        -8
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -2.8,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        -0.8
+       ],
+       "u": 4
+      },
+      {
+       "t": "R",
+       "n": "RL",
+       "i": [
+        -3,
+        3
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.0,
+        3.6
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          5,
+          0,
+          -1
+         ]
+        ]
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.98,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.332,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "D",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -3.9,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "L",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.129,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "run": [
+      "0",
+      0.25
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "12 V   →   1.1 V,   100 A",
+     "x": 4.4,
+     "y": 0.6,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "8 to 16 bucks,  one after the other",
+     "x": 4.4,
+     "y": -0.15000000000000002,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.4
+    },
+    {
+     "k": "txt",
+     "t": "the row of gray cubes on the board",
+     "x": 4.4,
+     "y": -0.9,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.4
+    }
+   ]
+  },
+  "ex2": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [],
+     "S": [
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJL8="
+      ],
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDGYP3g9WEs4WRhm+HTogsiQuK6YrIi6eMho1kjkOPIpABkeCRv5Kek36UXZU8lhuX+pfamLmZmJp4m1ecNp0VnvWe1J+zoJOhcqJRozCkEKXvpc6mraeMqGupSqopqwis5qzFraSugq9hsD+xHrL8stqzubSXtXW2UrcwuA657LnJuqa7hLxhvT6+2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDdYNShDCFDobshsqHqIiHiWWKQ4sijACN3429jpyPe5BZkTiSF5P2k9WUtJWTlnKXUZgwmQ+a7prNm6yci51qnkmfKKAHoeahxaKko4OkYqVBpiCn/6fdqLypm6p6q1isN60VrvSu0q+wsI6xbbJLsym0BrXktcK2oLd9uFu5OLoVu/K7z7ysvYm+JL8="
+      ],
+      [
+       0.972615,
+       "HoQuhD2ETIRahGiEdISBhIyEl4ShhKqEs4S7hMOEyYTPhNWE2YTdhOGE5ITmhOeE6ITohOeE5oTkhOKE3oTbhNaE0YTLhMWEvoS2hK2EpISbhJCEhoR6hG6EYYRThEWENoQnhBeEB4T3g+eD2IPKg7yDr4Oig5WDiYN+g3ODaYNfg1WDTINEgzyDNYMugyeDIYMcgxeDEoMOgwuDCIMFgwODAoMBgwCDAIMAgwGDA4MEgweDCoMNgxGDFYMZgx+DJIMqgzGDOIM/g0eDUINZg2KDbIN2g4GDjIOYg6SDsYO+g8yD2YPog/eDBoQWhCaEN4RHhFeEZoR0hIKEj4SbhKeEsoS8hMaEz4TXhN6E5YTrhPGE9oT6hP6EAYUDhQSFBYUGhQWFBIUChQCF/YT5hPWE8ITqhOSE3YTVhM2ExIS7hLGEpoSahI6EgoR0hGaEWIRIhDiEKIQYhAmE+oPsg96D0YPEg7iDrIOhg5aDjIOCg3mDcINog2CDWYNSg0uDRoNAgzuDN4MzgzCDLYMrgymDJ4MmgyaDJoMmgyeDKYMrgy2DMIMzgzeDPINAg0aDS4NSg1iDYINng2+DeIOBg4qDlIOfg6qDtYPBg82D2oPng/WDA4QRhCCEMIQ/hFCEYYQ="
+      ],
+      [
+       4.86307,
+       "43vSe8N7tHume5h7jHt/e3R7aXtfe1Z7TXtFez57N3sxeyt7J3sjex97HHsaexl7GHsYexl7Gnscex57Insleyp7L3s1ezt7QntKe1N7XHtle3B7e3uGe5J7n3ute7t7ynvZe+l7+XsJfBl8KHw2fER8UXxefGt8d3yCfI18l3yhfKt8tHy8fMR8y3zSfNl833zkfOl87nzyfPV8+Hz7fP18/nz/fAB9AH0Aff98/Xz8fPl893zzfPB863znfOF83HzWfM98yHzBfLl8sHynfJ58lHyKfH98dHxofFx8T3xCfDV8J3wYfAl8+nvqe9p7yXu5e6l7mnuMe357cXtle1l7TntEezp7MXspeyJ7G3sVew97CnsGewJ7/3r9evx6+3r6evt6/Hr+egB7A3sHewt7EHsWexx7I3srezN7PHtFe097Wntme3J7fnuMe5p7qHu4e8h72Hvoe/d7BnwUfCJ8L3w8fEh8VHxffGp8dHx+fId8kHyYfKB8p3yufLV8unzAfMV8yXzNfNB803zVfNd82XzafNp82nzafNl813zVfNN80HzNfMl8xHzAfLp8tXyufKh8oHyZfJF8iHx/fHZ8bHxhfFZ8S3w/fDN8JnwZfAx8/Xvve+B70HvBe7B7n3s="
+      ],
+      [
+       11.9993,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH3/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5P7lPuU+5X7lfuW+5b7l/uX+5j7mfuZ+5r7mvub+5v7nPuc+537nfue+5/7n/ug+6D7ofuh+6L7o/uj+6T7pful+6b7pvun+6j7qPup+6r7qvur+6z7rPut+677r/uv+7D7sfuy+7L7s/u0+7X7tfu2+7f7uPu5+7r7uvu7+7z7vfu++7/7AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0Aff98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5T7lPuV+5X7lvuW+5f7l/uY+5j7mfuZ+5r7mvub+5v7nPud+537nvue+5/7n/ug+6H7ofui+6L7o/uk+6T7pful+6b7p/un+6j7qfup+6r7q/ur+6z7rfut+677r/uw+7D7sfuy+7P7s/u0+7X7tvu3+7f7uPu5+7r7u/u8+7z7vfu++7/7AH0="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       1.26049,
+       "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0ifER7ZXqHeal4ynfrdg12LnVPdHBzkXKycdNw9G8VbzZuVm13bJhruGrZafpoGmg7Z1tmfGWcZL1j3WL+YR9hP2BgX4BeoV3BXOJbA1sjWkRZZViGV6ZWx1XoVAlUKlNLUmxRjlCvT9BO8k0TTTVMVkt4SppJvEjeRwBHIkZFRWdEikOsQs9BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApHzGe+h6CnoseU54b3eRdrN11HT1cxdzOHJZcXpwnG+9bt5t/2wgbEFrYWqCaaNoxGflZgZmJmVHZGhjiWKpYcpg618MXy1eTV1uXI9bsFrRWfJYE1g0V1VWdlWXVLlT2lL7UR1RPlBgT4FOo03FTOdLCEsqSk1Jb0iRR7RG1kX5RBtEPkNhQoRBAAA="
+      ],
+      [
+       0.307348,
+       "/4QQiiCPLpQ6mUSeTaNTqFitW7Jct1y8WcFUxk7LRdA71S/aIN8Q5P7o6e3T8rv3oPyDAWUGRAshEPwU1RmsHoAjUigiLfAxvDaFO0xAEUXUSZROUlMOWMdcfmEzZuVqlW9CdO14U3iSdNJwE21VaZll3mEkXmtatFb+UklPlkvkRzREhEDWPCo5fzXVMS0uhirhJj0jmh/5G1oYvBQfEYQN6wlTBr0CKP+V+wP4c/Tl8FjtzelD5rviNd+w2y3YrNQt0a/NM8q4xkDDyb9TvOC4brX/sZGuJKu6p1Gk66CGnSOawZZikwSQqYxPifeFr4PBiNKN4ZLvl/qcBKIMpxKsFrEZthm7GMAUxQ/KCM//0/TY593Y4sfntOyf8Yf2bvtTADUFFgr0DtETqxiDHVkiLCf9K80wmjVkOi0/80O3SHhNOFL1Vq9baGAeZdFpgm4xc953RXeFc8ZvCWxMaJFk2GAfXWhZslX9UUpOmErnRjhDij/eOzM4iTThMDotlCnwJU4irR4NG28X0hM3EJ4MBglvBdoBR/61+iX3lvMJ8H7s9Ohs5eXhYN7d2lzX3NNe0OHMZsntxXbCAb+Nuxu4q7Q8sdCtZar8ppWjL6DMnGqZCpasklCP9oueiEeFAIM="
+      ],
+      [
+       1.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "coil current",
+       "c": "hex",
+       "hi": 1.4,
+       "lo": -0.02,
+       "r": -2,
+       "also": []
+      },
+      {
+       "n": "before the coil",
+       "c": "dec",
+       "hi": 13,
+       "lo": -1,
+       "r": 5,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.0,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.0,
+         -0.8
+        ],
+        [
+         -2.8,
+         -0.8
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         3.6
+        ],
+        [
+         -1.0,
+         3.6
+        ]
+       ],
+       "i": -3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.0,
+        3.6
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "B",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        6,
+        0
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ]
+      },
+      {
+       "t": "SW",
+       "n": "S",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        6,
+        5
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "swr": 9
+      },
+      {
+       "t": "SCH",
+       "n": "D",
+       "i": [
+        7,
+        -7
+       ],
+       "v": [
+        0,
+        5
+       ],
+       "a": [
+        -5.0,
+        -0.8
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "u": -5
+      },
+      {
+       "t": "L",
+       "n": "L",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -5.0,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        3.6
+       ]
+      },
+      {
+       "t": "CP",
+       "n": "C",
+       "i": [
+        8,
+        -8
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -2.8,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        -0.8
+       ],
+       "u": 4
+      },
+      {
+       "t": "R",
+       "n": "RL",
+       "i": [
+        -3,
+        3
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.0,
+        3.6
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          5,
+          0,
+          -1
+         ]
+        ]
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.98,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.332,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "D",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -3.9,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "L",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.129,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "run": [
+      "0",
+      0.25
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "panel is best at 18 V",
+     "x": 4.4,
+     "y": 0.6,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "battery is at 13 V",
+     "x": 4.4,
+     "y": -0.15000000000000002,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "5 A in   →   6.7 A out",
+     "x": 4.4,
+     "y": -0.9,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.5
+    }
+   ]
+  },
+  "d1": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [],
+     "S": [
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJL8="
+      ],
+      [
+       1.26147,
+       "dL5EvRS85bq1uYW4VbcktvS0xLOUsmOxM7ACr9Ktoaxwq0CqD6nep62mfaVMpBuj6qG5oIifWJ4nnfabxZqUmWSYM5cCltKUoZNxkkCREJDfjq+Nf4xPix+K74i/h4+GX4UwhACDGYP3g9WEs4WRhm+HTogsiQuK6YrIi6eMho1kjkOPIpABkeCRv5Kek36UXZU8lhuX+pfamLmZmJp4m1ecNp0VnvWe1J+zoJOhcqJRozCkEKXvpc6mraeMqGupSqopqwis5qzFraSugq9hsD+xHrL8stqzubSXtXW2UrcwuA657LnJuqa7hLxhvT6+2b6pvXq8Srsauum4ubeJtli1KLT3ssexlrBlrzWuBK3Tq6KqcalAqA+n3qWtpHyjS6IaoemfuJ6HnVacJZv0mcOYk5diljGVAJTPkp+RbpA9jw2O3Yysi3yKTIkciOyGvIWMhFyDdYNShDCFDobshsqHqIiHiWWKQ4sijACN3429jpyPe5BZkTiSF5P2k9WUtJWTlnKXUZgwmQ+a7prNm6yci51qnkmfKKAHoeahxaKko4OkYqVBpiCn/6fdqLypm6p6q1isN60VrvSu0q+wsI6xbbJLsym0BrXktcK2oLd9uFu5OLoVu/K7z7ysvYm+JL8="
+      ],
+      [
+       0.972615,
+       "HoQuhD2ETIRahGiEdISBhIyEl4ShhKqEs4S7hMOEyYTPhNWE2YTdhOGE5ITmhOeE6ITohOeE5oTkhOKE3oTbhNaE0YTLhMWEvoS2hK2EpISbhJCEhoR6hG6EYYRThEWENoQnhBeEB4T3g+eD2IPKg7yDr4Oig5WDiYN+g3ODaYNfg1WDTINEgzyDNYMugyeDIYMcgxeDEoMOgwuDCIMFgwODAoMBgwCDAIMAgwGDA4MEgweDCoMNgxGDFYMZgx+DJIMqgzGDOIM/g0eDUINZg2KDbIN2g4GDjIOYg6SDsYO+g8yD2YPog/eDBoQWhCaEN4RHhFeEZoR0hIKEj4SbhKeEsoS8hMaEz4TXhN6E5YTrhPGE9oT6hP6EAYUDhQSFBYUGhQWFBIUChQCF/YT5hPWE8ITqhOSE3YTVhM2ExIS7hLGEpoSahI6EgoR0hGaEWIRIhDiEKIQYhAmE+oPsg96D0YPEg7iDrIOhg5aDjIOCg3mDcINog2CDWYNSg0uDRoNAgzuDN4MzgzCDLYMrgymDJ4MmgyaDJoMmgyeDKYMrgy2DMIMzgzeDPINAg0aDS4NSg1iDYINng2+DeIOBg4qDlIOfg6qDtYPBg82D2oPng/WDA4QRhCCEMIQ/hFCEYYQ="
+      ],
+      [
+       4.86307,
+       "43vSe8N7tHume5h7jHt/e3R7aXtfe1Z7TXtFez57N3sxeyt7J3sjex97HHsaexl7GHsYexl7Gnscex57Insleyp7L3s1ezt7QntKe1N7XHtle3B7e3uGe5J7n3ute7t7ynvZe+l7+XsJfBl8KHw2fER8UXxefGt8d3yCfI18l3yhfKt8tHy8fMR8y3zSfNl833zkfOl87nzyfPV8+Hz7fP18/nz/fAB9AH0Aff98/Xz8fPl893zzfPB863znfOF83HzWfM98yHzBfLl8sHynfJ58lHyKfH98dHxofFx8T3xCfDV8J3wYfAl8+nvqe9p7yXu5e6l7mnuMe357cXtle1l7TntEezp7MXspeyJ7G3sVew97CnsGewJ7/3r9evx6+3r6evt6/Hr+egB7A3sHewt7EHsWexx7I3srezN7PHtFe097Wntme3J7fnuMe5p7qHu4e8h72Hvoe/d7BnwUfCJ8L3w8fEh8VHxffGp8dHx+fId8kHyYfKB8p3yufLV8unzAfMV8yXzNfNB803zVfNd82XzafNp82nzafNl813zVfNN80HzNfMl8xHzAfLp8tXyufKh8oHyZfJF8iHx/fHZ8bHxhfFZ8S3w/fDN8JnwZfAx8/Xvve+B70HvBe7B7n3s="
+      ],
+      [
+       11.9993,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH3/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5P7lPuU+5X7lfuW+5b7l/uX+5j7mfuZ+5r7mvub+5v7nPuc+537nfue+5/7n/ug+6D7ofuh+6L7o/uj+6T7pful+6b7pvun+6j7qPup+6r7qvur+6z7rPut+677r/uv+7D7sfuy+7L7s/u0+7X7tfu2+7f7uPu5+7r7uvu7+7z7vfu++7/7AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0Aff98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98k/uT+5T7lPuV+5X7lvuW+5f7l/uY+5j7mfuZ+5r7mvub+5v7nPud+537nvue+5/7n/ug+6H7ofui+6L7o/uk+6T7pful+6b7p/un+6j7qfup+6r7q/ur+6z7rfut+677r/uw+7D7sfuy+7P7s/u0+7X7tvu3+7f7uPu5+7r7u/u8+7z7vfu++7/7AH0="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       1.26049,
+       "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0ifER7ZXqHeal4ynfrdg12LnVPdHBzkXKycdNw9G8VbzZuVm13bJhruGrZafpoGmg7Z1tmfGWcZL1j3WL+YR9hP2BgX4BeoV3BXOJbA1sjWkRZZViGV6ZWx1XoVAlUKlNLUmxRjlCvT9BO8k0TTTVMVkt4SppJvEjeRwBHIkZFRWdEikOsQs9BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApHzGe+h6CnoseU54b3eRdrN11HT1cxdzOHJZcXpwnG+9bt5t/2wgbEFrYWqCaaNoxGflZgZmJmVHZGhjiWKpYcpg618MXy1eTV1uXI9bsFrRWfJYE1g0V1VWdlWXVLlT2lL7UR1RPlBgT4FOo03FTOdLCEsqSk1Jb0iRR7RG1kX5RBtEPkNhQoRBAAA="
+      ],
+      [
+       0.307348,
+       "/4QQiiCPLpQ6mUSeTaNTqFitW7Jct1y8WcFUxk7LRdA71S/aIN8Q5P7o6e3T8rv3oPyDAWUGRAshEPwU1RmsHoAjUigiLfAxvDaFO0xAEUXUSZROUlMOWMdcfmEzZuVqlW9CdO14U3iSdNJwE21VaZll3mEkXmtatFb+UklPlkvkRzREhEDWPCo5fzXVMS0uhirhJj0jmh/5G1oYvBQfEYQN6wlTBr0CKP+V+wP4c/Tl8FjtzelD5rviNd+w2y3YrNQt0a/NM8q4xkDDyb9TvOC4brX/sZGuJKu6p1Gk66CGnSOawZZikwSQqYxPifeFr4PBiNKN4ZLvl/qcBKIMpxKsFrEZthm7GMAUxQ/KCM//0/TY593Y4sfntOyf8Yf2bvtTADUFFgr0DtETqxiDHVkiLCf9K80wmjVkOi0/80O3SHhNOFL1Vq9baGAeZdFpgm4xc953RXeFc8ZvCWxMaJFk2GAfXWhZslX9UUpOmErnRjhDij/eOzM4iTThMDotlCnwJU4irR4NG28X0hM3EJ4MBglvBdoBR/61+iX3lvMJ8H7s9Ohs5eXhYN7d2lzX3NNe0OHMZsntxXbCAb+Nuxu4q7Q8sdCtZar8ppWjL6DMnGqZCpasklCP9oueiEeFAIM="
+      ],
+      [
+       1.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "coil current",
+       "c": "hex",
+       "hi": 1.4,
+       "lo": -0.02,
+       "r": -2,
+       "also": []
+      },
+      {
+       "n": "before the coil",
+       "c": "dec",
+       "hi": 13,
+       "lo": -1,
+       "r": 5,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.0,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.0,
+         -0.8
+        ],
+        [
+         -2.8,
+         -0.8
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         3.6
+        ],
+        [
+         -1.0,
+         3.6
+        ]
+       ],
+       "i": -3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.0,
+        3.6
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "B",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        6,
+        0
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ]
+      },
+      {
+       "t": "SW",
+       "n": "S",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        6,
+        5
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "swr": 9
+      },
+      {
+       "t": "SCH",
+       "n": "D",
+       "i": [
+        7,
+        -7
+       ],
+       "v": [
+        0,
+        5
+       ],
+       "a": [
+        -5.0,
+        -0.8
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "u": -5
+      },
+      {
+       "t": "L",
+       "n": "L",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -5.0,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        3.6
+       ]
+      },
+      {
+       "t": "CP",
+       "n": "C",
+       "i": [
+        8,
+        -8
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -2.8,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        -0.8
+       ],
+       "u": 4
+      },
+      {
+       "t": "R",
+       "n": "RL",
+       "i": [
+        -3,
+        3
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.0,
+        3.6
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          5,
+          0,
+          -1
+         ]
+        ]
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.98,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.332,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "D",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -3.9,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "L",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.129,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "run": [
+      "0",
+      0.25
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "in:   12 V · 0.45 A  =  5.4 W",
+     "x": 4.4,
+     "y": 0.6,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "out:   5 V · 1 A  =  5 W",
+     "x": 4.4,
+     "y": -0.15000000000000002,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "in the gaps, the source gives nothing",
+     "x": 4.4,
+     "y": -0.9,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.38
+    }
+   ]
+  },
+  "d2": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [],
+     "S": [
+      [
+       0.365579,
+       "sP8z/bb6OPi79T3zv/BB7sPrRenH5kjkyuFM383cT9rR11LV1NJV0NfNWMvayFzG3cNfweG+Y7zluWe36rRssu6vca30qneo+qV9owChhJ4InIyZEJeUlBmSno8jjaiKLoi0hTqDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsP8y/bP6Nfi29TfzuPA57rrrOum75jvkvOE8373cPdq+1z7Vv9I/0L/NQMvAyEHGwcNCwcO+Q7zEuUW3xrRIssmvSq3Mqk6o0KVSo9SgVp7Zm1yZ35ZilOaRaY/tjHKK9od7hQCDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsP8="
+      ],
+      [
+       0.365579,
+       "sP8z/bb6OPi79T3zv/BB7sPrRenH5kjkyuFM383cT9rR11LV1NJV0NfNWMvayFzG3sNfweG+Y7zluWe36rRssu6vca30qneo+qV9owChhJ4InIyZEJeUlBmSno8jjaiKLoi0hTqDK4XBiViO75KFlxycs6BKpeGpeK4Ps6W3PLzSwGjF/smUzinTvtdS3ObgeeUM6p7uLvO990r8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsP8y/bP6Nfi29TfzuPA57rrrOum75jvkvOE8373cPdq+1z7Vv9I/0L/NQMvAyEHGwcNCwcO+Q7zEuUW3xrRIssmvSq3Mqk6o0KVSo9SgVp7Zm1yZ35ZilOaRaY/tjHKK9od7hQCD74SFiRqOsJJGl9ubcaAHpZ2pMq7Isl6387uIwB3FsslHztvSbtcC3JXgJ+W46Unu2PJn9/L7AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsP8="
+      ],
+      [
+       0.12791,
+       "r4Ozg7eDu4O+g8KDxYPHg8qDzIPOg9CD0YPSg9OD1IPVg9WD1YPUg9SD04PSg9GDz4PNg8uDyYPGg8ODwIO9g7mDtYOxg62DqIOjg56DmYOTg42Dh4OBg3qDc4Nsg2WDXYNVg02DRYM9gzaDL4MpgyODHYMYgxSDEIMMgwmDBoMEgwKDAYMAgwCDAIMBgwKDBIMGgwiDC4MOgxKDFoMbgx+DJIMogy2DMYM2gzqDPoNDg0eDTINQg1WDWYNdg2KDZoNrg2+DdIN4g3yDgYOFg4qDjoOTg5eDm4Ogg6SDqYOtg7KDtoO6g7+Dw4PIg8yD0IPVg9mD3IPgg+OD5oPpg+uD7oPvg/GD84P0g/WD9YP2g/aD9oP2g/WD9IPzg/KD8IPug+yD6oPng+SD4YPeg9qD1oPSg86DyYPEg7+DuoO0g66DqIOig5uDlIONg4aDfoN2g26DZoNeg1aDUINJg0ODPoM5gzSDMIMsgymDJ4MkgyODIYMhgyCDIIMhgyKDI4MlgyiDK4MugzKDNoM7gz+DRINIg0yDUYNVg1qDXoNjg2eDa4Nwg3SDeYN9g4KDhoOKg4+Dk4OYg5yDoYOlg6mDroOyg7eDu4O/g8SDyIPNg9GD1oPag96D44Png+yD8IM="
+      ],
+      [
+       7.67457,
+       "UXxNfEl8RXxCfD58O3w5fDZ8NHwyfDB8L3wufC18LHwsfCt8K3wsfCx8LXwufDB8MXwzfDV8N3w6fD18QHxDfEd8S3xPfFN8WHxdfGJ8Z3xtfHN8eXx/fIZ8jXyUfJt8o3yrfLN8u3zDfMp80XzYfN1843zofOx88Hz0fPd8+nz8fP58/3wAfQB9AH3/fP58/Xz7fPh89XzyfO586nzlfOF83HzYfNN8z3zLfMZ8wny9fLl8tHywfKx8p3yjfJ58mnyVfJF8jHyIfIR8f3x7fHZ8cnxufGl8ZXxgfFx8V3xTfE98SnxGfEF8PXw4fDR8MHwrfCd8JHwgfB18GnwXfBV8E3wRfA98DnwMfAt8C3wKfAp8CnwLfAt8DHwNfA58EHwSfBR8FnwZfBx8H3wifCZ8KnwufDJ8N3w8fEF8RnxMfFJ8WHxefGV8bHxzfHt8gnyKfJJ8m3yifKp8sXy3fL18wnzHfMx80HzUfNd82nzcfN1833zgfOB84HzffN583XzbfNh81XzSfM58ynzFfMF8vXy4fLR8r3yrfKZ8onyefJl8lXyQfIx8h3yDfH98enx2fHF8bXxofGR8YHxbfFd8UnxOfEp8RXxBfDx8OHwzfC98K3wmfCJ8HXwZfBV8EHw="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0Aff98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP986fvs++778fv0+/f7+/v++wL8BfwJ/A78EvwX/Bz8Ivwo/C/8Nvw+/Ej8U/xg/HD8hfyj/Nr840/gT95P20/YT9VP0k/PT81Pyk/HT8RPwU++T7tPuU+2T7NPsE+tT6pPqE+lT6JPn0+cT5lPl0+UT5FPjk+LT4lPhk+DT4BPfU96T3hPdU9yT29PAH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0Aff98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP98/3z/fP986fvs++778fv0+/f7+vv++wH8BfwJ/A38EvwX/Bz8Ifwn/C78Nfw+/Ef8Uvxf/G/8g/yg/NT8pUHMT8lPxk/ET8FPvk+7T7hPtU+zT7BPrU+qT6dPpE+iT59PnE+ZT5ZPk0+RT45Pi0+IT4VPgk+AT31Pek93T3RPck9vT2xPaU9mT2NPYU9eT1tPAH0="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       0.35992,
+       "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxHwbeHJzyG4fanZlzGAjXHpX0FInTn5J1UQsQIQ72zYzMowt5Cg9JJcf8RpMFqgRBQ1kCMUDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH1YeLBzCG9garhlD2FnXL9XF1NvTsdJH0V3QNA7KTeCMtstNSmPJOofRRuhFv4RXA28CB4EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+      ],
+      [
+       0.238108,
+       "sr2HwVvFMMkFzdrQr9SE2FncLuAD5NjnrOuB71bzKvf/+tP+pwJ7Bk8KIw72EcoVnRlwHUIhFSXnKLksijBbNCw4/TvNP51DbEc7SwpP2FKmVnNaQF4NYtllpGlvbTlxA3XMeJV8l3mHcnhraGRZXUpWO08tSB5BEDoDM/Yr6STdHdEWxg+8CLIBqvqi85vsluWR3o/XjtCQyZbC5rzovOu87bzvvPK89Lz3vPm8+7z+vAC9Ar0FvQe9Cr0MvQ69Eb0TvRa9GL0avR29H70hvSS9Jr0pvSu9Lb0wvTK9NL03vTm9PL0+vUC9Q71FvUe9xL2bwXHFSMkfzfXQzNSj2HncUOAn5P3n1Our74HzV/cu+wT/2gKwBoUKWw4wEgUW2hmvHYMhVyUrKf8s0jClNHg4SjwcQO1Dv0ePS2BPMFP/Vs5anV5rYjlmBmrTbZ9xanU1eQB9A3r1cuhr2mTMXb9Wsk+lSJhBjDqAM3UsaiVfHlUXTBBDCTwCNfsv9CntJuYj3yLYI9Enyi7D97z5vPy8/rwAvQO9Bb0IvQq9DL0PvRG9E70WvRi9G70dvR+9Ir0kvSe9Kb0rvS69ML0yvTW9N706vTy9Pr1BvUO9Rb1IvUq9Tb1PvVG9VL1WvVi91b0="
+      ],
+      [
+       1.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "coil current",
+       "c": "hex",
+       "hi": 1.4,
+       "lo": -0.02,
+       "r": -2,
+       "also": []
+      },
+      {
+       "n": "output",
+       "c": "bin",
+       "hi": 13,
+       "lo": 0,
+       "r": 4,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.0,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.0,
+         -0.8
+        ],
+        [
+         -2.8,
+         -0.8
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.8,
+         3.6
+        ],
+        [
+         -1.0,
+         3.6
+        ]
+       ],
+       "i": -3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.0,
+        3.6
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -2.8,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "B",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        6,
+        0
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ]
+      },
+      {
+       "t": "SW",
+       "n": "S",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        6,
+        5
+       ],
+       "a": [
+        -7.2,
+        3.6
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "swr": 9
+      },
+      {
+       "t": "SCH",
+       "n": "D",
+       "i": [
+        7,
+        -7
+       ],
+       "v": [
+        0,
+        5
+       ],
+       "a": [
+        -5.0,
+        -0.8
+       ],
+       "b": [
+        -5.0,
+        3.6
+       ],
+       "u": -5
+      },
+      {
+       "t": "L",
+       "n": "L",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -5.0,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        3.6
+       ]
+      },
+      {
+       "t": "CP",
+       "n": "C",
+       "i": [
+        8,
+        -8
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -2.8,
+        3.6
+       ],
+       "b": [
+        -2.8,
+        -0.8
+       ],
+       "u": 4
+      },
+      {
+       "t": "R",
+       "n": "RL",
+       "i": [
+        -3,
+        3
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.0,
+        3.6
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          6,
+          0,
+          0
+         ]
+        ]
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.98,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.332,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "D",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -3.9,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "L",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.129,
+       "y": 1.4,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "run": [
+      "0",
+      0.25
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "coil current falls to ZERO",
+     "x": 4.4,
+     "y": 0.6,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "then the formula is wrong",
+     "x": 4.4,
+     "y": -0.15000000000000002,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "output climbs,  controller waits",
+     "x": 4.4,
+     "y": -0.9,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.42
+    }
+   ]
+  },
+  "home": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 3.7,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.1",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 3.7,
+     "size": 0.8,
+     "v": [
+      [
+       "1",
+       "0.1",
+       "dec"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "24 V in,  duty cycle 50 %:   out?",
+     "x": -2.6,
+     "y": 3.7,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.4162696098505218
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 1.9500000000000002,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.2",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 1.9500000000000002,
+     "size": 0.8,
+     "v": [
+      [
+       "2",
+       "0.2",
+       "hex"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "3.3 V out of 12 V:   duty cycle?",
+     "x": -2.6,
+     "y": 1.9500000000000002,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.43475746832660006
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 0.20000000000000018,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.3",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 0.20000000000000018,
+     "size": 0.8,
+     "v": [
+      [
+       "3",
+       "0.3",
+       "bin"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "10 W out,  90 %:   how much heat?",
+     "x": -2.6,
+     "y": 0.20000000000000018,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.38226289829069904
+    },
+    {
+     "k": "txt",
+     "t": "24 · 0.5",
+     "x": 6.1,
+     "y": 3.7,
+     "at": "0",
+     "c": "dec",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "3.3 ÷ 12",
+     "x": 6.1,
+     "y": 1.95,
+     "at": "0",
+     "c": "hex",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "10 ÷ 0.9 − 10",
+     "x": 6.1,
+     "y": 0.2,
+     "at": "0",
+     "c": "bin",
+     "h": 0.4
+    }
+   ]
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "loss",
+  "d1",
+  "d2",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.9,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "On the left, a switch that opens and closes a hundred thousand times per second. |On the right, a calm five volts. In between, only three parts. |And more than nine tenths of the energy arrive. This circuit is inside every computer, every car and every phone: the buck converter.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome to Get Your Roots. |Today we take one single cycle of a hundredth of a millisecond, and stretch it to several seconds. You'll see who feeds the load at which moment, and you'll choose every part yourself.",
+   "cap": ""
+  },
+  {
+   "scene": "parts",
+   "say": "It sits between the battery and a chip that needs five volts. |The switch chops. In reality, it's a transistor. |The coil is the flywheel: its current can't jump. |The diode is a second way, for the time when the switch is open. |And the capacitor smooths what's left. Three of these four parts you know from the filter. Only the switch is new.",
+   "cap": "Switch, coil, diode, capacitor"
+  },
+  {
+   "scene": "on",
+   "say": "The switch closes. |Now one end of the coil has twelve volts, and the other one five. So there are seven volts across it. |The coil doesn't let its current jump, but it climbs like a ramp, from zero point seven to one point three ampere. |During this time, the source does two jobs: it feeds the load, and it loads energy into the magnetic field. The diode is shut, its upper side is at plus twelve.",
+   "cap": "The source feeds, the coil loads"
+  },
+  {
+   "scene": "off",
+   "say": "The switch opens, and the source is cut off. |But the coil says: my current must go on! It turns its voltage around, pulls the current up through the diode, and pushes it into the load. |Now there are five volts across it, in the other direction, plus a bit for the diode. |So the current goes down again, from one point three to zero point seven. The load is fed only from the magnetic field. It never notices that the source was gone.",
+   "cap": "Now the coil feeds the load alone"
+  },
+  {
+   "scene": "bal",
+   "say": "Nobody told the circuit to make five volts. Why does it stop there? |While it's closed, the current climbs: seven volts, for forty two percent of the time. |While it's open, it falls: five volts, for fifty eight percent. |Both areas are equal, so after a cycle, the current is exactly where it was. If the output was lower, it'd climb more than it falls, and the output would rise. It finds the balance by itself. |And if you solve that, you get the simplest formula in power electronics: output equals duty cycle times input.",
+   "cap": "Climb and fall must be equal"
+  },
+  {
+   "scene": "three",
+   "say": "The same circuit, three times. |A quarter of the time closed: three volts, for a small processor. |Forty two percent: five volts, for USB. |Seventy five percent: nine volts, for fast charging. |Our real circuit gives four point eight, not five, because of the diode. So a small controller measures the output, and makes the duty cycle a little longer. If the battery gets weaker, it does the same. That's negative feedback again.",
+   "cap": "Only the time changes"
+  },
+  {
+   "scene": "coil",
+   "say": "How big must the coil be? The ripple of its current is the voltage, times the time, divided by the inductance. |At one hundred kilohertz and fifty microhenry: zero point six ampere, up and down. |Twice the coil: half the ripple. |Or five times the frequency: five times less. |Engineers choose about a third of the load current. A bigger coil would be smoother, but heavy and slow. For one ampere, we'd take one hundred microhenry, a part as small as a pea.",
+   "cap": "Bigger coil or faster switch"
+  },
+  {
+   "scene": "cap",
+   "say": "The capacitor only has to take the part of the current that goes up and down, not the whole load. |So ten microfarad are enough, for a ripple of only seven hundredths of a volt. |Behind a fifty hertz rectifier, you'd need thousands of times more. Compare it with the green line: it's almost straight. |Take a ceramic one, not an old electrolytic one. A hundred thousand pulses per second would heat it up, and dry it out.",
+   "cap": "Only the ripple, not the load"
+  },
+  {
+   "scene": "loss",
+   "say": "More than ninety percent, but where's the rest? |Mostly in the diode: zero point four volts, times one ampere, for fifty eight percent of the time. |So modern chips replace the diode by a second transistor, that closes exactly when the first one opens. It loses ten times less. That's called synchronous. |Together with the coil and the switching, about zero point four watts are lost for five watts at the output. |The linear one would burn seven. That's why the chip in your phone doesn't need a heat sink.",
+   "cap": "The diode is the biggest thief"
+  },
+  {
+   "scene": "ex1",
+   "say": "Look at a computer motherboard, next to the processor. There's a row of gray cubes. |The processor needs only one point one volts, but more than one hundred ampere, as much as a welding machine! |No single coil can do that. So eight to sixteen buck converters work together, and each one starts a little later than the one before. Their ripples cancel each other. |Each gray cube is the coil of one of them. If the processor wants more power, they react within microseconds.",
+   "cap": "A team of buck converters"
+  },
+  {
+   "scene": "ex2",
+   "say": "Remember the solar cell: it only gives its maximum power at one certain voltage. |A panel on a camper is best at eighteen volts. |But the battery has thirteen. If you connect them directly, the panel is pulled down, and a quarter of the power is lost. |With a buck converter in between, the panel stays at eighteen volts and five ampere, and the battery gets thirteen volts, but almost seven ampere. The controller changes the duty cycle all day long, and searches for the best point.",
+   "cap": "Fewer volts, more ampere"
+  },
+  {
+   "scene": "d1",
+   "say": "One ampere comes out. But if you measure at the battery, you only see zero point four five! |That's five point four watts in, |and five watts out. So there's no energy from nothing. |The source only gives current while the switch is closed. In the gaps, the same current goes in a circle, through the diode and the coil. A linear regulator can't do this: there, the input current is always as large as the output current.",
+   "cap": "Power counts, not ampere"
+  },
+  {
+   "scene": "d2",
+   "say": "If the load takes only a few milliampere, something new happens. |The coil is empty before the cycle is over. Its current stays at zero for a while, and the diode shuts. |Now the simple formula doesn't fit any more, and the output climbs far above five volts. |So the controller makes much shorter pulses, or leaves some of them out completely. That's why some chargers whistle quietly, when nothing's connected: they skip pulses, and that makes a tone you can hear.",
+   "cap": "The coil runs empty"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |One: a buck converter gets twenty four volts, with a duty cycle of fifty percent. What comes out? |Two: you need three point three volts out of twelve. Which duty cycle? |Three: it gives ten watts, with an efficiency of ninety percent. How many watts become heat?",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "The buck can only go down. But a power bank has a battery with three point seven volts, and gives five! Take the same four parts, and connect them in another order. That's the boost converter. This is Get Your Roots. See you there.",
+   "cap": "Next: the boost converter"
+  }
+ ]
+}

@@ -237,3 +237,8 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an46 Transistor regulator | two knobs of a lab supply, shunt regulator of a motorcycle |
 | an47 Regulator chips | hot regulator on an Arduino board, laser line level with a fixed current |
 | an48 Power supply | fire alarm center with battery and diode, silent supplies in a sound studio |
+| an49 Multiplier | mosquito racket, metro card, 115/230 V switch of old computers, atom splitting 1932 |
+| an50 Linear or switching | screen brightness by chopping, 60 W laptop charger against a 50 Hz transformer |
+| an51 Buck | gray cubes of a processor supply (many phases), solar charge controller that finds the best point |
+| an52 Boost | power bank, LED rows behind a phone screen, power factor correction behind the bridge |
+| an53 Buck-boost | headphone chip with its own minus, car with start-stop, four-switch converter for a phone battery |

@@ -35,6 +35,7 @@ class Ckt:
         (x0, y0), (x1, y1) = q["a"], q["b"]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; ver = abs(y1 - y0) > abs(x1 - x0); at = q["at"] or "0"; off = q["off"]
         w = dict(BAT=.75, V=.75, AC=.85, PULSE=.85, LAMP=.75, MOT=.8, AM=.7, VM=.7, I=.7, SPK=.8, BOX=.9, LED=1.0, PD=1.0, LDR=.8).get(q["t"], .5)
         L = [z for z in (nm, tx) if z]
+        if not ver and q["t"] in ("C", "CP"): w = .74
         for i, z in enumerate(L):
             c = "white" if z == nm else "dec"
             if ver: d = (0 if len(L) < 2 else .3 - .6 * i); W = wid(z, h); s.labs.append(dict(x=round(cx + side * (w + W / 2), 3), y=round(cy + d, 3), h=h, c=c, v=[[z, at]], of=(q["n"], z == tx), off=off, side=side, x0=cx + side * w))
@@ -341,6 +342,7 @@ class Ckt:
         PT = []
         for p in s.P:
             o = dict(t=p["t"], n=p["n"], i=[ref([z[p["n"]][j] for z in I]) for j in range(len(p["pins"]))], v=[vref(q) for q in p["pins"]])
+            if p["k"].get("hid"): o["hid"] = 1  # a part of the calculation that nobody sees (the magnetizing coil of a transformer)
             for k in ("a", "b", "c", "fl", "s", "up", "ct", "hh", "at", "off"):
                 if p.get(k) is not None and not (k in ("fl", "s") and p[k] == 1): o[k] = p[k]
             if p["t"] in ("C", "CP", "D", "Z", "LED", "SCH", "PD", "VAR", "TUN", "SOL"): o["u"] = ref(s._sig(f"V({p['n']})", X, I))
