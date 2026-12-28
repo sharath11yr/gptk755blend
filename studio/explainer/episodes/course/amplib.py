@@ -76,3 +76,12 @@ def MIR(v=12, rr=11300, rl=2000, b=100, area=1, va=None, link=True, lr=None, lo=
     c.R((-1.6, 4.6), (-1.6, 1.9), "RL", rl, nm="", vt=R_(rl) if lo is None else lo)
     c.R((-1.6, .1), (-1.6, -.8), "RE", re2, nm="", vt=R_(re2)) if re2 else c.wire((-1.6, .1), (-1.6, -.8))
     return c.wire((-5.6, -.8), (-1.6, -.8)).wire((-1.6, -.8), (1.0, -.8))
+def HLP(v=12, rr=10700, rl=2000, b=100, va=None, lab3="Q3"):
+    """mirror with a helper: Q3 gives the base currents, taken from plus"""
+    c = MIR(v, rr, rl, b, va=va, link=False)
+    return c.NPN((-3.95, 2.7), lab3, nm=lab3, b=b, lx=-2.85).wire((-5.6, 2.7), (-4.85, 2.7)).wire((-3.6, 3.6), (-3.6, 4.6)).wire((-3.6, 1.8), (-3.6, 1.0))
+def WIL(v=12, rr=10700, rl=2000, b=100, va=None):
+    """Wilson mirror: Q3 stands on Q2 and carries the load"""
+    c = Ckt().BAT((1.0, 4.7), (1.0, -.8), "V", v, nm="", vt=f"{v:g} V").wire((1.0, 4.7), (-1.6, 4.7)).wire((-1.6, 4.7), (-5.6, 4.7)).R((-5.6, 4.7), (-5.6, 2.5), "RR", rr, nm="", vt=R_(rr)).R((-1.6, 4.7), (-1.6, 3.4), "RL", rl, nm="", vt=R_(rl))
+    c.NPN((-5.25, .7), "Q1", nm="Q1", b=b, fl=-1, va=va, lx=-6.55).NPN((-1.95, .7), "Q2", nm="Q2", b=b, va=va).NPN((-1.95, 2.5), "Q3", nm="Q3", b=b, va=va).wire((-5.6, 2.5), (-5.6, 1.6)).wire((-5.6, 2.5), (-2.85, 2.5))
+    return c.wire((-5.6, -.2), (-5.6, -.8)).wire((-1.6, -.2), (-1.6, -.8)).wire((-3.6, .7), (-4.35, .7)).wire((-3.6, .7), (-2.85, .7)).wire((-1.6, 1.6), (-3.6, 1.6)).wire((-3.6, 1.6), (-3.6, .7)).wire((-5.6, -.8), (-1.6, -.8)).wire((-1.6, -.8), (1.0, -.8))
