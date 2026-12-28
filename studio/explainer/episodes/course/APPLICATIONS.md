@@ -255,3 +255,9 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an64 Why a transistor | first transistor hearing aids, plant sensor with two nails and an LED, chip pin and motor |
 | an65 NPN from the inside | 77 GHz car radar with a 20 nm base, first pocket radios with two metal drops on germanium |
 | an66 PNP | push-pull pair behind a speaker, puddle light in a car door, 3.3 V chip that can't shut a 12 V PNP |
+| an67 Alpha, beta | seven Darlington pairs for air conditioner flaps, finger lights a lamp, hFE socket of a multimeter, BC547 letters A B C |
+| an68 Three states | Apollo guidance computer built from NOR chips with only cut-off and saturation, cooling ribs of a car radio, kitchen tap |
+| an69 Curves | curve tracer finds fake audio transistors, temperature sensor inside a processor (10 to 100 microampere step) |
+| an70 Transistor switch | Wi-Fi socket (chip, transistor, relay, 2300 W), shaking game controller |
+| an71 Load line, Q point | hot class A hi-fi amplifier (72 mW for silence), baby monitor on two old cells |
+| an72 Q moves | ballast resistors in the transistor of a radio mast, germanium car radio in the summer sun |
