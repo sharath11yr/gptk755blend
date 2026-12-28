@@ -270,3 +270,6 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an79 How it amplifies | geophone that hears footsteps and earthquakes, needle of a record player |
 | an80 Coupling capacitors | one cable to a satellite dish (18 V up, 1 mV down), the pop of an old stereo |
 | an81 Bypass capacitor | treble booster pedal, old radio that got quiet though all voltages are right |
+| an82 Small-signal model | AC analysis of every chip simulator, loudness by a control current (studio compressor, synthesizer) |
+| an83 Hybrid-pi | gm of the crystal oscillator on a controller board, pacemaker amplifier with 1 µA for ten years |
+| an84 h-parameters | S-parameters of Wi-Fi amplifier chips, component tester that finds B, C, E by six tries |

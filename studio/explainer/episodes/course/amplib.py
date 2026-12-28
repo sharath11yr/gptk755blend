@@ -21,3 +21,17 @@ def pp(q, **k):
     """smallest and biggest value of a quantity with the signal running"""
     fr = k.get("fr", 1000); c = AMP(**k); c.tr(2 / fr, per=1 / fr, warm=k.pop("warm", 20) / fr if 0 else 20 / fr, n=120, dt=1 / fr / 60); w = c.wave(q); return float(min(w)), float(max(w))
 def gain(**k): a, b = pp("V(RL)" if k.get("rl") else "V(Q1.C)", **k); return (b - a) / 2 / k.get("peak", .005)
+def TM(re=13.7, rb=8250, rc=2200, b=100, peak=.005, fr=1000, tq=("re", "α · ie")):
+    """T-model: re from base to emitter, current source from collector to base"""
+    s = sine(peak, fr); c = Ckt().AC((-7.0, 1.6), (-7.0, -.8), "S", s, nm="", vt="").wire((-7.0, 1.6), (-5.2, 1.6)).R((-5.2, 1.6), (-5.2, -.8), "RB", rb, nm="", vt="R1 ∥ R2").wire((-5.2, 1.6), (-2.9, 1.6))
+    c.I((-2.9, 4.2), (-2.9, 1.6), "IC", lambda t: s(t) / re * b / (b + 1), nm="", vt=tq[1]).R((-2.9, 1.6), (-2.9, -.8), "re", re, nm="", vt=tq[0]).wire((-2.9, 4.2), (.2, 4.2)).R((.2, 4.2), (.2, -.8), "RC", rc, nm="", vt="RC")
+    return c.wire((-7.0, -.8), (-5.2, -.8)).wire((-5.2, -.8), (-2.9, -.8)).wire((-2.9, -.8), (.2, -.8)).gnd((-5.2, -.8)).text("B", -3.3, 2.0, .46, "hex").text("C", -2.9, 4.7, .46, "bin").text("E", -2.4, -1.25, .46, "oct")
+def PIM(rpi=1380, gm=.0727, rb=8250, rc=2200, ro=None, peak=.005, fr=1000, tq=("rπ", "gm · v"), rh=None):
+    """hybrid-pi model: rpi from base to emitter, current source from collector to emitter"""
+    s = sine(peak, fr); c = Ckt().AC((-7.2, 3.4), (-7.2, -.8), "S", s, nm="", vt="").wire((-7.2, 3.4), (-6.0, 3.4)).R((-6.0, 3.4), (-6.0, -.8), "RB", rb, nm="", vt="RB").wire((-6.0, 3.4), (-4.3, 3.4)).R((-4.3, 3.4), (-4.3, -.8), "rp", rpi, nm="", vt=tq[0])
+    c.I((-2.7, 3.4), (-2.7, -.8), "IC", lambda t: s(t) * gm, nm="", vt=tq[1])
+    if ro: c.R((-.3, 3.4), (-.3, -.8), "ro", ro, nm="", vt="").text(tq[2], -.3, 3.9, .46, "dec").text("RC", 1.5, 3.9, .46, "dec").wire((-2.7, 3.4), (-.3, 3.4)).wire((-.3, 3.4), (1.5, 3.4)); x = 1.5
+    else: c.wire((-2.7, 3.4), (.2, 3.4)); x = .2
+    c.R((x, 3.4), (x, -.8), "RC", rc, nm="", vt="" if ro else "RC").wire((-7.2, -.8), (-6.0, -.8)).wire((-6.0, -.8), (-4.3, -.8)).wire((-4.3, -.8), (-2.7, -.8)).wire((-2.7, -.8), (x, -.8)).gnd((-6.0, -.8))
+    return c.text("B", -4.3, 3.9, .46, "hex").text("C", -2.7, 3.9, .46, "bin").text("E", -3.5, -1.25, .46, "oct")
+def MW(c, st, rows, cyc=2, fr=1000, at="0", sc=None, ir=4e-4): return c.tr(cyc / fr, st, per=1 / fr, n=60 * cyc, dt=1 / fr / 60, rows=[dict(q=q, k=1e3 if q == "V(S)" else 1, n=n, c=c_, lo=lo, hi=hi) for q, n, c_, lo, hi in rows], sc=sc or SCO, at=at, ir=ir)
