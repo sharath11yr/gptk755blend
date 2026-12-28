@@ -273,3 +273,6 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an82 Small-signal model | AC analysis of every chip simulator, loudness by a control current (studio compressor, synthesizer) |
 | an83 Hybrid-pi | gm of the crystal oscillator on a controller board, pacemaker amplifier with 1 µA for ten years |
 | an84 h-parameters | S-parameters of Wi-Fi amplifier chips, component tester that finds B, C, E by six tries |
+| an85 Common emitter | receiver coil of an airport metal detector, the four-transistor pocket radio |
+| an86 Common base | moving-coil record needle, light receiver behind the photodiode of a DVD player |
+| an87 Emitter follower | Zener with follower inside a voltage regulator, condenser microphone with 1 GΩ capsule |

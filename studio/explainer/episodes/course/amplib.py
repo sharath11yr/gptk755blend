@@ -35,3 +35,19 @@ def PIM(rpi=1380, gm=.0727, rb=8250, rc=2200, ro=None, peak=.005, fr=1000, tq=("
     c.R((x, 3.4), (x, -.8), "RC", rc, nm="", vt="" if ro else "RC").wire((-7.2, -.8), (-6.0, -.8)).wire((-6.0, -.8), (-4.3, -.8)).wire((-4.3, -.8), (-2.7, -.8)).wire((-2.7, -.8), (x, -.8)).gnd((-6.0, -.8))
     return c.text("B", -4.3, 3.9, .46, "hex").text("C", -2.7, 3.9, .46, "bin").text("E", -3.5, -1.25, .46, "oct")
 def MW(c, st, rows, cyc=2, fr=1000, at="0", sc=None, ir=4e-4): return c.tr(cyc / fr, st, per=1 / fr, n=60 * cyc, dt=1 / fr / 60, rows=[dict(q=q, k=1e3 if q == "V(S)" else 1, n=n, c=c_, lo=lo, hi=hi) for q, n, c_, lo, hi in rows], sc=sc or SCO, at=at, ir=ir)
+def CBA(peak=.005, fr=1000, r1=47e3, r2=1e4, rc=2200, re=680, b=100, v=12, ci=1e-4, cb=1e-5, lab=True, src=0):
+    """common base: the signal comes to the emitter, CB holds the base still"""
+    t = lambda q: q if lab else ""
+    c = Ckt().BAT((.9, 4.4), (.9, -.8), "V", v, nm="", vt=f"{v:g} V").wire((.9, 4.4), (-3.25, 4.4)).wire((-3.25, 4.4), (-5.6, 4.4)).R((-3.25, 4.4), (-3.25, 2.8), "RC", rc, nm="", vt=t(R_(rc))).wire((-3.25, 2.8), (-3.25, 2.5)).NPN((-3.6, 1.6), "Q1", nm="", b=b).wire((-5.6, 1.6), (-4.5, 1.6))
+    c.R((-5.6, 4.4), (-5.6, 1.6), "R1", r1, nm="", vt=t(R_(r1))).R((-5.6, 1.6), (-5.6, -.8), "R2", r2, nm="", vt=t(R_(r2))).wire((-7.0, 1.6), (-5.6, 1.6)).C((-7.0, 1.6), (-7.0, -.8), "CB", cb, nm="", vt="").wire((-7.0, -.8), (-5.6, -.8))
+    c.R((-3.25, .7), (-3.25, -.8), "RE", re, nm="", vt=t(R_(re))).wire((-5.6, -.8), (-3.25, -.8)).wire((-3.25, -.8), (-.6, -.8)).wire((-.6, -.8), (.9, -.8)).C((-3.25, .7), (-.6, .7), "C1", ci, nm="", vt="").AC((-.6, .7), (-.6, -.8), "S", sine(peak, fr), nm="", vt="")
+    return c
+def CCA(peak=2, fr=1000, r1=1e5, r2=15e4, re=2200, b=100, v=12, c1=1e-5, c2=1e-3, rl=None, lab=True):
+    """common collector (emitter follower): collector at plus, output at the emitter"""
+    t = lambda q: q if lab else ""
+    c = Ckt().BAT((.9, 4.4), (.9, -.8), "V", v, nm="", vt=f"{v:g} V").wire((.9, 4.4), (-3.25, 4.4)).wire((-3.25, 4.4), (-5.4, 4.4)).wire((-3.25, 4.4), (-3.25, 3.3)).NPN((-3.6, 2.4), "Q1", nm="", b=b).wire((-5.4, 2.4), (-4.5, 2.4))
+    c.R((-5.4, 4.4), (-5.4, 2.4), "R1", r1, nm="", vt=t(R_(r1)), side=-1).R((-5.4, 2.4), (-5.4, -.8), "R2", r2, nm="", vt=t(R_(r2))).AC((-7.2, 2.4), (-7.2, -.8), "S", sine(peak, fr), nm="", vt="").wire((-7.2, -.8), (-5.4, -.8)).C((-7.2, 2.4), (-5.4, 2.4), "C1", c1, nm="", vt="")
+    c.R((-3.25, 1.5), (-3.25, -.8), "RE", re, nm="", vt=t(R_(re))).wire((-5.4, -.8), (-3.25, -.8)).wire((-3.25, -.8), (.9, -.8))
+    if rl: c.C((-3.25, 1.5), (-1.0, 1.5), "C2", c2, nm="", vt="").R((-1.0, 1.5), (-1.0, -.8), "RL", rl, nm="", vt=t(R_(rl)))
+    return c
+def RUN(c, st, rows, fr=1000, cyc=2, at="0", ir=2e-3, warm=20): return c.tr(cyc / fr, st, per=1 / fr, warm=warm / fr, n=60 * cyc, dt=1 / fr / 60, rows=[dict(q=q, k=1e3 if q[0] == "I" or n.endswith("mV") else 1, n=n, c=c_, lo=lo, hi=hi) for q, n, c_, lo, hi in rows], sc=SCO, at=at, ir=ir)
