@@ -252,3 +252,6 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an61 Clampers | bootstrap in a drone motor driver, black level of a security camera |
 | an62 Solved problems | microphone input of a mixing desk with filter and clipper |
 | an63 Decibel, Bode | noise cancelling headphones, volume display that counts backwards, telephone band |
+| an64 Why a transistor | first transistor hearing aids, plant sensor with two nails and an LED, chip pin and motor |
+| an65 NPN from the inside | 77 GHz car radar with a 20 nm base, first pocket radios with two metal drops on germanium |
+| an66 PNP | push-pull pair behind a speaker, puddle light in a car door, 3.3 V chip that can't shut a 12 V PNP |
