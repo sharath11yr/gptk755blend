@@ -222,3 +222,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an31 Diode speed | 1N4007 in a phone charger burns, hum in an AM radio, protection diode on USB data |
 | an32 Zener | 12 V door contact into a 3.3 V car computer, battery lamp with a 9.1 V Zener, 5.1-5.6 V references |
 | an33 Schottky | bypass diodes in a solar panel, toll tag without a battery, 74S and 74LS chips |
+| an34 LED | infrared remote control seen by a phone camera, pulse sensor of a watch, LED lamp against bulb |
+| an35 Light to current | camera pixels, avalanche photodiode at a glass fiber, smoke detector, solar roof |
+| an36 Special diodes | laser distance meter and mirrors on the moon, CD/DVD/Blu-ray, phase locked loop with a varactor |
+| an37 Datasheet | SMD codes M7/SS34/T4, inrush current of a charger, fake diodes |
