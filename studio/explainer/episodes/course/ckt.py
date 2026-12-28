@@ -58,6 +58,9 @@ class Ckt:
         """op-amp; up = the input that stands at the top. pins + - O"""
         x, y = c; T, B = key((x - 1.15 * k, y + .5 * k)), key((x - 1.15 * k, y - .5 * k)); P = [B, T] if up == "-" else [T, B]
         s.P.append(dict(t="OA", n=n, c=key(c), s=k, up=up, pins=[*P, key((x + 1.25 * k, y))], names="+-O", at=at, off=None, k=dict(vs=vs, lo=-vs if lo is None else lo, **par))); s.vals[n] = None; return s
+    def REG(s, c, name="L7805", vref=5.0, n="U1", neg=False, drop=2.0, iq=5e-3, at=None):
+        """regulator chip with the middle c. pins I (left), O (right), G (below; the ADJ leg of an LM317). vref = V between O and G; neg = 79xx"""
+        x, y = c; s.P.append(dict(t="REG", n=n, c=key(c), pins=[key((x - 1.5, y)), key((x, y - 1.2)), key((x + 1.5, y))], names="IGO", at=at, off=None, k=dict(vref=vref, w=-1 if neg else 1, drop=drop, iq=iq, name=name))); s.vals[n] = None; return s
     def TR(s, c, n="T1", r=1.0, ct=False, at=None, tx=None, hh=.95, **par):
         """transformer; r = secondary : primary (with centre tap: each half gets r / 2). pins 1 2 3 4 (5 = centre)"""
         x, y = c; P = [key((x - .75, y + hh)), key((x - .75, y - hh)), key((x + .75, y + hh)), key((x + .75, y - hh))] + ([key((x + .75, y))] if ct else [])
@@ -107,7 +110,7 @@ class Ckt:
     def _build(s, comp, ids, n):
         s.net = lambda p: ids[comp[p]]; m = n - 1; s.br = {}
         for p in s.P:
-            if p["t"] in ("V", "BAT", "AC", "PULSE", "RAIL", "L", "OA", "TR", "AM"): s.br[p["n"]] = m; m += 1 if not p.get("ct") else 2
+            if p["t"] in ("V", "BAT", "AC", "PULSE", "RAIL", "L", "OA", "TR", "AM", "REG"): s.br[p["n"]] = m; m += 1 if not p.get("ct") else 2
         s.nn, s.m = n, m; s.oa = {}; s.mos = any(p["t"] in ("NMOS", "PMOS", "NJF", "PJF", "DMOS") for p in s.P)
     def _step(s, x, st, t, dt, va, prev):
         """one time point. x = first guess, st = state of C, L, OA, va = values now"""
@@ -170,6 +173,12 @@ class Ckt:
                         if N[0]: A[k, N[0] - 1] -= r * Av
                         if N[1]: A[k, N[1] - 1] += r * Av
                         b[k] += o0 + r * (md - o0)
+                elif t_ == "REG":
+                    k = s.br[n]; w = K["w"]; I_, G_, O_ = N; i(I_, G_, w * K["iq"]); low = oa.get(n, 0)
+                    if O_: A[O_ - 1, k] += 1; A[k, O_ - 1] += 1
+                    if I_: A[I_ - 1, k] -= 1
+                    z = I_ if low else G_; b[k] += -w * K["drop"] if low else w * K["vref"]
+                    if z: A[k, z - 1] -= 1
                 elif t_ == "TR":
                     k = s.br[n]; a, c, d, e_ = N[:4]
                     for j, (h, l, rr) in enumerate([(d, e_, v)] if not p["ct"] else [(d, N[4], v / 2), (N[4], e_, v / 2)]):
@@ -178,6 +187,10 @@ class Ckt:
                             if o: A[kk, o - 1] += w; A[o - 1, kk] -= w
                 else: raise KeyError(t_)
             y = np.linalg.solve(A, b); d = y - x; mx = np.max(np.abs(d[:nn - 1])) if nn > 1 else 0; ch = False; W = lambda n: 0.0 if n == 0 else y[n - 1]
+            for p in s.P:  # regulator chips: they regulate, or the input is too low
+                if p["t"] != "REG": continue
+                n, K = p["n"], p["k"]; I_, G_, O_ = [W(s.net(q)) for q in p["pins"]]; w, z = K["w"], oa.get(n, 0); nz = (1 if w * (I_ - O_) < K["drop"] - 1e-9 else 0) if not z else (0 if w * (O_ - G_) > K["vref"] + 1e-9 else 1)
+                if nz != z: oa[n] = nz; ch = True
             for p in s.P:  # the op-amps: linear, at a rail, or as fast as they can
                 if p["t"] != "OA": continue
                 n, K = p["n"], p["k"]; N = [s.net(q) for q in p["pins"]]; hi, lo = K["vs"], K["lo"]; Av, sl, z = K.get("A", 2e5), K.get("sr"), oa.get(n, 0); w = Av * (W(N[0]) - W(N[1])) + (hi + lo) / 2; o0 = st.get(n, 0.0); vo = W(N[2]); nz = z
@@ -191,7 +204,7 @@ class Ckt:
                     c = seen.setdefault(n, []); c.append(z)
                     if z == 0 and nz in c and len(c) < 9: nz = -nz  # it can't stay in the middle: it falls to the other side
                     oa[n] = nz; ch = True
-            if mx < (1e-7 if it < 25 else 2e-5) and it and not s.lm and not ch: return y
+            if mx < (1e-7 if it < 25 else 2e-5 if it < 90 else 3e-4) and it and not s.lm and not ch: return y
             f = min(1.0, 3 / mx) if mx > 3 and s.mos and not ch else 1.0
             x = x + (f if it < 30 else f * .5 if it < 100 else f * .15) * d
         raise RuntimeError(f"no solution at t={t} mx={mx:.2g} lm={s.lm} ch={ch} J={J} oa={oa}")
@@ -238,6 +251,7 @@ class Ckt:
                 if ds < 0: D, S, ds, r = S, D, -ds, -1
                 ov = max(0, w * (V(N[0]) - V(S)) - vt); I = (k * ov * ov if ds >= ov else k * (2 * ov * ds - ds * ds)) * (1 + la * ds) * r * w; O[n] = [0, I, -I] if w > 0 else [0, -I, I]
             elif t_ == "OA": O[n] = [0, 0, x[s.br[n]]]
+            elif t_ == "REG": j = x[s.br[n]]; q = K["w"] * K["iq"]; O[n] = [q - j, -q, j]
             elif t_ == "TR":
                 k = s.br[n]
                 if p["ct"]: i1, i2 = x[k], x[k + 1]; ip = (i1 + i2) * v / 2; O[n] = [ip, -ip, -i1, i2, i1 - i2]
@@ -332,7 +346,7 @@ class Ckt:
             if p["t"] in ("C", "CP", "D", "Z", "LED", "SCH", "PD", "VAR", "TUN", "SOL"): o["u"] = ref(s._sig(f"V({p['n']})", X, I))
             for k in ("col", "load", "body", "name", "w", "bh"):
                 if k in p["k"]: o[k] = p["k"][k]
-            if p["t"] in ("NPN", "PNP", "NMOS", "PMOS", "NJF", "PJF", "OA"): o["pins"] = p["pins"]
+            if p["t"] in ("NPN", "PNP", "NMOS", "PMOS", "NJF", "PJF", "OA", "REG"): o["pins"] = p["pins"]
             if p["t"] == "TR": o["pins"] = p["pins"]
             PT.append(o)
         pr = [{**{k: z[k] for k in ("x", "y", "u", "d", "c", "h", "at", "pre")}, **({"off": z["off"]} if z["off"] else {}), "k": z["k"], "r": ref(s._sig(z["q"], X, I))} for z in s.probes]

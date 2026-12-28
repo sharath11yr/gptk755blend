@@ -234,3 +234,6 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an43 LC, pi | cubes on a laptop board, ferrite bump on a cable, DC sea cable coil |
 | an44 Rectifier problems | old heavy wall adapters against light regulated ones |
 | an45 Zener regulator | motion lamp with a capacitor instead of a transformer, Zener barrier in a refinery, gate protection in a scooter |
+| an46 Transistor regulator | two knobs of a lab supply, shunt regulator of a motorcycle |
+| an47 Regulator chips | hot regulator on an Arduino board, laser line level with a fixed current |
+| an48 Power supply | fire alarm center with battery and diode, silent supplies in a sound studio |
