@@ -220,3 +220,5 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an29 Diode models | LED strip cut every 3 LEDs, protection diodes at a chip pin, torch with 3 batteries |
 | an30 Diode resistance | automatic gain control in a car radio, PIN diode antenna switch, car battery tester |
 | an31 Diode speed | 1N4007 in a phone charger burns, hum in an AM radio, protection diode on USB data |
+| an32 Zener | 12 V door contact into a 3.3 V car computer, battery lamp with a 9.1 V Zener, 5.1-5.6 V references |
+| an33 Schottky | bypass diodes in a solar panel, toll tag without a battery, 74S and 74LS chips |
