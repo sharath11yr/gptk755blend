@@ -247,3 +247,6 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an56 High-pass | wind switch on a microphone, heartbeat on a smart watch, capacitor for headphones and tweeter |
 | an57 Integrator, differentiator | water tap and bucket, fuel gauge that does not dance, airbag that feels the slope |
 | an58 Resonance | anti-theft sticker with 8.2 MHz, notch filter for 50 Hz in an ECG, tuning an old radio |
+| an59 Clippers | LED on 24 V AC with a bodyguard diode, ignition pulse of a motorbike |
+| an60 Biased clippers | distortion pedal of an electric guitar, 12 V sensor at a 3.3 V chip pin |
+| an61 Clampers | bootstrap in a drone motor driver, black level of a security camera |
