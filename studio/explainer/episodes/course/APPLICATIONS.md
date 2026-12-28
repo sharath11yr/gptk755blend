@@ -226,3 +226,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an35 Light to current | camera pixels, avalanche photodiode at a glass fiber, smoke detector, solar roof |
 | an36 Special diodes | laser distance meter and mirrors on the moon, CD/DVD/Blu-ray, phase locked loop with a varactor |
 | an37 Datasheet | SMD codes M7/SS34/T4, inrush current of a charger, fake diodes |
+| an38 Half-wave | hair dryer on low, last diode of a phone charger, fairy lights that flash 50 times per second |
