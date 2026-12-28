@@ -4,7 +4,7 @@ import math, re
 from gqlib import *
 from ckt import Ckt, plot, sine, square, eng, inner
 def rect(st=(), at="0", **k): return dict(k="rect", at=at, st=[dict(at=a, to=b, sec=c) for a, b, c in st], **k)
-OWN = {"rect", "avg", "radio", "torch", "wirein", "cellin", "tank", "bird", "car", "usb", "pack", "ckt", "plot", "bar", "loop", "walk", "bigr", "gen", "capin", "capreal", "coilin", "indreal", "trafoin", "sheets", "domains", "cable", "tri", "phasor", "scr", "lattice", "bands", "lev", "peltier", "barsi", "bfan", "pnj", "dep", "tubs"}  # blocks with cues inside: they are checked here
+OWN = {"rect", "avg", "radio", "torch", "wirein", "cellin", "tank", "bird", "car", "usb", "pack", "ckt", "plot", "bar", "loop", "walk", "bigr", "gen", "capin", "capreal", "coilin", "indreal", "trafoin", "sheets", "domains", "cable", "tri", "phasor", "scr", "lattice", "bands", "lev", "peltier", "barsi", "bfan", "pnj", "dep", "tubs", "aval", "tunnel"}  # blocks with cues inside: they are checked here
 class A(G):
     def __init__(s, file, id, title, head, sub="Cycle by cycle"):
         super().__init__(file, id, title, head, sub); s.ep["speed"] = 0.9

@@ -214,3 +214,5 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an23 Doping | ion implanter in a chip factory, Peltier cooling box in the car, tyre pressure sensor |
 | an24 Drift, diffusion, Hall | compass in a phone, brushless computer fan and e-bike motor, smell of food, diffusion oven in a chip factory |
 | an25 PN junction | solar cell sorts the pairs, isolation tubs in a chip, thermometer diode in a processor |
+| an26 Forward bias | wrong battery in a toy, router with backup battery, solar garden light at night |
+| an27 Breakdown | static spark at the USB port, random numbers from avalanche noise, 1N4001 or 1N4007 at the power socket |
