@@ -276,3 +276,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an85 Common emitter | receiver coil of an airport metal detector, the four-transistor pocket radio |
 | an86 Common base | moving-coil record needle, light receiver behind the photodiode of a DVD player |
 | an87 Emitter follower | Zener with follower inside a voltage regulator, condenser microphone with 1 GΩ capsule |
+| an88 Three circuits compared | FM radio of the seventies (CB behind the antenna, CE in the middle, followers at the speaker), crystal strip under the strings of an acoustic guitar |
