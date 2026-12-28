@@ -337,7 +337,8 @@ class Ckt:
         for j, (a, b, _) in enumerate(E):
             if j not in used: walk(a, j, b, 1)
         cnt = {}
-        for p in pts: cnt[p] = deg.get(p, 0) + (term.count(p) if deg.get(p, 0) else term.count(p) - 0)
+        seen_ = [q for p in s.P if not p["k"].get("hid") for q in p["pins"]]
+        for p in pts: cnt[p] = deg.get(p, 0) + seen_.count(p)
         dots = [dict(p=p, v=vref(p), at=next((s.W[e[2]]["at"] for e in sorted(E, key=lambda e: _T(s.W[e[2]]["at"]), reverse=True) if p in e[:2]), None)) for p in pts if cnt[p] >= 3]
         PT = []
         for p in s.P:

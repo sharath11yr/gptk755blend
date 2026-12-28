@@ -1,0 +1,4683 @@
+{
+ "id": "an55_low_pass",
+ "title": "The RC Low-Pass Filter, Cycle by Cycle",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "where": "Two parts, one voltage divider",
+  "slow": "Tone 1:  slow,  100 Hz",
+  "mid": "Tone 2:  medium,  1000 Hz",
+  "fast": "Tone 3:  fast,  10,000 Hz",
+  "fc": "Where does the wall stand?",
+  "three": "Three filters",
+  "curve": "The picture that engineers draw",
+  "mix": "Two tones at the same time",
+  "ex1": "Real example 1:  the knob of a synthesizer",
+  "ex2": "Real example 2:  the kitchen scale that needs a moment",
+  "d1": "Common doubt: does the filter remove everything above the corner?",
+  "d2": "Common doubt: what happens if I connect a load?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [],
+     "S": [
+      [
+       4.76895,
+       "XtW1j44/x9Rfj3g/8tTLjyVA39X3kI9Bh9fbkq5D39lrlXRG2tyYmNFJY+BNnK5NZuRyoPNRyOjupIZWbu2lqUlbO/J4rh9gEfdJs+lk0Pv7t4lpXABuvOJtlwSIwNhxZggvxFN1sgtKxzx4Zw7IyYF6chCYyxR8xxGuzOt8XhIEzQB9MhKYzFN8RhFsy+l6ng+Iycp4RQ34xgR2SwrLw6hywQYXwMtuvwLxu4VqXP51t/Jltvm/si9h6fTrrVlcFPAaqY9XVOtppO9Syeb1n5ZOjuLbm6BKvt41mCVHctsZlTxEvtibkvdBs9bMkGRAXtW1j44/x9Rfj3g/8tTLjyVA39X3kI9Bh9fbkq5D39lrlXRG2tyYmNFJY+BNnK5NZuRyoPNRyOjupIZWbu2lqUlbO/J4rh9gEfdJs+lk0Pv7t4lpXABuvOJtlwSIwNhxZggvxFN1sgtKxzx4Zw7IyYF6chCYyxR8xxGuzOt8XhIEzQB9MhKYzFN8RhFsy+l6ng+Iycp4RQ34xgR2SwrLw6hywQYXwMtuvwLxu4VqXP51t/Jltvm/si9h6fTrrVlcFPAaqY9XVOtppO9Syeb1n5ZOjuLbm6BKvt41mCVHctsZlTxEvtibkvdBs9bMkGRAXtU="
+      ],
+      [
+       2.15733e-09,
+       "ux8kCZcIrQ0A92r2hPvn5G7kselK0xPTpdiZwsjCzMg8s/OziLqVpfGmNa75mRWcIKSykKOTiZz7idCNnpf8hcCKgJXRhImKPJaAhimNzJn9ipGSG6AvkqCaAanmmyGlRrTmp9SxosHitWfAwdCExX/QReFn1rfhxfIj6KLz0wRH+s8F/BZgDMsXzyj9HSYp2zmuLnE5tEkLPkZI91eyS0hVS2ROVyRgYG6VYJZo+HVMZ2lu4npLa3lxAH12bLFxRHzIahBvtHhJZqhpZXIYX5lhf2lhVRhXOl5hSWVK3lBlO9I7vkHDK7orOzHfGoIaux8kCZcIrQ0A92r2hPvn5G7kselK0xTTpdiZwsjCzMg8s/OziLqVpfGmNa75mRWcIKSykKOTiJz7idCNnpf8hcGKgJXRhIiKO5Z/himNzJn9ipGSG6AvkqCaAanmmyGlRrTmp9SxosHitWfAwtCExX/QReFn1rfhxfIj6KLz0wRH+s8F/BZgDMsXzyj9HSYp2zmuLnE5tEkLPkZI+FeyS0hVS2ROVyRgYG6VYJZo93VMZ2lu4npLa3lxAH12bLFxRHzIahBvtHhKZqhpZXIYX5lhf2lhVRhXOl5hSWVK3lBlO9I7vkHDK7orOzHgGoIaux8="
+      ],
+      [
+       3.20636e-09,
+       "+t8K9uL3BPIqCAwKKgRBGgYc/BXdK2EtCCePPK094zbuS4VMKkWZWYtZgVE6ZW1knFuHbuZsO2NGdcByLWhNedh1VGqBehl2omnceIJzG2ZndCNu1l9AbR5m+VaSY6ZbvkubV/xOaj6nSXFAUi8MOmAw1R4vKS4fWg14F0cNUftYBR77KulB8yPpWdel4cnXTMbz0HzHcbaUwaW4K6jps5+r05tIqL2guJH7nkSYGYo8mGmSJ4U2lFGPAIMBkxCPsoOnlKeROYcbmQaXf41DoAufW5bwqYOpl6HntS22667cw7nEA75208rUgM5T5Pzl+t8K9uL3BPIqCAwKKgRBGgYc/BXdK2EtCCePPK094zbuS4VMKkWZWYtZglE6ZW1knFuHbuVsO2NGdcByLmhNedh1VGqBehl2omnceIJzG2ZndCNu1l9AbR5m+VaSY6ZbvkubV/xOaj6mSXFAUi8MOmAw1R4vKS4fWg14F0cNUftYBR77KulB8yPpWNel4cnXTMbz0HzHcbaUwaS4K6jps5+r05tIqL2guJH7nkSYGYo8mGmSJ4U2lFKPAIMBkxCPsoOmlKeROYcbmQaXf41DoAufW5bwqYOpl6HntS226q7cw7nEA75208rUgM5T5Pzl+t8="
+      ],
+      [
+       6.34921,
+       "+t8K9uL3BPIqCAwKKgRBGgYc/BXdK2EtCCePPK094zbuS4VMKkWZWYtZgVE6ZW1knFuHbuZsO2NGdcByLmhNedh1VGqBehl2omnceIJzG2ZndCNu1l9AbR5m+VaSY6ZbvkubV/xOaj6mSXFAUi8MOmAw1R4vKS4fWg14F0cNUftYBR77KulB8yPpWNel4cnXTMbz0HzHcbaUwaS4K6jps5+r05tIqL2guJH7nkSYGYo8mGmSJ4U2lFGPAIMBkxCPsoOmlKeROYcbmQaXf41DoAufW5bwqYOpl6HntS22667cw7nEA75208rUgM5T5Pzl+t8K9uL3BPIqCAwKKgRBGgYc/BXdK2EtCCePPK094zbuS4VMKkWZWYtZgVE6ZW1knFuHbuZsO2NGdcByLmhNedh1VGqBehl2omnceIJzG2ZndCNu1l9AbR5m+VaSY6ZbvkubV/xOaj6mSXFAUi8MOmAw1R4vKS4fWg14F0cNUftYBR77KulB8yPpWNel4cnXTMbz0HzHcbaUwaS4K6jps5+r05tIqL2guJH7nkSYGYo8mGmSJ4U2lFGPAIMBkxCPsoOmlKeROYcbmQaXf41DoAufW5bwqYOpl6HntS22667cw7nEA75208rUgM5T5Pzl+t8="
+      ],
+      [
+       9.45588,
+       "AADyMX/aaAxJPrzmgxg4SnjyAiRzVWj9ny61X0gHFji8aNkPK0BQcOUWrEZAdkEcb0toesofV06tfGohUU8AfRchV05ge9Ieb0vXd6oarEZ7croUK0BvayYNFjjeYh8Eny7+WN35AiQOTqLugxhSQrPiaAwVNlzWAACkKevJmPNNHa69fedeEfKx/tsjBgKnYdHh+yKd6sfa8pGU1b9G64WNVLlW5SmIkbQu4aCEqbHp3gCDr7CW3lODqbE24JiFkbS/48CJVLkb6bCP1b8n8ESX6se4+EugYdGYAo2q/tuIDci1fedEGbfBmPOBJQ7OAADyMX/aaAxJPrzmgxg4SnjyAiRzVWj9ny61X0gHFji8aNkPK0BQcOUWrEZAdkEcb0toesofV06tfGohUU8AfRchV05ge9Ieb0vXd6oarEZ7croUK0BvayYNFjjeYh8Eny7+WN35AiQOTqLugxhSQrPiaAwVNlzWAACkKevJmPNNHa69fedeEfKx/tsjBgKnYdHh+yKd6sfa8pGU1b9G64WNVLlW5SmIkbQu4aCEqbHp3gCDr7CW3lODqbE24JiFkbS/48CJVLkb6bCP1b8n8ESX6se4+EugYdGYAo2q/tuIDci1fedEGbfBmPOBJQ7OAAA="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "in",
+       "c": "dec",
+       "hi": 11,
+       "lo": -11,
+       "r": 5,
+       "also": []
+      },
+      {
+       "n": "out",
+       "c": "bin",
+       "hi": 11,
+       "lo": -11,
+       "r": 4,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.2
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.0,
+         -0.6
+        ],
+        [
+         -3.4,
+         -0.6
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.4,
+         -0.6
+        ],
+        [
+         -1.4,
+         -0.6
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.4,
+         3.6
+        ],
+        [
+         -1.4,
+         3.6
+        ]
+       ],
+       "i": 3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -3.4,
+        -0.6
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -3.4,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "V",
+       "n": "V",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -7.0,
+        -0.6
+       ]
+      },
+      {
+       "t": "R",
+       "n": "R",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -3.4,
+        3.6
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          -1
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "C",
+       "n": "C",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -3.4,
+        3.6
+       ],
+       "b": [
+        -3.4,
+        -0.6
+       ],
+       "u": 4
+      },
+      {
+       "t": "VM",
+       "n": "M",
+       "i": [
+        0,
+        0
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.4,
+        3.6
+       ],
+       "b": [
+        -1.4,
+        -0.6
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.2,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "R",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.729,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -0.486,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "M",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "run": [
+      "0",
+      0.25
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "bass   →   passes",
+     "x": 4.4,
+     "y": 0.5,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.54
+    },
+    {
+     "k": "txt",
+     "t": "treble   →   gone",
+     "x": 4.4,
+     "y": -0.25,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.54
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "top": "ANALOG ELECTRONICS",
+   "sub": "Analog Electronics · Lesson 55",
+   "n": 1,
+   "text": "The Low-Pass Filter",
+   "size": 1.0
+  },
+  "where": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0.1",
+       "to": 0.1,
+       "sec": 0.4
+      }
+     ],
+     "S": [
+      [
+       0.994712,
+       "qYMpgwCDL4O1g5OEx4VRhzCJYovmjbqQ3JNKlwKbAJ9Co8anh6yDsba2HLyywXTHXc1q05fZ3t885qvsKfOv+ToAxQZLDccTNhqSINgmAi0NM/M4sj5FRKhJ107PU4xYC11JYUNl9WhebHtvSXLHdPR2zXhRen97V3zXfAB90XxLfG17OXqveNB2nnQackZvJGy2aP5kAGG+XDpYeVN9TkpJ5ENOPow4ozKWLGkmIiDEGVUT1wxRBsb/O/m18jnsyuVu3yjZ/tLzzA3HTsG7u1i2KbExrHSn9aK3nr2aC5eik4WQt405iwyJM4evhYGEqYMpgwCDL4O1g5OEx4VRhzCJYovmjbqQ3JNKlwKbAJ9Co8anh6yDsba2HLyywXTHXc1q05fZ3t885qvsKfOv+ToAxQZLDccTNhqSINgmAi0NM/M4sj5FRKhJ107PU4xYC11JYUNl9WhebHtvSXLHdPR2zXhRen97V3zXfAB90XxLfG17OXqveNB2nnQackZvJGy2aP5kAGG+XDpYeVN9TkpJ5ENOPow4ozKWLGkmIiDEGVUT1wxRBsb/O/m18jnsyuVu3yjZ/tLzzA3HTsG7u1i2KbExrHSn9aK3nr2aC5eik4WQt405iwyJM4evhYGEqYM="
+      ],
+      [
+       3.38198e-09,
+       "UAzJBT7/s/gu8rLrReXq3qfYf9J3zJPG2MBJu+q1v7DMqxOnmaJhnm2awZZek0iQgI0Ii+KIEIeThWyEm4MigwCDNoPEg6iE5IV1h1qJk4sdjviQIJSUl1GbVZ+doyao7KztsSS3jrwowu3H2s3p0xjaYeDB5jLtsPM3+sIATQfSDU4UuxoWIVkngS2JM205KD+3RBZKQU80VO1YZl2fYZNlP2mibLhvgHL4dB538HhtepR7ZXzefAB9ynw8fFh7HHqLeKZ2bXTjcQhv4GtsaK5kq2BjXNpXFFMTTtxIckPYPRM4JjIXLOglnx8/Gc4SUAzJBT7/s/gu8rLrReXq3qfYf9J3zJPG2MBJu+q1v7DMqxOnmqJhnm2awZZek0iQgI0Ii+KIEIeThWyEm4MigwCDNoPEg6iE5IV1h1qJk4sdjviQIJSUl1GbVZ+doyao7KztsSS3jrwowu3H2s3p0xjaYeDB5jLtsPM3+sIATQfSDU4UuxoWIVkngS2JM205KD+3RBZKQU80VO1YZ12fYZNlP2mibLhvgHL4dB538HhtepR7ZXzefAB9ynw8fFh7HHqLeKZ2bXTjcQhv4GtsaK5kq2BjXNpXFFMTTtxIckPYPRM4JjIXLOglnx8/Gc4SUAw="
+      ],
+      [
+       5.02325e-09,
+       "kfMY+qMALQezDS8UnBr3IDsnZC1sM1E5DT+dRP1JKU8dVNZYUV2LYYBlLmmSbKpvdHLtdBR36Hhneo97YnzdfAB9zHxAfF17I3qUeLB2eHTvcRZv8Gt9aMFkvmB4XPBXK1MsTvVIjEPzPS84QzI0LAYmvR9eGe0SbwzoBV3/0/hN8tHrZOUJ38XYnNKUzK/G88BjuwO217Djqyqnr6J1noCa0pZuk1aQjI0Ti+yIGIeZhXGEnoMjgwCDNIPAg6OE3YVsh1CJiIsRjuqQEJSDlz+bQp+IoxCo1azUsQu3dLwNwtHHvc3M0/rZQ+Ci5hPtkfMY+qMALQezDS8UnBr3IDsnZC1sM1E5DT+dRP1JKU8dVNZYUV2LYYBlLmmSbKpvdHLtdBR36Hhneo97YnzdfAB9zHxAfF17I3qUeLB2eHTvcRZv8Gt9aMFkvmB4XPBXK1MsTvZIjEPzPS84QzI0LAYmvR9eGe0SbwzoBV3/0/hN8tHrZOUJ38XYnNKUzK/G88BjuwO217DjqyqnrqJ1noCa0pZuk1aQjI0Ti+yIGIeZhXGEnoMjgwCDNIPAg6OE3YVsh1CJiIsRjuqQEZSDlz+bQp+IoxCo1azUsQu3dLwNwtHHvc3M0/rZQ+Ci5hPtkfM="
+      ],
+      [
+       9.94702,
+       "kfMY+qMALQezDS8UnBr3IDsnZC1sM1E5DT+dRP1JKU8dVNZYUl2LYYBlLmmSbKpvdHLtdBR36Hhneo97YnzdfAB9zHxAfF17I3qUeLB2eHTvcRZv72t9aMFkvmB4XPBXK1MsTvZIjEPzPS84QzI0LAYmvR9eGe0SbwzoBV3/0/hN8tHrZOUJ38XYnNKUzK/G88BjuwO217DjqyqnrqJ1noCa0pZuk1aQjI0Ti+yIGIeZhXGEnoMjgwCDNIPAg6OE3YVsh1CJiIsRjuqQEZSDlz+bQp+IoxCo1azUsQq3dLwNwtHHvc3M0/rZQ+Ci5hPtkfMY+qMALQezDS8UnBr3IDsnZC1sM1E5DT+dRP1JKU8dVNZYUl2LYYBlLmmSbKpvdHLtdBR36Hhneo97YnzdfAB9zHxAfF17I3qUeLB2eHTvcRZv72t9aMFkvmB4XPBXK1MsTvZIjEPzPS84QzI0LAYmvR9eGe0SbwzoBV3/0/hN8tHrZOUJ38XYnNKUzK/G88BjuwO217DjqyqnrqJ1noCa0pZuk1aQjI0Ti+yIGIeZhXGEnoMjgwCDNIPAg6OE3YVsh1CJiIsRjuqQEZSDlz+bQp+IoxCo1azUsQq3dLwNwtHHvc3M0/rZQ+Ci5hPtkfM="
+      ],
+      [
+       10.0,
+       "AACLBhENjhP9GVogoSbMLNgywDiAPhREeUmqTqRTY1jlXCVhIWXVaEFsYG8xcrN04na+eEV6dntRfNR8AH3UfFF8dntFer544nazdDFyYG9BbNVoIWUlYeVcY1ikU6pOeUkURIA+wDjYMswsoSZaIP0ZjhMRDYsGAAB1+e/ycuwD5qbfX9k00yjNQMeAwey7h7ZWsVysnacbo9ue35orl7+ToJDPjU2LHolCh7uFioSvgyyDAIMsg6+DioS7hUKHHolNi8+NoJC/kyuX35rbnhujnadcrFaxh7bsu4DBQMcozTTTX9mm3wPmcuzv8nX5AACLBhENjhP9GVogoSbMLNgywDiAPhREeUmqTqRTY1jlXCVhIWXVaEFsYG8xcrN04na+eEV6dntRfNR8AH3UfFF8dntFer544nazdDFyYG9BbNVoIWUlYeVcY1ikU6pOeUkURIA+wDjYMswsoSZaIP0ZjhMRDYsGAAB1+e/ycuwD5qbfX9k00yjNQMeAwey7h7ZWsVysnacbo9ue35orl7+ToJDPjU2LHolCh7uFioSvgyyDAIMsg6+DioS7hUKHHolNi8+NoJC/kyuX35rbnhujnadcrFaxh7bsu4DBQMcozTTTX9mm3wPmcuzv8nX5AAA="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "in",
+       "c": "dec",
+       "hi": 11,
+       "lo": -11,
+       "r": 5,
+       "also": []
+      },
+      {
+       "n": "out",
+       "c": "bin",
+       "hi": 11,
+       "lo": -11,
+       "r": 4,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.2
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.0,
+         -0.6
+        ],
+        [
+         -3.4,
+         -0.6
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.4,
+         -0.6
+        ],
+        [
+         -1.4,
+         -0.6
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.4,
+         3.6
+        ],
+        [
+         -1.4,
+         3.6
+        ]
+       ],
+       "i": 3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -3.4,
+        -0.6
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -3.4,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "V",
+       "n": "V",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -7.0,
+        -0.6
+       ]
+      },
+      {
+       "t": "R",
+       "n": "R",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -3.4,
+        3.6
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          -1
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "C",
+       "n": "C",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -3.4,
+        3.6
+       ],
+       "b": [
+        -3.4,
+        -0.6
+       ],
+       "u": 4
+      },
+      {
+       "t": "VM",
+       "n": "M",
+       "i": [
+        0,
+        0
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.4,
+        3.6
+       ],
+       "b": [
+        -1.4,
+        -0.6
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.2,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "R",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.729,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -0.486,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "M",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": []
+    },
+    {
+     "k": "txt",
+     "t": "R in the line",
+     "x": 4.4,
+     "y": 0.5,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "C to ground",
+     "x": 4.4,
+     "y": -0.25,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "out:   what the capacitor has",
+     "x": 4.4,
+     "y": -1.0,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.44
+    }
+   ]
+  },
+  "slow": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0.1",
+       "to": 2,
+       "sec": 9
+      }
+     ],
+     "S": [
+      [
+       0.994712,
+       "qYMpgwCDL4O1g5OEx4VRhzCJYovmjbqQ3JNKlwKbAJ9Co8anh6yDsba2HLyywXTHXc1q05fZ3t885qvsKfOv+ToAxQZLDccTNhqSINgmAi0NM/M4sj5FRKhJ107PU4xYC11JYUNl9WhebHtvSXLHdPR2zXhRen97V3zXfAB90XxLfG17OXqveNB2nnQackZvJGy2aP5kAGG+XDpYeVN9TkpJ5ENOPow4ozKWLGkmIiDEGVUT1wxRBsb/O/m18jnsyuVu3yjZ/tLzzA3HTsG7u1i2KbExrHSn9aK3nr2aC5eik4WQt405iwyJM4evhYGEqYMpgwCDL4O1g5OEx4VRhzCJYovmjbqQ3JNKlwKbAJ9Co8anh6yDsba2HLyywXTHXc1q05fZ3t885qvsKfOv+ToAxQZLDccTNhqSINgmAi0NM/M4sj5FRKhJ107PU4xYC11JYUNl9WhebHtvSXLHdPR2zXhRen97V3zXfAB90XxLfG17OXqveNB2nnQackZvJGy2aP5kAGG+XDpYeVN9TkpJ5ENOPow4ozKWLGkmIiDEGVUT1wxRBsb/O/m18jnsyuVu3yjZ/tLzzA3HTsG7u1i2KbExrHSn9aK3nr2aC5eik4WQt405iwyJM4evhYGEqYM="
+      ],
+      [
+       3.38198e-09,
+       "UAzJBT7/s/gu8rLrReXq3qfYf9J3zJPG2MBJu+q1v7DMqxOnmaJhnm2awZZek0iQgI0Ii+KIEIeThWyEm4MigwCDNoPEg6iE5IV1h1qJk4sdjviQIJSUl1GbVZ+doyao7KztsSS3jrwowu3H2s3p0xjaYeDB5jLtsPM3+sIATQfSDU4UuxoWIVkngS2JM205KD+3RBZKQU80VO1YZl2fYZNlP2mibLhvgHL4dB538HhtepR7ZXzefAB9ynw8fFh7HHqLeKZ2bXTjcQhv4GtsaK5kq2BjXNpXFFMTTtxIckPYPRM4JjIXLOglnx8/Gc4SUAzJBT7/s/gu8rLrReXq3qfYf9J3zJPG2MBJu+q1v7DMqxOnmqJhnm2awZZek0iQgI0Ii+KIEIeThWyEm4MigwCDNoPEg6iE5IV1h1qJk4sdjviQIJSUl1GbVZ+doyao7KztsSS3jrwowu3H2s3p0xjaYeDB5jLtsPM3+sIATQfSDU4UuxoWIVkngS2JM205KD+3RBZKQU80VO1YZ12fYZNlP2mibLhvgHL4dB538HhtepR7ZXzefAB9ynw8fFh7HHqLeKZ2bXTjcQhv4GtsaK5kq2BjXNpXFFMTTtxIckPYPRM4JjIXLOglnx8/Gc4SUAw="
+      ],
+      [
+       5.02325e-09,
+       "kfMY+qMALQezDS8UnBr3IDsnZC1sM1E5DT+dRP1JKU8dVNZYUV2LYYBlLmmSbKpvdHLtdBR36Hhneo97YnzdfAB9zHxAfF17I3qUeLB2eHTvcRZv8Gt9aMFkvmB4XPBXK1MsTvVIjEPzPS84QzI0LAYmvR9eGe0SbwzoBV3/0/hN8tHrZOUJ38XYnNKUzK/G88BjuwO217Djqyqnr6J1noCa0pZuk1aQjI0Ti+yIGIeZhXGEnoMjgwCDNIPAg6OE3YVsh1CJiIsRjuqQEJSDlz+bQp+IoxCo1azUsQu3dLwNwtHHvc3M0/rZQ+Ci5hPtkfMY+qMALQezDS8UnBr3IDsnZC1sM1E5DT+dRP1JKU8dVNZYUV2LYYBlLmmSbKpvdHLtdBR36Hhneo97YnzdfAB9zHxAfF17I3qUeLB2eHTvcRZv8Gt9aMFkvmB4XPBXK1MsTvZIjEPzPS84QzI0LAYmvR9eGe0SbwzoBV3/0/hN8tHrZOUJ38XYnNKUzK/G88BjuwO217DjqyqnrqJ1noCa0pZuk1aQjI0Ti+yIGIeZhXGEnoMjgwCDNIPAg6OE3YVsh1CJiIsRjuqQEZSDlz+bQp+IoxCo1azUsQu3dLwNwtHHvc3M0/rZQ+Ci5hPtkfM="
+      ],
+      [
+       9.94702,
+       "kfMY+qMALQezDS8UnBr3IDsnZC1sM1E5DT+dRP1JKU8dVNZYUl2LYYBlLmmSbKpvdHLtdBR36Hhneo97YnzdfAB9zHxAfF17I3qUeLB2eHTvcRZv72t9aMFkvmB4XPBXK1MsTvZIjEPzPS84QzI0LAYmvR9eGe0SbwzoBV3/0/hN8tHrZOUJ38XYnNKUzK/G88BjuwO217DjqyqnrqJ1noCa0pZuk1aQjI0Ti+yIGIeZhXGEnoMjgwCDNIPAg6OE3YVsh1CJiIsRjuqQEZSDlz+bQp+IoxCo1azUsQq3dLwNwtHHvc3M0/rZQ+Ci5hPtkfMY+qMALQezDS8UnBr3IDsnZC1sM1E5DT+dRP1JKU8dVNZYUl2LYYBlLmmSbKpvdHLtdBR36Hhneo97YnzdfAB9zHxAfF17I3qUeLB2eHTvcRZv72t9aMFkvmB4XPBXK1MsTvZIjEPzPS84QzI0LAYmvR9eGe0SbwzoBV3/0/hN8tHrZOUJ38XYnNKUzK/G88BjuwO217DjqyqnrqJ1noCa0pZuk1aQjI0Ti+yIGIeZhXGEnoMjgwCDNIPAg6OE3YVsh1CJiIsRjuqQEZSDlz+bQp+IoxCo1azUsQq3dLwNwtHHvc3M0/rZQ+Ci5hPtkfM="
+      ],
+      [
+       10.0,
+       "AACLBhENjhP9GVogoSbMLNgywDiAPhREeUmqTqRTY1jlXCVhIWXVaEFsYG8xcrN04na+eEV6dntRfNR8AH3UfFF8dntFer544nazdDFyYG9BbNVoIWUlYeVcY1ikU6pOeUkURIA+wDjYMswsoSZaIP0ZjhMRDYsGAAB1+e/ycuwD5qbfX9k00yjNQMeAwey7h7ZWsVysnacbo9ue35orl7+ToJDPjU2LHolCh7uFioSvgyyDAIMsg6+DioS7hUKHHolNi8+NoJC/kyuX35rbnhujnadcrFaxh7bsu4DBQMcozTTTX9mm3wPmcuzv8nX5AACLBhENjhP9GVogoSbMLNgywDiAPhREeUmqTqRTY1jlXCVhIWXVaEFsYG8xcrN04na+eEV6dntRfNR8AH3UfFF8dntFer544nazdDFyYG9BbNVoIWUlYeVcY1ikU6pOeUkURIA+wDjYMswsoSZaIP0ZjhMRDYsGAAB1+e/ycuwD5qbfX9k00yjNQMeAwey7h7ZWsVysnacbo9ue35orl7+ToJDPjU2LHolCh7uFioSvgyyDAIMsg6+DioS7hUKHHolNi8+NoJC/kyuX35rbnhujnadcrFaxh7bsu4DBQMcozTTTX9mm3wPmcuzv8nX5AAA="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "in",
+       "c": "dec",
+       "hi": 11,
+       "lo": -11,
+       "r": 5,
+       "also": []
+      },
+      {
+       "n": "out",
+       "c": "bin",
+       "hi": 11,
+       "lo": -11,
+       "r": 4,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.2
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.0,
+         -0.6
+        ],
+        [
+         -3.4,
+         -0.6
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.4,
+         -0.6
+        ],
+        [
+         -1.4,
+         -0.6
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.4,
+         3.6
+        ],
+        [
+         -1.4,
+         3.6
+        ]
+       ],
+       "i": 3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -3.4,
+        -0.6
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -3.4,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "V",
+       "n": "V",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -7.0,
+        -0.6
+       ]
+      },
+      {
+       "t": "R",
+       "n": "R",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -3.4,
+        3.6
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          -1
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "C",
+       "n": "C",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -3.4,
+        3.6
+       ],
+       "b": [
+        -3.4,
+        -0.6
+       ],
+       "u": 4
+      },
+      {
+       "t": "VM",
+       "n": "M",
+       "i": [
+        0,
+        0
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.4,
+        3.6
+       ],
+       "b": [
+        -1.4,
+        -0.6
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.2,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "R",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.729,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -0.486,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "M",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": []
+    },
+    {
+     "k": "txt",
+     "t": "the capacitor has plenty of time",
+     "x": 4.4,
+     "y": 0.5,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.42
+    },
+    {
+     "k": "txt",
+     "t": "10 V in   →   9.95 V out",
+     "x": 4.4,
+     "y": -0.25,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "almost no current",
+     "x": 4.4,
+     "y": -1.0,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.46
+    }
+   ]
+  },
+  "mid": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0.1",
+       "to": 2,
+       "sec": 9
+      }
+     ],
+     "S": [
+      [
+       7.05951,
+       "wqc+o/ye/ppHl9mTuJDkjWCLLolQh8aFkoS1gy+DAIMpg6qDgoSwhTWHDok7i7mNiJClkw6XwZq6nviieKc1rC2xXbbAu1PBEsf5zAPTLtlz39DlPuy78kH5zP9WBt0MWhPKGSggbyabLKgykThTPulDT0mCTn1TPljCXARhAmW5aCdsSG8ccqB00naweDp6bntLfNF8AH3XfFZ8fntQest48nbFdEdyeG9bbPJoP2VGYQhdiFjLU9NOo0lARK0+7jgHM/0s0iaNIDAawhNFDb8GNACq+SPzpuw25tjfkdll01jNb8etwRe8sbZ+sYOswqc+o/ye/ppHl9mTuJDkjWCLLolQh8aFkoS1gy+DAIMpg6qDgoSwhTWHDok7i7mNiJClkw6XwZq6nviieKc1rC2xXbbAu1PBEsf5zAPTLtlz39DlPuy78kH5zP9WBt0MWhPKGSggbyabLKgykThTPulDT0mCTn1TPljCXARhAmW5aCdsSG8ccqB00naweDp6bntLfNF8AH3XfFZ8fntQest48nbFdEdyeG9bbPJoP2VGYQhdiFjLU9NOo0lARK0+7jgHM/0s0iaNIDAawhNFDb8GNACq+SPzpuw25tjfkdll01jNb8etwRe8sbZ+sYOswqc="
+      ],
+      [
+       2.40034e-09,
+       "YFeTUo1NUEjhQkM9eTeJMXYrRCX4HpcYJBKlCx0Fkv4I+IPxCeud5ETeBNjf0drL+sVEwLm6X7U6sE2rmqYnovadCZpklgiT+o86jcuKrYjlhnCFUoSKgxmDAYNAg9aDxIQIhqKHkInSi2SOR5F3lPKXuJvDnxGkoKhsrXOyr7cfvb3Ch8h3zorUvNoI4Wnn3O1b9OP6bgH4B30O9xRjG7wh/SchLiY0BTq9P0dFoUrGT7NUZVnZXQpi92WcafdsBnDGcjV1U3cceY96r3t2fOV8AH3AfCl8PHv4eV54cHYudJxxuW6Iaw5oSGQ+YO9bYFeUUo1NUUjhQkI9eTeJMXYrRCX4HpcYJBKlCx0Fkv4I+IPxCeud5ETeA9jf0drL+8VDwLm6X7U6sE2rm6YnovadCZpklgiT+o87jcuKrYjkhnGFUYSKgxuDAINAg9eDxIQIhqKHkInSi2SOR5F3lPKXuJvDnxGkoKhsrXOysLcfvb7Ch8h3zorUvNoI4Wnn3O1b9OP6bgH4B30O9xRjG7wh/SchLiY0Bjq9P0dFoUrGT7NUZVnZXQpi92WcafhsBnDGcjV1UncceZB6rnt2fOV8AH3AfCp8PHv4eV54cHYudJxxuW6Jaw5oSGQ9YO9bYFc="
+      ],
+      [
+       3.56516e-09,
+       "wqeDrH+xsrYYvK7Bb8dYzWbTktnZ3zbmpuwj86r5NAC/BkUNwhMwGo0g0ib8LAcz7jitPkBEo0nSTspTiFgHXURhPmXxaFtsd29GcsV08nbKeE96fXtVfNZ8/3zRfEt8bXs5eq940XafdBxySG8mbLhoAWUDYcFcPlh9U4FOTknoQ1I+kDinMposbiYnIMoZWhPdDFYGzP9B+bvyP+zQ5XPfLtkE0/nMEsdTwcC7XbYtsTaseaf5oruewpoPl6aTiZC6jTuLDok2h7KFgoSrgyuDAIMvg7aDk4THhVGHL4lhi+SNuJDbk0iX/5r9nj+jwqeDrH+xsrYYvK7BcMdZzWbTktnZ3zbmpuwj86r5NAC/BkUNwRMwGo0g0ib8LAcz7jitPkBEo0nTTspTh1gHXUVhPmXxaFtsd29GcsV08nbKeE56fXtVfNV8AH3RfEp8bXs5eq940XafdBtySG8mbLhoAWUDYcFcPlh9U4FOTknoQ1I+kTinMposbiYnIMoZWhPdDFYGzP9B+bvyP+zQ5XPfLtkE0/nMEsdTwcC7XbYtsTaseaf5oruewpoPl6WTiZC6jTuLD4k2h7GFg4SrgyuDAIMvg7WDk4THhVGHL4lhi+SNuJDak0iX/5r9nj+jwqc="
+      ],
+      [
+       7.05952,
+       "wqeDrH6xsbYXvK3Bb8dYzWXTkdnY3zbmpuwj86r5NAC/BkUNwhMwGo0g0ib9LAcz7jitPkBEpEnTTstTiFgIXUZhP2XyaFtseG9HcsV08nbLeFB6fntWfNd8AH3RfEt8bns6erB40nagdBxySG8nbLloAmUEYcJcPlh9U4JOT0npQ1M+kTioMpssbyYoIMoZWhPdDFYGzP9B+bvyPuzQ5XPfLtkD0/nMEsdTwcC7XLYtsTWseKf4orqewZoOl6WTiJC5jTuLDok1h7CFgoSqgymDAIMvg7WDkoTGhVCHLolgi+SNuJDZk0eX/pr8nj6jwqeDrH6xsbYXvK3Bb8dYzWXTkdnY3zbmpuwj86r5NAC/BkUNwhMwGo0g0ib9LAcz7jitPkBEpEnTTstTiFgIXUZhP2XyaFtseG9HcsV08nbLeFB6fntWfNd8AH3RfEt8bns6erB40nagdBxySG8nbLloAmUEYcJcPlh9U4JOT0npQ1M+kTioMpssbyYoIMoZWhPdDFYGzP9B+bvyPuzQ5XPfLtkD0/nMEsdTwcC7XLYtsTWseKf4orqewZoOl6WTiJC5jTuLDok1h7CFgoSqgymDAIMvg7WDkoTGhVCHLolgi+SNuJDZk0eX/pr8nj6jwqc="
+      ],
+      [
+       10.0,
+       "AACLBhENjhP9GVogoSbMLNgywDiAPhREeUmqTqRTY1jlXCVhIWXVaEFsYG8xcrN04na+eEV6dntRfNR8AH3UfFF8dntFer544nazdDFyYG9BbNVoIWUlYeVcY1ikU6pOeUkURIA+wDjYMswsoSZaIP0ZjhMRDYsGAAB1+e/ycuwD5qbfX9k00yjNQMeAwey7h7ZWsVysnacbo9ue35orl7+ToJDPjU2LHolCh7uFioSvgyyDAIMsg6+DioS7hUKHHolNi8+NoJC/kyuX35rbnhujnadcrFaxh7bsu4DBQMcozTTTX9mm3wPmcuzv8nX5AACLBhENjhP9GVogoSbMLNgywDiAPhREeUmqTqRTY1jlXCVhIWXVaEFsYG8xcrN04na+eEV6dntRfNR8AH3UfFF8dntFer544nazdDFyYG9BbNVoIWUlYeVcY1ikU6pOeUkURIA+wDjYMswsoSZaIP0ZjhMRDYsGAAB1+e/ycuwD5qbfX9k00yjNQMeAwey7h7ZWsVysnacbo9ue35orl7+ToJDPjU2LHolCh7uFioSvgyyDAIMsg6+DioS7hUKHHolNi8+NoJC/kyuX35rbnhujnadcrFaxh7bsu4DBQMcozTTTX9mm3wPmcuzv8nX5AAA="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "in",
+       "c": "dec",
+       "hi": 11,
+       "lo": -11,
+       "r": 5,
+       "also": []
+      },
+      {
+       "n": "out",
+       "c": "bin",
+       "hi": 11,
+       "lo": -11,
+       "r": 4,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.2
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.0,
+         -0.6
+        ],
+        [
+         -3.4,
+         -0.6
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.4,
+         -0.6
+        ],
+        [
+         -1.4,
+         -0.6
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.4,
+         3.6
+        ],
+        [
+         -1.4,
+         3.6
+        ]
+       ],
+       "i": 3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -3.4,
+        -0.6
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -3.4,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "V",
+       "n": "V",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -7.0,
+        -0.6
+       ]
+      },
+      {
+       "t": "R",
+       "n": "R",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -3.4,
+        3.6
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          -1
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "C",
+       "n": "C",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -3.4,
+        3.6
+       ],
+       "b": [
+        -3.4,
+        -0.6
+       ],
+       "u": 4
+      },
+      {
+       "t": "VM",
+       "n": "M",
+       "i": [
+        0,
+        0
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.4,
+        3.6
+       ],
+       "b": [
+        -1.4,
+        -0.6
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.2,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "R",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.729,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -0.486,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "M",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": []
+    },
+    {
+     "k": "txt",
+     "t": "the capacitor is a bit too late",
+     "x": 4.4,
+     "y": 0.5,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "10 V in   →   7.1 V out",
+     "x": 4.4,
+     "y": -0.25,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "late by 45°,  an eighth of a cycle",
+     "x": 4.4,
+     "y": -1.0,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.42
+    }
+   ]
+  },
+  "fast": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0.1",
+       "to": 2,
+       "sec": 9
+      }
+     ],
+     "S": [
+      [
+       9.94702,
+       "kfMT7aLmQ+D62czTvc3Rxw3CdLwKt9Sx1awQqIijQp8/m4OXEZTqkBGOiItQiWyH3YWjhMCDNIMAgyODnoNxhJmFGIfsiBOLjI1WkG6T0paAmnWer6Iqp+Or17ADtmO788CvxpTMnNLF2AnfZOXR603y0/hd/+gFbwztEl4ZvR8GJjQsQzIvOPM9jEP2SCxOK1PwV3hcvmDBZH1o72sWb+9xeHSwdpR4I3pde0B8zHwAfd18YnyPe2d66HgUd+10dHKqb5JsLmmAZYthUV3WWB1UKU/9SZ1EDT9ROWwzZC07J/cgnBovFLMNLQejABj6kfMT7aLmQ+D62czTvc3Rxw3CdLwKt9Sx1awQqIijQp8/m4OXEZTqkBGOiItQiWyH3YWjhMCDNIMAgyODnoNxhJmFGIfsiBOLjI1WkG6T0paAmnWer6Iqp+Or17ADtmO788CvxpTMnNLF2AnfZOXR603y0/hd/+gFbwztEl4ZvR8GJjQsQzIvOPM9jEP2SCxOK1PwV3hcvmDBZH1o72sWb+9xeHSwdpR4I3pde0B8zHwAfd18YnyPe2d66HgUd+10dHKqb5JsLmmAZYthUV3WWB1UKU/9SZ1EDT9ROWwzZC07J/cgnBovFLMNLQejABj6kfM="
+      ],
+      [
+       0.994715,
+       "qYOBhK+FM4cMiTmLt42FkKKTC5e9mree9aJ0pzGsKbFYtru7TsENx/PM/tIo2W7fyuU57LXyO/nG/1EG1wxVE8QZIiBpJpYsozKMOE4+5ENKSX1OeVM6WL5cAGH+ZLZoJGxGbxpynnTQdq94OXpte0t80XwAfdd8V3x/e1F6zXj0dsd0SXJ7b15s9WhDZUlhC12MWM9T106oSUVEsj7zOA0zAi3YJpIgNhrHE0sNxQY6AK/5KfOr7Dzm3t+X2WrTXc10x7LBHLy2toOxh6zGp0KjAJ8Cm0qX3JO6kOaNYoswiVGHx4WThLWDL4MAgymDqYOBhK+FM4cMiTmLt42FkKKTC5e9mree9aJ0pzGsKbFYtru7TsENx/PM/tIo2W7fyuU57LXyO/nG/1EG1wxVE8QZIiBpJpYsozKMOE4+5ENKSX1OeVM6WL5cAGH+ZLZoJGxGbxpynnTQdq94OXpte0t80XwAfdd8V3x/e1F6zXj0dsd0SXJ7b15s9WhDZUlhC12MWM9T106oSUVEsj7zOA0zAi3YJpIgNhrHE0sNxQY6AK/5KfOr7Dzm3t+X2WrTXc10x7LBHLy2toOxh6zGp0KjAJ8Cm0qX3JO6kOaNYoswiVGHx4WThLWDL4MAgymDqYM="
+      ],
+      [
+       10.0,
+       "AACLBhENjhP9GVogoSbMLNgywDiAPhREeUmqTqRTY1jlXCVhIWXVaEFsYG8xcrN04na+eEV6dntRfNR8AH3UfFF8dntFer544nazdDFyYG9BbNVoIWUlYeVcY1ikU6pOeUkURIA+wDjYMswsoSZaIP0ZjhMRDYsGAAB1+e/ycuwD5qbfX9k00yjNQMeAwey7h7ZWsVysnacbo9ue35orl7+ToJDPjU2LHolCh7uFioSvgyyDAIMsg6+DioS7hUKHHolNi8+NoJC/kyuX35rbnhujnadcrFaxh7bsu4DBQMcozTTTX9mm3wPmcuzv8nX5AACLBhENjhP9GVogoSbMLNgywDiAPhREeUmqTqRTY1jlXCVhIWXVaEFsYG8xcrN04na+eEV6dntRfNR8AH3UfFF8dntFer544nazdDFyYG9BbNVoIWUlYeVcY1ikU6pOeUkURIA+wDjYMswsoSZaIP0ZjhMRDYsGAAB1+e/ycuwD5qbfX9k00yjNQMeAwey7h7ZWsVysnacbo9ue35orl7+ToJDPjU2LHolCh7uFioSvgyyDAIMsg6+DioS7hUKHHolNi8+NoJC/kyuX35rbnhujnadcrFaxh7bsu4DBQMcozTTTX9mm3wPmcuzv8nX5AAA="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "in",
+       "c": "dec",
+       "hi": 11,
+       "lo": -11,
+       "r": 3,
+       "also": []
+      },
+      {
+       "n": "out",
+       "c": "bin",
+       "hi": 11,
+       "lo": -11,
+       "r": 2,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.2
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.0,
+         -0.6
+        ],
+        [
+         -3.4,
+         -0.6
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.4,
+         -0.6
+        ],
+        [
+         -1.4,
+         -0.6
+        ]
+       ],
+       "i": 0,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.4,
+         3.6
+        ],
+        [
+         -1.4,
+         3.6
+        ]
+       ],
+       "i": 0,
+       "v": 2
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -3.4,
+        -0.6
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -3.4,
+        3.6
+       ],
+       "v": 2,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "V",
+       "n": "V",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        3,
+        0
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -7.0,
+        -0.6
+       ]
+      },
+      {
+       "t": "R",
+       "n": "R",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        3,
+        2
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -3.4,
+        3.6
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          -1
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "C",
+       "n": "C",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        2,
+        0
+       ],
+       "a": [
+        -3.4,
+        3.6
+       ],
+       "b": [
+        -3.4,
+        -0.6
+       ],
+       "u": 2
+      },
+      {
+       "t": "VM",
+       "n": "M",
+       "i": [
+        0,
+        0
+       ],
+       "v": [
+        2,
+        0
+       ],
+       "a": [
+        -1.4,
+        3.6
+       ],
+       "b": [
+        -1.4,
+        -0.6
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.2,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "R",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.729,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -0.486,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "M",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": []
+    },
+    {
+     "k": "txt",
+     "t": "no time to fill",
+     "x": 4.4,
+     "y": 0.5,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "10 V in   →   1 V out",
+     "x": 4.4,
+     "y": -0.25,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "nearly 90° late",
+     "x": 4.4,
+     "y": -1.0,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.48
+    }
+   ]
+  },
+  "fc": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "corner:   the capacitor has as many ohms as R",
+     "x": 0,
+     "y": 4.0,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "1 ÷ (2π · f · C)   =   R",
+     "x": 0,
+     "y": 2.9,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.56
+    },
+    {
+     "k": "txt",
+     "t": "f  =  1 ÷ (2π · R · C)",
+     "x": 0,
+     "y": 1.7,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.66
+    },
+    {
+     "k": "txt",
+     "t": "1 ÷ (6.28 · 1600 Ω · 100 nF)   =   995 Hz",
+     "x": 0,
+     "y": 0.5,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.54
+    },
+    {
+     "k": "txt",
+     "t": "there:   71 % of the voltage  =  half of the power",
+     "x": 0,
+     "y": -0.7,
+     "at": "0.5",
+     "c": "white",
+     "h": 0.46
+    }
+   ]
+  },
+  "three": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "R",
+     "x": -5.6,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "C",
+     "x": -2.2,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "corner",
+     "x": 1.6,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "good for",
+     "x": 5.6,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "1 kΩ",
+     "x": -5.6,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "1 µF",
+     "x": -2.2,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "159 Hz",
+     "x": 1.6,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "only the bass",
+     "x": 5.6,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "10 kΩ",
+     "x": -5.6,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "1 µF",
+     "x": -2.2,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "16 Hz",
+     "x": 1.6,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "sensors",
+     "x": 5.6,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "10 kΩ",
+     "x": -5.6,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "10 nF",
+     "x": -2.2,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "1600 Hz",
+     "x": 1.6,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "a dull radio",
+     "x": 5.6,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.5
+    }
+   ]
+  },
+  "curve": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "plot",
+     "x": -3.0,
+     "y": 1.6,
+     "w": 8.0,
+     "h": 4.2,
+     "xr": [
+      0,
+      4
+     ],
+     "yr": [
+      0,
+      1.1
+     ],
+     "curves": [
+      {
+       "p": [
+        [
+         0,
+         0.99995
+        ],
+        [
+         0.05,
+         0.999937
+        ],
+        [
+         0.1,
+         0.999921
+        ],
+        [
+         0.15,
+         0.9999
+        ],
+        [
+         0.2,
+         0.999874
+        ],
+        [
+         0.25,
+         0.999842
+        ],
+        [
+         0.3,
+         0.999801
+        ],
+        [
+         0.35,
+         0.99975
+        ],
+        [
+         0.4,
+         0.999685
+        ],
+        [
+         0.45,
+         0.999603
+        ],
+        [
+         0.5,
+         0.9995
+        ],
+        [
+         0.55,
+         0.999371
+        ],
+        [
+         0.6,
+         0.999208
+        ],
+        [
+         0.65,
+         0.999004
+        ],
+        [
+         0.7,
+         0.998746
+        ],
+        [
+         0.75,
+         0.998423
+        ],
+        [
+         0.8,
+         0.998015
+        ],
+        [
+         0.85,
+         0.997503
+        ],
+        [
+         0.9,
+         0.99686
+        ],
+        [
+         0.95,
+         0.996052
+        ],
+        [
+         1.0,
+         0.995037
+        ],
+        [
+         1.05,
+         0.993764
+        ],
+        [
+         1.1,
+         0.992169
+        ],
+        [
+         1.15,
+         0.990171
+        ],
+        [
+         1.2,
+         0.987672
+        ],
+        [
+         1.25,
+         0.984554
+        ],
+        [
+         1.3,
+         0.98067
+        ],
+        [
+         1.35,
+         0.975845
+        ],
+        [
+         1.4,
+         0.969871
+        ],
+        [
+         1.45,
+         0.962503
+        ],
+        [
+         1.5,
+         0.953463
+        ],
+        [
+         1.55,
+         0.942435
+        ],
+        [
+         1.6,
+         0.929082
+        ],
+        [
+         1.65,
+         0.913051
+        ],
+        [
+         1.7,
+         0.894002
+        ],
+        [
+         1.75,
+         0.871635
+        ],
+        [
+         1.8,
+         0.845726
+        ],
+        [
+         1.85,
+         0.816174
+        ],
+        [
+         1.9,
+         0.783031
+        ],
+        [
+         1.95,
+         0.746533
+        ],
+        [
+         2.0,
+         0.707107
+        ],
+        [
+         2.05,
+         0.665348
+        ],
+        [
+         2.1,
+         0.621983
+        ],
+        [
+         2.15,
+         0.577807
+        ],
+        [
+         2.2,
+         0.533617
+        ],
+        [
+         2.25,
+         0.490156
+        ],
+        [
+         2.3,
+         0.448063
+        ],
+        [
+         2.35,
+         0.407845
+        ],
+        [
+         2.4,
+         0.369874
+        ],
+        [
+         2.45,
+         0.334389
+        ],
+        [
+         2.5,
+         0.301511
+        ],
+        [
+         2.55,
+         0.27127
+        ],
+        [
+         2.6,
+         0.24362
+        ],
+        [
+         2.65,
+         0.218464
+        ],
+        [
+         2.7,
+         0.195669
+        ],
+        [
+         2.75,
+         0.175081
+        ],
+        [
+         2.8,
+         0.156536
+        ],
+        [
+         2.85,
+         0.139865
+        ],
+        [
+         2.9,
+         0.124907
+        ],
+        [
+         2.95,
+         0.111502
+        ],
+        [
+         3.0,
+         0.0995037
+        ],
+        [
+         3.05,
+         0.0887732
+        ],
+        [
+         3.1,
+         0.0791834
+        ],
+        [
+         3.15,
+         0.0706178
+        ],
+        [
+         3.2,
+         0.0629705
+        ],
+        [
+         3.25,
+         0.0561454
+        ],
+        [
+         3.3,
+         0.0500559
+        ],
+        [
+         3.35,
+         0.0446239
+        ],
+        [
+         3.4,
+         0.0397792
+        ],
+        [
+         3.45,
+         0.035459
+        ],
+        [
+         3.5,
+         0.031607
+        ],
+        [
+         3.55,
+         0.0281726
+        ],
+        [
+         3.6,
+         0.0251109
+        ],
+        [
+         3.65,
+         0.0223816
+        ],
+        [
+         3.7,
+         0.0199487
+        ],
+        [
+         3.75,
+         0.01778
+        ],
+        [
+         3.8,
+         0.0158469
+        ],
+        [
+         3.85,
+         0.014124
+        ],
+        [
+         3.9,
+         0.0125883
+        ],
+        [
+         3.95,
+         0.0112195
+        ],
+        [
+         4.0,
+         0.0099995
+        ]
+       ],
+       "c": "bin",
+       "at": "0.1",
+       "sec": 2
+      }
+     ],
+     "at": "0",
+     "pts": [],
+     "xt": [
+      [
+       0,
+       "10 Hz"
+      ],
+      [
+       1,
+       "100"
+      ],
+      [
+       2,
+       "1 k"
+      ],
+      [
+       3,
+       "10 k"
+      ],
+      [
+       4,
+       "100 k"
+      ]
+     ],
+     "yt": [
+      [
+       1,
+       "100 %"
+      ],
+      [
+       0.707,
+       "71 %"
+      ],
+      [
+       0.1,
+       "10 %"
+      ]
+     ],
+     "xn": "",
+     "yn": "",
+     "lines": [],
+     "labs": []
+    },
+    {
+     "k": "txt",
+     "t": "flat",
+     "x": 4.9,
+     "y": 3.5,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "corner",
+     "x": 4.9,
+     "y": 2.4,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "10 × faster   →   a tenth",
+     "x": 4.9,
+     "y": 1.3,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.42
+    }
+   ]
+  },
+  "mix": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0.1",
+       "to": 2,
+       "sec": 12
+      }
+     ],
+     "S": [
+      [
+       4.76895,
+       "XtW1j44/x9Rfj3g/8tTLjyVA39X3kI9Bh9fbkq5D39lrlXRG2tyYmNFJY+BNnK5NZuRyoPNRyOjupIZWbu2lqUlbO/J4rh9gEfdJs+lk0Pv7t4lpXABuvOJtlwSIwNhxZggvxFN1sgtKxzx4Zw7IyYF6chCYyxR8xxGuzOt8XhIEzQB9MhKYzFN8RhFsy+l6ng+Iycp4RQ34xgR2SwrLw6hywQYXwMtuvwLxu4VqXP51t/Jltvm/si9h6fTrrVlcFPAaqY9XVOtppO9Syeb1n5ZOjuLbm6BKvt41mCVHctsZlTxEvtibkvdBs9bMkGRAXtW1j44/x9Rfj3g/8tTLjyVA39X3kI9Bh9fbkq5D39lrlXRG2tyYmNFJY+BNnK5NZuRyoPNRyOjupIZWbu2lqUlbO/J4rh9gEfdJs+lk0Pv7t4lpXABuvOJtlwSIwNhxZggvxFN1sgtKxzx4Zw7IyYF6chCYyxR8xxGuzOt8XhIEzQB9MhKYzFN8RhFsy+l6ng+Iycp4RQ34xgR2SwrLw6hywQYXwMtuvwLxu4VqXP51t/Jltvm/si9h6fTrrVlcFPAaqY9XVOtppO9Syeb1n5ZOjuLbm6BKvt41mCVHctsZlTxEvtibkvdBs9bMkGRAXtU="
+      ],
+      [
+       2.15733e-09,
+       "ux8kCZcIrQ0A92r2hPvn5G7kselK0xPTpdiZwsjCzMg8s/OziLqVpfGmNa75mRWcIKSykKOTiZz7idCNnpf8hcCKgJXRhImKPJaAhimNzJn9ipGSG6AvkqCaAanmmyGlRrTmp9SxosHitWfAwdCExX/QReFn1rfhxfIj6KLz0wRH+s8F/BZgDMsXzyj9HSYp2zmuLnE5tEkLPkZI91eyS0hVS2ROVyRgYG6VYJZo+HVMZ2lu4npLa3lxAH12bLFxRHzIahBvtHhJZqhpZXIYX5lhf2lhVRhXOl5hSWVK3lBlO9I7vkHDK7orOzHfGoIaux8kCZcIrQ0A92r2hPvn5G7kselK0xTTpdiZwsjCzMg8s/OziLqVpfGmNa75mRWcIKSykKOTiJz7idCNnpf8hcGKgJXRhIiKO5Z/himNzJn9ipGSG6AvkqCaAanmmyGlRrTmp9SxosHitWfAwtCExX/QReFn1rfhxfIj6KLz0wRH+s8F/BZgDMsXzyj9HSYp2zmuLnE5tEkLPkZI+FeyS0hVS2ROVyRgYG6VYJZo93VMZ2lu4npLa3lxAH12bLFxRHzIahBvtHhKZqhpZXIYX5lhf2lhVRhXOl5hSWVK3lBlO9I7vkHDK7orOzHgGoIaux8="
+      ],
+      [
+       3.20636e-09,
+       "+t8K9uL3BPIqCAwKKgRBGgYc/BXdK2EtCCePPK094zbuS4VMKkWZWYtZgVE6ZW1knFuHbuZsO2NGdcByLWhNedh1VGqBehl2omnceIJzG2ZndCNu1l9AbR5m+VaSY6ZbvkubV/xOaj6nSXFAUi8MOmAw1R4vKS4fWg14F0cNUftYBR77KulB8yPpWdel4cnXTMbz0HzHcbaUwaW4K6jps5+r05tIqL2guJH7nkSYGYo8mGmSJ4U2lFGPAIMBkxCPsoOnlKeROYcbmQaXf41DoAufW5bwqYOpl6HntS22667cw7nEA75208rUgM5T5Pzl+t8K9uL3BPIqCAwKKgRBGgYc/BXdK2EtCCePPK094zbuS4VMKkWZWYtZglE6ZW1knFuHbuVsO2NGdcByLmhNedh1VGqBehl2omnceIJzG2ZndCNu1l9AbR5m+VaSY6ZbvkubV/xOaj6mSXFAUi8MOmAw1R4vKS4fWg14F0cNUftYBR77KulB8yPpWNel4cnXTMbz0HzHcbaUwaS4K6jps5+r05tIqL2guJH7nkSYGYo8mGmSJ4U2lFKPAIMBkxCPsoOmlKeROYcbmQaXf41DoAufW5bwqYOpl6HntS226q7cw7nEA75208rUgM5T5Pzl+t8="
+      ],
+      [
+       6.34921,
+       "+t8K9uL3BPIqCAwKKgRBGgYc/BXdK2EtCCePPK094zbuS4VMKkWZWYtZgVE6ZW1knFuHbuZsO2NGdcByLmhNedh1VGqBehl2omnceIJzG2ZndCNu1l9AbR5m+VaSY6ZbvkubV/xOaj6mSXFAUi8MOmAw1R4vKS4fWg14F0cNUftYBR77KulB8yPpWNel4cnXTMbz0HzHcbaUwaS4K6jps5+r05tIqL2guJH7nkSYGYo8mGmSJ4U2lFGPAIMBkxCPsoOmlKeROYcbmQaXf41DoAufW5bwqYOpl6HntS22667cw7nEA75208rUgM5T5Pzl+t8K9uL3BPIqCAwKKgRBGgYc/BXdK2EtCCePPK094zbuS4VMKkWZWYtZgVE6ZW1knFuHbuZsO2NGdcByLmhNedh1VGqBehl2omnceIJzG2ZndCNu1l9AbR5m+VaSY6ZbvkubV/xOaj6mSXFAUi8MOmAw1R4vKS4fWg14F0cNUftYBR77KulB8yPpWNel4cnXTMbz0HzHcbaUwaS4K6jps5+r05tIqL2guJH7nkSYGYo8mGmSJ4U2lFGPAIMBkxCPsoOmlKeROYcbmQaXf41DoAufW5bwqYOpl6HntS22667cw7nEA75208rUgM5T5Pzl+t8="
+      ],
+      [
+       9.45588,
+       "AADyMX/aaAxJPrzmgxg4SnjyAiRzVWj9ny61X0gHFji8aNkPK0BQcOUWrEZAdkEcb0toesofV06tfGohUU8AfRchV05ge9Ieb0vXd6oarEZ7croUK0BvayYNFjjeYh8Eny7+WN35AiQOTqLugxhSQrPiaAwVNlzWAACkKevJmPNNHa69fedeEfKx/tsjBgKnYdHh+yKd6sfa8pGU1b9G64WNVLlW5SmIkbQu4aCEqbHp3gCDr7CW3lODqbE24JiFkbS/48CJVLkb6bCP1b8n8ESX6se4+EugYdGYAo2q/tuIDci1fedEGbfBmPOBJQ7OAADyMX/aaAxJPrzmgxg4SnjyAiRzVWj9ny61X0gHFji8aNkPK0BQcOUWrEZAdkEcb0toesofV06tfGohUU8AfRchV05ge9Ieb0vXd6oarEZ7croUK0BvayYNFjjeYh8Eny7+WN35AiQOTqLugxhSQrPiaAwVNlzWAACkKevJmPNNHa69fedeEfKx/tsjBgKnYdHh+yKd6sfa8pGU1b9G64WNVLlW5SmIkbQu4aCEqbHp3gCDr7CW3lODqbE24JiFkbS/48CJVLkb6bCP1b8n8ESX6se4+EugYdGYAo2q/tuIDci1fedEGbfBmPOBJQ7OAAA="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "in",
+       "c": "dec",
+       "hi": 11,
+       "lo": -11,
+       "r": 5,
+       "also": []
+      },
+      {
+       "n": "out",
+       "c": "bin",
+       "hi": 11,
+       "lo": -11,
+       "r": 4,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.2
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.0,
+         -0.6
+        ],
+        [
+         -3.4,
+         -0.6
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.4,
+         -0.6
+        ],
+        [
+         -1.4,
+         -0.6
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.4,
+         3.6
+        ],
+        [
+         -1.4,
+         3.6
+        ]
+       ],
+       "i": 3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -3.4,
+        -0.6
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -3.4,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "V",
+       "n": "V",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -7.0,
+        -0.6
+       ]
+      },
+      {
+       "t": "R",
+       "n": "R",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -3.4,
+        3.6
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          -1
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "C",
+       "n": "C",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -3.4,
+        3.6
+       ],
+       "b": [
+        -3.4,
+        -0.6
+       ],
+       "u": 4
+      },
+      {
+       "t": "VM",
+       "n": "M",
+       "i": [
+        0,
+        0
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.4,
+        3.6
+       ],
+       "b": [
+        -1.4,
+        -0.6
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.2,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "R",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.729,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -0.486,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "M",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": []
+    },
+    {
+     "k": "txt",
+     "t": "in:   slow wave + fast noise",
+     "x": 4.4,
+     "y": 0.5,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "out:   noise 8 times smaller",
+     "x": 4.4,
+     "y": -0.25,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "the slow wave stays",
+     "x": 4.4,
+     "y": -1.0,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.48
+    }
+   ]
+  },
+  "ex1": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "plot",
+     "x": -3.0,
+     "y": 1.6,
+     "w": 8.0,
+     "h": 4.2,
+     "xr": [
+      0,
+      4
+     ],
+     "yr": [
+      0,
+      1.1
+     ],
+     "curves": [
+      {
+       "p": [
+        [
+         0,
+         0.995037
+        ],
+        [
+         0.05,
+         0.993764
+        ],
+        [
+         0.1,
+         0.992169
+        ],
+        [
+         0.15,
+         0.990171
+        ],
+        [
+         0.2,
+         0.987672
+        ],
+        [
+         0.25,
+         0.984554
+        ],
+        [
+         0.3,
+         0.98067
+        ],
+        [
+         0.35,
+         0.975845
+        ],
+        [
+         0.4,
+         0.969871
+        ],
+        [
+         0.45,
+         0.962503
+        ],
+        [
+         0.5,
+         0.953463
+        ],
+        [
+         0.55,
+         0.942435
+        ],
+        [
+         0.6,
+         0.929082
+        ],
+        [
+         0.65,
+         0.913051
+        ],
+        [
+         0.7,
+         0.894002
+        ],
+        [
+         0.75,
+         0.871635
+        ],
+        [
+         0.8,
+         0.845726
+        ],
+        [
+         0.85,
+         0.816174
+        ],
+        [
+         0.9,
+         0.783031
+        ],
+        [
+         0.95,
+         0.746533
+        ],
+        [
+         1.0,
+         0.707107
+        ],
+        [
+         1.05,
+         0.665348
+        ],
+        [
+         1.1,
+         0.621983
+        ],
+        [
+         1.15,
+         0.577807
+        ],
+        [
+         1.2,
+         0.533617
+        ],
+        [
+         1.25,
+         0.490156
+        ],
+        [
+         1.3,
+         0.448063
+        ],
+        [
+         1.35,
+         0.407845
+        ],
+        [
+         1.4,
+         0.369874
+        ],
+        [
+         1.45,
+         0.334389
+        ],
+        [
+         1.5,
+         0.301511
+        ],
+        [
+         1.55,
+         0.27127
+        ],
+        [
+         1.6,
+         0.24362
+        ],
+        [
+         1.65,
+         0.218464
+        ],
+        [
+         1.7,
+         0.195669
+        ],
+        [
+         1.75,
+         0.175081
+        ],
+        [
+         1.8,
+         0.156536
+        ],
+        [
+         1.85,
+         0.139865
+        ],
+        [
+         1.9,
+         0.124907
+        ],
+        [
+         1.95,
+         0.111502
+        ],
+        [
+         2.0,
+         0.0995037
+        ],
+        [
+         2.05,
+         0.0887732
+        ],
+        [
+         2.1,
+         0.0791834
+        ],
+        [
+         2.15,
+         0.0706178
+        ],
+        [
+         2.2,
+         0.0629705
+        ],
+        [
+         2.25,
+         0.0561454
+        ],
+        [
+         2.3,
+         0.0500559
+        ],
+        [
+         2.35,
+         0.0446239
+        ],
+        [
+         2.4,
+         0.0397792
+        ],
+        [
+         2.45,
+         0.035459
+        ],
+        [
+         2.5,
+         0.031607
+        ],
+        [
+         2.55,
+         0.0281726
+        ],
+        [
+         2.6,
+         0.0251109
+        ],
+        [
+         2.65,
+         0.0223816
+        ],
+        [
+         2.7,
+         0.0199487
+        ],
+        [
+         2.75,
+         0.01778
+        ],
+        [
+         2.8,
+         0.0158469
+        ],
+        [
+         2.85,
+         0.014124
+        ],
+        [
+         2.9,
+         0.0125883
+        ],
+        [
+         2.95,
+         0.0112195
+        ],
+        [
+         3.0,
+         0.0099995
+        ],
+        [
+         3.05,
+         0.00891216
+        ],
+        [
+         3.1,
+         0.00794303
+        ],
+        [
+         3.15,
+         0.00707928
+        ],
+        [
+         3.2,
+         0.00630945
+        ],
+        [
+         3.25,
+         0.00562332
+        ],
+        [
+         3.3,
+         0.00501181
+        ],
+        [
+         3.35,
+         0.00446679
+        ],
+        [
+         3.4,
+         0.00398104
+        ],
+        [
+         3.45,
+         0.00354811
+        ],
+        [
+         3.5,
+         0.00316226
+        ],
+        [
+         3.55,
+         0.00281837
+        ],
+        [
+         3.6,
+         0.00251188
+        ],
+        [
+         3.65,
+         0.00223872
+        ],
+        [
+         3.7,
+         0.00199526
+        ],
+        [
+         3.75,
+         0.00177828
+        ],
+        [
+         3.8,
+         0.00158489
+        ],
+        [
+         3.85,
+         0.00141254
+        ],
+        [
+         3.9,
+         0.00125892
+        ],
+        [
+         3.95,
+         0.00112202
+        ],
+        [
+         4.0,
+         0.001
+        ]
+       ],
+       "c": "red",
+       "at": "0.1",
+       "sec": 2
+      },
+      {
+       "p": [
+        [
+         0,
+         0.99995
+        ],
+        [
+         0.05,
+         0.999937
+        ],
+        [
+         0.1,
+         0.999921
+        ],
+        [
+         0.15,
+         0.9999
+        ],
+        [
+         0.2,
+         0.999874
+        ],
+        [
+         0.25,
+         0.999842
+        ],
+        [
+         0.3,
+         0.999801
+        ],
+        [
+         0.35,
+         0.99975
+        ],
+        [
+         0.4,
+         0.999685
+        ],
+        [
+         0.45,
+         0.999603
+        ],
+        [
+         0.5,
+         0.9995
+        ],
+        [
+         0.55,
+         0.999371
+        ],
+        [
+         0.6,
+         0.999208
+        ],
+        [
+         0.65,
+         0.999004
+        ],
+        [
+         0.7,
+         0.998746
+        ],
+        [
+         0.75,
+         0.998423
+        ],
+        [
+         0.8,
+         0.998015
+        ],
+        [
+         0.85,
+         0.997503
+        ],
+        [
+         0.9,
+         0.99686
+        ],
+        [
+         0.95,
+         0.996052
+        ],
+        [
+         1.0,
+         0.995037
+        ],
+        [
+         1.05,
+         0.993764
+        ],
+        [
+         1.1,
+         0.992169
+        ],
+        [
+         1.15,
+         0.990171
+        ],
+        [
+         1.2,
+         0.987672
+        ],
+        [
+         1.25,
+         0.984554
+        ],
+        [
+         1.3,
+         0.98067
+        ],
+        [
+         1.35,
+         0.975845
+        ],
+        [
+         1.4,
+         0.969871
+        ],
+        [
+         1.45,
+         0.962503
+        ],
+        [
+         1.5,
+         0.953463
+        ],
+        [
+         1.55,
+         0.942435
+        ],
+        [
+         1.6,
+         0.929082
+        ],
+        [
+         1.65,
+         0.913051
+        ],
+        [
+         1.7,
+         0.894002
+        ],
+        [
+         1.75,
+         0.871635
+        ],
+        [
+         1.8,
+         0.845726
+        ],
+        [
+         1.85,
+         0.816174
+        ],
+        [
+         1.9,
+         0.783031
+        ],
+        [
+         1.95,
+         0.746533
+        ],
+        [
+         2.0,
+         0.707107
+        ],
+        [
+         2.05,
+         0.665348
+        ],
+        [
+         2.1,
+         0.621983
+        ],
+        [
+         2.15,
+         0.577807
+        ],
+        [
+         2.2,
+         0.533617
+        ],
+        [
+         2.25,
+         0.490156
+        ],
+        [
+         2.3,
+         0.448063
+        ],
+        [
+         2.35,
+         0.407845
+        ],
+        [
+         2.4,
+         0.369874
+        ],
+        [
+         2.45,
+         0.334389
+        ],
+        [
+         2.5,
+         0.301511
+        ],
+        [
+         2.55,
+         0.27127
+        ],
+        [
+         2.6,
+         0.24362
+        ],
+        [
+         2.65,
+         0.218464
+        ],
+        [
+         2.7,
+         0.195669
+        ],
+        [
+         2.75,
+         0.175081
+        ],
+        [
+         2.8,
+         0.156536
+        ],
+        [
+         2.85,
+         0.139865
+        ],
+        [
+         2.9,
+         0.124907
+        ],
+        [
+         2.95,
+         0.111502
+        ],
+        [
+         3.0,
+         0.0995037
+        ],
+        [
+         3.05,
+         0.0887732
+        ],
+        [
+         3.1,
+         0.0791834
+        ],
+        [
+         3.15,
+         0.0706178
+        ],
+        [
+         3.2,
+         0.0629705
+        ],
+        [
+         3.25,
+         0.0561454
+        ],
+        [
+         3.3,
+         0.0500559
+        ],
+        [
+         3.35,
+         0.0446239
+        ],
+        [
+         3.4,
+         0.0397792
+        ],
+        [
+         3.45,
+         0.035459
+        ],
+        [
+         3.5,
+         0.031607
+        ],
+        [
+         3.55,
+         0.0281726
+        ],
+        [
+         3.6,
+         0.0251109
+        ],
+        [
+         3.65,
+         0.0223816
+        ],
+        [
+         3.7,
+         0.0199487
+        ],
+        [
+         3.75,
+         0.01778
+        ],
+        [
+         3.8,
+         0.0158469
+        ],
+        [
+         3.85,
+         0.014124
+        ],
+        [
+         3.9,
+         0.0125883
+        ],
+        [
+         3.95,
+         0.0112195
+        ],
+        [
+         4.0,
+         0.0099995
+        ]
+       ],
+       "c": "dec",
+       "at": "0.2",
+       "sec": 2
+      },
+      {
+       "p": [
+        [
+         0,
+         1.0
+        ],
+        [
+         0.05,
+         0.999999
+        ],
+        [
+         0.1,
+         0.999999
+        ],
+        [
+         0.15,
+         0.999999
+        ],
+        [
+         0.2,
+         0.999999
+        ],
+        [
+         0.25,
+         0.999998
+        ],
+        [
+         0.3,
+         0.999998
+        ],
+        [
+         0.35,
+         0.999997
+        ],
+        [
+         0.4,
+         0.999997
+        ],
+        [
+         0.45,
+         0.999996
+        ],
+        [
+         0.5,
+         0.999995
+        ],
+        [
+         0.55,
+         0.999994
+        ],
+        [
+         0.6,
+         0.999992
+        ],
+        [
+         0.65,
+         0.99999
+        ],
+        [
+         0.7,
+         0.999987
+        ],
+        [
+         0.75,
+         0.999984
+        ],
+        [
+         0.8,
+         0.99998
+        ],
+        [
+         0.85,
+         0.999975
+        ],
+        [
+         0.9,
+         0.999968
+        ],
+        [
+         0.95,
+         0.99996
+        ],
+        [
+         1.0,
+         0.99995
+        ],
+        [
+         1.05,
+         0.999937
+        ],
+        [
+         1.1,
+         0.999921
+        ],
+        [
+         1.15,
+         0.9999
+        ],
+        [
+         1.2,
+         0.999874
+        ],
+        [
+         1.25,
+         0.999842
+        ],
+        [
+         1.3,
+         0.999801
+        ],
+        [
+         1.35,
+         0.99975
+        ],
+        [
+         1.4,
+         0.999685
+        ],
+        [
+         1.45,
+         0.999603
+        ],
+        [
+         1.5,
+         0.9995
+        ],
+        [
+         1.55,
+         0.999371
+        ],
+        [
+         1.6,
+         0.999208
+        ],
+        [
+         1.65,
+         0.999004
+        ],
+        [
+         1.7,
+         0.998746
+        ],
+        [
+         1.75,
+         0.998423
+        ],
+        [
+         1.8,
+         0.998015
+        ],
+        [
+         1.85,
+         0.997503
+        ],
+        [
+         1.9,
+         0.99686
+        ],
+        [
+         1.95,
+         0.996052
+        ],
+        [
+         2.0,
+         0.995037
+        ],
+        [
+         2.05,
+         0.993764
+        ],
+        [
+         2.1,
+         0.992169
+        ],
+        [
+         2.15,
+         0.990171
+        ],
+        [
+         2.2,
+         0.987672
+        ],
+        [
+         2.25,
+         0.984554
+        ],
+        [
+         2.3,
+         0.98067
+        ],
+        [
+         2.35,
+         0.975845
+        ],
+        [
+         2.4,
+         0.969871
+        ],
+        [
+         2.45,
+         0.962503
+        ],
+        [
+         2.5,
+         0.953463
+        ],
+        [
+         2.55,
+         0.942435
+        ],
+        [
+         2.6,
+         0.929082
+        ],
+        [
+         2.65,
+         0.913051
+        ],
+        [
+         2.7,
+         0.894002
+        ],
+        [
+         2.75,
+         0.871635
+        ],
+        [
+         2.8,
+         0.845726
+        ],
+        [
+         2.85,
+         0.816174
+        ],
+        [
+         2.9,
+         0.783031
+        ],
+        [
+         2.95,
+         0.746533
+        ],
+        [
+         3.0,
+         0.707107
+        ],
+        [
+         3.05,
+         0.665348
+        ],
+        [
+         3.1,
+         0.621983
+        ],
+        [
+         3.15,
+         0.577807
+        ],
+        [
+         3.2,
+         0.533617
+        ],
+        [
+         3.25,
+         0.490156
+        ],
+        [
+         3.3,
+         0.448063
+        ],
+        [
+         3.35,
+         0.407845
+        ],
+        [
+         3.4,
+         0.369874
+        ],
+        [
+         3.45,
+         0.334389
+        ],
+        [
+         3.5,
+         0.301511
+        ],
+        [
+         3.55,
+         0.27127
+        ],
+        [
+         3.6,
+         0.24362
+        ],
+        [
+         3.65,
+         0.218464
+        ],
+        [
+         3.7,
+         0.195669
+        ],
+        [
+         3.75,
+         0.175081
+        ],
+        [
+         3.8,
+         0.156536
+        ],
+        [
+         3.85,
+         0.139865
+        ],
+        [
+         3.9,
+         0.124907
+        ],
+        [
+         3.95,
+         0.111502
+        ],
+        [
+         4.0,
+         0.0995037
+        ]
+       ],
+       "c": "bin",
+       "at": "0.3",
+       "sec": 2
+      }
+     ],
+     "at": "0",
+     "pts": [],
+     "xt": [
+      [
+       0,
+       "10 Hz"
+      ],
+      [
+       1,
+       "100"
+      ],
+      [
+       2,
+       "1 k"
+      ],
+      [
+       3,
+       "10 k"
+      ],
+      [
+       4,
+       "100 k"
+      ]
+     ],
+     "yt": [
+      [
+       1,
+       "100 %"
+      ],
+      [
+       0.707,
+       "71 %"
+      ]
+     ],
+     "xn": "",
+     "yn": "",
+     "lines": [],
+     "labs": []
+    },
+    {
+     "k": "txt",
+     "t": "160 kΩ   →   100 Hz,   dark",
+     "x": 4.9,
+     "y": 3.5,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.42
+    },
+    {
+     "k": "txt",
+     "t": "16 kΩ   →   1 kHz",
+     "x": 4.9,
+     "y": 2.4,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.42
+    },
+    {
+     "k": "txt",
+     "t": "1.6 kΩ   →   10 kHz,   bright",
+     "x": 4.9,
+     "y": 1.3,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.42
+    }
+   ]
+  },
+  "ex2": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [],
+     "S": [
+      [
+       1.64822,
+       "7+t4vaOfKZmMplm8Wc1/0f7JccCJwf3Vc/34LWtYmG9obgta+j5uKqEjUShNLjopjBEc6eK6BJahhg6Qbqtiy9Lideuk6BnlzOwdBtUtJ1godgB9L2suSSAlygtoAoME4Qb2/YzkF78CmsmD0YW+n5PHmu6PCGQRtw46DAEVIy0NT+Rt1nsJcbZPOyOo+o7hrNo33w7jntvoxX+ofZDkiumdiMUu9akdVDTdNz8w/ikhL5lB61nsaopoP07DIarwBcpbt3e4LcSozXXLsryjqWefAKlIyfP4qSm4TOpZEFODQlQ1TjRJP0xNZFGuQfUc7+t4vaOfKZmMplm8Wc1/0f7JccCJwf3Vc/34LWtYmG9obgta+j5uKqEjUShNLjopjBEc6eK6BJahhg6Qbqtiy9Lideuk6BnlzOwdBtUtJ1godgB9L2suSSAlygtoAoME4Qb2/YzkF78CmsmD0YW+n5PHmu6PCGQRtw46DAEVIy0NT+Rt1nsJcbZPOyOo+o7hrNo33w7jntvoxX+ofZDkiumdiMUu9akdVDTdNz8w/ikhL5lB61nsaopoP07DIarwBcpbt3e4LcSozXXLsryjqWefAKlIyfP4qSm4TOpZEFODQlQ1TjRJP0xNZFGuQfUc7+s="
+      ],
+      [
+       1.79205e-09,
+       "oo+4jj2NjYsCis+I7Ycqh1KGUIVEhHeDPYPLgxWF2IayiEaKaYssjMSMZY0jjtuORI8TjyGOhYyQiqmIJocohpqFQYXkhHWEF4QPhKOE6YXAh82JqYsEjcKNCY4XjieOQo5JjveNEI2Ii5CJhIfPhbaER4RWhJuE3YQRhVqF+YUgh9CI0Iq/jDWO+Y4Jj52OA45yjfiMbIyTi0SKhYiYhuGEvYNeg7SDgIRrhT+G84auh6qICYq8i32N6Y6pj5yP2463jYWMfIuiis2JxYhvh9+FYYRTgwCDfoOhhBSGfYemiJCJaIpji5qM8I0bj8GPoo+4jjyNjYsDis+I7Ycqh1KGUIVEhHeDPYPKgxWF2IayiEWKaYssjMSMZY0jjtuORI8TjyGOhYyQiqmIJocphpqFQIXkhHWEF4QQhKOE6YXAh82JqYsEjcONCY4XjieOQo5KjveNEI2Ii5CJhIfPhbaER4RWhJqE3YQRhVqF+oUgh8+I0Iq/jDWO+Y4Jj52OA45yjfeMbIyTi0SKhoiYhuGEvYNeg7SDf4RrhT+G84auh6qICYq9i32N6Y6pj5yP2464jYWMfIuiis2JxYhvh9+FYYRTgwCDf4OhhBSGfYemiJCJaIpji5mM8I0bj8KPoo8="
+      ],
+      [
+       2.66126e-09,
+       "U3AZcX1yKHS9dQF38Xe3eIl5g3qQe258xnxffDZ7hXmqdwZ2zXT6c11zwHIHcktxz3DhcK5xLHMWdQR3nXi0eVR6tXoPe3x74Hv7e4d7YXqieJp2sHQ7c2ByBXLwceJxyHG7cflxw3ItdBR2IXjreSN7sXu3e3h7NHv+ert6MHojeYx3l3Wfcw9yKHH4cFBx5XF5cvdyfXNEdHx1KHcRedh6G3yffGh8r3vGeux5M3l8eI93QnaddNpyWXF2cF1wAHEVckhzWnQ8dQ92C3dTeNp5YXuIfAB9qHygezh6yXiTd592x3XUdKhzVXIecVtwU3AZcX1yKHS8dQF38Xe3eIl5g3qQe258xnxffDZ7hXmqdwZ2zXT6c11zwHIHcktxz3DhcK5xLHMWdQR3nXizeVR6tXoPe3x74Hv6e4d7YXqieJp2sHQ7c2ByBXLwceJxyHG6cflxw3ItdBR2InjreSN7sXu2e3l7NHv+ert6L3ojeYx3l3Wfcw9yKHH4cFBx5XF5cvdyfXNEdHx1KHcRedh6G3yffGh8sHvGeux5M3l8eI93Q3acdNpyWXF2cF1wAHEUckhzWnQ8dQ92C3dTeNp5YXuIfAB9qHyhezh6yXiTd592x3XUdKlzVXIecVpwU3A="
+      ],
+      [
+       5.26985,
+       "U3AYcX1yKHS9dQF38Xe3eIl5g3qRe218xnxffDV7hHmrdwd2znT6c11zv3IGcktxz3DgcK5xLHMWdQR3nXizeVR6tXoPe3t74Hv6e4d7YXqieJp2sHQ8c2ByBXLvceJxyHG6cflxwnItdBR2IXjreSN7sXu3e3h7NHv+ert6L3ojeYx3lnWgcw5yKHH4cFBx5XF5cvdyfXNEdHx1KHcRedd6G3yffGh8sHvGeux5M3l8eI93QnacdNpyWXF2cF5w/3AVckhzWnQ7dQ92C3dSeNp5YHuIfAB9qHygezh6yXiTd592xnXUdKlzVXIdcVpwU3AYcX1yKHS9dQF38Xe3eIl5g3qRe218xnxffDV7hHmrdwd2znT6c11zv3IGcktxz3DgcK5xLHMWdQR3nXizeVR6tXoPe3t74Hv6e4d7YXqieJp2sHQ8c2ByBXLvceJxyHG6cflxwnItdBR2IXjreSN7sXu3e3h7NHv+ert6L3ojeYx3lnWgcw5yKHH4cFBx5XF5cvdyfXNEdHx1KHcRedd6G3yffGh8sHvGeux5M3l8eI93QnacdNpyWXF2cF5w/3AVckhzWnQ7dQ92C3dSeNp5YHuIfAB9qHygezh6yXiTd592xnXUdKlzVXIdcVpwU3A="
+      ],
+      [
+       6.67553,
+       "oF21aSxyF3UIc6ZuMWvHakdtaHD4cJlsIWPVVm9LYEQ1Q/FGqUwUUUZSoVCVTkJPuVTDXs9qF3Vmeph5GHQRbcZn8WXqZh9oiGZdYDNW2EoPQsM+p0HmSCBRGVdZWcpYH1hJWsFgn2rldOJ7AH0DeCNv8WWNXy1doF0TXrRbUFUdTD1DQD5eP1xGoVCAWvhgIWN2YudhJ2QhalpymXl9fDJ5aHANZeNauVQhU1ZUUFV6UzBOKEeoQdtAKkZyUH5ciGb/a6tsn2r6aCxqmG5PdAt44HbRb2tkH1inTkhK2Er5TXlQD1CaTDhIKkYUSYxRoF21aSxyF3UIc6ZuMWvHakdtaHD4cJlsIWPVVm9LYEQ1Q/FGqUwUUUZSoVCVTkJPuVTDXs9qF3Vmeph5GHQRbcZn8WXqZh9oiGZdYDNW2EoPQsM+p0HmSCBRGVdZWcpYH1hJWsFgn2rldOJ7AH0DeCNv8WWNXy1doF0TXrRbUFUdTD1DQD5eP1xGoVCAWvhgIWN2YudhJ2QhalpymXl9fDJ5aHANZeNauVQhU1ZUUFV6UzBOKEeoQdtAKkZyUH5ciGb/a6tsn2r6aCxqmG5PdAt44HbRb2tkH1inTkhK2Er5TXlQD1CaTDhIKkYUSYxRoF0="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "in",
+       "c": "dec",
+       "hi": 8,
+       "lo": -8,
+       "r": 5,
+       "also": []
+      },
+      {
+       "n": "out",
+       "c": "bin",
+       "hi": 8,
+       "lo": -8,
+       "r": 4,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.2
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.0,
+         -0.6
+        ],
+        [
+         -3.4,
+         -0.6
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.4,
+         -0.6
+        ],
+        [
+         -1.4,
+         -0.6
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.4,
+         3.6
+        ],
+        [
+         -1.4,
+         3.6
+        ]
+       ],
+       "i": 3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -3.4,
+        -0.6
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -3.4,
+        3.6
+       ],
+       "v": 4,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "V",
+       "n": "V",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -7.0,
+        -0.6
+       ]
+      },
+      {
+       "t": "R",
+       "n": "R",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        5,
+        4
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -3.4,
+        3.6
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          -1
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "C",
+       "n": "C",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -3.4,
+        3.6
+       ],
+       "b": [
+        -3.4,
+        -0.6
+       ],
+       "u": 4
+      },
+      {
+       "t": "VM",
+       "n": "M",
+       "i": [
+        0,
+        0
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -1.4,
+        3.6
+       ],
+       "b": [
+        -1.4,
+        -0.6
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.2,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "R",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.729,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -0.486,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "M",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "run": [
+      "0",
+      0.25
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "flour on a scale:   thousandths of a volt",
+     "x": 4.4,
+     "y": 0.5,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.38
+    },
+    {
+     "k": "txt",
+     "t": "10 kΩ and 10 µF   →   1.6 Hz",
+     "x": 4.4,
+     "y": -0.25,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "50 Hz hum   →   31 times smaller",
+     "x": 4.4,
+     "y": -1.0,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.4
+    }
+   ]
+  },
+  "d1": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "plot",
+     "x": -3.0,
+     "y": 1.6,
+     "w": 8.0,
+     "h": 4.2,
+     "xr": [
+      0,
+      4
+     ],
+     "yr": [
+      0,
+      1.1
+     ],
+     "curves": [
+      {
+       "p": [
+        [
+         0,
+         0.99995
+        ],
+        [
+         0.05,
+         0.999937
+        ],
+        [
+         0.1,
+         0.999921
+        ],
+        [
+         0.15,
+         0.9999
+        ],
+        [
+         0.2,
+         0.999874
+        ],
+        [
+         0.25,
+         0.999842
+        ],
+        [
+         0.3,
+         0.999801
+        ],
+        [
+         0.35,
+         0.99975
+        ],
+        [
+         0.4,
+         0.999685
+        ],
+        [
+         0.45,
+         0.999603
+        ],
+        [
+         0.5,
+         0.9995
+        ],
+        [
+         0.55,
+         0.999371
+        ],
+        [
+         0.6,
+         0.999208
+        ],
+        [
+         0.65,
+         0.999004
+        ],
+        [
+         0.7,
+         0.998746
+        ],
+        [
+         0.75,
+         0.998423
+        ],
+        [
+         0.8,
+         0.998015
+        ],
+        [
+         0.85,
+         0.997503
+        ],
+        [
+         0.9,
+         0.99686
+        ],
+        [
+         0.95,
+         0.996052
+        ],
+        [
+         1.0,
+         0.995037
+        ],
+        [
+         1.05,
+         0.993764
+        ],
+        [
+         1.1,
+         0.992169
+        ],
+        [
+         1.15,
+         0.990171
+        ],
+        [
+         1.2,
+         0.987672
+        ],
+        [
+         1.25,
+         0.984554
+        ],
+        [
+         1.3,
+         0.98067
+        ],
+        [
+         1.35,
+         0.975845
+        ],
+        [
+         1.4,
+         0.969871
+        ],
+        [
+         1.45,
+         0.962503
+        ],
+        [
+         1.5,
+         0.953463
+        ],
+        [
+         1.55,
+         0.942435
+        ],
+        [
+         1.6,
+         0.929082
+        ],
+        [
+         1.65,
+         0.913051
+        ],
+        [
+         1.7,
+         0.894002
+        ],
+        [
+         1.75,
+         0.871635
+        ],
+        [
+         1.8,
+         0.845726
+        ],
+        [
+         1.85,
+         0.816174
+        ],
+        [
+         1.9,
+         0.783031
+        ],
+        [
+         1.95,
+         0.746533
+        ],
+        [
+         2.0,
+         0.707107
+        ],
+        [
+         2.05,
+         0.665348
+        ],
+        [
+         2.1,
+         0.621983
+        ],
+        [
+         2.15,
+         0.577807
+        ],
+        [
+         2.2,
+         0.533617
+        ],
+        [
+         2.25,
+         0.490156
+        ],
+        [
+         2.3,
+         0.448063
+        ],
+        [
+         2.35,
+         0.407845
+        ],
+        [
+         2.4,
+         0.369874
+        ],
+        [
+         2.45,
+         0.334389
+        ],
+        [
+         2.5,
+         0.301511
+        ],
+        [
+         2.55,
+         0.27127
+        ],
+        [
+         2.6,
+         0.24362
+        ],
+        [
+         2.65,
+         0.218464
+        ],
+        [
+         2.7,
+         0.195669
+        ],
+        [
+         2.75,
+         0.175081
+        ],
+        [
+         2.8,
+         0.156536
+        ],
+        [
+         2.85,
+         0.139865
+        ],
+        [
+         2.9,
+         0.124907
+        ],
+        [
+         2.95,
+         0.111502
+        ],
+        [
+         3.0,
+         0.0995037
+        ],
+        [
+         3.05,
+         0.0887732
+        ],
+        [
+         3.1,
+         0.0791834
+        ],
+        [
+         3.15,
+         0.0706178
+        ],
+        [
+         3.2,
+         0.0629705
+        ],
+        [
+         3.25,
+         0.0561454
+        ],
+        [
+         3.3,
+         0.0500559
+        ],
+        [
+         3.35,
+         0.0446239
+        ],
+        [
+         3.4,
+         0.0397792
+        ],
+        [
+         3.45,
+         0.035459
+        ],
+        [
+         3.5,
+         0.031607
+        ],
+        [
+         3.55,
+         0.0281726
+        ],
+        [
+         3.6,
+         0.0251109
+        ],
+        [
+         3.65,
+         0.0223816
+        ],
+        [
+         3.7,
+         0.0199487
+        ],
+        [
+         3.75,
+         0.01778
+        ],
+        [
+         3.8,
+         0.0158469
+        ],
+        [
+         3.85,
+         0.014124
+        ],
+        [
+         3.9,
+         0.0125883
+        ],
+        [
+         3.95,
+         0.0112195
+        ],
+        [
+         4.0,
+         0.0099995
+        ]
+       ],
+       "c": "bin",
+       "at": "0",
+       "sec": 2
+      }
+     ],
+     "at": "0",
+     "pts": [],
+     "xt": [
+      [
+       0,
+       "10 Hz"
+      ],
+      [
+       1,
+       "100"
+      ],
+      [
+       2,
+       "1 k"
+      ],
+      [
+       3,
+       "10 k"
+      ],
+      [
+       4,
+       "100 k"
+      ]
+     ],
+     "yt": [
+      [
+       1,
+       "100 %"
+      ],
+      [
+       0.707,
+       "71 %"
+      ],
+      [
+       0.1,
+       "10 %"
+      ]
+     ],
+     "xn": "",
+     "yn": "",
+     "lines": [],
+     "labs": []
+    },
+    {
+     "k": "txt",
+     "t": "1000 Hz:   71 %",
+     "x": 4.9,
+     "y": 3.5,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "2000 Hz:   45 %",
+     "x": 4.9,
+     "y": 2.4,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "10,000 Hz:   10 %",
+     "x": 4.9,
+     "y": 1.3,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.48
+    }
+   ]
+  },
+  "d2": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [],
+     "S": [
+      [
+       5.00353,
+       "4fxY9tXvXen14qLcaNZK0E/KecTMvk65AbTprgqqaKUFoeWcCpl3lTCSNY+KjC+KJ4h0hhWFDYRcgwKDAINWgwOEB4VhhhGIFYpsjBOPCpJPld6YtZzSoDKl0amtrsOzDbmJvjTECMoC0B7WV9yp4hDph+8K9pP8HwOoCSsQoxYLHV4jmCm2L7E1hzs0QbJG/0sXUfZVmFr7Xhtj9maJatBty3B2c9F12XeMeet683ukfP58AH2qfP17+Xqfee9363WUc+1w9m2xaiJnS2MuX85aL1ZTUT1M80Z3Qcw7+DX+L+IpqSNXHfAWeRD2CW0D4fxY9tXvXen14qLcaNZK0E/KecTMvk65AbTprgqqaKUFoeWcCpl3lTCSNY+KjC+KJ4h0hhWFDYRcgwKDAINWgwOEB4VhhhGIFYpsjBOPCpJPld6YtZzSoDKl0amtrsOzDbmJvjTECMoC0B7WV9yp4hDph+8K9pP8HwOoCSsQoxYLHV4jmCm2L7E1hzs0QbJG/0sXUfZVmFr7Xhtj9maJatBty3B2c9F12XeMeet683ukfP58AH2qfP17+Xqfee9363WUc+1w9m2xaiJnS2MuX85aL1ZTUT1M80Z3Qcw7+DX+L+IpqSNXHfAWeRD2CW0D4fw="
+      ],
+      [
+       4.99647,
+       "IAOU/Av2iO8R6ariWNwf1gPQCco1xIq+DrnDs66u0qkzpdOgtpzemE+VC5IUj2yMFYoRiGKGB4UDhFaDAIMCg1yDDYQVhXOGJ4gviomMNY8vkneVCZnknAShZ6UJquiuALRNucu+eMROyknQZ9ah3PTiXOnU71b24PxsA/UJeBDvFlYdqCPhKf0v9zXLO3ZB8kY9TFJRLlbNWi1fSmMiZ7Fq9W3scJRz63Xvd555+Xr9e6p8AH3+fKR883vreo152XfRdXdzy3DRbYlq92YcY/xemVr3VRhRAEyzRjVBiDuyNbcvmSlfIwwdpBYsEKoJIAOU/Av2iO8R6ariWNwf1gPQCco1xIq+DrnDs66u0qkzpdOgtpzemE+VC5IUj2yMFYoRiGKGB4UDhFaDAIMCg1yDDYQVhXOGJ4gviomMNY8vkneVCZnknAShZ6UJquiuALRNucu+eMROyknQZ9ah3PTiXOnU71b24PxsA/UJeBDvFlYdqCPhKf0v9zXLO3ZB8kY9TFJRLlbNWi1fSmMiZ7Fq9W3scJRz63Xvd555+Xr9e6p8AH3+fKR883vreo152XfRdXdzy3DRbYlq92YcY/xemVr3VRhRAEyzRjVBiDuyNbcvmSlfIwwdpBYsEKoJIAM="
+      ],
+      [
+       10.0,
+       "AACLBhENjhP9GVogoSbMLNgywDiAPhREeUmqTqRTY1jlXCVhIWXVaEFsYG8xcrN04na+eEV6dntRfNR8AH3UfFF8dntFer544nazdDFyYG9BbNVoIWUlYeVcY1ikU6pOeUkURIA+wDjYMswsoSZaIP0ZjhMRDYsGAAB1+e/ycuwD5qbfX9k00yjNQMeAwey7h7ZWsVysnacbo9ue35orl7+ToJDPjU2LHolCh7uFioSvgyyDAIMsg6+DioS7hUKHHolNi8+NoJC/kyuX35rbnhujnadcrFaxh7bsu4DBQMcozTTTX9mm3wPmcuzv8nX5AACLBhENjhP9GVogoSbMLNgywDiAPhREeUmqTqRTY1jlXCVhIWXVaEFsYG8xcrN04na+eEV6dntRfNR8AH3UfFF8dntFer544nazdDFyYG9BbNVoIWUlYeVcY1ikU6pOeUkURIA+wDjYMswsoSZaIP0ZjhMRDYsGAAB1+e/ycuwD5qbfX9k00yjNQMeAwey7h7ZWsVysnacbo9ue35orl7+ToJDPjU2LHolCh7uFioSvgyyDAIMsg6+DioS7hUKHHolNi8+NoJC/kyuX35rbnhujnadcrFaxh7bsu4DBQMcozTTTX9mm3wPmcuzv8nX5AAA="
+      ],
+      [
+       0.249828,
+       "/XwAfax8AHz9eqR59nf0dZ5z+HACbr9qMWdbYz9f4VpCVmdRU0wJR45B5DsRNhcw/CnDI3EdCxeUEBIKiQP9/HP28O946RDjvdyC1mTQaMqRxOS+ZbkXtP6uH6p7pReh9pwamYaVPpJCj5WMOYowiHuGG4URhF+DA4MAg1SDAIQDhVyGCogMimKMCI/+kUGVz5ilnMGgH6W+qZmurbP3uHK+HMTvyenPBNY93I/i9ehs7+71d/wDA40JEBCIFvAcQyN+KZwvmDVvOxxBm0bpSwJR4VWFWuleCmPmZnpqwm2+cGtzx3XQd4V55Xrve6F8/XwAfax8AHz9eqR59nf0dZ5z+HACbr9qMWdbYz9f4VpCVmdRU0wJR45B5DsRNhcw/CnDI3EdCxeUEBIKiQP9/HP28O946RDjvdyC1mTQaMqRxOS+ZbkXtP6uH6p7pReh9pwamYaVPpJCj5WMOYowiHuGG4URhF+DA4MAg1SDAIQDhVyGCogMimKMCI/+kUGVz5ilnMGgH6W+qZmurbP3uHK+HMTvyenPBNY93I/i9ehs7+71d/wDA40JEBCIFvAcQyN+KZwvmDVvOxxBm0bpSwJR4VWFWuleCmPmZnpqwm2+cGtzx3XQd4V55Xrve6F8/Xw="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "in",
+       "c": "dec",
+       "hi": 11,
+       "lo": -11,
+       "r": 3,
+       "also": []
+      },
+      {
+       "n": "out",
+       "c": "red",
+       "hi": 11,
+       "lo": -11,
+       "r": -2,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 1.5,
+      "w": 6.1,
+      "y": 4.4,
+      "h": 3.2
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.0,
+         -0.6
+        ],
+        [
+         -4.4,
+         -0.6
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -4.4,
+         -0.6
+        ],
+        [
+         -2.4,
+         -0.6
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -4.4,
+         3.6
+        ],
+        [
+         -2.4,
+         3.6
+        ]
+       ],
+       "i": -2,
+       "v": -2
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -4.4,
+        -0.6
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -4.4,
+        3.6
+       ],
+       "v": -2,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "V",
+       "n": "V",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        3,
+        0
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -7.0,
+        -0.6
+       ]
+      },
+      {
+       "t": "R",
+       "n": "R",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        3,
+        -2
+       ],
+       "a": [
+        -7.0,
+        3.6
+       ],
+       "b": [
+        -4.4,
+        3.6
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          -1
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "C",
+       "n": "C",
+       "i": [
+        4,
+        -4
+       ],
+       "v": [
+        -2,
+        0
+       ],
+       "a": [
+        -4.4,
+        3.6
+       ],
+       "b": [
+        -4.4,
+        -0.6
+       ],
+       "u": -2
+      },
+      {
+       "t": "R",
+       "n": "RL",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        -2,
+        0
+       ],
+       "a": [
+        -2.4,
+        3.6
+       ],
+       "b": [
+        -2.4,
+        -0.6
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          -1
+         ]
+        ]
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -5.7,
+       "y": 4.22,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "R",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -5.7,
+       "y": 2.98,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1.6 kΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -3.729,
+       "y": 1.5,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "C",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -1.617,
+       "y": 1.8,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "RL",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -1.262,
+       "y": 1.2,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1.6 kΩ",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "run": [
+      "0",
+      5
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "now R and the load are a divider",
+     "x": 4.4,
+     "y": 0.5,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.42
+    },
+    {
+     "k": "txt",
+     "t": "slow tones, too:   only half",
+     "x": 4.4,
+     "y": -0.25,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "load at least 10 times bigger",
+     "x": 4.4,
+     "y": -1.0,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.46
+    }
+   ]
+  },
+  "home": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 3.7,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.1",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 3.7,
+     "size": 0.8,
+     "v": [
+      [
+       "1",
+       "0.1",
+       "dec"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "16 kΩ and 100 nF:   corner?",
+     "x": -2.6,
+     "y": 3.7,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.497417856844567
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 1.9500000000000002,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.2",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 1.9500000000000002,
+     "size": 0.8,
+     "v": [
+      [
+       "2",
+       "0.2",
+       "hex"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "corner 1 kHz,  signal 10 V at 10 kHz:   out?",
+     "x": -2.6,
+     "y": 1.9500000000000002,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.3191963352848635
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 0.20000000000000018,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.3",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 0.20000000000000018,
+     "size": 0.8,
+     "v": [
+      [
+       "3",
+       "0.3",
+       "bin"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "R twice as big:   what happens?",
+     "x": -2.6,
+     "y": 0.20000000000000018,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.4195390599036482
+    },
+    {
+     "k": "txt",
+     "t": "1 ÷ (2π R C)",
+     "x": 6.1,
+     "y": 3.7,
+     "at": "0",
+     "c": "dec",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "a tenth",
+     "x": 6.1,
+     "y": 1.95,
+     "at": "0",
+     "c": "hex",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "left or right?",
+     "x": 6.1,
+     "y": 0.2,
+     "at": "0",
+     "c": "bin",
+     "h": 0.42
+    }
+   ]
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "fc",
+  "d1",
+  "d2",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.9,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your neighbours are having a party. The music is loud, but you only hear: boom, boom, boom. |The bass comes through the wall, |and the singer stays on the other side. The wall is a filter! And we can build exactly the same wall for electricity, with one resistor and one capacitor.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome to Get Your Roots. |Today we send three tones through this circuit, a slow one, a medium one, and a fast one, and watch them cycle by cycle. Then you'll know where the wall stands, and how you can move it.",
+   "cap": ""
+  },
+  {
+   "scene": "where",
+   "say": "The circuit is tiny. |The resistor sits in the line. |The capacitor goes from the line to ground, |and we take the voltage of the capacitor as the output. You remember: a capacitor needs time to fill, and the resistor decides how fast. That's already the whole secret.",
+   "cap": "R in the line, C to ground"
+  },
+  {
+   "scene": "slow",
+   "say": "First, a slow tone with one hundred hertz. |The voltage climbs so slowly that the capacitor can follow easily. It's always full to the same level as the source. |Ten volts go in, nine point nine five come out. |And because the capacitor changes slowly, hardly any current flows, so nothing gets lost at the resistor.",
+   "cap": "Slow: the capacitor follows"
+  },
+  {
+   "scene": "mid",
+   "say": "Now ten times faster, one thousand hertz. |Look at both waves: when the source is at its top, the capacitor is still filling. Before it's full, the source is already falling again. |So it only reaches seven point one volts, |and its top comes an eighth of a cycle later, forty five degrees. This tone is special, we'll come back to it.",
+   "cap": "Medium: too late, and lower"
+  },
+  {
+   "scene": "fast",
+   "say": "And ten thousand hertz. |The capacitor has just started to fill, and it already has to empty again. It never gets far. |Only one volt is left, a tenth. |If you go ten times faster again, there's again only a tenth: zero point one volts. The faster the tone, the smaller the rest. That's a low-pass filter: the low ones pass.",
+   "cap": "Fast: hardly anything arrives"
+  },
+  {
+   "scene": "fc",
+   "say": "There's a point between passing and blocking. It's called the corner frequency, or cutoff. |It's where the capacitor has exactly as many ohms as the resistor. |From the lesson about reactance, you know the ohms of a capacitor: one, divided by two pi times frequency times capacitance. |Solve it for the frequency, and you've got the formula. |Our circuit has sixteen hundred ohms and one hundred nanofarad: nearly one thousand hertz, our second tone! |Why not half the voltage, if both have the same ohms? Because their voltages don't peak at the same time. They add up like the sides of a triangle, and that gives seventy one percent. Half of the power.",
+   "cap": "f = 1 ÷ (2π · R · C)"
+  },
+  {
+   "scene": "three",
+   "say": "Now three times with other parts. |One kiloohm and one microfarad: one hundred and fifty nine hertz. Only the bass is left. |Ten times the resistor: a tenth, sixteen hertz. For music, everything's gone, but it's perfect for a slow sensor. |Ten kiloohm and ten nanofarad: about sixteen hundred. Voices sound as if somebody spoke through a pillow. |Bigger resistor or bigger capacitor: the wall moves to the left.",
+   "cap": "Bigger R or C: lower corner"
+  },
+  {
+   "scene": "curve",
+   "say": "If you test all tones and write down the result, you get this curve. Each step to the right is ten times faster. |On the left, it's flat: everything passes. |At the corner, you read seventy one percent. |And behind it, it falls: ten times the frequency, a tenth of the voltage. It's not a vertical wall, it's a hill. If you want it steeper, you put several filters in a row. That comes in a later lesson.",
+   "cap": "Flat, corner, slope"
+  },
+  {
+   "scene": "mix",
+   "say": "In reality, all tones arrive together. |Here's a slow wave with a fast noise on it, as you'd get it from a cheap sensor. |The filter handles each tone as if it were alone: the noise becomes eight times smaller, |and the slow wave comes out, nearly untouched. The filter doesn't have to know anything about your signal. It only feels how fast it changes.",
+   "cap": "Every tone gets its own treatment"
+  },
+  {
+   "scene": "ex1",
+   "say": "You know the sound in dance music when a melody starts dull, as if under water, and opens up slowly? |That's a low-pass filter, with ten nanofarad. At one hundred and sixty kiloohm, the corner is at one hundred hertz: dark. |The musician turns the knob. |With a tenth of the resistance, the corner moves up ten times, and more and more bright tones come through. |Real synthesizers use four of these filters in a row, so the effect is much stronger. But the knob does exactly this.",
+   "cap": "The knob moves the corner"
+  },
+  {
+   "scene": "ex2",
+   "say": "Inside a kitchen scale, a small piece of metal bends a tiny bit, and gives only a few thousandths of a volt. |But the wires in your kitchen wall hum with fifty hertz, and that's often stronger than the flour. |With ten kiloohm and ten microfarad, the corner is at one point six hertz. |The hum becomes thirty one times smaller. The weight of the flour changes slowly, so it passes. And now you know why every scale needs a moment until the number stands still: that's the capacitor, filling up.",
+   "cap": "Weight is slow, hum is fast"
+  },
+  {
+   "scene": "d1",
+   "say": "Many people think: at one thousand hertz, a door shuts. It's not like that. |At the corner itself, seventy one percent still pass. |At twice the frequency, almost half. |And even ten times higher, there's a tenth. So place the corner well below the noise, but well above your signal. If both are close together, a simple RC filter can't separate them.",
+   "cap": "A slope, not a door"
+  },
+  {
+   "scene": "d2",
+   "say": "Without a load, slow tones come out complete. Now we connect a load with the same sixteen hundred ohms. |The resistor and the load are a voltage divider. |So even the slowest tone loses half of its voltage, and the corner moves, too. |Take a load that's at least ten times bigger than your resistor. If you can't, you need an amplifier in between, with an op-amp. That's an active filter, and it'll come.",
+   "cap": "The load mustn't pull"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |One: a low-pass filter has sixteen kiloohm and one hundred nanofarad. Where's the corner? |Two: the corner is at one kilohertz, and ten volts come in with ten kilohertz. How much comes out? |Three: you take a resistor twice as big. Where does the corner go?",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "Now swap the two parts: the capacitor into the line, and the resistor to ground. Suddenly, the bass is gone, and only the bright tones pass. Why? Find out in the next lesson. This is Get Your Roots. See you there.",
+   "cap": "Next: the high-pass filter"
+  }
+ ]
+}

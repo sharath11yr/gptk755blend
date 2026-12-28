@@ -242,3 +242,8 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an51 Buck | gray cubes of a processor supply (many phases), solar charge controller that finds the best point |
 | an52 Boost | power bank, LED rows behind a phone screen, power factor correction behind the bridge |
 | an53 Buck-boost | headphone chip with its own minus, car with start-stop, four-switch converter for a phone battery |
+| an54 Phone charger | flyback of an old television with its high whistle, USB-C phone that asks for 9 or 20 V, tingling metal laptop |
+| an55 Low-pass | neighbours' party behind the wall, filter knob of a synthesizer, kitchen scale that needs a moment |
+| an56 High-pass | wind switch on a microphone, heartbeat on a smart watch, capacitor for headphones and tweeter |
+| an57 Integrator, differentiator | water tap and bucket, fuel gauge that does not dance, airbag that feels the slope |
+| an58 Resonance | anti-theft sticker with 8.2 MHz, notch filter for 50 Hz in an ECG, tuning an old radio |
