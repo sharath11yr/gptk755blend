@@ -1,16 +1,19 @@
 """the amplifier stage of the chapter on BJT amplifiers, drawn and calculated: source, C1, divider, transistor, RC, RE, CE, C2, load"""
 from biaslib import *
-def AMP(peak=.005, fr=1000, r1=47e3, r2=1e4, rc=2200, re=680, b=100, v=12, c1=1e-5, c2=1e-5, ce=1e-4, rl=None, rs=0, lab=True, kind="CE"):
+def AMP(peak=.005, fr=1000, r1=47e3, r2=1e4, rc=2200, re=680, b=100, v=12, c1=1e-5, c2=1e-5, ce=1e-4, rl=None, rs=0, lab=True, kind="CE", cbc=None, cbe=None):
     """parts S, C1, R1, R2, Q1, RC, RE, CE, C2, RL, V.  None = this part is not there"""
     t = lambda q: q if lab else ""; cu = lambda q: (f"{q * 1e6:g} µF" if q >= 1e-6 else f"{q * 1e9:g} nF")
     c = Ckt().BAT((.9, 4.4), (.9, -.8), "V", v, nm="", vt=f"{v:g} V").wire((.9, 4.4), (-3.25, 4.4)).wire((-3.25, 4.4), (-5.4, 4.4)).R((-3.25, 4.4), (-3.25, 2.8), "RC", rc, nm="", vt=t(R_(rc)), side=-1 if rl else 1).wire((-3.25, 2.8), (-3.25, 2.5)).NPN((-3.6, 1.6), "Q1", nm="", b=b).wire((-5.4, 1.6), (-4.5, 1.6))
     c.R((-5.4, 4.4), (-5.4, 1.6), "R1", r1, nm="", vt=t(R_(r1)), side=-1).R((-5.4, 1.6), (-5.4, -.8), "R2", r2, nm="", vt=t(R_(r2)))
     c.R((-3.25, .7), (-3.25, -.8), "RE", re, nm="", vt=t(R_(re))).wire((-5.4, -.8), (-3.25, -.8)).wire((-3.25, -.8), (.9, -.8))
     if peak is not None:
-        c.AC((-7.2, 1.6), (-7.2, -.8), "S", sine(peak, fr), nm="", vt="").wire((-7.2, -.8), (-5.4, -.8))
+        if rs: c.AC((-7.2, 1.6), (-7.2, .5), "S", sine(peak, fr), nm="", vt="").R((-7.2, .5), (-7.2, -.8), "RS", rs, nm="", vt="", side=-1).wire((-7.2, -.8), (-5.4, -.8))
+        else: c.AC((-7.2, 1.6), (-7.2, -.8), "S", sine(peak, fr), nm="", vt="").wire((-7.2, -.8), (-5.4, -.8))
         if c1: c.C((-7.2, 1.6), (-5.4, 1.6), "C1", c1, nm="", vt=t(cu(c1)))
         else: c.wire((-7.2, 1.6), (-5.4, 1.6))
     if ce: q = -1.0; c.wire((-3.25, .7), (q, .7)).C((q, .7), (q, -.8), "CE", ce, nm="", vt="" if rl else t(cu(ce)))
+    if cbc: c.wire((-4.5, 1.6), (-4.5, 2.8)).C((-4.5, 2.8), (-3.25, 2.8), "CBC", cbc, nm="", vt="")
+    if cbe: c.C((-4.5, 1.6), (-4.5, .7), "CBE", cbe, nm="", vt="").wire((-4.5, .7), (-3.25, .7))
     if rl: c.C((-3.25, 2.8), (-.1, 2.8), "C2", c2, nm="", vt=t(cu(c2))).R((-.1, 2.8), (-.1, -.8), "RL", rl, nm="", vt=t(R_(rl)), side=-1)
     return c
 SCO = dict(x=3.1, w=4.6, y=4.3, h=5.0)
