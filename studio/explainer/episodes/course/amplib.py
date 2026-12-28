@@ -54,3 +54,17 @@ def CCA(peak=2, fr=1000, r1=1e5, r2=15e4, re=2200, b=100, v=12, c1=1e-5, c2=1e-3
     if rl: c.C((-3.25, 1.5), (-1.0, 1.5), "C2", c2, nm="", vt="").R((-1.0, 1.5), (-1.0, -.8), "RL", rl, nm="", vt=t(R_(rl)))
     return c
 def RUN(c, st, rows, fr=1000, cyc=2, at="0", ir=2e-3, warm=20): return c.tr(cyc / fr, st, per=1 / fr, warm=warm / fr, n=60 * cyc, dt=1 / fr / 60, rows=[dict(q=q, k=1e3 if q[0] == "I" or n.endswith("mV") else 1, n=n, c=c_, lo=lo, hi=hi) for q, n, c_, lo, hi in rows], sc=SCO, at=at, ir=ir)
+def CAS(peak=.005, fr=1000, rs=1000, cbc=None, cbe=None, rl=1e4, bias=True):
+    """cascode: Q1 (common emitter) below, Q2 (common base) on top of it"""
+    c = Ckt().BAT((1.0, 4.8), (1.0, -1.4), "V", 15, nm="", vt="15 V").wire((1.0, 4.8), (-2.65, 4.8)).R((-2.65, 4.8), (-2.65, 3.4), "RC", 4700, nm="", vt="4.7 kΩ", side=-1 if rl else 1)
+    c.NPN((-3.0, 2.5), "Q2", nm="Q2", b=150).NPN((-3.0, .7), "Q1", nm="Q1", b=150).R((-2.65, -.2), (-2.65, -1.4), "RE", 1200, nm="", vt="").wire((-2.65, -.2), (-1.2, -.2)).C((-1.2, -.2), (-1.2, -1.4), "CE", 1e-4, nm="", vt="")
+    c.wire((-2.65, 4.8), (-4.6, 4.8)).wire((-4.6, 4.8), (-5.7, 4.8)).R((-5.7, 4.8), (-5.7, 2.5), "R1", 24e3, nm="", vt="", side=-1).R((-5.7, 2.5), (-5.7, .7), "R2", 8200, nm="", vt="", side=-1).R((-5.7, .7), (-5.7, -1.4), "R3", 6800, nm="", vt="")
+    c.wire((-5.7, 2.5), (-4.6, 2.5)).wire((-4.6, 2.5), (-3.9, 2.5)).C((-4.6, 4.8), (-4.6, 2.5), "CB", 1e-5, nm="", vt="").wire((-5.7, .7), (-3.9, .7))
+    c.AC((-7.3, .7), (-7.3, -.4), "S", sine(peak, fr), nm="", vt="").R((-7.3, -.4), (-7.3, -1.4), "RS", rs, nm="", vt="").C((-7.3, .7), (-5.7, .7), "C1", 1e-5, nm="", vt="").wire((-7.3, -1.4), (-5.7, -1.4)).wire((-5.7, -1.4), (-2.65, -1.4)).wire((-2.65, -1.4), (-1.2, -1.4))
+    if rl: c.C((-2.65, 3.4), (-.2, 3.4), "C2", 1e-5, nm="", vt="").R((-.2, 3.4), (-.2, -1.4), "RL", rl, nm="", vt="").wire((-1.2, -1.4), (-.2, -1.4)).wire((-.2, -1.4), (1.0, -1.4))
+    else: c.wire((-1.2, -1.4), (1.0, -1.4))
+    P = {"B1": (-3.9, .7), "X": (-2.65, 1.6), "E1": (-2.65, -.2), "B2": (-3.9, 2.5), "C2": (-2.65, 3.4)}
+    for n, a, b, v in (("K1", "B1", "X", cbc), ("K2", "B2", "C2", cbc), ("K3", "B1", "E1", cbe), ("K4", "B2", "X", cbe)):
+        if v: c.C(P[a], P[b], n, v, nm="", vt="")   # inside the transistors: calculated, not drawn
+    return c
+def hid(d): d["parts"] = [q for q in d["parts"] if q["n"] not in ("K1", "K2", "K3", "K4")]; return d

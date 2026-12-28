@@ -283,3 +283,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an92 Miller | driven shield of heart monitor cables, 30 pF inside the 741, howling tube radios and the cancelling capacitor |
 | an93 High-frequency response | bat detector (flat to 150 kHz), receiver at the end of a glass fiber (1 and 10 Gbit/s) |
 | an94 Darlington | coils of a pinball machine, MIDI socket of keyboards (light over a gap, 5 mA) |
+| an95 Cascode | first amplifier of the satellite receiver in a phone (1575 MHz), GaN switch above a 30 V silicon switch in a charger |
