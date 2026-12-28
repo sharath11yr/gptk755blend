@@ -49,7 +49,7 @@ const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁱⁿᶠᵉˣˀ", SUPN = "0123456
 const texs = new Map<string, { t: THREE.Texture; r: number }>();
 const textTex = (text: string, color: string, weight: number, mono = false) => {
   const k = `${text}|${color}|${weight}|${mono}`; let e = texs.get(k); if (e) return e;
-  const c = document.createElement("canvas"), g = c.getContext("2d")!, F = mono ? `500 96px "JetBrains Mono", monospace` : `${weight} 96px Inter, Arial, sans-serif`;
+  const c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true })!, F = mono ? `500 96px "JetBrains Mono", monospace` : `${weight} 96px Inter, Arial, sans-serif`;
   // small raised and lowered signs come from different fonts, so they are drawn as normal letters: smaller, higher or lower
   const runs: [string, number][] = []; if (!mono && /[⁰¹²³⁴-⁹⁺⁻ⁱⁿᶠᵉˣˀ₀-₉⅛]/.test(text)) for (const ch of text.replace(/⅛/g, "¹⁄₈")) { const a = SUP.indexOf(ch), b = SUB.indexOf(ch), m = a >= 0 ? 1 : b >= 0 ? -1 : 0, q = m > 0 ? SUPN[a] : m < 0 ? SUBN[b] : ch, l = runs[runs.length - 1]; if (l && l[1] === m) l[0] += q; else runs.push([q, m]); }
   const FS = F.replace("96px", "60px"), rw = (r: [string, number]) => { g.font = r[1] ? FS : F; return g.measureText(r[0]).width + (r[1] ? 3 : 0); };

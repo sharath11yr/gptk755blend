@@ -17,7 +17,7 @@ export const useBoards = () => useMemo(() => {
   const esp = espDevkit(), lcd = lcd1602(); let panel: any; lcd.root.traverse((o: any) => { if (!panel && o.material?.map && o.geometry?.type === "PlaneGeometry" && o.geometry.parameters.width > 60) panel = o; });
   const c = document.createElement("canvas"); c.width = 1024; c.height = 230; const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   if (panel) panel.material = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
-  const write = (a: string, b: string) => { const g = c.getContext("2d")!; g.fillStyle = "#2466dd"; g.fillRect(0, 0, 1024, 230); g.fillStyle = "#1f5bc8"; for (let r = 0; r < 2; r++) for (let i = 0; i < 16; i++) g.fillRect(20 + i * 62, 14 + r * 104, 56, 96);
+  const write = (a: string, b: string) => { const g = c.getContext("2d", { willReadFrequently: true })!; g.fillStyle = "#2466dd"; g.fillRect(0, 0, 1024, 230); g.fillStyle = "#1f5bc8"; for (let r = 0; r < 2; r++) for (let i = 0; i < 16; i++) g.fillRect(20 + i * 62, 14 + r * 104, 56, 96);
     g.fillStyle = "#f3f9ff"; g.font = "700 88px 'JetBrains Mono', 'DejaVu Sans Mono', monospace"; g.textAlign = "center"; g.textBaseline = "middle"; [a, b].forEach((s, r) => s.split("").forEach((ch, i) => g.fillText(ch, 48 + i * 62, 64 + r * 104))); tex.needsUpdate = true; };
   for (const m of [esp, lcd]) { m.root.scale.setScalar(MM); m.root.traverse((o: any) => { o.castShadow = o.receiveShadow = true; }); }
   return { esp, lcd, write };

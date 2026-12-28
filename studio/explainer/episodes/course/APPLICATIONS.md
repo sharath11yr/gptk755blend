@@ -250,3 +250,5 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an59 Clippers | LED on 24 V AC with a bodyguard diode, ignition pulse of a motorbike |
 | an60 Biased clippers | distortion pedal of an electric guitar, 12 V sensor at a 3.3 V chip pin |
 | an61 Clampers | bootstrap in a drone motor driver, black level of a security camera |
+| an62 Solved problems | microphone input of a mixing desk with filter and clipper |
+| an63 Decibel, Bode | noise cancelling headphones, volume display that counts backwards, telephone band |
