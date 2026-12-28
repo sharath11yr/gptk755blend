@@ -216,3 +216,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an25 PN junction | solar cell sorts the pairs, isolation tubs in a chip, thermometer diode in a processor |
 | an26 Forward bias | wrong battery in a toy, router with backup battery, solar garden light at night |
 | an27 Breakdown | static spark at the USB port, random numbers from avalanche noise, 1N4001 or 1N4007 at the power socket |
+| an28 Diode curve | multimeter diode test, crystal radio with germanium diode, two diodes in parallel (thermal runaway) |
+| an29 Diode models | LED strip cut every 3 LEDs, protection diodes at a chip pin, torch with 3 batteries |
+| an30 Diode resistance | automatic gain control in a car radio, PIN diode antenna switch, car battery tester |
+| an31 Diode speed | 1N4007 in a phone charger burns, hum in an AM radio, protection diode on USB data |
