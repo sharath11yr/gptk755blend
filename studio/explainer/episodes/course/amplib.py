@@ -175,3 +175,21 @@ def MS2(peak=1e-4, fr=1000, c2=1e-5, ce=1e-4, c1=1e-5, two=True, rl=None, b=100,
 def mpp(q, fr=1000, warm=30, **k):
     c = MS2(fr=fr, **k); c.tr(2 / fr, per=1 / fr, warm=warm / fr, n=120, dt=1 / fr / 60); w = c.wave(q); return float(w.min()), float(w.max())
 def mg(q, **k): a, b = mpp(q, **k); return (b - a) / 2 / k.get("peak", 1e-4)
+def TRC(peak=1.0, fr=1000, n=10, rl=8, r1=5600, r2=1500, re=100, b=100, v=12, lm=20, xf=True, ce=None, lab=True, wave=None):
+    """transformer coupled stage: primary n : 1 in the collector, loudspeaker rl at the secondary; xf=False: the loudspeaker itself sits in the collector. lm = inductance of the primary in henry"""
+    c = Ckt(); X, C, B = -6.2, -4.35, 1.0; t = lambda q: q if lab else ""; c.BAT((B, 4.4), (B, -.8), "V", v, nm="", vt=f"{v:g} V")
+    c.AC((-7.4, 1.0), (-7.4, -.8), "S", wave or sine(peak, fr), nm="", vt="").C((-7.4, 1.0), (X, 1.0), "C1", 1e-3, nm="", vt="").R((X, 4.4), (X, 1.0), "R1", r1, nm="", vt="").R((X, 1.0), (X, -.8), "R2", r2, nm="", vt="").wire((X, 1.0), (C - 1.25, 1.0))
+    c.NPN((C - .35, 1.0), "Q1", nm="", b=b).R((C, .1), (C, -.8), "RE", re, nm="", vt=t(R_(re))).wire((X, 4.4), (C, 4.4)).wire((C, 4.4), (B, 4.4)).wire((-7.4, -.8), (X, -.8)).wire((X, -.8), (C, -.8))
+    if xf:
+        s, L_ = C + 1.5, -1.35; c.wire((C, 4.4), (C, 3.8)).TR((C + .75, 2.85), "T1", 1 / n).L((C, 3.8), (C, 1.9), "LM", lm, nm="", vt="", hid=1)
+        c.wire((s, 3.8), (L_, 3.8)).R((L_, 3.8), (L_, 1.9), "RL", rl, nm="", vt=t(R_(rl))).wire((s, 1.9), (L_, 1.9)).wire((L_, 1.9), (L_, -.8)).wire((C, -.8), (L_, -.8)).wire((L_, -.8), (B, -.8))
+    else: c.wire((C, 4.4), (C, 3.9)).R((C, 3.9), (C, 1.9), "RL", rl, nm="", vt=t(R_(rl))).wire((C, -.8), (B, -.8))
+    return c
+def DC2(step=0, wave=None, rb1=6000, rb2=1000, re1=1000, rc1=2700, re2=2000, rc2=6000, v=12, b=100, dvbe=0, lab=True):
+    """direct coupled NPN + PNP, not one capacitor. S = signal in series with the base of Q1 (volts). Gain about rc1/re1 * rc2/re2"""
+    c = Ckt(); t = lambda q: q if lab else ""; B = 1.0; X, C, D = -5.6, -3.6, -.9; c.BAT((B, 4.4), (B, -.8), "V", v, nm="", vt=f"{v:g} V")
+    c.R((X, 4.4), (X, 2.6), "R1", rb1, nm="", vt="").R((X, 2.6), (X, -.8), "R2", rb2, nm="", vt="").wire((X, 2.6), (X - 1.4, 2.6)).AC((X - 1.4, .4), (X - 1.4, 2.6), "S", wave or (lambda t: step), nm="", vt="", show=False).wire((X - 1.4, .4), (X + .55, .4)).wire((X + .55, .4), (X + .55, 1.4)).wire((X + .55, 1.4), (C - 1.25, 1.4))
+    c.NPN((C - .35, 1.4), "Q1", nm="", b=b).R((C, 4.4), (C, 2.8), "RC1", rc1, nm="", vt=t(R_(rc1))).wire((C, 2.8), (C, 2.3)).R((C, .5), (C, -.8), "RE1", re1, nm="", vt=t(R_(re1)))
+    c.wire((C, 2.8), (D - 1.25, 2.8)).PNP((D - .35, 2.8), "Q2", nm="", b=b).R((D, 4.4), (D, 3.7), "RE2", re2, nm="", vt=t(R_(re2))).wire((D, 1.9), (D, 1.4)).R((D, 1.4), (D, -.8), "RC2", rc2, nm="", vt=t(R_(rc2)))
+    for a, z in ((X, C), (C, D), (D, B)): c.wire((a, 4.4), (z, 4.4)).wire((a, -.8), (z, -.8))
+    return c

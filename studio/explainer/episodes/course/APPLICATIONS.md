@@ -306,3 +306,5 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an115 TRIAC and DIAC | ceiling fan regulator that hums, oven with whole half waves (3 of 10), LED lamp that flickers on a dimmer |
 | an116 Multistage, gain in dB | fish finder with a gain that grows with the depth of the echo, 51 amplifiers on the sea floor of the telephone cable of 1956 |
 | an117 RC coupling | row of 220 nF grains at the slot of a graphics card, size of 10 µF on silicon (45 mm) and why chips have no coupling capacitors |
+| an118 Transformer coupling | 100 V line of a railway station with 20 loudspeakers, tiny 1 to 1 transformers behind every network socket |
+| an119 Direct coupling, drift | thermocouple in the tip of a soldering iron (41 µV per degree), relay that clicks in a hi-fi amplifier 3 s after switching on |
