@@ -144,3 +144,21 @@ def LSW(kind="M", vg=10, rl=6, rb=39, b=60):
     c = Ckt().BAT((.6, 4.2), (.6, -.8), "V", 12, nm="", vt="12 V").LAMP((-2.6, 4.2), (-2.6, 2.5), "RL", rl, nm="", vt=R_(rl)).wire((-2.6, 4.2), (.6, 4.2)).wire((-2.6, .7), (-2.6, -.8)).wire((-2.6, -.8), (.6, -.8)).BAT((-6.6, 1.6), (-6.6, -.8), "VG", vg, nm="", vt="").wire((-6.6, -.8), (-2.6, -.8))
     if kind == "M": return c.NMOS((-2.95, 1.6), "Q1", nm="", vt=2.0, kn=.5).wire((-6.6, 1.6), (-3.85, 1.6))
     return c.NPN((-2.95, 1.6), "Q1", nm="", b=b).R((-6.6, 1.6), (-4.6, 1.6), "RB", rb, nm="", vt=R_(rb)).wire((-4.6, 1.6), (-3.85, 1.6))
+def LSC(v=12, rl=6, tx=None, lamp=True):
+    """a load with an SCR, a main switch S and a push button B at the gate"""
+    c = Ckt().BAT((.6, 4.4), (.6, -.8), "V", v, nm="", vt=f"{v:g} V").SW((-2.25, 4.4), (.6, 4.4), "S", 1, nm="").SCR((-2.6, 1.7), "T", nm="SCR").wire((-2.25, .8), (-2.25, -.8)).wire((-2.25, -.8), (.6, -.8))
+    getattr(c, "LAMP" if lamp else "R")((-2.25, 4.4), (-2.25, 2.6), "RL", rl, nm="", vt=tx or eng(rl, "Ω"))
+    return c.BAT((-6.9, 1.7), (-6.9, -.8), "VG", 2, nm="", vt="2 V", side=-1).SW((-6.9, 1.7), (-5.4, 1.7), "B", 0, nm="").R((-5.4, 1.7), (-3.5, 1.7), "RG", 47, nm="", vt="47 Ω").wire((-6.9, -.8), (-2.25, -.8))
+def PHC(a, kind="SCR", rl=529, vp=325):
+    """230 V, 50 Hz, a lamp and an SCR or TRIAC whose gate gets a short pulse a degrees after every zero"""
+    c = Ckt().AC((-6.4, 4.4), (-6.4, -.8), "V", lambda t: vp * math.sin(2 * math.pi * 50 * t), nm="", vt="").text("230 V", -5.2, 3.8, c="dec").wire((-6.4, 4.4), (-1.75, 4.4)).LAMP((-1.75, 4.4), (-1.75, 2.6), "RL", rl, nm="", vt="100 W")
+    getattr(c, kind)((-2.1, 1.7), "T", nm=kind).wire((-1.75, .8), (-1.75, -.8)).wire((-1.75, -.8), (-6.4, -.8)).wire((-4.3, -.8), (-4.3, -.8))
+    return c.PULSE((-4.3, 1.7), (-4.3, -.8), "VG", lambda t: 3 if 0 <= (t % .01) - a / 180 * .01 < 4e-4 else 0, nm="", vt="", side=-1).wire((-4.3, 1.7), (-3.0, 1.7))
+def PHB(a, st, kind="SCR", at="0", cyc=2, **k): c = PHC(a, kind, **k); d = c.tr(cyc * .02, st, per=.02, dt=2e-5, rows=[dict(q="V(V)", n="socket, V", c="dec", hi=340, lo=-340), dict(q="V(RL)", n="lamp, V", c="bin", hi=340, lo=-340)], sc=dict(x=2.3, w=4.9, y=4.3, h=4.6), at=at, ir=.6); WAV.c = c; return d
+def DIM(r=100e3, rl=529, c1=1e-7, tx="60 W"):
+    """the light dimmer in the wall: knob R and capacitor C wait, the DIAC fires, the TRIAC lights the lamp. 230 V, 50 Hz"""
+    c = Ckt().AC((-6.9, 4.4), (-6.9, -.8), "V", lambda t: 325 * math.sin(2 * math.pi * 50 * t), nm="", vt="").LAMP((-6.9, 4.4), (-4.6, 4.4), "RL", rl, nm="", vt=tx, side=-1).wire((-4.6, 4.4), (-.35, 4.4))
+    c.wire((-.35, 4.4), (-.35, 2.4)).TRIAC((-.7, 1.5), "T", nm="TRIAC", rg=1000, igt=5e-3, ih=.01, von=1.2).wire((-.35, .6), (-.35, -.8)).wire((-.35, -.8), (-6.9, -.8))
+    c.R((-4.6, 4.4), (-4.6, 1.5), "R", r, nm="", vt=R_(r), side=-1).C((-4.6, 1.5), (-4.6, -.8), "C", c1, nm="", vt="100 nF", side=-1)
+    return c.DIAC((-4.6, 1.5), (-1.6, 1.5), "DI", nm="", vt="DIAC")
+def DIMB(r, st, at="0", cyc=2, warm=4, **k): c = DIM(r, **k); d = c.tr(cyc * .02, st, per=.02, dt=2e-5, warm=warm * .02, rows=[dict(q="V(C)", n="capacitor, V", c="hex", hi=40, lo=-40), dict(q="V(RL)", n="lamp, V", c="bin", hi=340, lo=-340)], sc=dict(x=3.0, w=4.4, y=4.3, h=4.6), at=at, ir=.3); WAV.c = c; return d

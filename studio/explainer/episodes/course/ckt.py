@@ -7,7 +7,7 @@ import numpy as np
 from gqlib import wid, INF, T as _T
 import gqlib
 VT = 0.02585
-HB = dict(R=.55, POT=.55, C=.14, CP=.14, L=.75, V=.2, BAT=.2, AC=.62, I=.5, D=.34, Z=.34, LED=.34, SCH=.34, PD=.34, VAR=.34, TUN=.34, LAMP=.5, SW=.5, AM=.5, VM=.5, MOT=.6, SPK=.45, X=.35, NTC=.55, LDR=.55, FUSE=.5, BOX=.8, PULSE=.62, SOL=.34, OPEN=.1)
+HB = dict(R=.55, POT=.55, C=.14, CP=.14, L=.75, V=.2, BAT=.2, AC=.62, I=.5, D=.34, Z=.34, LED=.34, SCH=.34, PD=.34, VAR=.34, TUN=.34, LAMP=.5, SW=.5, AM=.5, VM=.5, MOT=.6, SPK=.45, X=.35, NTC=.55, LDR=.55, FUSE=.5, BOX=.8, PULSE=.62, SOL=.34, OPEN=.1, DIAC=.34)
 key = lambda p: (round(p[0], 3), round(p[1], 3))
 def eng(v, u, d=None):
     """4700, "Ω" -> 4.7 kΩ"""
@@ -18,7 +18,7 @@ def eng(v, u, d=None):
     return f"{v} {u}"
 UNIT = dict(R="Ω", POT="Ω", C="F", CP="F", L="H", V="V", BAT="V", I="A", Z="V", NTC="Ω", LDR="Ω")
 class Ckt:
-    def __init__(s): s.P = []; s.W = []; s.G = []; s.labs = []; s.probes = []; s.vals = {}; s.N = {}; s.extra = []
+    def __init__(s): s.scr = {}; s.P = []; s.W = []; s.G = []; s.labs = []; s.probes = []; s.vals = {}; s.N = {}; s.extra = []
     # ---- drawing ----
     def wire(s, *pts, at=None, off=None): s.W.append(dict(p=[key(p) for p in pts], at=at, off=off)); return s
     def gnd(s, *ps, at=None):
@@ -45,10 +45,10 @@ class Ckt:
         raise AttributeError(t)
     def three(s, t, c, n, fl=1, k=1, at=None, lab=True, h=.46, lx=None, nm=None, **par):
         """NPN, PNP, NMOS, PMOS, NJF, PJF, DMOS, IGBT with the middle c. fl = -1: control pin at the right. pins: c.pin(n, "B" | "C" | "E" or "G" | "D" | "S")"""
-        x, y = c; names = {"NPN": "BCE", "PNP": "BEC", "NMOS": "GDS", "PMOS": "GSD", "NJF": "GDS", "PJF": "GSD", "DMOS": "GDS", "IGBT": "GCE"}[t]
+        x, y = c; names = {"NPN": "BCE", "PNP": "BEC", "NMOS": "GDS", "PMOS": "GSD", "NJF": "GDS", "PJF": "GSD", "DMOS": "GDS", "IGBT": "GCE", "SCR": "GAK", "TRIAC": "G21"}[t]
         P = [key((x - .9 * fl * k, y)), key((x + .35 * fl * k, y + .9 * k)), key((x + .35 * fl * k, y - .9 * k))]
         s.P.append(dict(t=t, n=n, c=key(c), fl=fl, s=k, pins=P, names=names, at=at, off=None, k=par)); s.vals[n] = None
-        if lab: z = nm or n; W = wid(z, h); s.labs.append(dict(x=round(lx if lx is not None else x + fl * (.85 * k + W / 2), 3), y=y, h=h, c="white", v=[[z, at or "0"]], of=(n, False), off=None))
+        if lab: z = nm or n; W = wid(z, h); s.labs.append(dict(x=round(lx if lx is not None else x + fl * ((1.15 if t in ("SCR", "TRIAC") else .85) * k + W / 2), 3), y=y, h=h, c="white", v=[[z, at or "0"]], of=(n, False), off=None))
         return s
     def NPN(s, c, n="Q1", **k): return s.three("NPN", c, n, **k)
     def PNP(s, c, n="Q1", **k): return s.three("PNP", c, n, **k)
@@ -56,6 +56,8 @@ class Ckt:
     def DMOS(s, c, n="M1", **k): return s.three("DMOS", c, n, **k)
     def PMOS(s, c, n="M1", **k): return s.three("PMOS", c, n, **k)
     def NJF(s, c, n="J1", **k): return s.three("NJF", c, n, **k)
+    def SCR(s, c, n="T1", **k): return s.three("SCR", c, n, **k)      # G, A (top), K; igt = gate current that starts it, ih = holding current, von = volts when on
+    def TRIAC(s, c, n="T1", **k): return s.three("TRIAC", c, n, **k)  # G, 2 (top), 1
     def OA(s, c, n="U1", up="-", k=1, vs=15, at=None, lo=None, **par):
         """op-amp; up = the input that stands at the top. pins + - O"""
         x, y = c; T, B = key((x - 1.15 * k, y + .5 * k)), key((x - 1.15 * k, y - .5 * k)); P = [B, T] if up == "-" else [T, B]
@@ -167,6 +169,12 @@ class Ckt:
                     elif ds >= ov: I = k * ov * ov * (1 + la * ds); Gm = 2 * k * ov * (1 + la * ds); Go = k * ov * ov * la + 1e-10
                     else: I = k * (2 * ov * ds - ds * ds) * (1 + la * ds); Gm = 2 * k * ds * (1 + la * ds); Go = 2 * k * (ov - ds) + 1e-10
                     gm(Dn, S, Gt, S, Gm); g(Dn, S, Go); i(Dn, S, w * (I - Gm * (ov + vt) - Go * ds))
+                elif t_ == "DIAC":  # blocks up to vbo in both directions, then it conducts with von left on it
+                    z = s.scr.get(n, 0); G = 1 / K.get("ron", 10) if z else 1e-9; g(*N, G); i(*N, -G * z * K.get("von", 22.0))
+                elif t_ in ("SCR", "TRIAC"):
+                    z = s.scr.get(n, 0); g(N[0], N[2], 1 / K.get("rg", 100))
+                    if z: G = 1 / K.get("ron", .02); g(N[1], N[2], G); i(N[1], N[2], -G * z * K.get("von", 1.0))
+                    else: g(N[1], N[2], 1e-8)
                 elif t_ == "OA":
                     k = s.br[n]; Av, hi, lo, tau = K.get("A", 2e5), K["vs"], K["lo"], K.get("tau", 1e-7); md = (hi + lo) / 2; r = dt / (tau + dt); o0 = st.get(n, 0.0); z = oa.get(n, 0); A[N[2] - 1, k] += 1; A[k, N[2] - 1] += 1
                     if abs(z) == 2: b[k] += o0 + z / 2 * K["sr"] * dt
@@ -193,6 +201,18 @@ class Ckt:
                 if p["t"] != "REG": continue
                 n, K = p["n"], p["k"]; I_, G_, O_ = [W(s.net(q)) for q in p["pins"]]; w, z = K["w"], oa.get(n, 0); nz = (1 if w * (I_ - O_) < K["drop"] - 1e-9 else 0) if not z else (0 if w * (O_ - G_) > K["vref"] + 1e-9 else 1)
                 if nz != z: oa[n] = nz; ch = True
+            for p in s.P:
+                if p["t"] != "DIAC" or mx > 1e-3: continue
+                n, K = p["n"], p["k"]; u = W(s.net(p["pins"][0])) - W(s.net(p["pins"][1])); z = nz = s.scr.get(n, 0)
+                if not z and abs(u) > K.get("vbo", 32.0): nz = 1 if u > 0 else -1
+                elif z and (z * u - K.get("von", 22.0)) / K.get("ron", 10) < K.get("ih", 1e-4): nz = 0
+                if nz != z: s.scr[n] = nz; ch = True
+            for p in s.P:  # thyristors: a gate current starts them, too little current ends it
+                if p["t"] not in ("SCR", "TRIAC") or mx > 1e-3: continue
+                n, K = p["n"], p["k"]; Gn, A_, K_ = [W(s.net(q)) for q in p["pins"]]; z = s.scr.get(n, 0); u = A_ - K_; ig = (Gn - K_) / K.get("rg", 100); trig = (ig if p["t"] == "SCR" else abs(ig)) >= K.get("igt", 5e-3); von = K.get("von", 1.0); nz = z
+                if not z and trig and (u > von or p["t"] == "TRIAC" and u < -von): nz = 1 if u > 0 else -1
+                elif z and (z * u - von) / K.get("ron", .02) < (0 if trig else K.get("ih", .02)): nz = 0
+                if nz != z: s.scr[n] = nz; ch = True
             for p in s.P:  # the op-amps: linear, at a rail, or as fast as they can
                 if p["t"] != "OA": continue
                 n, K = p["n"], p["k"]; N = [s.net(q) for q in p["pins"]]; hi, lo = K["vs"], K["lo"]; Av, sl, z = K.get("A", 2e5), K.get("sr"), oa.get(n, 0); w = Av * (W(N[0]) - W(N[1])) + (hi + lo) / 2; o0 = st.get(n, 0.0); vo = W(N[2]); nz = z
@@ -252,6 +272,9 @@ class Ckt:
                 ds = w * (V(D) - V(S)); r = 1
                 if ds < 0: D, S, ds, r = S, D, -ds, -1
                 ov = max(0, w * (V(N[0]) - V(S)) - vt); I = (k * ov * ov if ds >= ov else k * (2 * ov * ds - ds * ds)) * (1 + la * ds) * r * w; O[n] = [0, I, -I] if w > 0 else [0, -I, I]
+            elif t_ == "DIAC": z = s.scr.get(n, 0); I = (u - z * K.get("von", 22.0)) / K.get("ron", 10) if z else u * 1e-9; O[n] = [I, -I]
+            elif t_ in ("SCR", "TRIAC"):
+                z = s.scr.get(n, 0); ig = (V(N[0]) - V(N[2])) / K.get("rg", 100); u = V(N[1]) - V(N[2]); I = (u - z * K.get("von", 1.0)) / K.get("ron", .02) if z else u * 1e-8; O[n] = [ig, I, -I - ig]
             elif t_ == "OA": O[n] = [0, 0, x[s.br[n]]]
             elif t_ == "REG": j = x[s.br[n]]; q = K["w"] * K["iq"]; O[n] = [q - j, -q, j]
             elif t_ == "TR":
@@ -347,10 +370,10 @@ class Ckt:
             if p["k"].get("hid"): o["hid"] = 1  # a part of the calculation that nobody sees (the magnetizing coil of a transformer)
             for k in ("a", "b", "c", "fl", "s", "up", "ct", "hh", "at", "off"):
                 if p.get(k) is not None and not (k in ("fl", "s") and p[k] == 1): o[k] = p[k]
-            if p["t"] in ("C", "CP", "D", "Z", "LED", "SCH", "PD", "VAR", "TUN", "SOL"): o["u"] = ref(s._sig(f"V({p['n']})", X, I))
+            if p["t"] in ("C", "CP", "D", "Z", "LED", "SCH", "PD", "VAR", "TUN", "SOL", "DIAC"): o["u"] = ref(s._sig(f"V({p['n']})", X, I))
             for k in ("col", "load", "body", "name", "w", "bh"):
                 if k in p["k"]: o[k] = p["k"][k]
-            if p["t"] in ("NPN", "PNP", "NMOS", "PMOS", "NJF", "PJF", "DMOS", "IGBT", "OA", "REG"): o["pins"] = p["pins"]
+            if p["t"] in ("NPN", "PNP", "NMOS", "PMOS", "NJF", "PJF", "DMOS", "IGBT", "SCR", "TRIAC", "OA", "REG"): o["pins"] = p["pins"]
             if p["t"] == "TR": o["pins"] = p["pins"]
             PT.append(o)
         pr = [{**{k: z[k] for k in ("x", "y", "u", "d", "c", "h", "at", "pre")}, **({"off": z["off"]} if z["off"] else {}), "k": z["k"], "r": ref(s._sig(z["q"], X, I))} for z in s.probes]
@@ -358,7 +381,7 @@ class Ckt:
         return S, ref, dict(paths=paths, dots=dots, parts=PT, probes=pr, labs=lb, gnds=[dict(p=g, **({"at": a} if a else {})) for g, a in s.G])
     def dc(s, /, st=(("0", {}),), rows=(), sec=.9, **k):
         """states one after the other: st = [(cue, {part: new value})], the changes add up. Texts of the values change with them"""
-        cur = {}; XX, II, cu = [], [], []; s._L = [dict(l, v=list(l["v"])) for l in s.labs]
+        s.scr = {}; cur = {}; XX, II, cu = [], [], []; s._L = [dict(l, v=list(l["v"])) for l in s.labs]
         for at, ch in st:
             cur = {**cur, **{a: b for a, b in ch.items() if a != "_t"}}; _, X, I = s.solve(cur); XX.append(X[-1]); II.append(I[-1]); cu.append(at)
             for l in s._L:
@@ -382,7 +405,7 @@ class Ckt:
     def tr(s, T, /, st=(), rows=(), per=None, dt=None, n=None, vals=None, warm=0, ic=None, sc=None, **k):
         """time: T = end, per = length of one cycle (the unit of the phases, and the loop of `run`), st = [(cue, phase, sec)].
         rows = [dict(q="V(out)", n="output", c="bin", hi=10, lo=-10, at=cue, also=[("V(in)", "dec")])]; sc = dict(x, w, y, h) place of the scope"""
-        per = per or T; n = n or max(120, min(600, int(120 * T / per))); dt = dt or T / n / 8; sub = max(1, int(round(T / n / dt))); dt = T / n / sub; s._L = s.labs
+        s.scr = {}; per = per or T; n = n or max(120, min(600, int(120 * T / per))); dt = dt or T / n / 8; sub = max(1, int(round(T / n / dt))); dt = T / n / sub; s._L = s.labs
         ts, X, I = s.solve(vals, T=T, dt=dt, ic=ic, warm=warm); X, I = X[::sub], I[::sub]; s.X, s.I, s.ts = X, I, ts[::sub]; S, ref, d = s._pack(X, I); R = []
         for p in d["parts"]:
             if p["t"] in ("R", "POT"): p["bd"] = [["0", bands({**s.vals, **(vals or {})}[p["n"]])]]
