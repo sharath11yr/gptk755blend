@@ -344,3 +344,14 @@ def INV(vi=1.0, r1=1000, r2=10000, A=2e5, lim=14, lab=True, wave=None, vp=0):
     if vp: c.wire((-3.05, 1.5), (-3.5, 1.5)).BAT((-3.5, 1.5), (-3.5, -.8), "P", vp, nm="", vt="").gnd((-3.5, -.8))
     else: c.wire((-3.05, 1.5), (-3.5, 1.5)).wire((-3.5, 1.5), (-3.5, .7)).gnd((-3.5, .7))
     return c
+def NIV(vi=1.0, r1=1000, r2=9000, A=2e5, lim=14, lab=True, wave=None, rs=0, rl=2000, oa=True, rin=None):
+    """source - (RS) - plus input, r2 back from the output to minus, r1 from minus to the ground. r2=0 and r1=None: the follower. oa=False: the source straight at the load"""
+    c = Ckt(); t = lambda s: s if lab else ""; X = .4
+    (c.AC if wave else c.BAT)((-7.0, 3.5), (-7.0, 1.0), "S", wave or vi, nm="", vt="").gnd((-7.0, 1.0)); a = (-4.4, 3.5)
+    if rs: c.R((-7.0, 3.5), a, "RS", rs, nm="", vt=t(eng(rs, "Ω")))
+    else: c.wire((-7.0, 3.5), a)
+    if not oa: return c.wire(a, (1.9, 3.5)).R((1.9, 3.5), (1.9, .4), "RL", rl, nm="", vt=t(eng(rl, "Ω"))).gnd((1.9, .4))
+    c.wire(a, (-3.65, 3.5)).OA((-2.5, 3.0), "U1", up="+", vs=lim, A=A, tau=1e-12).wire((-1.25, 3.0), (X, 3.0)).wire((X, 3.0), (1.9, 3.0)).R((1.9, 3.0), (1.9, -.6), "RL", rl, nm="", vt=t(eng(rl, "Ω")) if rs else "").gnd((1.9, -.6))
+    if r1: c.R((X, 3.0), (X, 1.2), "R2", r2, nm="", vt=t(eng(r2, "Ω"))).R((X, 1.2), (X, -.6), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).gnd((X, -.6)).wire((X, 1.2), (-3.65, 1.2)).wire((-3.65, 1.2), (-3.65, 2.5))
+    else: c.wire((X, 3.0), (X, 1.2)).wire((X, 1.2), (-3.65, 1.2)).wire((-3.65, 1.2), (-3.65, 2.5))
+    return c

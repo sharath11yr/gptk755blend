@@ -325,3 +325,5 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an134 Inside the op-amp | distortion pedal with a slow op-amp (since 1978), ear thermometer with swapped inputs (chopper, 40 µV per °C) |
 | an135 Ideal and real op-amp | alarm of a chest freezer (naked op-amp), Arduino Uno that chooses USB or the round plug (6.6 V) |
 | an136 Virtual short | finding the dead op-amp of a mixing desk with a simple meter, blood sugar strip (5 µA, 1 MΩ) |
+| an137 Inverting amplifier | phase button of a mixing desk (two microphones on a drum), mains voltage measured in a solar inverter |
+| an138 Non-inverting amplifier | light at pin 13 of the Arduino Uno (follower), microphone for whales with its amplifier at the disk |
