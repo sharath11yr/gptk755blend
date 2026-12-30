@@ -335,3 +335,12 @@ def OPT(n=3, vp=None, v=15, b=200, itail=20e-6, i2=300e-6, cc=30e-12, va=100, la
         if rl: c.R((X, 1.1), (X, -.9), "RL", rl, nm="", vt="").gnd((X, -.9))
         if fb: c.wire((1.18, 1.1), (1.18, 1.1)) if 0 else c.wire((X, 1.1), (X, -2.15)).wire((X, -2.15), (-6.95, -2.15)).wire((-6.95, -2.15), (-6.95, 1.9)).wire((-6.95, 1.9), (-6.58, 1.9))
     return c
+def INV(vi=1.0, r1=1000, r2=10000, A=2e5, lim=14, lab=True, wave=None, vp=0):
+    """source - R1 - minus input, R2 back from the output; plus input to the ground or to vp"""
+    c = Ckt(); t = lambda s: s if lab else ""
+    c.OA((-1.9, 2.0), "U1", up="-", vs=lim, A=A, tau=1e-12)
+    (c.AC if wave else c.BAT)((-6.8, 2.5), (-6.8, .2), "S", wave or vi, nm="", vt="").gnd((-6.8, .2)).R((-6.8, 2.5), (-3.9, 2.5), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).wire((-3.9, 2.5), (-3.05, 2.5))
+    c.wire((-3.9, 2.5), (-3.9, 4.0)).R((-3.9, 4.0), (.3, 4.0), "R2", r2, nm="", vt=t(eng(r2, "Ω"))).wire((.3, 4.0), (.3, 2.0)).wire((-.65, 2.0), (.3, 2.0)).wire((.3, 2.0), (1.5, 2.0)).R((1.5, 2.0), (1.5, -.4), "RL", 2000, nm="", vt="").gnd((1.5, -.4))
+    if vp: c.wire((-3.05, 1.5), (-3.5, 1.5)).BAT((-3.5, 1.5), (-3.5, -.8), "P", vp, nm="", vt="").gnd((-3.5, -.8))
+    else: c.wire((-3.05, 1.5), (-3.5, 1.5)).wire((-3.5, 1.5), (-3.5, .7)).gnd((-3.5, .7))
+    return c
