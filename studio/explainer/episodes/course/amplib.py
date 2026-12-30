@@ -291,3 +291,17 @@ def FBB(vs=2.0, fr=1000, A=1000, loop=True, rl=8, v=12, b=100, lab=True):
     if loop: k.OA((-5.1, M), "U1", up="+", k=.8, vs=v, A=A, tau=1e-12).wire((-4.1, M), (X, M)).wire((-7.15, 2.0), (-6.02, 2.0)).wire((-.9, M), (-.9, -1.8)).wire((-.9, -1.8), (-6.02, -1.8)).wire((-6.02, -1.8), (-6.02, 1.2))
     else: k.wire((-7.15, 2.0), (-7.15, 2.6)).wire((-7.15, 2.6), (-5.4, 2.6)).wire((-5.4, 2.6), (-5.4, M)).wire((-5.4, M), (X, M))
     return k
+def FB4(kind="VS", rl=1000, x=None, r1=None, r2=None, A=1e5, lab=True, v=15):
+    """the four kinds of feedback around one amplifier. first letter pair: V or C = what is looked at (voltage, current), S or P = how it comes back (series, parallel)
+    VS: 1 V in, 10 V out. VP: 1 mA in, 5 V out. CS: 1 V in, 20 mA out. CP: 1 mA in, 20 mA out"""
+    c = Ckt(); t = lambda s: s if lab else ""; O, F = -2.0, .3
+    x = x if x is not None else dict(VS=1.0, VP=1e-3, CS=1.0, CP=1e-3)[kind]; ser = kind[1] == "S"
+    c.OA((-3.6, 3.0), "U1", up="+" if ser else "-", vs=v, A=A, tau=1e-12); I2 = (-4.75, 2.5); I1 = (-4.75, 3.5)
+    if ser: c.BAT((-6.7, 3.5), (-6.7, 1.2), "S", x, nm="", vt=t(f"{x:g} V")).gnd((-6.7, 1.2)).wire((-6.7, 3.5), I1)
+    else: c.I((-6.7, 1.2), (-6.7, 3.5), "S", x, nm="", vt=t(eng(x, "A"))).gnd((-6.7, 1.2)).wire((-6.7, 3.5), (-5.6, 3.5)).wire((-5.6, 3.5), I1).wire(I2, (-4.75, 1.9)).gnd((-4.75, 1.9))
+    c.wire((-2.35, 3.0), (F, 3.0))
+    if kind == "VS": r1, r2 = r1 or 9000, r2 or 1000; c.wire((F, 3.0), (1.9, 3.0)).R((1.9, 3.0), (1.9, -1.0), "RL", rl, nm="", vt=t("load")).gnd((1.9, -1.0)).R((F, 3.0), (F, 1.0), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).R((F, 1.0), (F, -1.0), "R2", r2, nm="", vt=t(eng(r2, "Ω"))).gnd((F, -1.0)).wire((F, 1.0), (-4.75, 1.0)).wire((-4.75, 1.0), I2)
+    if kind == "VP": r1 = r1 or 5000; c.R((F, 3.0), (F, -1.0), "RL", rl, nm="", vt=t("load")).gnd((F, -1.0)).wire((F, 3.0), (F, 4.6)).R((F, 4.6), (-5.6, 4.6), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).wire((-5.6, 4.6), (-5.6, 3.5))
+    if kind == "CS": r2 = r2 or 50; c.R((F, 3.0), (F, 1.0), "RL", rl, nm="", vt=t("load")).R((F, 1.0), (F, -1.0), "R2", r2, nm="", vt=t(eng(r2, "Ω"))).gnd((F, -1.0)).wire((F, 1.0), (-4.75, 1.0)).wire((-4.75, 1.0), I2)
+    if kind == "CP": r1, r2 = r1 or 1900, r2 or 100; c.R((F, 3.0), (F, 1.0), "RL", rl, nm="", vt=t("load")).R((F, 1.0), (F, -1.0), "R2", r2, nm="", vt=t(eng(r2, "Ω"))).gnd((F, -1.0)).wire((F, 1.0), (1.9, 1.0)).wire((1.9, 1.0), (1.9, 4.6)).R((1.9, 4.6), (-5.6, 4.6), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).wire((-5.6, 4.6), (-5.6, 3.5))
+    return c
