@@ -139,3 +139,8 @@ def CGM(peak=.1, fr=1000, rd=2200, rs=1000, r1=1.4e6, rg=1e6, c1=1e-4, src=0, vt
     c.R((-3.25, .7), (-3.25, -.8), "RS", rs, nm="", vt=R_(rs), side=-1).wire((-5.4, -.8), (-3.25, -.8)).wire((-3.25, -.8), (-.9, -.8)).wire((-.9, -.8), (.9, -.8)).C((-3.25, .7), (-.9, .7), "C1", c1, nm="", vt="")
     if src: return c.R((-.9, .7), (-.9, -.05), "RI", src, nm="", vt="").AC((-.9, -.05), (-.9, -.8), "S", sine(peak, fr), nm="", vt="")
     return c.AC((-.9, .7), (-.9, -.8), "S", sine(peak, fr), nm="", vt="")
+def LSW(kind="M", vg=10, rl=6, rb=39, b=60):
+    """a 12 V lamp switched by a MOSFET (kind M) or a bipolar transistor (kind B, with a base resistor)"""
+    c = Ckt().BAT((.6, 4.2), (.6, -.8), "V", 12, nm="", vt="12 V").LAMP((-2.6, 4.2), (-2.6, 2.5), "RL", rl, nm="", vt=R_(rl)).wire((-2.6, 4.2), (.6, 4.2)).wire((-2.6, .7), (-2.6, -.8)).wire((-2.6, -.8), (.6, -.8)).BAT((-6.6, 1.6), (-6.6, -.8), "VG", vg, nm="", vt="").wire((-6.6, -.8), (-2.6, -.8))
+    if kind == "M": return c.NMOS((-2.95, 1.6), "Q1", nm="", vt=2.0, kn=.5).wire((-6.6, 1.6), (-3.85, 1.6))
+    return c.NPN((-2.95, 1.6), "Q1", nm="", b=b).R((-6.6, 1.6), (-4.6, 1.6), "RB", rb, nm="", vt=R_(rb)).wire((-4.6, 1.6), (-3.85, 1.6))

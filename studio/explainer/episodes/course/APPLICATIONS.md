@@ -300,3 +300,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an109 Common source | handle of an ultrasound machine (128 crystals), car receiver that hears the key at 433 MHz |
 | an110 Follower and common gate | active probe for fast chips, level translator between an ESP32 (3.3 V) and 5 V parts |
 | an111 MOSFET problems | row of MOSFETs in a scooter controller (hot value of RDSon), inverters that warm a phone |
+| an112 BJT against MOSFET | solar lamp in the garden (one 1.2 V cell, BJT), guard board on every phone battery (two MOSFETs back to back) |
