@@ -316,3 +316,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an125 Class D | flat television without a cooler (2 x 10 W from one chip), knocking coils of an MRI scanner (500 A, 2000 V) |
 | an126 Heat sinks | phone that gets slow in the sun (43 °C glass), radiator panels of the space station (70 000 W, no air) |
 | an127 Tuned amplifiers | yellow, white and black cans in a pocket radio (455 kHz), wide window of the first radars (1 µs pulse) |
+| an128 Noise | hiss of the Big Bang in a horn antenna (3.5 K left over), hearing test of a newborn (2000 clicks averaged) |
