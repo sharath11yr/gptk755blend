@@ -1,0 +1,2128 @@
+{
+ "id": "an107_mosfet_bias_mirror",
+ "title": "MOSFET Bias and the MOSFET Current Mirror",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Why is the threshold so different?",
+  "div": "The cure:  divider and source resistor",
+  "find": "How do you find the point?",
+  "test": "The same three MOSFETs again",
+  "mir": "Two MOSFETs:  copy a current",
+  "ratio": "Better than the bipolar mirror",
+  "err": "What's left of the error",
+  "ex1": "Real example 1:  the pixel in your phone's screen",
+  "ex2": "Real example 2:  numbers become music",
+  "d1": "Common doubt: can I build such a mirror with two MOSFETs from a shop?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "three MOSFETs, same bag, same 3 V",
+     "x": -3.4,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "threshold 1.5 V",
+     "x": -3.4,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "4.5 mA",
+     "x": 3.6,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "threshold 2.0 V",
+     "x": -3.4,
+     "y": 1.7999999999999998,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "2 mA",
+     "x": 3.6,
+     "y": 1.7999999999999998,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "threshold 2.5 V",
+     "x": -3.4,
+     "y": 0.6999999999999997,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "0.5 mA",
+     "x": 3.6,
+     "y": 0.6999999999999997,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.52
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "top": "ANALOG ELECTRONICS",
+   "sub": "Analog Electronics · Lesson 107",
+   "n": 1,
+   "text": "MOSFET Bias and Mirror",
+   "size": 0.96
+  },
+  "why": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "mosin",
+     "at": "0",
+     "x": 0,
+     "y": 2.0,
+     "vg": [
+      [
+       "0",
+       0.8
+      ]
+     ],
+     "c": [
+      [
+       "0",
+       0.6
+      ]
+     ],
+     "i": [
+      [
+       "0",
+       0.6
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "a few atoms more in the glass",
+     "x": -3.4,
+     "y": -0.9,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "or trapped charge:   ± 0.5 V",
+     "x": 3.6,
+     "y": -0.9,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.46
+    }
+   ]
+  },
+  "div": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "dc",
+     "cu": [
+      "0"
+     ],
+     "sec": 0.9,
+     "S": [
+      [
+       5.00004e-06
+      ],
+      [
+       4.99997
+      ],
+      [
+       12.0
+      ],
+      [
+       0.00200498
+      ],
+      [
+       1.99998
+      ],
+      [
+       -0.00199998
+      ],
+      [
+       7.60005
+      ]
+     ],
+     "paths": [
+      {
+       "p": [
+        [
+         -5.4,
+         -0.8
+        ],
+        [
+         -3.25,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.4,
+         1.6
+        ],
+        [
+         -4.5,
+         1.6
+        ]
+       ],
+       "i": 0,
+       "v": 2
+      },
+      {
+       "p": [
+        [
+         -5.4,
+         4.4
+        ],
+        [
+         -3.25,
+         4.4
+        ]
+       ],
+       "i": -1,
+       "v": 3
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 4,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         0.7
+        ],
+        [
+         -1.0,
+         0.7
+        ]
+       ],
+       "i": 0,
+       "v": 5
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         2.5
+        ],
+        [
+         -3.25,
+         2.8
+        ]
+       ],
+       "i": 6,
+       "v": 7
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         4.4
+        ],
+        [
+         0.9,
+         4.4
+        ]
+       ],
+       "i": -4,
+       "v": 3
+      },
+      {
+       "p": [
+        [
+         -1.0,
+         -0.8
+        ],
+        [
+         0.9,
+         -0.8
+        ]
+       ],
+       "i": 4,
+       "v": 0
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.4,
+        1.6
+       ],
+       "v": 2,
+       "at": null
+      },
+      {
+       "p": [
+        -3.25,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -3.25,
+        0.7
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -3.25,
+        4.4
+       ],
+       "v": 3,
+       "at": null
+      },
+      {
+       "p": [
+        -1.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "V",
+       "i": [
+        -4,
+        4
+       ],
+       "v": [
+        3,
+        0
+       ],
+       "a": [
+        0.9,
+        4.4
+       ],
+       "b": [
+        0.9,
+        -0.8
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RD",
+       "i": [
+        -6,
+        6
+       ],
+       "v": [
+        3,
+        7
+       ],
+       "a": [
+        -3.25,
+        4.4
+       ],
+       "b": [
+        -3.25,
+        2.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          2,
+          2,
+          2
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "NMOS",
+       "n": "Q1",
+       "i": [
+        0,
+        -6,
+        6
+       ],
+       "v": [
+        2,
+        7,
+        5
+       ],
+       "c": [
+        -3.6,
+        1.6
+       ],
+       "pins": [
+        [
+         -4.5,
+         1.6
+        ],
+        [
+         -3.25,
+         2.5
+        ],
+        [
+         -3.25,
+         0.7
+        ]
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RG",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        2,
+        0
+       ],
+       "a": [
+        -5.4,
+        1.6
+       ],
+       "b": [
+        -5.4,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          5
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "R",
+       "n": "R1",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        3,
+        2
+       ],
+       "a": [
+        -5.4,
+        4.4
+       ],
+       "b": [
+        -5.4,
+        1.6
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          4,
+          5
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RS",
+       "i": [
+        -6,
+        6
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -3.25,
+        0.7
+       ],
+       "b": [
+        -3.25,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          2
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "C",
+       "n": "CS",
+       "i": [
+        0,
+        0
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -1.0,
+        0.7
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "u": 5
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": 2.12,
+       "y": 1.8,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.07,
+       "y": 3.6,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "2.2 kΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.472,
+       "y": 1.6,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "Q1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.403,
+       "y": 0.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1 MΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -6.626,
+       "y": 3.0,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1.4 MΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.335,
+       "y": -0.05,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1 kΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": 0.226,
+       "y": -0.05,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "100 µF",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "ir": 0.003
+    },
+    {
+     "k": "txt",
+     "t": "gate:   12 · 1 ÷ 2.4  =  5 V",
+     "x": 5.0,
+     "y": 3.6,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.43
+    },
+    {
+     "k": "txt",
+     "t": "source:   2 mA · 1 kΩ  =  2 V",
+     "x": 5.0,
+     "y": 2.5,
+     "at": "0.2",
+     "c": "oct",
+     "h": 0.4
+    },
+    {
+     "k": "txt",
+     "t": "VGS:   5 − 2  =  3 V",
+     "x": 5.0,
+     "y": 1.4,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "drain:   12 − 4.4  =  7.6 V",
+     "x": 5.0,
+     "y": 0.2999999999999998,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.42
+    }
+   ]
+  },
+  "find": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "ID  =  2 · (VGS − 2)²",
+     "x": -4.8,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "source  =  ID · 1 kΩ",
+     "x": -0.4,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "gate − source",
+     "x": 4.8,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "guess 1 mA",
+     "x": -4.8,
+     "y": 2.8,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "1 V",
+     "x": -0.4,
+     "y": 2.8,
+     "at": "0.1",
+     "c": "oct",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "4 V   →   8 mA:   too much",
+     "x": 4.8,
+     "y": 2.8,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "guess 3 mA",
+     "x": -4.8,
+     "y": 1.6,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "3 V",
+     "x": -0.4,
+     "y": 1.6,
+     "at": "0.2",
+     "c": "oct",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "2 V   →   0 mA:   too little",
+     "x": 4.8,
+     "y": 1.6,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "guess 2 mA",
+     "x": -4.8,
+     "y": 0.40000000000000036,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "2 V",
+     "x": -0.4,
+     "y": 0.40000000000000036,
+     "at": "0.3",
+     "c": "oct",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "3 V   →   2 mA   ✓",
+     "x": 4.8,
+     "y": 0.40000000000000036,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.46
+    }
+   ]
+  },
+  "test": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "threshold",
+     "x": -4.2,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "fixed 3 V",
+     "x": 0.4,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "with source resistor",
+     "x": 4.8,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "1.5 V",
+     "x": -4.2,
+     "y": 2.95,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "4.5 mA",
+     "x": 0.4,
+     "y": 2.95,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "2.4 mA",
+     "x": 4.8,
+     "y": 2.95,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "2.0 V",
+     "x": -4.2,
+     "y": 1.9,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "2.0 mA",
+     "x": 0.4,
+     "y": 1.9,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "2.0 mA",
+     "x": 4.8,
+     "y": 1.9,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "2.5 V",
+     "x": -4.2,
+     "y": 0.8499999999999996,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "0.5 mA",
+     "x": 0.4,
+     "y": 0.8499999999999996,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "1.6 mA",
+     "x": 4.8,
+     "y": 0.8499999999999996,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "biggest ÷ smallest",
+     "x": -4.2,
+     "y": -0.20000000000000018,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "9",
+     "x": 0.4,
+     "y": -0.20000000000000018,
+     "at": "0.4",
+     "c": "red",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "1.5",
+     "x": 4.8,
+     "y": -0.20000000000000018,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.5
+    }
+   ]
+  },
+  "mir": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "dc",
+     "cu": [
+      "0"
+     ],
+     "sec": 0.9,
+     "S": [
+      [
+       0.002
+      ],
+      [
+       3.0
+      ],
+      [
+       12.0
+      ],
+      [
+       0.004
+      ],
+      [
+       8.0
+      ]
+     ],
+     "paths": [
+      {
+       "p": [
+        [
+         -5.6,
+         0.1
+        ],
+        [
+         -5.6,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.6,
+         1.9
+        ],
+        [
+         -5.6,
+         2.7
+        ]
+       ],
+       "i": -1,
+       "v": 2
+      },
+      {
+       "p": [
+        [
+         -5.6,
+         2.7
+        ],
+        [
+         -3.6,
+         2.7
+        ]
+       ],
+       "i": 0,
+       "v": 2
+      },
+      {
+       "p": [
+        [
+         -5.6,
+         4.6
+        ],
+        [
+         -1.6,
+         4.6
+        ]
+       ],
+       "i": -1,
+       "v": 3
+      },
+      {
+       "p": [
+        [
+         -4.35,
+         1.0
+        ],
+        [
+         -3.6,
+         1.0
+        ]
+       ],
+       "i": 0,
+       "v": 2
+      },
+      {
+       "p": [
+        [
+         -3.6,
+         1.0
+        ],
+        [
+         -2.85,
+         1.0
+        ]
+       ],
+       "i": 0,
+       "v": 2
+      },
+      {
+       "p": [
+        [
+         -3.6,
+         1.0
+        ],
+        [
+         -3.6,
+         2.7
+        ]
+       ],
+       "i": 0,
+       "v": 2
+      },
+      {
+       "p": [
+        [
+         -1.6,
+         -0.8
+        ],
+        [
+         -1.6,
+         0.1
+        ]
+       ],
+       "i": -1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -1.6,
+         -0.8
+        ],
+        [
+         -5.6,
+         -0.8
+        ]
+       ],
+       "i": -1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -1.6,
+         -0.8
+        ],
+        [
+         1.0,
+         -0.8
+        ]
+       ],
+       "i": 4,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -1.6,
+         4.6
+        ],
+        [
+         1.0,
+         4.6
+        ]
+       ],
+       "i": -4,
+       "v": 3
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.6,
+        2.7
+       ],
+       "v": 2,
+       "at": null
+      },
+      {
+       "p": [
+        -3.6,
+        1.0
+       ],
+       "v": 2,
+       "at": null
+      },
+      {
+       "p": [
+        -1.6,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -1.6,
+        4.6
+       ],
+       "v": 3,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "V",
+       "i": [
+        -4,
+        4
+       ],
+       "v": [
+        3,
+        0
+       ],
+       "a": [
+        1.0,
+        4.6
+       ],
+       "b": [
+        1.0,
+        -0.8
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RR",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        3,
+        2
+       ],
+       "a": [
+        -5.6,
+        4.6
+       ],
+       "b": [
+        -5.6,
+        2.7
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          4,
+          5,
+          2
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "NMOS",
+       "n": "Q1",
+       "i": [
+        0,
+        1,
+        -1
+       ],
+       "v": [
+        2,
+        2,
+        0
+       ],
+       "c": [
+        -5.25,
+        1.0
+       ],
+       "fl": -1,
+       "pins": [
+        [
+         -4.35,
+         1.0
+        ],
+        [
+         -5.6,
+         1.9
+        ],
+        [
+         -5.6,
+         0.1
+        ]
+       ]
+      },
+      {
+       "t": "NMOS",
+       "n": "Q2",
+       "i": [
+        0,
+        1,
+        -1
+       ],
+       "v": [
+        2,
+        5,
+        0
+       ],
+       "c": [
+        -1.95,
+        1.0
+       ],
+       "pins": [
+        [
+         -2.85,
+         1.0
+        ],
+        [
+         -1.6,
+         1.9
+        ],
+        [
+         -1.6,
+         0.1
+        ]
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RL",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        3,
+        5
+       ],
+       "a": [
+        -1.6,
+        4.6
+       ],
+       "b": [
+        -1.6,
+        1.9
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          2,
+          0,
+          2
+         ]
+        ]
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": 2.22,
+       "y": 1.9,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.412,
+       "y": 3.65,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "4.5 kΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -6.55,
+       "y": 1.0,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "Q1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -0.776,
+       "y": 1.0,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "Q2",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -0.638,
+       "y": 3.25,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "2 kΩ",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "ir": 0.003
+    },
+    {
+     "k": "txt",
+     "t": "Q1:   gate tied to drain",
+     "x": 5.1,
+     "y": 3.6,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "it finds its own 3 V",
+     "x": 5.1,
+     "y": 2.5,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "same gate, same current",
+     "x": 5.1,
+     "y": 1.4,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "2 mA   →   2 mA",
+     "x": 5.1,
+     "y": 0.2999999999999998,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.5
+    }
+   ]
+  },
+  "ratio": {
+   "type": "board",
+   "acc": "oct",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "bipolar",
+     "x": 0.4,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "MOSFET",
+     "x": 5.2,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "lost at the base / gate",
+     "x": -4.6,
+     "y": 2.95,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "2 ÷ β",
+     "x": 0.4,
+     "y": 2.95,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "nothing",
+     "x": 5.2,
+     "y": 2.95,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "3 times the current",
+     "x": -4.6,
+     "y": 1.9,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "3 transistors",
+     "x": 0.4,
+     "y": 1.9,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "one gate, 3 times as wide",
+     "x": 5.2,
+     "y": 1.9,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "100 copies",
+     "x": -4.6,
+     "y": 0.8499999999999996,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "need a helper",
+     "x": 0.4,
+     "y": 0.8499999999999996,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "just connect them",
+     "x": 5.2,
+     "y": 0.8499999999999996,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "smallest voltage",
+     "x": -4.6,
+     "y": -0.20000000000000018,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "0.2 V",
+     "x": 0.4,
+     "y": -0.20000000000000018,
+     "at": "0.4",
+     "c": "dec",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "VGS − VT  =  1 V",
+     "x": 5.2,
+     "y": -0.20000000000000018,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.45
+    }
+   ]
+  },
+  "err": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "drain of Q1:   3 V",
+     "x": -4.4,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.47
+    },
+    {
+     "k": "txt",
+     "t": "λ = 2 % per volt",
+     "x": 0.4,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.47
+    },
+    {
+     "k": "txt",
+     "t": "Q2 at 3 V",
+     "x": -4.4,
+     "y": 2.95,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.47
+    },
+    {
+     "k": "txt",
+     "t": "0 V difference",
+     "x": 0.4,
+     "y": 2.95,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.47
+    },
+    {
+     "k": "txt",
+     "t": "2.0 mA",
+     "x": 5.0,
+     "y": 2.95,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.47
+    },
+    {
+     "k": "txt",
+     "t": "Q2 at 8 V",
+     "x": -4.4,
+     "y": 1.9,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.47
+    },
+    {
+     "k": "txt",
+     "t": "5 V · 2 %",
+     "x": 0.4,
+     "y": 1.9,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.47
+    },
+    {
+     "k": "txt",
+     "t": "2.2 mA",
+     "x": 5.0,
+     "y": 1.9,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.47
+    },
+    {
+     "k": "txt",
+     "t": "Q2 at 11 V",
+     "x": -4.4,
+     "y": 0.8499999999999996,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.47
+    },
+    {
+     "k": "txt",
+     "t": "8 V · 2 %",
+     "x": 0.4,
+     "y": 0.8499999999999996,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.47
+    },
+    {
+     "k": "txt",
+     "t": "2.3 mA",
+     "x": 5.0,
+     "y": 0.8499999999999996,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.47
+    },
+    {
+     "k": "txt",
+     "t": "cascode on top",
+     "x": -4.4,
+     "y": -0.20000000000000018,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.47
+    },
+    {
+     "k": "txt",
+     "t": "holds the drain still",
+     "x": 0.4,
+     "y": -0.20000000000000018,
+     "at": "0.4",
+     "c": "red",
+     "h": 0.47
+    },
+    {
+     "k": "txt",
+     "t": "2.0 mA",
+     "x": 5.0,
+     "y": -0.20000000000000018,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.47
+    }
+   ]
+  },
+  "ex1": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "an OLED pixel shines",
+     "x": -3.9,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "as bright as its current",
+     "x": 3.7,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "one MOSFET per pixel",
+     "x": -3.9,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "sets this current",
+     "x": 3.7,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "threshold 0.1 V different",
+     "x": -3.9,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "you'd see spots like clouds",
+     "x": 3.7,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "before every picture",
+     "x": -3.9,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "each pixel measures its own threshold",
+     "x": 3.7,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "then it adds it",
+     "x": -3.9,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "to the wanted voltage",
+     "x": 3.7,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.44
+    }
+   ]
+  },
+  "ex2": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "music chip in a speaker",
+     "x": -3.9,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "mirrors of 1, 2, 4, 8 … width",
+     "x": 3.7,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "the number 0101",
+     "x": -3.9,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "switches on  4 + 1  =  5 parts",
+     "x": 3.7,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "the number 1100",
+     "x": -3.9,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "8 + 4  =  12 parts",
+     "x": 3.7,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "their currents",
+     "x": -3.9,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "simply add up on one wire",
+     "x": 3.7,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "48 000 numbers per second",
+     "x": -3.9,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "one song",
+     "x": 3.7,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.45
+    }
+   ]
+  },
+  "d1": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "two single MOSFETs",
+     "x": -3.8,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "difference",
+     "x": 3.8,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "threshold differs by 0.3 V",
+     "x": -3.8,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "1 V over it   →   up to 60 % off",
+     "x": 3.8,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "two on ONE chip",
+     "x": -3.8,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "some mV   →   about 1 %",
+     "x": 3.8,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "single ones plus source resistors",
+     "x": -3.8,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "2 mA · 1 kΩ:   about 10 %",
+     "x": 3.8,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.45
+    }
+   ]
+  },
+  "home": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 3.7,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.1",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 3.7,
+     "size": 0.8,
+     "v": [
+      [
+       "1",
+       "0.1",
+       "oct"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "Gate 6 V,  RS 2 kΩ,  ID 1.5 mA:   VGS?",
+     "x": -2.6,
+     "y": 3.7,
+     "at": "0.1",
+     "c": "oct",
+     "h": 0.3610000827221875
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 1.9500000000000002,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.2",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 1.9500000000000002,
+     "size": 0.8,
+     "v": [
+      [
+       "2",
+       "0.2",
+       "bin"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "Reference 1 mA,  gate 4 times as wide:   copy?",
+     "x": -2.6,
+     "y": 1.9500000000000002,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.2840785908771552
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 0.20000000000000018,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.3",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 0.20000000000000018,
+     "size": 0.8,
+     "v": [
+      [
+       "3",
+       "0.3",
+       "hex"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "Why may the divider have megaohms?",
+     "x": -2.6,
+     "y": 0.20000000000000018,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.3386147438071368
+    },
+    {
+     "k": "txt",
+     "t": "6 V − 1.5 · 2 V",
+     "x": 6.1,
+     "y": 3.7,
+     "at": "0",
+     "c": "oct",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "width = current",
+     "x": 6.1,
+     "y": 1.95,
+     "at": "0",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "who takes a current?",
+     "x": 6.1,
+     "y": 0.2,
+     "at": "0",
+     "c": "hex",
+     "h": 0.42
+    }
+   ]
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "d1",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.9,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Three MOSFETs with the same name, and exactly the same voltage at the gate. |One carries four and a half milliampere, |the next one two, |and the last one only half. Nine times less! You can't build an amplifier like this. So how do millions of phones manage to work the same?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome to Get Your Roots. |Today, we'll give the MOSFET an operating point that it keeps, even if it comes from another bag. And then we'll use two of them, to copy a current without any loss.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "The threshold depends on the sheet of glass and on the silicon below it. |If the glass is a few layers of atoms thicker, the gate has to pull harder. |A bit of charge that got trapped in the glass in the factory shifts it, too. So the data sheet honestly says: from one point five to two point five volts. And because the formula has a square, a small shift becomes a big difference in current.",
+   "cap": "Small shift, squared"
+  },
+  {
+   "scene": "div",
+   "say": "You already know this circuit from the bipolar transistor. |Two resistors make five volts at the gate. And because no current flows into it, you can take megaohms. The divider needs almost no energy. |Two milliampere through one kiloohm lift the source up to two volts. |So between gate and source, there are three volts. |And the drain is at seven point six. Good, there's room upwards and downwards.",
+   "cap": "Same circuit, bigger resistors"
+  },
+  {
+   "scene": "find",
+   "say": "How do you find these two milliampere? In books, there's a quadratic equation. Here's a way that you can do in your head. |Guess one milliampere: the source is at one volt, so there are four volts between gate and source. The transistor would carry eight. More than you guessed, so that's too small. |Guess three: source three volts, only two are left for the gate. That's the threshold: zero current. Too big. |Guess two: source two volts, three are left, and three volts give two milliampere. It fits! Three guesses, no equation.",
+   "cap": "Guess, check, correct"
+  },
+  {
+   "scene": "test",
+   "say": "And now the three from the bag, once more. |The low threshold: instead of four and a half, two point four. |The middle one, two. |And the high threshold: not half a milliampere, but one point six. |From a factor of nine, one and a half is left. If more current flows, the source goes up, and takes voltage away from its own gate. The brake that you know from the emitter resistor.",
+   "cap": "From 9 to 1.5"
+  },
+  {
+   "scene": "mir",
+   "say": "On a chip, you don't want a resistor at every transistor. There, you copy. |On the left, the gate of Q one is tied to its drain. |So it sets its own gate voltage, until exactly the current from the resistor fits through: nine volts by four and a half kiloohm, two milliampere. It settles at three volts. |Q two gets the same three volts at its gate. It's the same transistor, made in the same second, a hair's breadth away. |So it carries the same two milliampere.",
+   "cap": "Same gate voltage, same current"
+  },
+  {
+   "scene": "ratio",
+   "say": "Compare it with the mirror made of bipolar transistors. |There, both bases stole a little current. Here, the gates take nothing. |If you want three times the current, you make the gate three times as wide. Two milliampere on the left, six on the right. |A hundred copies at once? Just connect them. No helper transistor. |But one thing is worse: Q two must stay in saturation. It needs at least one volt here, the bipolar one was happy with zero point two.",
+   "cap": "No loss, any ratio"
+  },
+  {
+   "scene": "err",
+   "say": "Is the copy perfect? Not quite. The lines on the map have a small slope, two percent per volt. |If both drains are at three volts, the copy is exact. |If Q two is at eight volts, that's five volts more, ten percent more current: two point two. |At eleven volts, two point three. |If that's too much, a second MOSFET goes on top, a cascode. It holds the drain still. On almost every chip, you'll find these little towers of two.",
+   "cap": "Different drains, small error"
+  },
+  {
+   "scene": "ex1",
+   "say": "In many phones, every point of the screen shines by itself. The more current, the brighter it gets. |This current is set by a MOSFET, one for every colored point. |If their thresholds differ by only a tenth of a volt, a gray picture looks like a cloudy sky. |So the engineers had a brilliant idea: before every new picture, each pixel ties its gate to its drain, just like our Q one, and measures its own threshold. |It stores it in a tiny capacitor, and adds it to the wanted voltage. Millions of times, in every second.",
+   "cap": "Each pixel knows its threshold"
+  },
+  {
+   "scene": "ex2",
+   "say": "How does a number become a sound? In many chips, with mirrors. |There's one reference current, and behind it copies with single, double, four times, and eight times the width. |The number zero one zero one switches on the four and the one: five parts of current. |One one zero zero: twelve parts. |All these currents run onto one wire, and simply add up there. |With forty eight thousand numbers per second, that's your song. The digital world ends in a current mirror.",
+   "cap": "Width 1, 2, 4, 8"
+  },
+  {
+   "scene": "d1",
+   "say": "You want to try this at home, with two MOSFETs from a shop? Then you'll be disappointed. |Their thresholds can differ by three tenths of a volt. With one volt above the threshold, the current is up to sixty percent wrong. |Buy a double transistor, two on one chip. They're twins, and the copy is right within about one percent. |Or put a resistor under each source, then it's much better, even with strangers. A mirror doesn't work because of the circuit. It works because both are equal.",
+   "cap": "A mirror needs twins"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |One: the gate is at six volts, one point five milliampere flow through a source resistor of two kiloohm. How big is the voltage between gate and source? |Two: the reference is one milliampere, and the second MOSFET is four times as wide. How big is the copy? |Three: why may the divider at the gate have megaohms, but not at a bipolar transistor?",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "The operating point stands, two milliampere, and nothing can shake it. In the next lesson, a signal comes to the gate. We'll find g m, the model, and the gain. This is Get Your Roots. See you there.",
+   "cap": "Next: the small-signal model"
+  }
+ ]
+}

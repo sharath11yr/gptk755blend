@@ -295,3 +295,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an104 Depletion MOSFET | starter of a phone charger (hen and egg), 5G antenna (first minus, then 48 V) |
 | an105 MOSFET regions | transistor that swallows the pop of a loudspeaker, electronic load that tests chargers |
 | an106 MOSFET as a switch | hot bed of a 3D printer (brown spots at 3.3 V), trigger of a cordless drill |
+| an107 MOSFET bias and mirror | OLED pixel that measures its own threshold, music chip with widths 1 2 4 8 |
