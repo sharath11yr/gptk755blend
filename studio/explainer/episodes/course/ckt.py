@@ -121,7 +121,7 @@ class Ckt:
         nn, m = s.nn, s.m; V = lambda n: 0.0 if n == 0 else x[n - 1]; J = {}; s.lm = False; oa = s.oa; seen = {}
         for it in range(300):
             s.lm = False
-            A = np.zeros((m, m)); b = np.zeros(m); A[range(nn - 1), range(nn - 1)] += 1e-11
+            A = np.zeros((m, m)); b = np.zeros(m); A[range(nn - 1), range(nn - 1)] += getattr(s, "gmin", 1e-11)
             def g(a, c, G):
                 if a: A[a - 1, a - 1] += G
                 if c: A[c - 1, c - 1] += G
@@ -284,6 +284,16 @@ class Ckt:
                 else: i1 = x[k]; O[n] = [v * i1, -v * i1, -i1, i1]
             else: I = s._dio(t_, K, v, u)[0]; O[n] = [I, -I]
         return O
+    def _dc0(s, x, t, va):
+        """the resting point. if it isn't found at once: first with a small leak at every node, that gets smaller and smaller"""
+        try: return s._step(x, {}, t, 1e12, va, None)
+        except RuntimeError as e:
+            x = x * 0
+            for q in [10 ** (-i / 2) for i in range(4, 23)]:
+                s.gmin = q
+                try: x = s._step(x, {}, t, 1e12, va, None)
+                except RuntimeError: s.gmin = 1e-11; raise
+            s.gmin = 1e-11; return x
     def solve(s, vals=None, T=None, dt=None, ic=None, warm=0, events=()):
         """vals = changed values. T: transient from 0 to T; warm = time that runs before. Returns the times, node voltages and pin currents"""
         E, comp, ids, n, deg, term = s.nets(); s._build(comp, ids, n); s._E, s._comp, s._ids, s._deg, s._term = E, comp, ids, deg, term
@@ -297,9 +307,9 @@ class Ckt:
                 elif p["t"] == "L": st[p["n"]] = x[s.br[p["n"]]]
                 elif p["t"] == "OA": st[p["n"]] = V(N[2])
         x = np.zeros(s.m)
-        if T is None: x = s._step(x, {}, 0.0, 1e12, va, None); return [0.0], np.array([x]), [s._cur(x, {}, 0.0, 1e12, va)]
+        if T is None: x = s._dc0(x, 0.0, va); return [0.0], np.array([x]), [s._cur(x, {}, 0.0, 1e12, va)]
         if ic is None:
-            x = s._step(x, {}, -warm, 1e12, va, None); keep(x, 0)
+            x = s._dc0(x, -warm, va); keep(x, 0)
         k = int(round((T + warm) / dt)); ts, X, I = [], [], []
         for j in range(k + 1):
             t = -warm + j * dt; y = s._step(x, st, t, dt, va, x)

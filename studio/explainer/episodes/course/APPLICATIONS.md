@@ -322,3 +322,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an131 What feedback gives | atomic force microscope (the correction is the picture), loudspeaker with a motion sensor on the cone |
 | an132 Feedback numericals | scale at the post office (1 g in 1 kg), photodiode amplifier in a cashier's scanner |
 | an133 Integrated circuits | small computer that switched off at a camera flash (naked regulator chip, 2015), zener zapping of a precise op-amp |
+| an134 Inside the op-amp | distortion pedal with a slow op-amp (since 1978), ear thermometer with swapped inputs (chopper, 40 µV per °C) |

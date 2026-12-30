@@ -314,3 +314,24 @@ def FBR(loop=True, rl=None, A=1000, ri=100e3, ro=100, vi=.01, lab=True):
     else: c.wire((-5.4, 2.0), (-5.4, 1.4)).gnd((-5.4, 1.4))
     if rl: c.wire((O, 2.85), (1.9, 2.85)).R((1.9, 2.85), (1.9, -1.2), "RL", rl, nm="", vt=t("load")).gnd((1.9, -1.2))
     return c
+def OPT(n=3, vp=None, v=15, b=200, itail=20e-6, i2=300e-6, cc=30e-12, va=100, lab=True, rl=None, fb=False, bias=True, nl=False):
+    """a small op-amp made of 7 transistors, n = drawn stages. 1: pair Q1 (minus) Q2 (plus) with the mirror Q3 Q4, 2: Q5 with CC, 3: push-pull Q6 Q7. vp = voltage or wave at the plus input, fb: output wired to the minus input"""
+    c = Ckt(); t = lambda s: s if lab else ""; T, B, k = 4.7, -1.5, .8; X = 2.0; nm = lambda s: s if nl else ""
+    c.rail((-3.9, T), "+15 V", v, h=.4).rail((-3.9, B), "−15 V", -v, up=False, h=.4)
+    c.wire((-5.58, T), (-3.9, T)).wire((-3.9, T), (-3.22, T)).wire((-5.58, T), (-5.58, 4.42)).wire((-3.22, T), (-3.22, 4.42)).wire((-4.4, B), (-3.9, B))
+    c.PNP((-5.3, 3.7), "Q3", k=k, fl=-1, nm="", b=b, lab=False).PNP((-3.5, 3.7), "Q4", k=k, nm="", b=b, va=va, lab=False).wire((-4.58, 3.7), (-4.4, 3.7)).wire((-4.4, 3.7), (-4.22, 3.7)).wire((-4.4, 3.7), (-4.4, 2.98)).wire((-4.4, 2.98), (-5.58, 2.98))
+    c.NPN((-5.86, 1.9), "Q1", k=k, nm="", b=b, lab=False).NPN((-2.94, 1.9), "Q2", k=k, fl=-1, nm="", b=b, va=va, lab=False).wire((-5.58, 2.98), (-5.58, 2.62)).wire((-3.22, 2.98), (-3.22, 2.62))
+    c.wire((-5.58, 1.18), (-4.4, 1.18)).wire((-4.4, 1.18), (-3.22, 1.18)).I((-4.4, 1.18), (-4.4, B), "I1", itail, nm="", vt=t(eng(itail, "A")))
+    if vp is not None: (c.AC if callable(vp) else c.BAT)((-2.22, 1.9), (-2.22, -.4), "S", vp, nm="", vt="").gnd((-2.22, -.4))
+    if n >= 2:
+        c.wire((-3.22, 2.98), (-1.72, 2.98)).PNP((-1.0, 2.98), "Q5", k=k, nm="", b=b, va=va, lab=False).wire((-3.22, T), (-.72, T)).wire((-.72, T), (-.72, 3.7)).wire((-.72, 2.26), (-.72, 2.1))
+        c.wire((-1.72, 2.98), (-1.72, 2.1)).C((-1.72, 2.1), (-.72, 2.1), "CC", cc, nm="", vt="")
+        if bias: c.D((-.72, 2.1), (-.72, 1.1), "D1", nm="", vt="").D((-.72, 1.1), (-.72, .1), "D2", nm="", vt="")
+        else: c.wire((-.72, 2.1), (-.72, .1))
+        c.I((-.72, .1), (-.72, B), "I2", i2, nm="", vt=t(eng(i2, "A"))).wire((-3.9, B), (-.72, B))
+    if n >= 3:
+        c.NPN((.9, 2.1), "Q6", k=k, nm="", b=b, lab=False).PNP((.9, .1), "Q7", k=k, nm="", b=b, lab=False).wire((-.72, 2.1), (.18, 2.1)).wire((-.72, .1), (.18, .1)).wire((-.72, T), (1.18, T)).wire((1.18, T), (1.18, 2.82)).wire((-.72, B), (1.18, B)).wire((1.18, B), (1.18, -.62))
+        c.wire((1.18, 1.38), (1.18, 1.1)).wire((1.18, 1.1), (1.18, .82)).wire((1.18, 1.1), (X, 1.1))
+        if rl: c.R((X, 1.1), (X, -.9), "RL", rl, nm="", vt="").gnd((X, -.9))
+        if fb: c.wire((1.18, 1.1), (1.18, 1.1)) if 0 else c.wire((X, 1.1), (X, -2.15)).wire((X, -2.15), (-6.95, -2.15)).wire((-6.95, -2.15), (-6.95, 1.9)).wire((-6.95, 1.9), (-6.58, 1.9))
+    return c
