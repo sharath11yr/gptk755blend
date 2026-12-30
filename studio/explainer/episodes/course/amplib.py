@@ -241,3 +241,15 @@ def CLC(vs=2.0, bias=1.0, fr=1e6, f0=1e6, q=10, c1=1e-8, rs=20, v=12, b=100, tan
     c.wire((C, 2.2), (C, 1.9)).NPN((C - .35, 1.0), "Q1", nm="", b=b).wire((C, .1), (C, -1.0)); w = wave or sine(vs, fr)
     c.AC((-7.0, 3.0), (-7.0, 1.0), "S", w, nm="", vt="").BAT((-7.0, -1.0), (-7.0, 1.0), "W", bias, nm="", vt=t(f"− {bias:g} V")).wire((-7.0, 3.0), (-6.4, 3.0)).R((-6.4, 3.0), (-6.4, 1.0), "RS", rs, nm="", vt="").wire((-6.4, 1.0), (C - 1.25, 1.0))
     c.wire((-7.0, -1.0), (C, -1.0)).wire((C, -1.0), (B, -1.0)); return c
+def tri(f, a): return lambda t: a * (4 * abs((t * f + .25237) % 1 - .5) - 1) * -1
+def CLD(m=.7, fr=1000, fc=24000, rl=8, v=12, L_=360e-6, c=2.8e-6, filt=True, lab=True, wave=None, ron=.1):
+    """class D: comparator (sound at -, triangle at +) switches PMOS on top and NMOS below, L C filter, loudspeaker. m = sound peak in volts, the triangle has 1 V"""
+    k = Ckt(); t = lambda s: s if lab else ""; k.labs += [dict(x=-6.9, y=2.42, h=.46, c="hex", v=[["sound", "0"]], of=("S", False), off=None)] if lab else []; D, M, B, O = -2.2, 1.6, 1.7, -.4; MM = dict(ron=ron, vt=2.0)
+    k.BAT((B, 4.4), (B, M), "V", v, nm="", vt=t(f"+ {v:g} V")).BAT((B, M), (B, -1.2), "W", v, nm="", vt=t(f"− {v:g} V")).wire((D, 4.4), (B, 4.4)).wire((D, -1.2), (B, -1.2)).gnd((B, M))
+    k.PMOS((D - .35, 3.1), "Q1", nm="Q1", **MM).NMOS((D - .35, .1), "Q2", nm="Q2", **MM).wire((D, 4.4), (D, 4.0)).wire((D, 2.2), (D, M)).wire((D, M), (D, 1.0)).wire((D, -.8), (D, -1.2))
+    if filt: k.L((D, M), (O, M), "L", L_, nm="", vt="").C((O, M), (O, .1), "C", c, nm="", vt="").gnd((O, .1))
+    else: k.wire((D, M), (O, M))
+    k.R((O, M), (B, M), "RL", rl, nm="", vt=t(f"{rl:g} Ω"))
+    X = -3.75; k.wire((X, 3.1), (D - 1.25, 3.1)).wire((X, 3.1), (X, M)).wire((X, M), (X, .1)).wire((X, .1), (D - 1.25, .1))
+    k.OA((-5.0, M), "U1", up="-", k=.8, vs=v, tau=1e-12).wire((-4.0, M), (X, M)).AC((-7.15, 2.0), (-7.15, 0), "S", wave or sine(m, fr), nm="", vt="").gnd((-7.15, 0)).wire((-7.15, 2.0), (-5.92, 2.0))
+    return k.AC((-6.0, .2), (-6.0, -1.4), "T", tri(fc, 1.0), nm="", vt=t("triangle")).gnd((-6.0, -1.4)).wire((-6.0, .2), (-6.0, 1.2)).wire((-6.0, 1.2), (-5.92, 1.2))

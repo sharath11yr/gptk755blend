@@ -115,7 +115,7 @@ class Ckt:
         s.net = lambda p: ids[comp[p]]; m = n - 1; s.br = {}
         for p in s.P:
             if p["t"] in ("V", "BAT", "AC", "PULSE", "RAIL", "L", "OA", "TR", "AM", "REG"): s.br[p["n"]] = m; m += 1 if not p.get("ct") else 2
-        s.nn, s.m = n, m; s.oa = {}; s.mos = any(p["t"] in ("NMOS", "PMOS", "NJF", "PJF", "DMOS") for p in s.P)
+        s.nn, s.m = n, m; s.oa = {}; s.mos = any(p["t"] in ("NMOS", "PMOS", "NJF", "PJF", "DMOS") and "ron" not in p["k"] for p in s.P)
     def _step(s, x, st, t, dt, va, prev):
         """one time point. x = first guess, st = state of C, L, OA, va = values now"""
         nn, m = s.nn, s.m; V = lambda n: 0.0 if n == 0 else x[n - 1]; J = {}; s.lm = False; oa = s.oa; seen = {}
@@ -162,10 +162,11 @@ class Ckt:
                 elif t_ in ("NMOS", "PMOS", "NJF", "PJF", "DMOS"):
                     Gt = N[0]; Dn, S = (N[1], N[2]) if t_ in ("NMOS", "NJF", "DMOS") else (N[2], N[1]); w = 1 if t_ in ("NMOS", "NJF", "DMOS") else -1; vt = K.get("vt", 2.0); k = K.get("kn", 2e-3); la = K.get("la", 0.0)
                     if t_ in ("NJF", "PJF"): vt = K.get("vp", -4.0); k = K.get("idss", 8e-3) / vt ** 2
-                    ds = w * (V(Dn) - V(S)); swp = ds < 0
+                    ds = w * (V(Dn) - V(S)); swp = ds < 0 and "ron" not in K
                     if swp: Dn, S, ds = S, Dn, -ds
                     ov = w * (V(Gt) - V(S)) - vt
-                    if ov <= 0: I = Gm = 0.0; Go = 1e-10
+                    if "ron" in K: Go = 1 / K["ron"] if ov > 0 else 1e-9; I = Go * ds; Gm = 0.0   # a pure switch: closed = ron ohms
+                    elif ov <= 0: I = Gm = 0.0; Go = 1e-10
                     elif ds >= ov: I = k * ov * ov * (1 + la * ds); Gm = 2 * k * ov * (1 + la * ds); Go = k * ov * ov * la + 1e-10
                     else: I = k * (2 * ov * ds - ds * ds) * (1 + la * ds); Gm = 2 * k * ds * (1 + la * ds); Go = 2 * k * (ov - ds) + 1e-10
                     gm(Dn, S, Gt, S, Gm); g(Dn, S, Go); i(Dn, S, w * (I - Gm * (ov + vt) - Go * ds))
@@ -270,8 +271,8 @@ class Ckt:
                 w = 1 if t_ in ("NMOS", "NJF", "DMOS") else -1; D, S = (N[1], N[2]) if w > 0 else (N[2], N[1]); vt, k, la = K.get("vt", 2.0), K.get("kn", 2e-3), K.get("la", 0.0)
                 if t_ in ("NJF", "PJF"): vt = K.get("vp", -4.0); k = K.get("idss", 8e-3) / vt ** 2
                 ds = w * (V(D) - V(S)); r = 1
-                if ds < 0: D, S, ds, r = S, D, -ds, -1
-                ov = max(0, w * (V(N[0]) - V(S)) - vt); I = (k * ov * ov if ds >= ov else k * (2 * ov * ds - ds * ds)) * (1 + la * ds) * r * w; O[n] = [0, I, -I] if w > 0 else [0, -I, I]
+                if ds < 0 and 'ron' not in K: D, S, ds, r = S, D, -ds, -1
+                ov = max(0, w * (V(N[0]) - V(S)) - vt); I = (k * ov * ov if ds >= ov else k * (2 * ov * ds - ds * ds)) * (1 + la * ds) * r * w; I = (ds / K['ron'] if ov > 0 else 0.0) * r * w if 'ron' in K else I; O[n] = [0, I, -I] if w > 0 else [0, -I, I]
             elif t_ == "DIAC": z = s.scr.get(n, 0); I = (u - z * K.get("von", 22.0)) / K.get("ron", 10) if z else u * 1e-9; O[n] = [I, -I]
             elif t_ in ("SCR", "TRIAC"):
                 z = s.scr.get(n, 0); ig = (V(N[0]) - V(N[2])) / K.get("rg", 100); u = V(N[1]) - V(N[2]); I = (u - z * K.get("von", 1.0)) / K.get("ron", .02) if z else u * 1e-8; O[n] = [ig, I, -I - ig]
