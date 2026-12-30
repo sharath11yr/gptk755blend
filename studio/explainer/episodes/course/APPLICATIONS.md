@@ -293,3 +293,5 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an102 JFET at high frequencies | fin antenna on the car roof (AM), X-ray gun that names the alloy at a scrap yard (FET on the crystal) |
 | an103 MOSFET (enhancement) | quartz watch that runs five years, six million MOSFETs on the glass of a monitor |
 | an104 Depletion MOSFET | starter of a phone charger (hen and egg), 5G antenna (first minus, then 48 V) |
+| an105 MOSFET regions | transistor that swallows the pop of a loudspeaker, electronic load that tests chargers |
+| an106 MOSFET as a switch | hot bed of a 3D printer (brown spots at 3.3 V), trigger of a cordless drill |

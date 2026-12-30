@@ -1,0 +1,2551 @@
+{
+ "id": "an106_mosfet_switch",
+ "title": "MOSFET as a Switch, and the Gate Driver",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "place": "Where does it sit?",
+  "vg": "First mistake:  too little gate voltage",
+  "charge": "Second mistake:  too slow",
+  "slow": "A weak driver",
+  "fast": "A strong driver",
+  "calc": "How long does it take?",
+  "body": "The diode that you get for free",
+  "ind": "Third mistake:  a motor without a diode",
+  "ex1": "Real example 1:  the hot bed of a 3D printer",
+  "ex2": "Real example 2:  the trigger of a cordless drill",
+  "d1": "Common doubt: can I put the MOSFET above the load?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "dc",
+     "cu": [
+      "0",
+      "0.1"
+     ],
+     "sec": 0.3,
+     "S": [
+      [
+       0,
+       10.0
+      ],
+      [
+       0,
+       -1.95855
+      ],
+      [
+       12.0,
+       12.0
+      ],
+      [
+       12.0,
+       0.248684
+      ]
+     ],
+     "paths": [
+      {
+       "p": [
+        [
+         -6.0,
+         -0.8
+        ],
+        [
+         -2.6,
+         -0.8
+        ]
+       ],
+       "i": 0,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -6.0,
+         1.6
+        ],
+        [
+         -3.85,
+         1.6
+        ]
+       ],
+       "i": 0,
+       "v": 1
+      },
+      {
+       "p": [
+        [
+         -2.6,
+         -0.8
+        ],
+        [
+         -2.6,
+         0.7
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.6,
+         -0.8
+        ],
+        [
+         0.6,
+         -0.8
+        ]
+       ],
+       "i": -2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.6,
+         4.2
+        ],
+        [
+         0.6,
+         4.2
+        ]
+       ],
+       "i": 2,
+       "v": 3
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -2.6,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "V",
+       "i": [
+        2,
+        -2
+       ],
+       "v": [
+        3,
+        0
+       ],
+       "a": [
+        0.6,
+        4.2
+       ],
+       "b": [
+        0.6,
+        -0.8
+       ]
+      },
+      {
+       "t": "LAMP",
+       "n": "RL",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        3,
+        4
+       ],
+       "a": [
+        -2.6,
+        4.2
+       ],
+       "b": [
+        -2.6,
+        2.5
+       ]
+      },
+      {
+       "t": "NMOS",
+       "n": "Q1",
+       "i": [
+        0,
+        -2,
+        2
+       ],
+       "v": [
+        1,
+        4,
+        0
+       ],
+       "c": [
+        -2.95,
+        1.6
+       ],
+       "pins": [
+        [
+         -3.85,
+         1.6
+        ],
+        [
+         -2.6,
+         2.5
+        ],
+        [
+         -2.6,
+         0.7
+        ]
+       ]
+      },
+      {
+       "t": "BAT",
+       "n": "VG",
+       "i": [
+        0,
+        0
+       ],
+       "v": [
+        1,
+        0
+       ],
+       "a": [
+        -6.0,
+        1.6
+       ],
+       "b": [
+        -6.0,
+        -0.8
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": 1.82,
+       "y": 1.7,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -1.517,
+       "y": 3.35,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "6 Ω",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -1.822,
+       "y": 1.6,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "Q1",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "ir": 2
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "top": "ANALOG ELECTRONICS",
+   "sub": "Analog Electronics · Lesson 106",
+   "n": 1,
+   "text": "The MOSFET as a Switch",
+   "size": 0.94
+  },
+  "place": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "dc",
+     "cu": [
+      "0",
+      "0.1",
+      "0.2",
+      "0.3"
+     ],
+     "sec": 0.9,
+     "S": [
+      [
+       0,
+       0,
+       10.0,
+       0
+      ],
+      [
+       0,
+       0,
+       -1.95855,
+       0
+      ],
+      [
+       12.0,
+       12.0,
+       12.0,
+       12.0
+      ],
+      [
+       12.0,
+       12.0,
+       0.248684,
+       12.0
+      ]
+     ],
+     "paths": [
+      {
+       "p": [
+        [
+         -6.0,
+         -0.8
+        ],
+        [
+         -2.6,
+         -0.8
+        ]
+       ],
+       "i": 0,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -6.0,
+         1.6
+        ],
+        [
+         -3.85,
+         1.6
+        ]
+       ],
+       "i": 0,
+       "v": 1
+      },
+      {
+       "p": [
+        [
+         -2.6,
+         -0.8
+        ],
+        [
+         -2.6,
+         0.7
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.6,
+         -0.8
+        ],
+        [
+         0.6,
+         -0.8
+        ]
+       ],
+       "i": -2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.6,
+         4.2
+        ],
+        [
+         0.6,
+         4.2
+        ]
+       ],
+       "i": 2,
+       "v": 3
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -2.6,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "V",
+       "i": [
+        2,
+        -2
+       ],
+       "v": [
+        3,
+        0
+       ],
+       "a": [
+        0.6,
+        4.2
+       ],
+       "b": [
+        0.6,
+        -0.8
+       ]
+      },
+      {
+       "t": "LAMP",
+       "n": "RL",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        3,
+        4
+       ],
+       "a": [
+        -2.6,
+        4.2
+       ],
+       "b": [
+        -2.6,
+        2.5
+       ]
+      },
+      {
+       "t": "NMOS",
+       "n": "Q1",
+       "i": [
+        0,
+        -2,
+        2
+       ],
+       "v": [
+        1,
+        4,
+        0
+       ],
+       "c": [
+        -2.95,
+        1.6
+       ],
+       "pins": [
+        [
+         -3.85,
+         1.6
+        ],
+        [
+         -2.6,
+         2.5
+        ],
+        [
+         -2.6,
+         0.7
+        ]
+       ]
+      },
+      {
+       "t": "BAT",
+       "n": "VG",
+       "i": [
+        0,
+        0
+       ],
+       "v": [
+        1,
+        0
+       ],
+       "a": [
+        -6.0,
+        1.6
+       ],
+       "b": [
+        -6.0,
+        -0.8
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": 1.82,
+       "y": 1.7,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -1.517,
+       "y": 3.35,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "6 Ω",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -1.822,
+       "y": 1.6,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "Q1",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "ir": 2
+    },
+    {
+     "k": "txt",
+     "t": "load on top,  MOSFET below",
+     "x": 4.9,
+     "y": 3.6,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.43
+    },
+    {
+     "k": "txt",
+     "t": "gate 10 V:   closed switch",
+     "x": 4.9,
+     "y": 2.5,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "gate 0 V:   open switch",
+     "x": 4.9,
+     "y": 1.4,
+     "at": "0.3",
+     "c": "oct",
+     "h": 0.46
+    }
+   ]
+  },
+  "vg": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "gate",
+     "x": -5.4,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "current",
+     "x": -2.0,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "lost at the MOSFET",
+     "x": 1.6,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "heat in it",
+     "x": 5.4,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "3.3 V",
+     "x": -5.4,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "0.85 A",
+     "x": -2.0,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "6.9 V",
+     "x": 1.6,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "5.9 W",
+     "x": 5.4,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "5 V",
+     "x": -5.4,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "1.88 A",
+     "x": -2.0,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "0.71 V",
+     "x": 1.6,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "1.3 W",
+     "x": 5.4,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "10 V",
+     "x": -5.4,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "1.96 A",
+     "x": -2.0,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "0.25 V",
+     "x": 1.6,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "0.5 W",
+     "x": 5.4,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.48
+    }
+   ]
+  },
+  "charge": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "mosin",
+     "at": "0",
+     "x": 0,
+     "y": 2.0,
+     "vg": [
+      [
+       "0",
+       0
+      ],
+      [
+       "0.2",
+       1,
+       3
+      ]
+     ],
+     "c": [
+      [
+       "0",
+       0
+      ],
+      [
+       "0.2",
+       1,
+       3
+      ]
+     ],
+     "i": [
+      [
+       "0",
+       0
+      ],
+      [
+       "0.2",
+       1,
+       3
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "gate  =  one plate of a capacitor",
+     "x": -3.2,
+     "y": -0.9,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "it has to be filled first",
+     "x": 3.8,
+     "y": -0.9,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.46
+    }
+   ]
+  },
+  "slow": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0",
+       "to": 0,
+       "sec": 0.1
+      },
+      {
+       "at": "0.1",
+       "to": 2,
+       "sec": 6
+      }
+     ],
+     "S": [
+      [
+       0.0339289,
+       "t4bOkBSX15vJnzKj46Yirnm1WLypwm7Irc1y0sbWsdo/3nfhYeQE52fpj+uE7Ujv4vBU8qPz0vTk9dz2AH0ScVJmolzuUyFML0UaPxY6hDeiNbozyjHPL8ottyuVKWAnEyWnIhIgPx1wGuUXmBWDE6IR7w9nDgQNtobOkBSX15vJnzKj4qYhrni1V7yowm3Irc1y0sXWsdo/3nbhYOQD52bpj+uD7Ujv4fBU8qPz0vTk9dv2AH0ScVFmolzuUyFML0UaPxY6hDeiNbozyjHPL8ottyuVKWAnEyWnIhIgPx1wGuUXmBWDE6IR7w9nDgQNtoY="
+      ],
+      [
+       0.018249,
+       "o9T9vWqULogdhACDzI3OzNLbAuIJ5hzppOvL7avvUvHK8hn0RPVR9kP3Hfjg+JH5MPrA+kL7t/sg/ID8/y/nK0goLyWlIsMgzB9/IBAmaUNwSZhFhkFRPfM4YTSPL2sq2SSsHpYXAg8DCuwIDwhJB5UG8wVgBdwEo9QCvmyUL4gdhACDxo3LzNHbAeIJ5hzpo+vL7avvUvHJ8hj0RPVR9kP3HPjg+JH5MPrA+kL7t/sg/ID8/y/nK0goLyWlIsMgzB9/IBAmaUNwSZhFhkFRPfM4YTSPL2sq2SSsHpYXAg8DCuwIDwhJB5UG8wVgBdwEotQ="
+      ],
+      [
+       9.37961,
+       "lhe2IGMmsSpCLlgxrjQ7O99BFkjMTQNTw1cSXPxfiGO+ZqdpSmysbtVwyXKNdCZ2mHfneBZ6KHsgfAB9CnFBZodcxVPmS9hEkD4QOYc0NTKAMMcuBi08K2kpiSebJZwjhyFWHwAdcxrpF5sVhxOlEfIPaQ4GDcULlRe2IGImsSpCLlcxrjQ7O95BFUjLTQNTwlcSXPxfh2O+ZqdpSWysbtRwyHKNdCZ2mHfneBZ6KHsgfAB9CnFBZodcxVPmS9hEkD4QOYc0NTKAMMcuBi08K2gpiSebJZwjhyFWHwAdcxrpF5sVhxOlEfIPaQ4GDcULlRc="
+      ],
+      [
+       1.95552,
+       "AABl+TvnttHVul2jc46piZuHaYahhRWFrYRehCCE74PGg6WDiYNyg16DTYM+gzGDJoMcgxSDDIMGgwCD4INRhN2Ei4VphoyHHYl2i8iPLZwaqh+3RcOEztPYJeJr6pLxgPcN/AL/AAAAAAAAAAAAAAAAAAAAAAAAAABn+T3nuNHYumCjdI6piZuHaYahhRWFrYRehCCE74PGg6WDiYNyg16DTYM+gzGDJoMcgxSDDIMGgwCD4INRhN2Ei4VphoyHHYl2i8iPLpwaqh+3RcOEztPYJeJr6pLxgPcN/AL/AAAAAAAAAAAAAAAAAAAAAAAAAAA="
+      ],
+      [
+       1.95501,
+       "mP/+BcUXLy0HRH5bg3DldRd4WHkper16Knt/e8F79nsifEd8ZXx/fJZ8qXy5fMh81HzffOl88nz5fAB9m3wgfIx71nryecp4N3ffdJtwemSbVo1JXD0SMrgnWh4IFtQO2Qg8BDYBJAAYABUAEwARABAADgANAAwAmP/8BcMXLC0FRHxbgnDkdRd4WHkper16Knt/e8F79nsifEd8ZXx/fJZ8qXy5fMh81HzffOl88nz5fAB9m3wgfIx71nryecp4N3ffdJtwemSbVoxJXD0SMrgnWh4IFtQO2Qg8BDYBJAAYABUAEwARABAADgANAAwAmP8="
+      ],
+      [
+       12.038,
+       "AH3FdnFllFBROnQj+Q66CZcHXgaSBQIFlwRFBAQE0AOmA4IDZANLAzUDIgMSAwQD+ALtAuQC2wLUAs4CMAOoAzgE6gTIBegGcQi5CuIOsxo3KPA00UDRS+dVCF8kZyhu/HN6eG17eHyEfIZ8iHyKfIx8jXyOfJB8AH3GdnNlllBTOncj+g67CZcHXgaSBQIFlwRFBAQE0AOmA4IDZANLAzUDIwMSAwQD+ALtAuQC2wLUAs4CMAOoAzgE6gTIBegGcQi5CuIOsxo3KPA00UDRS+dVCF8kZyhu/HN6eG17eHyEfIZ8iHyKfIx8jXyOfJB8AH0="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       10.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0="
+      ],
+      [
+       0.0269217,
+       "dntjX007Ai1IJTog5SJ6RGZF8EC0O4U2njESLeQoESWVIWoeiRvtGI8WahR4ErUQHQ+sDV4MLwseCiYJAINCj1uadqS2rUS2Xb6BxpnQuucw7vztrO1P7eXsaezV6yHrQeoe6ZPnUeV35fDnQOpZ7D3u8+9/8eTyd3toX087Ay1IJTsg4iJ5RGZF8EC1O4Y2nzESLeQoESWWIWoeihvtGI8WahR4ErYQHg+sDV4MMAseCiYJAINCj1uadqS2rUS2Xb6BxpnQuucw7vztrO1P7eXsaezV6yHrQeoe6ZPnUeV35fDnQOpZ7D3u8+9/8eTyd3s="
+      ],
+      [
+       11.1126,
+       "gIz0moOyv8zf5z4DPxx1J2Ev8jWiO6VAGkUWSapM4U/FUmFVulfZWcNbfV0MX3VgumHhYutj22S0ZXhm9ltZUodJY0HNOaAyqiuMJDccdA1g/SPuyt9d0uXFbboDsLmmqJ7xl8eSfY9MjViLlIn8h4uGPYUQhACDf4zymoCyvMzc5zsDPhx0J2Av8jWhO6RAGUUWSapM4E/FUmBVulfZWcJbfV0MX3VgumHhYutj22S0ZXhm9ltZUodJY0HNOaAyqiuMJDccdA1g/SPuyt9d0uXFbboDsLmmqJ7xl8eSfY9MjViLlIn8h4uGPYUQhACDf4w="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "gate,  volts",
+       "c": "hex",
+       "lo": -1,
+       "hi": 11.5,
+       "r": 3,
+       "also": []
+      },
+      {
+       "n": "drain,  volts",
+       "c": "bin",
+       "lo": -1,
+       "hi": 13.5,
+       "r": 6,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 4.15,
+      "w": 4.3,
+      "y": 4.3,
+      "h": 5.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.0,
+         -0.8
+        ],
+        [
+         -4.8,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -4.8,
+         -0.8
+        ],
+        [
+         -2.6,
+         -0.8
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -4.8,
+         1.6
+        ],
+        [
+         -3.85,
+         1.6
+        ]
+       ],
+       "i": 0,
+       "v": 3
+      },
+      {
+       "p": [
+        [
+         -4.8,
+         1.6
+        ],
+        [
+         -4.8,
+         2.8
+        ]
+       ],
+       "i": -2,
+       "v": 3
+      },
+      {
+       "p": [
+        [
+         -2.6,
+         -0.8
+        ],
+        [
+         -2.6,
+         0.7
+        ]
+       ],
+       "i": 4,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.6,
+         -0.8
+        ],
+        [
+         0.6,
+         -0.8
+        ]
+       ],
+       "i": 5,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.6,
+         2.5
+        ],
+        [
+         -2.6,
+         2.8
+        ]
+       ],
+       "i": 4,
+       "v": 6
+      },
+      {
+       "p": [
+        [
+         -2.6,
+         4.4
+        ],
+        [
+         0.6,
+         4.4
+        ]
+       ],
+       "i": -5,
+       "v": 7
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -4.8,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -4.8,
+        1.6
+       ],
+       "v": 3,
+       "at": null
+      },
+      {
+       "p": [
+        -2.6,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -2.6,
+        2.8
+       ],
+       "v": 6,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "V",
+       "i": [
+        -5,
+        5
+       ],
+       "v": [
+        7,
+        0
+       ],
+       "a": [
+        0.6,
+        4.4
+       ],
+       "b": [
+        0.6,
+        -0.8
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RL",
+       "i": [
+        5,
+        -5
+       ],
+       "v": [
+        7,
+        6
+       ],
+       "a": [
+        -2.6,
+        4.4
+       ],
+       "b": [
+        -2.6,
+        2.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          6,
+          0,
+          -1
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "NMOS",
+       "n": "Q1",
+       "i": [
+        0,
+        -4,
+        4
+       ],
+       "v": [
+        3,
+        6,
+        0
+       ],
+       "c": [
+        -2.95,
+        1.6
+       ],
+       "pins": [
+        [
+         -3.85,
+         1.6
+        ],
+        [
+         -2.6,
+         2.5
+        ],
+        [
+         -2.6,
+         0.7
+        ]
+       ]
+      },
+      {
+       "t": "AC",
+       "n": "S",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        8,
+        0
+       ],
+       "a": [
+        -7.0,
+        1.6
+       ],
+       "b": [
+        -7.0,
+        -0.8
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RG",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        8,
+        3
+       ],
+       "a": [
+        -7.0,
+        1.6
+       ],
+       "b": [
+        -4.8,
+        1.6
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          2,
+          5,
+          1
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "C",
+       "n": "CG",
+       "i": [
+        9,
+        -9
+       ],
+       "v": [
+        3,
+        0
+       ],
+       "a": [
+        -4.8,
+        1.6
+       ],
+       "b": [
+        -4.8,
+        -0.8
+       ],
+       "u": 3
+      },
+      {
+       "t": "C",
+       "n": "CGD",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        3,
+        6
+       ],
+       "a": [
+        -4.8,
+        2.8
+       ],
+       "b": [
+        -2.6,
+        2.8
+       ],
+       "u": 10
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": 1.82,
+       "y": 1.8,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -1.767,
+       "y": 3.6,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "6 Ω",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -1.822,
+       "y": 1.6,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "Q1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -5.9,
+       "y": 2.22,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "250 Ω",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "ir": 2.2
+    },
+    {
+     "k": "txt",
+     "t": "250 Ω in front of the gate",
+     "x": 4.6,
+     "y": -1.05,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.46
+    }
+   ]
+  },
+  "fast": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0",
+       "to": 0,
+       "sec": 0.1
+      },
+      {
+       "at": "0.1",
+       "to": 2,
+       "sec": 6
+      }
+     ],
+     "S": [
+      [
+       0.335636,
+       "AIOK3Yz2af1K/87/8v/8////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAa3Q1KHELMAPjAD8AEgAFAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOK3Yz2af1K/87/8v/8////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAa3Q1KHELMAPjAD8AEgAFAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIM="
+      ],
+      [
+       0.136327,
+       "AIMH7jP7sP6k/+f/+f/+////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAimGyKuwGwgF8ACIACgADAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIMH7jP7sP6k/+f/+f/+////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAimGyKuwGwgF8ACIACgADAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIM="
+      ],
+      [
+       10.0,
+       "DFNvcdR5IXzDfO98+3z/fAB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9Eyd/DdcDEgFMABUABgACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADFNvcdR5IXzDfO98+3z/fAB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9Eyd/DdcDEgFMABUABgACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADFM="
+      ],
+      [
+       2.05853,
+       "AIM+iNiIAokOiRGJEokSiRKJEokSiRKJEokSiRKJEokSiRKJEokSiRKJEokSiRKJEokSiRKJEokSiRKJgtkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIM+iNiIAokOiRGJEokSiRKJEokSiRKJEokSiRKJEokSiRKJEokSiRKJEokSiRKJEokSiRKJEokSiRKJgtkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIM="
+      ],
+      [
+       1.95855,
+       "rnqffOh8+nz+fAB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9Py/5AnsAHwAJAAIAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAArnqffOh8+nz+fAB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9Py/5AnsAHwAJAAIAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAArno="
+      ],
+      [
+       12.0,
+       "3QT3Aq8CngKZApgClwKXApcClwKXApcClwKXApcClwKXApcClwKXApcClwKXApcClwKXApcClwKXApcCu04Xeod84Xz4fP58/3wAfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB93QT3Aq8CngKZApgClwKXApcClwKXApcClwKXApcClwKXApcClwKXApcClwKXApcClwKXApcClwKXApcCu04Xeod84Xz4fP58/3wAfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB93QQ="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       10.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0="
+      ],
+      [
+       0.206221,
+       "z3g1LDYMWgPrAEAAEgAFAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIPK2vTx+fvg/rD/6v/6//7/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAz3g1LDYMWgPrAEAAEgAFAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIPK2vTx+fvg/rD/6v/6//7/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAz3g="
+      ],
+      [
+       12.0,
+       "WECRW9di1GRfZYVlkGWSZZNlk2WTZZRllGWUZZRllGWUZZRllGWUZZRllGWUZZRllGWUZZRllGWUZZRl1dEokayGA4RIgxSDBoMCgwCDAIMAgwCDAIMAgwCDAIMAgwCDAIMAgwCDAIMAgwCDAIMAgwCDAIMAgwCDWECRW9di1GRfZYVlkGWSZZNlk2WTZZRllGWUZZRllGWUZZRllGWUZZRllGWUZZRllGWUZZRllGWUZZRl1dEokayGA4RIgxSDBoMCgwCDAIMAgwCDAIMAgwCDAIMAgwCDAIMAgwCDAIMAgwCDAIMAgwCDAIMAgwCDWEA="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "gate,  volts",
+       "c": "hex",
+       "lo": -1,
+       "hi": 11.5,
+       "r": 3,
+       "also": []
+      },
+      {
+       "n": "drain,  volts",
+       "c": "bin",
+       "lo": -1,
+       "hi": 13.5,
+       "r": 6,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 4.15,
+      "w": 4.3,
+      "y": 4.3,
+      "h": 5.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.0,
+         -0.8
+        ],
+        [
+         -4.8,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -4.8,
+         -0.8
+        ],
+        [
+         -2.6,
+         -0.8
+        ]
+       ],
+       "i": 2,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -4.8,
+         1.6
+        ],
+        [
+         -3.85,
+         1.6
+        ]
+       ],
+       "i": 0,
+       "v": 3
+      },
+      {
+       "p": [
+        [
+         -4.8,
+         1.6
+        ],
+        [
+         -4.8,
+         2.8
+        ]
+       ],
+       "i": -2,
+       "v": 3
+      },
+      {
+       "p": [
+        [
+         -2.6,
+         -0.8
+        ],
+        [
+         -2.6,
+         0.7
+        ]
+       ],
+       "i": 4,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.6,
+         -0.8
+        ],
+        [
+         0.6,
+         -0.8
+        ]
+       ],
+       "i": 5,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.6,
+         2.5
+        ],
+        [
+         -2.6,
+         2.8
+        ]
+       ],
+       "i": 4,
+       "v": 6
+      },
+      {
+       "p": [
+        [
+         -2.6,
+         4.4
+        ],
+        [
+         0.6,
+         4.4
+        ]
+       ],
+       "i": -5,
+       "v": 7
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -4.8,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -4.8,
+        1.6
+       ],
+       "v": 3,
+       "at": null
+      },
+      {
+       "p": [
+        -2.6,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -2.6,
+        2.8
+       ],
+       "v": 6,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "V",
+       "i": [
+        -5,
+        5
+       ],
+       "v": [
+        7,
+        0
+       ],
+       "a": [
+        0.6,
+        4.4
+       ],
+       "b": [
+        0.6,
+        -0.8
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RL",
+       "i": [
+        5,
+        -5
+       ],
+       "v": [
+        7,
+        6
+       ],
+       "a": [
+        -2.6,
+        4.4
+       ],
+       "b": [
+        -2.6,
+        2.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          6,
+          0,
+          -1
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "NMOS",
+       "n": "Q1",
+       "i": [
+        0,
+        -4,
+        4
+       ],
+       "v": [
+        3,
+        6,
+        0
+       ],
+       "c": [
+        -2.95,
+        1.6
+       ],
+       "pins": [
+        [
+         -3.85,
+         1.6
+        ],
+        [
+         -2.6,
+         2.5
+        ],
+        [
+         -2.6,
+         0.7
+        ]
+       ]
+      },
+      {
+       "t": "AC",
+       "n": "S",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        8,
+        0
+       ],
+       "a": [
+        -7.0,
+        1.6
+       ],
+       "b": [
+        -7.0,
+        -0.8
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RG",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        8,
+        3
+       ],
+       "a": [
+        -7.0,
+        1.6
+       ],
+       "b": [
+        -4.8,
+        1.6
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          0
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "C",
+       "n": "CG",
+       "i": [
+        9,
+        -9
+       ],
+       "v": [
+        3,
+        0
+       ],
+       "a": [
+        -4.8,
+        1.6
+       ],
+       "b": [
+        -4.8,
+        -0.8
+       ],
+       "u": 3
+      },
+      {
+       "t": "C",
+       "n": "CGD",
+       "i": [
+        -2,
+        2
+       ],
+       "v": [
+        3,
+        6
+       ],
+       "a": [
+        -4.8,
+        2.8
+       ],
+       "b": [
+        -2.6,
+        2.8
+       ],
+       "u": 10
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": 1.82,
+       "y": 1.8,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -1.767,
+       "y": 3.6,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "6 Ω",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -1.822,
+       "y": 1.6,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "Q1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -5.9,
+       "y": 2.22,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "10 Ω",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "ir": 2.2
+    },
+    {
+     "k": "txt",
+     "t": "10 Ω in front of the gate",
+     "x": 4.6,
+     "y": -1.05,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.46
+    }
+   ]
+  },
+  "calc": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "charge 31 nC",
+     "x": -4.8,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "time = charge ÷ current",
+     "x": 0.2,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "heat at 100 kHz",
+     "x": 5.0,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "pin:   20 mA",
+     "x": -4.8,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "1.55 µs",
+     "x": 0.2,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "3.7 W",
+     "x": 5.0,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "transistor:   200 mA",
+     "x": -4.8,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "0.16 µs",
+     "x": 0.2,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "0.37 W",
+     "x": 5.0,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "gate driver:   2 A",
+     "x": -4.8,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "0.016 µs",
+     "x": 0.2,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "0.04 W",
+     "x": 5.0,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "red",
+     "h": 0.48
+    }
+   ]
+  },
+  "body": {
+   "type": "board",
+   "acc": "oct",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "inside every power MOSFET",
+     "x": -4.0,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "a diode from source to drain",
+     "x": 3.6,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "why?",
+     "x": -4.0,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "P silicon is tied to the source",
+     "x": 3.6,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "good for",
+     "x": -4.0,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "motors:   takes the kick back",
+     "x": 3.6,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "bad for",
+     "x": -4.0,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "blocking in both directions",
+     "x": 3.6,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "battery the wrong way round",
+     "x": -4.0,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "current flows through the diode!",
+     "x": 3.6,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.46
+    }
+   ]
+  },
+  "ind": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "load",
+     "x": -4.8,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "at the moment of switching off",
+     "x": 0.2,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "needs",
+     "x": 5.4,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "lamp,  heater",
+     "x": -4.8,
+     "y": 2.75,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "current stops,  12 V",
+     "x": 0.2,
+     "y": 2.75,
+     "at": "0.1",
+     "c": "red",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "nothing more",
+     "x": 5.4,
+     "y": 2.75,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "relay,  motor,  valve",
+     "x": -4.8,
+     "y": 1.5,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "the coil pushes on:   100 V and more",
+     "x": 0.2,
+     "y": 1.5,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "a diode across the coil",
+     "x": 5.4,
+     "y": 1.5,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.45
+    }
+   ]
+  },
+  "ex1": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "heated bed",
+     "x": -3.9,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "24 V,  10 A   =   240 W",
+     "x": 3.7,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "the controller",
+     "x": -3.9,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "3.3 V,   some milliampere",
+     "x": 3.7,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "a MOSFET with 4 mΩ",
+     "x": -3.9,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "10 A · 10 A · 4 mΩ  =  0.4 W",
+     "x": 3.7,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "a relay instead",
+     "x": -3.9,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "would click 10 times per minute",
+     "x": 3.7,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "early boards with 3.3 V at the gate",
+     "x": -3.9,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "brown spots,  smoke",
+     "x": 3.7,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.45
+    }
+   ]
+  },
+  "ex2": {
+   "type": "board",
+   "acc": "oct",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "18 V battery",
+     "x": -3.9,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "up to 60 A when it gets stuck",
+     "x": 3.7,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "your finger on the trigger",
+     "x": -3.9,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "changes the on time,  not the voltage",
+     "x": 3.7,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "10 % on",
+     "x": -3.9,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "slow,  for the first turn",
+     "x": 3.7,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "100 % on",
+     "x": -3.9,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "full speed",
+     "x": 3.7,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "the metal block in the handle",
+     "x": -3.9,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.45
+    },
+    {
+     "k": "txt",
+     "t": "cools the MOSFET",
+     "x": 3.7,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.45
+    }
+   ]
+  },
+  "d1": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "position",
+     "x": -4.6,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "source sits at",
+     "x": 0.2,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "gate needs",
+     "x": 5.0,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "below (low side)",
+     "x": -4.6,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "0 V",
+     "x": 0.2,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "10 V",
+     "x": 5.0,
+     "y": 2.85,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "above, N channel",
+     "x": -4.6,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "12 V when it's on",
+     "x": 0.2,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "22 V !",
+     "x": 5.0,
+     "y": 1.7000000000000002,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "above, P channel",
+     "x": -4.6,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "12 V always",
+     "x": 0.2,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "2 V  (10 V less)",
+     "x": 5.0,
+     "y": 0.5500000000000003,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.48
+    }
+   ]
+  },
+  "home": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 3.7,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.1",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 3.7,
+     "size": 0.8,
+     "v": [
+      [
+       "1",
+       "0.1",
+       "hex"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "Gate charge 60 nC,  driver 1 A:   time?",
+     "x": -2.6,
+     "y": 3.7,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.34989672950262757
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 1.9500000000000002,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.2",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 1.9500000000000002,
+     "size": 0.8,
+     "v": [
+      [
+       "2",
+       "0.2",
+       "red"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "20 A through 5 mΩ:   heat?",
+     "x": -2.6,
+     "y": 1.9500000000000002,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.5012403063932257
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 0.20000000000000018,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.3",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 0.20000000000000018,
+     "size": 0.8,
+     "v": [
+      [
+       "3",
+       "0.3",
+       "bin"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "Relay as a load:   what do you add?",
+     "x": -2.6,
+     "y": 0.20000000000000018,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.37707692456668435
+    },
+    {
+     "k": "txt",
+     "t": "60 nC ÷ 1 A",
+     "x": 6.1,
+     "y": 3.7,
+     "at": "0",
+     "c": "hex",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "I² · R",
+     "x": 6.1,
+     "y": 1.95,
+     "at": "0",
+     "c": "red",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "where does the current go?",
+     "x": 6.3,
+     "y": 0.2,
+     "at": "0",
+     "c": "bin",
+     "h": 0.38
+    }
+   ]
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "d1",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.9,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This little part switches two amperes on and off, a hundred thousand times per second, |without a spark, without a sound, and without wearing out. But if you drive its gate in the wrong way, it burns in ten seconds.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome to Get Your Roots. |Today: the MOSFET as a switch. We'll learn which gate voltage it really needs, why it burns if you're too slow, and what a gate driver is for.",
+   "cap": ""
+  },
+  {
+   "scene": "place",
+   "say": "We have a lamp with twelve volts and twenty four watts. |The MOSFET sits below it, between the lamp and ground. That's called low side. Its source is at zero, so the gate voltage is easy to make. |Ten volts at the gate: it's a closed switch, two amperes flow, and the lamp shines. |Zero volts: open. The lamp is dark. No current in the gate, all the time.",
+   "cap": "Low side: load above, switch below"
+  },
+  {
+   "scene": "vg",
+   "say": "The threshold is two volts. So are three point three volts from a small controller enough? |Look: the current is only zero point eight five ampere. Almost seven volts are lost at the MOSFET, and it heats with six watts. Without a heat sink, it burns. |With five volts, it's better: one point three watts. |And with ten volts, half a watt. It's cold! So the threshold isn't the voltage where it's on. It's the voltage where it just begins. Take what the data sheet writes next to R D S on: often four point five or ten volts.",
+   "cap": "Threshold isn't the on voltage"
+  },
+  {
+   "scene": "charge",
+   "say": "The gate takes no steady current. That's true. |But it's a capacitor, and here it's a big one: thousands of picofarad. |Before the bridge is there, this capacitor has to be filled with charge. And that needs time. While it's filling, the MOSFET is neither on nor off. It's in the middle. And you know from the last lesson what's in the middle: heat.",
+   "cap": "First fill it, then it's on"
+  },
+  {
+   "scene": "slow",
+   "say": "Let's switch two hundred fifty thousand times per second. The gate gets its charge through two hundred fifty ohm, as from the pin of a small controller. |The violet curve, the gate, creeps up. Then it goes on more slowly, and comes down just as slowly. |In all these moments, the drain has voltage, and current is flowing. That's pure heat, twice in every cycle.",
+   "cap": "Round corners make heat"
+  },
+  {
+   "scene": "fast",
+   "say": "Now the same with ten ohm. |The edges are steep. On, off, on, off. |The MOSFET is almost never in the middle. That's what a gate driver does: it's a small, strong stage, that can push two amperes into the gate, but only for some billionths of a second. So the part that needs no current gets a driver with two amperes. It sounds crazy, but now you know why.",
+   "cap": "Steep corners stay cool"
+  },
+  {
+   "scene": "calc",
+   "say": "You can calculate it in one line. The data sheet gives you the gate charge. For ours, it's thirty one nano coulomb. |The pin of a controller gives twenty milliampere. Charge divided by current: one point five five microseconds. At one hundred kilohertz, that costs three point seven watts, just for changing over. |With two hundred milliampere, it's ten times faster, and ten times less heat. |With a driver of two amperes, only sixteen nanoseconds, and nearly nothing. If you only switch a lamp once per evening, forget all of this. Then the pin is enough.",
+   "cap": "time = gate charge ÷ driver current"
+  },
+  {
+   "scene": "body",
+   "say": "One more surprise: every power MOSFET contains a diode, that nobody asked for. |It comes from the building: the P type silicon is connected to the source, and the drain is N. P and N, a diode. |It can be useful: in motor bridges, it carries the kick back of the coil. |But it also means: a MOSFET only blocks in one direction. |If somebody connects the battery the wrong way round, the current flows through this diode, even with zero volts at the gate.",
+   "cap": "It blocks only one way"
+  },
+  {
+   "scene": "ind",
+   "say": "What are you switching? |A lamp or a heater: no problem. |But a coil, in a relay, a motor, a valve, wants to keep its current. You remember the ignition coil. When the MOSFET switches off in nanoseconds, the voltage jumps to a hundred volts and more, and goes right through it. So put a diode across the coil. It gives the current a way to run in a circle, until it's gone. Without it, the MOSFET lives exactly as long as the first switching off.",
+   "cap": "Coil? Then a diode"
+  },
+  {
+   "scene": "ex1",
+   "say": "Under a 3D printer, there's a heated plate, so that the first layer sticks. It needs two hundred forty watts. |The controller that decides about it only has three point three volts. |In between, there's a MOSFET with four thousandths of an ohm. Ten amperes squared times that: just zero point four watts of heat. |A relay could do it, too, but it'd click all day long. |Some early boards drove the gate with only three point three volts. You can recognize them by the brown spots around the MOSFET. That was our first mistake, in real life.",
+   "cap": "Ten amperes, 0.4 watts"
+  },
+  {
+   "scene": "ex2",
+   "say": "Take a cordless drill. In its handle, there's a MOSFET, and it carries up to sixty amperes when the drill gets stuck. |If you press the trigger only a little, the motor doesn't get less voltage. It gets short pushes. The MOSFET switches on and off, thousands of times per second. |Ten percent on: the screw turns slowly. |One hundred percent: full speed. |That's the quiet whistling you hear when you just touch the trigger. It's the sound of a MOSFET at work.",
+   "cap": "Pushes instead of less voltage"
+  },
+  {
+   "scene": "d1",
+   "say": "Can it also sit on top, between plus and the lamp? In a car, one side of every lamp is connected to the metal body, so you must switch on the plus side. |Below, the source is at zero, and the gate needs ten volts. Easy. |Above, with an N channel: as soon as it's on, its source goes up to twelve volts. The gate must be ten volts higher than the source: twenty two! More than the battery has. Special drivers make that with a small capacitor, that's lifted up with it. |Or you take a P channel. Its source is tied to plus, and it opens when the gate is pulled down. That's simple, but a P channel has more resistance.",
+   "cap": "The gate counts from the source"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |One: the gate charge is sixty nano coulomb, the driver gives one ampere. How long does it take? |Two: twenty amperes flow through five thousandths of an ohm. How many watts of heat? |Three: you switch a relay. Which part do you add?",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "On and off, that's one half of the MOSFET's life. The other half is the middle: amplifying. For that, it needs a stable operating point. We'll set it in the next lesson, and copy a current with two of them. This is Get Your Roots. See you there.",
+   "cap": "Next: MOSFET bias and current mirror"
+  }
+ ]
+}

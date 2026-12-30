@@ -121,3 +121,8 @@ def FSA(kind="J", peak=.1, fr=1000, rd=2200, rs=1000, rg=1e6, r1=None, cs=1e-4, 
 def fpp(q, warm=20, **k):
     fr = k.get("fr", 1000); c = FSA(**k); c.tr(2 / fr, per=1 / fr, warm=warm / fr, n=120, dt=1 / fr / 60); w = c.wave(q); return float(min(w)), float(max(w))
 def fgain(q="V(Q1.D)", **k): a, b = fpp(q, **k); return (b - a) / 2 / k.get("peak", .1)
+def SWC(rg=250, f=2e4, cgs=2e-9, cgd=5e-10, rl=6, v=12, vg=10):
+    """MOSFET switch with its real gate capacitances, driven by a square wave through RG"""
+    c = Ckt().BAT((.6, 4.4), (.6, -.8), "V", v, nm="", vt=f"{v:g} V").R((-2.6, 4.4), (-2.6, 2.8), "RL", rl, nm="", vt=R_(rl)).wire((-2.6, 2.8), (-2.6, 2.5)).wire((-2.6, 4.4), (.6, 4.4)).NMOS((-2.95, 1.6), "Q1", nm="", vt=2.0, kn=.5).wire((-2.6, .7), (-2.6, -.8)).wire((-2.6, -.8), (.6, -.8))
+    c.AC((-7.0, 1.6), (-7.0, -.8), "S", square(vg, 0, f), nm="", vt="").R((-7.0, 1.6), (-4.8, 1.6), "RG", rg, nm="", vt=R_(rg)).wire((-4.8, 1.6), (-3.85, 1.6)).wire((-7.0, -.8), (-4.8, -.8)).wire((-4.8, -.8), (-2.6, -.8))
+    return c.C((-4.8, 1.6), (-4.8, -.8), "CG", cgs, nm="", vt="").wire((-4.8, 1.6), (-4.8, 2.8)).C((-4.8, 2.8), (-2.6, 2.8), "CGD", cgd, nm="", vt="")
