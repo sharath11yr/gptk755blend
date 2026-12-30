@@ -232,3 +232,12 @@ def BARS(items, k=.42, x0=-6.0, dx=2.6, y=.1, w=1.5):
             if v * k > .05: out.append(dict(k="plate", x=x, y=round(yy + v * k / 2, 3), w=w, h=round(v * k - .04, 3), at=at, c=c)); yy += v * k
         out.append(txt(name, x, y - .55, at, "white", .46))
     return out
+def CLC(vs=2.0, bias=1.0, fr=1e6, f0=1e6, q=10, c1=1e-8, rs=20, v=12, b=100, tank=True, wave=None, lab=True):
+    """class C: base biased below zero (bias volts), tank L C with the load R = q * X in the collector. tank=False: the plain resistor"""
+    c = Ckt(); t = lambda s: s if lab else ""; X = 1 / (2 * math.pi * f0 * c1); L_ = X / (2 * math.pi * f0); R = q * X; B, C = 1.0, -3.6
+    c.BAT((B, 4.6), (B, -1.0), "V", v, nm="", vt=f"{v:g} V").wire((C, 4.6), (-2.4, 4.6)).wire((-2.4, 4.6), (-1.1, 4.6)).wire((-1.1, 4.6), (B, 4.6))
+    if tank: c.L((C, 4.6), (C, 2.2), "L", L_, nm="", vt="").C((-2.4, 4.6), (-2.4, 2.2), "C", c1, nm="", vt="").wire((C, 2.2), (-2.4, 2.2)).wire((-2.4, 2.2), (-1.1, 2.2)).R((-1.1, 4.6), (-1.1, 2.2), "RL", R, nm="", vt=t("load"))
+    else: c.R((C, 4.6), (C, 2.2), "RL", R, nm="", vt=t("load"))
+    c.wire((C, 2.2), (C, 1.9)).NPN((C - .35, 1.0), "Q1", nm="", b=b).wire((C, .1), (C, -1.0)); w = wave or sine(vs, fr)
+    c.AC((-7.0, 3.0), (-7.0, 1.0), "S", w, nm="", vt="").BAT((-7.0, -1.0), (-7.0, 1.0), "W", bias, nm="", vt=t(f"− {bias:g} V")).wire((-7.0, 3.0), (-6.4, 3.0)).R((-6.4, 3.0), (-6.4, 1.0), "RS", rs, nm="", vt="").wire((-6.4, 1.0), (C - 1.25, 1.0))
+    c.wire((-7.0, -1.0), (C, -1.0)).wire((C, -1.0), (B, -1.0)); return c
