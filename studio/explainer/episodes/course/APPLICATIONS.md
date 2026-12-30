@@ -299,3 +299,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an108 MOSFET model | chip that reads DNA with the liquid on the gate, sugar sensor patch for 14 days |
 | an109 Common source | handle of an ultrasound machine (128 crystals), car receiver that hears the key at 433 MHz |
 | an110 Follower and common gate | active probe for fast chips, level translator between an ESP32 (3.3 V) and 5 V parts |
+| an111 MOSFET problems | row of MOSFETs in a scooter controller (hot value of RDSon), inverters that warm a phone |
