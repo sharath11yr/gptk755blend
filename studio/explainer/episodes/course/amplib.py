@@ -253,3 +253,14 @@ def CLD(m=.7, fr=1000, fc=24000, rl=8, v=12, L_=360e-6, c=2.8e-6, filt=True, lab
     X = -3.75; k.wire((X, 3.1), (D - 1.25, 3.1)).wire((X, 3.1), (X, M)).wire((X, M), (X, .1)).wire((X, .1), (D - 1.25, .1))
     k.OA((-5.0, M), "U1", up="-", k=.8, vs=v, tau=1e-12).wire((-4.0, M), (X, M)).AC((-7.15, 2.0), (-7.15, 0), "S", wave or sine(m, fr), nm="", vt="").gnd((-7.15, 0)).wire((-7.15, 2.0), (-5.92, 2.0))
     return k.AC((-6.0, .2), (-6.0, -1.4), "T", tri(fc, 1.0), nm="", vt=t("triangle")).gnd((-6.0, -1.4)).wire((-6.0, .2), (-6.0, 1.2)).wire((-6.0, 1.2), (-5.92, 1.2))
+def HEAT(P=10, rs=((1.5, "inside"), (.5, "paste"), (3, "cooler")), ta=40, at=None, temps=True, t0="0"):
+    """heat as a circuit: P watts = current, degrees = volts, degrees per watt = ohms. returns blocks: circuit and the temperatures at the nodes (cues in at, from the chip down)"""
+    c = Ckt(); X, Y = -6.0, -1.6; n = len(rs); y0, y1 = 4.5, .3; d = (y0 - y1) / n; T = ta + P * sum(r for r, _ in rs)
+    c.I((X, -1.3), (X, y0), "P", P, nm="heat", vt=f"{P:g} W").wire((X, y0), (Y, y0)); out = []; tt = T
+    for i, (r, nm) in enumerate(rs):
+        c.R((Y, y0 - d * i), (Y, y0 - d * (i + 1)), f"R{i}", r, nm=nm, vt=f"{r:g} °C / W")
+        if temps: out.append(txt(f"{tt:g} °C", Y - 1.35, y0 - d * i - (.5 if i == 0 else 0), (at or ["0"] * (n + 1))[i], "red" if tt > 150 else "dec", .5))
+        tt -= r * P
+    c.BAT((Y, y1), (Y, -1.3), "TA", ta, nm="air", vt=f"{ta:g} °C").wire((X, -1.3), (Y, -1.3)).gnd((Y, -1.3))
+    if temps: out.append(txt(f"{ta:g} °C", Y - 1.35, y1, (at or ["0"] * (n + 1))[n], "dec", .5))
+    return [c.dc([(t0, {})]), *out]

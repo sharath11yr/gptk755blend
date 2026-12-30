@@ -314,3 +314,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an123 Crossover distortion, class AB | scratchy bird sounds from an LM358, telescope motor that jumps instead of gliding |
 | an124 Class C | gate remote at 433 MHz that switches its carrier on and off, taxi radio that makes 144 MHz from an 8 MHz crystal |
 | an125 Class D | flat television without a cooler (2 x 10 W from one chip), knocking coils of an MRI scanner (500 A, 2000 V) |
+| an126 Heat sinks | phone that gets slow in the sun (43 °C glass), radiator panels of the space station (70 000 W, no air) |
