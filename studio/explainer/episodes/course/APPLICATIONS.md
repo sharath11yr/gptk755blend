@@ -288,3 +288,5 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an97 Better mirrors | input stage of the 741 (19 µA), voltage controlled filter of old synthesizers |
 | an98 Differential amplifier | 50 m microphone cable on a stage with three pins, brain waves (50 µV under 1 V of hum) |
 | an99 JFET | electret microphone in every headset, hydrophone that hears whales |
+| an100 JFET curves and bias | phaser pedal of a guitar (JFET as remote resistor), constant current diode in LED testers |
+| an101 JFET amplifier | motion sensor on the wall (source follower in the can), piezo strip under the strings of an acoustic guitar |

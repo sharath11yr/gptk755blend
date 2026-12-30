@@ -53,7 +53,7 @@ def CCA(peak=2, fr=1000, r1=1e5, r2=15e4, re=2200, b=100, v=12, c1=1e-5, c2=1e-3
     c.R((-3.25, 1.5), (-3.25, -.8), "RE", re, nm="", vt=t(R_(re))).wire((-5.4, -.8), (-3.25, -.8)).wire((-3.25, -.8), (.9, -.8))
     if rl: c.C((-3.25, 1.5), (-1.0, 1.5), "C2", c2, nm="", vt="").R((-1.0, 1.5), (-1.0, -.8), "RL", rl, nm="", vt=t(R_(rl)))
     return c
-def RUN(c, st, rows, fr=1000, cyc=2, at="0", ir=2e-3, warm=20): return c.tr(cyc / fr, st, per=1 / fr, warm=warm / fr, n=60 * cyc, dt=1 / fr / 60, rows=[dict(q=q, k=1e3 if q[0] == "I" or n.endswith("mV") else 1, n=n, c=c_, lo=lo, hi=hi) for q, n, c_, lo, hi in rows], sc=SCO, at=at, ir=ir)
+def RUN(c, st, rows, fr=1000, cyc=2, at="0", ir=2e-3, warm=20, sc=None): return c.tr(cyc / fr, st, per=1 / fr, warm=warm / fr, n=60 * cyc, dt=1 / fr / 60, rows=[dict(q=q, k=1e3 if q[0] == "I" or n.endswith("mV") else 1, n=n, c=c_, lo=lo, hi=hi) for q, n, c_, lo, hi in rows], sc=sc or SCO, at=at, ir=ir)
 def CAS(peak=.005, fr=1000, rs=1000, cbc=None, cbe=None, rl=1e4, bias=True):
     """cascode: Q1 (common emitter) below, Q2 (common base) on top of it"""
     c = Ckt().BAT((1.0, 4.8), (1.0, -1.4), "V", 15, nm="", vt="15 V").wire((1.0, 4.8), (-2.65, 4.8)).R((-2.65, 4.8), (-2.65, 3.4), "RC", 4700, nm="", vt="")
@@ -96,3 +96,27 @@ def DIF(a1=.005, a2=-.005, dc1=0, dc2=0, fr=1000, rc=5600, re=5650, i=None, b=10
     else: c.R((-2.9, 1.0), (-2.9, -.9), "RE", re, nm="", vt=t(R_(re)))
     for x, n, q, d in ((-6.6, "S1", a1, dc1), (.3, "S2", a2, dc2)): (c.BAT if src == "DC" else c.AC)((x, 1.9), (x, .2), n, s(q, d), nm="", vt=""); c.gnd((x, .2))
     return c.wire((-6.6, 1.9), (-5.5, 1.9)).wire((-.3, 1.9), (.3, 1.9)).wire((1.5, -.9), (-2.9, -.9))
+def FSA(kind="J", peak=.1, fr=1000, rd=2200, rs=1000, rg=1e6, r1=None, cs=1e-4, c1=1e-7, c2=1e-5, rl=None, src=0, v=12, i0=8e-3, vp=-4.0, vt=2.0, kn=2e-3, la=0, lab=True, cgd=None, cgs=None, cap=True):
+    """FET stage, common source: JFET (kind J, gate leak RG) or MOSFET (kind M, divider R1 / RG); rd=0: source follower with the load at the source"""
+    t = lambda q: q if lab else ""; cu = lambda q: (f"{q * 1e6:g} µF" if q >= 1e-6 else f"{q * 1e9:g} nF")
+    c = Ckt().BAT((.9, 4.4), (.9, -.8), "V", v, nm="", vt=f"{v:g} V").wire((.9, 4.4), (-3.25, 4.4))
+    if rd: c.R((-3.25, 4.4), (-3.25, 2.8), "RD", rd, nm="", vt=t(R_(rd)), side=-1 if rl else 1).wire((-3.25, 2.8), (-3.25, 2.5))
+    else: c.wire((-3.25, 4.4), (-3.25, 2.5))
+    k = dict(cgd=cgd, cgs=cgs) if 0 else {}
+    c.NJF((-3.6, 1.6), "Q1", nm="", idss=i0, vp=vp, la=la) if kind == "J" else c.NMOS((-3.6, 1.6), "Q1", nm="", vt=vt, kn=kn, la=la)
+    c.wire((-5.4, 1.6), (-4.5, 1.6)).R((-5.4, 1.6), (-5.4, -.8), "RG", rg, nm="", vt=t(R_(rg)))
+    if r1: c.R((-5.4, 4.4), (-5.4, 1.6), "R1", r1, nm="", vt=t(R_(r1)), side=-1).wire((-5.4, 4.4), (-3.25, 4.4))
+    if rs: c.R((-3.25, .7), (-3.25, -.8), "RS", rs, nm="", vt=t(R_(rs)))
+    else: c.wire((-3.25, .7), (-3.25, -.8))
+    c.wire((-5.4, -.8), (-3.25, -.8)).wire((-3.25, -.8), (.9, -.8))
+    if peak is not None:
+        if src: c.AC((-7.2, 1.6), (-7.2, .5), "S", sine(peak, fr), nm="", vt="").R((-7.2, .5), (-7.2, -.8), "RI", src, nm="", vt="", side=-1).wire((-7.2, -.8), (-5.4, -.8))
+        else: c.AC((-7.2, 1.6), (-7.2, -.8), "S", sine(peak, fr), nm="", vt="").wire((-7.2, -.8), (-5.4, -.8))
+        c.C((-7.2, 1.6), (-5.4, 1.6), "C1", c1, nm="", vt=t(cu(c1)) if cap else "")
+    if cs and rd: q = -1.0; c.wire((-3.25, .7), (q, .7)).C((q, .7), (q, -.8), "CS", cs, nm="", vt="" if rl else t(cu(cs)))
+    if rl and rd: c.C((-3.25, 2.8), (-.1, 2.8), "C2", c2, nm="", vt=t(cu(c2))).R((-.1, 2.8), (-.1, -.8), "RL", rl, nm="", vt=t(R_(rl)), side=-1)
+    if rl and not rd: c.C((-3.25, .7), (-1.0, .7), "C2", c2, nm="", vt="").R((-1.0, .7), (-1.0, -.8), "RL", rl, nm="", vt=t(R_(rl)))
+    return c
+def fpp(q, warm=20, **k):
+    fr = k.get("fr", 1000); c = FSA(**k); c.tr(2 / fr, per=1 / fr, warm=warm / fr, n=120, dt=1 / fr / 60); w = c.wave(q); return float(min(w)), float(max(w))
+def fgain(q="V(Q1.D)", **k): a, b = fpp(q, **k); return (b - a) / 2 / k.get("peak", .1)

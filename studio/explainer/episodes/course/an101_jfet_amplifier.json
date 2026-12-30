@@ -1,0 +1,3969 @@
+{
+ "id": "an101_jfet_amplifier",
+ "title": "The JFET Amplifier: gm, Gain and Source Follower",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "place": "Where does the signal go in?",
+  "gm": "gm:   how much current does one volt bring?",
+  "calc": "The gain in one line",
+  "check": "Does it fit?  Let's measure",
+  "model": "The model:  even simpler than for the BJT",
+  "load": "Three things that change the gain",
+  "sf": "The follower:   output at the source",
+  "cmp": "The honest comparison",
+  "ex1": "Real example 1:  the sensor that sees you",
+  "ex2": "Real example 2:  the acoustic guitar on stage",
+  "d1": "Common doubt: can I drive it as hard as I like, since no current flows?",
+  "home": "Your turn",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0",
+       "to": 0,
+       "sec": 0.1
+      },
+      {
+       "at": "0.1",
+       "to": 2,
+       "sec": 5
+      }
+     ],
+     "S": [
+      [
+       9.1056e-08,
+       "CAD88hbmetlKzajBt7aTrFqjJZsMlCKOeIkchhWEa4MfhC+GlYlIjjqUW5uYo9esAbf4wZ7N0dlx5ljzZABvDVUa8SYiM8M+tUnYUxFdRmVfbEly83ZQelZ8AH1MfDx61nYjcjFsEGXTXJRTaklzPs0ymSb6GRMNBwD88hbmedlJzajBtraTrFmjJZsMlCKOeIkbhhWEa4MehC6GlIlHjjqUW5uXo9esAbf4wZ7N0dlw5ljzYwBuDVQa8SYhM8I+tEnYUxFdRmVfbEly8nZPelV8AH1MfDx61nYjcjFsD2XTXJNTaUlyPs0ymSb6GRINBwA="
+      ],
+      [
+       0.0910107,
+       "CAAUDfwZmibMMm4+YkmGU8Fc9mQQbPtxpXYCegl8s3z/e+95iXbVceJrwGSDXEJTF0kePncyQiaiGbkMq/+f8rflGdnnzEXBUrYtrPOivZqjk7iNDomxhaqDAIO0g8SFK4nejdGT85oxo3KsnbaVwTzNcdkS5vvyCAAVDfwZmybMMm8+YkmHU8Fc92QRbPtxpnYDegl8tHwAfPB5iXbWceNrwGSDXEJTF0kfPngyQyaiGbkMrP+f8rjlGdnozEXBUrYtrPOivZqjk7mNDomxhauDAIO0g8SFK4nejdKT9Joxo3KsnbaVwTzNcdkS5vvyCAA="
+      ],
+      [
+       0.00200073,
+       "93z3fPd893z3fPd8+Hz4fPh8+Xz5fPp8+nz7fPt8/Hz8fP18/Xz9fP58/nz/fP98/3z/fAB9AH0AfQB9AH0AfQB9AH3/fP98/3z/fP58/nz9fP18/Hz8fPx8+3z7fPp8+nz5fPl8+Hz4fPh893z3fPd893z3fPd893z3fPd893z3fPd8+Hz4fPh8+Xz5fPp8+nz7fPt8/Hz8fP18/Xz+fP58/nz/fP98/3wAfQB9AH0AfQB9AH0AfQB9AH3/fP98/3z/fP58/nz9fP18/Xz8fPx8+3z7fPp8+nz5fPl8+Xz4fPh8+Hz3fPd893z3fPd893w="
+      ],
+      [
+       0.00018431,
+       "vP+mDHgZDiZEMvY9AUlEU6Bc92QwbDVy83ZaemF8AH02fAV6dHaPcWRrCGSQWxhSvEebPNcwlCT0Fx0LM/5b8bnkb9iezGbB5bY1rW+kqpz5lWyQEozziBmHiIZBh0GJhowFkbaWiJ1tpU+uGbiywv3N3tk05t7yuv+jDHUZDCZCMvQ9/0hCU51c9GQubDNy8HZYel58/nwzfAN6cnaNcWJrBWSOWxVSuUeYPNUwkSTxFxoLMf5Z8bbkbNiczGTB4rYzrW2kqJz3lWqQD4zxiBeHhoY+hz+Jg4wDkbOWhp1rpU2uF7ivwvvN29ky5tzyuP8="
+      ],
+      [
+       2.00073,
+       "93z3fPd893z3fPd8+Hz4fPh8+Xz5fPp8+nz7fPt8/Hz8fP18/Xz9fP58/nz/fP98/3z/fAB9AH0AfQB9AH0AfQB9AH3/fP98/3z/fP58/nz9fP18/Hz8fPx8+3z7fPp8+nz5fPl8+Hz4fPh893z3fPd893z3fPd893z3fPd893z3fPd8+Hz4fPh8+Xz5fPp8+nz7fPt8/Hz8fP18/Xz+fP58/nz/fP98/3wAfQB9AH0AfQB9AH0AfQB9AH3/fP98/3z/fP58/nz9fP18/Xz8fPx8+3z7fPp8+nz5fPl8+Xz4fPh8+Hz3fPd893z3fPd893w="
+      ],
+      [
+       0.00218476,
+       "lo1/jGqLWopSiVWIZoeJhr6FCoVthOuDhIM6gw6DAIMRgz+DjIP1g3qEGYXPhZyGe4driGmJcoqCi5iMro3EjtWP3pDekdCSs5OFlEOV65V8lvSWUpeWl7+Xy5e8l5GXS5fqlnCW3ZUzlXOUoJO8ksiRx5C9j6yOlo1/jGqLWopSiVWIZ4eJhr6FCoVthOuDhIM6gw6DAIMRg0CDjIP1g3qEGYXPhZyGe4driGmJcoqCi5iMr43EjtWP3pDekdCSs5OFlEOV65V8lvSWU5eWl7+Xy5e8l5GXS5frlnCW3ZUzlXOUoJO8ksiRyJC9j6yOlo0="
+      ],
+      [
+       7.99312,
+       "3HY1do5163RMdLRzJHOfciVyuXFbcQxxznCicIdwf3CJcKVw03AScWJxwnEvcqpyMXPBc1p0+XSddUN263aSdzZ41nhveQF6inoIe3p733s2fH58t3zgfPh8AH33fN18s3x5fC9813twe/16fnr1eWJ5yHgoeIN33HY1do5163RMdLRzJHOfciVyuXFbcQxxznCicIdwf3CJcKVw03AScWJxwnEvcqpyMXPBc1p0+XSddUR263aSdzZ41nhveQF6inoIe3p733s2fH98t3zgfPh8AH33fN18s3x5fC9813twe/16fnr1eWJ5yHgoeIN33HY="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       9.10107e-08,
+       "CAAUDfwZmibMMm4+YkmGU8Fc9mQQbPtxpXYCegl8s3z/e+95iXbVceJrwGSDXEJTF0kePncyQiaiGbkMq/+f8rflGdnnzEXBUrYtrPOivZqjk7iNDomxhaqDAIO0g8SFK4nejdGT85oxo3KsnbaVwTzNcdkS5vvyCAAVDfwZmybMMm8+YkmHU8Fc92QRbPtxpnYDegl8tHwAfPB5iXbWceNrwGSDXEJTF0kfPngyQyaiGbkMrP+f8rjlGdnozEXBUrYtrPOivZqjk7mNDomxhauDAIO0g8SFK4nejdKT9Joxo3KsnbaVwTzNcdkS5vvyCAA="
+      ],
+      [
+       0.0909206,
+       "//8QDfwZnybWMn4+d0miU+NcH2U/bDBy4XZEelB8AH1RfEZ643Y0ckRsJGXpXKlTfkmGPt4yqCYFGhkNCAD48gzmadkyzYrBkbZmrCWj6ZrJk9iNJ4nEhbeDCIO2g8KFJInUjcST5Jofo1+sibaCwSrNYNkD5u/y//8QDfwZnybWMn4+d0miU+JcH2U/bDBy4XZEelB8AH1RfEZ643Y0ckRsJGXpXKlTfkmGPt4yqCYFGhkNCAD48gzmadkyzYrBkbZmrCWj6ZrJk9iNJ4nEhbeDCIO2g8KFJInUjcST5Jofo1+sibaCwSrNYNkD5u/y//8="
+      ],
+      [
+       0.00910124,
+       "+P/s8gTmZtk0zZLBnrZ6rD+jCpvwkwWOW4n+hfeDTYMBhBGGd4krjh6UQJt9o76s6bbiwYnNvtle5kfzVQBhDUka5yYZM7s+rknTUw1dQ2VdbEhy8nZPelZ8AH1MfDx61XYici9sDWXQXI5TY0lrPsQyjybuGQUN+P/r8gTmZdk0zZHBnrZ5rD+jCZvvkwWOWon9hfeDTIMAhBCGd4kqjh2UQJt9o76s6bbhwYjNvdle5kfzVABhDUga5yYYM7s+rknTUw1dQ2VdbEdy8nZPelV8AH1MfDx61XYici5sDGXPXI5TY0lrPsQyjybuGQUN+P8="
+      ],
+      [
+       0.000264533,
+       "pvRm9eP2GvkD/Jj/zQOXCOkNsxPlGW4gPCc7Llc1fjyaQ5hKZFHrVxte4mMwafZtJ3K3dZt4zXpFfAB9+3w3fLV6eniMdfNxuW3raJVjxl2QVwJRMEotQww84TTALb4m7R9iGS4TYw0QCEYDEP98+5P4Xfbg9CH0IvTi9F/2lvh/+xT/SQMTCGUNLxNhGeofuCa3LdQ0+jsXQxRK4FBoV5ddXmOsaHJto3EzdRh4SnrCe318eHyzezJ693cJdXBxNm1oaBJjQ10NV39QrUmqQok7XjQ9LTsmah/fGKsS4AyNB8MCjv75+hD42vVe9J7zn/M="
+      ],
+      [
+       0.1,
+       "AAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAA="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "input,  volts",
+       "c": "hex",
+       "lo": -0.12,
+       "hi": 0.12,
+       "r": 13,
+       "also": []
+      },
+      {
+       "n": "at the drain,  volts",
+       "c": "bin",
+       "lo": 6.9,
+       "hi": 8.3,
+       "r": 7,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 4.15,
+      "w": 4.3,
+      "y": 4.3,
+      "h": 5.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.4,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.4,
+         -0.8
+        ],
+        [
+         -3.25,
+         -0.8
+        ]
+       ],
+       "i": 0,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.4,
+         1.6
+        ],
+        [
+         -4.5,
+         1.6
+        ]
+       ],
+       "i": 0,
+       "v": 2
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         0.7
+        ],
+        [
+         -1.0,
+         0.7
+        ]
+       ],
+       "i": 4,
+       "v": 5
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         2.5
+        ],
+        [
+         -3.25,
+         2.8
+        ]
+       ],
+       "i": 6,
+       "v": 7
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         4.4
+        ],
+        [
+         0.9,
+         4.4
+        ]
+       ],
+       "i": 6,
+       "v": 8
+      },
+      {
+       "p": [
+        [
+         -1.0,
+         -0.8
+        ],
+        [
+         0.9,
+         -0.8
+        ]
+       ],
+       "i": -6,
+       "v": 0
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.4,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.4,
+        1.6
+       ],
+       "v": 2,
+       "at": null
+      },
+      {
+       "p": [
+        -3.25,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -3.25,
+        0.7
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -1.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "V",
+       "i": [
+        6,
+        -6
+       ],
+       "v": [
+        8,
+        0
+       ],
+       "a": [
+        0.9,
+        4.4
+       ],
+       "b": [
+        0.9,
+        -0.8
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RD",
+       "i": [
+        -6,
+        6
+       ],
+       "v": [
+        8,
+        7
+       ],
+       "a": [
+        -3.25,
+        4.4
+       ],
+       "b": [
+        -3.25,
+        2.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          2,
+          2,
+          2
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "NJF",
+       "n": "Q1",
+       "i": [
+        0,
+        -6,
+        6
+       ],
+       "v": [
+        2,
+        7,
+        5
+       ],
+       "c": [
+        -3.6,
+        1.6
+       ],
+       "pins": [
+        [
+         -4.5,
+         1.6
+        ],
+        [
+         -3.25,
+         2.5
+        ],
+        [
+         -3.25,
+         0.7
+        ]
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RG",
+       "i": [
+        9,
+        -9
+       ],
+       "v": [
+        2,
+        0
+       ],
+       "a": [
+        -5.4,
+        1.6
+       ],
+       "b": [
+        -5.4,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          5
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RS",
+       "i": [
+        3,
+        -3
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -3.25,
+        0.7
+       ],
+       "b": [
+        -3.25,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          2
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "AC",
+       "n": "S",
+       "i": [
+        -9,
+        9
+       ],
+       "v": [
+        10,
+        11
+       ],
+       "a": [
+        -7.2,
+        1.6
+       ],
+       "b": [
+        -7.2,
+        0.5
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RI",
+       "i": [
+        -9,
+        9
+       ],
+       "v": [
+        11,
+        0
+       ],
+       "a": [
+        -7.2,
+        0.5
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          4
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "C",
+       "n": "C1",
+       "i": [
+        9,
+        -9
+       ],
+       "v": [
+        10,
+        2
+       ],
+       "a": [
+        -7.2,
+        1.6
+       ],
+       "b": [
+        -5.4,
+        1.6
+       ],
+       "u": 12
+      },
+      {
+       "t": "C",
+       "n": "CS",
+       "i": [
+        4,
+        -4
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -1.0,
+        0.7
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "u": 5
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": 2.12,
+       "y": 1.8,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.07,
+       "y": 3.6,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "2.2 kΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.472,
+       "y": 1.6,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "Q1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.403,
+       "y": 0.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1 MΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.335,
+       "y": -0.05,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1 kΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -6.3,
+       "y": 2.46,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "100 nF",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": 0.226,
+       "y": -0.05,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "100 µF",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "ir": 0.002
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "top": "ANALOG ELECTRONICS",
+   "sub": "Analog Electronics · Lesson 101",
+   "n": 1,
+   "text": "The JFET Amplifier",
+   "size": 1.0
+  },
+  "place": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0",
+       "to": 0,
+       "sec": 0.1
+      },
+      {
+       "at": "0.1",
+       "to": 0.25,
+       "sec": 4
+      },
+      {
+       "at": "0.2",
+       "to": 0.5,
+       "sec": 4
+      },
+      {
+       "at": "0.3",
+       "to": 2,
+       "sec": 6
+      }
+     ],
+     "S": [
+      [
+       1.00166e-07,
+       "BQD68hTmeNlIzafBtbaSrFqjJZsNlCOOeokehhiEboMjhDOGmYlNjj+UYZudo96sCLf/waTN2Nl35l/zagB1DVsa9yYnM8g+uUncUxVdSWVibEty9HZRelZ8AH1MfDt61XYici9sDWXRXJFTZ0lwPsoylib3GRANBAD58hTmd9lHzabBtbaSrFmjJZsMlCOOeokdhhiEboMihDKGmYlMjj+UYZudo92sB7f+waTN2Nl35l7zagB0DVoa9yYmM8c+uUncUxRdSWVhbEty9HZQelZ8AH1LfDt61HYhci5sDWXQXJBTZklvPskylib3GQ8NBAA="
+      ],
+      [
+       0.100121,
+       "CQAWDf0ZmibMMm4+YEmFU75c82QNbPdxoXb9eQN8rXz5e+h5gXbNcdpruGR6XDlTDkkWPm8yOiaZGbEMpP+X8rDlE9nhzD/BTbYorO+iupqgk7aNDYmwhaqDAIO1g8WFLIngjdOT9pozo3Ssn7aXwT7Nc9kU5v3yCgAWDf0ZmybMMm4+YUmFU79c9GQNbPdxoXb+eQR8rXz5e+l5gnbOcdpruGR7XDpTD0kWPm8yOiaaGbEMpP+Y8rHlE9nizEDBTbYprO+iupqhk7eNDYmwhaqDAYO1g8WFLIngjdST9pozo3SsoLaYwT/NdNkU5v3yCgA="
+      ],
+      [
+       0.00200084,
+       "9nz2fPZ89nz2fPZ893z3fPd8+Hz4fPl8+Xz6fPp8+3z8fPx8/Xz9fP58/nz+fP98/3z/fAB9AH0AfQB9AH0AfQB9/3z/fP98/3z+fP58/Xz9fP18/Hz8fPt8+nz6fPl8+Xz4fPh8+Hz3fPd893z2fPZ89nz2fPZ89nz2fPZ89nz2fPd893z3fPh8+Hz5fPl8+nz6fPt8+3z8fPx8/Xz9fP58/nz+fP98/3z/fAB9AH0AfQB9AH0AfQB9AH3/fP98/3z+fP58/nz9fP18/Hz8fPt8+3z6fPp8+Xz5fPh8+Hz3fPd893z2fPZ89nz2fPZ89nw="
+      ],
+      [
+       0.000203073,
+       "sP+UDGMZ+CUuMuA97UgzU5Fc7GQobDBy8HZZemF8AH01fAJ6b3aGcVdr92N7W/9Rn0d8PLgwdCTWFwILHv5M8bLkcdirzH7BCLdkraqk8JxJlsWQcYxZiYKH8oaqh6iJ54xhkQmX0p2spYSuQrjQwhDO59k05tfyrf+RDGAZ9SUrMt096kgwU45c6WQlbC1y7XZWel58/XwyfP95bHaDcVRr9GN4W/xRnEd6PLUwcSTTF/8KG/5J8a/kbtiozHvBBbdhraek7ZxGlsKQb4xWiX+H74anh6WJ5YxekQaXz52ppYGuQLjNwg7O5Nky5tTyqv8="
+      ],
+      [
+       2.00084,
+       "9nz2fPZ89nz2fPZ893z3fPd8+Hz4fPl8+Xz6fPp8+3z8fPx8/Xz9fP58/nz+fP98/3z/fAB9AH0AfQB9AH0AfQB9/3z/fP98/3z+fP58/Xz9fP18/Hz8fPt8+nz6fPl8+Xz4fPh8+Hz3fPd893z2fPZ89nz2fPZ89nz2fPZ89nz2fPd893z3fPh8+Hz5fPl8+nz6fPt8+3z8fPx8/Xz9fP58/nz+fP98/3z/fAB9AH0AfQB9AH0AfQB9AH3/fP98/3z+fP58/nz9fP18/Hz8fPt8+3z6fPp8+Xz5fPh8+Hz3fPd893z2fPZ89nz2fPZ89nw="
+      ],
+      [
+       0.0022036,
+       "kY5hjTOMCovqidWI0IfehgCGO4WQhAGEkINAgw+DAIMSg0aDmoMNhJ6ETIUUhvOG6IfuiASKJYtOjH2NrY7cjwWRJpI8k0SUO5Uflu2WpJdBmMSYKpl0maCZrZmdmW6ZIpm5mDSYlJfblguWJpUtlCSTDJLqkMCPkY5hjTOMCovqidaI0YfehgGGO4WQhAGEkYNAgw+DAIMSg0aDmoMNhJ6ETIUUhvOG6IfuiASKJYtOjH2NrY7cjwWRJpI8k0SUO5Uflu2WpJdBmMSYKpl0maCZrZmdmW6ZIpm5mDSYlJfclguWJpUtlCSTDZLqkMCPko4="
+      ],
+      [
+       8.03159,
+       "S3aUdd10KnR8c9VyOHKlcSBxqHBBcOtvp292b1lvUG9bb3pvrG/yb0pws3ArcbJxRnLkcoxzOnTudKR1XHYTd8Z3dXgcebx5UXraeld7xXskfHN8sXzdfPh8AH32fNp8rHxsfBx8vHtMe856RHqueQ55ZXi2dwJ3S3aUdd10KnR8c9VyOHKlcSBxqHBBcOtvp292b1lvUG9bb3pvrW/yb0pws3ArcbJxRnLkcoxzOnTudKR1XHYTd8Z3dXgdebx5UXraeld7xXskfHN8sXzdfPh8AH32fNp8rHxtfBx8vHtMe896RHqueQ55ZXi2dwJ3S3Y="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       1.00121e-07,
+       "CQAWDf0ZmibMMm4+YEmFU75c82QNbPdxoXb9eQN8rXz5e+h5gXbNcdpruGR6XDlTDkkWPm8yOiaZGbEMpP+X8rDlE9nhzD/BTbYorO+iupqgk7aNDYmwhaqDAIO1g8WFLIngjdOT9pozo3Ssn7aXwT7Nc9kU5v3yCgAWDf0ZmybMMm4+YUmFU79c9GQNbPdxoXb+eQR8rXz5e+l5gnbOcdpruGR7XDpTD0kWPm8yOiaaGbEMpP+Y8rHlE9nizEDBTbYprO+iupqhk7eNDYmwhaqDAYO1g8WFLIngjdST9pozo3SsoLaYwT/NdNkU5v3yCgA="
+      ],
+      [
+       0.1,
+       "AAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAA="
+      ],
+      [
+       0.00028855,
+       "hPNG9Mf1Avjy+o7+zQKhB/4M1RIUGawfiCaWLcI0+DsjQzBKClGfV9xdr2MIadhtEXKpdZN4yXpEfAB9+3w0fK96bnh6ddlxlW28aFpjf107V59QvkmrQno7PzQPLf4lHx+FGEMSbAwOBzkC+/1f+m/3NPW18/Ty9fK28zf1c/dj+v/9PQISB28MRRKFGBwf+CUGLTI0aDuUQqBJe1AQV0xdIGN5aEltgnEadQR4Onq1e3F8bHyleyB64HfrdEpxB20taMxi8FysVhBQL0kcQus6sTOBLG8lkB73F7UR3Qt/BqoBbP3Q+eH2pvQm82byZvI="
+      ],
+      [
+       100.0,
+       "AAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAA="
+      ],
+      [
+       2.2036,
+       "b3Gfcs1z9nQWdit3MHgieQB6xXpwe/97cHzAfPF8AH3ufLp8Znzze2J7tHrseQ15GHgSd/x123Syc4NyU3EkcPtu2m3EbLxrxWrhaRNpXGi/Zzxn1maMZmBmU2ZjZpJm3mZHZ8xnbGglafVp2mrTa9xs9G0Wb0Bwb3Gfcs1z9nQWdip3L3gief95xXpwe/97b3zAfPF8AH3ufLp8Znzze2J7tHrseQ15GHgSd/x123Syc4NyU3EkcPtu2m3EbLxrxWrhaRNpXGi/Zzxn1maMZmBmU2ZjZpJm3mZHZ8xnbGgkafVp2mrTa9xs820Wb0BwbnE="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "input,  mV",
+       "c": "hex",
+       "lo": -120,
+       "hi": 120,
+       "r": 12,
+       "also": []
+      },
+      {
+       "n": "drain current,  mA",
+       "c": "dec",
+       "lo": 1.75,
+       "hi": 2.25,
+       "r": 13,
+       "also": []
+      },
+      {
+       "n": "drain,  volts",
+       "c": "bin",
+       "lo": 7.0,
+       "hi": 8.2,
+       "r": 7,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 4.15,
+      "w": 4.3,
+      "y": 4.3,
+      "h": 5.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.4,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.4,
+         -0.8
+        ],
+        [
+         -3.25,
+         -0.8
+        ]
+       ],
+       "i": 0,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.4,
+         1.6
+        ],
+        [
+         -4.5,
+         1.6
+        ]
+       ],
+       "i": 0,
+       "v": 2
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         0.7
+        ],
+        [
+         -1.0,
+         0.7
+        ]
+       ],
+       "i": 4,
+       "v": 5
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         2.5
+        ],
+        [
+         -3.25,
+         2.8
+        ]
+       ],
+       "i": 6,
+       "v": 7
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         4.4
+        ],
+        [
+         0.9,
+         4.4
+        ]
+       ],
+       "i": 6,
+       "v": 8
+      },
+      {
+       "p": [
+        [
+         -1.0,
+         -0.8
+        ],
+        [
+         0.9,
+         -0.8
+        ]
+       ],
+       "i": -6,
+       "v": 0
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.4,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.4,
+        1.6
+       ],
+       "v": 2,
+       "at": null
+      },
+      {
+       "p": [
+        -3.25,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -3.25,
+        0.7
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -1.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "V",
+       "i": [
+        6,
+        -6
+       ],
+       "v": [
+        8,
+        0
+       ],
+       "a": [
+        0.9,
+        4.4
+       ],
+       "b": [
+        0.9,
+        -0.8
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RD",
+       "i": [
+        -6,
+        6
+       ],
+       "v": [
+        8,
+        7
+       ],
+       "a": [
+        -3.25,
+        4.4
+       ],
+       "b": [
+        -3.25,
+        2.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          2,
+          2,
+          2
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "NJF",
+       "n": "Q1",
+       "i": [
+        0,
+        -6,
+        6
+       ],
+       "v": [
+        2,
+        7,
+        5
+       ],
+       "c": [
+        -3.6,
+        1.6
+       ],
+       "pins": [
+        [
+         -4.5,
+         1.6
+        ],
+        [
+         -3.25,
+         2.5
+        ],
+        [
+         -3.25,
+         0.7
+        ]
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RG",
+       "i": [
+        9,
+        -9
+       ],
+       "v": [
+        2,
+        0
+       ],
+       "a": [
+        -5.4,
+        1.6
+       ],
+       "b": [
+        -5.4,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          5
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RS",
+       "i": [
+        3,
+        -3
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -3.25,
+        0.7
+       ],
+       "b": [
+        -3.25,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          2
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "AC",
+       "n": "S",
+       "i": [
+        -9,
+        9
+       ],
+       "v": [
+        10,
+        0
+       ],
+       "a": [
+        -7.2,
+        1.6
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ]
+      },
+      {
+       "t": "C",
+       "n": "C1",
+       "i": [
+        9,
+        -9
+       ],
+       "v": [
+        10,
+        2
+       ],
+       "a": [
+        -7.2,
+        1.6
+       ],
+       "b": [
+        -5.4,
+        1.6
+       ],
+       "u": 11
+      },
+      {
+       "t": "C",
+       "n": "CS",
+       "i": [
+        4,
+        -4
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -1.0,
+        0.7
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "u": 5
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": 2.12,
+       "y": 1.8,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.07,
+       "y": 3.6,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "2.2 kΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.472,
+       "y": 1.6,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "Q1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.403,
+       "y": 0.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1 MΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.335,
+       "y": -0.05,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1 kΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -6.3,
+       "y": 2.46,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "100 nF",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": 0.226,
+       "y": -0.05,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "100 µF",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "ir": 0.002
+    }
+   ]
+  },
+  "gm": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "gate",
+     "x": -4.0,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "current",
+     "x": 0.2,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "gm",
+     "x": 4.6,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "0 V",
+     "x": -4.0,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "8 mA",
+     "x": 0.2,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "4 mA per volt",
+     "x": 4.6,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "−2 V",
+     "x": -4.0,
+     "y": 1.7999999999999998,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "2 mA",
+     "x": 0.2,
+     "y": 1.7999999999999998,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "2 mA per volt",
+     "x": 4.6,
+     "y": 1.7999999999999998,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "−3 V",
+     "x": -4.0,
+     "y": 0.6999999999999997,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "0.5 mA",
+     "x": 0.2,
+     "y": 0.6999999999999997,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "1 mA per volt",
+     "x": 4.6,
+     "y": 0.6999999999999997,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "gm   =   2 · IDSS ÷ |VP|  ·  (1 − VGS ÷ VP)",
+     "x": 0,
+     "y": -0.5,
+     "at": "0.4",
+     "c": "hex",
+     "h": 0.5
+    }
+   ]
+  },
+  "calc": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "RD",
+     "x": -4.4,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "gm · RD",
+     "x": 0.2,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "gain",
+     "x": 4.8,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "1 kΩ",
+     "x": -4.4,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "2 mA/V · 1 kΩ",
+     "x": 0.2,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "2",
+     "x": 4.8,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "2.2 kΩ",
+     "x": -4.4,
+     "y": 1.7999999999999998,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "2 mA/V · 2.2 kΩ",
+     "x": 0.2,
+     "y": 1.7999999999999998,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "4.4",
+     "x": 4.8,
+     "y": 1.7999999999999998,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "3.3 kΩ",
+     "x": -4.4,
+     "y": 0.6999999999999997,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "2 mA/V · 3.3 kΩ",
+     "x": 0.2,
+     "y": 0.6999999999999997,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "6.6",
+     "x": 4.8,
+     "y": 0.6999999999999997,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.52
+    },
+    {
+     "k": "txt",
+     "t": "milliampere  ·  kiloohm   =   volts",
+     "x": 0,
+     "y": -0.5,
+     "at": "0.4",
+     "c": "hex",
+     "h": 0.5
+    }
+   ]
+  },
+  "check": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0",
+       "to": 0,
+       "sec": 0.1
+      },
+      {
+       "at": "0.1",
+       "to": 2,
+       "sec": 5
+      }
+     ],
+     "S": [
+      [
+       1.00166e-07,
+       "BQD68hTmeNlIzafBtbaSrFqjJZsNlCOOeokehhiEboMjhDOGmYlNjj+UYZudo96sCLf/waTN2Nl35l/zagB1DVsa9yYnM8g+uUncUxVdSWVibEty9HZRelZ8AH1MfDt61XYici9sDWXRXJFTZ0lwPsoylib3GRANBAD58hTmd9lHzabBtbaSrFmjJZsMlCOOeokdhhiEboMihDKGmYlMjj+UYZudo92sB7f+waTN2Nl35l7zagB0DVoa9yYmM8c+uUncUxRdSWVhbEty9HZQelZ8AH1LfDt61HYhci5sDWXQXJBTZklvPskylib3GQ8NBAA="
+      ],
+      [
+       0.100121,
+       "CQAWDf0ZmibMMm4+YEmFU75c82QNbPdxoXb9eQN8rXz5e+h5gXbNcdpruGR6XDlTDkkWPm8yOiaZGbEMpP+X8rDlE9nhzD/BTbYorO+iupqgk7aNDYmwhaqDAIO1g8WFLIngjdOT9pozo3Ssn7aXwT7Nc9kU5v3yCgAWDf0ZmybMMm4+YUmFU79c9GQNbPdxoXb+eQR8rXz5e+l5gnbOcdpruGR7XDpTD0kWPm8yOiaaGbEMpP+Y8rHlE9nizEDBTbYprO+iupqhk7eNDYmwhaqDAYO1g8WFLIngjdST9pozo3SsoLaYwT/NdNkU5v3yCgA="
+      ],
+      [
+       0.00200084,
+       "9nz2fPZ89nz2fPZ893z3fPd8+Hz4fPl8+Xz6fPp8+3z8fPx8/Xz9fP58/nz+fP98/3z/fAB9AH0AfQB9AH0AfQB9/3z/fP98/3z+fP58/Xz9fP18/Hz8fPt8+nz6fPl8+Xz4fPh8+Hz3fPd893z2fPZ89nz2fPZ89nz2fPZ89nz2fPd893z3fPh8+Hz5fPl8+nz6fPt8+3z8fPx8/Xz9fP58/nz+fP98/3z/fAB9AH0AfQB9AH0AfQB9AH3/fP98/3z+fP58/nz9fP18/Hz8fPt8+3z6fPp8+Xz5fPh8+Hz3fPd893z2fPZ89nz2fPZ89nw="
+      ],
+      [
+       0.000203073,
+       "sP+UDGMZ+CUuMuA97UgzU5Fc7GQobDBy8HZZemF8AH01fAJ6b3aGcVdr92N7W/9Rn0d8PLgwdCTWFwILHv5M8bLkcdirzH7BCLdkraqk8JxJlsWQcYxZiYKH8oaqh6iJ54xhkQmX0p2spYSuQrjQwhDO59k05tfyrf+RDGAZ9SUrMt096kgwU45c6WQlbC1y7XZWel58/XwyfP95bHaDcVRr9GN4W/xRnEd6PLUwcSTTF/8KG/5J8a/kbtiozHvBBbdhraek7ZxGlsKQb4xWiX+H74anh6WJ5YxekQaXz52ppYGuQLjNwg7O5Nky5tTyqv8="
+      ],
+      [
+       2.00084,
+       "9nz2fPZ89nz2fPZ893z3fPd8+Hz4fPl8+Xz6fPp8+3z8fPx8/Xz9fP58/nz+fP98/3z/fAB9AH0AfQB9AH0AfQB9/3z/fP98/3z+fP58/Xz9fP18/Hz8fPt8+nz6fPl8+Xz4fPh8+Hz3fPd893z2fPZ89nz2fPZ89nz2fPZ89nz2fPd893z3fPh8+Hz5fPl8+nz6fPt8+3z8fPx8/Xz9fP58/nz+fP98/3z/fAB9AH0AfQB9AH0AfQB9AH3/fP98/3z+fP58/nz9fP18/Hz8fPt8+3z6fPp8+Xz5fPh8+Hz3fPd893z2fPZ89nz2fPZ89nw="
+      ],
+      [
+       0.0022036,
+       "kY5hjTOMCovqidWI0IfehgCGO4WQhAGEkINAgw+DAIMSg0aDmoMNhJ6ETIUUhvOG6IfuiASKJYtOjH2NrY7cjwWRJpI8k0SUO5Uflu2WpJdBmMSYKpl0maCZrZmdmW6ZIpm5mDSYlJfblguWJpUtlCSTDJLqkMCPkY5hjTOMCovqidaI0YfehgGGO4WQhAGEkYNAgw+DAIMSg0aDmoMNhJ6ETIUUhvOG6IfuiASKJYtOjH2NrY7cjwWRJpI8k0SUO5Uflu2WpJdBmMSYKpl0maCZrZmdmW6ZIpm5mDSYlJfclguWJpUtlCSTDZLqkMCPko4="
+      ],
+      [
+       8.03159,
+       "S3aUdd10KnR8c9VyOHKlcSBxqHBBcOtvp292b1lvUG9bb3pvrG/yb0pws3ArcbJxRnLkcoxzOnTudKR1XHYTd8Z3dXgcebx5UXraeld7xXskfHN8sXzdfPh8AH32fNp8rHxsfBx8vHtMe856RHqueQ55ZXi2dwJ3S3aUdd10KnR8c9VyOHKlcSBxqHBBcOtvp292b1lvUG9bb3pvrW/yb0pws3ArcbJxRnLkcoxzOnTudKR1XHYTd8Z3dXgdebx5UXraeld7xXskfHN8sXzdfPh8AH32fNp8rHxtfBx8vHtMe896RHqueQ55ZXi2dwJ3S3Y="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       1.00121e-07,
+       "CQAWDf0ZmibMMm4+YEmFU75c82QNbPdxoXb9eQN8rXz5e+h5gXbNcdpruGR6XDlTDkkWPm8yOiaZGbEMpP+X8rDlE9nhzD/BTbYorO+iupqgk7aNDYmwhaqDAIO1g8WFLIngjdOT9pozo3Ssn7aXwT7Nc9kU5v3yCgAWDf0ZmybMMm4+YUmFU79c9GQNbPdxoXb+eQR8rXz5e+l5gnbOcdpruGR7XDpTD0kWPm8yOiaaGbEMpP+Y8rHlE9nizEDBTbYprO+iupqhk7eNDYmwhaqDAYO1g8WFLIngjdST9pozo3SsoLaYwT/NdNkU5v3yCgA="
+      ],
+      [
+       0.1,
+       "AAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAA="
+      ],
+      [
+       0.00028855,
+       "hPNG9Mf1Avjy+o7+zQKhB/4M1RIUGawfiCaWLcI0+DsjQzBKClGfV9xdr2MIadhtEXKpdZN4yXpEfAB9+3w0fK96bnh6ddlxlW28aFpjf107V59QvkmrQno7PzQPLf4lHx+FGEMSbAwOBzkC+/1f+m/3NPW18/Ty9fK28zf1c/dj+v/9PQISB28MRRKFGBwf+CUGLTI0aDuUQqBJe1AQV0xdIGN5aEltgnEadQR4Onq1e3F8bHyleyB64HfrdEpxB20taMxi8FysVhBQL0kcQus6sTOBLG8lkB73F7UR3Qt/BqoBbP3Q+eH2pvQm82byZvI="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "input,  volts",
+       "c": "hex",
+       "lo": -0.12,
+       "hi": 0.12,
+       "r": 10,
+       "also": []
+      },
+      {
+       "n": "drain,  volts",
+       "c": "bin",
+       "lo": 6.9,
+       "hi": 8.3,
+       "r": 7,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 4.15,
+      "w": 4.3,
+      "y": 4.3,
+      "h": 5.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.4,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.4,
+         -0.8
+        ],
+        [
+         -3.25,
+         -0.8
+        ]
+       ],
+       "i": 0,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.4,
+         1.6
+        ],
+        [
+         -4.5,
+         1.6
+        ]
+       ],
+       "i": 0,
+       "v": 2
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         0.7
+        ],
+        [
+         -1.0,
+         0.7
+        ]
+       ],
+       "i": 4,
+       "v": 5
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         2.5
+        ],
+        [
+         -3.25,
+         2.8
+        ]
+       ],
+       "i": 6,
+       "v": 7
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         4.4
+        ],
+        [
+         0.9,
+         4.4
+        ]
+       ],
+       "i": 6,
+       "v": 8
+      },
+      {
+       "p": [
+        [
+         -1.0,
+         -0.8
+        ],
+        [
+         0.9,
+         -0.8
+        ]
+       ],
+       "i": -6,
+       "v": 0
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.4,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.4,
+        1.6
+       ],
+       "v": 2,
+       "at": null
+      },
+      {
+       "p": [
+        -3.25,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -3.25,
+        0.7
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -1.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "V",
+       "i": [
+        6,
+        -6
+       ],
+       "v": [
+        8,
+        0
+       ],
+       "a": [
+        0.9,
+        4.4
+       ],
+       "b": [
+        0.9,
+        -0.8
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RD",
+       "i": [
+        -6,
+        6
+       ],
+       "v": [
+        8,
+        7
+       ],
+       "a": [
+        -3.25,
+        4.4
+       ],
+       "b": [
+        -3.25,
+        2.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          2,
+          2,
+          2
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "NJF",
+       "n": "Q1",
+       "i": [
+        0,
+        -6,
+        6
+       ],
+       "v": [
+        2,
+        7,
+        5
+       ],
+       "c": [
+        -3.6,
+        1.6
+       ],
+       "pins": [
+        [
+         -4.5,
+         1.6
+        ],
+        [
+         -3.25,
+         2.5
+        ],
+        [
+         -3.25,
+         0.7
+        ]
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RG",
+       "i": [
+        9,
+        -9
+       ],
+       "v": [
+        2,
+        0
+       ],
+       "a": [
+        -5.4,
+        1.6
+       ],
+       "b": [
+        -5.4,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          5
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RS",
+       "i": [
+        3,
+        -3
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -3.25,
+        0.7
+       ],
+       "b": [
+        -3.25,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          2
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "AC",
+       "n": "S",
+       "i": [
+        -9,
+        9
+       ],
+       "v": [
+        10,
+        0
+       ],
+       "a": [
+        -7.2,
+        1.6
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ]
+      },
+      {
+       "t": "C",
+       "n": "C1",
+       "i": [
+        9,
+        -9
+       ],
+       "v": [
+        10,
+        2
+       ],
+       "a": [
+        -7.2,
+        1.6
+       ],
+       "b": [
+        -5.4,
+        1.6
+       ],
+       "u": 11
+      },
+      {
+       "t": "C",
+       "n": "CS",
+       "i": [
+        4,
+        -4
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -1.0,
+        0.7
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "u": 5
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": 2.12,
+       "y": 1.8,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.07,
+       "y": 3.6,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "2.2 kΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.472,
+       "y": 1.6,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "Q1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.403,
+       "y": 0.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1 MΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.335,
+       "y": -0.05,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1 kΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -6.3,
+       "y": 2.46,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "100 nF",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": 0.226,
+       "y": -0.05,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "100 µF",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "ir": 0.002
+    },
+    {
+     "k": "txt",
+     "t": "0.1 V   →   0.44 V",
+     "x": 4.9,
+     "y": -1.0,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.5
+    }
+   ]
+  },
+  "model": {
+   "type": "board",
+   "acc": "oct",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0",
+       "to": 0,
+       "sec": 0.1
+      },
+      {
+       "at": "0.3",
+       "to": 2,
+       "sec": 6
+      }
+     ],
+     "S": [
+      [
+       1.00002e-07,
+       "AADv8gPmX9kozYDBh7ZcrBuj4Jq/k8+NHom7ha+DAIOvg7uFHonPjb+T4Jobo1ysh7aAwSjNX9kD5u/yAAARDf0ZoSbYMoA+eUmkU+VcIGVBbDFy4nZFelF8AH1RfEV64nYxckFsIGXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj4Jq/k8+NHom7ha+DAIOvg7uFHonPjb+T4Jobo1ysh7aAwSjNX9kD5u/yAAARDf0ZoSbYMoA+eUmkU+VcIGVBbDFy4nZFelF8AH1RfEV64nYxckFsIGXlXKRTeUmAPtgyoSb9GRENAAA="
+      ],
+      [
+       0.1,
+       "AAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAA="
+      ],
+      [
+       0.0002,
+       "AAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAA="
+      ],
+      [
+       0.44,
+       "AADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAAA="
+      ],
+      [
+       100.0,
+       "AAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAA="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "input,  mV",
+       "c": "hex",
+       "lo": -120,
+       "hi": 120,
+       "r": 5,
+       "also": []
+      },
+      {
+       "n": "at RD,  volts",
+       "c": "bin",
+       "lo": -0.5,
+       "hi": 0.5,
+       "r": 4,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 3.1,
+      "w": 4.6,
+      "y": 4.3,
+      "h": 5.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.0,
+         -0.8
+        ],
+        [
+         -5.4,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -7.0,
+         3.4
+        ],
+        [
+         -5.4,
+         3.4
+        ]
+       ],
+       "i": -1,
+       "v": 2
+      },
+      {
+       "p": [
+        [
+         -5.4,
+         -0.8
+        ],
+        [
+         -2.4,
+         -0.8
+        ]
+       ],
+       "i": 0,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.4,
+         -0.8
+        ],
+        [
+         0.2,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -2.4,
+         3.4
+        ],
+        [
+         0.2,
+         3.4
+        ]
+       ],
+       "i": -3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.4,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -2.4,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "AC",
+       "n": "S",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        2,
+        0
+       ],
+       "a": [
+        -7.0,
+        3.4
+       ],
+       "b": [
+        -7.0,
+        -0.8
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RG",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        2,
+        0
+       ],
+       "a": [
+        -5.4,
+        3.4
+       ],
+       "b": [
+        -5.4,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          5
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "I",
+       "n": "ID",
+       "i": [
+        3,
+        -3
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        -2.4,
+        3.4
+       ],
+       "b": [
+        -2.4,
+        -0.8
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RD",
+       "i": [
+        -3,
+        3
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        0.2,
+        3.4
+       ],
+       "b": [
+        0.2,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          2,
+          2,
+          2
+         ]
+        ]
+       ]
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": -4.403,
+       "y": 1.3,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1 MΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -0.966,
+       "y": 1.3,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "gm · v",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": 1.019,
+       "y": 1.3,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "RD",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.9,
+       "y": 3.9,
+       "h": 0.46,
+       "c": "hex",
+       "v": [
+        [
+         "G",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.4,
+       "y": 3.9,
+       "h": 0.46,
+       "c": "bin",
+       "v": [
+        [
+         "D",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.0,
+       "y": -1.25,
+       "h": 0.46,
+       "c": "oct",
+       "v": [
+        [
+         "S",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [
+      {
+       "p": [
+        -5.4,
+        -0.8
+       ]
+      }
+     ],
+     "ir": 0.0004
+    },
+    {
+     "k": "txt",
+     "t": "nothing between G and S:   open",
+     "x": -3.6,
+     "y": -1.75,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.4
+    }
+   ]
+  },
+  "load": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "what is different",
+     "x": -4.2,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "calculation",
+     "x": 1.2,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "gain",
+     "x": 5.6,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "all as before",
+     "x": -4.2,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "2 · 2.2",
+     "x": 1.2,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "hex",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "4.4",
+     "x": 5.6,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "load of 2.2 kΩ",
+     "x": -4.2,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "2 · 1.1",
+     "x": 1.2,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "hex",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "2.2",
+     "x": 5.6,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "no capacitor at the source",
+     "x": -4.2,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "2.2 ÷ (0.5 + 1)",
+     "x": 1.2,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "1.5",
+     "x": 5.6,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "source with 100 kΩ inside",
+     "x": -4.2,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "4.4 · 1000 ÷ 1100",
+     "x": 1.2,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "hex",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "4.0",
+     "x": 5.6,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.46
+    }
+   ]
+  },
+  "sf": {
+   "type": "board",
+   "acc": "oct",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0",
+       "to": 0,
+       "sec": 0.1
+      },
+      {
+       "at": "0.1",
+       "to": 2,
+       "sec": 5
+      }
+     ],
+     "S": [
+      [
+       1.00125e-06,
+       "+P/s8gXmZ9k2zZTBobZ9rEOjDpv1kwuOYYkFhv+DVYMJhBqGgYk0jiiUSpuHo8is87bswZPNx9lo5lHzXQBqDVEa7iYfM8E+tEnYUxJdR2VgbEpy9HZQelZ8AH1MfDt61HYhci1sC2XOXIxTYklpPsIyjSbtGQQN9//r8gTmZtk1zZPBobZ9rEOjDpv1kwuOYYkEhv6DVIMJhBmGgIk0jieUSpuHo8is87brwZLNx9ln5lDzXQBpDVAa7iYfM8E+s0nYUxFdRmVgbEpy83ZQelZ8AH1LfDt61HYgci1sCmXNXIxTYUlpPsIyjSbtGQQN9/8="
+      ],
+      [
+       1.00121,
+       "CQAWDf0ZmibMMm4+YEmFU75c82QNbPdxoXb9eQN8rXz5e+h5gXbNcdpruGR6XDlTDkkWPm8yOiaZGbEMpP+X8rDlE9nhzD/BTbYorO+iupqgk7aNDYmwhaqDAIO1g8WFLIngjdOT9pozo3Ssn7aXwT7Nc9kU5v3yCgAWDf0ZmybMMm4+YUmFU79c9GQNbPdxoXb+eQR8rXz5e+l5gnbOcdpruGR7XDpTD0kWPm8yOiaaGbEMpP+Y8rHlE9nizEDBTbYprO+iupqhk7eNDYmwhaqDAYO1g8WFLIngjdST9pozo3SsoLaYwT/NdNkU5v3yCgA="
+      ],
+      [
+       0.00268242,
+       "NV13YLRj42b6afBsvW9Xcrh01nateDZ6bXtNfNR8AH3RfEd8ZHsreqB4x3amdERyqG/abOJpymabY15gHF3gWbFWmlOiUNFNL0vCSJFGoET0QpJBe0CyPzo/Ez88P7c/gkCbQQBDrkShRtRIQ0vmTbhQsVPKVvlZNV13YLRj42b6afBsvW9Xcrh013ateDZ6bXtNfNR8AH3RfEd8ZXsseqB4x3amdERyqG/abOJpymabY15gHF3gWbFWmlOiUNFNL0vCSJFGoET0QpJBe0CzPzo/Ez89P7c/gkCbQQBDrkShRtRIQ0vmTbhQsVPKVvlZNl0="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       2.68242,
+       "NV13YLRj42b6afBsvW9Xcrh01nateDZ6bXtNfNR8AH3RfEd8ZHsreqB4x3amdERyqG/abOJpymabY15gHF3gWbFWmlOiUNFNL0vCSJFGoET0QpJBe0CyPzo/Ez88P7c/gkCbQQBDrkShRtRIQ0vmTbhQsVPKVvlZNV13YLRj42b6afBsvW9Xcrh013ateDZ6bXtNfNR8AH3RfEd8ZXsseqB4x3amdERyqG/abOJpymabY15gHF3gWbFWmlOiUNFNL0vCSJFGoET0QpJBe0CzPzo/Ez89P7c/gkCbQQBDrkShRtRIQ0vmTbhQsVPKVvlZNl0="
+      ],
+      [
+       1.0,
+       "AAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAA="
+      ],
+      [
+       0.0028855,
+       "hPNG9Mf1Avjy+o7+zQKhB/4M1RIUGawfiCaWLcI0+DsjQzBKClGfV9xdr2MIadhtEXKpdZN4yXpEfAB9+3w0fK96bnh6ddlxlW28aFpjf107V59QvkmrQno7PzQPLf4lHx+FGEMSbAwOBzkC+/1f+m/3NPW18/Ty9fK28zf1c/dj+v/9PQISB28MRRKFGBwf+CUGLTI0aDuUQqBJe1AQV0xdIGN5aEltgnEadQR4Onq1e3F8bHyleyB64HfrdEpxB20taMxi8FysVhBQL0kcQus6sTOBLG8lkB73F7UR3Qt/BqoBbP3Q+eH2pvQm82byZvI="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "gate,  volts",
+       "c": "hex",
+       "lo": -1.2,
+       "hi": 1.2,
+       "r": 6,
+       "also": []
+      },
+      {
+       "n": "source,  volts",
+       "c": "bin",
+       "lo": 0.9,
+       "hi": 3.1,
+       "r": 5,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 4.15,
+      "w": 4.3,
+      "y": 4.3,
+      "h": 5.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.4,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.4,
+         -0.8
+        ],
+        [
+         -3.25,
+         -0.8
+        ]
+       ],
+       "i": 0,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.4,
+         1.6
+        ],
+        [
+         -4.5,
+         1.6
+        ]
+       ],
+       "i": 0,
+       "v": 2
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         -0.8
+        ],
+        [
+         0.9,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         2.5
+        ],
+        [
+         -3.25,
+         4.4
+        ]
+       ],
+       "i": -3,
+       "v": 4
+      },
+      {
+       "p": [
+        [
+         0.9,
+         4.4
+        ],
+        [
+         -3.25,
+         4.4
+        ]
+       ],
+       "i": 3,
+       "v": 4
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.4,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.4,
+        1.6
+       ],
+       "v": 2,
+       "at": null
+      },
+      {
+       "p": [
+        -3.25,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "V",
+       "i": [
+        -3,
+        3
+       ],
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        0.9,
+        4.4
+       ],
+       "b": [
+        0.9,
+        -0.8
+       ]
+      },
+      {
+       "t": "NJF",
+       "n": "Q1",
+       "i": [
+        0,
+        3,
+        -3
+       ],
+       "v": [
+        2,
+        4,
+        5
+       ],
+       "c": [
+        -3.6,
+        1.6
+       ],
+       "pins": [
+        [
+         -4.5,
+         1.6
+        ],
+        [
+         -3.25,
+         2.5
+        ],
+        [
+         -3.25,
+         0.7
+        ]
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RG",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        2,
+        0
+       ],
+       "a": [
+        -5.4,
+        1.6
+       ],
+       "b": [
+        -5.4,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          5
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RS",
+       "i": [
+        3,
+        -3
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -3.25,
+        0.7
+       ],
+       "b": [
+        -3.25,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          2
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "AC",
+       "n": "S",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        6,
+        0
+       ],
+       "a": [
+        -7.2,
+        1.6
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ]
+      },
+      {
+       "t": "C",
+       "n": "C1",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        6,
+        2
+       ],
+       "a": [
+        -7.2,
+        1.6
+       ],
+       "b": [
+        -5.4,
+        1.6
+       ],
+       "u": 7
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": 2.12,
+       "y": 1.8,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.472,
+       "y": 1.6,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "Q1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.403,
+       "y": 0.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1 MΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.335,
+       "y": -0.05,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1 kΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -6.3,
+       "y": 2.46,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "100 nF",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "ir": 0.002
+    },
+    {
+     "k": "txt",
+     "t": "1  ÷  (1 + 0.5)   =   0.67",
+     "x": 4.6,
+     "y": -1.0,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.5
+    }
+   ]
+  },
+  "cmp": {
+   "type": "board",
+   "acc": "red",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "both with 2 mA",
+     "x": -4.4,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "BJT",
+     "x": 1.0,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "JFET",
+     "x": 5.2,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "gm",
+     "x": -4.4,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "77 mA per volt",
+     "x": 1.0,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "dec",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "2 mA per volt",
+     "x": 5.2,
+     "y": 2.98,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "gain with 2.2 kΩ",
+     "x": -4.4,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "170",
+     "x": 1.0,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "dec",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "4.4",
+     "x": 5.2,
+     "y": 1.96,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "input",
+     "x": -4.4,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "about 1 kΩ",
+     "x": 1.0,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "dec",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "1 MΩ and more",
+     "x": 5.2,
+     "y": 0.94,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "noise at a weak source",
+     "x": -4.4,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "more",
+     "x": 1.0,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "dec",
+     "h": 0.48
+    },
+    {
+     "k": "txt",
+     "t": "less",
+     "x": 5.2,
+     "y": -0.08000000000000007,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.48
+    }
+   ]
+  },
+  "ex1": {
+   "type": "board",
+   "acc": "hex",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "motion sensor of an alarm",
+     "x": -3.6,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "a crystal,  warmed by your body",
+     "x": -3.6,
+     "y": 3.0,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "makes a tiny charge",
+     "x": 3.6,
+     "y": 3.0,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "resistance",
+     "x": -3.6,
+     "y": 2.0,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "over 1 000 MΩ",
+     "x": 3.6,
+     "y": 2.0,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "inside the same can",
+     "x": -3.6,
+     "y": 1.0,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "a JFET as a source follower",
+     "x": 3.6,
+     "y": 1.0,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "three pins",
+     "x": -3.6,
+     "y": 0.0,
+     "at": "0.4",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "+ ,  output,  ground",
+     "x": 3.6,
+     "y": 0.0,
+     "at": "0.4",
+     "c": "bin",
+     "h": 0.46
+    }
+   ]
+  },
+  "ex2": {
+   "type": "board",
+   "acc": "oct",
+   "blocks": [
+    {
+     "k": "txt",
+     "t": "a ceramic strip under the strings",
+     "x": -3.8,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "source with several MΩ",
+     "x": 3.4,
+     "y": 4.0,
+     "at": "0",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "into a mixer,  10 kΩ",
+     "x": -3.8,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "thin, no bass at all",
+     "x": 3.4,
+     "y": 2.9,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "small JFET stage in the guitar",
+     "x": -3.8,
+     "y": 1.7999999999999998,
+     "at": "0.2",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "10 MΩ at the input",
+     "x": 3.4,
+     "y": 1.7999999999999998,
+     "at": "0.2",
+     "c": "bin",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "9 V battery,  under 1 mA",
+     "x": -3.8,
+     "y": 0.6999999999999997,
+     "at": "0.3",
+     "c": "white",
+     "h": 0.46
+    },
+    {
+     "k": "txt",
+     "t": "lasts for hundreds of hours",
+     "x": 3.4,
+     "y": 0.6999999999999997,
+     "at": "0.3",
+     "c": "bin",
+     "h": 0.46
+    }
+   ]
+  },
+  "d1": {
+   "type": "board",
+   "acc": "dec",
+   "blocks": [
+    {
+     "k": "ckt",
+     "at": "0",
+     "mode": "tr",
+     "Tm": 2.0,
+     "st": [
+      {
+       "at": "0",
+       "to": 0,
+       "sec": 0.1
+      },
+      {
+       "at": "0.1",
+       "to": 2,
+       "sec": 5
+      }
+     ],
+     "S": [
+      [
+       1.50188e-06,
+       "+P/r8gTmZ9k2zZPBobZ9rEOjDpv1kwuOYYkEhv6DVYMJhBmGgIk0jieUSpuHo8is87brwZLNx9lo5lDzXQBpDVAa7iYfM8E+tEnYUxJdR2VgbEpy9HZQelZ8AH1MfDt61HYhci1sC2XOXIxTYUlpPsIyjSbtGQQN9//r8gTmZtk1zZPBobZ8rEOjDpv0kwqOYYkEhv6DVIMIhBmGgIk0jieUSZuHo8is87brwZLNx9ln5lDzXQBpDVAa7iYfM8E+s0nYUxFdRmVgbEly83ZQelZ8AH1LfDt61HYgci1sCmXNXIxTYUlpPsIyjSbsGQQN9/8="
+      ],
+      [
+       1.50181,
+       "CQAWDf0ZmybMMm4+YEmFU75c82QNbPdxoXb9eQN8rXz5e+h5gXbOcdpruGR6XDlTDkkWPm8yOiaZGbEMpP+X8rDlE9nhzD/BTbYorO+iupqgk7aNDImwhaqDAIO0g8WFLIngjdOT9Zozo3Ssn7aXwT7Nc9kU5v3yCgAWDf0ZmybMMm4+YUmFU79c9GQNbPdxoXb+eQR8rnz5e+l5gnbOcdtruGR7XDpTD0kWPm8yOiaaGbEMpP+Y8rHlE9nizEDBTbYprO+iupqhk7eNDYmwhaqDAIO1g8WFLIngjdST9pozo3Ssn7aYwT/NdNkU5v3yCgA="
+      ],
+      [
+       0.00201847,
+       "hXyGfIh8inyOfJJ8lnybfKB8pHypfK58s3y4fL18wnzHfMx80XzWfNt833zkfOh87XzxfPR893z5fPl8+Xz4fPZ89HzxfO586nzmfOJ83XzZfNR8z3zKfMV8wHy7fLZ8sXysfKd8o3yffJt8l3yUfJF8jnyNfIx8jHyNfI58kXyVfJl8nXyifKZ8q3ywfLV8uny/fMR8yXzOfNN82HzcfOF85nzrfO989Hz4fPt8/nz/fAB9AH3/fP18+3z4fPV88XztfOh85HzffNp81XzQfMt8xnzBfLx8uHyzfK58qnylfKF8nXyafJd8lXyUfJN8k3w="
+      ],
+      [
+       0.00189802,
+       "8f1JE/cpqUHsWZBmBW1ecYp07nbBeB96H3vKeyt8RHwYfKR75HrQeVx4c3b1c6twKmxxZbNXXz+3Jx0R4vtJ6IHWqMbHuNys0aKImtmTlY6Mio6Hb4UKhESDCoNYgzOEroXmh/+KJ4+NlGKb06MIriC6LMgx2CHq3P0zE+ApkUHUWYBm92xRcX104na1eBR6E3u/ex98OXwMfJh72HrEeVB4Z3bpc55wHWxiZZpXSD+hJwcRzvs26G/Wlsa3uMyswqJ6msyTiY6AioKHZIUAhDqDAINOgymEo4Xah/SKG4+AlFSbxaP5rRC6G8gf2A3qyP0="
+      ],
+      [
+       2.01847,
+       "hXyGfIh8inyOfJJ8lnybfKB8pHypfK58s3y4fL18wnzHfMx80XzWfNt833zkfOh87XzxfPR893z5fPl8+Xz4fPZ89HzxfO586nzmfOJ83XzZfNR8z3zKfMV8wHy7fLZ8sXysfKd8o3yffJt8l3yUfJF8jnyNfIx8jHyNfI58kXyVfJl8nXyifKZ8q3ywfLV8uny/fMR8yXzOfNN82HzcfOF85nzrfO989Hz4fPt8/nz/fAB9AH3/fP18+3z4fPV88XztfOh85HzffNp81XzQfMt8xnzBfLx8uHyzfK58qnylfKF8nXyafJd8lXyUfJN8k3w="
+      ],
+      [
+       0.00390144,
+       "lMAytiiroJ/Qk6iNgopiiNSGqIXDhBWEl4NAgw+DAIMTg0mDpIMnhNqExYX5hpGIv4oCjrCUhKAGrAW3WcHiyonTQNsC4tDntey/8AL0lPaN+AT6D/u/+yL8QPwd/LX7//ru+W74a/bN83zwYuxt54zhuNru0jTKm8A5tjCrqJ/Yk6yNhYpliNeGqoXFhBiEmYNDgxGDAoMVg0uDpoMqhNyEyIX8hpOIwooGjrmUjaANrAy3X8Hoyo/TRdsH4tTnuOzC8AT0lvaP+Ab6EPvA+yP8Qvwf/Lf7Afvw+XD4bfbP83/wZuxx55Hhvdrz0jrKocA="
+      ],
+      [
+       11.743,
+       "YVHKSblBSzmpMCks2ylOKCsnUCaoJSolzSSOJGokXyRtJJQk1yQ3JbklZSZHJ3AoCCprLE0x8jlbQmRK8VHpWDxf4GTQaQ9uonGWdPh22XhKel17H3ygfOh8/3zlfJl8FHxMezR6u3jRdmV0ZnHGbXppfGTLXmpYZlHPSb5BUTmvMCws3ilQKC0nUiaqJSslzySQJGskYSRvJJYk2CQ4JbslZyZIJ3IoCypuLFMx+DlgQmlK9lHuWEBf5GTUaRJupXGYdPp223hMel57IXyhfOp8AH3mfJp8FXxOezV6vXjTdmd0aXHJbX5pgGTPXm9Ya1E="
+      ],
+      [
+       12.0,
+       "AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0AfQB9AH0="
+      ],
+      [
+       1.5,
+       "AAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAARDf0ZoSbYMoA+eUmkU+VcIWVBbDFy4nZFelF8AH1RfEV64nYxckFsIWXlXKRTeUmAPtgyoSb9GRENAADv8gPmX9kozYDBh7ZcrBuj35q/k8+NHom7ha+DAIOvg7uFHonPjb+T35obo1ysh7aAwSjNX9kD5u/yAAA="
+      ],
+      [
+       0.00432825,
+       "hPNG9Mf1Avjy+o7+zQKhB/4M1RIUGawfiCaWLcI0+DsjQzBKClGfV9xdr2MIadhtEXKpdZN4yXpEfAB9+3w0fK96bnh6ddlxlW28aFpjf107V59QvkmrQno7PzQPLf4lHx+FGEMSbAwOBzkC+/1f+m/3NPW18/Ty9fK28zf1c/dj+v/9PQISB28MRRKFGBwf+CUGLTI0aDuUQqBJe1AQV0xdIGN5aEltgnEadQR4Onq1e3F8bHyleyB64HfrdEpxB20taMxi8FysVhBQL0kcQus6sTOBLG8lkB73F7UR3Qt/BqoBbP3Q+eH2pvQm82byZvI="
+      ]
+     ],
+     "rows": [
+      {
+       "n": "input,  volts",
+       "c": "hex",
+       "lo": -1.8,
+       "hi": 1.8,
+       "r": 9,
+       "also": []
+      },
+      {
+       "n": "drain,  volts",
+       "c": "red",
+       "lo": 2.0,
+       "hi": 12.2,
+       "r": 7,
+       "also": []
+      }
+     ],
+     "sc": {
+      "x": 4.15,
+      "w": 4.3,
+      "y": 4.3,
+      "h": 5.0
+     },
+     "paths": [
+      {
+       "p": [
+        [
+         -7.2,
+         -0.8
+        ],
+        [
+         -5.4,
+         -0.8
+        ]
+       ],
+       "i": 1,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.4,
+         -0.8
+        ],
+        [
+         -3.25,
+         -0.8
+        ]
+       ],
+       "i": 0,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -5.4,
+         1.6
+        ],
+        [
+         -4.5,
+         1.6
+        ]
+       ],
+       "i": 0,
+       "v": 2
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         -0.8
+        ],
+        [
+         -1.0,
+         -0.8
+        ]
+       ],
+       "i": 3,
+       "v": 0
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         0.7
+        ],
+        [
+         -1.0,
+         0.7
+        ]
+       ],
+       "i": 4,
+       "v": 5
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         2.5
+        ],
+        [
+         -3.25,
+         2.8
+        ]
+       ],
+       "i": 6,
+       "v": 7
+      },
+      {
+       "p": [
+        [
+         -3.25,
+         4.4
+        ],
+        [
+         0.9,
+         4.4
+        ]
+       ],
+       "i": 6,
+       "v": 8
+      },
+      {
+       "p": [
+        [
+         -1.0,
+         -0.8
+        ],
+        [
+         0.9,
+         -0.8
+        ]
+       ],
+       "i": -6,
+       "v": 0
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        -5.4,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -5.4,
+        1.6
+       ],
+       "v": 2,
+       "at": null
+      },
+      {
+       "p": [
+        -3.25,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      },
+      {
+       "p": [
+        -3.25,
+        0.7
+       ],
+       "v": 5,
+       "at": null
+      },
+      {
+       "p": [
+        -1.0,
+        -0.8
+       ],
+       "v": 0,
+       "at": null
+      }
+     ],
+     "parts": [
+      {
+       "t": "BAT",
+       "n": "V",
+       "i": [
+        6,
+        -6
+       ],
+       "v": [
+        8,
+        0
+       ],
+       "a": [
+        0.9,
+        4.4
+       ],
+       "b": [
+        0.9,
+        -0.8
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RD",
+       "i": [
+        -6,
+        6
+       ],
+       "v": [
+        8,
+        7
+       ],
+       "a": [
+        -3.25,
+        4.4
+       ],
+       "b": [
+        -3.25,
+        2.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          2,
+          2,
+          2
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "NJF",
+       "n": "Q1",
+       "i": [
+        0,
+        -6,
+        6
+       ],
+       "v": [
+        2,
+        7,
+        5
+       ],
+       "c": [
+        -3.6,
+        1.6
+       ],
+       "pins": [
+        [
+         -4.5,
+         1.6
+        ],
+        [
+         -3.25,
+         2.5
+        ],
+        [
+         -3.25,
+         0.7
+        ]
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RG",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        2,
+        0
+       ],
+       "a": [
+        -5.4,
+        1.6
+       ],
+       "b": [
+        -5.4,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          5
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "R",
+       "n": "RS",
+       "i": [
+        3,
+        -3
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -3.25,
+        0.7
+       ],
+       "b": [
+        -3.25,
+        -0.8
+       ],
+       "bd": [
+        [
+         "0",
+         [
+          1,
+          0,
+          2
+         ]
+        ]
+       ]
+      },
+      {
+       "t": "AC",
+       "n": "S",
+       "i": [
+        1,
+        -1
+       ],
+       "v": [
+        9,
+        0
+       ],
+       "a": [
+        -7.2,
+        1.6
+       ],
+       "b": [
+        -7.2,
+        -0.8
+       ]
+      },
+      {
+       "t": "C",
+       "n": "C1",
+       "i": [
+        -1,
+        1
+       ],
+       "v": [
+        9,
+        2
+       ],
+       "a": [
+        -7.2,
+        1.6
+       ],
+       "b": [
+        -5.4,
+        1.6
+       ],
+       "u": 10
+      },
+      {
+       "t": "C",
+       "n": "CS",
+       "i": [
+        4,
+        -4
+       ],
+       "v": [
+        5,
+        0
+       ],
+       "a": [
+        -1.0,
+        0.7
+       ],
+       "b": [
+        -1.0,
+        -0.8
+       ],
+       "u": 5
+      }
+     ],
+     "probes": [],
+     "labs": [
+      {
+       "x": 2.12,
+       "y": 1.8,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "12 V",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.07,
+       "y": 3.6,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "2.2 kΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.472,
+       "y": 1.6,
+       "h": 0.46,
+       "c": "white",
+       "v": [
+        [
+         "Q1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -4.403,
+       "y": 0.4,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1 MΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -2.335,
+       "y": -0.05,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "1 kΩ",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": -6.3,
+       "y": 2.46,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "100 nF",
+         "0"
+        ]
+       ]
+      },
+      {
+       "x": 0.226,
+       "y": -0.05,
+       "h": 0.46,
+       "c": "dec",
+       "v": [
+        [
+         "100 µF",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "gnds": [],
+     "ir": 0.002
+    },
+    {
+     "k": "txt",
+     "t": "flat above, flat below",
+     "x": 4.8,
+     "y": -1.0,
+     "at": "0.2",
+     "c": "red",
+     "h": 0.46
+    }
+   ]
+  },
+  "home": {
+   "type": "board",
+   "acc": "bin",
+   "blocks": [
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 3.7,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.1",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 3.7,
+     "size": 0.8,
+     "v": [
+      [
+       "1",
+       "0.1",
+       "bin"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "gm 3 mA/V,  RD 4 kΩ:   gain?",
+     "x": -2.6,
+     "y": 3.7,
+     "at": "0.1",
+     "c": "bin",
+     "h": 0.4669947463341959
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 1.9500000000000002,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.2",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 1.9500000000000002,
+     "size": 0.8,
+     "v": [
+      [
+       "2",
+       "0.2",
+       "oct"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "Follower:  gm 5 mA/V,  RS 1 kΩ:   gain?",
+     "x": -2.6,
+     "y": 1.9500000000000002,
+     "at": "0.2",
+     "c": "oct",
+     "h": 0.3480017956073614
+    },
+    {
+     "k": "plate",
+     "x": -3.1,
+     "y": 0.20000000000000018,
+     "w": 8.2,
+     "h": 1.35,
+     "at": "0.3",
+     "c": "#182231"
+    },
+    {
+     "k": "num",
+     "x": -6.5,
+     "y": 0.20000000000000018,
+     "size": 0.8,
+     "v": [
+      [
+       "3",
+       "0.3",
+       "hex"
+      ]
+     ]
+    },
+    {
+     "k": "txt",
+     "t": "IDSS 10 mA,  VP −5 V,  gate 0 V:   gm?",
+     "x": -2.6,
+     "y": 0.20000000000000018,
+     "at": "0.3",
+     "c": "hex",
+     "h": 0.3477034897098651
+    },
+    {
+     "k": "txt",
+     "t": "mA · kΩ",
+     "x": 6.1,
+     "y": 3.7,
+     "at": "0",
+     "c": "bin",
+     "h": 0.5
+    },
+    {
+     "k": "txt",
+     "t": "1 ÷ gm  =  200 Ω",
+     "x": 6.1,
+     "y": 1.95,
+     "at": "0",
+     "c": "oct",
+     "h": 0.44
+    },
+    {
+     "k": "txt",
+     "t": "2 · 10 ÷ 5",
+     "x": 6.1,
+     "y": 0.2,
+     "at": "0",
+     "c": "hex",
+     "h": 0.5
+    }
+   ]
+  },
+  "end": {
+   "type": "end"
+  }
+ },
+ "early": [
+  "d1",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.9,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This source is terribly weak. It has a hundred kiloohm inside. |With a bipolar transistor behind it, almost nothing would be left. But look: the JFET takes the full signal, and makes it four times bigger.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Welcome to Get Your Roots. |In this lesson, the JFET becomes an amplifier. We find its gain with a single number, called g m. And we'll be honest: we'll also see what it does worse than the bipolar transistor.",
+   "cap": ""
+  },
+  {
+   "scene": "place",
+   "say": "It's the stage of the last lesson, with two milliampere, and with three capacitors as you know them. |The first quarter of the cycle: the gate goes up, by a tenth of a volt. The channel gets wider, more current flows, so more voltage is lost at the resistor R D. The drain goes down. |Second quarter: the gate comes back, and the drain comes back, too. |Then the lower half: the gate goes down, the channel gets narrower, less current, and the drain goes up. So the output is upside down, just like in the common emitter stage. It's called common source.",
+   "cap": "Gate up, drain down"
+  },
+  {
+   "scene": "gm",
+   "say": "For the bipolar transistor, we asked for beta. Here we ask: if the gate moves by one volt, how many milliampere more will flow? This number is called g m, the transconductance. It's simply the slope of the curve. |At zero volts, where the curve is steep: four milliampere per volt. |At our point, minus two volts: two. |And near the closing point only one. |You can calculate it: two times the maximum current, divided by the pinch off voltage, times the bracket you already know.",
+   "cap": "The slope of the curve"
+  },
+  {
+   "scene": "calc",
+   "say": "One volt at the gate gives g m milliampere. And they flow through R D. So the gain is just g m times R D. |With one kiloohm: two times one, that's two. |With our two point two kiloohm, four point four. |With three point three, six point six. |It's so easy, because milliampere times kiloohm gives volts directly. Why not simply take twenty kiloohm? Because then, two milliampere would need forty volts, and we only have twelve.",
+   "cap": "gain = gm · RD"
+  },
+  {
+   "scene": "check",
+   "say": "Now the real circuit. |A tenth of a volt goes in. At the drain, the voltage runs between about seven point one five and eight point zero volts. |That's zero point four four volts up and down. Four point four times, exactly as calculated.",
+   "cap": "Calculated and measured: 4.4"
+  },
+  {
+   "scene": "model",
+   "say": "Here's the small signal model. |Between gate and source, there's nothing. An open end! In the bipolar model, there was a resistor. That one is missing here, because no current flows. |Between drain and source, there's a current source: g m times the gate voltage. |And that's all. The input resistance of the stage is only R G, the one megaohm that you put in yourself. With ten megaohm, it'd be ten.",
+   "cap": "Input resistance: only RG"
+  },
+  {
+   "scene": "load",
+   "say": "Let's change something. |This was our stage. |With a load of two point two kiloohm, it lies in parallel to R D. One point one is left, so the gain is only half. |Without the capacitor at the source, the resistor R S is slowing it down. Think of one over g m as a resistor: one divided by two milliampere per volt is five hundred ohm. Then it's R D divided by five hundred ohm plus one kiloohm. |And a source with one hundred kiloohm? Hardly any loss: from four point four, four are left. A stage with one kiloohm input would only get one percent.",
+   "cap": "1 ÷ gm acts like a resistor"
+  },
+  {
+   "scene": "sf",
+   "say": "Second circuit: we take the output from the source, and leave out R D. |The source runs after the gate, upright. That's the source follower, the cousin of the emitter follower. |Its gain is R S divided by R S plus one over g m: one divided by one point five, about two thirds. With a bigger R S, it gets closer to one. It doesn't amplify the voltage. But it takes a signal from ten megaohm, and hands it on with three hundred ohm. That's its job.",
+   "cap": "From megaohm to ohm"
+  },
+  {
+   "scene": "cmp",
+   "say": "Now we have to be honest. Both transistors carry two milliampere. |The bipolar one brings seventy seven milliampere per volt, the JFET only two. |So the bipolar one makes one hundred seventy, and the JFET four point four. |But the input: one kiloohm against a megaohm. |And with a source of many kiloohms, the JFET also adds less noise. So good engineers combine them: a JFET in front, that listens, and a bipolar transistor behind it, that makes it loud.",
+   "cap": "JFET listens, BJT makes it loud"
+  },
+  {
+   "scene": "ex1",
+   "say": "In the corner of many rooms, there's a white box, and its red light blinks when you're walking by. |In it, there's a crystal, and it reacts to the heat of your body, from ten meters away. A tiny charge appears on it. |Its resistance is over a thousand megaohms. Even a finger next to its wire would disturb it. |So a JFET sits right behind the crystal, in the same metal can, and it's wired as a source follower. |That's why this sensor has three pins: supply, output, and ground.",
+   "cap": "A source follower on the wall"
+  },
+  {
+   "scene": "ex2",
+   "say": "An acoustic guitar on a big stage: under its strings, there's a thin strip of ceramic, that turns the pressure into voltage. |If you plug it directly into a mixer with ten kiloohm, it sounds thin, and the bass is gone. |So inside the guitar, near the knob for the strap, there's a small stage with a JFET, and an input of ten megaohm. |It runs from a nine volt battery, needs less than one milliampere, and lasts for hundreds of hours. The musician only notices one thing: it sounds warm.",
+   "cap": "Bass saved by 10 MΩ"
+  },
+  {
+   "scene": "d1",
+   "say": "No current at the gate, so can I give it one point five volts? |Look at the output. It's flat above, because the channel is completely closed there. And it's flat below, because the JFET has slipped into the left field, where it's only a resistor. |And it starts earlier: with half a volt, the lower half is two point four volts, and the upper one only two. That's the square in the formula. For the bipolar transistor, some millivolts were the limit. The JFET takes some tenths of a volt cleanly. That's a lot more, but it isn't endless.",
+   "cap": "Curved line, bent signal"
+  },
+  {
+   "scene": "home",
+   "say": "Your turn. |One: g m is three milliampere per volt, and R D is four kiloohm. How big is the gain? |Two: a source follower with five milliampere per volt and one kiloohm. How big is its gain? |Three: I D S S is ten milliampere, the pinch off voltage is minus five volts. How big is g m at zero volts?",
+   "cap": "3 questions for you"
+  },
+  {
+   "scene": "end",
+   "say": "At one kilohertz, the JFET is a wonderful listener. But inside, there are two small capacitances, and at high frequencies, the open gate isn't open any more. That's the next lesson. This is Get Your Roots. See you there.",
+   "cap": "Next: the JFET at high frequencies"
+  }
+ ]
+}
