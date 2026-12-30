@@ -355,3 +355,12 @@ def NIV(vi=1.0, r1=1000, r2=9000, A=2e5, lim=14, lab=True, wave=None, rs=0, rl=2
     if r1: c.R((X, 3.0), (X, 1.2), "R2", r2, nm="", vt=t(eng(r2, "Ω"))).R((X, 1.2), (X, -.6), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).gnd((X, -.6)).wire((X, 1.2), (-3.65, 1.2)).wire((-3.65, 1.2), (-3.65, 2.5))
     else: c.wire((X, 3.0), (X, 1.2)).wire((X, 1.2), (-3.65, 1.2)).wire((-3.65, 1.2), (-3.65, 2.5))
     return c
+def ADD(vs=(1.0, 2.0, .5), rs=(1e4, 1e4, 1e4), rf=1e4, lim=14, A=2e5, lab=True, wave=None, nms=None):
+    """adder: up to three voltages, each with its resistor, at the minus input"""
+    c = Ckt(); t = lambda s: s if lab else ""; P = -3.3; Y = (3.9, 2.5, 1.1)[:len(vs)]
+    c.OA((-1.4, 2.0), "U1", up="-", vs=lim, A=A, tau=1e-12).wire((P, 2.5), (-2.55, 2.5)).wire((-2.55, 1.5), (-2.8, 1.5)).wire((-2.8, 1.5), (-2.8, .4)).gnd((-2.8, .4))
+    for i, (v, r, y) in enumerate(zip(vs, rs, Y)):
+        n = nms[i] if nms else f"{v:g} V"; c.rail((-6.2, y), n if [f"{q:g} V" for q in vs].count(n) < 2 else n + " " * (i + 1), wave[i] if wave else v, h=.44).wire((-6.2, y), (-5.7, y)).R((-5.7, y), (P, y), "R" + "ABC"[i], r, nm="", vt=t(eng(r, "Ω")))
+    c.wire((P, 3.9), (P, 2.5)); len(vs) > 2 and c.wire((P, 2.5), (P, 1.1))
+    c.wire((P, 3.9), (P, 4.6)).R((P, 4.6), (.6, 4.6), "RF", rf, nm="", vt=t(eng(rf, "Ω")), side=-1).wire((.6, 4.6), (.6, 2.0)).wire((-.15, 2.0), (.6, 2.0)).wire((.6, 2.0), (1.7, 2.0)).R((1.7, 2.0), (1.7, -.4), "RL", 2000, nm="", vt="").gnd((1.7, -.4))
+    return c
