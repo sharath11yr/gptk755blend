@@ -264,3 +264,11 @@ def HEAT(P=10, rs=((1.5, "inside"), (.5, "paste"), (3, "cooler")), ta=40, at=Non
     c.BAT((Y, y1), (Y, -1.3), "TA", ta, nm="air", vt=f"{ta:g} °C").wire((X, -1.3), (Y, -1.3)).gnd((Y, -1.3))
     if temps: out.append(txt(f"{ta:g} °C", Y - 1.35, y1, (at or ["0"] * (n + 1))[n], "dec", .5))
     return [c.dc([(t0, {})]), *out]
+def TUN(peak=.002, fr=455e3, f0=455e3, q=45.5, c1=1e-9, v=12, b=100, m=480, wave=None, lab=True, tank=True):
+    """class A stage with a tank in the collector (single tuned). the solver itself damps a little (m steps per cycle): the load is made that much larger"""
+    c = Ckt(); t = lambda s: s if lab else ""; X = 1 / (2 * math.pi * f0 * c1); L_ = X / (2 * math.pi * f0); R = X / (1 / q - 2 * math.pi / m); B, C, D = 1.4, -3.4, -5.4
+    c.BAT((B, 4.6), (B, -1.0), "V", v, nm="", vt=f"{v:g} V").wire((D, 4.6), (C, 4.6)).wire((C, 4.6), (-2.2, 4.6)).wire((-2.2, 4.6), (-.9, 4.6)).wire((-.9, 4.6), (B, 4.6))
+    c.L((C, 4.6), (C, 2.4), "L", L_, nm="", vt="").C((-2.2, 4.6), (-2.2, 2.4), "C", c1, nm="", vt="").wire((C, 2.4), (-2.2, 2.4)).wire((-2.2, 2.4), (-.9, 2.4)).R((-.9, 4.6), (-.9, 2.4), "RL", R, nm="", vt=t("load"))
+    c.wire((C, 2.4), (C, 2.2)).NPN((C - .35, 1.3), "Q1", nm="", b=b).R((C, .4), (C, -1.0), "RE", 680, nm="", vt="").wire((C, .4), (-2.0, .4)).C((-2.0, .4), (-2.0, -1.0), "CE", 1e-7, nm="", vt="")
+    c.R((D, 4.6), (D, 1.3), "R1", 47e3, nm="", vt="").R((D, 1.3), (D, -1.0), "R2", 1e4, nm="", vt="").wire((D, 1.3), (C - 1.25, 1.3)).C((-7.1, 1.3), (D, 1.3), "CI", 1e-8, nm="", vt="").AC((-7.1, 1.3), (-7.1, -1.0), "S", wave or sine(peak, fr), nm="", vt="")
+    c.wire((-7.1, -1.0), (D, -1.0)).wire((D, -1.0), (C, -1.0)).wire((C, -1.0), (-2.0, -1.0)).wire((-2.0, -1.0), (B, -1.0)); return c

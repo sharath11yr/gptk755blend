@@ -315,3 +315,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an124 Class C | gate remote at 433 MHz that switches its carrier on and off, taxi radio that makes 144 MHz from an 8 MHz crystal |
 | an125 Class D | flat television without a cooler (2 x 10 W from one chip), knocking coils of an MRI scanner (500 A, 2000 V) |
 | an126 Heat sinks | phone that gets slow in the sun (43 °C glass), radiator panels of the space station (70 000 W, no air) |
+| an127 Tuned amplifiers | yellow, white and black cans in a pocket radio (455 kHz), wide window of the first radars (1 µs pulse) |
