@@ -8,7 +8,7 @@ def TIA(a, x=1e-6, rf=1e5): return FB4("VP", rl=1000, x=x, r1=rf, A=a)
 def RI(a): c = TIA(a); c.dc([("0", {})]); return c.val("V(S)") / 1e-6
 assert near(RI(10), 9091, .001) and near(RI(100), 990, .001) and near(RI(1000), 99.9, .001)
 G0, G1 = gain(), gain(ce=None); print(G0, G1); assert near(G0, 157) and near(G1, 3.14)
-L.board("hook", "", [AMP(ce=None).dc([("0", {})]), txt("gain:   ?", 4.6, 3.4, "0", "white", .7), txt("5 seconds", 4.6, 2.0, "0.1", "dec", .6)],
+L.board("hook", "", [AMP(ce=None).dc([("0", {})]), txt("gain:   ?", 4.6, 3.4, "0", "white", .7), txt("5 seconds", 4.6, 2.0, "0", "dec", .6)],
   "What's the gain of this amplifier? No calculator, no transistor data, you don't even know its beta. |You've five seconds. Impossible? At the end of this lesson, you look at two resistors, and just say it.")
 L.title("Today we calculate feedback. Seven problems, from very easy to the kind that decides an exam. And every time we use the same three steps.")
 L.board("steps", "Three steps for every problem", T([("1.   find  β", "how much comes back?"), ("2.   D  =  1 + A · β", "the magic number"), ("3.   multiply or divide by D", "gift  and  price")], (-4.0, 3.6), ("white", "bin"), h=.56, d=1.4),
