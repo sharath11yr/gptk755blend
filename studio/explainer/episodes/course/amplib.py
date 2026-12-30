@@ -162,3 +162,16 @@ def DIM(r=100e3, rl=529, c1=1e-7, tx="60 W"):
     c.R((-4.6, 4.4), (-4.6, 1.5), "R", r, nm="", vt=R_(r), side=-1).C((-4.6, 1.5), (-4.6, -.8), "C", c1, nm="", vt="100 nF", side=-1)
     return c.DIAC((-4.6, 1.5), (-1.6, 1.5), "DI", nm="", vt="DIAC")
 def DIMB(r, st, at="0", cyc=2, warm=4, **k): c = DIM(r, **k); d = c.tr(cyc * .02, st, per=.02, dt=2e-5, warm=warm * .02, rows=[dict(q="V(C)", n="capacitor, V", c="hex", hi=40, lo=-40), dict(q="V(RL)", n="lamp, V", c="bin", hi=340, lo=-340)], sc=dict(x=3.0, w=4.4, y=4.3, h=4.6), at=at, ir=.3); WAV.c = c; return d
+def MS2(peak=1e-4, fr=1000, c2=1e-5, ce=1e-4, c1=1e-5, two=True, rl=None, b=100, v=12, lab=True, rc=2200, wave=None, wire=False):
+    """two common emitter stages, one behind the other (47 k / 10 k, 2.2 k, 680). parts S C1 Q1 RC RE C2 Q2 RD ...; two=False: C2 is open"""
+    c = Ckt(); X = -6.15, -2.75; t = lambda q: q if lab else ""; c.BAT((1.3, 4.4), (1.3, -.8), "V", v, nm="", vt=f"{v:g} V")
+    c.AC((-7.3, 1.6), (-7.3, -.8), "S", wave or sine(peak, fr), nm="", vt="").C((-7.3, 1.6), (X[0], 1.6), "C1", c1, nm="", vt="").wire((-7.3, -.8), (X[0], -.8)); xs = [X[0]]
+    for i, x in enumerate(X):
+        q = x + 1.5; n = i + 1; c.R((x, 4.4), (x, 1.6), f"R{n}1", 47e3, nm="", vt="").R((x, 1.6), (x, -.8), f"R{n}2", 1e4, nm="", vt="").NPN((q - .35, 1.6), f"Q{n}", nm="", b=b).wire((x, 1.6), (q - 1.25, 1.6))
+        c.R((q, 4.4), (q, 2.9), f"RC{n}", rc, nm="", vt="").wire((q, 2.9), (q, 2.5)).R((q, .7), (q, -.8), f"RE{n}", 680, nm="", vt="").wire((q, .7), (q + .85, .7)).C((q + .85, .7), (q + .85, -.8), f"CE{n}", ce, nm="", vt=""); xs += [q, q + .85]
+    ys = X[0] + 1.5; c.wire((ys, 2.9), (ys + .55, 2.9)); (c.wire((ys + .55, 2.9), (ys + 1.3, 2.9)) if wire else c.C((ys + .55, 2.9), (ys + 1.3, 2.9), "C2", c2 if two else 1e-15, nm="", vt="")).wire((ys + 1.3, 2.9), (ys + 1.3, 1.6)).wire((ys + 1.3, 1.6), (X[1], 1.6))
+    if rl: q = X[1] + 1.5; c.C((q, 2.9), (.45, 2.9), "C3", 1e-5, nm="", vt="").R((.45, 2.9), (.45, -.8), "RL", rl, nm="", vt=t(R_(rl))); xs.append(.45)
+    top_ = [X[0], X[0] + 1.5, X[1], X[1] + 1.5, 1.3]; [c.wire((a, 4.4), (z, 4.4)) for a, z in zip(top_, top_[1:])]; xs = sorted(set(xs + [X[1], 1.3])); [c.wire((a, -.8), (z, -.8)) for a, z in zip(xs, xs[1:])]; return c
+def mpp(q, fr=1000, warm=30, **k):
+    c = MS2(fr=fr, **k); c.tr(2 / fr, per=1 / fr, warm=warm / fr, n=120, dt=1 / fr / 60); w = c.wave(q); return float(w.min()), float(w.max())
+def mg(q, **k): a, b = mpp(q, **k); return (b - a) / 2 / k.get("peak", 1e-4)

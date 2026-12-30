@@ -410,10 +410,10 @@ class Ckt:
         for p in d["parts"]:
             if p["t"] in ("R", "POT"): p["bd"] = [["0", bands({**s.vals, **(vals or {})}[p["n"]])]]
         for r in rows:
-            q = dict(r); q["r"] = ref(s._sig(r["q"], X, I) * r.get("k", 1)); q["also"] = [[ref(s._sig(a, X, I) * r.get("k", 1)), c] for a, c in r.get("also", [])]
+            q = dict(r); q["r"] = ref((s._sig(r["q"], X, I) - r.get("off", 0)) * r.get("k", 1)); q["also"] = [[ref(s._sig(a, X, I) * r.get("k", 1)), c] for a, c in r.get("also", [])]
             for z in [q["r"]] + [a for a, _ in q["also"]]:
-                if z: m = np.asarray(S[abs(z) - 1]) * (1 if z > 0 else -1); assert m.max() <= r["hi"] * 1.02 + 1e-9 and m.min() >= r.get("lo", 0) * 1.02 - 1e-9, f"{r['q']}: {m.min():.3g}..{m.max():.3g} leaves the scope"
-            q.pop("q"); q.pop("k", 0); R.append(q)
+                if z: m = np.asarray(S[abs(z) - 1]) * (1 if z > 0 else -1); assert m.max() <= r["hi"] * 1.02 + 1e-9 and m.min() >= r.get("lo", 0) - abs(r.get("lo", 0)) * .02 - 1e-9 and (r.get("lo", 0) <= 0 or m.min() >= r["lo"] - .02 * (r["hi"] - r["lo"])), f"{r['q']}: {m.min():.3g}..{m.max():.3g} leaves the scope"
+            q.pop("q"); q.pop("k", 0); q.pop("off", 0); R.append(q)
         for p in d["parts"]:
             q = next(z for z in s.P if z["n"] == p["n"])
             if p["t"] == "SW":

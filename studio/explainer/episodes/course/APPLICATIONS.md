@@ -304,3 +304,5 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an113 IGBT | singing tone of a starting metro, camera flash that is cut off after 20 µs |
 | an114 Thyristor (SCR) | 800 kV DC line across India fired by light, crowbar that blows its own fuse, door alarm that stays on (practice) |
 | an115 TRIAC and DIAC | ceiling fan regulator that hums, oven with whole half waves (3 of 10), LED lamp that flickers on a dimmer |
+| an116 Multistage, gain in dB | fish finder with a gain that grows with the depth of the echo, 51 amplifiers on the sea floor of the telephone cable of 1956 |
+| an117 RC coupling | row of 220 nF grains at the slot of a graphics card, size of 10 µF on silicon (45 mm) and why chips have no coupling capacitors |
