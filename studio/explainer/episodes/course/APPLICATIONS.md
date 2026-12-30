@@ -298,3 +298,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an107 MOSFET bias and mirror | OLED pixel that measures its own threshold, music chip with widths 1 2 4 8 |
 | an108 MOSFET model | chip that reads DNA with the liquid on the gate, sugar sensor patch for 14 days |
 | an109 Common source | handle of an ultrasound machine (128 crystals), car receiver that hears the key at 433 MHz |
+| an110 Follower and common gate | active probe for fast chips, level translator between an ESP32 (3.3 V) and 5 V parts |
