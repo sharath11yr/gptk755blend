@@ -319,3 +319,5 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an128 Noise | hiss of the Big Bang in a horn antenna (3.5 K left over), hearing test of a newborn (2000 clicks averaged) |
 | an129 Negative feedback | idea on a ferry in 1927 (telephone across America), two sense wires to a graphics chip (100 A, 1.00 V) |
 | an130 Kinds of feedback | tank sensor over 1 km of cable (4 to 20 mA), muscle trainer pads on wet and dry skin |
+| an131 What feedback gives | atomic force microscope (the correction is the picture), loudspeaker with a motion sensor on the cone |
+| an132 Feedback numericals | scale at the post office (1 g in 1 kg), photodiode amplifier in a cashier's scanner |

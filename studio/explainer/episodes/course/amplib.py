@@ -277,7 +277,7 @@ def FBK(vi=1.0, A=1000, r1=9000, r2=1000, rl=1000, v=15, fr=None, lab=True, loop
     c = Ckt(); t = lambda s: s if lab else ""; O, D = -.6, -2.6
     c.OA((-3.8, 3.0), "U1", up="+", vs=v, A=A, tau=1e-12)
     if fr or wave: c.AC((-6.6, 3.5), (-6.6, 1.0), "S", wave or sine(vi, fr), nm="", vt="")
-    else: c.BAT((-6.6, 3.5), (-6.6, 1.0), "S", vi, nm="", vt=t(f"{vi:g} V"), side=1)
+    else: c.BAT((-6.6, 3.5), (-6.6, 1.0), "S", vi, nm="", vt=t(f"{vi:g} V") if vi >= 1 else "", side=1)
     c.gnd((-6.6, 1.0)).wire((-6.6, 3.5), (-4.95, 3.5)).wire((-2.55, 3.0), (O, 3.0)).wire((O, 3.0), (1.4, 3.0)).R((1.4, 3.0), (1.4, -1.2), "RL", rl, nm="", vt=t("load")).gnd((1.4, -1.2))
     if loop: c.R((O, 3.0), (O, .9), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).R((O, .9), (O, -1.2), "R2", r2, nm="", vt=t(eng(r2, "Ω"))).gnd((O, -1.2)).wire((O, .9), (-4.95, .9)).wire((-4.95, .9), (-4.95, 2.5))
     else: c.gnd((-4.95, 2.5))
@@ -304,4 +304,13 @@ def FB4(kind="VS", rl=1000, x=None, r1=None, r2=None, A=1e5, lab=True, v=15):
     if kind == "VP": r1 = r1 or 5000; c.R((F, 3.0), (F, -1.0), "RL", rl, nm="", vt=t("load")).gnd((F, -1.0)).wire((F, 3.0), (F, 4.6)).R((F, 4.6), (-5.6, 4.6), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).wire((-5.6, 4.6), (-5.6, 3.5))
     if kind == "CS": r2 = r2 or 50; c.R((F, 3.0), (F, 1.0), "RL", rl, nm="", vt=t("load")).R((F, 1.0), (F, -1.0), "R2", r2, nm="", vt=t(eng(r2, "Ω"))).gnd((F, -1.0)).wire((F, 1.0), (-4.75, 1.0)).wire((-4.75, 1.0), I2)
     if kind == "CP": r1, r2 = r1 or 1900, r2 or 100; c.R((F, 3.0), (F, 1.0), "RL", rl, nm="", vt=t("load")).R((F, 1.0), (F, -1.0), "R2", r2, nm="", vt=t(eng(r2, "Ω"))).gnd((F, -1.0)).wire((F, 1.0), (1.9, 1.0)).wire((1.9, 1.0), (1.9, 4.6)).R((1.9, 4.6), (-5.6, 4.6), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).wire((-5.6, 4.6), (-5.6, 3.5))
+    return c
+def FBR(loop=True, rl=None, A=1000, ri=100e3, ro=100, vi=.01, lab=True):
+    """like FBK, but with the real resistances of the amplifier drawn: ri between its inputs, ro behind its output"""
+    c = Ckt(); t = lambda s: s if lab else ""; O = -.2; vi = vi if loop else vi / 101
+    c.BAT((-7.0, 3.7), (-7.0, 1.0), "S", vi, nm="", vt="").gnd((-7.0, 1.0)).wire((-7.0, 3.7), (-5.4, 3.7)).wire((-5.4, 3.7), (-4.65, 3.7)).R((-5.4, 3.7), (-5.4, 2.0), "RI", ri, nm="", vt="").wire((-5.4, 2.0), (-4.65, 2.0)).wire((-4.65, 2.0), (-4.65, 2.35)).wire((-4.65, 3.7), (-4.65, 3.35))
+    c.OA((-3.5, 2.85), "U1", up="+", vs=50, A=A, tau=1e-12).R((-2.25, 2.85), (O, 2.85), "RO", ro, nm="", vt=t("100 Ω"))
+    if loop: c.R((O, 2.85), (O, .85), "R1", 9e3, nm="", vt=t("9 kΩ")).R((O, .85), (O, -1.2), "R2", 1e3, nm="", vt=t("1 kΩ")).gnd((O, -1.2)).wire((O, .85), (-5.4, .85)).wire((-5.4, .85), (-5.4, 2.0))
+    else: c.wire((-5.4, 2.0), (-5.4, 1.4)).gnd((-5.4, 1.4))
+    if rl: c.wire((O, 2.85), (1.9, 2.85)).R((1.9, 2.85), (1.9, -1.2), "RL", rl, nm="", vt=t("load")).gnd((1.9, -1.2))
     return c
