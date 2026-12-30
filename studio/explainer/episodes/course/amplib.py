@@ -102,7 +102,8 @@ def FSA(kind="J", peak=.1, fr=1000, rd=2200, rs=1000, rg=1e6, r1=None, cs=1e-4, 
     c = Ckt().BAT((.9, 4.4), (.9, -.8), "V", v, nm="", vt=f"{v:g} V").wire((.9, 4.4), (-3.25, 4.4))
     if rd: c.R((-3.25, 4.4), (-3.25, 2.8), "RD", rd, nm="", vt=t(R_(rd)), side=-1 if rl else 1).wire((-3.25, 2.8), (-3.25, 2.5))
     else: c.wire((-3.25, 4.4), (-3.25, 2.5))
-    k = dict(cgd=cgd, cgs=cgs) if 0 else {}
+    if cgd: c.wire((-4.5, 1.6), (-4.5, 2.8)).C((-4.5, 2.8), (-3.25, 2.8), "CGD", cgd, nm="", vt="")
+    if cgs: c.C((-4.5, 1.6), (-4.5, .7), "CGS", cgs, nm="", vt="").wire((-4.5, .7), (-3.25, .7))
     c.NJF((-3.6, 1.6), "Q1", nm="", idss=i0, vp=vp, la=la) if kind == "J" else c.NMOS((-3.6, 1.6), "Q1", nm="", vt=vt, kn=kn, la=la)
     c.wire((-5.4, 1.6), (-4.5, 1.6)).R((-5.4, 1.6), (-5.4, -.8), "RG", rg, nm="", vt=t(R_(rg)))
     if r1: c.R((-5.4, 4.4), (-5.4, 1.6), "R1", r1, nm="", vt=t(R_(r1)), side=-1).wire((-5.4, 4.4), (-3.25, 4.4))

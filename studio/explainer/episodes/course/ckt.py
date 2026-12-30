@@ -53,6 +53,7 @@ class Ckt:
     def NPN(s, c, n="Q1", **k): return s.three("NPN", c, n, **k)
     def PNP(s, c, n="Q1", **k): return s.three("PNP", c, n, **k)
     def NMOS(s, c, n="M1", **k): return s.three("NMOS", c, n, **k)
+    def DMOS(s, c, n="M1", **k): return s.three("DMOS", c, n, **k)
     def PMOS(s, c, n="M1", **k): return s.three("PMOS", c, n, **k)
     def NJF(s, c, n="J1", **k): return s.three("NJF", c, n, **k)
     def OA(s, c, n="U1", up="-", k=1, vs=15, at=None, lo=None, **par):
@@ -349,7 +350,7 @@ class Ckt:
             if p["t"] in ("C", "CP", "D", "Z", "LED", "SCH", "PD", "VAR", "TUN", "SOL"): o["u"] = ref(s._sig(f"V({p['n']})", X, I))
             for k in ("col", "load", "body", "name", "w", "bh"):
                 if k in p["k"]: o[k] = p["k"][k]
-            if p["t"] in ("NPN", "PNP", "NMOS", "PMOS", "NJF", "PJF", "OA", "REG"): o["pins"] = p["pins"]
+            if p["t"] in ("NPN", "PNP", "NMOS", "PMOS", "NJF", "PJF", "DMOS", "IGBT", "OA", "REG"): o["pins"] = p["pins"]
             if p["t"] == "TR": o["pins"] = p["pins"]
             PT.append(o)
         pr = [{**{k: z[k] for k in ("x", "y", "u", "d", "c", "h", "at", "pre")}, **({"off": z["off"]} if z["off"] else {}), "k": z["k"], "r": ref(s._sig(z["q"], X, I))} for z in s.probes]

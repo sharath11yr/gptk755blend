@@ -289,4 +289,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an98 Differential amplifier | 50 m microphone cable on a stage with three pins, brain waves (50 µV under 1 V of hum) |
 | an99 JFET | electret microphone in every headset, hydrophone that hears whales |
 | an100 JFET curves and bias | phaser pedal of a guitar (JFET as remote resistor), constant current diode in LED testers |
-| an101 JFET amplifier | motion sensor on the wall (source follower in the can), piezo strip under the strings of an acoustic guitar |
+| an101 JFET amplifier | motion sensor on the wall (source follower in the can), pH meter in a dairy (glass bulb, over 100 MΩ) |
+| an102 JFET at high frequencies | fin antenna on the car roof (AM), X-ray gun that names the alloy at a scrap yard (FET on the crystal) |
+| an103 MOSFET (enhancement) | quartz watch that runs five years, six million MOSFETs on the glass of a monitor |
+| an104 Depletion MOSFET | starter of a phone charger (hen and egg), 5G antenna (first minus, then 48 V) |
