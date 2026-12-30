@@ -272,3 +272,22 @@ def TUN(peak=.002, fr=455e3, f0=455e3, q=45.5, c1=1e-9, v=12, b=100, m=480, wave
     c.wire((C, 2.4), (C, 2.2)).NPN((C - .35, 1.3), "Q1", nm="", b=b).R((C, .4), (C, -1.0), "RE", 680, nm="", vt="").wire((C, .4), (-2.0, .4)).C((-2.0, .4), (-2.0, -1.0), "CE", 1e-7, nm="", vt="")
     c.R((D, 4.6), (D, 1.3), "R1", 47e3, nm="", vt="").R((D, 1.3), (D, -1.0), "R2", 1e4, nm="", vt="").wire((D, 1.3), (C - 1.25, 1.3)).C((-7.1, 1.3), (D, 1.3), "CI", 1e-8, nm="", vt="").AC((-7.1, 1.3), (-7.1, -1.0), "S", wave or sine(peak, fr), nm="", vt="")
     c.wire((-7.1, -1.0), (D, -1.0)).wire((D, -1.0), (C, -1.0)).wire((C, -1.0), (-2.0, -1.0)).wire((-2.0, -1.0), (B, -1.0)); return c
+def FBK(vi=1.0, A=1000, r1=9000, r2=1000, rl=1000, v=15, fr=None, lab=True, loop=True, wave=None):
+    """an amplifier with the gain A (triangle), its output divided by r1, r2 back to the minus input. fr: a sine instead of a battery"""
+    c = Ckt(); t = lambda s: s if lab else ""; O, D = -.6, -2.6
+    c.OA((-3.8, 3.0), "U1", up="+", vs=v, A=A, tau=1e-12)
+    if fr or wave: c.AC((-6.6, 3.5), (-6.6, 1.0), "S", wave or sine(vi, fr), nm="", vt="")
+    else: c.BAT((-6.6, 3.5), (-6.6, 1.0), "S", vi, nm="", vt=t(f"{vi:g} V"), side=1)
+    c.gnd((-6.6, 1.0)).wire((-6.6, 3.5), (-4.95, 3.5)).wire((-2.55, 3.0), (O, 3.0)).wire((O, 3.0), (1.4, 3.0)).R((1.4, 3.0), (1.4, -1.2), "RL", rl, nm="", vt=t("load")).gnd((1.4, -1.2))
+    if loop: c.R((O, 3.0), (O, .9), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).R((O, .9), (O, -1.2), "R2", r2, nm="", vt=t(eng(r2, "Ω"))).gnd((O, -1.2)).wire((O, .9), (-4.95, .9)).wire((-4.95, .9), (-4.95, 2.5))
+    else: c.gnd((-4.95, 2.5))
+    return c
+def FBB(vs=2.0, fr=1000, A=1000, loop=True, rl=8, v=12, b=100, lab=True):
+    """a class B push-pull stage behind an amplifier A; loop: its output goes back to the minus input (wire below). without the loop A = 1"""
+    k = Ckt(); t = lambda s: s if lab else ""; D, M, B, X = -2.2, 1.6, 1.7, -3.85
+    k.BAT((B, 4.4), (B, M), "V", v, nm="", vt=t(f"+ {v:g} V")).BAT((B, M), (B, -1.2), "W", v, nm="", vt=t(f"− {v:g} V")).wire((D, 4.4), (B, 4.4)).wire((D, -1.2), (B, -1.2)).gnd((B, M))
+    k.NPN((D - .35, 3.1), "Q1", nm="", b=b).PNP((D - .35, .1), "Q2", nm="", b=b).wire((D, 4.4), (D, 4.0)).wire((D, 2.2), (D, M)).wire((D, M), (D, 1.0)).wire((D, -.8), (D, -1.2)).wire((D, M), (-.9, M)).R((-.9, M), (B, M), "RL", rl, nm="", vt=t("speaker"))
+    k.wire((X, 3.1), (D - 1.25, 3.1)).wire((X, 3.1), (X, M)).wire((X, M), (X, .1)).wire((X, .1), (D - 1.25, .1)).AC((-7.15, 2.0), (-7.15, 0), "S", sine(vs, fr), nm="", vt="").gnd((-7.15, 0))
+    if loop: k.OA((-5.1, M), "U1", up="+", k=.8, vs=v, A=A, tau=1e-12).wire((-4.1, M), (X, M)).wire((-7.15, 2.0), (-6.02, 2.0)).wire((-.9, M), (-.9, -1.8)).wire((-.9, -1.8), (-6.02, -1.8)).wire((-6.02, -1.8), (-6.02, 1.2))
+    else: k.wire((-7.15, 2.0), (-7.15, 2.6)).wire((-7.15, 2.6), (-5.4, 2.6)).wire((-5.4, 2.6), (-5.4, M)).wire((-5.4, M), (X, M))
+    return k
