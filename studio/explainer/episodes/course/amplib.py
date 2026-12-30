@@ -193,3 +193,42 @@ def DC2(step=0, wave=None, rb1=6000, rb2=1000, re1=1000, rc1=2700, re2=2000, rc2
     c.wire((C, 2.8), (D - 1.25, 2.8)).PNP((D - .35, 2.8), "Q2", nm="", b=b).R((D, 4.4), (D, 3.7), "RE2", re2, nm="", vt=t(R_(re2))).wire((D, 1.9), (D, 1.4)).R((D, 1.4), (D, -.8), "RC2", rc2, nm="", vt=t(R_(rc2)))
     for a, z in ((X, C), (C, D), (D, B)): c.wire((a, 4.4), (z, 4.4)).wire((a, -.8), (z, -.8))
     return c
+def CLA(vs=0, fr=1000, rl=8, rb=1500, rs=1000, v=12, b=100, lab=True, wave=None, q=None):
+    """class A power stage: the load itself in the collector. The source pushes a base current through 1 k, so the collector current is a clean copy. rest: 6 V, 0.75 A"""
+    c = Ckt(); t = lambda s: s if lab else ""; B, X, C = .6, -5.3, -3.2; c.BAT((B, 4.4), (B, -.8), "V", v, nm="", vt=f"{v:g} V")
+    c.AC((-7.3, 1.2), (-7.3, -.8), "S", wave or sine(vs, fr), nm="", vt="").wire((-7.3, 1.2), (-7.3, 2.0)).C((-7.3, 2.0), (-6.5, 2.0), "C1", 1e-3, nm="", vt="").R((-6.5, 2.0), (X, 2.0), "RS", rs, nm="", vt="", ) .wire((X, 2.0), (X, 1.2)).wire((X, 1.2), (C - 1.25, 1.2))
+    c.R((X, 4.4), (X, 2.0), "RB", rb, nm="", vt=t(R_(rb))).NPN((C - .35, 1.2), "Q1", nm="", b=b).R((C, 4.4), (C, 2.1), "RL", rl, nm="", vt=t(f"{rl:g} Ω")).wire((C, .3), (C, -.8))
+    for a, z in ((X, C), (C, B)): c.wire((a, 4.4), (z, 4.4))
+    c.wire((-7.3, -.8), (C, -.8)).wire((C, -.8), (B, -.8)); return c
+def CLT(vs=0, fr=1000, rl=8, n=1.41, rb=1500, rs=1000, v=12, b=100, lm=2, lab=True, wave=None):
+    """class A with a transformer (n : 1) in the collector: rests at the full battery voltage, 0.75 A, sees n * n * rl"""
+    c = Ckt(); t = lambda s: s if lab else ""; B, X, C = 1.0, -5.6, -3.9; s, E = C + 1.5, -1.0; c.BAT((B, 4.4), (B, -.8), "V", v, nm="", vt=f"{v:g} V")
+    c.AC((-7.4, .9), (-7.4, -.8), "S", wave or sine(vs, fr), nm="", vt="").wire((-7.4, .9), (-7.4, 1.8)).C((-7.4, 1.8), (-6.7, 1.8), "C1", 1e-3, nm="", vt="").R((-6.7, 1.8), (X, 1.8), "RS", rs, nm="", vt="").wire((X, 1.8), (X, .9)).wire((X, .9), (C - 1.25, .9))
+    c.R((X, 4.4), (X, 1.8), "RB", rb, nm="", vt="").NPN((C - .35, .9), "Q1", nm="", b=b).wire((C, 4.4), (C, 3.75)).TR((C + .75, 2.8), "T1", 1 / n).L((C, 3.75), (C, 1.85), "LM", lm, nm="", vt="", hid=1).wire((C, 1.85), (C, 1.8)).wire((C, 0), (C, -.8))
+    c.wire((s, 3.75), (E, 3.75)).R((E, 3.75), (E, 1.85), "RL", rl, nm="", vt=t(f"{rl:g} Ω")).wire((s, 1.85), (E, 1.85)).wire((E, 1.85), (E, -.8)).wire((X, 4.4), (C, 4.4)).wire((C, 4.4), (B, 4.4))
+    c.wire((-7.4, -.8), (C, -.8)).wire((C, -.8), (E, -.8)).wire((E, -.8), (B, -.8)); return c
+def PP(vs=5, fr=1000, rl=8, v=12, b=100, bias=0, lab=True, wave=None, two=True, re=0.05):
+    """push-pull: NPN on top, PNP below, plus and minus v, loudspeaker in the middle. bias = volts between the two bases (two little batteries); the source drives the middle"""
+    c = Ckt(); t = lambda s: s if lab else ""; B, C = 1.0, -3.0; M = 1.6
+    c.BAT((B, 4.4), (B, M), "V", v, nm="", vt=f"+ {v:g} V").BAT((B, M), (B, -1.2), "W", v, nm="", vt=f"− {v:g} V").wire((C, 4.4), (B, 4.4)).wire((C, -1.2), (B, -1.2))
+    c.NPN((C - .35, 3.0), "Q1", nm="Q1", b=b).PNP((C - .35, .2), "Q2", nm="Q2", b=b).wire((C, 4.4), (C, 3.9)).wire((C, 2.1), (C, M)).wire((C, M), (C, 1.1)).wire((C, -.7), (C, -1.2))
+    c.wire((C, M), (-1.6, M)).R((-1.6, M), (B, M), "RL", rl, nm="", vt=t(f"{rl:g} Ω")).gnd((B, M))
+    X = -5.4
+    if bias: c.BAT((X, 3.0), (X, M), "B1", bias / 2, nm="", vt=t(f"{bias / 2:g} V"), side=-1).BAT((X, M), (X, .2), "B2", bias / 2, nm="", vt="")
+    else: c.wire((X, 3.0), (X, M)).wire((X, M), (X, .2))
+    c.wire((X, 3.0), (C - 1.25, 3.0)).wire((X, .2), (C - 1.25, .2)).AC((-7.2, M), (-7.2, -1.2), "S", wave or sine(vs, fr), nm="", vt="").wire((-7.2, M), (X, M)).gnd((-7.2, -1.2)); return c
+def PPX(vs, st, rows, fr=1000, sc=None, **k): return PP(vs, fr=fr, **k).tr(2 / fr, st, per=1 / fr, warm=2 / fr, n=160, dt=1 / fr / 80, rows=[dict(q=q, k=kk, n=n, c=c, lo=lo, hi=hi) for q, kk, n, c, lo, hi in rows], sc=sc or dict(SCO, x=4.9, w=3.6), at="0", ir=.12)
+def PPW(vs, **k):
+    """power balance of the push-pull stage for a sine of vs volts"""
+    import numpy as np
+    c = PP(vs, **k); c.tr(1e-3, per=1e-3, warm=.002, n=200, dt=5e-6); I = lambda q: np.array(c.wave(q)[:200], float); o, a, b = I("I(RL)"), I("I(Q1.C)"), I("I(Q2.C)"); R = k.get("rl", 8)
+    Pin = 12 * (abs(a).mean() + abs(b).mean()); Po = (o ** 2).mean() * R; f = np.fft.rfft(o); th = float(np.sqrt((abs(f[2:20]) ** 2).sum()) / max(abs(f[1]), 1e-12)); return dict(Pin=float(Pin), Pout=float(Po), heat=float(Pin - Po), peak=float(o.max() * R), thd=th * 100, rest=float(a.min()))
+def BARS(items, k=.42, x0=-6.0, dx=2.6, y=.1, w=1.5):
+    """stacked bars: items = [(cue, name, [(value, colour)])]"""
+    out = []
+    for i, (at, name, vs) in enumerate(items):
+        x, yy = x0 + dx * i, y
+        for v, c in vs:
+            if v * k > .05: out.append(dict(k="plate", x=x, y=round(yy + v * k / 2, 3), w=w, h=round(v * k - .04, 3), at=at, c=c)); yy += v * k
+        out.append(txt(name, x, y - .55, at, "white", .46))
+    return out

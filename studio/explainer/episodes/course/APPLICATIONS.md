@@ -308,3 +308,7 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an117 RC coupling | row of 220 nF grains at the slot of a graphics card, size of 10 µF on silicon (45 mm) and why chips have no coupling capacitors |
 | an118 Transformer coupling | 100 V line of a railway station with 20 loudspeakers, tiny 1 to 1 transformers behind every network socket |
 | an119 Direct coupling, drift | thermocouple in the tip of a soldering iron (41 µV per degree), relay that clicks in a hi-fi amplifier 3 s after switching on |
+| an120 Class A | first microphone stage of a phone (1 mW wasted), warm cable TV box at the street with 100 channels |
+| an121 Class A with transformer | small tube amplifier of rock music (26 to 1), Wi-Fi amplifier in a phone with a coil (3.3 V, swings to 6.6 V) |
+| an122 Class B push-pull | arm of a hard disk that swings in and out, walkie-talkie that waits 100 hours instead of 5 |
+| an123 Crossover distortion, class AB | scratchy bird sounds from an LM358, telescope motor that jumps instead of gliding |
