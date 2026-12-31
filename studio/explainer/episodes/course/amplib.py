@@ -559,3 +559,9 @@ def WIE(r=1e4, c=1e-8, rf=2.2e4, rg=1e4, rd=None, lim=10, A=2e5, lab=True):
     if rd: k.R((-1.7, 0), (.2, 0), "RF", rf, nm="", vt=t(eng(rf, "Ω"))).R((.2, 0), (O, 0), "RD", rd, nm="", vt=t(eng(rd, "Ω"))).wire((.2, 0), (.2, -1.45)).wire((O, 0), (O, -1.45)).D((.2, -.75), (O, -.75), "D1", nm="", vt="").D((O, -1.45), (.2, -1.45), "D2", nm="", vt="")
     else: k.R((-1.7, 0), (O, 0), "RF", rf, nm="", vt=t(eng(rf, "Ω")))
     return k.wire((O, 0), (O, 2.0))
+def NRO(rn=900, rp=1000, l=1e-2, c=1e-6, lim=10, A=2e5, lab=True):
+    """tank (L, C and its loss RP side by side) with a negative resistance from an op-amp: -RN (the two lower resistors are equal)"""
+    k = Ckt(); t = lambda s: s if lab else ""; O = 2.6; y = 2.5
+    k.wire((-6.05, y), (-4.98, y)).wire((-4.98, y), (-3.3, y)).wire((-3.3, y), (-2.0, y)).wire((-2.0, y), (-.75, y)).L((-6.05, y), (-6.05, .2), "L1", l, nm="", vt=t(f"{l * 1e3:g} mH"), side=-1).gnd((-6.05, .2)).C((-4.98, y), (-4.98, .2), "C1", c, nm="", vt=t(f"{c * 1e6:g} µF")).gnd((-4.98, .2)).R((-3.3, y), (-3.3, .2), "RP", rp, nm="", vt=t(eng(rp, "Ω"))).gnd((-3.3, .2))
+    k.OA((.4, 2.0), "U1", up="+", vs=lim, A=A, tau=1e-12).wire((1.65, 2.0), (O, 2.0)).wire((O, 2.0), (O, 4.0)).R((O, 4.0), (-2.0, 4.0), "RN", rn, nm="", vt=t(eng(rn, "Ω"))).wire((-2.0, 4.0), (-2.0, y))
+    return k.wire((-.75, 1.5), (-1.2, 1.5)).wire((-1.2, 1.5), (-1.2, 0)).R((-1.2, 0), (-1.2, -1.5), "R2", 1e4, nm="", vt="").gnd((-1.2, -1.5)).R((-1.2, 0), (O, 0), "R1", 1e4, nm="", vt="").wire((O, 0), (O, 2.0))
