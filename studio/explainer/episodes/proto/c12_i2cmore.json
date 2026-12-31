@@ -1,0 +1,1667 @@
+{
+ "id": "c12",
+ "title": "I2C: Read a Real Sensor",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "regs": "A sensor is a cabinet with drawers",
+  "write": "Write: put something into a drawer",
+  "read": "Read: ask, then turn around",
+  "calc": "From three bytes to degrees",
+  "time": "Clock by clock: how long does it take?",
+  "stretch": "Please wait: clock stretching",
+  "rp": "Which resistor is the right one?",
+  "shape": "How it looks, when it's wrong",
+  "stuck": "Help, the bus hangs!",
+  "arb": "Two bosses at the same time",
+  "family": "The family: SMBus and I3C",
+  "d1": "Common doubt: how long can the wires be?",
+  "d2": "Common doubt: what is a 10-bit address?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.0,
+     "y": 2.2,
+     "m": "thermo",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 2.4,
+     "y": 2.4,
+     "m": "train",
+     "s": 0.62,
+     "w": 11,
+     "fl": [
+      [
+       "S",
+       1,
+       "red"
+      ],
+      [
+       "EC",
+       8,
+       "bin"
+      ],
+      [
+       "FA",
+       8,
+       "dec"
+      ],
+      [
+       "S",
+       1,
+       "red"
+      ],
+      [
+       "ED",
+       8,
+       "bin"
+      ],
+      [
+       "data",
+       24,
+       "oct"
+      ],
+      [
+       "P",
+       1,
+       "red"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "one question, and one answer",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "COMMUNICATION PROTOCOLS COMPLETE COURSE",
+   "sub": "Part 12 of 24",
+   "text": "I2C: Read a Real Sensor",
+   "size": 1.0
+  },
+  "regs": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.1,
+     "m": "drawers",
+     "s": 1.3,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 3.2,
+     "t": "D0   who are you?   → 60",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 2.35,
+     "t": "F4   my orders",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 1.5000000000000002,
+     "t": "FA FB FC   temperature",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "BME280: temperature, pressure, humidity",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "write": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.8,
+     "m": "train",
+     "s": 0.95,
+     "fl": [
+      [
+       "S",
+       1,
+       "red",
+       "0.1"
+      ],
+      [
+       "EC",
+       8,
+       "bin",
+       "0.1",
+       "0x76, write"
+      ],
+      [
+       "A",
+       1,
+       "white",
+       "0.1"
+      ],
+      [
+       "F4",
+       8,
+       "dec",
+       "0.2",
+       "drawer"
+      ],
+      [
+       "A",
+       1,
+       "white",
+       "0.2"
+      ],
+      [
+       "27",
+       8,
+       "oct",
+       "0.3",
+       "content"
+      ],
+      [
+       "A",
+       1,
+       "white",
+       "0.3"
+      ],
+      [
+       "P",
+       1,
+       "red",
+       "0.3"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 0.6,
+     "t": "first byte: which drawer?",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 0.6,
+     "t": "second byte: what goes in?",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "0x27 = wake up, and measure all the time",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "read": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.8,
+     "m": "train",
+     "s": 0.98,
+     "fl": [
+      [
+       "S",
+       1,
+       "red",
+       "0.1"
+      ],
+      [
+       "EC",
+       8,
+       "bin",
+       "0.1",
+       "write to 0x76"
+      ],
+      [
+       "FA",
+       8,
+       "dec",
+       "0.2",
+       "drawer FA"
+      ],
+      [
+       "Sr",
+       1,
+       "red",
+       "0.3",
+       "start again"
+      ],
+      [
+       "ED",
+       8,
+       "bin",
+       "0.3",
+       "read"
+      ],
+      [
+       "80 5C 00",
+       24,
+       "oct",
+       "0.4",
+       "3 bytes come"
+      ],
+      [
+       "P",
+       1,
+       "red",
+       "0.5"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.5,
+     "t": "no stop in between: nobody can jump in",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "the boss says NACK after the last byte: enough!",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "calc": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.4,
+     "y": 3.2,
+     "m": "train",
+     "s": 0.6,
+     "nb": 1,
+     "wh": 0,
+     "mn": 0.7,
+     "w": 7.6,
+     "fl": [
+      [
+       "1",
+       1,
+       "dec"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "fp",
+     "x": 1.2,
+     "y": 3.2,
+     "m": "train",
+     "s": 0.6,
+     "nb": 1,
+     "wh": 0,
+     "mn": 0.7,
+     "w": 7.6,
+     "fl": [
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "1",
+       1,
+       "bin"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "1",
+       1,
+       "bin"
+      ],
+      [
+       "1",
+       1,
+       "bin"
+      ],
+      [
+       "1",
+       1,
+       "bin"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "fp",
+     "x": 4.6,
+     "y": 3.2,
+     "m": "train",
+     "s": 0.6,
+     "nb": 1,
+     "wh": 0,
+     "mn": 0.7,
+     "w": 3.8,
+     "fl": [
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.1,
+     "t": "20 bits: 525,760",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "+ correction numbers from the chip itself",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": -3.0,
+     "y": -0.6,
+     "m": "calc",
+     "s": 0.7,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": -0.6,
+     "t": "about 25 °C",
+     "h": 0.7,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "time": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.3,
+     "m": "watch",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 3.2,
+     "t": "6 bytes × 9 beats = 54 beats",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 2.2,
+     "t": "+ start, start again, stop: about 57",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 1.1,
+     "t": "at 100 kHz: 570 µs",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 0.2,
+     "t": "at 400 kHz: 143 µs",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "10 times a second = less than 1 % of the time",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "stretch": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "waves",
+     "w": 11,
+     "u": 0,
+     "g": 1.3,
+     "rows": [
+      [
+       "SCL",
+       "010101010000000001010101",
+       "oct"
+      ],
+      [
+       "SDA",
+       "001100110011111111001100",
+       "dec"
+      ]
+     ],
+     "mv": [
+      [
+       "+0.4",
+       {
+        "u": 0.38
+       },
+       80
+      ],
+      [
+       "0.1",
+       {
+        "u": 0.7,
+        "lin": 1
+       },
+       110
+      ],
+      [
+       "0.2",
+       {
+        "u": 1
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "the chip holds the clock down",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "allowed, but not every boss can wait correctly",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "rp": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.8,
+     "y": 2.4,
+     "m": "res",
+     "s": 0.7,
+     "t": "Rp",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.2,
+     "t": "too small: a chip can't pull 3 mA down any more",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.4,
+     "t": "(3.3 − 0.4) ÷ 3 mA = 970 Ω at least",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.3,
+     "t": "too big: the wire goes up too slowly",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 0.5,
+     "t": "300 ns ÷ (0.85 × 100 pF) = 3.5 kΩ at most",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "100 kHz: 4.7 kΩ       400 kHz: 2.2 kΩ",
+     "h": 0.56,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "shape": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.8,
+     "y": 2.2,
+     "m": "steps",
+     "w": 4.8,
+     "h": 1.8,
+     "lv": 2,
+     "v": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "u": 1,
+     "nm": [
+      "0",
+      "1"
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.4,
+       1.35
+      ],
+      [
+       1.4549999999999998,
+       1.4977141507866811
+      ],
+      [
+       1.51,
+       1.6325933190188737
+      ],
+      [
+       1.565,
+       1.755752745019165
+      ],
+      [
+       1.6199999999999999,
+       1.8682107651235693
+      ],
+      [
+       1.6749999999999998,
+       1.9708972317345184
+      ],
+      [
+       1.73,
+       2.064661201749749
+      ],
+      [
+       1.785,
+       2.1502779569383987
+      ],
+      [
+       1.8399999999999999,
+       2.2284554143118704
+      ],
+      [
+       1.895,
+       2.299839979493234
+      ],
+      [
+       1.95,
+       2.3650218914833965
+      ],
+      [
+       2.005,
+       2.4245401030169242
+      ],
+      [
+       2.06,
+       2.4788867368604417
+      ],
+      [
+       2.1149999999999998,
+       2.528511154900248
+      ],
+      [
+       2.17,
+       1.35
+      ],
+      [
+       2.2249999999999996,
+       1.35
+      ],
+      [
+       2.28,
+       1.35
+      ],
+      [
+       2.335,
+       1.35
+      ],
+      [
+       2.3899999999999997,
+       1.35
+      ],
+      [
+       2.445,
+       1.35
+      ],
+      [
+       2.5,
+       1.35
+      ],
+      [
+       2.5549999999999997,
+       1.4977141507866811
+      ],
+      [
+       2.61,
+       1.6325933190188737
+      ],
+      [
+       2.665,
+       1.755752745019165
+      ],
+      [
+       2.7199999999999998,
+       1.8682107651235693
+      ],
+      [
+       2.775,
+       1.9708972317345184
+      ],
+      [
+       2.83,
+       2.064661201749749
+      ],
+      [
+       2.885,
+       2.1502779569383987
+      ],
+      [
+       2.94,
+       2.2284554143118704
+      ],
+      [
+       2.995,
+       2.299839979493234
+      ],
+      [
+       3.05,
+       2.3650218914833965
+      ],
+      [
+       3.105,
+       2.4245401030169242
+      ],
+      [
+       3.16,
+       2.4788867368604417
+      ],
+      [
+       3.215,
+       2.528511154900248
+      ],
+      [
+       3.27,
+       1.35
+      ],
+      [
+       3.325,
+       1.35
+      ],
+      [
+       3.38,
+       1.35
+      ],
+      [
+       3.435,
+       1.35
+      ],
+      [
+       3.4899999999999998,
+       1.35
+      ],
+      [
+       3.545,
+       1.35
+      ],
+      [
+       3.6,
+       1.35
+      ],
+      [
+       3.655,
+       1.4977141507866811
+      ],
+      [
+       3.71,
+       1.6325933190188737
+      ],
+      [
+       3.765,
+       1.755752745019165
+      ],
+      [
+       3.82,
+       1.8682107651235693
+      ],
+      [
+       3.875,
+       1.9708972317345184
+      ],
+      [
+       3.9299999999999997,
+       2.064661201749749
+      ],
+      [
+       3.985,
+       2.1502779569383987
+      ],
+      [
+       4.04,
+       2.2284554143118704
+      ],
+      [
+       4.095,
+       2.299839979493234
+      ],
+      [
+       4.15,
+       2.3650218914833965
+      ],
+      [
+       4.205,
+       2.4245401030169242
+      ],
+      [
+       4.26,
+       2.4788867368604417
+      ],
+      [
+       4.3149999999999995,
+       2.528511154900248
+      ],
+      [
+       4.37,
+       1.35
+      ],
+      [
+       4.425,
+       1.35
+      ],
+      [
+       4.48,
+       1.35
+      ],
+      [
+       4.535,
+       1.35
+      ],
+      [
+       4.59,
+       1.35
+      ],
+      [
+       4.645,
+       1.35
+      ],
+      [
+       4.699999999999999,
+       1.35
+      ],
+      [
+       4.755,
+       1.4977141507866811
+      ],
+      [
+       4.8100000000000005,
+       1.6325933190188737
+      ],
+      [
+       4.865,
+       1.755752745019165
+      ],
+      [
+       4.92,
+       1.8682107651235693
+      ],
+      [
+       4.975,
+       1.9708972317345184
+      ],
+      [
+       5.029999999999999,
+       2.064661201749749
+      ],
+      [
+       5.085,
+       2.1502779569383987
+      ],
+      [
+       5.140000000000001,
+       2.2284554143118704
+      ],
+      [
+       5.195,
+       2.299839979493234
+      ],
+      [
+       5.25,
+       2.3650218914833965
+      ],
+      [
+       5.305,
+       2.4245401030169242
+      ],
+      [
+       5.359999999999999,
+       2.4788867368604417
+      ],
+      [
+       5.414999999999999,
+       2.528511154900248
+      ],
+      [
+       5.470000000000001,
+       1.35
+      ],
+      [
+       5.525,
+       1.35
+      ],
+      [
+       5.58,
+       1.35
+      ],
+      [
+       5.635,
+       1.35
+      ],
+      [
+       5.6899999999999995,
+       1.35
+      ],
+      [
+       5.744999999999999,
+       1.35
+      ]
+     ],
+     "w": 0.06,
+     "c": "red",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 0.5,
+     "t": "good: clear steps",
+     "h": 0.44,
+     "c": "bin",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 0.5,
+     "t": "bad: like shark fins",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "many modules on one bus: all their resistors add up",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "all wires together: at most 400 pF",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "stuck": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.3,
+     "m": "net",
+     "s": 0.75,
+     "nd": [
+      [
+       "boss",
+       "dec",
+       "",
+       "",
+       2
+      ],
+      [
+       "temp",
+       "red",
+       "holds SDA",
+       "",
+       2
+      ],
+      [
+       "clock",
+       "bin"
+      ],
+      [
+       "screen",
+       "oct"
+      ]
+     ],
+     "wr": [
+      [
+       "SCL",
+       "oct"
+      ],
+      [
+       "SDA",
+       "dec"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.3,
+     "t": "one chip holds SDA low, because it missed a beat",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.1,
+     "t": "cure: 9 beats on SCL, then stop",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.8,
+     "t": "or switch its power off and on",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "arb": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.5,
+     "m": "waves",
+     "w": 11,
+     "u": 0,
+     "g": 1.05,
+     "rows": [
+      [
+       "boss 1",
+       "1011010011",
+       "dec"
+      ],
+      [
+       "boss 2",
+       "1011111111",
+       "bin"
+      ],
+      [
+       "SDA",
+       "1011010011",
+       "white"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       150
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "I let go, but the wire is low → I've lost, I stop",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "nothing is destroyed",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "family": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.5,
+     "m": "battery",
+     "s": 0.9,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.5,
+     "m": "gears",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.9,
+     "t": "SMBus",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.1,
+     "t": "10 – 100 kHz, 35 ms time limit",
+     "h": 0.38,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": -0.6,
+     "t": "extra check byte (PEC)",
+     "h": 0.38,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.9,
+     "t": "I3C",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.1,
+     "t": "12.5 MHz, still 2 wires",
+     "h": 0.38,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": -0.6,
+     "t": "the sensor itself can ring the bell",
+     "h": 0.38,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "both understand many old I2C chips",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.2,
+     "m": "cable",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.8,
+     "t": "one board: always fine",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.9,
+     "t": "1 metre: slow clock, strong pull-up",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.0,
+     "t": "more: take RS-485 or CAN",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "train",
+     "s": 0.75,
+     "w": 11,
+     "fl": [
+      [
+       "11110 A9 A8",
+       7,
+       "hex"
+      ],
+      [
+       "W",
+       1,
+       "dec"
+      ],
+      [
+       "ACK",
+       1,
+       "white"
+      ],
+      [
+       "A7 ... A0",
+       8,
+       "bin"
+      ],
+      [
+       "ACK",
+       1,
+       "white"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "11110 = attention, a longer number follows",
+     "h": 0.48,
+     "c": "hex",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "drawers",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "registers",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "drawers with numbers",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "train",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "read",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "write, start again, read",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "res",
+     "s": 0.45,
+     "t": "4.7 kΩ",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "pull-up",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "not too big or small",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "stretching",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "please wait",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "wrench",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "it hangs",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "9 beats help",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "gears",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "I3C",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "the fast child",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "read",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How warm is it? For you, that's a quick look. |For a chip, it's a small dance on two wires. Start, address, a number, start again, and then the answer comes back. |In this part, we go through this dance, step by step, with a real sensor. And then, we look at everything, that can go wrong.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part twelve. |Read a real sensor.",
+   "cap": ""
+  },
+  {
+   "scene": "regs",
+   "say": "Our sensor is called B M E two eighty. From the outside, it's a tiny metal box. For us, it's a cabinet with drawers. Every drawer has a number, and holds one byte. |In drawer D zero, there's its name. Always the number sixty. |In drawer F four, you put your orders. How exact, how often. |And in F A, F B, and F C, it puts the temperature. It's a big number, so it needs three drawers. |The paper of the chip has a list of all of them. It's called the register map.",
+   "cap": "Registers = drawers with numbers"
+  },
+  {
+   "scene": "write",
+   "say": "First, we give an order. |Start, and the address with the write bit. The chip says yes. |The next byte is the number of the drawer. F four. |And then the content. Two seven. Stop. |That means, wake up, and measure again and again. Nearly all sensors in the world work like this. First the drawer, then the content.",
+   "cap": "Address, drawer, content"
+  },
+  {
+   "scene": "read",
+   "say": "Reading is a bit funny. You must write first! Because the chip has to know, which drawer you want. |Start, and the address with write. |Then the number of the drawer. F A. |And now, without a stop, you give a second start. Then the address again, but this time with read. This is called a repeated start. |From now on, the chip talks, and the boss only gives the beat. Three bytes come out. After every byte, the boss says, yes, go on. |After the last one, it says no more. And stop.",
+   "cap": "Write the drawer number, start again, read"
+  },
+  {
+   "scene": "calc",
+   "say": "What are these three bytes? Put them together, and you get a number with twenty bits. |Five hundred and twenty five thousand, seven hundred and sixty. That's not a temperature yet. |Every sensor is a little different. So in the factory, some correction numbers were written into it. You read them once at the beginning. |Then a formula from the paper gives you the degrees. A ready library does that for you. But now you know, why it reads so many bytes at the start.",
+   "cap": "Raw number + correction = degrees"
+  },
+  {
+   "scene": "time",
+   "say": "How long does this dance take? |The address, the drawer, the address again, and three bytes. That's six bytes, with nine beats each. Fifty four. |With the starts and the stop, about fifty seven beats. |At a hundred kilohertz, that's five hundred and seventy millionths of a second. At four hundred kilohertz, only a quarter of that. |Ten times in every second, that's nothing. The wires are nearly always free for the others.",
+   "cap": "About 0.6 ms at 100 kHz"
+  },
+  {
+   "scene": "stretch",
+   "say": "Sometimes the chip needs a moment, to think. How can it say, please wait? Everything runs with the beat of the boss. |But the clock wire is a rope, too! So the chip simply holds it down. The boss lets go, but the wire stays low. So it waits. |When the chip is ready, it lets go, and the beat goes on. |This is called clock stretching. It's allowed, but not every boss does it right. If your sensor sometimes gives nonsense, try a slower clock.",
+   "cap": "Holding SCL low = please wait"
+  },
+  {
+   "scene": "rp",
+   "say": "How big should the spring be? There are two limits. |If the resistor is too small, the spring is too strong. A chip can surely pull down only three milliamps. So we need at least nine hundred and seventy ohms. |If it's too big, the spring is too weak. The wire is a bucket, and it fills too slowly. At four hundred kilohertz, it must be up in three hundred nanoseconds. With a normal bus, that gives three and a half kiloohms at most. |So the usual values are four point seven kiloohms for slow, and two point two for fast.",
+   "cap": "4.7 kΩ for 100 kHz, 2.2 kΩ for 400 kHz"
+  },
+  {
+   "scene": "shape",
+   "say": "With an oscilloscope, you see it at once. A good signal has clear steps. |A bad one looks like the fins of a shark. It goes up slowly, and it never really reaches the top. |And here's a trap. Every ready module from the shop has its own resistors. Ten modules on one bus, and the spring is ten times too strong. Then remove some of them. |The standard also says, all wires and pins together may not be a bigger bucket than four hundred picofarads.",
+   "cap": "Shark fins = resistor too big or wires too long"
+  },
+  {
+   "scene": "stuck",
+   "say": "Here's the most annoying problem. Suddenly nothing works any more, until you unplug everything. |What happened? The boss was restarted, in the middle of a message. But the chip doesn't know that. It was just saying a zero, and holds the rope down. It waits for the next beat, and it waits forever. |The cure is simple, when you know it. Give nine beats on the clock wire. Then the chip finishes its byte, and lets go. Then a stop. |A good program does that at every start.",
+   "cap": "Stuck bus: 9 clock pulses"
+  },
+  {
+   "scene": "arb",
+   "say": "I two C also allows more than one boss. What if two of them begin at the same moment? |Both send their address. As long as they say the same, nobody notices anything. |Then one of them says one, and the other one says zero. The zero wins, because it pulls the rope. The first one sees, I let go, but the wire is down. Somebody else is here! So it stops at once. |And the winner doesn't even notice it. No time is lost. Remember this trick. CAN lives from it.",
+   "cap": "Arbitration: the zero wins"
+  },
+  {
+   "scene": "family",
+   "say": "I two C has a family. |S M bus lives in laptops, and talks with the battery. It has strict rules. If somebody holds the clock longer than thirty five milliseconds, everybody starts new. So it can't hang forever. |And the young one is I three C. Also two wires, but it can push the wires, too. So it runs at twelve point five megahertz. The addresses are given out by the boss, and a sensor can call by itself, I have something new! |Both can work together with many old chips.",
+   "cap": "SMBus for safety, I3C for speed"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. How long can the wires be? |It was made for one board. With one metre, it often works, if you take a slow clock. But it has no protection against noise. If your sensor is ten metres away, take R S four eight five, or CAN.",
+   "cap": "I2C is for one board"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. I've read about addresses with ten bits. |Yes, that exists. A special beginning says, attention, a longer number follows. Then the rest comes in a second byte. But you'll hardly ever see it. Nearly every chip uses seven bits.",
+   "cap": "Rare: 7 bits are enough"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A sensor is a cabinet with drawers. |To read, you write the number, start again, and read. |The resistor must fit. |A chip can hold the clock, and say, please wait. |If the bus hangs, give nine beats. |And I three C is the fast child. But can we do it with even less? Yes! There's a protocol with only one single wire.",
+   "cap": ""
+  }
+ ]
+}
