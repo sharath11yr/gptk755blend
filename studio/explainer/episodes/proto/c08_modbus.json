@@ -1,0 +1,1297 @@
+{
+ "id": "c08",
+ "title": "Modbus: The Language of the Factory",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "roles": "One asks, all others wait",
+  "address": "Every device has a number",
+  "drawers": "Inside: four cabinets with drawers",
+  "fc": "What shall I do? The function code",
+  "frame": "Now read the message",
+  "answer": "And the answer",
+  "crc": "The check number, step by step",
+  "silence": "Where does a message end?",
+  "write": "Example: switch on a pump",
+  "error": "When something is wrong",
+  "tcp": "The same through the network",
+  "code": "In Python: three lines",
+  "d1": "Common doubt: the manual says register 40001?",
+  "d2": "Common doubt: how do I read a big number?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.3,
+     "w": 9.6,
+     "lines": [
+      "01 03 00 00 00 02 C4 0B"
+     ],
+     "lh": 0.8,
+     "hl": -1,
+     "at": "+0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "\"Number 1, give me your first two values, please!\"",
+     "h": 0.56,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": -0.7,
+     "m": "factory",
+     "s": 0.7,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "COMMUNICATION PROTOCOLS COMPLETE COURSE",
+   "sub": "Part 8 of 24",
+   "text": "Modbus: The Factory Language",
+   "size": 0.73
+  },
+  "roles": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.7,
+     "m": "net",
+     "s": 0.9,
+     "nd": [
+      [
+       "boss",
+       "dec",
+       "PLC",
+       "",
+       2
+      ],
+      [
+       "1",
+       "bin",
+       "sensor"
+      ],
+      [
+       "2",
+       "oct",
+       "pump"
+      ],
+      [
+       "3",
+       "hex",
+       "motor"
+      ]
+     ],
+     "wr": [
+      [
+       "",
+       "dec"
+      ],
+      [
+       "",
+       "oct"
+      ]
+     ],
+     "term": "",
+     "msg": [
+      [
+       0,
+       2,
+       "dec",
+       "0.1",
+       "0.2"
+      ],
+      [
+       2,
+       0,
+       "oct",
+       "0.2"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.8,
+     "t": "nobody talks without being asked",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "address": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.4,
+     "m": "houses",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.6,
+     "t": "1 to 247",
+     "h": 0.56,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": -0.1,
+     "t": "for devices",
+     "h": 0.4,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.6,
+     "t": "0",
+     "h": 0.56,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": -0.1,
+     "t": "all together, no answer",
+     "h": 0.4,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "set it on the device, with switches or a menu",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "drawers": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.1,
+     "y": 2.5,
+     "m": "drawers",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -1.7,
+     "y": 2.5,
+     "m": "drawers",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 1.7,
+     "y": 2.5,
+     "m": "drawers",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": 5.1,
+     "y": 2.5,
+     "m": "drawers",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.1,
+     "y": 0.8,
+     "t": "coils",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -1.7,
+     "y": 0.8,
+     "t": "discrete inputs",
+     "h": 0.4,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.7,
+     "y": 0.8,
+     "t": "input registers",
+     "h": 0.4,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.1,
+     "y": 0.8,
+     "t": "holding registers",
+     "h": 0.4,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.1,
+     "y": 0.15,
+     "t": "1 bit, read + write",
+     "h": 0.32,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -1.7,
+     "y": 0.15,
+     "t": "1 bit, only read",
+     "h": 0.32,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.7,
+     "y": 0.15,
+     "t": "16 bits, only read",
+     "h": 0.32,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.1,
+     "y": 0.15,
+     "t": "16 bits, read + write",
+     "h": 0.32,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "a drawer = a number. That's all a device shows",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "fc": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 3.4,
+     "t": "01  read coils",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 2.78,
+     "t": "02  read discrete inputs",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 2.16,
+     "t": "03  read holding registers",
+     "h": 0.46,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 1.54,
+     "t": "04  read input registers",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 3.4,
+     "t": "05  write one coil",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 2.78,
+     "t": "06  write one register",
+     "h": 0.46,
+     "c": "hex",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 2.16,
+     "t": "15  write many coils",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 1.54,
+     "t": "16  write many registers",
+     "h": 0.46,
+     "c": "hex",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 0.2,
+     "m": "finger",
+     "s": 0.8,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "03 is the one you'll use most",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "frame": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "train",
+     "s": 0.98,
+     "fl": [
+      [
+       "01",
+       8,
+       "dec",
+       "0.1",
+       "address"
+      ],
+      [
+       "03",
+       8,
+       "red",
+       "0.2",
+       "read"
+      ],
+      [
+       "00 00",
+       16,
+       "bin",
+       "0.3",
+       "from drawer 0"
+      ],
+      [
+       "00 02",
+       16,
+       "oct",
+       "0.4",
+       "2 drawers"
+      ],
+      [
+       "C4 0B",
+       16,
+       "hex",
+       "0.5",
+       "check (CRC)"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "8 bytes, and everything is said",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.6"
+    }
+   ]
+  },
+  "answer": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.6,
+     "m": "train",
+     "s": 0.98,
+     "fl": [
+      [
+       "01",
+       8,
+       "dec",
+       "0.1",
+       "it's me"
+      ],
+      [
+       "03",
+       8,
+       "red",
+       "0.1",
+       "I read"
+      ],
+      [
+       "04",
+       8,
+       "white",
+       "0.2",
+       "4 bytes"
+      ],
+      [
+       "00 EA",
+       16,
+       "bin",
+       "0.3",
+       "drawer 0"
+      ],
+      [
+       "02 26",
+       16,
+       "oct",
+       "0.4",
+       "drawer 1"
+      ],
+      [
+       "5B 7D",
+       16,
+       "hex",
+       "0.5",
+       "CRC"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.0,
+     "y": 0.2,
+     "t": "0x00EA = 234  →  23.4 °C",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 0.2,
+     "t": "0x0226 = 550  →  55.0 %",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "the paper of the device says: divide by 10",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "crc": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.2,
+     "w": 10.4,
+     "lines": [
+      "crc = 0xFFFF",
+      "for every byte:",
+      "    crc = crc XOR byte",
+      "    8 times:",
+      "        if the last bit is 1:",
+      "            shift right, XOR 0xA001",
+      "        else:",
+      "            shift right",
+      "send the low byte first, then the high byte"
+     ],
+     "lh": 0.5,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 3
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 6
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "hl": 9
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    }
+   ]
+  },
+  "silence": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.2,
+     "m": "waves",
+     "w": 11,
+     "u": 1,
+     "rows": [
+      [
+       "bus",
+       "11101001011010011111111111101100101101111",
+       "dec"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -0.6,
+       1.0
+      ],
+      [
+       1.7,
+       1.0
+      ]
+     ],
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.7,
+       1.0
+      ],
+      [
+       -0.6,
+       1.0
+      ]
+     ],
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0.55,
+     "y": 0.4,
+     "t": "silence: 3.5 letters",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "at 19,200 bit/s: 3.5 × 11 bits = 2 ms",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "inside of a message: never a gap over 1.5 letters",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "write": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.6,
+     "m": "train",
+     "s": 0.95,
+     "fl": [
+      [
+       "02",
+       8,
+       "dec",
+       "0.1",
+       "pump"
+      ],
+      [
+       "05",
+       8,
+       "red",
+       "0.2",
+       "write one coil"
+      ],
+      [
+       "00 00",
+       16,
+       "bin",
+       "0.3",
+       "coil 0"
+      ],
+      [
+       "FF 00",
+       16,
+       "oct",
+       "0.4",
+       "on"
+      ],
+      [
+       "8C 09",
+       16,
+       "hex",
+       "0.4",
+       "CRC"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": -0.2,
+     "m": "valve",
+     "s": 0.8,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "the pump sends the same message back: done",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "error": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.3,
+     "m": "warn",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 3.2,
+     "t": "01 83 02 C0 F1",
+     "h": 0.62,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 2.1,
+     "t": "83 = 03 + 80: I can't do that",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 1.1,
+     "t": "02 = this drawer doesn't exist",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "no answer at all: wrong address, wrong speed, bad CRC",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "tcp": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.7,
+     "m": "train",
+     "s": 0.95,
+     "fl": [
+      [
+       "header",
+       48,
+       "white",
+       "+0.4",
+       "6 bytes"
+      ],
+      [
+       "01",
+       8,
+       "dec",
+       "+0.4",
+       "unit"
+      ],
+      [
+       "03",
+       8,
+       "red",
+       "+0.4"
+      ],
+      [
+       "00 00",
+       16,
+       "bin",
+       "+0.4"
+      ],
+      [
+       "00 02",
+       16,
+       "oct",
+       "+0.4"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 0.3,
+     "m": "ethernet",
+     "s": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 0.7,
+     "t": "Modbus TCP: port 502",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": -0.3,
+     "t": "no CRC: the network checks it already",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "Modbus RTU = on the serial wire",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.3,
+     "w": 11.2,
+     "lines": [
+      "import minimalmodbus",
+      "sensor = minimalmodbus.Instrument(\"/dev/ttyUSB0\", 1)",
+      "print(sensor.read_register(0, 1), \"degrees\")",
+      "",
+      "23.4 degrees"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 2
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 3
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 5
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.2,
+     "m": "book",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.0,
+     "t": "4xxxx = holding registers",
+     "h": 0.48,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 2.0,
+     "t": "40001 = drawer number 0",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.0,
+     "t": "people count from 1, the wire counts from 0",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "train",
+     "s": 0.7,
+     "w": 9,
+     "fl": [
+      [
+       "register 10",
+       16,
+       "bin"
+      ],
+      [
+       "register 11",
+       16,
+       "oct"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "32 bits = two drawers",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "which half comes first? Look into the manual",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "person",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "one boss",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "asks, others wait",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "houses",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "address",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "1 to 247",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "drawers",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "registers",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "drawers with numbers",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "finger",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "function",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "03 = read",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "shield",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "CRC",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "finds broken bits",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "bell",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "silence",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "3.5 letters = end",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "frame",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Eight numbers go through a factory. Zero one, zero three, zero zero. What does that mean? |It means, number one, give me your first two values, please! |After this part, you can read and write such messages by hand. It's the most used language between machines, since nineteen seventy nine.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part eight. Modbus. |The language of the factory.",
+   "cap": ""
+  },
+  {
+   "scene": "roles",
+   "say": "Modbus has a very simple rule. There's one boss, the client. The others are servers. In old papers, master and slaves. |The boss asks one of them. |This one answers. Then the next question. |Nobody else ever begins to talk. So there can't be any collision on our two wires. That's exactly, what R S four eight five was missing.",
+   "cap": "One client asks, one server answers"
+  },
+  {
+   "scene": "address",
+   "say": "How does a device know, that it's meant? Everyone has a number, like a house. |From one to two hundred and forty seven. |Number zero means, all of you! Then everybody does it, and nobody answers. |You set the number on the device itself, with tiny switches, or in a menu. Two devices with the same number would answer at the same time. That's a classic mistake.",
+   "cap": "Address 1 to 247, 0 means everybody"
+  },
+  {
+   "scene": "drawers",
+   "say": "What can you ask for? Think of four cabinets, full of drawers. |The first one is called coils. In every drawer, there's one bit. A lamp or a motor, on or off. You can read and change it. |The second one holds inputs. One bit too, but you can only read it. A button, or a door. |The third one holds numbers with sixteen bits, only to read. Measurements. |And the last one, holding registers, holds numbers, that you can read and change. Settings, for example. |Every device in the world, that speaks Modbus, looks like that.",
+   "cap": "Coils, inputs, input registers, holding registers"
+  },
+  {
+   "scene": "fc",
+   "say": "And the boss must say, what to do. For that, there's one number. The function code. |One to four mean, read. Every cabinet has its own number. |Five and six mean, write one single drawer. |Fifteen and sixteen write many of them at once. |You don't need to learn all of them. In real life, number three does most of the work. Read holding registers.",
+   "cap": "03 = read holding registers"
+  },
+  {
+   "scene": "frame",
+   "say": "Now you can read the message from the beginning. |Zero one. That's the address. Number one is meant. |Zero three. Read holding registers. |Zero zero, zero zero. Begin at drawer zero. |Zero zero, zero two. Give me two drawers. |And the last two are the check number, a C R C. |Eight bytes. No word too much.",
+   "cap": "Address, function, from where, how many, CRC"
+  },
+  {
+   "scene": "answer",
+   "say": "And here's the answer. |Number one is speaking. I did, what you asked. |Four bytes are coming. |The first drawer holds zero zero, E A. That's two hundred and thirty four. It means, twenty three point four degrees. |The second one holds five hundred and fifty. Fifty five percent humidity. |And how do you know, that you must divide by ten? Only from the paper of the device! Modbus carries numbers. It doesn't know, what they mean.",
+   "cap": "Numbers only. The meaning is in the manual"
+  },
+  {
+   "scene": "crc",
+   "say": "How do you make this check number? It's the long division from part two, only as a small program. |You begin with sixteen ones. |Every byte is mixed in, with X O R. |Then eight times. If the last bit is a one, you shift, and mix in a fixed number. If not, you only shift. |At the end, the low byte goes first. For our question, C four, zero B comes out. If one single bit breaks on the way, the receiver gets another number, and throws the message away.",
+   "cap": "CRC-16, starts with FFFF, low byte first"
+  },
+  {
+   "scene": "silence",
+   "say": "There's no start sign, and no end sign. So how does everybody know, where a message begins? By silence! |If it's quiet for the time of three and a half letters, the message is over. |At nineteen thousand two hundred bits per second, a letter has eleven bits here. That makes about two milliseconds. |And inside of a message, there may be no long gap. So your program must send all of it in one breath.",
+   "cap": "3.5 letters of silence = end"
+  },
+  {
+   "scene": "write",
+   "say": "Now we switch something on. |Number two. That's our pump. |Zero five. Write one coil. |Coil number zero. |F F zero zero means on. Zero zero, zero zero would be off. |The pump starts. And as an answer, it sends exactly the same message back. That means, understood, and done.",
+   "cap": "FF 00 = on, 00 00 = off"
+  },
+  {
+   "scene": "error",
+   "say": "And if you ask for a drawer, that doesn't exist? The device tells you. |Look at the second number. Eighty three. |It's the zero three, with the highest bit set. That means, I can't do that. |The next number says, why. Two means, this address doesn't exist. |But if the check number was wrong, there's no answer at all. The device can't trust the message. So silence tells you something, too.",
+   "cap": "Function + 0x80 = error"
+  },
+  {
+   "scene": "tcp",
+   "say": "Today, many machines hang on the normal network. Does that need a new language? No! |The same message simply travels inside of a network packet, to port five hundred and two. This is called Modbus T C P. |The check number is gone, because the network does this work already. And there's a small header in front. |What we've seen before, on the serial wire, is called Modbus R T U.",
+   "cap": "RTU on the wire, TCP in the network"
+  },
+  {
+   "scene": "code",
+   "say": "And in a program, you don't have to do any of that by hand. There are ready libraries. |You say, which port, and which device number. |Then you read register zero, with one digit behind the point. |And there's the temperature. But now you know, what happens behind this line. And when it doesn't work, you can find the mistake.",
+   "cap": "The library does it, but you understand it"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. The manual says forty thousand and one, but what do I send? |The four in front only means, holding registers. And the first one is number one on paper, but number zero on the wire. So forty thousand and one is address zero. |If your values look shifted by one, this is the reason.",
+   "cap": "40001 on paper = 0 on the wire"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. A drawer has only sixteen bits. What about bigger numbers? |Then the device uses two drawers beside each other. But Modbus doesn't say, which half comes first. Makers do it differently. If you get a crazy number, swap the two halves.",
+   "cap": "Two registers, and maybe swapped"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |One boss asks, and one device answers. |Every device has a number. |Inside, there are drawers with numbers. |The function code says, read, or write. |The C R C protects the message. |And silence is the end. Now we go back onto the board, to very short wires. But there, it gets fast. S P I.",
+   "cap": ""
+  }
+ ]
+}

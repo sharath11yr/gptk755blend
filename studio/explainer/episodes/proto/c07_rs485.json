@@ -1,0 +1,1217 @@
+{
+ "id": "c07",
+ "title": "RS-485: One Kilometre, Many Devices",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "Take the best trick: two wires",
+  "numbers": "How big must the difference be?",
+  "bus": "Many devices on one pair",
+  "ear": "Mouth and ear on the same wires",
+  "half": "Only one may talk",
+  "turn": "Clock by clock: when do I close my mouth?",
+  "full": "Four wires: both at once",
+  "term": "The two resistors",
+  "bias": "What if nobody talks?",
+  "speed": "How far and how fast?",
+  "gnd": "Different grounds in different halls",
+  "where": "Where do you meet it?",
+  "d1": "Common doubt: A and B are swapped on my device?",
+  "d2": "Common doubt: do I need the ground wire?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5,
+     "y": 2.6,
+     "m": "factory",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 5,
+     "y": 2.6,
+     "m": "factory",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.0,
+     "m": "twp",
+     "s": 0.75,
+     "tw": 8,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "1200 m of cable",
+     "h": 0.62,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "2 wires, 32 devices and more",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "COMMUNICATION PROTOCOLS COMPLETE COURSE",
+   "sub": "Part 7 of 24",
+   "text": "RS-485: The Workhorse",
+   "size": 0.96
+  },
+  "idea": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.3,
+     "m": "dif",
+     "nz": 1,
+     "u": 0,
+     "mv": [
+      [
+       "+0.4",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       170
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.75,
+     "t": "A higher than B, or B higher than A",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.1"
+    }
+   ]
+  },
+  "numbers": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.4,
+     "m": "speaker",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.8,
+     "t": "sender: at least 1.5 V",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.8,
+     "y": 2.4,
+     "m": "magnifier",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": 0.8,
+     "t": "receiver: 0.2 V is enough",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "1.5 ÷ 0.2 = 7.5 times reserve",
+     "h": 0.56,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "for long cables, plugs and age",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.4"
+    }
+   ]
+  },
+  "bus": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "net",
+     "s": 0.9,
+     "nd": [
+      [
+       "boss",
+       "dec",
+       "PLC",
+       "",
+       2
+      ],
+      [
+       "1",
+       "bin",
+       "motor"
+      ],
+      [
+       "2",
+       "oct",
+       "pump"
+      ],
+      [
+       "3",
+       "hex",
+       "sensor"
+      ],
+      [
+       "4",
+       "bin",
+       "valve"
+      ],
+      [
+       "5",
+       "oct",
+       "meter"
+      ]
+     ],
+     "wr": [
+      [
+       "A",
+       "dec"
+      ],
+      [
+       "B",
+       "oct"
+      ]
+     ],
+     "term": "120 Ω",
+     "msg": [
+      [
+       0,
+       -1,
+       "dec",
+       "0.1"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.9,
+     "t": "up to 32 unit loads",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "ear": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.0,
+     "y": 2.0,
+     "m": "node",
+     "s": 1.1,
+     "t": "MCU",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.0,
+     "m": "chip",
+     "s": 1.2,
+     "t": "MAX485",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.6,
+     "y": 2.0,
+     "m": "twp",
+     "s": 0.32,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "DI  what I say       RO  what I hear",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "DE = 1: my mouth is open",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "DE = 0: I only listen",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "half": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "net",
+     "s": 0.9,
+     "nd": [
+      [
+       "boss",
+       "dec",
+       "PLC",
+       "",
+       2
+      ],
+      [
+       "1",
+       "bin",
+       "motor"
+      ],
+      [
+       "2",
+       "oct",
+       "pump"
+      ],
+      [
+       "3",
+       "hex",
+       "sensor"
+      ],
+      [
+       "4",
+       "bin",
+       "valve"
+      ],
+      [
+       "5",
+       "oct",
+       "meter"
+      ]
+     ],
+     "wr": [
+      [
+       "A",
+       "dec"
+      ],
+      [
+       "B",
+       "oct"
+      ]
+     ],
+     "term": "120 Ω",
+     "msg": [
+      [
+       0,
+       2,
+       "dec",
+       "0.1",
+       "0.2"
+      ],
+      [
+       2,
+       0,
+       "oct",
+       "0.2",
+       "0.3"
+      ],
+      [
+       3,
+       -1,
+       "red",
+       "0.3"
+      ],
+      [
+       4,
+       -1,
+       "dec",
+       "0.3"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.9,
+     "t": "two at once: both messages are destroyed",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "turn": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.2,
+     "m": "waves",
+     "w": 11,
+     "u": 0,
+     "g": 1.3,
+     "rows": [
+      [
+       "DE",
+       "0111111111111000000000000",
+       "red"
+      ],
+      [
+       "bus",
+       "1110100101011111110010110",
+       "dec"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 0.5,
+        "lin": 1
+       },
+       130
+      ],
+      [
+       "0.3",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       110
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.2,
+     "y": 0.2,
+     "t": "I talk",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0.4,
+     "y": 0.2,
+     "t": "last stop bit finished?",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.2,
+     "t": "the answer",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "too early: my last letter is cut.  Too late: I shout into the answer",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "full": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 3.0,
+     "m": "twp",
+     "s": 0.75,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "twp",
+     "s": 0.75,
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -5.6,
+       3.6
+      ],
+      [
+       -4.2,
+       3.6
+      ]
+     ],
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.2,
+       0.7
+      ],
+      [
+       -5.6,
+       0.7
+      ]
+     ],
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "full duplex: two pairs, nobody has to wait",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "RS-422: one talks, up to 10 listen",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "term": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.8,
+     "m": "net",
+     "s": 0.8,
+     "nd": [
+      [
+       "boss",
+       "dec",
+       "PLC",
+       "",
+       2
+      ],
+      [
+       "1",
+       "bin",
+       "motor"
+      ],
+      [
+       "2",
+       "oct",
+       "pump"
+      ],
+      [
+       "3",
+       "hex",
+       "sensor"
+      ],
+      [
+       "4",
+       "bin",
+       "valve"
+      ],
+      [
+       "5",
+       "oct",
+       "meter"
+      ]
+     ],
+     "wr": [
+      [
+       "A",
+       "dec"
+      ],
+      [
+       "B",
+       "oct"
+      ]
+     ],
+     "term": "120 Ω",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "only at the two ends of the cable",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "short branches: the bus is a line, not a star",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "bias": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.2,
+     "y": 3.0,
+     "m": "res",
+     "s": 0.6,
+     "t": "to + : 523 Ω",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": -4.2,
+     "y": 1.2,
+     "m": "res",
+     "s": 0.6,
+     "t": "to − : 523 Ω",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 3.0,
+     "t": "all mouths closed: difference = 0 V",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 2.1,
+     "t": "that's neither 1 nor 0",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 1.0,
+     "t": "two resistors pull A and B apart",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "failsafe: rest = 1, no ghost letters",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "speed": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.3,
+     "m": "car",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.2,
+     "t": "length × speed should be under 10,000,000",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 2.1,
+     "t": "1200 m   →   about 8,000 bit/s and more",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 1.2,
+     "t": "100 m   →   100,000 bit/s",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 0.3,
+     "t": "10 m   →   1,000,000 bit/s",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "a very careful rule; good cables do more",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.4"
+    }
+   ]
+  },
+  "gnd": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.2,
+     "m": "house",
+     "s": 1.0,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.8,
+     "m": "house",
+     "s": 1.0,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.6,
+     "t": "ground here ≠ ground there",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "allowed on the wires: −7 V to +12 V",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "more than that: isolated transceiver",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": -1.8,
+     "m": "shield",
+     "s": 0.35,
+     "at": "0.3"
+    }
+   ]
+  },
+  "where": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5,
+     "y": 2.6,
+     "m": "factory",
+     "s": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.6,
+     "m": "lamp",
+     "s": 0.8,
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5,
+     "y": 2.6,
+     "m": "houses",
+     "s": 0.75,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -5,
+     "y": 1.0,
+     "t": "motors, robots, solar",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "stage lights (DMX512)",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5,
+     "y": 1.0,
+     "t": "lifts, heating, doors",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "RS-485 is only the wire. The words come from Modbus, DMX, Profibus",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.6,
+     "y": 2.2,
+     "m": "twp",
+     "s": 0.45,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 1.4,
+     "y": 2.2,
+     "m": "warn",
+     "s": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "makers don't agree, which one is A",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "nothing works? Swap the two wires. It breaks nothing",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.2,
+     "m": "cable",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.7,
+     "t": "short, same supply: often works without",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.7,
+     "t": "long, other supply: take a third wire",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "twp",
+     "s": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "A and B",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "only the difference",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "houses",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "a bus",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "32 loads, 256 chips",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "person",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "DE",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "open and close the mouth",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "res",
+     "s": 0.45,
+     "t": "120 Ω",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "ends",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "two resistors",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "ok",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "failsafe",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "rest is a clean 1",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "cable",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "1200 m",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "far and slow",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "bus",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two factory halls. Between them, there's more than a kilometre of cable. |Big motors, welding machines, and lightning outside. And only two thin wires. |And on these two wires, thirty two machines talk with each other, day and night, for years. This is R S four eight five, the workhorse of the industry.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part seven. R S four eight five. |The workhorse of the industry.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "You remember the best trick from part three. Two wires, and always the opposite on them. The noise hits both of them, and disappears in the difference. |R S four eight five does exactly that. The two wires are called A and B. If one of them is higher, that's a one. If the other one is higher, that's a zero. Nobody measures against ground any more.",
+   "cap": "Only the difference between A and B counts"
+  },
+  {
+   "scene": "numbers",
+   "say": "How strong is the signal? |The sender must make a difference of at least one and a half volts. |The receiver has very good ears. A difference of zero point two volts is enough. |So the signal can become more than seven times weaker on its way, and it's still understood. |That's the reserve for a very long cable, for old plugs, and for rain and rust.",
+   "cap": "1.5 V out, 0.2 V is enough"
+  },
+  {
+   "scene": "bus",
+   "say": "Now the second big step. It's a bus. All devices hang on the same two wires, one after the other, like pearls on a chain. |When one talks, all the others hear it. |How many are possible? The standard says, thirty two loads. But modern chips need only one eighth of a load. So with them, up to two hundred and fifty six devices are possible.",
+   "cap": "32 loads, or 256 modern chips"
+  },
+  {
+   "scene": "ear",
+   "say": "Between the microcontroller and the bus, there's again a small translator chip. The most famous one is the MAX four eight five. |D I is, what I want to say. R O is, what I hear. |But there's one more pin, and it's the most important one. D E, driver enable. When it's high, my mouth is open, and I hold the wires. |When it's low, I let go of the wires, and I only listen.",
+   "cap": "DE opens and closes the mouth"
+  },
+  {
+   "scene": "half",
+   "say": "On one pair, only one can talk at a time. So everybody must be polite. |The boss asks. Pump, how much pressure do you have? Then he closes his mouth. |The pump opens its mouth, answers, and closes it again. |If two open their mouths at the same time, they fight on the wire. Both messages are lost. R S four eight five has no rule against that! The protocol above it must take care. That's the next part.",
+   "cap": "Ask, answer, close the mouth"
+  },
+  {
+   "scene": "turn",
+   "say": "This is the place, where most beginners fail. So let's look, clock by clock. |D E goes high, then my letters go out. |Now careful. When the last letter goes into the shift register, it's not yet on the wire! I must wait, until the last stop bit is really gone. There's a flag for that. Transmission complete. |Only then, D E goes low, and the answer can come. |Close it too early, and the last letter is cut off. Too late, and you talk into the answer. Many chips can do that by themselves today.",
+   "cap": "Wait for 'transmission complete', then DE = 0"
+  },
+  {
+   "scene": "full",
+   "say": "If you don't want to take turns, you can use a second pair. |One pair for this direction, one for the other. |That's full duplex, with four wires. But most systems save the copper, and use only two. |And there's a sister called R S four two two. It uses the same voltages, but only one device talks, and up to ten can listen.",
+   "cap": "4 wires = full duplex"
+  },
+  {
+   "scene": "term",
+   "say": "You know the echo from part three. Here, it's really important, because the cable is long. |So there's a resistor of a hundred and twenty ohms at both ends. Not in the middle, and not on every device. |And the cable must be a line, from one device to the next. Every branch is another open end, and makes an echo. So keep the branches short, and never build a star.",
+   "cap": "120 Ω at both ends, no star"
+  },
+  {
+   "scene": "bias",
+   "say": "And there's one more trap. When all mouths are closed, nobody holds the wires. |The difference is zero volts. Is that a one, or a zero? The receiver guesses, and suddenly there are ghost letters. |So at one place of the bus, two resistors pull gently. One pulls one wire up, the other one pulls the second wire down. That gives a small difference. |Now the rest is always a clean one. This is called fail safe. Modern chips have a bit of it inside.",
+   "cap": "Failsafe resistors: rest is a clean 1"
+  },
+  {
+   "scene": "speed",
+   "say": "How fast can it be? There's a simple and careful rule of thumb. |Multiply the length in metres with the bits per second. The result should be under ten millions. |At twelve hundred metres, that's about eight thousand bits per second. With a good cable, even a hundred thousand are possible. |At a hundred metres, a hundred thousand. |At ten metres, one million, and modern chips can do much more. Far and slow, or near and fast. You choose.",
+   "cap": "Metres × bits per second < 10 million"
+  },
+  {
+   "scene": "gnd",
+   "say": "In two different buildings, |the ground isn't on the same height. There can be some volts between them. |R S four eight five can take a lot of that. The wires may lie between minus seven and plus twelve volts, seen from the receiver. |If it's more than that, you take an isolated transceiver. Inside, the signal jumps over a gap, by light or by a magnetic field. No current can flow from one building to the other.",
+   "cap": "−7 to +12 V, or isolate it"
+  },
+  {
+   "scene": "where",
+   "say": "Where do you meet it? |In factories, of course. Drives for motors, robots, and solar plants. |At a concert, the stage lights hang on it, with a protocol called D M X. |In big buildings, there are lifts, heating, and doors. |But remember one thing. R S four eight five only describes the wire and the voltage. It doesn't say, what the letters mean. For that, there's another protocol on top. The most famous one comes next.",
+   "cap": "RS-485 is the road, not the language"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. I connected A to A and B to B, and it doesn't work. |That's a famous mess. Some makers call the wires exactly the other way around. |So if nothing works, just swap the two wires. You can't break anything with that.",
+   "cap": "Try to swap A and B"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. If only the difference counts, can I leave out the ground? |It often seems to work. But if the two grounds run apart too far, the receiver gets out of its range. So lay a third wire for the common reference, or use isolated chips.",
+   "cap": "Better with a reference wire"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Two wires, and only the difference counts. |Many devices share them. |D E opens and closes the mouth. |A hundred and twenty ohms at both ends. |Fail safe makes a clean rest. |And it goes twelve hundred metres. But who may talk now, and what do the letters mean? That's the job of Modbus.",
+   "cap": ""
+  }
+ ]
+}

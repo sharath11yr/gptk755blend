@@ -1,0 +1,1218 @@
+{
+ "id": "c06",
+ "title": "RS-232: UART with Muscles",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Why isn't UART enough?",
+  "level": "Plus and minus instead of 3.3 and 0",
+  "letter": "Example: the letter A, both ways",
+  "chip": "The translator: MAX232",
+  "pump": "How do you get −9 V out of 5 V?",
+  "pins": "The nine pins",
+  "null": "Straight or crossed cable?",
+  "far": "How far and how fast?",
+  "use": "Where do you still find it?",
+  "work": "Example: talk to an old scale",
+  "d1": "Common doubt: USB-TTL cable or USB-RS232 cable?",
+  "d2": "Common doubt: why is a one negative?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.8,
+     "m": "plug",
+     "s": 1.15,
+     "kd": "db9",
+     "ry": 0.35,
+     "mv": [
+      [
+       "+0.5",
+       {
+        "ry": -0.35
+       },
+       170
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "nine pins, two screws, since 1960",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "COMMUNICATION PROTOCOLS COMPLETE COURSE",
+   "sub": "Part 6 of 24",
+   "text": "RS-232: UART with Muscles",
+   "size": 0.83
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.4,
+     "y": 2.0,
+     "m": "node",
+     "s": 1.0,
+     "t": "A",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 5.2,
+     "y": 2.0,
+     "m": "scale",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.3,
+       2.0
+      ],
+      [
+       4.0,
+       2.0
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 3.2,
+     "m": "factory",
+     "s": 0.55,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.3,
+     "t": "10 m of cable, noise everywhere",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.0,
+     "t": "3.3 V becomes weak and dirty",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "idea: speak louder",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "level": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -1.4,
+     "y": 2.0,
+     "m": "steps",
+     "w": 7.0,
+     "h": 2.8,
+     "lv": 3,
+     "v": [
+      0,
+      2,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      2,
+      0
+     ],
+     "u": 1,
+     "nm": [
+      "−9 V",
+      "0 V",
+      "+9 V"
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.9,
+     "y": 1.0,
+     "t": "1  =  −3 to −15 V",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.9,
+     "y": 3.0,
+     "t": "0  =  +3 to +15 V",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.9,
+     "y": 2.0,
+     "t": "−3 to +3 V: nothing",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "letter": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.7,
+     "m": "waves",
+     "w": 11,
+     "u": 1,
+     "rows": [
+      [
+       "UART",
+       "110100000101",
+       "dec"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 0.9,
+     "m": "waves",
+     "w": 11,
+     "u": 1,
+     "rows": [
+      [
+       "RS-232",
+       "001011111010",
+       "oct"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "3.3 V ↔ −9 V        0 V ↔ +9 V",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "same bits, same speed, only upside down and bigger",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "chip": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.2,
+     "y": 2.2,
+     "m": "node",
+     "s": 1.0,
+     "t": "MCU",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.2,
+     "m": "chip",
+     "s": 1.2,
+     "t": "MAX232",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 2.2,
+     "m": "plug",
+     "s": 0.45,
+     "kd": "db9",
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.0,
+       2.7
+      ],
+      [
+       -1.7,
+       2.7
+      ]
+     ],
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.7,
+       2.7
+      ],
+      [
+       3.9,
+       2.7
+      ]
+     ],
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.9,
+       1.7
+      ],
+      [
+       1.7,
+       1.7
+      ]
+     ],
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.7,
+       1.7
+      ],
+      [
+       -4.0,
+       1.7
+      ]
+     ],
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -2.9,
+     "y": 3.2,
+     "t": "0 / 5 V",
+     "h": 0.36,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 3.2,
+     "t": "+9 / −9 V",
+     "h": 0.36,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "2 mouths, 2 ears, up to 120 kbit/s",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.1,
+     "t": "never connect RS-232 directly to a chip!",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.4"
+    }
+   ]
+  },
+  "pump": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 1.8,
+     "m": "bucket",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -2.6,
+     "y": 1.8,
+     "m": "bucket",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 0.4,
+     "t": "fill side by side: 5 V, 5 V",
+     "h": 0.4,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 3.6,
+     "y": 2.9,
+     "m": "bucket",
+     "s": 0.75,
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 3.6,
+     "y": 1.5,
+     "m": "bucket",
+     "s": 0.75,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 0.4,
+     "t": "stack them: 10 V",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "turn it around: −10 V",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "charge pump: 4 small capacitors, 1 µF",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "pins": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.2,
+     "m": "plug",
+     "s": 1.0,
+     "kd": "db9",
+     "hi": "",
+     "mv": [
+      [
+       "0.1",
+       {
+        "hi": "2,3,5"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hi": "7,8"
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hi": "1,4,6,9"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.3,
+     "t": "2 RXD   3 TXD   5 GND",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "7 RTS   8 CTS: may I send?",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "1 DCD   4 DTR   6 DSR   9 RI: for telephone modems",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "null": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 2.4,
+     "m": "laptop",
+     "s": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 5.2,
+     "y": 2.4,
+     "m": "laptop",
+     "s": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.6,
+       3.0
+      ],
+      [
+       -1.0,
+       3.0
+      ],
+      [
+       1.0,
+       2.0
+      ],
+      [
+       3.6,
+       2.0
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.6,
+       2.0
+      ],
+      [
+       -1.0,
+       2.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       3.6,
+       3.0
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.6,
+       1.2
+      ],
+      [
+       3.6,
+       1.2
+      ]
+     ],
+     "w": 0.06,
+     "c": "white",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.2,
+     "y": 3.3,
+     "t": "3",
+     "h": 0.36,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.2,
+     "y": 1.7,
+     "t": "2",
+     "h": 0.36,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.2,
+     "y": 1.7,
+     "t": "2",
+     "h": 0.36,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.2,
+     "y": 3.3,
+     "t": "3",
+     "h": 0.36,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.85,
+     "t": "5 — 5",
+     "h": 0.36,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "two computers: crossed = null modem cable",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "computer and modem: straight cable",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "far": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.2,
+     "m": "cable",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.0,
+     "t": "about 15 m at 20,000 bit/s",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 2.0,
+     "t": "slower → longer",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 1.2,
+     "t": "faster → shorter",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "one wire per direction, no pair: noise still gets in",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "and always only two partners",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "use": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5,
+     "y": 2.6,
+     "m": "factory",
+     "s": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.6,
+     "m": "scale",
+     "s": 0.8,
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5,
+     "y": 2.6,
+     "m": "hospital",
+     "s": 0.7,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -5,
+     "y": 1.0,
+     "t": "machines in factories",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "scales, cash desks",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5,
+     "y": 1.0,
+     "t": "medical devices, labs",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "network switches: the console port",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": -1.6,
+     "m": "ok",
+     "s": 0.35,
+     "at": "0.4"
+    }
+   ]
+  },
+  "work": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.2,
+     "m": "scale",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 2.0,
+     "y": 3.3,
+     "w": 8.2,
+     "lines": [
+      "port = serial.Serial(\"COM3\", 9600,",
+      "         parity=\"N\", stopbits=1)",
+      "port.write(b\"P\\r\\n\")",
+      "print(port.readline())",
+      "b'  1.250 kg\\r\\n'"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 3
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "hl": 5
+       },
+       1
+      ]
+     ],
+     "at": "0.1"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.2,
+     "m": "usb",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.0,
+     "t": "TTL: 3.3 V or 5 V, for boards",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 2.0,
+     "t": "RS-232: ±, plug with 9 pins, for devices",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -2.6,
+     "y": 0.0,
+     "m": "warn",
+     "s": 0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 0.0,
+     "t": "mixing them kills your board",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.2,
+     "m": "phonebook",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 2.4,
+     "t": "from the telegraph: current flows = rest",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 1.3,
+     "t": "a broken wire is noticed at once",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "speaker",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "louder",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "± 3 to 15 V",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "no",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "upside down",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "1 is negative",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "chip",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "MAX232",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "the translator",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "bucket",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "charge pump",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "fill, stack, turn",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "plug",
+     "s": 0.4,
+     "kd": "db9",
+     "hi": "2,3,5",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "2, 3, 5",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "listen, talk, ground",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "cable",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "15 m",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "only two partners",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "level",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Do you know this plug? Nine pins, and two screws. |It's older than the moon landing. And still, you find it in laboratories, at machines, on scales, and in server rooms. |Inside, it speaks our U A R T. But with one very strange change. A one is negative!",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part six. R S two thirty two. |U A R T with muscles.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "Our U A R T works well on one board. But now a machine is ten metres away. |The cable is a big bucket, and there's noise everywhere. |Three point three volts are too weak for that. |What do you do, when somebody is far away? You speak louder! That's the whole idea of R S two thirty two.",
+   "cap": "Far away: speak louder"
+  },
+  {
+   "scene": "level",
+   "say": "It doesn't use three point three volts and zero. It uses plus and minus. |A one is negative, somewhere between minus three, and minus fifteen volts. |A zero is positive, between plus three, and plus fifteen. |Between minus three and plus three, it counts as nothing. So noise has to be bigger than a few volts, before it can hurt. And in the rest, when nobody talks, the wire is negative.",
+   "cap": "1 = negative, 0 = positive"
+  },
+  {
+   "scene": "letter",
+   "say": "Here's the letter A on a normal U A R T wire. |And here's the same letter on R S two thirty two. It's upside down. |High becomes minus nine volts, and low becomes plus nine. |But the start bit, the eight bits, the stop bit, and the speed are exactly the same. So R S two thirty two isn't a new language. It's the same language, in a loud voice.",
+   "cap": "Same bits, upside down and louder"
+  },
+  {
+   "scene": "chip",
+   "say": "A microcontroller can't make minus nine volts. So we need a translator. The most famous one is the MAX two three two. |What you say with zero and five volts, it says with plus and minus nine. |And what comes back from the cable, it makes small and clean again. |Two mouths and two ears are inside. |And please remember. Never connect this plug directly to your chip. Fifteen volts would kill it at once.",
+   "cap": "MAX232 translates between chip and cable"
+  },
+  {
+   "scene": "pump",
+   "say": "But the chip only gets five volts. Where does it take minus nine from? With a very old trick. |A capacitor is a small bucket for electricity. First, it fills them side by side. Every one has five volts. |Then switches put one on top of the other. Now there are ten volts! |And if you connect the full one the other way around, you get minus ten. |This happens many thousand times in a second. It's called a charge pump. That's why you always see four small capacitors around this chip.",
+   "cap": "Charge pump: fill, stack, turn around"
+  },
+  {
+   "scene": "pins",
+   "say": "Now the plug. Nine pins, but you need only three of them. |Two is listening, three is talking, and five is ground. The same three wires as before. |Seven and eight are the please wait wires. You know them from the last part. |The other four are from the time of the telephone modem. It could say, I'm ready. I hear a carrier. The telephone is ringing! Today, most devices leave them empty.",
+   "cap": "You need pins 2, 3 and 5"
+  },
+  {
+   "scene": "null",
+   "say": "Must the cable be crossed? That depends on the partner. |Two computers are the same kind. Both talk on pin three. So the cable must be crossed. Three to two, and two to three. |It has a funny name. Null modem cable, because there's no modem in between. |But a modem was built the other way around, on purpose. There, you take a straight cable. When nothing arrives, try the other cable.",
+   "cap": "Same kind: crossed. Computer to modem: straight"
+  },
+  {
+   "scene": "far",
+   "say": "How far does it go? |The old rule of thumb is about fifteen metres, at twenty thousand bits per second. |If you go slower, the cable can be longer. If you go faster, it must be shorter. |There's still one weak point. Every direction has only one wire, against ground. You know, what that means. The noise can still get in. |And there are always only two partners. For a big factory hall, that's not enough.",
+   "cap": "About 15 m, and only two partners"
+  },
+  {
+   "scene": "use",
+   "say": "It's so old. Why isn't it dead? Because it's simple, and it never lets you down. |Milling machines in factories get their programs with it. |Scales tell the cash desk, how heavy your apples are. |Devices in hospitals and laboratories report their numbers. |And when a big network switch is broken, and nothing works any more, the engineer connects this old cable. The console port always answers.",
+   "cap": "Old, simple, reliable"
+  },
+  {
+   "scene": "work",
+   "say": "Let's read a scale. You have a laptop, and a cable from U S B to R S two thirty two. |A few lines of Python are enough. |First, look into the paper of the scale. Speed, parity, stop bits. It must be the same on both sides. |Then you send the command, that the paper tells you. For many scales, a P means, print the weight. |And one moment later, the answer is there. One point two five kilograms. As plain text!",
+   "cap": "Look up the settings, send the command, read text"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. There are two kinds of U S B cables. Which one do I need? |T T L means, three point three or five volts. That's for boards. R S two thirty two has the plug with nine pins, and it's for devices. |Never mix them. The big voltage of the second one can kill your board.",
+   "cap": "Boards: TTL. Devices: RS-232"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Why is a one negative? That's crazy! |It comes from the time of the telegraph and the teleprinter. The line in rest was never empty, so everybody could see, that it's not broken. Zero volts means, nobody is there. A clever idea, only the sign is unusual.",
+   "cap": "0 V means: nobody is there"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |R S two thirty two is a U A R T, that speaks louder. |A one is negative, a zero is positive. |A MAX two three two translates it. |A charge pump makes the big voltages. |Of the nine pins, you need two, three, and five. |And it goes about fifteen metres, with two partners. But what if you need twelve hundred metres, and thirty two partners? Then there's a brother. R S four eight five.",
+   "cap": ""
+  }
+ ]
+}
