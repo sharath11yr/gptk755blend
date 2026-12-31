@@ -1,0 +1,1405 @@
+{
+ "id": "v01",
+ "title": "What Is Vivado? Install, Licence, First Start",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "what": "What does Vivado do?",
+  "steps": "The five stations of every project",
+  "need": "What do you need?",
+  "tiers": "Which version? The free one is enough",
+  "inst1": "Install, step 1: how?",
+  "inst2": "Step 2: what?",
+  "inst3": "Step 3: where?",
+  "linux": "Only for Linux: the cable driver",
+  "lic1": "The licence, step 1: order it",
+  "lic2": "Step 2: give it to Vivado",
+  "first": "The first start",
+  "d1": "Common doubt: Vivado doesn't start. What's wrong?",
+  "d2": "Common doubt: Vitis, Vivado, what's the difference?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/m_ed1.jpg",
+     "w": 14.3,
+     "zx": 1300,
+     "zy": 480,
+     "zs": 1.4,
+     "mv": [],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "die",
+     "s": 0.8,
+     "dim": 0.75,
+     "show": "-",
+     "rx": -0.45,
+     "till": "0.2",
+     "ways": [
+      [
+       [
+        [
+         113,
+         79
+        ],
+        [
+         100,
+         79
+        ],
+        [
+         100,
+         51
+        ],
+        [
+         60,
+         51
+        ]
+       ],
+       "red",
+       "0.1",
+       40
+      ],
+      [
+       [
+        [
+         60,
+         51
+        ],
+        [
+         60,
+         40
+        ],
+        [
+         86,
+         40
+        ],
+        [
+         86,
+         50
+        ],
+        [
+         90,
+         50
+        ]
+       ],
+       "dec",
+       "0.1+0.8",
+       40
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "arty",
+     "s": 0.95,
+     "led": "1000",
+     "bl": 18,
+     "done": 1,
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "VIVADO COMPLETE COURSE",
+   "sub": "Part 1 of 12",
+   "text": "What Is Vivado?",
+   "size": 1.2
+  },
+  "what": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -4.6,
+     "y": 1.9,
+     "w": 6.4,
+     "lines": [
+      "module blink (",
+      "  input  clk,",
+      "  output led",
+      ");",
+      "  reg [26:0] count = 0;",
+      "  always @(posedge clk)",
+      "    count <= count + 1;",
+      "  assign led = count[26];",
+      "endmodule"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.2,
+       1.9
+      ],
+      [
+       1.0,
+       1.9
+      ]
+     ],
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 4.4,
+     "y": 1.6,
+     "m": "die",
+     "s": 0.62,
+     "dim": 0.6,
+     "show": "L",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.4,
+     "t": "a translator, and an architect",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "steps": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "book",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "1  write",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "your machine as text",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "scope",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "2  simulate",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "try it without a chip",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "slice",
+     "s": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "3  synthesis",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "text becomes tables",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "die",
+     "s": 0.27,
+     "show": "LMD",
+     "dim": 0.4,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "4  implementation",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "find places and roads",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "arty",
+     "s": 0.25,
+     "led": "1111",
+     "done": 1,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "5  load",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "into the real chip",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    }
+   ]
+  },
+  "need": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.9,
+     "m": "laptop",
+     "s": 1.1,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 0.9,
+     "t": "Windows 11 or Linux, 64 bit",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.8,
+     "m": "shelf",
+     "s": 0.9,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.9,
+     "t": "a lot of free disk space",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 4.9,
+     "y": 2.9,
+     "m": "letter",
+     "s": 1.0,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.9,
+     "y": 0.9,
+     "t": "a free AMD account",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "no board? you can still do most of this course",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "tiers": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.6,
+     "y": 3.0,
+     "m": "arty",
+     "s": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.9,
+     "t": "BASIC: 0 $",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.1,
+     "t": "all 7 series chips",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": -0.5,
+     "t": "so also our Artix-7",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 3.0,
+     "m": "factory",
+     "s": 0.9,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.9,
+     "t": "CORE, PRO, ENTERPRISE",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.1,
+     "t": "for companies and very big chips",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.9,
+     "m": "calendar",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.9,
+     "t": "renew once a year",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "inst1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_type.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 381.0,
+        "zy": 243.0,
+        "zs": 1.5
+       },
+       24
+      ],
+      [
+       "0.2",
+       {
+        "zx": 476.5,
+        "zy": 371.0,
+        "zs": 1.5
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       290,
+       210,
+       640,
+       120,
+       "oct",
+       "your AMD account"
+      ],
+      [
+       "0.2",
+       "0.3",
+       329,
+       356,
+       295,
+       30,
+       "bin",
+       "take this",
+       "r"
+      ]
+     ],
+     "mouse": [
+      [
+       "+0.0",
+       1300,
+       960,
+       0
+      ],
+      [
+       "0.3",
+       1574.5,
+       982.5,
+       1
+      ]
+     ],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "inst2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_prod.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 373.5,
+        "zy": 287.0,
+        "zs": 1.5
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       329,
+       272,
+       89,
+       30,
+       "bin",
+       "this one",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.2"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_dev.jpg",
+     "w": 14.3,
+     "zx": 900,
+     "zy": 540,
+     "zs": 1.3,
+     "mv": [],
+     "marks": [
+      [
+       "0.2",
+       "0.3",
+       359,
+       386,
+       102,
+       30,
+       "dec",
+       "our chip is here"
+      ],
+      [
+       "0.3",
+       "0.4",
+       300,
+       470,
+       330,
+       170,
+       "red",
+       "not needed",
+       "r"
+      ],
+      [
+       "0.4",
+       "0.5",
+       359,
+       626,
+       208,
+       30,
+       "oct",
+       "so that it finds your board",
+       "r"
+      ]
+     ],
+     "mouse": [
+      [
+       "+0.0",
+       1300,
+       960,
+       0
+      ],
+      [
+       "0.5",
+       1574.5,
+       982.5,
+       1
+      ]
+     ],
+     "len": 8,
+     "at": "0.2"
+    }
+   ]
+  },
+  "inst3": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_dir.jpg",
+     "w": 14.3,
+     "zx": 900,
+     "zy": 420,
+     "zs": 1.3,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       309,
+       274,
+       189,
+       29,
+       "red",
+       "no spaces in the path",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.2"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_run.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 500,
+     "zs": 1.2,
+     "mv": [],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "at": "0.2"
+    }
+   ]
+  },
+  "linux": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.4,
+     "m": "cable",
+     "s": 1.0,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 2.2,
+     "y": 2.6,
+     "w": 9.6,
+     "lines": [
+      "cd <Vivado>/data/xicom/cable_drivers/lin64/",
+      "   install_script/install_drivers/",
+      "sudo ./install_drivers"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hl": 2
+       },
+       1
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 0.4,
+     "t": "one time only, as administrator",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "lic1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/l_site.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 316.5,
+        "zy": 363.0,
+        "zs": 1.35
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       166,
+       347,
+       301,
+       32,
+       "bin",
+       "no charge",
+       "r"
+      ]
+     ],
+     "mouse": [
+      [
+       "+0.0",
+       1300,
+       960,
+       0
+      ],
+      [
+       "0.2",
+       538.0,
+       507.0,
+       1
+      ]
+     ],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.3"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/l_host.jpg",
+     "w": 14.3,
+     "zx": 700,
+     "zy": 520,
+     "zs": 1.35,
+     "mv": [],
+     "marks": [
+      [
+       "0.3",
+       "0.4",
+       108,
+       430,
+       110,
+       30,
+       "oct",
+       "the number of your computer",
+       "r"
+      ]
+     ],
+     "mouse": [
+      [
+       "+0.0",
+       1300,
+       960,
+       0
+      ],
+      [
+       "0.4",
+       127.5,
+       680.0,
+       1
+      ]
+     ],
+     "len": 8,
+     "at": "0.3"
+    }
+   ]
+  },
+  "lic2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/l_load.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 800,
+        "zy": 330,
+        "zs": 1.5
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "+0.0",
+       "0.1",
+       261,
+       258,
+       155,
+       30,
+       "oct",
+       "in the licence manager",
+       "r"
+      ]
+     ],
+     "mouse": [
+      [
+       "+0.0",
+       1300,
+       960,
+       0
+      ],
+      [
+       "0.1",
+       744.5,
+       313.0,
+       1
+      ]
+     ],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.2"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/l_ok.jpg",
+     "w": 14.3,
+     "zx": 900,
+     "zy": 420,
+     "zs": 1.4,
+     "mv": [],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "at": "0.2",
+     "till": "0.3"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/l_view.jpg",
+     "w": 14.3,
+     "zx": 1000,
+     "zy": 330,
+     "zs": 1.4,
+     "mv": [],
+     "marks": [
+      [
+       "0.3",
+       null,
+       1221,
+       274,
+       104,
+       32,
+       "dec",
+       "then get a new one",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.3"
+    }
+   ]
+  },
+  "first": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/start.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 330,
+        "zy": 470,
+        "zs": 1.5
+       },
+       24
+      ],
+      [
+       "0.2",
+       {
+        "zx": 900,
+        "zy": 470,
+        "zs": 1.5
+       },
+       24
+      ],
+      [
+       "0.3",
+       {
+        "zx": 1450,
+        "zy": 470,
+        "zs": 1.5
+       },
+       24
+      ],
+      [
+       "0.4",
+       {
+        "zx": 960,
+        "zy": 540,
+        "zs": 1
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       70,
+       260,
+       510,
+       330,
+       "bin",
+       "start or open a project",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       610,
+       260,
+       510,
+       330,
+       "oct",
+       "tools without a project",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1150,
+       260,
+       640,
+       330,
+       "dec",
+       "help and videos",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       0,
+       918,
+       1920,
+       160,
+       "red",
+       "the Tcl Console: commands as text"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.4,
+     "m": "warn",
+     "s": 1.1,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.9,
+     "t": "licence file loaded?",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.6,
+     "t": "licence for this computer?",
+     "h": 0.55,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.3,
+     "t": "a year over? make a new one",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.2,
+     "y": 2.2,
+     "m": "die",
+     "s": 0.42,
+     "show": "L",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": -0.4,
+     "t": "Vivado: builds the hardware",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.0,
+     "y": 2.4,
+     "m": "bigchip",
+     "s": 1.0,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": -0.4,
+     "t": "Vitis: writes software for it",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "twist",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "Vivado",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "translator and architect",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "shelf",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "installer",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "only 7 Series: smaller",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "letter",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "licence",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "Basic: free, one year",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "cable",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "driver",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "so that it finds the board",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "laptop",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "start page",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "create, open, manuals",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "book",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "five stations",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "write to load",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "steps",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You write ten lines of text. |A program turns them into wires and switches inside a chip. |And a few minutes later, a real lamp blinks on your table. This program is called Vivado.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Vivado, the complete course. |Part one. What it is, how you get it, and the first start.",
+   "cap": ""
+  },
+  {
+   "scene": "what",
+   "say": "In the F P G A course, we've seen the inside of the chip. Thousands of small tables, flip-flops, and roads between them. |But who sets all these switches? Nobody does it by hand. There are seventeen million of them. |Vivado does it. It's a translator, because it reads your Verilog. And it's an architect, because it decides, which house on the chip does which job. |Vivado comes from the company, that makes the chip. First it was called Xilinx, and since twenty twenty two, it belongs to A M D. So you'll see both names.",
+   "cap": "Vivado: from your text to the chip"
+  },
+  {
+   "scene": "steps",
+   "say": "Every project goes through five stations, always in the same order. |First, you write your machine as text. |Then you simulate it. So you try it on the screen, without any chip. |Then comes the synthesis. The text becomes tables and flip-flops. |Then the implementation. Every table gets a place on the chip, and the roads are built. |And at the end, you load the result into the board. In this course, we walk through these stations, one after the other, click by click.",
+   "cap": "Write, simulate, synthesis, implementation, load"
+  },
+  {
+   "scene": "need",
+   "say": "What do you need? |A normal computer, with Windows eleven, or one of the big Linux systems, like Ubuntu. |Free space on your disk. Vivado is really big. So please look first, if you have some tens of gigabytes free. |And an account on the A M D website. It costs nothing, but without it, you can't download anything. |And the board? It's nice to have. But writing, simulating and building, all of that works without a board.",
+   "cap": ""
+  },
+  {
+   "scene": "tiers",
+   "say": "Vivado exists in several versions. |The smallest one is called Basic, and it costs nothing. |It can build for all chips of the seven series. So also for our Artix seven, without any limit in size. |The others, Core, Pro and Enterprise, cost money. Companies need them, for very big chips. |There's only one new thing, since the version twenty twenty six point one. Also the free version needs a licence file, and you renew it once a year. I'll show you, how.",
+   "cap": "Basic: free, all 7 series chips"
+  },
+  {
+   "scene": "inst1",
+   "say": "On the A M D website, you go to downloads, and take the unified installer for your system. It's a small file. You start it, and this window comes. |At the top, you write the e-mail address and the password of your account. |Below, you take download and install now. Then it only gets the parts, that you really want. |And next.",
+   "cap": "Download and Install Now"
+  },
+  {
+   "scene": "inst2",
+   "say": "Now, it asks for the product. Many names, and beginners often take the first one. |We only need Vivado. |On the next page, you choose the chips. Our Artix seven is in the group, seven series. |Take away the hook from all the others. That makes the download much, much smaller. You can add them later at any time. |Further down, there's install cable drivers. Leave it on. It's needed, so that your computer finds the board. |Then next, and you accept the licence texts.",
+   "cap": "Only Vivado, only 7 Series"
+  },
+  {
+   "scene": "inst3",
+   "say": "The last question is, where. |Leave the folder as it is. One rule is important. There must be no space in the path. A folder, called my programs, with a space in the middle, brings strange errors later. |Then install. And now, you really have time for a coffee. Depending on your internet, it takes one hour, or some hours.",
+   "cap": "No spaces in the folder name"
+  },
+  {
+   "scene": "linux",
+   "say": "If you use Linux, there's one more step. The installer isn't allowed to install the driver for the cable, so you do it by yourself. |You go into this folder, inside of your Vivado folder. |And you start this small script with sudo. One time, and then never again. On Windows, you don't need this.",
+   "cap": "Linux: run install_drivers once"
+  },
+  {
+   "scene": "lic1",
+   "say": "Now the licence. You go to the product licensing page, and sign in with the same account. |In the list, you put one hook at Vivado basic tier license. Behind it, there's written, no charge. Only this one, nothing else. |Then you click on generate node-locked license. Node-locked means, it belongs to one computer. |So the page asks for the host I D. That's a number, that only your computer has. You find it in the licence manager, under view host information. |Next, accept, and a few minutes later, you get an e-mail with a small file.",
+   "cap": "Basic licence: free, for one computer"
+  },
+  {
+   "scene": "lic2",
+   "say": "The file ends with dot L I C. Now start the program, manage A M D licenses. On the left, there's load license. |You click on copy license, and choose the file from your e-mail. |It says, successful. That was all. |Under view license status, you can look at it. Here you also see, when it ends. After one year, you simply make a new one, again for free.",
+   "cap": "Load License → Copy License → .lic file"
+  },
+  {
+   "scene": "first",
+   "say": "And here it is. Vivado, for the first time. It looks empty, but don't be afraid. |On the left, you create a new project, or open an old one. |In the middle, there are tools, that work without a project. For example, the hardware manager. It talks to the board. And the Vivado store, where you get files for boards. |On the right, you find the manuals. |And at the bottom, there's a small window, that many people never use. The T C L console. Everything, that you click, is written there as a command. We'll need it in part twelve.",
+   "cap": "Quick Start, Tasks, Learning Center, Tcl Console"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. I've installed everything, but Vivado doesn't open. |In the new versions, it's nearly always the licence. Without a valid file, the program doesn't start at all. |Look in the licence manager. Is it there? Does it belong to this computer? |And if it worked for a long time, and stops suddenly, then maybe the year is over.",
+   "cap": "No licence, no start"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. In the installer, there was also Vitis. What's that? |With Vivado, you build hardware. Wires, tables, machines. |With Vitis, you write C programs for a processor, that sits inside your F P G A. You only need it, if you've built a processor. In part eleven, we do exactly that.",
+   "cap": "Vivado = hardware, Vitis = software"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Vivado turns your text into a plan for the chip. |You install only the seven series. |The basic licence is free, and you renew it every year. |The cable driver finds the board. |On the start page, everything begins. |And every project has five stations. In the next part, we open our first project, and write the first machine.",
+   "cap": ""
+  }
+ ]
+}

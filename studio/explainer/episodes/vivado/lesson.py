@@ -1,7 +1,7 @@
 "The Vivado course: same stage as the FPGA course, plus our own drawn Vivado windows (win/*.py -> public/vivado)."
 import pathlib, importlib.util, json, sys
-H = pathlib.Path(__file__).parent; _s = importlib.util.spec_from_file_location("fpga_lesson", H.parent / "fpga" / "lesson.py"); _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)
-globals().update({k: v for k, v in vars(_m).items() if not k.startswith("__")}); PARTS = 12
+H = pathlib.Path(__file__).parent; _fs = importlib.util.spec_from_file_location("fpga_lesson", H.parent / "fpga" / "lesson.py"); _fm = importlib.util.module_from_spec(_fs); _fs.loader.exec_module(_fm)
+globals().update({k: v for k, v in vars(_fm).items() if not k.startswith("__")}); PARTS = 12
 POS = json.loads((H / "win" / "pos.json").read_text())
 def title(n, text, size=1.2): return dict(type="title", over="VIVADO COMPLETE COURSE", sub=f"Part {n} of {PARTS}", text=text, size=size)
 def at(win, text, n=0, pad=8):
@@ -18,7 +18,7 @@ def Im(win, t0="+0.0", z=(), marks=(), click=(), till=None, x=0, y=1.6, w=14.3, 
     o = O("img", t0, x, y, src=f"vivado/{win}.jpg", w=w, zx=first[1], zy=first[2], zs=first[3], mv=[[c, dict(zx=a, zy=b, zs=s), 24] for c, a, b, s in z], marks=ms, mouse=mo, len=8, **k)
     if till: o["till"] = till
     o["_c"] = [c for m in ms for c in m[:2] if c] + [c[0] for c in mo]; return o
-class Lesson(_m.Lesson):
+class Lesson(_fm.Lesson):
     def scene(self, i, title, stage, say, key=None, **k):
         if isinstance(say, tuple): say, key = say
         n = say.count("|")
