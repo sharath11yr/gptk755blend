@@ -1,0 +1,1308 @@
+{
+ "id": "c19",
+ "title": "FlexRay: Never a Moment Too Late",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "problem": "What's the problem with CAN?",
+  "idea": "The train station",
+  "cycle": "One round, cut into pieces",
+  "static": "The fixed part, slot by slot",
+  "dyn": "The flexible part: minislots",
+  "two": "Two channels: double safety",
+  "clock": "How do all clocks run together?",
+  "vote": "Every bit is measured 8 times",
+  "frame": "The message",
+  "calc": "Example: how long is a slot?",
+  "start": "Who starts the clock in the morning?",
+  "today": "Where is it, and where does it go?",
+  "d1": "Common doubt: is FlexRay better than CAN?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "carx",
+     "s": 1.05,
+     "bus": "fr",
+     "ry": 0.5,
+     "rx": 0.25,
+     "mv": [
+      [
+       "+0.5",
+       {
+        "ry": 0.8
+       },
+       220
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "steering without a steel rod: one late message = accident",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "COMMUNICATION PROTOCOLS COMPLETE COURSE",
+   "sub": "Part 19 of 24",
+   "text": "FlexRay: Never a Moment Too Late",
+   "size": 0.67
+  },
+  "problem": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.2,
+     "m": "net",
+     "s": 0.75,
+     "nd": [
+      [
+       "brakes",
+       "red"
+      ],
+      [
+       "engine",
+       "dec"
+      ],
+      [
+       "spring",
+       "bin"
+      ],
+      [
+       "lamp",
+       "hex"
+      ]
+     ],
+     "wr": [
+      [
+       "H",
+       "dec"
+      ],
+      [
+       "L",
+       "bin"
+      ]
+     ],
+     "msg": [
+      [
+       0,
+       -1,
+       "red",
+       "+0.4"
+      ],
+      [
+       1,
+       -1,
+       "dec",
+       "+1.4"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "busy? wait.   somebody more important? wait again",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "nobody can say exactly, when my message comes",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "idea": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.4,
+     "y": 2.0,
+     "m": "wheel",
+     "s": 1.2,
+     "seg": [
+      [
+       "static",
+       0.6,
+       "dec"
+      ],
+      [
+       "dynamic",
+       0.28,
+       "bin"
+      ],
+      [
+       "rest",
+       0.12,
+       "soft"
+      ]
+     ],
+     "u": 0,
+     "t": "5 ms",
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 3
+       },
+       300
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 3.8,
+     "y": 2.8,
+     "m": "train",
+     "s": 0.9,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 1.3,
+     "t": "leaves at 0.4 ms. Always.",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 0.4,
+     "t": "full or empty, it doesn't matter",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "cycle": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.2,
+     "y": 2.1,
+     "m": "wheel",
+     "s": 0.95,
+     "seg": [
+      [
+       "static",
+       0.6,
+       "dec"
+      ],
+      [
+       "dynamic",
+       0.28,
+       "bin"
+      ],
+      [
+       "rest",
+       0.12,
+       "soft"
+      ]
+     ],
+     "u": 0.1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 0.55
+       },
+       60
+      ],
+      [
+       "0.2",
+       {
+        "u": 0.86
+       },
+       40
+      ],
+      [
+       "0.3",
+       {
+        "u": 1
+       },
+       30
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 3.2,
+     "t": "static: fixed trains",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 2.1,
+     "t": "dynamic: when needed",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 1.0,
+     "t": "rest: set all the clocks",
+     "h": 0.52,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "64 rounds, counted from 0 to 63, then again",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "static": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.7,
+     "m": "train",
+     "s": 0.95,
+     "u": 0,
+     "fl": [
+      [
+       "1",
+       8,
+       "red",
+       "0.1",
+       "wheel left"
+      ],
+      [
+       "2",
+       8,
+       "dec",
+       "0.1",
+       "wheel right"
+      ],
+      [
+       "3",
+       8,
+       "bin",
+       "0.2",
+       "steering"
+      ],
+      [
+       "4",
+       8,
+       "soft",
+       "0.3",
+       "empty"
+      ],
+      [
+       "5",
+       8,
+       "oct",
+       "0.2",
+       "springs"
+      ],
+      [
+       "6",
+       8,
+       "hex",
+       "0.2",
+       "engine"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "an empty slot is lost time. That's the price",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "no fight, no ID battle, no waiting",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "dyn": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.7,
+     "m": "train",
+     "s": 0.95,
+     "fl": [
+      [
+       "7",
+       2,
+       "soft",
+       "0.1",
+       ""
+      ],
+      [
+       "8",
+       2,
+       "soft",
+       "0.1",
+       ""
+      ],
+      [
+       "9: door open!",
+       16,
+       "bin",
+       "0.2",
+       "has something to say"
+      ],
+      [
+       "10",
+       2,
+       "soft",
+       "0.3",
+       ""
+      ],
+      [
+       "11: diagnosis",
+       14,
+       "oct",
+       "0.3",
+       ""
+      ],
+      [
+       "12",
+       2,
+       "soft",
+       "0.3",
+       ""
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.5,
+     "t": "nothing to say? Only a tiny pause goes by",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "small number = first chance. Like CAN",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "two": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.0,
+     "m": "net",
+     "s": 0.85,
+     "nd": [
+      [
+       "brake",
+       "red",
+       "A + B"
+      ],
+      [
+       "wheel",
+       "dec",
+       "A + B"
+      ],
+      [
+       "steering",
+       "bin",
+       "A + B"
+      ],
+      [
+       "radio",
+       "hex",
+       "A"
+      ]
+     ],
+     "wr": [
+      [
+       "A",
+       "dec"
+      ],
+      [
+       "B",
+       "oct"
+      ]
+     ],
+     "msg": [
+      [
+       0,
+       -1,
+       "red",
+       "0.1"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "the same message on both: one cable may break",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "or different messages: 10 + 10 = 20 Mbit/s",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "clock": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5,
+     "y": 2.6,
+     "m": "watch",
+     "s": 0.75,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -1.7,
+     "y": 2.6,
+     "m": "watch",
+     "s": 0.75,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 1.7,
+     "y": 2.6,
+     "m": "watch",
+     "s": 0.75,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 5,
+     "y": 2.6,
+     "m": "watch",
+     "s": 0.75,
+     "c": "hex",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "+2     −1     +5     0",
+     "h": 0.56,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.0,
+     "t": "throw away the biggest and the smallest",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "the middle of the rest: correct my clock by that",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "vote": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 3.0,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 0.7,
+     "w": 7.6,
+     "fl": [
+      [
+       "1",
+       1,
+       "dec"
+      ],
+      [
+       "1",
+       1,
+       "dec"
+      ],
+      [
+       "0",
+       1,
+       "red"
+      ],
+      [
+       "1",
+       1,
+       "dec"
+      ],
+      [
+       "1",
+       1,
+       "dec"
+      ],
+      [
+       "1",
+       1,
+       "dec"
+      ],
+      [
+       "1",
+       1,
+       "dec"
+      ],
+      [
+       "1",
+       1,
+       "dec"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.9,
+     "t": "one bit, measured 8 times",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.0,
+     "m": "train",
+     "s": 0.7,
+     "nb": 1,
+     "wh": 0,
+     "mn": 0.7,
+     "w": 4.75,
+     "fl": [
+      [
+       "1",
+       1,
+       "dec"
+      ],
+      [
+       "1",
+       1,
+       "dec"
+      ],
+      [
+       "0",
+       1,
+       "red"
+      ],
+      [
+       "1",
+       1,
+       "dec"
+      ],
+      [
+       "1",
+       1,
+       "dec"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 1.0,
+     "t": "4 : 1  →  it's a 1",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "always look at 5 in a row: the majority wins",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.1,
+     "t": "one short lightning can't turn a bit around",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "frame": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.8,
+     "m": "train",
+     "s": 0.98,
+     "fl": [
+      [
+       "signs",
+       5,
+       "red",
+       "0.1",
+       "5 bits"
+      ],
+      [
+       "slot",
+       11,
+       "dec",
+       "0.1",
+       "11 bits"
+      ],
+      [
+       "length",
+       7,
+       "hex",
+       "0.2",
+       "7 bits"
+      ],
+      [
+       "check",
+       11,
+       "oct",
+       "0.2",
+       "11 bits"
+      ],
+      [
+       "round",
+       6,
+       "white",
+       "0.3",
+       "0 – 63"
+      ],
+      [
+       "data",
+       24,
+       "bin",
+       "0.4",
+       "up to 254 bytes"
+      ],
+      [
+       "CRC",
+       14,
+       "oct",
+       "0.5",
+       "24 bits"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.5,
+     "t": "5 bytes of head + data + 3 bytes of check",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "calc": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.4,
+     "m": "calc",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 3.3,
+     "t": "16 bytes of data + 8 = 24 bytes",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 2.4,
+     "t": "× 10 bits = 240 bits",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 1.4,
+     "t": "240 ÷ 10 Mbit/s = 24 µs",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "with some air: 33 µs per slot",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "90 slots in 3 ms",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "start": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.6,
+     "y": 2.4,
+     "m": "node",
+     "s": 1.0,
+     "t": "wheel",
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 2.4,
+     "m": "node",
+     "s": 1.0,
+     "t": "steering",
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 4.6,
+     "y": 2.4,
+     "m": "node",
+     "s": 1.0,
+     "t": "engine",
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.9,
+     "t": "is anybody there? I'll start",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.9,
+     "t": "I hear you. I join",
+     "h": 0.4,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.9,
+     "t": "now it's running: me too",
+     "h": 0.4,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "\"coldstart nodes\": at least two are needed",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "today": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.4,
+     "m": "car",
+     "s": 1.0,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.1,
+     "t": "2006: BMW X5, the springs",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.2,
+     "t": "2008: BMW 7 series, everywhere",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.2,
+     "t": "price: expensive, and hard to plan",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "new cars: CAN FD and Ethernet take over",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.3,
+     "m": "train",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.2,
+     "y": 2.3,
+     "m": "car",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.6,
+     "t": "FlexRay: a train",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.6,
+     "t": "CAN: a taxi",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "always on time       or       only when needed",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "train",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "timetable",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "never too late",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "wheel",
+     "s": 0.36,
+     "seg": [
+      [
+       "static",
+       0.6,
+       "dec"
+      ],
+      [
+       "dynamic",
+       0.28,
+       "bin"
+      ],
+      [
+       "rest",
+       0.12,
+       "soft"
+      ]
+     ],
+     "u": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "one round",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "static, dynamic, rest",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "cable",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "2 channels",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "one may break",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "common clock",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "nobody is the boss",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "scale",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "vote",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "5 samples decide",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "money",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "price",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "expensive to plan",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "cycle",
+  "d1"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Imagine a car, whose brakes and springs are controlled only by wires. No steel rod, no oil. |A message from the wheel sensor may never be late. Not once in ten years. With CAN, you can only say, it comes very, very probably in time. For some engineers, that wasn't enough. So they built FlexRay.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part nineteen. FlexRay. |Never a moment too late.",
+   "cap": ""
+  },
+  {
+   "scene": "problem",
+   "say": "In CAN, everybody speaks, when there's a gap. Most of the time, that's perfect. |But if the bus is busy, you wait. And if somebody more important comes, you wait again. |So you never know exactly, when your message arrives. Sometimes after one millisecond, sometimes after three. If a computer controls the springs of all four wheels together, this shaking makes the car nervous.",
+   "cap": "CAN: the arrival time is never exact"
+  },
+  {
+   "scene": "idea",
+   "say": "FlexRay works like a train station. There's a clock, that goes round and round. One round takes, for example, five milliseconds. |And every device has its own train. It leaves in every round, at exactly the same moment. |It leaves, even if it's empty. Nobody can be late, and nobody can take your place. So you know today, when your message will arrive in ten years. This is called time triggered.",
+   "cap": "Every device has its fixed time"
+  },
+  {
+   "scene": "cycle",
+   "say": "Let's look at one round. |The biggest part is static. Here are the fixed trains, all with the same length. Every device has one or more of them. |The second part is dynamic. Here, you may speak, only if you have something to say. |And the last part is a short rest. In this time, all the devices set their clocks. |The rounds are counted, from zero to sixty three. So you can also say, my train only leaves in every second round.",
+   "cap": "Static, dynamic, rest"
+  },
+  {
+   "scene": "static",
+   "say": "In the fixed part, everybody has a number. |Slot one. The left wheel speaks. Slot two, the right wheel. |Slot three, the steering, and so on. Everybody counts along, and knows, when it's his turn. |If somebody has nothing new, the slot goes by nearly empty. Nobody else may use it. That's the price of safety. |But there's no fight, and no waiting. Ever.",
+   "cap": "Slot number = who may speak"
+  },
+  {
+   "scene": "dyn",
+   "say": "In the flexible part, it's different. The slots here are tiny. |Seven? Nothing to say. Only a very short pause goes by. Eight? Nothing. |Nine? Yes, I've got something! Now the slot grows, as long as the message needs it. |Then it goes on. Ten, nothing. Eleven, a longer message. |If the time of this part is over, the rest must wait for the next round. So the small numbers have the better chance. Just like in CAN.",
+   "cap": "Minislots grow only when needed"
+  },
+  {
+   "scene": "two",
+   "say": "FlexRay can have two channels, A and B. Two complete pairs of wires. |Important devices send the same message on both of them. If one cable is cut, nobody even notices it. |Less important data can use the two channels for different things. Then you have twice the speed. Ten million bits per second on each one. That's twenty times more than a normal CAN network.",
+   "cap": "Channel A and B, 10 Mbit/s each"
+  },
+  {
+   "scene": "clock",
+   "say": "A timetable only works, if all the clocks are equal. But who has the right time? If one device were the boss, and it dies, then everything stops. So FlexRay does it together. |Every device knows, when the others should begin, and it measures, how much too early or too late they are. |Then it throws away the biggest and the smallest number. Maybe this clock is broken. |And it takes the middle of the rest, and corrects itself a little. In every second round. So nobody is the boss, and a single broken clock doesn't disturb anybody.",
+   "cap": "Everyone corrects to the common middle"
+  },
+  {
+   "scene": "vote",
+   "say": "And what about noise? Do you remember the U A R T, that looks at a bit many times? |FlexRay measures every bit eight times. |And it doesn't trust a single measurement. It always looks at five in a row, and takes, what most of them say. Like a small vote. |So one short lightning can't turn a bit around.",
+   "cap": "Majority vote over 5 samples"
+  },
+  {
+   "scene": "frame",
+   "say": "And this is the message. |First some signs, and the number of the slot. |Then the length, and a first check number, only for the head. So important is the head! |Then the number of the round. |Now the data. Up to two hundred and fifty four bytes. CAN has only eight. |And at the end, a big check number with twenty four bits. That's three bytes. A broken message has practically no chance to get through.",
+   "cap": "5 bytes head, 0–254 data, 3 bytes CRC"
+  },
+  {
+   "scene": "calc",
+   "say": "Let's calculate a slot, for sixteen bytes of data. |Plus five for the head, and three for the check. Twenty four bytes. |On the wire, every byte gets two extra bits, so that all clocks stay together. That's ten bits per byte. Two hundred and forty bits. |At ten million bits per second, that's twenty four millionths of a second. |We leave some air for the way through the cable. Let's say, thirty three. Then ninety slots fit into three milliseconds. So ninety messages, that are never late.",
+   "cap": "16 bytes need about 24 µs"
+  },
+  {
+   "scene": "start",
+   "say": "There's one funny question. In the morning, everybody is asleep. Who starts the timetable? |A few devices have a special right. They're called cold start nodes. One of them listens. Nobody there? Then it starts to send, in its own rhythm. |A second one hears that, sets its clock, and joins. |When these two agree, all the others may come, too. |So you need at least two of them. If only one is awake, nothing starts. That's a classic mistake in the laboratory.",
+   "cap": "Two coldstart nodes start the network"
+  },
+  {
+   "scene": "today",
+   "say": "Where can you find it? |In two thousand and six, it came to the road for the first time. In the springs of a B M W X five. |Two years later, a whole car was built around it. |But it's expensive, and before the first message is sent, somebody must plan the complete timetable. If you want to add one device, you plan everything new. |So in new cars, CAN FD and Ethernet do more and more of these jobs. But the idea with the fixed times is still alive. You'll meet it again in Ethernet.",
+   "cap": "Great idea, high price"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Is FlexRay simply the better CAN? |A train isn't better than a taxi. The train is always on time, but somebody must build rails, and make a timetable. The taxi comes, when you call it, but sometimes there's traffic. Take, what your job needs.",
+   "cap": "Fixed time or flexible"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |FlexRay has a timetable. Nobody is ever late. |One round has a fixed part, and a flexible part. |Two channels survive a broken cable. |All the clocks agree together. |Every bit is decided by a vote. |But it's expensive. That was the last one from the car. Now we go to your desk. To the plug, that you use every day, and that nobody really understands. U S B.",
+   "cap": ""
+  }
+ ]
+}

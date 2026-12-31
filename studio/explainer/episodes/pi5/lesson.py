@@ -4,6 +4,11 @@ D = pathlib.Path(__file__).parents[1] / "fpga"
 _s = importlib.util.spec_from_file_location("fpga_lesson", D / "lesson.py"); _f = importlib.util.module_from_spec(_s); _s.loader.exec_module(_f)
 O, F, M, Lb, Ln, Ar, Fl, Cd, S, tour, V = _f.O, _f.F, _f.M, _f.Lb, _f.Ln, _f.Ar, _f.Fl, _f.Cd, _f.S, _f.tour, _f.V
 PARTS = 24
+_Cd = Cd
+def Cd(at, x, y, w, lines, hls=(), **k):
+    "code; hls = [[cue, line], ...] moves the light bar, the first line is 1 (the helper below counts from 0)"
+    if hls: k["mv"] = k.get("mv", []) + [[c, dict(hl=n - 1), 1] for c, n in hls]
+    return _Cd(at, x, y, w, lines, **k)
 class Lesson(_f.Lesson):
     def scene(self, i, title, stage, say, key=None, **k):
         # the board fills the picture: names get a dark plate in front of it

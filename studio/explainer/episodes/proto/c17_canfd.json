@@ -1,0 +1,1348 @@
+{
+ "id": "c17",
+ "title": "CAN FD, CAN XL and Their Languages",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "small": "Eight bytes are too small",
+  "idea": "Why can't we simply go faster?",
+  "fd": "CAN FD: flexible data rate",
+  "clock": "Clock by clock: how much is it?",
+  "mix": "Can old and new live together?",
+  "xl": "And the next one: CAN XL",
+  "lang": "Wires are not yet a language",
+  "obd": "OBD-II: ask your own car",
+  "uds": "UDS: the doctor of the car",
+  "tp": "How does a long text go through 8 bytes?",
+  "j1939": "J1939: trucks and tractors",
+  "open": "CANopen: machines and robots",
+  "d1": "Common doubt: may I send messages into my own car?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.0,
+     "y": 2.2,
+     "m": "plug",
+     "s": 1.1,
+     "kd": "obd",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.0,
+     "y": 2.2,
+     "m": "car",
+     "s": 1.1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "one small plug, and the car tells you everything",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "COMMUNICATION PROTOCOLS COMPLETE COURSE",
+   "sub": "Part 17 of 24",
+   "text": "CAN FD, CAN XL and Their Languages",
+   "size": 0.61
+  },
+  "small": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.2,
+     "m": "parcel",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.1,
+     "t": "new software for one device: 2 MB",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.2,
+     "t": "÷ 8 bytes = 250,000 messages",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.2,
+     "t": "× 250 µs = 63 seconds",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "and a car has up to 100 devices",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "idea": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.6,
+     "m": "train",
+     "s": 0.95,
+     "fl": [
+      [
+       "S",
+       1,
+       "red"
+      ],
+      [
+       "ID: the fight",
+       11,
+       "dec",
+       "0.1",
+       "many speak"
+      ],
+      [
+       "ctrl",
+       9,
+       "hex"
+      ],
+      [
+       "data and check",
+       40,
+       "bin",
+       "0.2",
+       "only one speaks"
+      ],
+      [
+       "ACK, end",
+       9,
+       "dec",
+       "0.1",
+       "many answer"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 0.4,
+     "t": "must be slow",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 0.4,
+     "t": "may be fast!",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "fd": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.7,
+     "m": "train",
+     "s": 0.95,
+     "fl": [
+      [
+       "ID",
+       11,
+       "dec",
+       "+0.3",
+       "500 kbit/s"
+      ],
+      [
+       "FDF",
+       3,
+       "red",
+       "0.1",
+       "I'm new"
+      ],
+      [
+       "BRS",
+       3,
+       "oct",
+       "0.2",
+       "now faster!"
+      ],
+      [
+       "up to 64 bytes",
+       36,
+       "bin",
+       "0.3",
+       "2 to 5 Mbit/s"
+      ],
+      [
+       "CRC",
+       8,
+       "hex",
+       "0.4",
+       "17 or 21 bits"
+      ],
+      [
+       "ACK",
+       4,
+       "dec",
+       "0.4",
+       "slow again"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "8 times more data, and up to 10 times faster",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "lengths: 0 – 8, 12, 16, 20, 24, 32, 48, 64",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "clock": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.4,
+     "m": "watch",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 3.3,
+     "t": "slow part: about 30 bits × 2 µs = 60 µs",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 2.4,
+     "t": "fast part: about 560 bits × 0.5 µs = 280 µs",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 1.4,
+     "t": "64 bytes in 340 µs",
+     "h": 0.54,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "old CAN: 8 × 250 µs = 2,000 µs",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "about 6 times faster in real life",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "mix": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.4,
+     "y": 2.3,
+     "m": "node",
+     "s": 1.1,
+     "t": "CAN FD",
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.4,
+     "y": 2.3,
+     "m": "node",
+     "s": 1.1,
+     "t": "old CAN",
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.2,
+       2.3
+      ],
+      [
+       3.2,
+       2.3
+      ]
+     ],
+     "w": 0.06,
+     "c": "white",
+     "glow": 0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.8,
+     "t": "understands both",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.8,
+     "t": "cries: error!",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "one old device destroys every FD message",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "xl": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 3.2,
+     "t": "CAN",
+     "h": 0.56,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 3.2,
+     "t": "CAN FD",
+     "h": 0.56,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 3.2,
+     "t": "CAN XL",
+     "h": 0.56,
+     "c": "hex",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 2.3,
+     "t": "8 bytes",
+     "h": 0.5,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.3,
+     "t": "64 bytes",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 2.3,
+     "t": "2,048 bytes",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 1.4,
+     "t": "1 Mbit/s",
+     "h": 0.44,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 1.4,
+     "t": "up to 5 – 8 Mbit/s",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 1.4,
+     "t": "up to 20 Mbit/s",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "a whole Ethernet message fits into one CAN XL message",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "lang": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.2,
+     "m": "phonebook",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.2,
+     "t": "cars, for the mechanic: OBD-II, UDS",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.3,
+     "t": "trucks, tractors, ships: J1939",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.4,
+     "t": "machines, robots, lifts: CANopen",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "the same wires, the same frames, other dictionaries",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "obd": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.4,
+     "y": 2.6,
+     "m": "plug",
+     "s": 0.6,
+     "kd": "obd",
+     "hi": "6,14",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 1.6,
+     "y": 3.0,
+     "m": "train",
+     "s": 0.6,
+     "w": 13,
+     "fl": [
+      [
+       "7DF",
+       11,
+       "dec",
+       "0.1",
+       "to all"
+      ],
+      [
+       "02",
+       8,
+       "white",
+       "0.1",
+       "2 bytes"
+      ],
+      [
+       "01",
+       8,
+       "oct",
+       "0.2",
+       "live value"
+      ],
+      [
+       "0C",
+       8,
+       "bin",
+       "0.2",
+       "engine speed"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 1.6,
+     "y": 1.4,
+     "m": "train",
+     "s": 0.6,
+     "w": 13,
+     "fl": [
+      [
+       "7E8",
+       11,
+       "red",
+       "0.3",
+       "the engine"
+      ],
+      [
+       "04",
+       8,
+       "white",
+       "0.3",
+       "4 bytes"
+      ],
+      [
+       "41 0C",
+       16,
+       "oct",
+       "0.3",
+       "my answer"
+      ],
+      [
+       "1A F8",
+       16,
+       "bin",
+       "0.4",
+       "the number"
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "0x1AF8 = 6904   →   ÷ 4 = 1,726 turns per minute",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "pins 6 and 14 = CAN high and CAN low",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "uds": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.3,
+     "m": "hospital",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -0.8,
+     "y": 3.4,
+     "t": "10",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -0.8,
+     "y": 2.5999999999999996,
+     "t": "22",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -0.8,
+     "y": 1.7999999999999998,
+     "t": "27",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -0.8,
+     "y": 0.9999999999999996,
+     "t": "34 36",
+     "h": 0.5,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 3.4,
+     "t": "open a special session",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 2.5999999999999996,
+     "t": "read a value by its name",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 1.7999999999999998,
+     "t": "show me the secret key",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 0.9999999999999996,
+     "t": "load new software",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "yes = number + 40       no = 7F and a reason",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.5"
+    }
+   ]
+  },
+  "tp": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -1.4,
+     "y": 3.4,
+     "m": "train",
+     "s": 0.42,
+     "w": 13,
+     "fl": [
+      [
+       "1",
+       8,
+       "dec",
+       "0.1",
+       ""
+      ],
+      [
+       "I have 20 bytes, here are 6",
+       48,
+       "white",
+       "0.1",
+       ""
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": -1.4,
+     "y": 2.4,
+     "m": "train",
+     "s": 0.42,
+     "w": 13,
+     "fl": [
+      [
+       "3",
+       8,
+       "bin",
+       "0.2",
+       ""
+      ],
+      [
+       "go on, everything is fine",
+       48,
+       "white",
+       "0.2",
+       ""
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": -1.4,
+     "y": 1.4,
+     "m": "train",
+     "s": 0.42,
+     "w": 13,
+     "fl": [
+      [
+       "2 1",
+       8,
+       "oct",
+       "0.3",
+       ""
+      ],
+      [
+       "next 7 bytes",
+       48,
+       "white",
+       "0.3",
+       ""
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -1.4,
+     "y": 0.3999999999999999,
+     "m": "train",
+     "s": 0.42,
+     "w": 13,
+     "fl": [
+      [
+       "2 2",
+       8,
+       "oct",
+       "0.4",
+       ""
+      ],
+      [
+       "last 7 bytes",
+       48,
+       "white",
+       "0.4",
+       ""
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 3.4,
+     "t": "first frame",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 2.4,
+     "t": "flow control",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 1.4,
+     "t": "part 1",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.4,
+     "t": "part 2",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "ISO-TP: up to 4,095 bytes, cut into pieces",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "j1939": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 2.7,
+     "m": "car",
+     "s": 0.7,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 1.2,
+     "y": 2.9,
+     "m": "train",
+     "s": 0.72,
+     "w": 13,
+     "fl": [
+      [
+       "3",
+       3,
+       "red",
+       "0.1",
+       "priority"
+      ],
+      [
+       "F004",
+       18,
+       "dec",
+       "0.2",
+       "what: engine"
+      ],
+      [
+       "01",
+       8,
+       "bin",
+       "0.3",
+       "who"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "bytes 4 and 5:  0x1368 = 4968  × 0.125  =  621 turns per minute",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.0,
+     "t": "29-bit names, usually 250 kbit/s",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "every maker uses the same dictionary",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.5"
+    }
+   ]
+  },
+  "open": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 2.5,
+     "m": "gears",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -1.6,
+     "y": 3.4,
+     "t": "NMT  000",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -1.6,
+     "y": 2.55,
+     "t": "PDO  180 + n",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -1.6,
+     "y": 1.7,
+     "t": "SDO  600 + n",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -1.6,
+     "y": 0.8500000000000001,
+     "t": "heartbeat  700 + n",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 3.4,
+     "t": "start! stop!",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 2.55,
+     "t": "fast live values",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 1.7,
+     "t": "read and write settings",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 0.8500000000000001,
+     "t": "I'm alive",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "n = the number of the device, 1 to 127",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.2,
+     "m": "warn",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.8,
+     "t": "read: yes, with the engine in park",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.8,
+     "t": "write unknown messages: never while driving",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "gears",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "CAN FD",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "two speeds, 64 bytes",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "parcel",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "CAN XL",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "2,048 bytes",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "plug",
+     "s": 0.45,
+     "kd": "obd",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "OBD-II",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "7DF asks, 7E8 answers",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "hospital",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "UDS",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "the workshop",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "car",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "J1939",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "trucks and tractors",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "belt",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "CANopen",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "machines and robots",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "fd",
+  "d1"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Look under the steering wheel. There's a plug like this one. |In nearly every car in the world. |A mechanic puts in a cable, and the car says, my engine is too hot, and cylinder three has a problem. How does that work? And what did they do, when eight bytes weren't enough any more? That's today.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part seventeen. |CAN FD, CAN XL, and their languages.",
+   "cap": ""
+  },
+  {
+   "scene": "small",
+   "say": "Where's the problem with the old CAN? Imagine, one device in the car gets a new software. |Two million bytes. |With eight bytes in each message, that's a quarter of a million messages. |At five hundred kilobits, that takes more than a minute, even if nobody else is speaking. |And that's only one device of many! A whole car would stand in the workshop for hours.",
+   "cap": "Updates take minutes with classic CAN"
+  },
+  {
+   "scene": "idea",
+   "say": "Why can't we just use a faster clock? Because of the fight at the beginning. |While many speak at once, every bit must travel to the end and back. The same is true for the answer at the end. This part must stay slow. |But look at the middle! There, the fight is over. Only one is speaking, and all the others are quiet. Nobody has to wait for anybody. So this part may run much faster. That's the whole idea!",
+   "cap": "Only the middle may be fast"
+  },
+  {
+   "scene": "fd",
+   "say": "That's CAN FD. Flexible data rate. The beginning is like before. |Then comes one bit, that says, attention, I'm a new message. |And another one says, now we switch the gear! |The data flies with two to five million bits per second. And instead of eight, there are up to sixty four bytes. |The check number is longer, too. And for the answer, everybody goes back to the slow gear. |But not every length is possible. After eight comes twelve, then sixteen, and so on, up to sixty four.",
+   "cap": "64 bytes, and a second gear"
+  },
+  {
+   "scene": "clock",
+   "say": "Let's count it. We take five hundred kilobits for the slow gear, and two million for the fast one. |The slow part has about thirty bits. That's sixty millionths of a second. |The fast part has five hundred and twelve bits of data, plus check and stuff bits. About five hundred and sixty. That's two hundred and eighty. |Together, sixty four bytes in three hundred and forty microseconds. |The old CAN needs eight messages for that, and two thousand microseconds. So it's about six times faster.",
+   "cap": "64 bytes: 340 µs instead of 2,000 µs"
+  },
+  {
+   "scene": "mix",
+   "say": "Can you mix old and new devices on the same wires? |A new one understands both. No problem. |But an old one doesn't know the new sign. It thinks, that's a mistake, and sends its alarm. |So one single old device destroys every new message. That's why cars have different networks, with a translator between them. It's called a gateway.",
+   "cap": "No classic nodes on an FD bus"
+  },
+  {
+   "scene": "xl",
+   "say": "And the family grows. The first CAN has eight bytes, and one million bits per second. |CAN FD has sixty four, and up to eight million. |CAN XL is the youngest. Two thousand and forty eight bytes, and up to twenty million bits per second. |That's so big, that a complete Ethernet message fits inside. The standard was finished in twenty twenty four, so you'll find it only in future cars.",
+   "cap": "8, 64, 2048 bytes"
+  },
+  {
+   "scene": "lang",
+   "say": "CAN only carries bytes. What they mean, is another question. So on top of CAN, there are languages. |For the mechanic of a car, there's O B D two, and U D S. |For trucks, tractors, and ships, there's J nineteen thirty nine. |And for machines, robots, and lifts, CAN open. |All of them use the same wires, and the same messages. Only the dictionary is different. Let's look into each one.",
+   "cap": "Higher layers give the bytes a meaning"
+  },
+  {
+   "scene": "obd",
+   "say": "O B D two is a law. Every car must answer some questions. Let's ask, how fast does the engine turn? |The name seven D F means, everybody listen. Two bytes follow. |Zero one means, give me a live value. And zero C is the engine speed. |The engine answers with the name seven E eight. Zero one becomes forty one. That's the sign for an answer. |Then the number. One A F eight is six thousand nine hundred and four. Divided by four, that's one thousand seven hundred and twenty six turns per minute. |In the plug, you find CAN on the pins six and fourteen. With a small module for a few dollars, you can do that with your own car.",
+   "cap": "7DF asks, 7E8 answers"
+  },
+  {
+   "scene": "uds",
+   "say": "O B D two only knows some hundred values. The workshop needs more. For that, there's U D S. |One zero opens a special session. |Two two reads a value. For example the number of your car. |Two seven asks for the key. The device gives a riddle, and only the right tool knows the answer. So nobody can simply change your brakes. |With three four and three six, new software comes in. |If the answer is yes, it adds forty to the number. If it's no, it begins with seven F, and tells you the reason.",
+   "cap": "Session, read, unlock, flash"
+  },
+  {
+   "scene": "tp",
+   "say": "But the number of your car has seventeen letters. How do they fit into eight bytes? They're cut into pieces. |The first message says, I've got twenty bytes for you, and here are the first six. |The other side answers, go on, I'm ready. |Then come the pieces, with a number. Piece one, with seven bytes. |Piece two. Six, plus seven, plus seven, is twenty. Done! |This is called I S O T P. It can carry up to four thousand and ninety five bytes.",
+   "cap": "ISO-TP: first, flow control, pieces"
+  },
+  {
+   "scene": "j1939",
+   "say": "In a truck, the engine, the gears, and the trailer often come from different makers. So they need one common dictionary. J nineteen thirty nine. The name has twenty nine bits, cut into three pieces. |Three bits of priority. |Then a number, that says, what it is. F zero zero four is the engine. |And the last byte says, who is talking. |Inside, every place is fixed. Bytes four and five are the engine speed. Times one eighth, that's six hundred and twenty one turns. |So a trailer from India understands an engine from Germany.",
+   "cap": "29 bits: priority, what, who"
+  },
+  {
+   "scene": "open",
+   "say": "And in machines, there's CAN open. Here, every device has a number, from one to a hundred and twenty seven. |With the name zero, the boss starts and stops all of them. |P D Os carry the fast live values. Where's the robot's arm, right now? |S D Os read and write the settings. Slowly, but with an answer. |And every device sends a heartbeat. I'm alive, I'm alive. If it stops, the boss knows, somebody is dead. |The number of the device is simply added to the name. So you see at once, who's talking.",
+   "cap": "NMT, PDO, SDO, heartbeat"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. May I play with my own car? |Reading over the plug is fine, while the car is parked. But never send messages, that you don't understand, and never while driving. The brakes listen on the same wires. Learn on your table, with two boards.",
+   "cap": "Read when parked, never guess"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |CAN FD switches into a higher gear, and carries sixty four bytes. |CAN XL carries two thousand. |With O B D two, you ask your own car. |With U D S, the workshop heals it. |Trucks speak J nineteen thirty nine. |And machines speak CAN open. But does a window switch really need such a strong network? No. It has a small, cheap brother, with one single wire. LIN. That's next.",
+   "cap": ""
+  }
+ ]
+}

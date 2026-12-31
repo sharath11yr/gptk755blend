@@ -1,0 +1,1213 @@
+{
+ "id": "c18",
+ "title": "LIN: The Cheap Little Brother",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Why not CAN everywhere?",
+  "boss": "One commander, and up to 15 others",
+  "wire": "One wire with 12 volts",
+  "frame": "The message: a question and an answer",
+  "sync": "How to work without a crystal",
+  "pid": "The name, and two bits for safety",
+  "table": "The timetable",
+  "clock": "Clock by clock: how long is one message?",
+  "window": "Project: the window of a car",
+  "sleep": "Good night, car",
+  "cmp": "The two brothers",
+  "d1": "Common doubt: can I use LIN at home?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "carx",
+     "s": 1.05,
+     "bus": "lin",
+     "ry": 0.5,
+     "rx": 0.25,
+     "mv": [
+      [
+       "+0.5",
+       {
+        "ry": 0.8
+       },
+       220
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "one wire, a few cents, slow, and good enough",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "COMMUNICATION PROTOCOLS COMPLETE COURSE",
+   "sub": "Part 18 of 24",
+   "text": "LIN: The Cheap Little Brother",
+   "size": 0.81
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.3,
+     "m": "money",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.3,
+     "m": "money",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.6,
+     "t": "CAN: 2 wires, a crystal, a CAN block",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.6,
+     "t": "LIN: 1 wire, no crystal, a UART",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "millions of cars × dozens of small jobs",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "boss": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.9,
+     "m": "net",
+     "s": 0.85,
+     "nd": [
+      [
+       "door",
+       "dec",
+       "commander",
+       "",
+       2
+      ],
+      [
+       "window",
+       "bin"
+      ],
+      [
+       "mirror",
+       "oct"
+      ],
+      [
+       "lock",
+       "hex"
+      ],
+      [
+       "switch",
+       "red"
+      ]
+     ],
+     "wr": [
+      [
+       "LIN",
+       "dec"
+      ]
+     ],
+     "msg": [
+      [
+       0,
+       -1,
+       "dec",
+       "0.1"
+      ],
+      [
+       1,
+       -1,
+       "bin",
+       "0.2"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "commander: \"window, tell me your position!\"",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "window: \"I'm half open\"",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "wire": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.2,
+     "y": 2.3,
+     "m": "steps",
+     "w": 5.6,
+     "h": 2.0,
+     "lv": 2,
+     "v": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     "u": 1,
+     "nm": [
+      "0 V",
+      "12 V"
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 3.8,
+     "y": 2.8,
+     "m": "res",
+     "s": 0.6,
+     "t": "1 kΩ",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 1.7,
+     "t": "in the commander (others: 30 kΩ)",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "over 60 % of the battery = 1,  under 40 % = 0",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "again a bell rope: pull = 0",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "1 to 20 kbit/s, up to 40 m",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "frame": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.7,
+     "m": "train",
+     "s": 0.95,
+     "fl": [
+      [
+       "break",
+       14,
+       "red",
+       "0.1",
+       "13 × zero"
+      ],
+      [
+       "55",
+       10,
+       "oct",
+       "0.2",
+       "the beat"
+      ],
+      [
+       "PID",
+       10,
+       "dec",
+       "0.3",
+       "which one?"
+      ],
+      [
+       "data",
+       20,
+       "bin",
+       "0.4",
+       "up to 8 bytes"
+      ],
+      [
+       "sum",
+       10,
+       "hex",
+       "0.5",
+       "check"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.0,
+     "y": 0.4,
+     "t": "the commander asks",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.2,
+     "y": 0.4,
+     "t": "one device answers",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "sync": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "waves",
+     "w": 11,
+     "u": 0,
+     "g": 1.3,
+     "rows": [
+      [
+       "0x55",
+       "110101010101111",
+       "oct"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       110
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 0.4,
+     "m": "watch",
+     "s": 0.6,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 0.6,
+     "t": "8 bits between the falling edges → measure it",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": -0.3,
+     "t": "÷ 8 = length of one bit",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "a cheap watch may be wrong by 14 %",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "pid": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 1.0,
+     "y": 3.0,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 0.7,
+     "w": 7.6,
+     "fl": [
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "1",
+       1,
+       "dec"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "1",
+       1,
+       "dec"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "1",
+       1,
+       "dec"
+      ]
+     ],
+     "at": "+0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 3.0,
+     "t": "ID 0x12",
+     "h": 0.5,
+     "c": "dec",
+     "at": "+0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.7,
+     "t": "6 bits = 64 names",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "+ 2 parity bits:  0x12 → 0x92",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "data 0x64:   0x92 + 0x64 = 0xF6   →   turned around: 0x09",
+     "h": 0.48,
+     "c": "hex",
+     "at": "0.3"
+    }
+   ]
+  },
+  "table": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.3,
+     "m": "calendar",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -1.6,
+     "y": 3.3,
+     "t": "0 ms",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -1.6,
+     "y": 2.5,
+     "t": "10 ms",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -1.6,
+     "y": 1.6999999999999997,
+     "t": "20 ms",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -1.6,
+     "y": 0.8999999999999995,
+     "t": "30 ms",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 3.3,
+     "t": "buttons pressed?",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 2.5,
+     "t": "window: position?",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 1.6999999999999997,
+     "t": "window: move to 50 %",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 0.8999999999999995,
+     "t": "mirror: turn left",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "then again from the beginning, forever",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "clock": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.4,
+     "m": "watch",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 3.3,
+     "t": "question: 14 + 10 + 10 = 34 bits",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 2.4,
+     "t": "answer: 2 bytes + sum = 30 bits",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 1.4,
+     "t": "64 bits ÷ 19,200 = 3.3 ms",
+     "h": 0.54,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "plus a little time to think: 5 ms is enough",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.4"
+    }
+   ]
+  },
+  "window": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 2.6,
+     "m": "finger",
+     "s": 0.7,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -1.8000000000000003,
+     "y": 2.6,
+     "m": "calendar",
+     "s": 0.7,
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 1.7999999999999998,
+     "y": 2.6,
+     "m": "engine",
+     "s": 0.7,
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": 5.4,
+     "y": 2.6,
+     "m": "ok",
+     "s": 0.7,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 1.0,
+     "t": "press",
+     "h": 0.4,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -1.8000000000000003,
+     "y": 1.0,
+     "t": "next question",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.7999999999999998,
+     "y": 1.0,
+     "t": "motor runs",
+     "h": 0.4,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.4,
+     "y": 1.0,
+     "t": "position 50 %",
+     "h": 0.4,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "wires to the window motor: 12 V, ground, LIN",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "before: 1 thick cable for each direction and each switch",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  },
+  "sleep": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.2,
+     "m": "bed",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.2,
+     "m": "bell",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.4,
+     "t": "\"go to sleep\": a special message",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.4,
+     "t": "wake up: pull for 0.25 to 5 ms",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.1,
+     "t": "so the battery isn't empty after two weeks",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "cmp": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -2.4,
+     "y": 3.5,
+     "t": "CAN",
+     "h": 0.56,
+     "c": "dec",
+     "at": "+0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 3.5,
+     "t": "LIN",
+     "h": 0.56,
+     "c": "bin",
+     "at": "+0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -6.0,
+     "y": 2.6,
+     "t": "wires",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -2.4,
+     "y": 2.6,
+     "t": "2",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 2.6,
+     "t": "1",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -6.0,
+     "y": 1.8,
+     "t": "speed",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -2.4,
+     "y": 1.8,
+     "t": "1 Mbit/s",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 1.8,
+     "t": "20 kbit/s",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -6.0,
+     "y": 1.0,
+     "t": "who starts?",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -2.4,
+     "y": 1.0,
+     "t": "everybody",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 1.0,
+     "t": "the commander",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -6.0,
+     "y": 0.19999999999999973,
+     "t": "job",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -2.4,
+     "y": 0.19999999999999973,
+     "t": "brakes, engine",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 0.19999999999999973,
+     "t": "windows, seats",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "the door computer speaks both: it's a gateway",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.6,
+     "y": 2.2,
+     "m": "node",
+     "s": 1.1,
+     "t": "TJA1021",
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.8,
+     "t": "any UART + a LIN transceiver",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.8,
+     "t": "12 V for the wire!",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "coin",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "LIN",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "cheap and slow",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "cable",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "1 wire",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "12 volts",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "person",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "1 commander",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "up to 15 others",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "0x55",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "sets the watch",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "calendar",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "timetable",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "always predictable",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "bed",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "sleep",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "saves the battery",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "sync",
+  "d1"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You press a button, and the window goes down. Does that need the strongest network of the car? |No. It needs something small, slow, and cheap. A car has dozens of such little jobs. Mirrors, seats, lamps, wipers. For all of them, there's a little brother of CAN.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part eighteen. LIN. |The cheap little brother.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "Why don't we use CAN for everything? Because of the price. |For CAN, every device needs two wires, an exact crystal, and a special CAN block. |LIN needs only one wire. It needs no crystal. And instead of a special block, it uses a simple U A R T, that you already know! Every small chip has one. |A few cents less doesn't sound like much. But with millions of cars, and dozens of small jobs in each of them, it's a lot of money.",
+   "cap": "LIN = UART on one 12 V wire"
+  },
+  {
+   "scene": "boss",
+   "say": "In LIN, there's one commander. In a door, that's the small computer of the door. Up to fifteen others listen to it. |Nobody may speak, without a question. The commander calls, window, where are you? |And the window answers. |So two can never speak at the same time. There's no fight like in CAN, and that makes the chips so simple. In older books, you'll read master and slave. In new ones, commander and responder.",
+   "cap": "Only the commander starts"
+  },
+  {
+   "scene": "wire",
+   "say": "The wire has the voltage of the battery. Twelve volts. The way back is the metal of the car. |A resistor of one thousand ohms pulls it up. It sits in the commander. All the others only have thirty kiloohms. |More than sixty percent of the battery is a one. Less than forty percent is a zero. In between, nobody decides. |Do you see it? It's the bell rope again! Whoever pulls, makes a zero. |And it's slow. At most twenty thousand bits per second, up to forty metres.",
+   "cap": "12 V, pull-up 1 kΩ, 20 kbit/s"
+  },
+  {
+   "scene": "frame",
+   "say": "One message has two halves. The first half always comes from the commander. |A long zero, for at least thirteen bits. A normal byte never has so many. So everybody wakes up. |Then the number five five. We'll see in a moment, why. |Then the name of the question. |And now the commander is quiet, and the device, that knows the answer, speaks. Up to eight bytes. |And at the end a check number. That's all.",
+   "cap": "Break, sync, ID, then the answer"
+  },
+  {
+   "scene": "sync",
+   "say": "This is the prettiest trick of LIN. A cheap chip has a bad watch. It can be wrong by fourteen percent! A U A R T would never work with that. |So the commander first sends five five. In bits, that's one zero one zero, very regular. Like somebody, who claps his hands. Clap, clap, clap, clap. |The device measures the time from the first falling edge to the last one. |Divided by eight, and it knows exactly, how long one bit is. |It sets its watch new for every single message. So it needs no crystal.",
+   "cap": "0x55 sets the watch of the device"
+  },
+  {
+   "scene": "pid",
+   "say": "The name has six bits. |So there are sixty four different questions. |Two more bits are calculated from the name. If a bit breaks on the way, the wrong device would answer. These two bits prevent that. So the name twelve becomes ninety two on the wire. |And the check number at the end is very simple, too. Add everything, and turn all the bits around. Ninety two plus sixty four is F six. Turned around, that's zero nine.",
+   "cap": "6-bit ID + 2 parity bits, simple sum"
+  },
+  {
+   "scene": "table",
+   "say": "Because only the commander starts, it can work with a timetable, like a bus driver. |At zero milliseconds, it asks the switches. Is anybody pressing a button? |At ten, window, where are you? |At twenty, it doesn't ask, it gives an order. Window, go to fifty percent. |At thirty, the mirror. |And then it starts again. So you know exactly, how long it takes at most, until something happens. That's a big advantage of a timetable.",
+   "cap": "A fixed schedule: always predictable"
+  },
+  {
+   "scene": "clock",
+   "say": "Let's count. |The question has fourteen bits for the wake up, ten for the beat, and ten for the name. |The answer has two bytes, and the check number. As always in a U A R T, ten bits for each. That's thirty. |Sixty four bits. At nineteen thousand two hundred bits per second, that's three point three milliseconds. |The device also needs a little time to think. So a slot of ten milliseconds is comfortable.",
+   "cap": "64 bits = 3.3 ms at 19,200 baud"
+  },
+  {
+   "scene": "window",
+   "say": "Now everything together, in a real door. |You press the button. At first, nothing happens on the wire. |At the next turn in the timetable, the commander asks the switch, and hears, down is pressed. |In the next slot, it orders the window, go down. The chip in the motor switches on the current. |And in every round, the window says, where it is, until it's there. |And look at the wires. Twelve volts, ground, and one thin wire for LIN. |That's all, for the whole motor.",
+   "cap": "Three wires: 12 V, ground, LIN"
+  },
+  {
+   "scene": "sleep",
+   "say": "When you lock the car, everything must sleep. Otherwise the battery is empty after a few days. |The commander sends a special message. Good night! And all the devices nearly switch themselves off. |But anybody may wake up the others. The door handle, for example. It pulls the wire for a short moment, between a quarter of a millisecond and five milliseconds. |So your car can stand at the airport for weeks, and it still opens, when you touch it.",
+   "cap": "Sleep command and wake-up pulse"
+  },
+  {
+   "scene": "cmp",
+   "say": "Let's put the two brothers side by side. |Two wires, against one. |One million bits, against twenty thousand. |In CAN, everybody may start. In LIN, only the commander. |So CAN does the important jobs, like brakes and engine. LIN does the comfortable ones. And the computer in the door speaks both languages. It stands between them, and translates.",
+   "cap": "CAN for safety, LIN for comfort"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Can I build LIN at home? |Yes, and it's easy. You take the U A R T of any board, and a small LIN transceiver between it and the wire. Don't forget the twelve volts, and the resistor at the commander. The long zero at the start, you make with a slower baud rate for one byte.",
+   "cap": "UART + transceiver + 12 V"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |LIN is cheap, and slow, and that's all right. |One wire with twelve volts. |One commander asks, and one device answers. |Five five sets the cheap watches. |A timetable says, who's next. |And at night, everybody sleeps. A timetable is a wonderful idea. What if we take this idea, and make it extremely fast, and extremely safe? Then we get FlexRay.",
+   "cap": ""
+  }
+ ]
+}
