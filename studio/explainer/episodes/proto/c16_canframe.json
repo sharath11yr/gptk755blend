@@ -1,0 +1,1543 @@
+{
+ "id": "c16",
+ "title": "CAN: One Message, Bit by Bit",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "parts": "The seven parts",
+  "meaning": "What do the bytes mean?",
+  "stuff": "Bit stuffing: never six in a row",
+  "ack": "The answer inside of the message",
+  "five": "Five checks for every message",
+  "err": "Alarm! Everybody throws it away",
+  "off": "What if one device is broken?",
+  "clock": "Clock by clock: how long is our message?",
+  "time": "Inside of one bit",
+  "filter": "Don't listen to everything",
+  "proj": "Project: two boards talk",
+  "code": "The program",
+  "beat": "What happens, when you press?",
+  "d1": "Common doubt: what is the difference between 11 and 29 bits?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.2,
+     "m": "train",
+     "s": 1.0,
+     "fl": [
+      [
+       "S",
+       1,
+       "red",
+       "+0.2",
+       ""
+      ],
+      [
+       "ID",
+       11,
+       "dec",
+       "+0.2",
+       ""
+      ],
+      [
+       "ctrl",
+       7,
+       "hex",
+       "+0.2",
+       ""
+      ],
+      [
+       "data",
+       16,
+       "bin",
+       "+0.2",
+       ""
+      ],
+      [
+       "CRC",
+       16,
+       "oct",
+       "+0.2",
+       ""
+      ],
+      [
+       "ACK",
+       2,
+       "white",
+       "+0.2",
+       ""
+      ],
+      [
+       "end",
+       7,
+       "soft",
+       "+0.2",
+       ""
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.0,
+     "t": "5 different checks for every message",
+     "h": 0.58,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.1,
+     "t": "a broken device switches itself off",
+     "h": 0.58,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "COMMUNICATION PROTOCOLS COMPLETE COURSE",
+   "sub": "Part 16 of 24",
+   "text": "CAN: One Message, Bit by Bit",
+   "size": 0.79
+  },
+  "parts": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.8,
+     "m": "train",
+     "s": 1.0,
+     "fl": [
+      [
+       "S",
+       1,
+       "red",
+       "0.1",
+       "start"
+      ],
+      [
+       "ID",
+       11,
+       "dec",
+       "0.2",
+       "name"
+      ],
+      [
+       "ctrl",
+       7,
+       "hex",
+       "0.3",
+       "how many bytes"
+      ],
+      [
+       "data",
+       16,
+       "bin",
+       "0.4",
+       "0 to 8 bytes"
+      ],
+      [
+       "CRC",
+       16,
+       "oct",
+       "0.5",
+       "check"
+      ],
+      [
+       "ACK",
+       2,
+       "white",
+       "0.6",
+       "heard?"
+      ],
+      [
+       "end",
+       7,
+       "soft",
+       "0.7",
+       "7 × one"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "44 bits around your data, then 3 bits of rest",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.7"
+    }
+   ]
+  },
+  "meaning": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.8,
+     "m": "train",
+     "s": 0.7,
+     "w": 12,
+     "fl": [
+      [
+       "0x0C0",
+       11,
+       "red",
+       "0.1",
+       "engine"
+      ],
+      [
+       "5A",
+       8,
+       "dec",
+       "0.2",
+       "byte 0"
+      ],
+      [
+       "00",
+       8,
+       "dec",
+       "0.2",
+       "byte 1"
+      ],
+      [
+       "50",
+       8,
+       "bin",
+       "0.3",
+       "byte 2"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.1,
+     "t": "0x5A00 = 23,040   ÷ 16   =   1,440 turns per minute",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "0x50 = 80   − 40   =   40 °C cooling water",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "the DBC file: the dictionary for all messages",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "stuff": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 3.0,
+     "m": "train",
+     "s": 0.8,
+     "nb": 1,
+     "wh": 0,
+     "mn": 0.7,
+     "w": 6.6499999999999995,
+     "fl": [
+      [
+       "1",
+       1,
+       "dec"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "1",
+       1,
+       "dec"
+      ]
+     ],
+     "at": "+0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 3.0,
+     "t": "I want",
+     "h": 0.46,
+     "c": "white",
+     "at": "+0.3"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "train",
+     "s": 0.8,
+     "nb": 1,
+     "wh": 0,
+     "mn": 0.7,
+     "w": 7.6,
+     "fl": [
+      [
+       "1",
+       1,
+       "dec"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "0",
+       1,
+       "oct"
+      ],
+      [
+       "1",
+       1,
+       "red"
+      ],
+      [
+       "1",
+       1,
+       "dec"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 1.6,
+     "t": "I send",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "after 5 equal bits: 1 opposite bit",
+     "h": 0.54,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "the listener throws it away again",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "ack": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.7,
+     "m": "waves",
+     "w": 11,
+     "u": 0,
+     "g": 1.2,
+     "rows": [
+      [
+       "sender",
+       "0110101111111",
+       "dec"
+      ],
+      [
+       "others",
+       "1111111011111",
+       "bin"
+      ],
+      [
+       "bus",
+       "0110101011111",
+       "white"
+      ]
+     ],
+     "mv": [
+      [
+       "+0.4",
+       {
+        "u": 0.5
+       },
+       80
+      ],
+      [
+       "0.1",
+       {
+        "u": 0.62
+       },
+       30
+      ],
+      [
+       "0.2",
+       {
+        "u": 1
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "nobody pulls? Then the sender tries again",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "a CAN device alone on the wire never gets an answer",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "five": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 3.3,
+     "m": "ok",
+     "s": 0.33,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 2.4,
+     "m": "ok",
+     "s": 0.33,
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 1.4999999999999998,
+     "m": "ok",
+     "s": 0.33,
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 0.5999999999999996,
+     "m": "ok",
+     "s": 0.33,
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": -0.30000000000000027,
+     "m": "ok",
+     "s": 0.33,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.6,
+     "y": 3.3,
+     "t": "bit: do I see, what I've sent?",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0.6,
+     "y": 2.4,
+     "t": "stuff: six equal bits in a row?",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.6,
+     "y": 1.4999999999999998,
+     "t": "CRC: is the check number right?",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0.6,
+     "y": 0.5999999999999996,
+     "t": "form: is every gap at its place?",
+     "h": 0.46,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0.6,
+     "y": -0.30000000000000027,
+     "t": "ACK: has anybody heard it?",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "one No is enough",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.6"
+    }
+   ]
+  },
+  "err": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.6,
+     "m": "waves",
+     "w": 11,
+     "u": 0,
+     "g": 1.3,
+     "rows": [
+      [
+       "bus",
+       "010110100000011111111",
+       "red"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 0.35
+       },
+       40
+      ],
+      [
+       "0.2",
+       {
+        "u": 0.64
+       },
+       60
+      ],
+      [
+       "0.3",
+       {
+        "u": 1
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.2,
+     "t": "6 zeros: the error flag",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "the sender starts again, all by itself",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "all get it, or nobody gets it",
+     "h": 0.6,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "off": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "steps",
+     "w": 10,
+     "h": 2.2,
+     "lv": 4,
+     "v": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3
+     ],
+     "u": 0,
+     "nm": [
+      "good",
+      "128",
+      "255",
+      "off"
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 0.55,
+        "lin": 1
+       },
+       90
+      ],
+      [
+       "0.3",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       80
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "sending goes wrong: +8      it works: −1",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "from 128: I'm only allowed to whisper my alarm",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "over 255: bus off, I leave the network",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "clock": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.4,
+     "m": "watch",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 3.3,
+     "t": "44 bits + 2 bytes = 60 bits",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 2.4,
+     "t": "+ 5 stuff bits + 3 bits of rest = 68",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 1.4,
+     "t": "68 × 2 µs = 136 µs",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "every 10 ms: only 1.4 % of the time",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "time": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.6,
+     "m": "train",
+     "s": 0.85,
+     "w": 12,
+     "fl": [
+      [
+       "sync",
+       1,
+       "red",
+       "0.1",
+       "edge here"
+      ],
+      [
+       "wait for the far end",
+       13,
+       "dec",
+       "0.2",
+       "propagation, phase 1"
+      ],
+      [
+       "rest",
+       2,
+       "oct",
+       "0.3",
+       "phase 2"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.6,
+     "t": "look here: at 87.5 %",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "(1 + 13) ÷ 16 = 87.5 %",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "the same setting in all devices!",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    }
+   ]
+  },
+  "filter": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.2,
+     "m": "guard",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.2,
+     "t": "filter:  0x0C0",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.4,
+     "t": "mask:   0x7F0   (which bits count?)",
+     "h": 0.5,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.3,
+     "t": "0x0C0 … 0x0CF come in",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 0.5,
+     "t": "all others stay outside",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "the processor isn't disturbed 4,000 times per second",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "proj": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.6,
+     "y": 2.4,
+     "m": "node",
+     "s": 0.95,
+     "t": "STM32",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": -2.6,
+     "y": 2.4,
+     "m": "node",
+     "s": 0.85,
+     "t": "HVD230",
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 2.6,
+     "y": 2.4,
+     "m": "node",
+     "s": 0.85,
+     "t": "HVD230",
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 5.6,
+     "y": 2.4,
+     "m": "node",
+     "s": 0.95,
+     "t": "ESP32",
+     "c": "hex",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.6,
+       2.6
+      ],
+      [
+       -3.5,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.6,
+       2.2
+      ],
+      [
+       -3.5,
+       2.2
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.6,
+       2.6
+      ],
+      [
+       3.5,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.6,
+       2.2
+      ],
+      [
+       3.5,
+       2.2
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "twp",
+     "s": 0.32,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.1,
+     "y": 1.0,
+     "t": "TX → D,  RX → R,  3.3 V,  GND",
+     "h": 0.4,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 1.0,
+     "t": "H to H, L to L, 120 Ω at both ends",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "and GND to GND",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "STM32 sends the button, ESP32 lights the LED",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.1,
+     "w": 11.0,
+     "lines": [
+      "// STM32 sends",
+      "tx.StdId = 0x100;  tx.DLC = 1;",
+      "data[0] = button;",
+      "HAL_CAN_AddTxMessage(&hcan, &tx, data, &box);",
+      "",
+      "// ESP32 receives",
+      "twai_receive(&msg, portMAX_DELAY);",
+      "if (msg.identifier == 0x100)",
+      "  digitalWrite(2, msg.data[0]);"
+     ],
+     "lh": 0.46,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 2
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 3
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 4
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "hl": 7
+       },
+       1
+      ],
+      [
+       "0.5",
+       {
+        "hl": 9
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    }
+   ]
+  },
+  "beat": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 2.4,
+     "m": "finger",
+     "s": 0.7,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -1.8000000000000003,
+     "y": 2.4,
+     "m": "train",
+     "s": 0.7,
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 1.7999999999999998,
+     "y": 2.4,
+     "m": "ok",
+     "s": 0.7,
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": 5.4,
+     "y": 2.4,
+     "m": "bulb",
+     "s": 0.7,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 0.8,
+     "t": "byte = 1",
+     "h": 0.4,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -1.8000000000000003,
+     "y": 0.8,
+     "t": "bit by bit",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.7999999999999998,
+     "y": 0.8,
+     "t": "answer in the gap",
+     "h": 0.4,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.4,
+     "y": 0.8,
+     "t": "lamp on",
+     "h": 0.4,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "about 60 bits × 2 µs = 0.12 ms",
+     "h": 0.54,
+     "c": "oct",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.9,
+     "m": "train",
+     "s": 0.65,
+     "w": 12,
+     "fl": [
+      [
+       "11 bits",
+       11,
+       "dec"
+      ],
+      [
+       "rest",
+       20,
+       "soft"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "train",
+     "s": 0.65,
+     "w": 12,
+     "fl": [
+      [
+       "11 bits",
+       11,
+       "dec"
+      ],
+      [
+       "+ 18 bits",
+       18,
+       "bin"
+      ],
+      [
+       "rest",
+       20,
+       "soft"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "2,048 names      536 million names",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "train",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "7 parts",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "44 bits around the data",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "book",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "DBC",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "explains the bytes",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "stamp",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "stuff bit",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "after 5 equal bits",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "ok",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "ACK",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "everybody answers",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "warn",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "error frame",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "all or nobody",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "no",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "bus off",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "the broken one leaves",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "stuff",
+  "d1"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is one message on the CAN bus. It lasts about a tenth of a thousandth of a second. |In this short time, it's checked in five different ways. |And if one device goes crazy, it notices that by itself, and leaves the network. No other simple bus can do that. Let's look inside.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part sixteen. |One message, bit by bit.",
+   "cap": ""
+  },
+  {
+   "scene": "parts",
+   "say": "It's like a train with seven wagons. |One zero, the start. Everybody wakes up. |Eleven bits for the name. Here's the fight, that you know. |Seven bits of control. The most important four say, how many bytes come. |Then your data. From nothing up to eight bytes. |A check number with fifteen bits, and a gap. |Two bits, in which the others say, I've heard it. |And seven ones for the end. So around your data, there are always forty four bits.",
+   "cap": "Start, ID, control, data, CRC, ACK, end"
+  },
+  {
+   "scene": "meaning",
+   "say": "But what do the bytes mean? CAN itself doesn't know it. For CAN, they're only bytes. |Here's an example. The name is C zero, the engine. |The first two bytes are the speed. Five A zero zero. Divided by sixteen, that's one thousand four hundred and forty turns per minute. |The next byte is the temperature. Eighty, minus forty, gives forty degrees. |Who says that? A dictionary, that the car maker writes. It's called a D B C file. Without it, you only see numbers.",
+   "cap": "A DBC file explains the bytes"
+  },
+  {
+   "scene": "stuff",
+   "say": "CAN has no clock wire. The listeners set their watch, whenever the signal changes. But if there are ten zeros in a row, nothing changes, and the watches run apart. |So there's a rule. After five equal bits, the sender puts in one opposite bit. |It's called a stuff bit. |The listener knows the rule, too, and throws it away. You never see it in your program. And there's a second use. Six equal bits in a row are now forbidden. So they're the perfect alarm sign!",
+   "cap": "After 5 equal bits comes a stuff bit"
+  },
+  {
+   "scene": "ack",
+   "say": "This one is really clever. |Near the end, the sender lets go for one single bit. And every device, that got the message without a mistake, pushes a zero into this gap. |So the sender sees at once, somebody has heard me. If the bit stays one, it sends again. |That's also a famous trap. If you test with only one device on your table, nobody answers, and you only see errors. CAN always needs two.",
+   "cap": "ACK slot: every listener writes a 0"
+  },
+  {
+   "scene": "five",
+   "say": "And here are the five checks. |The sender compares every bit with the wire. Do I see, what I've sent? |Six equal bits in a row are forbidden. |Every listener calculates the check number, and compares it. |The gaps must be exactly at their places. |And somebody must answer. |If only one of these checks fails, in only one device, the message is thrown away, everywhere.",
+   "cap": "Bit, stuff, CRC, form, ACK"
+  },
+  {
+   "scene": "err",
+   "say": "What happens, when one device finds a mistake? |It doesn't keep this secret. It destroys the message, so that nobody can use it! |It sends six zeros in a row. That's the forbidden sign. Now all the others see an error, too, and forget the message. |Then the sender starts again, all by itself. Your program doesn't have to do anything. |So this is always true. Either everybody has the message, or nobody has it. The left and the right brake will never think differently.",
+   "cap": "Error frame, then automatic repeat"
+  },
+  {
+   "scene": "off",
+   "say": "But what, if a device is broken, and always cries alarm? Then nobody could talk any more. So every device counts its own mistakes. |If sending goes wrong, it adds eight points. If it works, it takes one away. |From a hundred and twenty eight points, it's only allowed to whisper. Its alarm can't destroy anything any more. |And over two hundred and fifty five, it says, the problem is me. And it leaves the network. That's called bus off. The car drives on.",
+   "cap": "Error counter: active, passive, bus off"
+  },
+  {
+   "scene": "clock",
+   "say": "Let's count it for a real message. Name C zero, and two bytes, five A and zero zero. |Forty four bits around it, and sixteen bits of data. That's sixty. |I've calculated it with the check number. Exactly five stuff bits are needed. And three bits of rest. Sixty eight. |At five hundred kilobits, one bit has two microseconds. So the whole message takes a hundred and thirty six. |If the engine says that every ten milliseconds, it only needs one point four percent of the bus.",
+   "cap": "68 bits = 136 µs at 500 kbit/s"
+  },
+  {
+   "scene": "time",
+   "say": "When you set up CAN, you must fill in strange numbers. Let's understand them. One bit is cut into sixteen small steps. |In the first one, the edge should come. If it comes too early or too late, the device corrects its watch. |Then thirteen steps of waiting, until the bit has arrived everywhere. |Then we look, and two steps are left. |One plus thirteen, divided by sixteen. We look at eighty seven point five percent of the bit. Many networks use a value near this. The important thing is, all devices must have nearly the same.",
+   "cap": "Sample point near 87.5 %"
+  },
+  {
+   "scene": "filter",
+   "say": "There are thousands of messages in every second. Must your processor read all of them? No. There's a guard at the door. |You give him a name, and a mask. The mask says, which bits must be the same, and which ones don't matter. |Here, everything from C zero to C F may come in. All the others stay outside. |So your program is only called, when there's really something for it.",
+   "cap": "Filter + mask = guard at the door"
+  },
+  {
+   "scene": "proj",
+   "say": "Let's build it with two boards. An S T M thirty two on the left, an E S P thirty two on the right. Each one gets a small transceiver. |From the chip, T X goes to the pin D, and R X to the pin R. Not crossed! Plus three point three volts, and ground. |Between the two, a twisted pair. High to high, low to low. A hundred and twenty ohms at both ends. Many modules already have it on the board. |And the grounds together. |Now the left one sends its button, and the right one switches its lamp.",
+   "cap": "D, R, 3.3 V, GND, and one twisted pair"
+  },
+  {
+   "scene": "code",
+   "say": "The program is short, because the hardware does nearly everything. |Name one hundred, one byte. |In the byte, the button. |And off it goes. The hardware waits for a quiet moment, fights, checks, and repeats. |On the other side, the E S P waits for a message. In its world, CAN has another name, T W A I. |Is it our name? Then the lamp shows, what the button says.",
+   "cap": "ID, length, data: the hardware does the rest"
+  },
+  {
+   "scene": "beat",
+   "say": "And what happens, when you press? |The S T M writes a one into the byte, and wakes up its CAN block. |The bits run over the pair. The E S P collects them, throws away the stuff bits, and calculates the check number. |Everything right! In the gap, it writes a zero. The S T M sees it, and is happy. |And the lamp is on. About sixty bits, in a bit more than a tenth of a millisecond. Your finger hasn't even moved further.",
+   "cap": "Button to lamp in about 0.12 ms"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Sometimes the name has twenty nine bits. Why? |The first version has eleven bits. That gives two thousand and forty eight names. For trucks and machines, more was needed. So the second version adds eighteen bits. Both can live on the same wire. And the short one wins, if the beginning is the same.",
+   "cap": "CAN 2.0A: 11 bits, 2.0B: 29 bits"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A message has seven parts. |A dictionary explains the bytes. |After five equal bits, one is stuffed in. |All listeners answer in one single gap. |If one finds a mistake, everybody throws it away. |And a broken device leaves by itself. But eight bytes aren't much. And how does a mechanic talk with your car? Next, we meet the big brothers, and the languages on top of CAN.",
+   "cap": ""
+  }
+ ]
+}
