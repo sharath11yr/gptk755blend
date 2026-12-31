@@ -1,0 +1,16 @@
+# which rare characters of the lessons can a render machine draw? -> branch glyphs
+name: Glyph check
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  glyphs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - run: |
+          mkdir g && cd g
+          for c in 2c0 2e3 305 1d49 1d4f 1da0 2070 2071 2075 2076 2077 2078 2079 207a 207b 207f 2080 2081 2082 2083 2153 2154 215b 2190 2192 2194 2196 2197 2198 2199 21c4 221a 221e 2225 223c 2248 2260 2264 2265 226a 2295 2299 2393 25b7 25c1 25cf 2713 2717; do
+            echo "$c $(fc-list ":charset=$c" family | wc -l) $(fc-list ":charset=$c" family | sort | head -1)"; done > out.txt
+          git init -q; git checkout -q -b x; git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A; git commit -qm glyphs
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" x:glyphs
