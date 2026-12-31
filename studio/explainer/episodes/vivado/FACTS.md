@@ -8,3 +8,7 @@
 - Tier table (UG973 2026.2): NOT in Basic: Debug insertion, System ILA, IBERT, RQA/RQS (report_qor_assessment / suggestions), Intelligent Design Runs, DFX, XPE file, encrypted bitstream, xcrg coverage tool. In Basic: ECO flow, Report Power, indirect flash programming, processor debug, third-party simulators.
 - MicroBlaze V: UG1711; Vitis: UG1400 (platform from XSA, Switch/Re-read XSA, Serial Monitor). Boards: Tools > Vivado Store > Boards (UG893).
 - Clock interaction colours (UG906): black no path, green timed, red timed (unsafe), dark blue user ignored, light blue partial false path, orange partial false path unsafe, gray max delay datapath only.
+- Floorplanning (UG906/UG893): Pblock is soft by default (IS_SOFT 0 = hard); Pblock Planner: Draw Pblock, name, grid ranges, cells, properties, Create Pblock. Device drag modes: BEL, site, assign to Pblock (default). Gate-level placing = last resort.
+- Real slice columns next to block RAM column x=75: slices X34..X41 (tiles 74..84); RAMB18_X1Y10:Y19 is in the same rows as slices Y25..Y49.
+- Checkpoint .dcp = netlist + constraints + results. File > Checkpoint > Write. Automatic incremental: 94% cells, 90% nets match, WNS >= -0.250. Incremental directives RuntimeOptimized, TimingClosure, Quick. ECO: only on checkpoints, Layout > ECO, Edit/Run/Report/Program, scratch pad (Con, PnR), incremental place needs 75% reuse.
+- Dataflow: Open Dataflow Design (Flow menu or under Open Synthesized/Implemented Design).
