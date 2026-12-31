@@ -532,14 +532,20 @@ def TANK(v=10.0, l=1e-3, c=1e-6, r=0.0, lab=True):
 def LCO(kind="hartley", a=1e-4, b=1e-5, c=2.3e-10, v=9, re=1000, r1=47e3, r2=1e4, rp=1e4, lab=True, cs=None, rt=100, cb=1e-9, ce=1e-8, kick=.05):
     """one-transistor LC oscillator, common emitter, tap of the tank at the ground. hartley: a, b = L1 (collector side), L2 (base side), c = C. colpitts: a, b = C1, C2, c = L (cs: clapp capacitor in line with L).
     rp: load of the tank; rt: resistor in line with CE (limits the gain)"""
-    k = Ckt(); t = lambda s: s if lab else ""; fc = lambda q: t(f"{q * 1e9:g} nF" if q >= 1e-9 else f"{q * 1e12:g} pF"); fl = lambda q: t(f"{q * 1e6:g} µH")
+    k = Ckt(); t = lambda s: s if lab else ""; fc = lambda q: t(f"{q * 1e9:g} nF" if q >= 1e-9 else f"{q * 1e12:g} pF"); fl = lambda q: t(f"{q * 1e6:.3g} µH")
     k.rail((-4.4, 4.5), f"+{v:g} V", lambda t: v + (kick if t > 0 else 0), h=.4).wire((-4.4, 4.5), (-5.4, 4.5)).wire((-4.4, 4.5), (-3.25, 4.5)).L((-3.25, 4.5), (-3.25, 2.9), "LC", 2e-3, nm="", vt="").wire((-3.25, 2.9), (-3.25, 2.5)).NPN((-3.6, 1.6), "Q1", nm="", b=100).wire((-5.4, 1.6), (-4.5, 1.6))
     k.R((-5.4, 4.5), (-5.4, 1.6), "R1", r1, nm="", vt="").R((-5.4, 1.6), (-5.4, -.5), "R2", r2, nm="", vt="").gnd((-5.4, -.5)).R((-3.25, .7), (-3.25, -.6), "RE", re, nm="", vt="").gnd((-3.25, -.6))
     (k.R((-3.25, .7), (-1.9, .7), "RT", rt, nm="", vt="") if rt else k.wire((-3.25, .7), (-1.9, .7))).C((-1.9, .7), (-1.9, -.6), "CE", ce, nm="", vt="").gnd((-1.9, -.6))
     k.C((-3.25, 2.9), (-.9, 2.9), "CC", 1e-8, nm="", vt="").wire((-.9, 2.9), (-.3, 2.9)).wire((-.3, 2.9), (-.3, 3.6)); P = k.L if kind == "hartley" else k.C; f = fl if kind == "hartley" else fc
-    P((-.3, 3.6), (-.3, 1.7), "T1", a, nm="", vt=f(a)); P((-.3, 1.7), (-.3, -.2), "T2", b, nm="", vt=f(b)); k.wire((-.3, 1.7), (.6, 1.7)).gnd((.6, 1.7)); X = 1.9
+    P((-.3, 3.6), (-.3, 1.7), "T1", a, nm="", vt=f(a)); P((-.3, 1.7), (-.3, -.2), "T2", b, nm="", vt=f(b)); k.wire((-.3, 1.7), (.6, 1.7)).gnd((.6, 1.7)); X = 2.3 if cs else 1.9
     k.wire((-.3, 3.6), (X, 3.6)).wire((X, -.2), (-.3, -.2))
     if kind == "hartley": k.C((X, 3.6), (X, -.2), "T3", c, nm="", vt=fc(c))
     elif cs: k.C((X, 3.6), (X, 1.7), "CS", cs, nm="", vt=fc(cs)).L((X, 1.7), (X, -.2), "T3", c, nm="", vt=fl(c))
     else: k.L((X, 3.6), (X, -.2), "T3", c, nm="", vt=fl(c))
     return k.wire((-.3, -.2), (-.3, -1.5)).wire((-.3, -1.5), (-6.7, -1.5)).wire((-6.7, -1.5), (-6.7, 1.6)).C((-6.7, 1.6), (-5.4, 1.6), "CB", cb, nm="", vt="")
+def PSO(r=1e4, c=1e-8, rf=3e5, lim=10, A=2e5, lab=True, r1=None, rows=3):
+    """RC phase shift oscillator: three times C in line and R to the ground (the last R is the input resistor of the op-amp), RF back"""
+    k = Ckt(); t = lambda s: s if lab else ""; cu = f"{c * 1e9:g} nF"; y = 2.5
+    k.C((-6.9, y), (-5.4, y), "C1", c, nm="", vt=t(cu)).R((-5.4, y), (-5.4, .4), "R1", r, nm="", vt=t(eng(r, "Ω"))).gnd((-5.4, .4)).C((-5.4, y), (-3.9, y), "C2", c, nm="", vt=t(cu)).R((-3.9, y), (-3.9, .4), "R2", r, nm="", vt=t(eng(r, "Ω"))).gnd((-3.9, .4)).C((-3.9, y), (-2.5, y), "C3", c, nm="", vt=t(cu)).R((-2.5, y), (-1.0, y), "R3", r1 or r, nm="", vt="")
+    k.OA((.5, 2.0), "U1", up="-", vs=lim, A=A, tau=1e-12).wire((-1.0, y), (-.65, y)).wire((-1.0, y), (-1.0, 4.1)).R((-1.0, 4.1), (2.3, 4.1), "RF", rf, nm="", vt=t(eng(rf, "Ω"))).wire((2.3, 4.1), (2.3, 2.0)).wire((1.75, 2.0), (2.3, 2.0)).wire((-.65, 1.5), (-1.0, 1.5)).wire((-1.0, 1.5), (-1.0, .7)).gnd((-1.0, .7))
+    return k.wire((2.3, 2.0), (2.3, -1.2)).wire((2.3, -1.2), (-6.9, -1.2)).wire((-6.9, -1.2), (-6.9, y))
