@@ -59,8 +59,8 @@ def next_():
         if fails(t) >= 2: print(f"::error::{t} failed twice, somebody has to look at it"); return False
         if t not in busy: todo.append((stage, ep))
         return True
-    drawn = sorted((x for x in R if x["displayTitle"].startswith(("render", "shorts"))), key=lambda x: x["createdAt"]); G, D, N = J(C / "publish_gate.json"), J(C / "publish.json"), J(C / "publish_analog.json")  # Analog comes last; it is only rendered here, never uploaded
-    for L in (D + G if drawn and " gq" in drawn[-1]["displayTitle"] else G + D) + N:  # lessons and GATE questions take turns
+    drawn = sorted((x for x in R if x["displayTitle"].startswith(("render", "shorts"))), key=lambda x: x["createdAt"]); G, D, N = J(C / "publish_gate.json"), J(C / "publish.json"), J(C / "publish_analog.json")  # Analog goes first (owner, 31 December 2026: Digital waits until all of Analog is out)
+    for L in N + (D + G if drawn and " gq" in drawn[-1]["displayTitle"] else G + D):  # lessons and GATE questions take turns
         ep = L["ep"]
         if not L.get("ready"): continue
         if voices >= 4 and render: break
