@@ -36,5 +36,5 @@ W["s_m1"] = sim(wave(Rc, 0, 400, WW, cur=235, marks=[(75, "#59b7ff")]), scope=1,
 W["s_z"] = sim(wave(Rc, 60, 100, WW, cur=75), scope=1, obj=OB, tcl=T3)
 W["s_tb1"] = sim(code(TB), names=("Untitled 1", "tb.v"), on=1, src=1, tcl=T3)
 W["s_ok"] = sim(wave(Rc, 0, 400, WW, cur=76), scope=1, obj=OB, tcl=("relaunch_sim", "OK, led = 1 at 76000 ps", "INFO: [USF-XSim-97] XSim simulation ran for 1000ns"))
-W["s_bad"] = sim(code(BN.replace("assign led = count[N-1];", "assign led = count[N-2];"), mark=12), names=("Untitled 1", "blink.v"), on=1, src=1, tcl=("relaunch_sim", "WRONG, led = 0", "INFO: [USF-XSim-97] XSim simulation ran for 1000ns"))
+W["s_bad"] = sim(code(BN.replace("assign led = count[N-1];", "assign led = count[N-2];"), mark=11), names=("Untitled 1", "blink.v"), on=1, src=1, tcl=("relaunch_sim", "WRONG, led = 0", "INFO: [USF-XSim-97] XSim simulation ran for 1000ns"))
 X_ = [(0, "x")]; W["s_x"] = sim(wave([("clk", clk, None, "0"), ("led", X_, None, "X"), ("count[3:0]", [(0, "xxxx")], "u", "X")], 0, 400, WW, cur=230), scope=1, obj=[["clk", "0", "Logic"], ["led", "X", "Logic"], ["count[3:0]", "X", "Array"], ["N", "4", "Array"]], tcl=T3)
