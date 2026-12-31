@@ -342,3 +342,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an151 Butterworth, Chebyshev, Bessel, order | DSL box between phone and wall (voice 3.4 kHz, internet from 25 kHz), oscilloscope that must not ring; compact disc: order 37 or 4 |
 | an152 Slew rate, offset, bias current, CMRR | X-ray machine that stops by itself (1 nA collected for 0.1 s), ink printer (30 V in 3 µs) |
 | an153 Op-amp problems 1 | cool box for vaccines (sensor 0.3 to 1.0 V stretched to 0 to 3.3 V) |
+| an154 Op-amp problems 2 | needle for the speed of a car engine (100 sparks per second = 0.5 V) |
