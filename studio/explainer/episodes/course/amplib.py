@@ -456,3 +456,17 @@ def PRF(wave, r=1e4, lab=True, tau=1e-9):
     R((-1.5, 1.6), (.2, 1.6), "R3", r / 2, side=-1); k.wire((-7.0, 2.0), (-7.0, 4.4)).wire((-7.0, 4.4), (-1.5, 4.4)); R((-1.5, 4.4), (.2, 4.4), "R4", r); k.wire((.2, 4.4), (.2, 3.0)).wire((.2, 3.0), (.2, 1.6))
     k.OA((1.9, 1.2), "U2", up="-", k=.8, vs=14, A=2e5, tau=tau).wire((.2, 1.6), (.98, 1.6)).wire((.98, .8), (.6, .8)).wire((.6, .8), (.6, .2)).gnd((.6, .2)); R((.2, 3.0), (3.3, 3.0), "R5", r)
     return k.wire((3.3, 3.0), (3.3, 1.2)).wire((2.9, 1.2), (3.3, 1.2)).R((3.3, 1.2), (3.3, -.8), "RL", 2000, nm="", vt="").gnd((3.3, -.8))
+def PKD(wave, c=1e-7, rl=None, sw=None, buf=True, lab=True, tau=1e-9):
+    """peak detector: super diode + capacitor (sw: emptying switch, function of time; rl: load straight at the capacitor when buf=False)"""
+    k = Ckt(); t = lambda s: s if lab else ""
+    k.AC((-7.1, 3.1), (-7.1, .8), "S", wave, nm="", vt="").gnd((-7.1, .8)).wire((-7.1, 3.1), (-5.95, 3.1)).OA((-4.8, 2.6), "U1", up="+", vs=14, A=2e5, tau=tau).D((-3.55, 2.6), (-2.0, 2.6), "D1", nm="", vt="")
+    k.wire((-2.0, 2.6), (-2.0, 4.2)).wire((-2.0, 4.2), (-6.3, 4.2)).wire((-6.3, 4.2), (-6.3, 2.1)).wire((-6.3, 2.1), (-5.95, 2.1)).C((-2.0, 2.6), (-2.0, .2), "C1", c, nm="", vt=t(f"{c * 1e9:g} nF" if c < 1e-6 else f"{c * 1e6:g} µF"), side=-1).gnd((-2.0, .2)); x = -2.0
+    if sw: k.wire((x, 2.6), (-.7, 2.6)).SW((-.7, 2.6), (-.7, .2), "SW", sw, lab=False).gnd((-.7, .2)); x = -.7
+    if not buf: return k.wire((x, 2.6), (1.0, 2.6)).R((1.0, 2.6), (1.0, .2), "RL", rl or 1e7, nm="", vt=t(eng(rl or 1e7, "Ω"))).gnd((1.0, .2))
+    return k.wire((x, 2.6), (.2, 2.6)).OA((1.2, 2.2), "U2", up="+", k=.8, vs=14, A=2e5, tau=tau).wire((.2, 2.6), (.28, 2.6)).wire((.28, 1.8), (.0, 1.8)).wire((.0, 1.8), (.0, 1.0)).wire((.0, 1.0), (2.6, 1.0)).wire((2.6, 1.0), (2.6, 2.2)).wire((2.2, 2.2), (2.6, 2.2)).R((2.6, 1.0), (2.6, -.9), "RL", 10000, nm="", vt="").gnd((2.6, -.9))
+def SAH(wave, sw, c=1e-8, lab=True, tau=1e-9):
+    """sample and hold: buffer - switch - capacitor - buffer"""
+    k = Ckt(); t = lambda s: s if lab else ""
+    k.AC((-7.1, 3.0), (-7.1, .8), "S", wave, nm="", vt="").gnd((-7.1, .8)).wire((-7.1, 3.0), (-5.92, 3.0)).OA((-5.0, 2.6), "U1", up="+", k=.8, vs=14, A=2e5, tau=tau).wire((-5.92, 2.2), (-6.2, 2.2)).wire((-6.2, 2.2), (-6.2, 1.4)).wire((-6.2, 1.4), (-3.7, 1.4)).wire((-3.7, 1.4), (-3.7, 2.6)).wire((-4.0, 2.6), (-3.7, 2.6))
+    k.SW((-3.7, 2.6), (-1.6, 2.6), "SW", sw, lab=False).C((-1.6, 2.6), (-1.6, .2), "C1", c, nm="", vt=t(f"{c * 1e9:g} nF"), side=-1).gnd((-1.6, .2)).wire((-1.6, 2.6), (.08, 2.6)).OA((1.0, 2.2), "U2", up="+", k=.8, vs=14, A=2e5, tau=tau)
+    return k.wire((.08, 1.8), (-.2, 1.8)).wire((-.2, 1.8), (-.2, 1.0)).wire((-.2, 1.0), (2.4, 1.0)).wire((2.4, 1.0), (2.4, 2.2)).wire((2.0, 2.2), (2.4, 2.2)).R((2.4, 1.0), (2.4, -.9), "RL", 10000, nm="", vt="").gnd((2.4, -.9))
