@@ -696,3 +696,10 @@ def SSH(wave, r=1e4, pairs=1, lab=True, rs=0):
     if rs: k.R((-1.8, 3.0), (-1.8, 1.8), "RS", rs, nm="", vt=t(eng(rs, "Ω")), side=-1).R((.2, 3.0), (.2, 1.8), "RT", rs, nm="", vt=t(eng(rs, "Ω")))
     else: k.wire((-1.8, 3.0), (-1.8, 1.8)).wire((.2, 3.0), (.2, 1.8))
     return k.D((-1.8, 1.8), (-1.8, .2), "D1", nm="").gnd((-1.8, .2)).D((.2, .2), (.2, 1.8), "D2", nm="").gnd((.2, .2)).R((2.0, 3.0), (2.0, .2), "RL", 1e6, nm="", vt="").gnd((2.0, .2))
+def PLLSIM(fin, T=6e-4, f0=1e5, ko=2e3, tau=5e-5, dt=1e-7, v0=2.5):
+    """phase locked loop: XOR gate (0 / 5 V), RC filter, VCO with f = f0 + ko · (v - 2.5). fin: function of time. returns lists t, v, fvco, in, out"""
+    v, a, b, R = v0, 0.0, -.25, ([], [], [], [], [])
+    for i in range(int(T / dt)):
+        t = i * dt; p, q = a % 1 < .5, b % 1 < .5; f = f0 + ko * (v - 2.5); v += (5 * (p != q) - v) * dt / tau; a += fin(t) * dt; b += f * dt
+        for r, z in zip(R, (t, v, f, int(p), int(q))): r.append(z)
+    return R
