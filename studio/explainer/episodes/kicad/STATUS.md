@@ -12,3 +12,5 @@ All 10 parts are written and their pictures checked (length about 65 min). Voice
 Parts 1 and 3 drawn and checked. Part 2 must be drawn again after part 10 (label in scene gnd moved), then join and upload.
 
 DONE: part 2 drawn again, joined (57:54, 10 chapters) and uploaded as PRIVATE: https://youtu.be/j7X49tfZ3WU
+
+PUBLIC since the owner's wish (the owner says KiCad and ESP32 are released).
