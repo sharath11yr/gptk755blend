@@ -1,0 +1,2703 @@
+{
+ "id": "f13",
+ "title": "Projects: Breathe, Traffic Light, UART",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "p1": "Project 1: a light that breathes",
+  "p1hw": "The hardware",
+  "p1idea": "The idea: two counters and a comparison",
+  "p1code": "The code",
+  "p1clk": "Clock by clock, and on the chip",
+  "p2": "Project 2: the traffic light",
+  "p2hw": "The hardware: every wire",
+  "p2st": "The four states",
+  "p2code": "The code",
+  "p2clk": "Watch it run",
+  "p3": "Project 3: talk to your laptop",
+  "p3hw": "The hardware",
+  "p3bits": "What does an H look like on the wire?",
+  "p3code": "The machine: a shift register and a clock divider",
+  "p3clk": "Clock by clock, through the real chip",
+  "all": "All of them at the same time",
+  "d1": "Common doubt: the terminal shows strange signs. Why?",
+  "d2": "Common doubt: how do I receive letters?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "arty",
+     "s": 0.8,
+     "done": 1,
+     "rgb": [
+      "g",
+      "off",
+      "off",
+      "off"
+     ],
+     "rv": 0.05,
+     "mv": [
+      [
+       "0.1",
+       {
+        "rv": 1
+       },
+       40
+      ],
+      [
+       "0.1+1.4",
+       {
+        "rv": 0.1
+       },
+       40
+      ],
+      [
+       "0.2",
+       {
+        "rgb": [
+         "r",
+         "g",
+         "off",
+         "off"
+        ],
+        "rv": 1
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hp": "usb"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 6.6,
+     "y": 3.4,
+     "m": "laptop",
+     "s": 0.7,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 6.6,
+     "y": 1.8,
+     "t": "Hi",
+     "h": 0.9,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "FPGA COMPLETE COURSE",
+   "sub": "Part 13 of 14",
+   "text": "Three Real Machines",
+   "size": 1.05
+  },
+  "p1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "led",
+     "x": -5.0,
+     "y": 2.8,
+     "w": 1.0,
+     "c": "green",
+     "on": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "on": 0.25
+       },
+       20
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 2.4,
+     "y": 3.4,
+     "m": "waves",
+     "w": 8.4,
+     "rows": [
+      [
+       "25 %",
+       "10001000100010001000",
+       "dec"
+      ],
+      [
+       "75 %",
+       "11101110111011101110",
+       "bin"
+      ]
+     ],
+     "u": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 1.0,
+     "t": "PWM: how long is it on?",
+     "h": 0.6,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "1,526 times per second: your eye sees only the average",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "p1hw": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -2.8,
+     "y": 1.5,
+     "m": "arty",
+     "s": 0.74,
+     "done": 1,
+     "hp": "rgb",
+     "rgb": [
+      "g",
+      "off",
+      "off",
+      "off"
+     ],
+     "rv": 0.7,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hp": "rgb,chip"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 4.2,
+     "t": "a colour lamp = 3 lamps",
+     "h": 0.45,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 3.0,
+     "t": "red: ball G6",
+     "h": 0.45,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 2.3,
+     "t": "green: ball F6",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 1.6,
+     "t": "blue: ball E1",
+     "h": 0.45,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 0.2,
+     "t": "very bright: never look at 100 %",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "p1idea": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "bar",
+     "x": -2.0,
+     "y": 4.0,
+     "w": 8,
+     "h": 0.6,
+     "c": "oct",
+     "v": 0,
+     "mv": [
+      [
+       "+0.0",
+       {
+        "v": 1,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "+1.6",
+       {
+        "v": 0
+       },
+       2
+      ],
+      [
+       "+1.7",
+       {
+        "v": 1,
+        "lin": 1
+       },
+       45
+      ],
+      [
+       "+3.3",
+       {
+        "v": 0
+       },
+       2
+      ],
+      [
+       "0.1",
+       {
+        "v": 1,
+        "lin": 1
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 4.0,
+     "t": "fast: 0 to 255",
+     "h": 0.45,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "bar",
+     "x": -2.0,
+     "y": 2.6,
+     "w": 8,
+     "h": 0.6,
+     "c": "dec",
+     "v": 0.1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 0.8
+       },
+       130
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 2.6,
+     "t": "level: slow",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.9,
+     "t": "fast < level ?  lamp on",
+     "h": 0.7,
+     "c": "bin",
+     "mono": 1,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "level goes up, then down again: it breathes",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "p1code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -2.2,
+     "y": 4.0,
+     "w": 11.4,
+     "lines": [
+      "fast <= fast + 1;",
+      "slow <= slow + 1;",
+      "wire [7:0] level =",
+      "  slow[25] ? ~slow[24:17] : slow[24:17];",
+      "assign led = (fast[15:8] < level);"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 3
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 4
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 6.2,
+     "y": 3.4,
+     "m": "slice",
+     "s": 0.3,
+     "cy": 4,
+     "clk": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "bar",
+     "x": 0,
+     "y": 0.0,
+     "w": 9,
+     "h": 0.4,
+     "c": "dec",
+     "v": 0,
+     "mv": [
+      [
+       "0.2",
+       {
+        "v": 1
+       },
+       60
+      ],
+      [
+       "0.2+2.2",
+       {
+        "v": 0
+       },
+       60
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "real tool: 42 flip-flops, 12 carry parts",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "p1clk": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.6,
+     "y": 1.6,
+     "m": "die",
+     "s": 0.68,
+     "dim": 0.75,
+     "show": "-",
+     "use": [
+      [
+       84,
+       60,
+       "bin"
+      ],
+      [
+       84,
+       61,
+       "bin"
+      ],
+      [
+       84,
+       62,
+       "bin"
+      ],
+      [
+       84,
+       63,
+       "bin"
+      ],
+      [
+       84,
+       64,
+       "bin"
+      ],
+      [
+       84,
+       65,
+       "bin"
+      ],
+      [
+       90,
+       60,
+       "oct"
+      ],
+      [
+       90,
+       61,
+       "oct"
+      ],
+      [
+       90,
+       62,
+       "oct"
+      ],
+      [
+       90,
+       63,
+       "oct"
+      ],
+      [
+       90,
+       64,
+       "oct"
+      ],
+      [
+       90,
+       65,
+       "oct"
+      ]
+     ],
+     "ways": [
+      [
+       [
+        [
+         113,
+         79
+        ],
+        [
+         100,
+         79
+        ],
+        [
+         100,
+         51
+        ],
+        [
+         60,
+         51
+        ]
+       ],
+       "red",
+       "+0.0",
+       30
+      ],
+      [
+       [
+        [
+         60,
+         51
+        ],
+        [
+         60,
+         58
+        ],
+        [
+         84,
+         58
+        ],
+        [
+         84,
+         61
+        ]
+       ],
+       "red",
+       "+1.0",
+       20
+      ],
+      [
+       [
+        [
+         91,
+         65
+        ],
+        [
+         104,
+         65
+        ],
+        [
+         104,
+         64
+        ],
+        [
+         113,
+         64
+        ]
+       ],
+       "bin",
+       "0.2",
+       30
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.0,
+     "y": 3.8,
+     "m": "waves",
+     "w": 5.4,
+     "rows": [
+      [
+       "fast",
+       "0101010101010101",
+       "oct"
+      ],
+      [
+       "lamp",
+       "1111000011110000",
+       "bin"
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       90
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 1.2,
+     "t": "ball F6, right edge",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 0.0,
+     "t": "one breath = 0.67 s",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "p2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 0.6,
+     "m": "road",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "led",
+     "x": -4.4,
+     "y": 3.8,
+     "w": 0.7,
+     "c": "green",
+     "on": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "on": 0
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "led",
+     "x": -4.4,
+     "y": 3.8,
+     "w": 0.7,
+     "c": "red",
+     "on": 1,
+     "z": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 4.2,
+     "y": 3.0,
+     "m": "person",
+     "s": 0.8,
+     "mv": [
+      [
+       "0.2+0.8",
+       {
+        "x": 1.2
+       },
+       60
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -2.0,
+     "y": 3.0,
+     "m": "car",
+     "s": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "never green for both. Never",
+     "h": 0.6,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "p2hw": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -2.8,
+     "y": 1.5,
+     "m": "arty",
+     "s": 0.74,
+     "done": 1,
+     "hp": "btn",
+     "rgb": [
+      "g",
+      "r",
+      "off",
+      "off"
+     ],
+     "rv": 0.8,
+     "btn": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hp": "rgb"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "rgb": [
+         "y",
+         "r",
+         "off",
+         "off"
+        ]
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 4.4,
+     "t": "button 0 → D9",
+     "h": 0.45,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 3.3,
+     "t": "cars: lamp 0",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 2.7,
+     "t": "red G6, green F6",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 1.7,
+     "t": "people: lamp 1",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 1.1,
+     "t": "red G3, green J4",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": -0.1,
+     "t": "yellow = red + green",
+     "h": 0.45,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "p2st": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.6,
+     "y": 3.9,
+     "m": "cell",
+     "v": 1,
+     "w": 1.2,
+     "c": "bin",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 1
+       },
+       6
+      ],
+      [
+       "0.2",
+       {
+        "v": 0
+       },
+       6
+      ],
+      [
+       "0.3",
+       {
+        "v": 0
+       },
+       6
+      ],
+      [
+       "0.4",
+       {
+        "v": 0
+       },
+       6
+      ],
+      [
+       "0.5",
+       {
+        "v": 1
+       },
+       6
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 2.8499999999999996,
+     "t": "GO",
+     "h": 0.5,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 2.3,
+     "t": "cars green, 5 s",
+     "h": 0.36,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.6,
+     "y": 3.9,
+     "m": "cell",
+     "v": 0,
+     "w": 1.2,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 0
+       },
+       6
+      ],
+      [
+       "0.2",
+       {
+        "v": 1
+       },
+       6
+      ],
+      [
+       "0.3",
+       {
+        "v": 0
+       },
+       6
+      ],
+      [
+       "0.4",
+       {
+        "v": 0
+       },
+       6
+      ],
+      [
+       "0.5",
+       {
+        "v": 0
+       },
+       6
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 2.8499999999999996,
+     "t": "SLOW",
+     "h": 0.5,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 2.3,
+     "t": "cars yellow, 2 s",
+     "h": 0.36,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.6,
+     "y": 0.3,
+     "m": "cell",
+     "v": 0,
+     "w": 1.2,
+     "c": "red",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 0
+       },
+       6
+      ],
+      [
+       "0.2",
+       {
+        "v": 0
+       },
+       6
+      ],
+      [
+       "0.3",
+       {
+        "v": 1
+       },
+       6
+      ],
+      [
+       "0.4",
+       {
+        "v": 0
+       },
+       6
+      ],
+      [
+       "0.5",
+       {
+        "v": 0
+       },
+       6
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": -0.75,
+     "t": "STOP",
+     "h": 0.5,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": -1.3,
+     "t": "people green, 5 s",
+     "h": 0.36,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": -4.6,
+     "y": 0.3,
+     "m": "cell",
+     "v": 0,
+     "w": 1.2,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 0
+       },
+       6
+      ],
+      [
+       "0.2",
+       {
+        "v": 0
+       },
+       6
+      ],
+      [
+       "0.3",
+       {
+        "v": 0
+       },
+       6
+      ],
+      [
+       "0.4",
+       {
+        "v": 1
+       },
+       6
+      ],
+      [
+       "0.5",
+       {
+        "v": 0
+       },
+       6
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": -0.75,
+     "t": "READY",
+     "h": 0.5,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": -1.3,
+     "t": "cars yellow, 1 s",
+     "h": 0.36,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.4,
+       3.9
+      ],
+      [
+       3.4,
+       3.9
+      ]
+     ],
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       6.1,
+       3.4
+      ],
+      [
+       6.1,
+       0.8
+      ]
+     ],
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.4,
+       0.3
+      ],
+      [
+       -3.4,
+       0.3
+      ]
+     ],
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -6.1,
+       0.8
+      ],
+      [
+       -6.1,
+       3.4
+      ]
+     ],
+     "c": "dec",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.4,
+     "t": "button, and 5 s are over",
+     "h": 0.38,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "p2code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -0.6,
+     "y": 4.0,
+     "w": 14.2,
+     "lines": [
+      "if (s2) want <= 1;",
+      "case (state)",
+      "  GO:    if (want && t >= 5*SEC) begin state <= SLOW;  t <= 0; end",
+      "  SLOW:  if (t == 2*SEC)  begin state <= STOP;  t <= 0; end",
+      "  STOP:  if (t == 5*SEC)  begin state <= READY; t <= 0; end",
+      "  READY: if (t == 1*SEC)  begin state <= GO;    t <= 0; end",
+      "endcase"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 2
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 4
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "SEC = 100,000,000 steps",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "a second case: state → lamps",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "real tool: 35 flip-flops",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "p2clk": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 1.0,
+     "y": 4.4,
+     "m": "waves",
+     "w": 10.4,
+     "g": 0.92,
+     "rows": [
+      [
+       "button",
+       "000000100000000000000000",
+       "white"
+      ],
+      [
+       "cars green",
+       "111111110000000000000111",
+       "bin"
+      ],
+      [
+       "cars yellow",
+       "000000001110000000011000",
+       "dec"
+      ],
+      [
+       "cars red",
+       "000000000001111111100000",
+       "red"
+      ],
+      [
+       "people walk",
+       "000000000001111111100000",
+       "oct"
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 0.33,
+        "lin": 1
+       },
+       80
+      ],
+      [
+       "0.2",
+       {
+        "u": 0.46,
+        "lin": 1
+       },
+       60
+      ],
+      [
+       "0.3",
+       {
+        "u": 0.79,
+        "lin": 1
+       },
+       80
+      ],
+      [
+       "0.4",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": -1.0,
+     "t": "people walk only while the cars have red",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "p3": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.0,
+     "y": 1.6,
+     "m": "arty",
+     "s": 0.6,
+     "done": 1,
+     "hp": "usb",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 5.4,
+     "y": 2.6,
+     "m": "laptop",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 0,
+     "m": "stream",
+     "pts": [
+      [
+       -1.0,
+       2.4
+      ],
+      [
+       3.6,
+       2.4
+      ]
+     ],
+     "n": 10,
+     "sp": 100,
+     "b": "0000100101",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 1.2,
+     "t": "1 wire, one bit after the other",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 0.0,
+     "t": "UART: 115,200 bits per second",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "p3hw": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -2.8,
+     "y": 1.5,
+     "m": "arty",
+     "s": 0.74,
+     "done": 1,
+     "hp": "chip",
+     "mv": [
+      [
+       "0.1",
+       {
+        "hp": "chip,usb"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 4.0,
+     "t": "FPGA ball D10",
+     "h": 0.45,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 2.9,
+     "t": "→ USB chip on the board",
+     "h": 0.45,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 1.8,
+     "t": "→ USB cable → laptop",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 0.2,
+     "t": "on the laptop: a terminal,",
+     "h": 0.4,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": -0.4,
+     "t": "115200, 8 bits, 1 stop bit",
+     "h": 0.4,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "p3bits": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0.6,
+     "y": 3.6,
+     "m": "waves",
+     "w": 11,
+     "rows": [
+      [
+       "tx",
+       "1000010010111",
+       "dec"
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 0.15384615384615385,
+        "lin": 1
+       },
+       20
+      ],
+      [
+       "0.2",
+       {
+        "u": 0.7692307692307693,
+        "lin": 1
+       },
+       110
+      ],
+      [
+       "0.3",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       30
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.65,
+     "y": 2.5,
+     "t": "start",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -2.8,
+     "y": 2.5,
+     "t": "0",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -1.9539999999999997,
+     "y": 2.5,
+     "t": "0",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -1.1079999999999999,
+     "y": 2.5,
+     "t": "0",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -0.262,
+     "y": 2.5,
+     "t": "1",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.5840000000000001,
+     "y": 2.5,
+     "t": "0",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4299999999999997,
+     "y": 2.5,
+     "t": "0",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.276,
+     "y": 2.5,
+     "t": "1",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.122,
+     "y": 2.5,
+     "t": "0",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.05,
+     "y": 2.5,
+     "t": "stop",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0.6,
+     "y": 1.3,
+     "t": "H = 72 = 01001000, the smallest bit first",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.6,
+     "y": -0.2,
+     "t": "1 bit = 868 steps of 10 ns = 8.68 µs",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "p3code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -2.8,
+     "y": 3.9,
+     "w": 10.2,
+     "lines": [
+      "shift <= {1'b1, data, 1'b0};",
+      "tx <= shift[0];",
+      "if (tick == 867) begin",
+      "  tick  <= 0;",
+      "  shift <= {1'b1, shift[9:1]};",
+      "  left  <= left - 1;",
+      "end else tick <= tick + 1;"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 6
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "hl": 4
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "bits",
+     "x": 1.4,
+     "y": 0.2,
+     "t": "1010010000",
+     "w": 0.8,
+     "c": "dec",
+     "mv": [
+      [
+       "0.4",
+       {
+        "t": "1101001000"
+       },
+       1
+      ],
+      [
+       "0.4+1.5",
+       {
+        "t": "1110100100"
+       },
+       1
+      ],
+      [
+       "0.4+3.0",
+       {
+        "t": "1111010010"
+       },
+       1
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       5.4,
+       0.2
+      ],
+      [
+       6.9,
+       0.2
+      ]
+     ],
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 7.1,
+     "y": 0.8,
+     "t": "tx",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": -1.3,
+     "t": "every 868 steps: one place to the right",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "p3clk": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.4,
+     "y": 1.6,
+     "m": "die",
+     "s": 0.68,
+     "dim": 0.75,
+     "show": "-",
+     "use": [
+      [
+       30,
+       112,
+       "dec"
+      ],
+      [
+       30,
+       113,
+       "dec"
+      ],
+      [
+       30,
+       114,
+       "dec"
+      ],
+      [
+       30,
+       115,
+       "dec"
+      ],
+      [
+       30,
+       116,
+       "dec"
+      ],
+      [
+       30,
+       117,
+       "dec"
+      ]
+     ],
+     "ways": [
+      [
+       [
+        [
+         113,
+         79
+        ],
+        [
+         100,
+         79
+        ],
+        [
+         100,
+         51
+        ],
+        [
+         60,
+         51
+        ]
+       ],
+       "red",
+       "+0.0",
+       30
+      ],
+      [
+       [
+        [
+         60,
+         51
+        ],
+        [
+         60,
+         110
+        ],
+        [
+         30,
+         110
+        ],
+        [
+         30,
+         112
+        ]
+       ],
+       "red",
+       "+1.0",
+       25
+      ],
+      [
+       [
+        [
+         29,
+         116
+        ],
+        [
+         12,
+         116
+        ],
+        [
+         1,
+         116
+        ]
+       ],
+       "dec",
+       "0.2",
+       30
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "bits",
+     "x": 4.2,
+     "y": 3.4,
+     "t": "1010010000",
+     "w": 0.62,
+     "c": "dec",
+     "mv": [
+      [
+       "0.2+0.9",
+       {
+        "t": "1110100100"
+       },
+       1
+      ],
+      [
+       "0.2+1.8",
+       {
+        "t": "1111010010"
+       },
+       1
+      ],
+      [
+       "0.2+2.7",
+       {
+        "t": "1111101001"
+       },
+       1
+      ],
+      [
+       "0.2+3.6",
+       {
+        "t": "1111110100"
+       },
+       1
+      ],
+      [
+       "0.2+4.5",
+       {
+        "t": "1111111010"
+       },
+       1
+      ],
+      [
+       "0.2+5.4",
+       {
+        "t": "1111111101"
+       },
+       1
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 2.4,
+     "t": "25 flip-flops",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 1.2,
+     "t": "out at D10, left edge",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": -0.2,
+     "t": "10 bits = 86.8 µs",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": -1.0,
+     "t": "11,520 letters in 1 second",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "all": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.0,
+     "y": 1.6,
+     "m": "die",
+     "s": 0.68,
+     "dim": 0.75,
+     "show": "-",
+     "live": 0,
+     "use": [
+      [
+       84,
+       60,
+       "bin"
+      ],
+      [
+       84,
+       61,
+       "bin"
+      ],
+      [
+       84,
+       62,
+       "bin"
+      ],
+      [
+       84,
+       63,
+       "bin"
+      ],
+      [
+       84,
+       64,
+       "bin"
+      ],
+      [
+       84,
+       65,
+       "bin"
+      ],
+      [
+       90,
+       60,
+       "bin"
+      ],
+      [
+       90,
+       61,
+       "bin"
+      ],
+      [
+       90,
+       62,
+       "bin"
+      ],
+      [
+       90,
+       63,
+       "bin"
+      ],
+      [
+       90,
+       64,
+       "bin"
+      ],
+      [
+       90,
+       65,
+       "bin"
+      ],
+      [
+       30,
+       112,
+       "dec"
+      ],
+      [
+       30,
+       113,
+       "dec"
+      ],
+      [
+       30,
+       114,
+       "dec"
+      ],
+      [
+       30,
+       115,
+       "dec"
+      ],
+      [
+       30,
+       116,
+       "dec"
+      ],
+      [
+       30,
+       117,
+       "dec"
+      ],
+      [
+       71,
+       20,
+       "red"
+      ],
+      [
+       71,
+       21,
+       "red"
+      ],
+      [
+       71,
+       22,
+       "red"
+      ],
+      [
+       71,
+       23,
+       "red"
+      ],
+      [
+       71,
+       24,
+       "red"
+      ],
+      [
+       71,
+       25,
+       "red"
+      ],
+      [
+       71,
+       26,
+       "red"
+      ],
+      [
+       71,
+       27,
+       "red"
+      ],
+      [
+       71,
+       28,
+       "red"
+      ],
+      [
+       71,
+       29,
+       "red"
+      ],
+      [
+       33,
+       70,
+       "oct"
+      ],
+      [
+       33,
+       71,
+       "oct"
+      ],
+      [
+       33,
+       72,
+       "oct"
+      ],
+      [
+       33,
+       73,
+       "oct"
+      ],
+      [
+       33,
+       74,
+       "oct"
+      ],
+      [
+       33,
+       75,
+       "oct"
+      ]
+     ],
+     "ways": [
+      [
+       [
+        [
+         113,
+         79
+        ],
+        [
+         100,
+         79
+        ],
+        [
+         100,
+         51
+        ],
+        [
+         60,
+         51
+        ]
+       ],
+       "red",
+       "+0.0",
+       20
+      ],
+      [
+       [
+        [
+         60,
+         51
+        ],
+        [
+         60,
+         110
+        ],
+        [
+         30,
+         110
+        ],
+        [
+         30,
+         112
+        ]
+       ],
+       "red",
+       "+0.6",
+       20
+      ],
+      [
+       [
+        [
+         60,
+         51
+        ],
+        [
+         60,
+         28
+        ],
+        [
+         71,
+         28
+        ]
+       ],
+       "red",
+       "+0.6",
+       20
+      ],
+      [
+       [
+        [
+         91,
+         65
+        ],
+        [
+         104,
+         65
+        ],
+        [
+         104,
+         64
+        ],
+        [
+         113,
+         64
+        ]
+       ],
+       "bin",
+       "0.1",
+       20
+      ],
+      [
+       [
+        [
+         72,
+         25
+        ],
+        [
+         108,
+         25
+        ],
+        [
+         108,
+         62
+        ],
+        [
+         113,
+         62
+        ]
+       ],
+       "red",
+       "0.1",
+       20
+      ],
+      [
+       [
+        [
+         29,
+         116
+        ],
+        [
+         12,
+         116
+        ],
+        [
+         1,
+         116
+        ]
+       ],
+       "dec",
+       "0.1",
+       20
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 4.0,
+     "t": "breathing light",
+     "h": 0.46,
+     "c": "bin",
+     "left": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.1,
+     "t": "traffic light",
+     "h": 0.46,
+     "c": "red",
+     "left": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 2.2,
+     "t": "letters to the laptop",
+     "h": 0.46,
+     "c": "dec",
+     "left": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 1.2999999999999998,
+     "t": "button, blinker",
+     "h": 0.46,
+     "c": "oct",
+     "left": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": -0.2,
+     "t": "more than 98 % is still empty",
+     "h": 0.5,
+     "c": "white",
+     "left": 1,
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.6,
+     "m": "laptop",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 4.0,
+     "t": "1. same speed on both sides?",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 2.8,
+     "t": "2. smallest bit first?",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 1.6,
+     "t": "3. count to 867, not 868",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 0.4,
+     "t": "4. right port?",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0.6,
+     "y": 3.8,
+     "m": "waves",
+     "w": 10,
+     "rows": [
+      [
+       "rx",
+       "1111000010010111",
+       "oct"
+      ]
+     ],
+     "u": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -1.8,
+     "y": 1.6,
+     "m": "magnifier",
+     "s": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 1.6,
+     "t": "wait half a bit, then look in the middle",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "and two flip-flops at the input",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "bulb",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "PWM",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "fast < level",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "arty",
+     "s": 0.2,
+     "done": 1,
+     "rgb": [
+      "g",
+      "r",
+      "off",
+      "off"
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "colour lamp",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "3 wires, 3 balls",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "road",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "state machine",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "GO, SLOW, STOP, READY",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "laptop",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "UART",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "start, 8 bits, stop",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "ff",
+     "s": 0.26,
+     "wave": 0,
+     "d": "0110",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "shift register",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "one place at a time",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "die",
+     "s": 0.2,
+     "dim": 0.75,
+     "show": "",
+     "live": 1,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "all together",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "no waiting",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Three machines today. |A light, that breathes softly, like a sleeping laptop. |A traffic light, with a button for people, who want to cross the street. |And at the end, our chip sends letters over the cable, to your laptop. Each one with every wire, and every clock step.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part thirteen. Three real machines, |from the wire to the last bit.",
+   "cap": ""
+  },
+  {
+   "scene": "p1",
+   "say": "A pin can only be on, or off. So how do you get half of the light? |With a trick. You switch it on and off, very fast. On for a quarter of the time, and it looks weak. On for three quarters, and it looks bright. |That's called P W M, pulse width modulation. |We do it more than fifteen hundred times in a second. Your eye is much too slow, to see that. It only sees the average.",
+   "cap": "PWM: on and off, faster than the eye"
+  },
+  {
+   "scene": "p1hw",
+   "say": "We take the first colour lamp. Inside, there are three tiny lamps, red, green and blue, in one small housing. |So it has three balls on our chip. Red is G six, green is F six, and blue is E one. We only use the green one. |And be careful. These lamps are really bright. That's one more reason, why P W M is useful here.",
+   "cap": "RGB lamp: 3 wires, 3 balls"
+  },
+  {
+   "scene": "p1idea",
+   "say": "How do we build it? One counter runs very fast, from zero to two hundred and fifty five, again and again. |Beside it, there's a slow number, the level. |At every step, we compare. Is the fast one smaller than the level? Then the lamp is on. So a high level means, on for a long time. |And if the level slowly goes up, and down again, the light breathes. That's all.",
+   "cap": "lamp = (fast < level)"
+  },
+  {
+   "scene": "p1code",
+   "say": "Here's the heart of it. |Two counters, one line each. |And this line makes the breathing. While bit twenty five is zero, we take the number, as it is. It grows. When the bit is one, we turn all bits around, and the same number falls. Up, down, up, down, without any extra counter. |And the last line compares, and feeds the lamp. |The whole machine needs forty two flip-flops. I simulated it. At level sixty four, the lamp is on for exactly one quarter of the time.",
+   "cap": "~ turns counting up into counting down"
+  },
+  {
+   "scene": "p1clk",
+   "say": "Now look inside. The clock comes in at E three again, to the middle, and to our slices. |At every step, the fast counter goes on, and the comparer says at once, smaller, or not smaller. The lamp wire follows. |It goes out here, at the right edge, to the ball F six. |After sixty five thousand steps, the round is finished, and it starts again. And one full breath takes two thirds of a second. Too fast for you? Make the slow counter two bits longer, and it breathes four times slower.",
+   "cap": "Two counters and one comparer, all at once"
+  },
+  {
+   "scene": "p2",
+   "say": "Our second machine is a traffic light. The cars have green all the time. |Then a person comes, and pushes the button. |The cars get yellow, then red, and now the person can walk. |After that, it goes back. There's only one rule, that may never, ever break. The two must never have green at the same time.",
+   "cap": "Order matters: a job for a state machine"
+  },
+  {
+   "scene": "p2hw",
+   "say": "The button is at D nine again. |The first colour lamp is for the cars. Its red wire is G six, and its green one is F six. The second one is for the people. Red is G three, and green is J four. |And yellow? There's no yellow lamp. But if red and green shine together, your eye sees yellow.",
+   "cap": "Lamp 0 for cars, lamp 1 for people"
+  },
+  {
+   "scene": "p2st",
+   "say": "This machine has four states, and it's always in exactly one of them. |Go. The cars have green, for at least five seconds. |If somebody has pushed the button, it goes to slow. Yellow, for two seconds. |Then stop. The cars have red, and the people can walk, for five seconds. |Then ready. Yellow, for one second, |and back to go. You see, it can't jump from one side to the other. The wrong picture, green for both, simply doesn't exist here.",
+   "cap": "GO, SLOW, STOP, READY"
+  },
+  {
+   "scene": "p2code",
+   "say": "And in Verilog, it reads almost like a story. |If the button is pushed, even for a moment, we remember it. The name is want. |In go, if somebody wants to cross, and five seconds are over, we go to slow, and the time starts again from zero. |And so on, one line for each state. When the people have crossed, we also forget the wish. |A second small table says, which lamps shine in which state. |In real hardware, that's thirty five flip-flops. Thirty for the time, two for the state, two for the button, and one for the wish.",
+   "cap": "One line per state"
+  },
+  {
+   "scene": "p2clk",
+   "say": "Let it run. |Somebody pushes the button, for a short moment. The machine remembers it. |The green of the cars goes off, and yellow comes on, for two seconds. |Then red, and at exactly the same edge, the people may walk. For five seconds. |Then a short yellow, and everything is back at the start. In my simulation, the order was exactly like this. Go, slow, stop, ready, go.",
+   "cap": "People walk only while the cars have red"
+  },
+  {
+   "scene": "p3",
+   "say": "And now, the chip learns to speak. |It sends a letter to your laptop, over a single wire. |So the eight bits of the letter must go one behind the other, like pearls on a string. |This is called UART. It's very old, very simple, and almost every device can do it. We send a hundred and fifteen thousand two hundred bits in one second.",
+   "cap": "UART: one wire, bit after bit"
+  },
+  {
+   "scene": "p3hw",
+   "say": "The wire starts at the ball D ten. |It goes to a small chip on the board, that translates it into USB, and then through the same cable, that you already use. |On the laptop, you open a terminal program, and tell it the same speed. That's important. Both must agree on the speed, before they talk, because there's no clock wire.",
+   "cap": "D10 → USB chip → laptop"
+  },
+  {
+   "scene": "p3bits",
+   "say": "Let's send a big H. When nobody talks, the wire is one. |First, it goes to zero, for one bit. That's the start bit. It says, attention, here comes something. |Then the eight bits of the letter. H is number seventy two. The smallest bit goes first, so on the wire, you see it backwards. |And at the end, a one again. The stop bit. |How long is one bit? A hundred million steps, divided by a hundred and fifteen thousand two hundred. That makes eight hundred and sixty eight steps.",
+   "cap": "Start, 8 bits, stop: 10 bits for a letter"
+  },
+  {
+   "scene": "p3code",
+   "say": "How do we build that? |We put all ten bits into a row of flip-flops. Stop, letter, start. |The one on the right side is connected to the wire. |A small counter waits for eight hundred and sixty eight steps. |Then the whole row moves one place to the right, and the next bit stands at the wire. A new one comes in from the left. After ten times, everything has been sent. Do you remember the queue of people in part five? That's it.",
+   "cap": "Ten flip-flops move to the right"
+  },
+  {
+   "scene": "p3clk",
+   "say": "Here it lives, on the map. |At one single edge, all ten bits are loaded. For the next eight hundred and sixty seven steps, nothing changes, only the small counter runs. |Then the row moves, and a new bit walks to the left edge, to D ten. And again. |After ten bits, the letter is out. Eighty six point eight millionths of a second. So you could send more than eleven thousand letters in a second. I tested it with a second machine, that reads the wire. It got a clean H.",
+   "cap": "One letter: 8,680 clock steps"
+  },
+  {
+   "scene": "all",
+   "say": "And now the most beautiful picture. We put all machines into one chip. |The light breathes, the traffic light counts its seconds, the letters go out, and the lamp blinks. None of them waits for another one. Every one of them makes a step, a hundred million times in a second. |And the chip is still almost empty. That's the power of an F P G A.",
+   "cap": "Five machines, one clock, no waiting"
+  },
+  {
+   "scene": "d1",
+   "say": "You see only strange signs? |Almost always, the speed is different. Check it on both sides. |Or you send the biggest bit first. |Or you count one step too far. From zero to eight hundred and sixty seven, that's eight hundred and sixty eight steps. |And look, if you've opened the right port.",
+   "cap": "Speed first, then the order of the bits"
+  },
+  {
+   "scene": "d2",
+   "say": "And how does the chip listen? |Wait, until the wire goes to zero. That's the start bit. |Then wait half a bit, so you're in the middle, and after that, look once in every eight hundred and sixty eight steps. |And don't forget the two flip-flops at the input. Try to build it yourself. You know all the parts now.",
+   "cap": "Look in the middle of each bit"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |P W M makes light softer, by switching fast. |A colour lamp has three wires. |A state machine keeps things in order. |A UART sends a letter in ten bits, |out of a shift register. |And all machines run at the same time. In the last part, we look at the big world. Processors inside the F P G A, and how you go on from here.",
+   "cap": ""
+  }
+ ]
+}
