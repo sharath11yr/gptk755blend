@@ -5,3 +5,6 @@
 - Installer: AMD Unified Installer 2026.2 web installer -> Next -> account -> Download and Install Now -> product Vivado -> devices (only 7 Series is enough) -> I Agree -> folder -> summary -> Install. Cable drivers: option on Windows, on Linux run install_drivers as root afterwards.
 - Licence: xilinx.com licensing page -> product -> Generate Node-Locked License -> host ID -> mail with .lic -> Vivado License Manager, Load License (or XILINXD_LICENSE_FILE).
 - Windows of the program are drawn new by us (no copied pictures of the manual).
+- Tier table (UG973 2026.2): NOT in Basic: Debug insertion, System ILA, IBERT, RQA/RQS (report_qor_assessment / suggestions), Intelligent Design Runs, DFX, XPE file, encrypted bitstream, xcrg coverage tool. In Basic: ECO flow, Report Power, indirect flash programming, processor debug, third-party simulators.
+- MicroBlaze V: UG1711; Vitis: UG1400 (platform from XSA, Switch/Re-read XSA, Serial Monitor). Boards: Tools > Vivado Store > Boards (UG893).
+- Clock interaction colours (UG906): black no path, green timed, red timed (unsafe), dark blue user ignored, light blue partial false path, orange partial false path unsafe, gray max delay datapath only.
