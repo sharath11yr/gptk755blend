@@ -1,0 +1,958 @@
+{
+ "id": "p14",
+ "title": "Power On: The First Seconds",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "chain": "A chain of helpers",
+  "s0": "Second zero: the power wakes up",
+  "s1": "Step 1: the boot ROM",
+  "s2": "Step 2: the bootloader",
+  "order": "Where is Linux? The search list",
+  "s3": "Step 3: it reads three files",
+  "dt": "Example: the plan of the board",
+  "s4": "Step 4: the kernel wakes up",
+  "s5": "Step 5: program number one",
+  "time": "Example: how long does each step take?",
+  "led": "The lamp tells you what's wrong",
+  "off": "And how do I switch it off?",
+  "d1": "Common doubt: nothing on the screen. What now?",
+  "d2": "Common doubt: does it have a BIOS like a PC?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "rpi5",
+     "s": 0.92,
+     "rx": -0.5,
+     "on": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "on": 1,
+        "act": 1
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RASPBERRY PI COMPLETE COURSE",
+   "sub": "Part 14 of 24",
+   "text": "Power On",
+   "size": 1.3
+  },
+  "chain": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.2,
+     "m": "key",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -1.7,
+     "y": 2.2,
+     "m": "key",
+     "s": 1.2,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 2.0,
+     "y": 2.2,
+     "m": "safe",
+     "s": 1.2,
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.4,
+     "y": 2.2,
+     "m": "house",
+     "s": 1.2,
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.1,
+       2.2
+      ],
+      [
+       -2.7,
+       2.2
+      ]
+     ],
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -0.6,
+       2.2
+      ],
+      [
+       0.8,
+       2.2
+      ]
+     ],
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.2,
+       2.2
+      ],
+      [
+       4.3,
+       2.2
+      ]
+     ],
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "each step only loads the next, bigger one",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "s0": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 8.15,
+     "y": 5.52,
+     "m": "rpi5",
+     "s": 2.2,
+     "rx": -0.5,
+     "z": -2.19,
+     "on": 0,
+     "hp": "usbc",
+     "mv": [
+      [
+       "0.1",
+       {
+        "hp": "pmic,coils"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hp": "soc",
+        "on": 1
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "s1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "city",
+     "show": "rom",
+     "ld": 0.2,
+     "s": 0.86,
+     "rx": -0.32,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.2,
+     "t": "in the chip, fixed forever, very small",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "s2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0.52,
+     "y": 1.87,
+     "m": "rpi5",
+     "s": 1.6,
+     "rx": -0.5,
+     "z": -0.2,
+     "hp": "soc",
+     "mv": [
+      [
+       "0.2",
+       {
+        "hp": "ram"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": -1.09,
+     "t": "EEPROM: a small memory chip with the bootloader",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1",
+     "m": "plate",
+     "z": 2.9,
+     "s": 0.83,
+     "pop": 0
+    }
+   ]
+  },
+  "order": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.6,
+     "y": 2.4,
+     "m": "sdcard",
+     "s": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.7,
+     "t": "1: card",
+     "h": 0.5,
+     "c": "bin",
+     "at": "+0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.4,
+     "m": "usb",
+     "s": 1.1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.7,
+     "t": "2: USB",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.4,
+     "m": "loop",
+     "s": 1.1,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.7,
+     "t": "again from the start",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.1,
+     "t": "BOOT_ORDER can be changed: SSD, network ...",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "s3": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.6,
+     "w": 11.5,
+     "lines": [
+      "/boot/firmware/",
+      "    config.txt               # the settings",
+      "    bcm2712-rpi-5-b.dtb      # the plan of the board",
+      "    kernel_2712.img          # Linux itself",
+      "    cmdline.txt              # a letter to Linux"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "hls": [
+      [
+       "0.1",
+       2
+      ],
+      [
+       "0.2",
+       3
+      ],
+      [
+       "0.3",
+       4
+      ],
+      [
+       "0.4",
+       5
+      ]
+     ],
+     "at": "+0.4"
+    }
+   ]
+  },
+  "dt": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.6,
+     "w": 11.0,
+     "lines": [
+      "gpio@d0000 {",
+      "    compatible = \"raspberrypi,rp1-gpio\";",
+      "    reg = <...>;             # its address",
+      "};"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "hls": [
+      [
+       "0.1",
+       2
+      ],
+      [
+       "0.2",
+       3
+      ]
+     ],
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "same Linux, other plan → runs on another board",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "s4": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.0,
+     "m": "house",
+     "go": 0,
+     "show": "kern",
+     "mv": [
+      [
+       "0.1",
+       {
+        "show": "kern,hw"
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "show": "call,kern,hw"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.2,
+     "t": "RP1 wakes up → USB, network, pins",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "s5": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.0,
+     "m": "house",
+     "go": 0,
+     "show": "call,kern,hw",
+     "mv": [
+      [
+       "0.1",
+       {
+        "show": "app,call,kern,hw"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.2,
+     "t": "systemd starts everything else, much of it in parallel",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "time": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.8,
+     "m": "lev",
+     "rows": [
+      [
+       "bootloader",
+       4,
+       "dec"
+      ],
+      [
+       "kernel",
+       2,
+       "oct"
+      ],
+      [
+       "programs",
+       9,
+       "bin"
+      ]
+     ],
+     "h": 4.0,
+     "w": 3.4,
+     "max": 10,
+     "un": "s",
+     "nh": 0.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.1,
+     "t": "example: with a card and a desktop",
+     "h": 0.38,
+     "c": "soft",
+     "at": "0.1"
+    }
+   ]
+  },
+  "led": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 11.66,
+     "y": 5.06,
+     "m": "rpi5",
+     "s": 2.6,
+     "rx": -0.5,
+     "z": -1.94,
+     "hp": "stat",
+     "act": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 3.49,
+     "y": 2.73,
+     "t": "red: off, but has power",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.1",
+     "m": "plate",
+     "z": 2.9,
+     "s": 0.83,
+     "pop": 0
+    },
+    {
+     "k": "fp",
+     "x": 3.49,
+     "y": 1.98,
+     "t": "green, flickers: working",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.2",
+     "m": "plate",
+     "z": 2.9,
+     "s": 0.83,
+     "pop": 0
+    },
+    {
+     "k": "fp",
+     "x": 3.49,
+     "y": 1.23,
+     "t": "7 short flashes: no kernel",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.3",
+     "m": "plate",
+     "z": 2.9,
+     "s": 0.83,
+     "pop": 0
+    }
+   ]
+  },
+  "off": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.4,
+     "w": 9.0,
+     "lines": [
+      "$ sudo poweroff"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.4"
+    },
+    {
+     "k": "mo",
+     "x": -3.6,
+     "y": 0.6,
+     "m": "knob",
+     "s": 0.9,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 0.6,
+     "t": "or the button on the Pi 5",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "never just pull the plug!",
+     "h": 0.6,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.1,
+     "m": "magnifier",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.2,
+     "t": "1: lamp? no → power supply",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.2,
+     "t": "2: flashes? count them",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.2,
+     "t": "3: card: write it again",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 0.2,
+     "t": "4: HDMI next to the power plug",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "chip",
+     "s": 1.2,
+     "t": "EEPROM",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 2.2,
+     "t": "the bootloader does this job",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "plug",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "power chip",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "voltages in order",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "key",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "boot ROM",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "fixed in the chip",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "chip",
+     "s": 0.6,
+     "t": "EEPROM",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "bootloader",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "wakes up the RAM",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "book",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "3 files",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "settings, plan, kernel",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "guard",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "kernel",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "now Linux is the boss",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "bell",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "systemd",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "starts all programs",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "s1",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "The plug isn't in yet. The Pi is just a piece of plastic and sand. It knows nothing. |Now! Power. Some seconds later, there's a desktop with windows and a mouse. |But who loads the first program, if there isn't any program yet, that could load it?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part fourteen. Power on. |The first seconds, step by step.",
+   "cap": ""
+  },
+  {
+   "scene": "chain",
+   "say": "It works like a treasure hunt. A tiny key |opens a box with a bigger key. |This one opens a safe. |And in there, you find the key of the house. Every program only has to know one thing. How do I find and start the next one? This is called booting.",
+   "cap": "Booting: a small one loads a bigger one"
+  },
+  {
+   "scene": "s0",
+   "say": "Five volts come in through the plug. |The power chip wakes up first. It switches on its voltages, one after the other, in the right order. |When all of them are stable, it gives the main chip a sign. Now you may start. Until then, the main chip was held in reset. Like runners at the start, who wait for the shot.",
+   "cap": "Voltages first, then the start signal"
+  },
+  {
+   "scene": "s1",
+   "say": "Now the first commands run. They're in the boot ROM. |Nobody can change them, not even the maker. It's a tiny program, burnt into the chip. It only looks for the next program. In a small memory chip on the board.",
+   "cap": "Boot ROM: finds the next program"
+  },
+  {
+   "scene": "s2",
+   "say": "This small memory chip is called E E PROM. |In it lies the bootloader. That's a much bigger program, and this one can be updated. |And now something important happens. It wakes up the RAM! Until now, the four gigabytes weren't usable at all. The bootloader sets the clocks, and tests, how the thirty two lanes must be set, so that every bit arrives. In the Pi three and older, there was no such chip. There, this program was on the card.",
+   "cap": "Bootloader: wakes up the RAM"
+  },
+  {
+   "scene": "order",
+   "say": "Now it looks for Linux. There's a list for that. First, the memory card. |Nothing there? Then the U S B plugs. |Still nothing? Then again, from the start. |You can change this list. Then the Pi starts from an S S D, or even over the network. If there's a screen, you see on it, what the bootloader is trying right now. That's very helpful, when it doesn't start.",
+   "cap": "Card, then USB, then again"
+  },
+  {
+   "scene": "s3",
+   "say": "It opens the small room on the card. There are some files. |Config text. Your settings. How fast, which screen, which extra parts. |A file with the plan of the board. It says, which department is at which address. |And the most important one. The kernel. That's the heart of Linux. |And a short letter to the kernel. It says, where the big room with all the programs is.",
+   "cap": "Settings, plan of the board, kernel"
+  },
+  {
+   "scene": "dt",
+   "say": "Here's a small piece of this plan, a bit shortened. It's called device tree. |It says, here's a part, and the driver with this name can use it. |And here's its address. |So Linux doesn't have to guess. The same Linux can run on many boards. Each one only brings its own plan. That's really clever.",
+   "cap": "Device tree: which part is where"
+  },
+  {
+   "scene": "s4",
+   "say": "The bootloader copies the kernel into the RAM, and jumps into it. From now on, Linux is the boss. |It takes over the memory, wakes up the other three cores, and starts one driver after the other. |It says hello to R P one over the fast road, and suddenly, there's U S B, network, and all the pins. |Then it opens the big room on the card.",
+   "cap": "Kernel: memory, cores, drivers"
+  },
+  {
+   "scene": "s5",
+   "say": "And now, the kernel starts one single program. Its number is one. It's called system D. |This one starts all the others. The network, the clock, bluetooth, and at the end the desktop. |What doesn't depend on each other, starts at the same time. So it's quick. And then you see the desktop. Your Pi is ready.",
+   "cap": "systemd: the first program starts the others"
+  },
+  {
+   "scene": "time",
+   "say": "How long does that take? Here's an example. A few seconds for the bootloader, about two for the kernel, and the rest for the programs. |With another card, or an S S D, it's different. You can measure it yourself. The command is called systemd-analyze. And if you add the word blame, it shows you, who was the slowest.",
+   "cap": "systemd-analyze shows the times"
+  },
+  {
+   "scene": "led",
+   "say": "One small lamp tells you, how it is. |Red means, there's power, but the Pi is switched off. |Green means, it's running. And it flickers, when the card is working. |And if it flashes in a pattern, count! For example, seven short flashes, again and again. That means, no kernel was found on the card. There's a list of all patterns in the official documentation.",
+   "cap": "Count the flashes"
+  },
+  {
+   "scene": "off",
+   "say": "And how do you switch it off? With this command, |or with the button on the Pi five. On a desktop, press it twice quickly. |But never just pull the plug! Linux keeps many things in the RAM, and writes them to the card later. If the power is gone before that, a file is only half written. When you switch off properly, it finishes everything first, and then the lamp gets red.",
+   "cap": "First shut down, then pull the plug"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. My screen stays black. What do I do? |Go through it in this order. Is the lamp on? If not, check the power supply. Does it flash? Count. Then write the card again. Most problems are solved with that. And take the H D M I plug next to the power.",
+   "cap": "Lamp, flashes, card, plug"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Is there a BIOS, like in a P C? |Not under this name. But the bootloader in the small memory chip does the same job. And its settings are in a simple text file, not in a menu.",
+   "cap": "The bootloader is the BIOS of the Pi"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The power chip gives all voltages. |The boot ROM finds the bootloader. |The bootloader wakes up the RAM, and looks for Linux. |It loads settings, the plan, and the kernel. |The kernel wakes up all parts. |And system D starts the programs. But what is Linux really doing, all day long? We visit it at home.",
+   "cap": ""
+  }
+ ]
+}

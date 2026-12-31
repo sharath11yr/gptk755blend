@@ -1,0 +1,882 @@
+{
+ "id": "p15",
+ "title": "Linux: The House on the Chip",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "house": "The house",
+  "why": "Why so strict?",
+  "call": "One wish, down and up again",
+  "sched": "The trick with the time",
+  "sleep": "Example: 150 programs, 4 cores",
+  "file": "Everything is a file",
+  "tree": "The big tree of folders",
+  "perm": "Who may do what?",
+  "os": "Which Linux do we take?",
+  "rt": "Linux or microcontroller?",
+  "d1": "Common doubt: is it free? Really?",
+  "d2": "Common doubt: must I learn all the commands?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "sched",
+     "at": "+0.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RASPBERRY PI COMPLETE COURSE",
+   "sub": "Part 15 of 24",
+   "text": "Linux at Home",
+   "size": 1.25
+  },
+  "house": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.1,
+     "m": "house",
+     "go": 0,
+     "show": "app",
+     "mv": [
+      [
+       "0.1",
+       {
+        "show": "app,call"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "show": "app,call,kern"
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "show": "app,call,kern,hw"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.1,
+     "m": "warn",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.0,
+     "t": "one program has a mistake",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.0,
+     "t": "→ only this program stops",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 0.6,
+     "t": "two programs want the card",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": -0.4,
+     "t": "→ the kernel makes a queue",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "call": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.1,
+     "m": "house",
+     "go": 2,
+     "show": "app,call,kern,hw",
+     "at": "+0.0"
+    }
+   ]
+  },
+  "sched": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.9,
+     "m": "sched",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.0,
+     "t": "a turn: some thousandths of a second",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "sleep": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.1,
+     "m": "bed",
+     "s": 1.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.2,
+     "t": "150 programs",
+     "h": 0.56,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 2.0,
+     "t": "148 are asleep: waiting for something",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 0.8,
+     "t": "2 want to calculate → 2 cores",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": -0.5,
+     "t": "load: 2 of 4 = half busy",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "file": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.6,
+     "w": 11.0,
+     "lines": [
+      "/home/user/photo.jpg      # a file",
+      "/dev/i2c-1                # a sensor plug",
+      "/dev/video0               # a camera",
+      "/proc/meminfo             # the memory",
+      "/sys/class/thermal/...    # the temperature"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "hls": [
+      [
+       "0.1",
+       2
+      ],
+      [
+       "0.2",
+       4
+      ],
+      [
+       "0.3",
+       5
+      ]
+     ],
+     "at": "+0.4"
+    }
+   ]
+  },
+  "tree": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.7,
+     "t": "/",
+     "h": 0.8,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "fp",
+     "x": -5.2,
+     "y": 1.9,
+     "m": "plate",
+     "s": 0.42,
+     "w": 6.0,
+     "h": 1.7,
+     "t": "/home",
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": -1.75,
+     "y": 1.9,
+     "m": "plate",
+     "s": 0.42,
+     "w": 6.0,
+     "h": 1.7,
+     "t": "/etc",
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 1.75,
+     "y": 1.9,
+     "m": "plate",
+     "s": 0.42,
+     "w": 6.0,
+     "h": 1.7,
+     "t": "/usr",
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": 5.2,
+     "y": 1.9,
+     "m": "plate",
+     "s": 0.42,
+     "w": 6.0,
+     "h": 1.7,
+     "t": "/boot",
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0,
+       3.3
+      ],
+      [
+       -5.2,
+       2.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0,
+       3.3
+      ],
+      [
+       -1.75,
+       2.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0,
+       3.3
+      ],
+      [
+       1.75,
+       2.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0,
+       3.3
+      ],
+      [
+       5.2,
+       2.5
+      ]
+     ],
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.2,
+     "y": 0.8,
+     "t": "your things",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -1.75,
+     "y": 0.8,
+     "t": "settings",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.75,
+     "y": 0.8,
+     "t": "programs",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 0.8,
+     "t": "for the start",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.4"
+    }
+   ]
+  },
+  "perm": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.4,
+     "w": 9.5,
+     "lines": [
+      "-rw-r-----  asha  family  letter.txt"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 1.6,
+     "t": "rw- owner: read, write",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0.6,
+     "y": 1.6,
+     "t": "r-- group: read",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 1.6,
+     "t": "--- others: nothing",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "sudo = do this as the boss",
+     "h": 0.56,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "os": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.2,
+     "m": "engine",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.4,
+     "t": "Linux = the kernel",
+     "h": 0.44,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.2,
+     "m": "car",
+     "s": 1.2,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.4,
+     "t": "Raspberry Pi OS = the car",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "made from Debian, 64 bit, free",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "rt": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.2,
+     "m": "train",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.4,
+     "t": "Linux: strong, not on the dot",
+     "h": 0.42,
+     "c": "bin",
+     "at": "+0.4"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.2,
+     "m": "watch",
+     "s": 1.2,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.4,
+     "t": "microcontroller: exact",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "robot: the Pi thinks, a small chip moves the motors",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "money",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 2.8,
+     "t": "yes, also in products",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 1.5,
+     "t": "everybody may read the source",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "book",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 2.2,
+     "t": "ten are enough for the start",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "house",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "programs",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "live upstairs",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "guard",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "kernel",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "has the only key",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "letter",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "system call",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "a wish at the door",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "scheduler",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "short turns",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "shelf",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "files",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "everything is a file",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "key",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "root",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "may do everything",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "call",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "At this moment, more than a hundred programs are running on your Pi. But it only has four cores. |So how can they all run at the same time? |They can't. It's a trick! And the one who does this trick, is called Linux.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part fifteen. Linux at home. |What an operating system does all day.",
+   "cap": ""
+  },
+  {
+   "scene": "house",
+   "say": "Think of a big house. At the top, in the flats, the programs live. Browser, music, and your own program. |They may not go into the cellar! There's only one door. |Behind it is the office of the house keeper. That's the kernel. |And in the cellar, there's the hardware. Memory, card, network, pins. Only the kernel has a key for that.",
+   "cap": "Only the kernel may touch the hardware"
+  },
+  {
+   "scene": "why",
+   "say": "Why isn't everyone allowed to do everything? On a small microcontroller, it's like that. And there, one mistake stops the whole machine. |Here, if one program makes a mistake, only this program is closed. All others go on. |And if two want to write to the card at the same time, somebody must say, you first, and then you. That's the job of the kernel.",
+   "cap": "Protection and order"
+  },
+  {
+   "scene": "call",
+   "say": "Now watch a wish travel. Your program says, I'd like to read a file. |It knocks at the door. That's called a system call. The core switches into a special mode, and now the kernel is working. |It checks, are you allowed to? Yes. The driver for the card fetches the data. And the answer goes back up to the program. |That happens many thousand times per second. When you read a file, move the mouse, or switch a pin.",
+   "cap": "System call: a wish at the door"
+  },
+  {
+   "scene": "sched",
+   "say": "And now the trick from the beginning. Every program gets a core only for a very short time. |Then the kernel says, stop, next one, please. It writes down exactly, where the program was, and lets another one in. |After a few thousandths of a second, it's your turn again. For you, it looks, as if all of them are running at the same time. The part, that decides, is called the scheduler.",
+   "cap": "Scheduler: everyone gets a short turn"
+  },
+  {
+   "scene": "sleep",
+   "say": "Isn't that much too much for four cores? Let's look closer. A hundred and fifty programs. |But almost all of them sleep. The one for the keyboard waits for a key. The network one waits for a packet. While sleeping, they need no core at all. |Only two really want to work. So each gets its own core, |and the other two cores have nothing to do. The Pi is only half busy.",
+   "cap": "Most programs are asleep"
+  },
+  {
+   "scene": "file",
+   "say": "Linux has a beautiful idea. Everything looks like a file. A photo, of course. |But also the plug for sensors, and the camera. You can open them, read, and write. |There are even files, that don't exist on the card at all. This one is made by the kernel at the moment, when you read it. It shows the memory. |And this one shows, how hot the chip is. So you can use the same simple commands for everything.",
+   "cap": "Files, sensors, temperature: all are files"
+  },
+  {
+   "scene": "tree",
+   "say": "There are no letters for disks here, like C or D. There's one single tree, and it begins with a slash. |In home, there are your own things. |In E T C, there are the settings of the system. They're all simple text files. |In U S R, there are the programs. |And in boot, there's what we saw in the last part. If you plug in a stick, it simply becomes a new branch of this tree.",
+   "cap": "One tree: it begins with /"
+  },
+  {
+   "scene": "perm",
+   "say": "Every file has an owner. And it has three small groups of letters. |The first one is for the owner. Read, and write. |The second one is for a group. Here, they may only read. |And the last one is for everybody else. Here, nothing at all. |And there's one user, who may do everything. It's called root. If you write sudo in front of a command, it runs as root. So first think, then press enter.",
+   "cap": "Owner, group, others, and root"
+  },
+  {
+   "scene": "os",
+   "say": "Strictly speaking, Linux is only the kernel. The engine. |A car also needs a seat, and a wheel. Together with thousands of programs, it's called a distribution. |The one from the maker is Raspberry Pi O S. It's made from Debian, one of the oldest and most careful ones. There are others, for example Ubuntu. But for the beginning, take the one from the maker. Most guides are written for it.",
+   "cap": "Raspberry Pi OS, made from Debian"
+  },
+  {
+   "scene": "rt",
+   "say": "One honest word. Linux is strong, but it's not very punctual. If you say, wait one millisecond, it can also be a bit more, because another program had its turn. |A small microcontroller does only one thing, and that exactly on time. |So in many robots, there are both. The Pi sees and thinks. And a small chip moves the motors. They talk over one of the cables, that we'll see soon.",
+   "cap": "Pi thinks, microcontroller is on time"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Is Linux really free? |Yes. Thousands of people write on it together, and everybody may read and change the source. Most servers of the internet, and every Android phone, use this kernel.",
+   "cap": "Free, and open for everybody"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Must I learn hundreds of commands? |No. With about ten, you can do almost everything. You'll learn them in the next part. And there's also a normal desktop with a mouse.",
+   "cap": "Ten commands are enough"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The programs live upstairs. |The kernel has the only key to the hardware. |With a system call, a program asks for something. |The scheduler gives everybody short turns. |Everything looks like a file. |And root may do everything. Enough talking. Now we take a real card, and start for the first time!",
+   "cap": ""
+  }
+ ]
+}
