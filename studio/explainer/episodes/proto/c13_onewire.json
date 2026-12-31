@@ -1,0 +1,1176 @@
+{
+ "id": "c13",
+ "title": "1-Wire: One Single Wire",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "The same rope, but without a clock",
+  "reset": "Hello, is anybody there?",
+  "write": "The boss writes a bit",
+  "read": "The chip answers",
+  "rom": "Every chip has its own name in the world",
+  "sensor": "The star: DS18B20",
+  "talk": "Example: read the temperature",
+  "time": "Clock by clock: how long does it take?",
+  "para": "It even eats from the data wire",
+  "search": "Who is on the wire?",
+  "where": "Where do you find it?",
+  "d1": "Common doubt: my sensor always says 85 degrees?",
+  "d2": "Common doubt: why is my reading sometimes wrong?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.2,
+     "m": "thermo",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.4,
+       2.2
+      ],
+      [
+       4.0,
+       2.2
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 5.2,
+     "y": 2.2,
+     "m": "chip",
+     "s": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "data, clock and power on one wire",
+     "h": 0.56,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "COMMUNICATION PROTOCOLS COMPLETE COURSE",
+   "sub": "Part 13 of 24",
+   "text": "1-Wire: One Single Wire",
+   "size": 0.98
+  },
+  "idea": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.4,
+     "m": "bell",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.4,
+     "m": "watch",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.6,
+     "m": "res",
+     "s": 0.6,
+     "t": "4.7 kΩ",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.7,
+     "t": "everybody can pull",
+     "h": 0.44,
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.7,
+     "t": "the time tells the bit",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "short pull = 1        long pull = 0",
+     "h": 0.6,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "reset": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "waves",
+     "w": 11,
+     "u": 0,
+     "g": 1.4,
+     "rows": [
+      [
+       "wire",
+       "1100000000000000001100000001111111",
+       "dec"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 0.53
+       },
+       90
+      ],
+      [
+       "0.2",
+       {
+        "u": 0.6
+       },
+       20
+      ],
+      [
+       "0.3",
+       {
+        "u": 1
+       },
+       70
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -2.2,
+     "y": 1.1,
+     "t": "boss: 480 µs down",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 1.1,
+     "t": "chip: 60 – 240 µs",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "no second pull? Then nobody is there",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.4"
+    }
+   ]
+  },
+  "write": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.5,
+     "m": "waves",
+     "w": 11,
+     "u": 0,
+     "g": 1.25,
+     "rows": [
+      [
+       "write 1",
+       "1101111111111111",
+       "bin"
+      ],
+      [
+       "write 0",
+       "1100000000000011",
+       "oct"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       110
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.2,
+     "y": 0.2,
+     "t": "1: under 15 µs down",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.2,
+     "y": 0.2,
+     "t": "0: 60 – 120 µs down",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "the chip looks 15 to 60 µs after the start",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "one bit = 60 µs + 1 µs rest",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "read": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.5,
+     "m": "waves",
+     "w": 11,
+     "u": 0,
+     "g": 1.25,
+     "rows": [
+      [
+       "read 1",
+       "1101111111111111",
+       "bin"
+      ],
+      [
+       "read 0",
+       "1100000001111111",
+       "oct"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 0.2
+       },
+       30
+      ],
+      [
+       "0.2",
+       {
+        "u": 1
+       },
+       80
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 0.2,
+     "t": "boss: a tiny pull",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 0.2,
+     "t": "chip holds it down = 0",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "look within 15 µs!",
+     "h": 0.6,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "rom": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.7,
+     "m": "train",
+     "s": 0.95,
+     "fl": [
+      [
+       "28",
+       8,
+       "dec",
+       "0.1",
+       "family"
+      ],
+      [
+       "01 23 45 67 89 AB",
+       48,
+       "bin",
+       "0.2",
+       "serial number"
+      ],
+      [
+       "CRC",
+       8,
+       "red",
+       "0.3",
+       "check"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.5,
+     "t": "2^48 = 281 million million chips",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "no two chips on Earth have the same name",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "sensor": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "net",
+     "s": 0.75,
+     "nd": [
+      [
+       "boss",
+       "dec",
+       "",
+       "",
+       2
+      ],
+      [
+       "pool",
+       "oct",
+       "28-01"
+      ],
+      [
+       "room",
+       "bin",
+       "28-02"
+      ],
+      [
+       "garden",
+       "hex",
+       "28-03"
+      ]
+     ],
+     "wr": [
+      [
+       "DQ",
+       "dec"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "−55 °C to +125 °C,  ±0.5 °C between −10 and +85",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.1,
+     "t": "9 to 12 bits, finest step 0.0625 °C",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "talk": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 3.4,
+     "t": "reset",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 2.6799999999999997,
+     "t": "CC",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 1.96,
+     "t": "44",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 1.2399999999999998,
+     "t": "wait 750 ms",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 0.52,
+     "t": "reset, CC, BE",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": -0.19999999999999973,
+     "t": "91 01",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 3.4,
+     "t": "hello?  → yes!",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 2.6799999999999997,
+     "t": "I mean everybody",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 1.96,
+     "t": "measure now",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 1.2399999999999998,
+     "t": "it works...",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 0.52,
+     "t": "give me your numbers",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": -0.19999999999999973,
+     "t": "the answer: 0x0191",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "0x0191 = 401   →   401 ÷ 16 = 25.06 °C",
+     "h": 0.54,
+     "c": "oct",
+     "at": "0.7"
+    }
+   ]
+  },
+  "time": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.3,
+     "m": "watch",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 3.3,
+     "t": "reset + hello: about 1 ms",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 2.4,
+     "t": "1 byte = 8 × 61 µs = 0.5 ms",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 1.4,
+     "t": "CC BE + 9 bytes = 11 bytes: 5.4 ms",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "about 16,000 bits per second",
+     "h": 0.56,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "slow, but a temperature doesn't hurry",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.4"
+    }
+   ]
+  },
+  "para": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.3,
+     "m": "bucket",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.0,
+     "t": "wire is high: fill the small bucket",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.1,
+     "t": "wire is low: live from the bucket",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.0,
+     "t": "while measuring: a transistor must help",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "\"parasite power\": only 2 wires to the sensor",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "search": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.5,
+     "m": "net",
+     "s": 0.72,
+     "nd": [
+      [
+       "boss",
+       "dec",
+       "",
+       "",
+       2
+      ],
+      [
+       "pool",
+       "oct",
+       "28-01"
+      ],
+      [
+       "room",
+       "bin",
+       "28-02"
+      ],
+      [
+       "garden",
+       "hex",
+       "28-03"
+      ]
+     ],
+     "wr": [
+      [
+       "DQ",
+       "dec"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.1,
+     "t": "all together: say your next bit, and its opposite",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "0 and 0 → there are different ones. Choose one way",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "after 64 steps: one full name",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "where": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "garden",
+     "s": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.5,
+     "m": "key",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.5,
+     "m": "battery",
+     "s": 0.8,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.8,
+     "t": "temperature, far away",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "iButton: a key of steel",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.8,
+     "t": "is this the right battery?",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "and in some laptop chargers",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.2,
+     "m": "thermo",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.8,
+     "t": "85 °C = the number after power on",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.8,
+     "t": "you didn't wait 750 ms",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 0.8,
+     "t": "−127 °C = nobody is there",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.2,
+     "m": "watch",
+     "s": 1.0,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.6,
+     "t": "something disturbed your timing",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.6,
+     "t": "check the CRC, and read again",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "cable",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "1 wire",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "and ground",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "watch",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "time",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "short = 1, long = 0",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "bell",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "reset",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "hello? yes!",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "stamp",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "64-bit name",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "only one in the world",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "thermo",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "DS18B20",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "divide by 16",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "bucket",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "parasite power",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "it eats from the wire",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "write",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A thermometer in the garden, thirty metres away. How many wires does it need? |One for the data. And of course a ground, for the way back. That's all. |No clock wire. And if you want, not even a power wire! The sensor lives from the data wire itself. Sounds like magic? It's only good timing.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part thirteen. One wire. |One single wire.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "You already know the rope from I two C. One wire, one resistor of four point seven kiloohms, and everybody can pull it down. |But there's no clock. So how does the chip know, what is a one, and what is a zero? With the time! |A short pull means one. A long pull means zero. Like the Morse code of the old ships. Short, and long.",
+   "cap": "The length of the pull is the bit"
+  },
+  {
+   "scene": "reset",
+   "say": "Every talk begins with a wake up call. |The boss pulls the wire down for a very long time. At least four hundred and eighty millionths of a second. So everybody knows, a new talk begins. |Then it lets go. |After a short moment, the chip pulls. Sixty to two hundred and forty microseconds. That means, yes, I'm here! It's called the presence pulse. |If this second pull doesn't come, your sensor isn't connected.",
+   "cap": "Reset pulse, then presence pulse"
+  },
+  {
+   "scene": "write",
+   "say": "Now the bits. Each one gets a small slot of time, of about sixty microseconds. |For a one, the boss pulls very short, and lets go. For a zero, it holds the wire down for the whole slot. |The chip sees the edge, waits a little, and then it looks. Is it up again? One. Still down? Zero. |So every bit brings its own start. That's why it needs no clock.",
+   "cap": "Short = 1, long = 0, in a 60 µs slot"
+  },
+  {
+   "scene": "read",
+   "say": "Can the chip simply start to talk? No. It's never allowed to begin. |The boss gives a tiny pull. That's a question, what's your next bit? |If it's a zero, the chip keeps the wire down. If it's a one, it does nothing. |The boss must look quickly, in the first fifteen microseconds. After that, the chip has already let go. If your program is slow here, you only read ones.",
+   "cap": "The boss asks for every single bit"
+  },
+  {
+   "scene": "rom",
+   "say": "In I two C, two sensors of the same kind fight about their number. Here, that can't happen. A laser in the factory writes a name of sixty four bits into every chip. |The first byte is the family. Twenty eight means, I'm this kind of thermometer. |Then forty eight bits, a serial number. That's enough for two hundred and eighty one million million chips. |And one byte to check, if you've read it right. |So you can hang many sensors on the same wire, and each of them has its own name.",
+   "cap": "64-bit name: family, serial, CRC"
+  },
+  {
+   "scene": "sensor",
+   "say": "The most famous chip on this wire is a thermometer, the D S eighteen B twenty. You can buy it in a steel tube with a long cable. For pools, for the garden, for the fridge. |It measures from minus fifty five, up to a hundred and twenty five degrees. And in the normal range, it's never wrong by more than half a degree. |Its finest step is one sixteenth of a degree.",
+   "cap": "DS18B20: the waterproof classic"
+  },
+  {
+   "scene": "talk",
+   "say": "Let's read it, step by step. |Reset. Hello? Yes, I'm here. |C C. That means, I talk to everybody. We only have one sensor, so we don't need its name. |Forty four. Measure now! |Then we wait. For twelve bits, the chip needs up to seven hundred and fifty milliseconds. |Reset again, C C, and B E. Give me your numbers. |Ninety one, and zero one. The small byte comes first. |Together, that's four hundred and one. Divide it by sixteen, and you get twenty five point zero six degrees.",
+   "cap": "CC 44, wait, CC BE, divide by 16"
+  },
+  {
+   "scene": "time",
+   "say": "How long do the wires need for that? |The reset with the hello takes about one millisecond. |One byte has eight slots, with sixty one microseconds each. That's half a millisecond. |For the answer, we send two bytes, and read nine. Together, five and a half milliseconds. |So one wire is slow. Sixteen thousand bits per second. But the temperature in your garden doesn't run away.",
+   "cap": "About 16 kbit/s"
+  },
+  {
+   "scene": "para",
+   "say": "And now the magic from the beginning. How can it live without a power wire? Inside, there's a tiny bucket for electricity. A capacitor. |Whenever the wire is high, the bucket is filled. |When the wire is low, the chip drinks from it. |But when it measures, it's very thirsty. The soft resistor isn't enough. Then the boss must connect the wire directly with the power, for this short time. |This is called parasite power. It works, but if you have a third wire, use it. It's safer.",
+   "cap": "Parasite power: a small capacitor helps"
+  },
+  {
+   "scene": "search",
+   "say": "One question is left. If you have ten sensors, and you don't know their names, how do you find them? There's a very clever game for that. |The boss says, everybody, tell me your first bit, and then its opposite. |If all of them have the same bit, one of the two answers is a one. But if both answers are zero, then there are different chips! The boss chooses one way, and the others go to sleep. |After sixty four steps, only one is left, and you know its full name. Then you start again, and take the other way.",
+   "cap": "Search ROM: a tree with 64 steps"
+  },
+  {
+   "scene": "where",
+   "say": "Where do you find it? |In gardens, greenhouses, and heating systems. Everywhere, where many temperatures are far away. |As a small steel button, that opens doors. You only touch it, and it says its name. |And in batteries, ink, and laptop chargers. There, a tiny chip tells the device, I'm the right one.",
+   "cap": "Sensors, steel keys, chargers"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. It's winter, and my sensor says eighty five degrees! |That's the number, which stands in the chip after power on. You've read, before the first measuring was ready. Or the power was too weak. |And if your library says minus one hundred and twenty seven, then the sensor isn't there at all. Look at the resistor, and the wire.",
+   "cap": "85 = not measured yet"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. It works, but once in an hour, there's a crazy number. |Here, everything lives from the time. If another part of your program jumps in, in the middle of a bit, the pull gets too long. So always calculate the check byte. If it's wrong, throw the number away, and read again.",
+   "cap": "Always use the CRC"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |One wire, and ground. |The time decides. Short is one, long is zero. |A long pull says hello, and the chip answers. |Every chip has its own name. |The thermometer gives you a number. Divide it by sixteen. |And it can even live from the data wire. That was the slowest one. Next, we make music.",
+   "cap": ""
+  }
+ ]
+}
