@@ -337,3 +337,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an146 Schmitt trigger | scroll wheel of a mouse (light through slots), cordless drill that stops at 15 V and stays off until 17.5 V |
 | an147 Precision rectifier | artificial hand that reads the muscles (0.1 mV), loudness lamp at a concert (rectify, smooth, log) |
 | an148 Peak detector, sample and hold | digital torque wrench for wheel nuts (118 N m), oxygen clip on a finger (red and infrared take turns) |
+| an149 Active low-pass, high-pass | drone whose motors shake its own sensor (200 Hz, corner 40 Hz), wall filter when a doctor listens to blood (32 Hz and 1600 Hz) |

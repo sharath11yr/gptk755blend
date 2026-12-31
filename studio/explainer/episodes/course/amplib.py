@@ -470,3 +470,20 @@ def SAH(wave, sw, c=1e-8, lab=True, tau=1e-9):
     k.AC((-7.1, 3.0), (-7.1, .8), "S", wave, nm="", vt="").gnd((-7.1, .8)).wire((-7.1, 3.0), (-5.92, 3.0)).OA((-5.0, 2.6), "U1", up="+", k=.8, vs=14, A=2e5, tau=tau).wire((-5.92, 2.2), (-6.2, 2.2)).wire((-6.2, 2.2), (-6.2, 1.4)).wire((-6.2, 1.4), (-3.7, 1.4)).wire((-3.7, 1.4), (-3.7, 2.6)).wire((-4.0, 2.6), (-3.7, 2.6))
     k.SW((-3.7, 2.6), (-1.6, 2.6), "SW", sw, lab=False).C((-1.6, 2.6), (-1.6, .2), "C1", c, nm="", vt=t(f"{c * 1e9:g} nF"), side=-1).gnd((-1.6, .2)).wire((-1.6, 2.6), (.08, 2.6)).OA((1.0, 2.2), "U2", up="+", k=.8, vs=14, A=2e5, tau=tau)
     return k.wire((.08, 1.8), (-.2, 1.8)).wire((-.2, 1.8), (-.2, 1.0)).wire((-.2, 1.0), (2.4, 1.0)).wire((2.4, 1.0), (2.4, 2.2)).wire((2.0, 2.2), (2.4, 2.2)).R((2.4, 1.0), (2.4, -.9), "RL", 10000, nm="", vt="").gnd((2.4, -.9))
+def AF1(wave, hp=False, r=1e4, c=16e-9, rf=0, rg=0, rl=2000, buf=True, lab=True, tau=1e-9):
+    """first-order active filter: RC (hp: CR) in front of a follower / non-inverting amplifier. buf=False: the RC straight at the load"""
+    k = Ckt(); t = lambda s: s if lab else ""; cu = t(f"{c * 1e9:g} nF")
+    k.AC((-7.0, 2.9), (-7.0, .6), "S", wave, nm="", vt="").gnd((-7.0, .6))
+    if hp: k.C((-7.0, 2.9), (-4.4, 2.9), "C1", c, nm="", vt=cu).R((-4.4, 2.9), (-4.4, .6), "R1", r, nm="", vt=t(eng(r, "Ω")), side=-1).gnd((-4.4, .6))
+    else: k.R((-7.0, 2.9), (-4.4, 2.9), "R1", r, nm="", vt=t(eng(r, "Ω"))).C((-4.4, 2.9), (-4.4, .6), "C1", c, nm="", vt=cu, side=-1).gnd((-4.4, .6))
+    if not buf: return k.wire((-4.4, 2.9), (1.6, 2.9)).R((1.6, 2.9), (1.6, .6), "RL", rl, nm="", vt=t(eng(rl, "Ω"))).gnd((1.6, .6))
+    k.wire((-4.4, 2.9), (-2.95, 2.9)).OA((-1.8, 2.4), "U1", up="+", vs=14, A=2e5, tau=tau).wire((-.55, 2.4), (.3, 2.4)).wire((.3, 2.4), (1.9, 2.4)).R((1.9, 2.4), (1.9, -.2), "RL", rl, nm="", vt=t(eng(rl, "Ω"))).gnd((1.9, -.2)).wire((-2.95, 1.9), (-3.3, 1.9)).wire((-3.3, 1.9), (-3.3, .8))
+    if rf: return k.R((-3.3, .8), (.3, .8), "RF", rf, nm="", vt=t(eng(rf, "Ω")), side=-1).wire((.3, .8), (.3, 2.4)).R((-3.3, .8), (-3.3, -1.0), "RG", rg, nm="", vt=t(eng(rg, "Ω"))).gnd((-3.3, -1.0))
+    return k.wire((-3.3, .8), (.3, .8)).wire((.3, .8), (.3, 2.4))
+def SKF(wave, hp=False, r=1e4, c1=22e-9, c2=11e-9, lab=True, tau=1e-9):
+    """second-order Sallen-Key filter, follower. low: R - R, C1 back from the output, C2 to ground. hp: C - C, R1 back from the output, R2 = 2 R1 to ground"""
+    k = Ckt(); t = lambda s: s if lab else ""; cu = lambda c: t(f"{c * 1e9:g} nF")
+    k.AC((-7.2, 2.5), (-7.2, .4), "S", wave, nm="", vt="").gnd((-7.2, .4))
+    if hp: k.C((-7.2, 2.5), (-5.5, 2.5), "C1", c1, nm="", vt=cu(c1), side=-1).C((-5.5, 2.5), (-3.3, 2.5), "C2", c1, nm="", vt=cu(c1), side=-1).R((-5.5, 3.95), (.6, 3.95), "R1", r, nm="", vt=t(eng(r, "Ω"))).R((-3.3, 2.5), (-3.3, .4), "R2", 2 * r, nm="", vt=t(eng(2 * r, "Ω")), side=-1).gnd((-3.3, .4))
+    else: k.R((-7.2, 2.5), (-5.5, 2.5), "R1", r, nm="", vt=t(eng(r, "Ω"))).R((-5.5, 2.5), (-3.3, 2.5), "R2", r, nm="", vt=t(eng(r, "Ω"))).C((-5.5, 3.95), (.6, 3.95), "C1", c1, nm="", vt=cu(c1)).C((-3.3, 2.5), (-3.3, .4), "C2", c2, nm="", vt=cu(c2), side=-1).gnd((-3.3, .4))
+    return k.wire((-5.5, 2.5), (-5.5, 3.95)).wire((.6, 3.95), (.6, 2.0)).wire((-3.3, 2.5), (-2.35, 2.5)).OA((-1.2, 2.0), "U1", up="+", vs=14, A=2e5, tau=tau).wire((.05, 2.0), (.6, 2.0)).wire((.6, 2.0), (2.0, 2.0)).R((2.0, 2.0), (2.0, -.4), "RL", 2000, nm="", vt="").gnd((2.0, -.4)).wire((-2.35, 1.5), (-2.6, 1.5)).wire((-2.6, 1.5), (-2.6, .5)).wire((-2.6, .5), (.6, .5)).wire((.6, .5), (.6, 2.0))
