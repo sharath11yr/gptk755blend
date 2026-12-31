@@ -580,3 +580,9 @@ def AST(ra=1e4, rb=1e4, ca=1e-5, cb=1e-5, rc=1000, v=5, lab=True, led=False):
     k, (A, B, P, Q, Y, cu, ro) = MVB(ra, rb, ca, cb, rc, v, lab=lab, led=led)
     k.C((A, 2.5), (P, 2.5), "CA", ca, nm="", vt=cu(ca), side=-1).C((B, 2.5), (Q, 2.5), "CB", cb, nm="", vt=cu(cb), side=-1).R((P, Y), (P, 2.5), "RB2", rb, nm="", vt=ro(rb), side=-1).R((Q, Y), (Q, 2.5), "RB1", ra, nm="", vt=ro(ra))
     return k.wire((P, 2.5), (-.6, -.5)).wire((Q, 2.5), (-4.4, -.5))
+def MNO(rb=4.7e4, ca=1e-5, rc=1000, r=1e4, v=5, press=None, lab=True, led=False):
+    """monostable: Q2 is on at rest (RB2 = rb). The button (press: function of time) pulls collector 1 to the ground; Q2 is off while CA climbs back through rb"""
+    k, (A, B, P, Q, Y, cu, ro) = MVB(rb, rb, ca, ca, rc, v, lab=lab, led=led)
+    k.C((A, 2.5), (P, 2.5), "CA", ca, nm="", vt=cu(ca), side=-1).R((Q, 2.5), (B, 2.5), "RF", r, nm="", vt=ro(r)).R((P, Y), (P, 2.5), "RB2", rb, nm="", vt=ro(rb), side=-1)
+    k.wire((A, 1.3), (-7.6, 1.3)).SW((-7.6, 1.3), (-7.6, -.9), "S", press or 0, nm="", vt="").gnd((-7.6, -.9))
+    return k.wire((P, 2.5), (-.6, -.5)).wire((Q, 2.5), (-4.4, -.5))

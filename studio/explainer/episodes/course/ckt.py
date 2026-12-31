@@ -316,8 +316,10 @@ class Ckt:
         k = int(round((T + warm) / dt)); ts, X, I = [], [], []
         for j in range(k + 1):
             t = -warm + j * dt
-            try: y = s._step(x, st, t, dt, va, x)
-            except RuntimeError:
+            try:
+                y = s._step(x, st, t, dt, va, x)
+                if s.cst and j: assert abs(y - x)[:min(s.br.values(), default=s.m)].max() < .4  # a jump: follow it in small steps
+            except (RuntimeError, AssertionError):
                 if not s.cst or j == 0: raise
                 u, h = 0.0, dt * 1e-6  # the flip in very small steps, that get longer again
                 while u < dt * .999999:

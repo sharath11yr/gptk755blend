@@ -355,3 +355,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an164 Oscillator problems | silent phase shift oscillator (220 kΩ instead of 330 kΩ), lab generator with one knob |
 | an165 Transistor as a fast switch | bar code scanner at the checkout (3.3 µs per bar), energy saving lamp that uses the storage time as its clock |
 | an166 Astable multivibrator | two winking lamps at a road works, ruler for radio waves in Paris 1919 (overtones of a square wave) |
+| an167 Monostable multivibrator | escalator that sleeps (retriggerable, 60 s), light at the network plug (12 µs stretched to 50 ms) |
