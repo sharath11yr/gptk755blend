@@ -1,0 +1,1506 @@
+{
+ "id": "f11",
+ "title": "From Code to Chip, and Timing",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "synth": "Step 1: synthesis. Which parts do I need?",
+  "place": "Step 2: place. Who lives where?",
+  "route": "Step 3: route. Which road?",
+  "bitgen": "Step 4: write the bits",
+  "setup": "The race: from flip-flop to flip-flop",
+  "fail": "Too late: negative slack",
+  "pipeline": "The cure: a station in the middle",
+  "fmax": "How fast can it go?",
+  "hold": "Too early is also wrong: hold",
+  "xdc": "Tell the tool your clock",
+  "meta": "The ball on the hill: metastability",
+  "sync": "The cure: two flip-flops",
+  "cdc": "Two clocks: a bridge between two worlds",
+  "reset": "Reset: back to the start",
+  "d1": "Common doubt: my slack is negative. What now?",
+  "d2": "Common doubt: does the simulation show these errors?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "red",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.0,
+     "y": 2.4,
+     "m": "train",
+     "s": 1.2,
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": 1.6
+       },
+       120
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "clock",
+     "x": 5.6,
+     "y": 3.2,
+     "w": 1.1,
+     "v": 0.2,
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 1
+       },
+       120
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "one step = 10 ns. Not one moment later",
+     "h": 0.6,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "FPGA COMPLETE COURSE",
+   "sub": "Part 11 of 14",
+   "text": "From Code to Chip, and Timing",
+   "size": 0.75
+  },
+  "synth": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -4.4,
+     "y": 3.4,
+     "w": 7.2,
+     "lines": [
+      "y = (a&b)|(b&c)",
+      "      |(a&c);"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 2.0,
+     "y": 4.0,
+     "m": "gate",
+     "s": 0.45,
+     "g": "and",
+     "i": "11",
+     "quiet": 1,
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 2.0,
+     "y": 2.5,
+     "m": "gate",
+     "s": 0.45,
+     "g": "and",
+     "i": "11",
+     "quiet": 1,
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 2.0,
+     "y": 1.0,
+     "m": "gate",
+     "s": 0.45,
+     "g": "and",
+     "i": "11",
+     "quiet": 1,
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 5.4,
+     "y": 2.5,
+     "m": "gate",
+     "s": 0.55,
+     "g": "or",
+     "i": "11",
+     "quiet": 1,
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 3.8,
+     "y": 2.0,
+     "m": "lut",
+     "s": 0.68,
+     "n": 3,
+     "init": "00010111",
+     "a": 5,
+     "h": 5,
+     "at": "0.2"
+    }
+   ]
+  },
+  "place": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -2.2,
+     "y": 1.6,
+     "m": "fab",
+     "s": 0.72,
+     "nx": 6,
+     "ny": 5,
+     "mv": [
+      [
+       "0.1",
+       {
+        "use": [
+         [
+          0,
+          4,
+          "dec"
+         ],
+         [
+          5,
+          0,
+          "dec"
+         ],
+         [
+          0,
+          0,
+          "bin"
+         ],
+         [
+          5,
+          4,
+          "bin"
+         ]
+        ]
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "use": [
+         [
+          1,
+          3,
+          "dec"
+         ],
+         [
+          4,
+          1,
+          "dec"
+         ],
+         [
+          1,
+          1,
+          "bin"
+         ],
+         [
+          4,
+          3,
+          "bin"
+         ]
+        ]
+       },
+       1
+      ],
+      [
+       "0.2+1.2",
+       {
+        "use": [
+         [
+          2,
+          3,
+          "dec"
+         ],
+         [
+          3,
+          2,
+          "dec"
+         ],
+         [
+          2,
+          2,
+          "bin"
+         ],
+         [
+          3,
+          3,
+          "bin"
+         ]
+        ]
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.6,
+     "y": 3.4,
+     "t": "far apart: long ways",
+     "h": 0.45,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.6,
+     "y": 2.2,
+     "t": "closer, closer, closer",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "route": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -2.2,
+     "y": 1.6,
+     "m": "fab",
+     "s": 0.72,
+     "nx": 6,
+     "ny": 5,
+     "use": [
+      [
+       1,
+       3,
+       "dec"
+      ],
+      [
+       4,
+       1,
+       "dec"
+      ],
+      [
+       1,
+       1,
+       "bin"
+      ],
+      [
+       4,
+       3,
+       "bin"
+      ]
+     ],
+     "ways": [
+      [
+       [
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         4,
+         1
+        ]
+       ],
+       "dec",
+       "0.1",
+       50
+      ],
+      [
+       [
+        [
+         1,
+         1
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         4,
+         3
+        ]
+       ],
+       "bin",
+       "0.2",
+       50
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.6,
+     "y": 2.8,
+     "t": "every wire: one road",
+     "h": 0.45,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.6,
+     "y": 2.0,
+     "t": "no two on the same one",
+     "h": 0.45,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "bitgen": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.6,
+     "y": 1.6,
+     "m": "die",
+     "s": 0.68,
+     "cfg": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "cfg": 1,
+        "lin": 1
+       },
+       90
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "stream",
+     "pts": [
+      [
+       6.6,
+       2.4
+      ],
+      [
+       -0.4,
+       2.4
+      ]
+     ],
+     "n": 14,
+     "sp": 80,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 0.8,
+     "t": "synthesis → place → route → bitstream",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "setup": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.0,
+     "m": "path",
+     "u": 0,
+     "segs": [
+      [
+       "FF",
+       0.46,
+       "bin"
+      ],
+      [
+       "~road",
+       1.6,
+       "dec"
+      ],
+      [
+       "LUT",
+       0.12,
+       "oct"
+      ],
+      [
+       "~road",
+       2.1,
+       "dec"
+      ],
+      [
+       "LUT",
+       0.12,
+       "oct"
+      ],
+      [
+       "~road",
+       1.4,
+       "dec"
+      ]
+     ],
+     "per": 10,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 5.8,
+        "lin": 1
+       },
+       150
+      ],
+      [
+       "0.2",
+       {
+        "slack": 1
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "fail": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.0,
+     "m": "path",
+     "u": 0,
+     "segs": [
+      [
+       "FF",
+       0.46,
+       "bin"
+      ],
+      [
+       "~road",
+       2.2,
+       "dec"
+      ],
+      [
+       "LUT",
+       0.12,
+       "oct"
+      ],
+      [
+       "~road",
+       2.9,
+       "dec"
+      ],
+      [
+       "LUT",
+       0.12,
+       "oct"
+      ],
+      [
+       "~road",
+       2.6,
+       "dec"
+      ],
+      [
+       "LUT",
+       0.12,
+       "oct"
+      ],
+      [
+       "~road",
+       2.7,
+       "dec"
+      ]
+     ],
+     "per": 10,
+     "max": 11.6,
+     "slack": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 11.2,
+        "lin": 1
+       },
+       160
+      ],
+      [
+       "0.2",
+       {
+        "slack": 1
+       },
+       1
+      ]
+     ],
+     "lx": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -6.0,
+     "y": -0.8,
+     "m": "warn",
+     "s": 0.7,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": -1.4,
+     "t": "the next flip-flop takes the OLD bit",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "pipeline": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 3.4,
+     "m": "path",
+     "u": 0,
+     "s": 0.82,
+     "segs": [
+      [
+       "FF",
+       0.46,
+       "bin"
+      ],
+      [
+       "~road",
+       2.2,
+       "dec"
+      ],
+      [
+       "LUT",
+       0.12,
+       "oct"
+      ],
+      [
+       "~road",
+       2.9,
+       "dec"
+      ]
+     ],
+     "per": 10,
+     "max": 11.6,
+     "mv": [
+      [
+       "0.2",
+       {
+        "u": 5.7,
+        "lin": 1
+       },
+       80
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.2,
+     "m": "path",
+     "u": 0,
+     "s": 0.82,
+     "segs": [
+      [
+       "FF",
+       0.46,
+       "bin"
+      ],
+      [
+       "LUT",
+       0.12,
+       "oct"
+      ],
+      [
+       "~road",
+       2.6,
+       "dec"
+      ],
+      [
+       "LUT",
+       0.12,
+       "oct"
+      ],
+      [
+       "~road",
+       2.7,
+       "dec"
+      ]
+     ],
+     "per": 10,
+     "max": 11.6,
+     "mv": [
+      [
+       "0.2",
+       {
+        "u": 6,
+        "lin": 1
+       },
+       80
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -6.0,
+     "y": 5.0,
+     "t": "half 1",
+     "h": 0.4,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -6.0,
+     "y": 1.45,
+     "t": "half 2",
+     "h": 0.4,
+     "c": "white",
+     "at": "0.1"
+    }
+   ]
+  },
+  "fmax": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.2,
+     "t": "slowest way: 5.8 ns",
+     "h": 0.7,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.9,
+     "t": "1 ÷ 5.8 ns = 172 MHz",
+     "h": 0.85,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 1.0,
+     "m": "belt",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "the slowest one decides for all",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "hold": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -2.4,
+     "y": 2.4,
+     "m": "ff",
+     "s": 0.8,
+     "d": "0101010",
+     "wave": 1,
+     "H": 40,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.4,
+     "y": 3.6,
+     "t": "setup: be there before the edge",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.4,
+     "y": 2.4,
+     "t": "hold: don't change right after it",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.4,
+     "y": 0.8,
+     "t": "the router repairs hold by itself",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "xdc": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -2.6,
+     "y": 3.6,
+     "w": 10.6,
+     "lines": [
+      "create_clock -period 10",
+      "  [get_ports clk]"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 5.4,
+     "y": 3.0,
+     "m": "watch",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "without this line, the tool doesn't check anything",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "WNS 4.2 ns  →  good      WNS −1.2 ns  →  repair",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "meta": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "hill",
+     "s": 1.1,
+     "v": 0,
+     "mv": [
+      [
+       "0.2",
+       {
+        "v": 0.6
+       },
+       60
+      ],
+      [
+       "0.2+3.0",
+       {
+        "v": 1.0
+       },
+       20
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -6.2,
+     "y": 2.6,
+     "m": "finger",
+     "s": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "neither 0 nor 1",
+     "h": 0.55,
+     "c": "red",
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "after a while, it rolls to one side",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "sync": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.4,
+     "y": 2.6,
+     "m": "ff",
+     "s": 0.56,
+     "d": "0110110",
+     "wave": 0,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.2,
+     "y": 2.6,
+     "m": "ff",
+     "s": 0.56,
+     "d": "0011011",
+     "wave": 0,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.3,
+       2.6
+      ],
+      [
+       1.0,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.9,
+     "t": "may be undecided",
+     "h": 0.45,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.9,
+     "t": "clean",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "code",
+     "x": 0,
+     "y": -0.9,
+     "w": 9.0,
+     "lines": [
+      "s1 <= btn;   s2 <= s1;"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "0.2"
+    }
+   ]
+  },
+  "cdc": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.6,
+     "y": 3.0,
+     "m": "clockgen",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 5.6,
+     "y": 3.0,
+     "m": "clockgen",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.6,
+     "y": 1.2,
+     "t": "100 MHz",
+     "h": 0.45,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.6,
+     "y": 1.2,
+     "t": "148.5 MHz",
+     "h": 0.45,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0.2,
+     "y": 2.2,
+     "m": "bram",
+     "s": 0.6,
+     "rows": [
+      "01001000",
+      "01101001",
+      "00100001",
+      "11110000",
+      "00001111",
+      "10101010"
+     ],
+     "a": 2,
+     "on": 1,
+     "out": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "1 bit: two flip-flops",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "a whole number: a FIFO with two clocks",
+     "h": 0.5,
+     "c": "hex",
+     "at": "0.2"
+    }
+   ]
+  },
+  "reset": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.6,
+     "y": 2.8,
+     "m": "finger",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 1.6,
+     "y": 1.7,
+     "m": "slice",
+     "s": 0.66,
+     "fv": "11111111",
+     "clk": 1,
+     "ff": "11111111",
+     "mv": [
+      [
+       "0.1",
+       {
+        "fv": "00000000"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 6.3,
+     "y": 2.6,
+     "t": "with the clock,",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 6.3,
+     "y": 1.9,
+     "t": "and only where needed",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.6,
+     "t": "negative slack?",
+     "h": 0.8,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.2,
+     "t": "1. too much logic? add a flip-flop",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.1500000000000004,
+     "t": "2. long roads? put parts closer, don't fill the chip",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.1,
+     "t": "3. one signal for thousands? copy it",
+     "h": 0.52,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.04999999999999982,
+     "t": "4. last way: a slower clock",
+     "h": 0.52,
+     "c": "soft",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.0,
+     "y": 2.4,
+     "m": "scope",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.0,
+     "y": 2.4,
+     "m": "train",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 0.4,
+     "t": "simulation: is it right?",
+     "h": 0.5,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 0.4,
+     "t": "timing report: is it fast enough?",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "lut",
+     "s": 0.26,
+     "n": 3,
+     "init": "00010111",
+     "a": 5,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "synthesis",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "code becomes parts",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "fab",
+     "s": 0.22,
+     "nx": 6,
+     "ny": 5,
+     "use": [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "place and route",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "houses and roads",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "path",
+     "u": 5,
+     "s": 0.24,
+     "segs": [
+      [
+       "FF",
+       0.46,
+       "bin"
+      ],
+      [
+       "~road",
+       2.2,
+       "dec"
+      ],
+      [
+       "LUT",
+       0.12,
+       "oct"
+      ],
+      [
+       "~road",
+       2.9,
+       "dec"
+      ]
+     ],
+     "per": 10,
+     "th": 0.01,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "slack",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "time that is left",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "belt",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "pipeline",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "cut long ways",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "hill",
+     "s": 0.42,
+     "v": 0,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "metastability",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "an undecided bit",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "ff",
+     "s": 0.25,
+     "wave": 0,
+     "d": "0110",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "synchronizer",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "two flip-flops",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your code is right. The simulation is perfect. And on the board, it makes nonsense. Why? |Because a signal came too late. |In a chip, there's a train at every clock step. If the bit isn't on the platform in time, the train leaves without it. Today, we see how the code becomes a chip, and how you catch every train.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part eleven. The way from code to chip, |and the race against the clock.",
+   "cap": ""
+  },
+  {
+   "scene": "synth",
+   "say": "The first tool reads your text, and thinks about it. That's synthesis. |It sees three ANDs and one OR. |But our chip has no ANDs. It has tables. So it calculates all answers, and packs the whole thing into one single table. That's called mapping. In the end, there's a list. So many tables, so many flip-flops, and which wire goes where. It's called the netlist. But nobody knows yet, in which house each part will live.",
+   "cap": "Code → list of parts and wires"
+  },
+  {
+   "scene": "place",
+   "say": "Now, everybody gets a house. That's placement. |At first, the parts lie somewhere, far away from each other. That would be slow. |So the tool swaps them, again and again, thousands of times, until those, who talk a lot, live next door. It's like seating guests at a wedding.",
+   "cap": "Parts that talk live close together"
+  },
+  {
+   "scene": "route",
+   "say": "Next, the router looks for a road for each wire. |This one goes here, |and that one there. |If two want to use the same piece, one has to take another way. You know that from part six. This step often takes longest.",
+   "cap": "Every wire gets its own road"
+  },
+  {
+   "scene": "bitgen",
+   "say": "And at last, everything becomes ones and zeros. |The answers of the tables, the switches of the roads. This is the bitstream from part nine. |So remember the four steps. Synthesis, place, route, bitstream. Every F P G A tool in the world does exactly these. In our next video, we do all of them in Vivado, click by click.",
+   "cap": "Synthesis, place, route, bitstream"
+  },
+  {
+   "scene": "setup",
+   "say": "Now, the race. The clock ticks. A bit leaves the first flip-flop, |runs over the road, through a table, over the next road, through another table, and to the second flip-flop. It must be there, before the clock ticks again. We have ten nanoseconds. |It needed five point eight. So four point two nanoseconds are left over. This rest is called slack. If it's positive, everything is fine.",
+   "cap": "Slack = time that is left over"
+  },
+  {
+   "scene": "fail",
+   "say": "Here's another way. More tables, longer roads. |The bit runs, and runs, and the clock ticks, while it's still on the way. |The slack is negative. The second flip-flop takes the old value, and your machine calculates nonsense. And the nasty thing is, sometimes it works, when the chip is cold, and fails, when it gets warm. So never load a design with negative slack.",
+   "cap": "Negative slack = the bit comes too late"
+  },
+  {
+   "scene": "pipeline",
+   "say": "What can we do? We put a flip-flop in the middle. |Now, the long way is cut into two short ones. |Each half easily fits into ten nanoseconds. This is called a pipeline. The answer comes one step later, but at every step, a new one comes. Like in a car factory. One car takes a whole day, but every minute, a finished one rolls out.",
+   "cap": "Pipeline: cut the long way with flip-flops"
+  },
+  {
+   "scene": "fmax",
+   "say": "How fast can your machine run? Look for the slowest way in the whole chip. That's the critical path. |Here, it needs five point eight nanoseconds. One divided by that gives a hundred and seventy two megahertz. More is not possible. |It's like a group on a hike. The slowest one decides. So don't make everything faster. Only repair the slowest way, and then look again.",
+   "cap": "The critical path decides the speed"
+  },
+  {
+   "scene": "hold",
+   "say": "There's a second rule. A door needs a moment to close. |So the bit must be there a little before the edge. That's setup. |And it mustn't change right after the edge. That's hold. If the way between two flip-flops is too short, the new bit slips through the closing door. |Luckily, the router makes such ways a bit longer by itself. But one thing is important. Hold errors don't go away, when you make the clock slower.",
+   "cap": "Setup: before the edge. Hold: after it"
+  },
+  {
+   "scene": "xdc",
+   "say": "The tool can't guess, how fast your clock is. You have to tell it. |Here we say, the period is ten nanoseconds. |If you forget this line, nobody checks the times, and you get no warning. |At the end, you look at one number. W N S, the worst negative slack. If it's zero or more, all ways are fast enough. That's the first thing, that every engineer looks at.",
+   "cap": "Look at WNS: it must not be negative"
+  },
+  {
+   "scene": "meta",
+   "say": "And now something, that surprises even good engineers. A button doesn't know your clock. You can press it at exactly the moment, when the door is closing. |Then the flip-flop doesn't know, what to do. It's like a ball on the top of a hill. Not zero, not one. That's metastability. |After a short time, it falls to one side. But we don't know when, and we don't know which one. If your whole machine looks at it in this moment, one half sees a zero, and the other half a one.",
+   "cap": "A bit can stay undecided for a moment"
+  },
+  {
+   "scene": "sync",
+   "say": "The cure is very cheap. We put two flip-flops behind each other. |The first one may be undecided. But it has a whole clock step to calm down. So the second one gets a clean bit. |In Verilog, it's only one more line. Every signal from outside, that doesn't know your clock, goes through such a pair. Every button, every switch, every wire from another chip. We'll do it in all projects.",
+   "cap": "From outside: always two flip-flops"
+  },
+  {
+   "scene": "cdc",
+   "say": "The same happens, when two parts of your machine have different clocks. For example, one for the camera, and one for the screen. |A single bit goes through two flip-flops. |But a whole number doesn't. Its bits could arrive at different steps, and you'd read a number, that never existed. So you take a FIFO, that has one clock on each side. Remember the memory with the two doors.",
+   "cap": "1 bit: two flip-flops. Numbers: FIFO"
+  },
+  {
+   "scene": "reset",
+   "say": "Sometimes, you want to start again from the beginning. That's what a reset is for. |All important flip-flops go back to their start value. |Use it with the clock, like every other signal. And you don't need it everywhere. After loading, every flip-flop already has its start value. So reset only the parts, that really need it, like state machines.",
+   "cap": "Reset with the clock, only where needed"
+  },
+  {
+   "scene": "d1",
+   "say": "What do you do, when the slack is negative? |First, look at the way. Too many tables behind each other? Put a flip-flop in between. |Long roads? Give the tool more space. |One signal, that goes to a thousand places? Make copies of it. |And only if nothing helps, take a slower clock.",
+   "cap": "First look at the path, then repair it"
+  },
+  {
+   "scene": "d2",
+   "say": "Doesn't the simulation show me, that a bit is late? |Normally, no. It knows no roads. In a normal simulation, everything happens at once. So you need both. The simulation says, whether it's right. And the timing report says, whether it's fast enough.",
+   "cap": "Right and fast: two different checks"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Synthesis makes parts out of your code. |Place and route give them houses and roads. |Slack is the time, that's left. It must not be negative. |A pipeline cuts long ways. |A signal from outside can be undecided, |so we use two flip-flops. And now, you know everything, to build real machines. In the next part, we do it. Complete, with every wire.",
+   "cap": ""
+  }
+ ]
+}

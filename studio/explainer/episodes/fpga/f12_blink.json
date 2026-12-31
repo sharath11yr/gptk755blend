@@ -1,0 +1,1970 @@
+{
+ "id": "f12",
+ "title": "Project: Blink and a Real Button",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "goal": "What do we want?",
+  "hw": "The hardware: every wire",
+  "math": "How far must we count?",
+  "code": "The code: five lines",
+  "xdc": "The three lines for the pins",
+  "report": "What does the tool build?",
+  "inside": "Where it lives on the chip",
+  "clock": "Clock by clock",
+  "play": "Play with it",
+  "b1": "Project 2: a button is not simple",
+  "b2": "The hardware",
+  "b3": "The idea: only believe it after 10 ms",
+  "b4": "The code",
+  "b5": "Clock by clock",
+  "b6": "Both at the same time",
+  "d1": "Common doubt: my lamp doesn't blink. What now?",
+  "d2": "Common doubt: why not simply make a slow clock?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "arty",
+     "s": 0.78,
+     "done": 1,
+     "led": "1000",
+     "bl": 18,
+     "hp": "",
+     "mv": [
+      [
+       "0.1",
+       {
+        "s": 1.5,
+        "x": 0.4,
+        "y": 3.4
+       },
+       60
+      ]
+     ],
+     "till": "0.2",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "die",
+     "s": 0.8,
+     "dim": 0.75,
+     "show": "-",
+     "rx": -0.5,
+     "use": [
+      [
+       90,
+       47,
+       "dec"
+      ],
+      [
+       90,
+       48,
+       "dec"
+      ],
+      [
+       90,
+       49,
+       "dec"
+      ],
+      [
+       90,
+       50,
+       "dec"
+      ],
+      [
+       90,
+       51,
+       "dec"
+      ],
+      [
+       90,
+       52,
+       "dec"
+      ],
+      [
+       90,
+       53,
+       "dec"
+      ]
+     ],
+     "ways": [
+      [
+       [
+        [
+         113,
+         79
+        ],
+        [
+         100,
+         79
+        ],
+        [
+         100,
+         51
+        ],
+        [
+         60,
+         51
+        ]
+       ],
+       "red",
+       "0.2",
+       20
+      ],
+      [
+       [
+        [
+         60,
+         51
+        ],
+        [
+         60,
+         40
+        ],
+        [
+         86,
+         40
+        ],
+        [
+         86,
+         50
+        ],
+        [
+         90,
+         50
+        ]
+       ],
+       "red",
+       "0.2+0.7",
+       20
+      ],
+      [
+       [
+        [
+         91,
+         53
+        ],
+        [
+         104,
+         53
+        ],
+        [
+         104,
+         54
+        ],
+        [
+         113,
+         54
+        ]
+       ],
+       "dec",
+       "0.2+1.4",
+       20
+      ]
+     ],
+     "mv": [
+      [
+       "0.2",
+       {
+        "s": 1.5,
+        "x": -1.5,
+        "y": 2.4
+       },
+       120
+      ]
+     ],
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "FPGA COMPLETE COURSE",
+   "sub": "Part 12 of 14",
+   "text": "Blink and a Real Button",
+   "size": 0.95
+  },
+  "goal": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.4,
+     "y": 1.6,
+     "m": "arty",
+     "s": 0.66,
+     "led": "1000",
+     "bl": 20,
+     "done": 1,
+     "hp": "led",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 3.6,
+     "t": "clock: 100,000,000 per second",
+     "h": 0.45,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 2.4,
+     "t": "lamp: about once per second",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.8,
+     "t": "so we must count",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "hw": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -2.6,
+     "y": 1.5,
+     "m": "arty",
+     "s": 0.74,
+     "hp": "usb",
+     "mv": [
+      [
+       "0.1",
+       {
+        "hp": "usb,chip"
+       }
+      ],
+      [
+       "0.2",
+       {
+        "hp": "osc,chip"
+       }
+      ],
+      [
+       "0.3",
+       {
+        "hp": "led,chip",
+        "led": "1000"
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 4.4,
+     "t": "5 V from USB",
+     "h": 0.45,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 3.7,
+     "t": "→ 3.3 V, 1.8 V and 1.0 V",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 2.5,
+     "t": "clock 100 MHz → ball E3",
+     "h": 0.45,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 1.3,
+     "t": "ball H5 → resistor → LED",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 0.6,
+     "t": "→ ground",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": -0.7,
+     "t": "nothing to solder",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "math": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "num",
+     "x": 0,
+     "y": 3.8,
+     "v": 2,
+     "h": 1.0,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 67108864
+       },
+       90
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.5,
+     "t": "2 × 2 × 2 … 26 times",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.2,
+     "t": "67,108,864 × 10 ns = 0.67 s",
+     "h": 0.7,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.3,
+     "t": "on 0.67 s, off 0.67 s",
+     "h": 0.6,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "so we take 27 bits, and look at the last one",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.2,
+     "y": 3.6,
+     "w": 9.2,
+     "lines": [
+      "module blink (input clk, output led);",
+      "  reg [26:0] count = 0;",
+      "  always @(posedge clk)",
+      "    count <= count + 1;",
+      "  assign led = count[26];",
+      "endmodule"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 3
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "hl": 4
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 5.6,
+     "y": 2.4,
+     "m": "slice",
+     "s": 0.42,
+     "ff": "11111111",
+     "clk": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "cy": 4
+       },
+       30
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.4,
+     "y": -0.9,
+     "m": "pin",
+     "s": 0.27,
+     "out": "1",
+     "at": "0.4"
+    }
+   ]
+  },
+  "xdc": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.6,
+     "w": 14.4,
+     "lines": [
+      "set_property -dict {PACKAGE_PIN E3 IOSTANDARD LVCMOS33} [get_ports clk]",
+      "set_property -dict {PACKAGE_PIN H5 IOSTANDARD LVCMOS33} [get_ports led]",
+      "create_clock -period 10 [get_ports clk]"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 2
+       },
+       1
+      ]
+     ],
+     "fs": 0.27,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.1,
+     "m": "pkg",
+     "s": 0.5,
+     "rx": 0.9,
+     "v": 0,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "report": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.0,
+     "y": 1.5,
+     "m": "slice",
+     "s": 0.66,
+     "ff": "11111111",
+     "clk": 1,
+     "cy": 4,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 4.2,
+     "t": "27 flip-flops",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 3.1,
+     "t": "7 carry parts, 4 bits each",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 2.0,
+     "t": "1 clock driver (BUFG)",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 0.8999999999999999,
+     "t": "2 pins",
+     "h": 0.52,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": -0.6,
+     "t": "27 of 41,600 flip-flops: 0.06 %",
+     "h": 0.45,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "inside": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.0,
+     "y": 1.6,
+     "m": "die",
+     "s": 0.68,
+     "dim": 0.75,
+     "show": "-",
+     "ways": [
+      [
+       [
+        [
+         113,
+         79
+        ],
+        [
+         100,
+         79
+        ],
+        [
+         100,
+         51
+        ],
+        [
+         60,
+         51
+        ]
+       ],
+       "red",
+       "0.1",
+       40
+      ],
+      [
+       [
+        [
+         60,
+         51
+        ],
+        [
+         60,
+         40
+        ],
+        [
+         86,
+         40
+        ],
+        [
+         86,
+         50
+        ],
+        [
+         90,
+         50
+        ]
+       ],
+       "red",
+       "0.2",
+       40
+      ],
+      [
+       [
+        [
+         91,
+         53
+        ],
+        [
+         104,
+         53
+        ],
+        [
+         104,
+         54
+        ],
+        [
+         113,
+         54
+        ]
+       ],
+       "dec",
+       "0.4",
+       40
+      ]
+     ],
+     "mv": [
+      [
+       "0.3",
+       {
+        "use": [
+         [
+          90,
+          47,
+          "dec"
+         ],
+         [
+          90,
+          48,
+          "dec"
+         ],
+         [
+          90,
+          49,
+          "dec"
+         ],
+         [
+          90,
+          50,
+          "dec"
+         ],
+         [
+          90,
+          51,
+          "dec"
+         ],
+         [
+          90,
+          52,
+          "dec"
+         ],
+         [
+          90,
+          53,
+          "dec"
+         ]
+        ]
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.5,
+     "y": 4.2,
+     "t": "clock comes in at E3, on the right edge",
+     "h": 0.46,
+     "c": "red",
+     "left": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.5,
+     "y": 3.0,
+     "t": "BUFG in the middle, then to the slices",
+     "h": 0.46,
+     "c": "red",
+     "left": 1,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.5,
+     "y": 1.8000000000000003,
+     "t": "27 bits in 7 slices",
+     "h": 0.46,
+     "c": "dec",
+     "left": 1,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 1.5,
+     "y": 0.6000000000000005,
+     "t": "bit 26 walks to H5, and out",
+     "h": 0.46,
+     "c": "dec",
+     "left": 1,
+     "at": "0.4"
+    }
+   ]
+  },
+  "clock": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -0.6,
+     "y": 1.9,
+     "m": "carry",
+     "s": 0.92,
+     "n": 6,
+     "a": 0,
+     "b": 1,
+     "u": 6,
+     "mv": [
+      [
+       "0.1",
+       {
+        "a": 1
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "a": 2
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "a": 3
+       },
+       1
+      ],
+      [
+       "0.3+0.9",
+       {
+        "a": 4
+       },
+       1
+      ],
+      [
+       "0.3+1.8",
+       {
+        "a": 5
+       },
+       1
+      ],
+      [
+       "0.3+2.7",
+       {
+        "a": 6
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "a": 63
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "led",
+     "x": -6.9,
+     "y": 0.2,
+     "w": 0.6,
+     "c": "green",
+     "on": 0,
+     "mv": [
+      [
+       "0.5",
+       {
+        "on": 1
+       },
+       4
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "step 67,108,864: bit 26 turns to 1",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.5"
+    }
+   ]
+  },
+  "play": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.4,
+     "y": 1.6,
+     "m": "arty",
+     "s": 0.66,
+     "led": "1000",
+     "bl": 26,
+     "done": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "bl": 8
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "led": "1111",
+        "bl": 14
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 3.4,
+     "t": "count[24]: 4 times faster",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 2.0,
+     "t": "count[26:23] to 4 lamps",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 1.3,
+     "t": "you see it counting",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "b1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 3.0,
+     "m": "finger",
+     "s": 1.2,
+     "v": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 2.0,
+     "y": 3.6,
+     "m": "waves",
+     "w": 8.6,
+     "rows": [
+      [
+       "btn",
+       "0000010100110111011111111111",
+       "red"
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       130
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 2.2,
+     "t": "one press, but many jumps",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "wish: press once = lamp changes once",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "b2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -2.6,
+     "y": 1.5,
+     "m": "arty",
+     "s": 0.74,
+     "hp": "btn",
+     "mv": [
+      [
+       "0.1",
+       {
+        "hp": "btn,chip",
+        "btn": 0
+       }
+      ],
+      [
+       "0.2",
+       {
+        "hp": "led,chip",
+        "led": "1000",
+        "btn": -1
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 4.0,
+     "t": "pressed: 3.3 V → ball D9",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 3.2,
+     "t": "open: resistor → 0 V",
+     "h": 0.45,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 1.6,
+     "t": "ball H5 → LED",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "b3": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.4,
+     "m": "guard",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "bar",
+     "x": 2.2,
+     "y": 3.4,
+     "w": 8,
+     "h": 0.7,
+     "c": "dec",
+     "v": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 0.35,
+        "lin": 1
+       },
+       30
+      ],
+      [
+       "0.2",
+       {
+        "v": 0
+       },
+       3
+      ],
+      [
+       "0.2+0.5",
+       {
+        "v": 0.2,
+        "lin": 1
+       },
+       20
+      ],
+      [
+       "0.2+1.4",
+       {
+        "v": 0
+       },
+       3
+      ],
+      [
+       "0.3",
+       {
+        "v": 1,
+        "lin": 1
+       },
+       80
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 2.3,
+     "t": "counter: up to 1,048,576",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 0.8,
+     "t": "1,048,576 × 10 ns = 10.5 ms",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "b4": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -2.6,
+     "y": 4.3,
+     "w": 10.4,
+     "lines": [
+      "s1 <= btn;  s2 <= s1;",
+      "if (s2 == state)",
+      "  quiet <= 0;",
+      "else",
+      "  quiet <= quiet + 1;",
+      "if (&quiet) begin",
+      "  state <= s2;",
+      "  if (s2) led <= ~led;",
+      "end"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 2
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 4
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "hl": 5
+       },
+       1
+      ],
+      [
+       "0.5",
+       {
+        "hl": 7
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 5.9,
+     "y": 4.0,
+     "m": "ff",
+     "s": 0.24,
+     "wave": 0,
+     "d": "0110",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 5.9,
+     "y": 1.8,
+     "m": "carry",
+     "s": 0.36,
+     "n": 4,
+     "a": 7,
+     "b": 1,
+     "u": 4,
+     "at": "0.3"
+    },
+    {
+     "k": "led",
+     "x": 5.9,
+     "y": -0.6,
+     "w": 0.55,
+     "c": "green",
+     "on": 1,
+     "at": "0.5"
+    }
+   ]
+  },
+  "b5": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 1.2,
+     "y": 4.2,
+     "m": "waves",
+     "w": 10,
+     "g": 1.15,
+     "rows": [
+      [
+       "btn",
+       "0010110111111111111100000000",
+       "red"
+      ],
+      [
+       "s2",
+       "0000101101111111111111000000",
+       "oct"
+      ],
+      [
+       "state",
+       "0000000000000001111111111111",
+       "bin"
+      ],
+      [
+       "led",
+       "0000000000000001111111111111",
+       "dec"
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 0.3,
+        "lin": 1
+       },
+       90
+      ],
+      [
+       "0.2",
+       {
+        "u": 0.55,
+        "lin": 1
+       },
+       90
+      ],
+      [
+       "0.3",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       120
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": -0.7,
+     "t": "quiet for 10.5 ms",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": -1.6,
+     "t": "letting go changes state, but not the lamp",
+     "h": 0.45,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": -0.0,
+     "t": "time is not to scale",
+     "h": 0.34,
+     "c": "soft",
+     "at": "0.1"
+    }
+   ]
+  },
+  "b6": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.0,
+     "y": 1.6,
+     "m": "die",
+     "s": 0.68,
+     "dim": 0.75,
+     "show": "-",
+     "use": [
+      [
+       90,
+       47,
+       "dec"
+      ],
+      [
+       90,
+       48,
+       "dec"
+      ],
+      [
+       90,
+       49,
+       "dec"
+      ],
+      [
+       90,
+       50,
+       "dec"
+      ],
+      [
+       90,
+       51,
+       "dec"
+      ],
+      [
+       90,
+       52,
+       "dec"
+      ],
+      [
+       90,
+       53,
+       "dec"
+      ],
+      [
+       33,
+       118,
+       "bin"
+      ],
+      [
+       33,
+       119,
+       "bin"
+      ],
+      [
+       33,
+       120,
+       "bin"
+      ],
+      [
+       33,
+       121,
+       "bin"
+      ],
+      [
+       33,
+       122,
+       "bin"
+      ],
+      [
+       33,
+       123,
+       "bin"
+      ]
+     ],
+     "ways": [
+      [
+       [
+        [
+         113,
+         79
+        ],
+        [
+         100,
+         79
+        ],
+        [
+         100,
+         51
+        ],
+        [
+         60,
+         51
+        ]
+       ],
+       "red",
+       "+0.0",
+       20
+      ],
+      [
+       [
+        [
+         60,
+         51
+        ],
+        [
+         60,
+         40
+        ],
+        [
+         86,
+         40
+        ],
+        [
+         86,
+         50
+        ],
+        [
+         90,
+         50
+        ]
+       ],
+       "red",
+       "+0.5",
+       20
+      ],
+      [
+       [
+        [
+         91,
+         53
+        ],
+        [
+         104,
+         53
+        ],
+        [
+         104,
+         54
+        ],
+        [
+         113,
+         54
+        ]
+       ],
+       "dec",
+       "+1.0",
+       20
+      ],
+      [
+       [
+        [
+         1,
+         143
+        ],
+        [
+         20,
+         143
+        ],
+        [
+         20,
+         121
+        ],
+        [
+         33,
+         121
+        ]
+       ],
+       "bin",
+       "0.1",
+       30
+      ],
+      [
+       [
+        [
+         34,
+         119
+        ],
+        [
+         46,
+         119
+        ],
+        [
+         46,
+         60
+        ],
+        [
+         108,
+         60
+        ],
+        [
+         108,
+         53
+        ],
+        [
+         113,
+         53
+        ]
+       ],
+       "bin",
+       "0.1+0.8",
+       40
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.6,
+     "t": "button machine: 24 flip-flops",
+     "h": 0.46,
+     "c": "bin",
+     "left": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 2.4,
+     "t": "blink machine: 27 flip-flops",
+     "h": 0.46,
+     "c": "dec",
+     "left": 1,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 0.8,
+     "t": "they don't even know each other",
+     "h": 0.46,
+     "c": "white",
+     "left": 1,
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.6,
+     "y": 1.6,
+     "m": "arty",
+     "s": 0.62,
+     "hp": "done",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 4.0,
+     "t": "DONE off? load again",
+     "h": 0.45,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 2.8,
+     "t": "right ball? H5 and E3",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 1.6,
+     "t": "start value? = 0",
+     "h": 0.45,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.40000000000000036,
+     "t": "simulate with a small counter",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.6,
+     "m": "clockgen",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.6,
+     "m": "no",
+     "s": 0.7,
+     "z": 1.2,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.6,
+     "t": "a clock out of logic",
+     "h": 0.45,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 4.0,
+     "y": 2.2,
+     "m": "slice",
+     "s": 0.45,
+     "clk": 1,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 0.2,
+     "t": "one clock, and a slow signal",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "arty",
+     "s": 0.2,
+     "led": "1000",
+     "bl": 16,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "blink",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "bit 26 of a counter",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "slice",
+     "s": 0.24,
+     "cy": 4,
+     "clk": 1,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "7 slices",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "27 flip-flops, 1 adder",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "die",
+     "s": 0.2,
+     "show": "-",
+     "use": [
+      [
+       90,
+       47,
+       "dec"
+      ],
+      [
+       90,
+       48,
+       "dec"
+      ],
+      [
+       90,
+       49,
+       "dec"
+      ],
+      [
+       90,
+       50,
+       "dec"
+      ],
+      [
+       90,
+       51,
+       "dec"
+      ],
+      [
+       90,
+       52,
+       "dec"
+      ],
+      [
+       90,
+       53,
+       "dec"
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "on the map",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "E3 in, H5 out",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "finger",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "a button bounces",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "many jumps",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "guard",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "debounce",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "wait 10.5 ms",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "ff",
+     "s": 0.26,
+     "wave": 0,
+     "d": "0110",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "two flip-flops",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "for every outside signal",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "One small lamp. On, off. On, off. |Everybody starts with it. But today, you don't only see the lamp. |You see the clock coming in at the pin, the counter in seven slices, and the bit, that walks out to the lamp. All of it, at the same time.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part twelve. Our first two machines. |With every wire, and every clock step.",
+   "cap": ""
+  },
+  {
+   "scene": "goal",
+   "say": "The lamp should blink, about once in a second. |But our clock makes a hundred million steps in a second. |If the lamp changed at every step, your eye would only see a weak light. |So we need a machine, that counts, and only sometimes changes the lamp.",
+   "cap": "From 100 million per second to 1"
+  },
+  {
+   "scene": "hw",
+   "say": "First, the hardware. Everything is already on the board, but you should know each wire. |Five volts come in over the USB plug. Small converters make three point three volts for the pins, one point eight for some helpers, and one volt for the logic inside. |The clock chip gives a hundred megahertz. Its wire goes to the ball E three. |And from the ball H five, a wire goes through a small resistor to the lamp, and from there to ground. The resistor makes sure, that the current stays small. |So you don't need to connect anything. Only the USB cable.",
+   "cap": "E3 = clock in, H5 = lamp out"
+  },
+  {
+   "scene": "math",
+   "say": "How far do we have to count? |With every bit more, the number doubles. Twenty six times doubled, that's sixty seven million. |Times ten nanoseconds, that makes zero point six seven seconds. |So bit number twenty six stays off for two thirds of a second, and then on for two thirds of a second. |We only need a counter with twenty seven bits, from zero to twenty six, and connect the last one with the lamp. That's the whole trick.",
+   "cap": "Bit 26 changes every 0.67 s"
+  },
+  {
+   "scene": "code",
+   "say": "And here's the whole machine. |A module with two pins. The clock comes in, and the led goes out. |Twenty seven flip-flops, called count. They start at zero. |At every clock edge, count becomes count plus one. Here, the carry chain is born. |And the lamp is simply connected to bit twenty six. Done. No loop, no waiting.",
+   "cap": "27 flip-flops, one adder, one wire"
+  },
+  {
+   "scene": "xdc",
+   "say": "Now, we connect the names with the balls. |Clk is ball E three, with normal three point three volt logic. |Led is ball H five. |And the clock has a period of ten nanoseconds. You know every word here already.",
+   "cap": "Name ↔ ball, and the clock period"
+  },
+  {
+   "scene": "report",
+   "say": "I gave this code to a real tool, for exactly this chip. It says. |Twenty seven flip-flops. |Seven carry parts, each for four bits. |One clock driver, in the middle of the chip. |And two pins. |That's zero point zero six percent of the chip. You could build more than seven hundred such blinkers in there, and all of them would run at the same time.",
+   "cap": "7 slices on top of each other"
+  },
+  {
+   "scene": "inside",
+   "say": "And now the best picture. The real map, with our machine in it. |The clock comes in here, at the right edge. That's really, where the ball E three is connected. |It runs to the middle, to the big driver, and from there over the clock streets. |Here are our seven slices, one on top of the other, with the carry going up. |And bit twenty six leaves the house, takes the road to the pin H five, and through the big transistor out to the lamp. The pins are at their true places. The tool can choose another column for the counter.",
+   "cap": "Pin, clock driver, 7 slices, pin"
+  },
+  {
+   "scene": "clock",
+   "say": "Let's go through it, step by step. Here are the lowest six bits. Before the first edge, all are zero. The adder has already calculated one. It's waiting. |First edge. All flip-flops take their new bit. Now it says one, and the adder already makes two. |Second edge. Two. |Third edge, three. And so on. Between two edges, there are ten nanoseconds. The carry needs less than two of them. |Now look, when many ones are in a row. The carry runs through all the places, until it finds a zero. |And after sixty seven million steps, it reaches bit twenty six. It turns to one, and the lamp goes on.",
+   "cap": "Edge, new number, adder, edge, new number"
+  },
+  {
+   "scene": "play",
+   "say": "When it runs, play with it. That's how you really learn. |Take bit twenty four instead of twenty six. What happens? It blinks four times faster. |Or connect the four highest bits with four lamps. Then you can see with your own eyes, how the chip counts in binary.",
+   "cap": "Change one thing, and look"
+  },
+  {
+   "scene": "b1",
+   "say": "Now the second machine. You press a button, and the lamp turns on. You press again, and it turns off. Sounds easy. |But here's what a button really does. Inside, metal hits metal, and it jumps, like a ball on the floor. For some thousandths of a second, it goes on, off, on, off. |Your finger pressed once. But our chip looks a hundred million times in a second. It sees ten presses. |So we need a machine, that waits, until the button is quiet. That's called debouncing.",
+   "cap": "A button bounces"
+  },
+  {
+   "scene": "b2",
+   "say": "The wires first. |When you press button zero, three point three volts go to the ball D nine. When you let go, a resistor pulls the ball down to zero volts. So it never floats. |And the lamp is the same as before.",
+   "cap": "Button 0 = ball D9, pressed = 1"
+  },
+  {
+   "scene": "b3",
+   "say": "The idea is like a careful guard. He sees something new, but he doesn't believe it at once. |He starts to count. |If it jumps back, he starts again from zero. |Only when it stays the same the whole time, he believes it. |Our counter has twenty bits. That's about one million steps, or ten and a half thousandths of a second. For you, that's nothing. But for the button, it's long enough, to become quiet.",
+   "cap": "20 bits = 10.5 ms of silence"
+  },
+  {
+   "scene": "b4",
+   "say": "Everything here happens at the clock edge. |First, two flip-flops catch the signal from outside. You know why. The ball on the hill. |If the button is still the same as before, the counter stays at zero. |If it's different, we count. |The and-sign before quiet asks, are all twenty bits one? Then we believe it, and take the new state. |And if it's a press, and not a release, the lamp turns around.",
+   "cap": "Catch, count, believe, switch"
+  },
+  {
+   "scene": "b5",
+   "say": "Watch it run. |The button jumps. Two steps later, s two jumps, too. Each time, the guard starts to count, and each time, he goes back to zero. State and lamp don't care. |Now it's quiet. The counter runs, one million steps. And then, in one single step, state gets one, and the lamp turns on. |You let go. The same waiting again, and state goes to zero. But the lamp stays on, until your next press. I simulated exactly this code. After three short bounces, the lamp changed once. Ten point four nine milliseconds after the last one.",
+   "cap": "Many jumps in, one clean step out"
+  },
+  {
+   "scene": "b6",
+   "say": "And now put both into the chip. |The button comes in at the left edge, at D nine. Its machine sits here, and goes out to the second lamp. |And the blinker still works over there. |Do they disturb each other? No. They're two different machines. On a microcontroller, you'd have to think, who gets the processor. Here, each one simply has its own hardware.",
+   "cap": "Two machines, no waiting"
+  },
+  {
+   "scene": "d1",
+   "say": "It doesn't blink? Stay calm, and go step by step. |Is the DONE lamp on? If not, the plan isn't in the chip. |Are the balls right? |Does the counter have a start value? |And then simulate it, with a small counter of four bits. Because nobody wants to wait sixty seven million steps on a laptop.",
+   "cap": "DONE, pins, start value, simulation"
+  },
+  {
+   "scene": "d2",
+   "say": "Couldn't we use the slow bit as a clock for the next machine? |It would work here, but it's a bad habit. Remember part six. |Keep one fast clock for everybody, and let the slow signal only say, now it's your turn.",
+   "cap": "One clock for all"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A lamp blinks, because we look at the last bit of a counter. |It lives in seven slices. |You saw it on the true map, from pin to pin. |A real button jumps. |So we wait, until it's quiet. |And every outside signal goes through two flip-flops. In the next part, the machines get bigger. A breathing light, a traffic light, and the chip talks to your laptop.",
+   "cap": ""
+  }
+ ]
+}
