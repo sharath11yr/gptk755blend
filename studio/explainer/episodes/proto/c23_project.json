@@ -1,0 +1,1856 @@
+{
+ "id": "c23",
+ "title": "The Big Project: Five Languages at Once",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Who does what, and why?",
+  "parts": "What you need",
+  "w1": "The wires, 1: the weather sensor",
+  "w2": "The wires, 2: the memory card",
+  "w3": "The wires, 3: up to the roof",
+  "w4": "The wires, 4: into the house",
+  "count": "All wires on one page",
+  "c1": "The program, 1: read",
+  "pack": "Pack it: 4 values in 8 bytes",
+  "c2": "The program, 2: send and save",
+  "house": "In the house: the ESP32",
+  "clock": "Clock by clock: one second",
+  "look": "Look at it: the logic analyser",
+  "d1": "Common doubt: nothing works. Where do I begin?",
+  "recap": "What you've built"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.4,
+     "m": "house",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.4,
+     "m": "garden",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.3,
+     "m": "laptop",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "I²C + SPI + RS-485 + CAN + UART",
+     "h": 0.66,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "one weather station, five languages",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "COMMUNICATION PROTOCOLS COMPLETE COURSE",
+   "sub": "Part 23 of 24",
+   "text": "The Big Project",
+   "size": 1.2
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -5.2,
+     "y": 3.5,
+     "t": "I²C",
+     "h": 0.48,
+     "c": "bin",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.2,
+     "y": 2.55,
+     "t": "RS-485",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.2,
+     "y": 1.6,
+     "t": "SPI",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -5.2,
+     "y": 0.6500000000000004,
+     "t": "CAN",
+     "h": 0.48,
+     "c": "hex",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -5.2,
+     "y": -0.2999999999999998,
+     "t": "UART",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.5,
+     "t": "temperature, humidity, air pressure: near, small",
+     "h": 0.44,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 2.55,
+     "t": "the wind on the roof: 30 metres of cable",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 1.6,
+     "t": "the memory card: many bytes, fast",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 0.6500000000000004,
+     "t": "the display in the house: must be safe",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": -0.2999999999999998,
+     "t": "the PC: for you, to look at it",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "parts": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.0,
+     "y": 3.1,
+     "m": "node",
+     "s": 0.95,
+     "t": "Nucleo",
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 3.1,
+     "m": "node",
+     "s": 0.95,
+     "t": "BME280",
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.0,
+     "y": 3.1,
+     "m": "node",
+     "s": 0.95,
+     "t": "SD socket",
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.0,
+     "y": 0.8,
+     "m": "node",
+     "s": 0.95,
+     "t": "MAX3485",
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 0.8,
+     "m": "node",
+     "s": 0.95,
+     "t": "HVD230 ×2",
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "fp",
+     "x": 5.0,
+     "y": 0.8,
+     "m": "node",
+     "s": 0.95,
+     "t": "ESP32",
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "+ wind sensor with Modbus, + 12 V, + resistors 120 Ω",
+     "h": 0.46,
+     "c": "soft",
+     "at": "0.4"
+    }
+   ]
+  },
+  "w1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.6,
+     "y": 2.2,
+     "m": "node",
+     "s": 1.3,
+     "t": "STM32",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.6,
+     "y": 2.2,
+     "m": "node",
+     "s": 1.3,
+     "t": "BME280",
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.0,
+       3.3
+      ],
+      [
+       3.0,
+       3.3
+      ]
+     ],
+     "w": 0.06,
+     "c": "red",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.0,
+       2.58
+      ],
+      [
+       3.0,
+       2.58
+      ]
+     ],
+     "w": 0.06,
+     "c": "soft",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.0,
+       1.8599999999999999
+      ],
+      [
+       3.0,
+       1.8599999999999999
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.0,
+       1.1399999999999997
+      ],
+      [
+       3.0,
+       1.1399999999999997
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.55,
+     "t": "3V3 → VIN",
+     "h": 0.36,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.83,
+     "t": "GND → GND",
+     "h": 0.36,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.11,
+     "t": "PB8, D15 → SCL",
+     "h": 0.36,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.3899999999999997,
+     "t": "PB9, D14 → SDA",
+     "h": 0.36,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "4.7 kΩ from SCL and SDA to 3.3 V: often on the module",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.5"
+    }
+   ]
+  },
+  "w2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.6,
+     "y": 2.2,
+     "m": "node",
+     "s": 1.3,
+     "t": "STM32",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.6,
+     "y": 2.2,
+     "m": "node",
+     "s": 1.3,
+     "t": "SD card",
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.0,
+       3.4
+      ],
+      [
+       3.0,
+       3.4
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.0,
+       2.6799999999999997
+      ],
+      [
+       3.0,
+       2.6799999999999997
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.0,
+       1.96
+      ],
+      [
+       3.0,
+       1.96
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.0,
+       1.2399999999999998
+      ],
+      [
+       3.0,
+       1.2399999999999998
+      ]
+     ],
+     "w": 0.06,
+     "c": "hex",
+     "glow": 0.3,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.65,
+     "t": "PA5, D13 → SCK",
+     "h": 0.36,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.9299999999999997,
+     "t": "PA7, D11 → MOSI, DI",
+     "h": 0.36,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.21,
+     "t": "PA6, D12 ← MISO, DO",
+     "h": 0.36,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.4899999999999998,
+     "t": "PB6, D10 → CS",
+     "h": 0.36,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "+ 3V3 and GND.  Never 5 V on the card!",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "PA5 is also the green LED: it flickers while writing",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.6"
+    }
+   ]
+  },
+  "w3": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.6,
+     "y": 2.3,
+     "m": "node",
+     "s": 1.0,
+     "t": "STM32",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.3,
+     "m": "node",
+     "s": 1.0,
+     "t": "MAX3485",
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 5.8,
+     "y": 2.3,
+     "m": "node",
+     "s": 1.0,
+     "t": "wind",
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.4,
+       3.0
+      ],
+      [
+       -1.2,
+       3.0
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.4,
+       2.3
+      ],
+      [
+       -1.2,
+       2.3
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.4,
+       1.6
+      ],
+      [
+       -1.2,
+       1.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -2.8,
+     "y": 3.25,
+     "t": "PA9 → DI",
+     "h": 0.33,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -2.8,
+     "y": 2.55,
+     "t": "PA10 ← RO",
+     "h": 0.33,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -2.8,
+     "y": 1.85,
+     "t": "PA8 → DE, RE",
+     "h": 0.33,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": 2.9,
+     "y": 2.3,
+     "m": "twp",
+     "s": 0.42,
+     "w": 7,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 2.9,
+     "y": 1.4,
+     "t": "A, B: 30 m",
+     "h": 0.38,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "120 Ω at both ends",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "the wind sensor gets its own 12 V, grounds connected",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.6"
+    }
+   ]
+  },
+  "w4": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.8,
+     "y": 2.3,
+     "m": "node",
+     "s": 0.9,
+     "t": "STM32",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": -2.4,
+     "y": 2.3,
+     "m": "node",
+     "s": 0.9,
+     "t": "HVD230",
+     "c": "hex",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 2.4,
+     "y": 2.3,
+     "m": "node",
+     "s": 0.9,
+     "t": "HVD230",
+     "c": "hex",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 5.8,
+     "y": 2.3,
+     "m": "node",
+     "s": 0.9,
+     "t": "ESP32",
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.8,
+       2.6
+      ],
+      [
+       -3.4,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.8,
+       2.0
+      ],
+      [
+       -3.4,
+       2.0
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.1,
+     "y": 3.5,
+     "t": "PA12 → D",
+     "h": 0.36,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.1,
+     "y": 1.2,
+     "t": "PA11 ← R",
+     "h": 0.36,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.3,
+     "m": "twp",
+     "s": 0.36,
+     "w": 7,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.2,
+     "t": "CANH, CANL",
+     "h": 0.38,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.4,
+       2.6
+      ],
+      [
+       4.8,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.4,
+       2.0
+      ],
+      [
+       4.8,
+       2.0
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.1,
+     "y": 3.5,
+     "t": "GPIO5 → D",
+     "h": 0.36,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.1,
+     "y": 1.2,
+     "t": "GPIO4 ← R",
+     "h": 0.36,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.0,
+     "t": "CAN isn't crossed: transmit to D, receive to R",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "120 Ω + 120 Ω: measure 60 Ω",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.5"
+    }
+   ]
+  },
+  "count": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.3,
+     "m": "node",
+     "s": 1.25,
+     "t": "STM32",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": -5.4,
+     "y": 3.4,
+     "m": "node",
+     "s": 0.75,
+     "t": "BME280",
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": -5.4,
+     "y": 1.2,
+     "m": "node",
+     "s": 0.75,
+     "t": "SD card",
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 5.4,
+     "y": 3.4,
+     "m": "node",
+     "s": 0.75,
+     "t": "MAX3485",
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 5.4,
+     "y": 1.2,
+     "m": "node",
+     "s": 0.75,
+     "t": "HVD230",
+     "c": "hex",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.212000000000001,
+       3.4
+      ],
+      [
+       -1.62,
+       2.7399999999999998
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.212000000000001,
+       1.2
+      ],
+      [
+       -1.62,
+       1.8599999999999999
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.212000000000001,
+       3.4
+      ],
+      [
+       1.62,
+       2.7399999999999998
+      ]
+     ],
+     "w": 0.06,
+     "c": "red",
+     "glow": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.212000000000001,
+       1.2
+      ],
+      [
+       1.62,
+       1.8599999999999999
+      ]
+     ],
+     "w": 0.06,
+     "c": "hex",
+     "glow": 0.3,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -3.0,
+     "y": 3.75,
+     "t": "4",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.0,
+     "y": 0.9,
+     "t": "6",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 3.75,
+     "t": "5",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 0.9,
+     "t": "4",
+     "h": 0.5,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "UART: 0 wires, it's in the USB cable",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "4 + 6 + 5 + 4 = 19 wires",
+     "h": 0.6,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "c1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.3,
+     "w": 12.4,
+     "lines": [
+      "// I2C: 8 bytes from the weather sensor",
+      "HAL_I2C_Mem_Read(&hi2c1, 0x76 << 1, 0xF7, 1, raw, 8, 100);",
+      "",
+      "// RS-485: ask number 2 for the wind",
+      "uint8_t ask[8] = {2, 3, 0, 0, 0, 1, 0x84, 0x39};",
+      "HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_SET);",
+      "HAL_UART_Transmit(&huart1, ask, 8, 100);",
+      "HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);",
+      "HAL_UART_Receive(&huart1, ans, 7, 200);"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 4
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 5
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "hl": 6
+       },
+       1
+      ],
+      [
+       "0.5",
+       {
+        "hl": 7
+       },
+       1
+      ],
+      [
+       "0.6",
+       {
+        "hl": 8
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "wind = (ans[3] × 256 + ans[4]) ÷ 10",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.7"
+    }
+   ]
+  },
+  "pack": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.8,
+     "m": "train",
+     "s": 0.95,
+     "nb": 1,
+     "fl": [
+      [
+       "00 EA",
+       8,
+       "dec",
+       "0.1",
+       "23.4 °C"
+      ],
+      [
+       "01 E5",
+       8,
+       "bin",
+       "0.2",
+       "48.5 %"
+      ],
+      [
+       "27 94",
+       8,
+       "oct",
+       "0.3",
+       "1013.2 hPa"
+      ],
+      [
+       "00 24",
+       8,
+       "red",
+       "0.4",
+       "3.6 m/s"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.7,
+     "t": "23.4 × 10 = 234 = 0x00EA",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "8 bytes: exactly one CAN message!",
+     "h": 0.54,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "c2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.3,
+     "w": 12.4,
+     "lines": [
+      "// CAN: into the house",
+      "tx.StdId = 0x200;  tx.DLC = 8;",
+      "HAL_CAN_AddTxMessage(&hcan1, &tx, packed, &box);",
+      "",
+      "// SPI: one line on the memory card",
+      "f_printf(&file, \"%d;%d;%d;%d\\n\", t, h, p, w);",
+      "f_sync(&file);",
+      "",
+      "// UART: for you",
+      "printf(\"%d.%d C  wind %d.%d m/s\\r\\n\", t/10, t%10, w/10, w%10);",
+      "HAL_Delay(1000);"
+     ],
+     "lh": 0.46,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 2
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 5
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "hl": 6
+       },
+       1
+      ],
+      [
+       "0.5",
+       {
+        "hl": 9
+       },
+       1
+      ],
+      [
+       "0.6",
+       {
+        "hl": 10
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    }
+   ]
+  },
+  "house": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.3,
+     "w": 12.0,
+     "lines": [
+      "twai_message_t m;",
+      "twai_receive(&m, portMAX_DELAY);",
+      "if (m.identifier == 0x200) {",
+      "    int t = m.data[0] << 8 | m.data[1];",
+      "    int w = m.data[6] << 8 | m.data[7];",
+      "    show(t / 10.0, w / 10.0);",
+      "}"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 2
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 3
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "hl": 5
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "no news for 5 seconds? Show \"station is silent\"",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.5"
+    }
+   ]
+  },
+  "clock": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.9,
+     "m": "train",
+     "s": 0.95,
+     "nb": 1,
+     "fl": [
+      [
+       "I²C",
+       4,
+       "bin",
+       "0.1",
+       "0.26 ms"
+      ],
+      [
+       "RS-485",
+       16,
+       "red",
+       "0.2",
+       "19 ms"
+      ],
+      [
+       "CAN",
+       4,
+       "hex",
+       "0.3",
+       "0.25 ms"
+      ],
+      [
+       "SPI",
+       4,
+       "oct",
+       "0.4",
+       "0.4 ms"
+      ],
+      [
+       "UART",
+       8,
+       "dec",
+       "0.5",
+       "2.2 ms"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "15 bytes at 9600 + the sensor thinks: 16 + 3 ms",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.3,
+     "t": "together about 22 ms. Then 978 ms of sleep",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "so 98 % of the time is still free",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.7"
+    }
+   ]
+  },
+  "look": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 3.7,
+     "m": "waves",
+     "s": 0.85,
+     "w": 12,
+     "u": 0,
+     "rows": [
+      [
+       "SDA",
+       "1101001101100111111111111111",
+       "bin"
+      ],
+      [
+       "DE",
+       "0000000001111100000000000000",
+       "oct"
+      ],
+      [
+       "TX roof",
+       "1111111111010111111111111111",
+       "dec"
+      ],
+      [
+       "RX roof",
+       "1111111111111110101011111111",
+       "red"
+      ],
+      [
+       "CAN",
+       "1111111111111111111101001111",
+       "hex"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       200
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.1,
+     "t": "first I²C, then question, answer, then CAN",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.85,
+     "t": "DE must fall before the answer comes",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 2.4,
+     "m": "battery",
+     "s": 0.7,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -1.8000000000000003,
+     "y": 2.4,
+     "m": "bulb",
+     "s": 0.7,
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 1.7999999999999998,
+     "y": 2.4,
+     "m": "letter",
+     "s": 0.7,
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": 5.4,
+     "y": 2.4,
+     "m": "stack",
+     "s": 0.7,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 0.8,
+     "t": "3.3 V everywhere?",
+     "h": 0.4,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -1.8000000000000003,
+     "y": 0.8,
+     "t": "does the LED blink?",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.7999999999999998,
+     "y": 0.8,
+     "t": "UART says hello?",
+     "h": 0.4,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.4,
+     "y": 0.8,
+     "t": "then one by one",
+     "h": 0.4,
+     "c": "oct",
+     "at": "0.4"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "node",
+     "s": 0.5,
+     "t": "BME280",
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "I²C",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "4 wires, near",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "house",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "RS-485",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "30 m, to the roof",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "node",
+     "s": 0.5,
+     "t": "SD",
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "SPI",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "fast, to the card",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "shield",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "CAN",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "safe, into the house",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "laptop",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "UART",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "for you",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "scope",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "analyser",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "see everything",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "w3",
+  "d1"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Now we put everything together. We build a weather station for the garden. |And this one small machine speaks five languages. I two C, S P I, R S four eighty five, CAN, and U A R T. |You'll see every wire, the program, and the time of every single message. Come on!",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part twenty three. |The big project.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "First, who does what? The weather sensor sits right next to the chip, and gives only a few bytes. That's a job for I two C. |The wind sensor is up on the roof, thirty metres away. For that, we take R S four eighty five, with Modbus. |The memory card needs many bytes, quickly. S P I. |The display in the house should get its values safely, also when the washing machine is running. CAN. |And the computer? A simple U A R T, so that you can look at it. Do you see it? Nobody is the best. Every one has its own place.",
+   "cap": "Distance, speed, safety: choose"
+  },
+  {
+   "scene": "parts",
+   "say": "These are the parts. |A Nucleo board with the S T M thirty two, F four four six. It has CAN inside. |The small weather sensor. |A socket for the memory card. |A driver for R S four eighty five, that runs with three point three volts, and a wind sensor. |Two drivers for CAN, one for each side. |And in the house, an E S P thirty two. It has CAN inside, too. It's only called T W A I there.",
+   "cap": "Two brains, two drivers, three helpers"
+  },
+  {
+   "scene": "w1",
+   "say": "Now the wires. We begin with the weather sensor. Four wires. |Red is three point three volts. |Black is ground. |The clock. It goes from pin P B eight, to S C L. |And the data, from P B nine, to S D A. |Don't forget the two pull up resistors. On most modules, they're already there. Look, if you can see two tiny ones with the number four seven two.",
+   "cap": "I²C1: PB8 = SCL, PB9 = SDA"
+  },
+  {
+   "scene": "w2",
+   "say": "The memory card. Four signals. |The clock from P A five. |Data to the card from P A seven. |Data from the card to P A six. |And chip select from P B six. |Then three point three volts, and ground. Never give five volts to the card. |And a small surprise. P A five is also the pin of the green lamp on the board. So it flickers, whenever we write. Now you know why!",
+   "cap": "SPI1: PA5, PA6, PA7 and PB6"
+  },
+  {
+   "scene": "w3",
+   "say": "Now up to the roof. Between the chip and the long cable, there's the driver. |P A nine sends, to D I. |P A ten listens, to R O. |And P A eight is the talk button. It goes to D E, and R E, together. |Behind it, A and B run through a twisted pair, thirty metres, up to the wind sensor. |At both ends, there's one resistor with a hundred and twenty ohms. |The sensor needs twelve volts. It gets its own power supply, and the grounds are connected.",
+   "cap": "PA9, PA10, and PA8 as the talk button"
+  },
+  {
+   "scene": "w4",
+   "say": "And into the house. Here, two drivers look at each other. |P A twelve sends to D, P A eleven listens to R. |CAN high to CAN high, CAN low to CAN low, twisted. |On the other side, the same with the E S P thirty two. Pin five sends, and pin four listens. |Careful, here nothing is crossed! The sending pin always goes to D. |And again, one resistor at each end. Switch everything off, and measure between both wires. Sixty ohms? Then it's right. That's the best trick in this whole course.",
+   "cap": "PA12, PA11. Measure 60 Ω"
+  },
+  {
+   "scene": "count",
+   "say": "Let's count at the chip. |The weather sensor, four. |The memory card, six. |The driver for the roof, five. Two for power, and three signals. |The driver for CAN, four. |And the U A R T? None at all! It already runs through the U S B cable, because the Nucleo has a small second chip for that. Nineteen wires, for five languages.",
+   "cap": "19 wires, every one with a job"
+  },
+  {
+   "scene": "c1",
+   "say": "Now the program. Everything you know already. |One line, and eight bytes come from the weather sensor. |For the wind, we write a question. Number two, please give me one value. The last two bytes are the check number. |Press the talk button. |Send the question. |Let the button go, at once! |And listen. Seven bytes come back. |Byte three and byte four are the wind. We divide by ten, because the sensor speaks in tenths. Look into the data sheet of your own sensor, it can be different.",
+   "cap": "Ask I²C, then ask over RS-485"
+  },
+  {
+   "scene": "pack",
+   "say": "How do we send it to the house? CAN carries eight bytes at most. And we have four numbers with a point. So we take every number times ten. |Twenty three point four degrees becomes two hundred and thirty four. In hexadecimal, that's zero zero, E A. |The humidity, forty eight point five percent, becomes four hundred and eighty five. |The air pressure. |And the wind. |Two bytes for each of them. Together, eight. It fits exactly into one message. Isn't that nice?",
+   "cap": "× 10, two bytes each"
+  },
+  {
+   "scene": "c2",
+   "say": "And out with it. |The message for the house gets the number two hundred, and eight bytes. |In the mailbox, done. The hardware does the rest. |For the memory card, we use a ready library, called Fat F S. It writes a file, that your computer can read. One line for each measurement. |With sync, it's really on the card, even if the power goes off now. |Then one line for you, over the U A R T. |And sleep one second. That's the whole machine.",
+   "cap": "CAN, then SPI, then UART"
+  },
+  {
+   "scene": "house",
+   "say": "On the other side, in the house, it's even shorter. |Sleep, until a message comes. |Is it number two hundred? |Then put two bytes together again. The first one eight places to the left, and the second one behind it. |Divide by ten, and show it. |And please, always think of this. What, if nothing comes any more? Then don't show the old value for ever. Show, that the station is silent.",
+   "cap": "Unpack, divide by ten, show"
+  },
+  {
+   "scene": "clock",
+   "say": "Now clock by clock. How long does everything take? |The weather sensor. Eleven bytes with four hundred kilohertz. A quarter of a millisecond. |The wind. Eight bytes there, and seven bytes back, but with only nine thousand six hundred bits per second. About nineteen milliseconds, with the pause of the sensor. That's the slowest one! |CAN, a quarter of a millisecond. |The memory card writes a block of five hundred and twelve bytes, at ten megahertz. Less than half a millisecond on the wire. |The text for you, twenty five letters. Two milliseconds. |Together, about twenty two milliseconds. |So the machine sleeps for ninety eight percent of the time. There's room for ten more sensors.",
+   "cap": "RS-485 is the slowest: 19 ms"
+  },
+  {
+   "scene": "look",
+   "say": "And now make it visible. Connect a small logic analyzer. Such a one costs only about ten dollars. |You see the whole second, like a film. |First, I two C is talking. Then the talk button goes up, and the question runs to the roof. The button goes down, and there's the answer. Then CAN. |And look exactly at this place. The button must be down, before the answer comes. If it isn't, both shout at the same time, and you get rubbish. That's the most common mistake of all.",
+   "cap": "The analyser shows the whole story"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. I've connected all of it, and nothing works. |First, measure the voltage at every part. |Then let only a lamp blink. |Then only the U A R T. From now on, the board can tell you, what's wrong. |And then add one bus after the other. Never all at once! If something breaks, you know, it was the last step.",
+   "cap": "One step after the other"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |I two C, for the small thing next to it. |R S four eighty five, for the long way. |S P I, for the many bytes. |CAN, for the safe way. |U A R T, for looking inside. |And the analyzer shows you the truth. You've built a machine, that speaks five languages! One part is still missing. The great overview, and your exam.",
+   "cap": ""
+  }
+ ]
+}
