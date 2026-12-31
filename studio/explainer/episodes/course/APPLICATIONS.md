@@ -361,3 +361,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an170 Bootstrap and Miller sweep | long heads on old televisions (vertical linearity knob), finding lead in drinking water with a slow ramp |
 | an171 UJT relaxation oscillator | bamboo tube in a Japanese garden (hook), starting pulses of a forklift battery charger, pulse cells of the heart (electric heart of 1928) |
 | an172 Blocking oscillator | white LED on an empty cell (joule thief), cheapest phone charger without a chip, sensor on a hot pipe that lives from 20 mV |
+| an173 Synchronization | two pendulum clocks on one beam 1665 (hook), body clock of 24.2 h pulled by the morning light, whistle in a car radio from two converters (pin SYNC) |
