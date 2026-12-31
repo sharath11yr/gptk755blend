@@ -332,3 +332,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an141 Integrator | rope coil around a welding cable (10 000 A), phone battery that counts its charge (0.01 Ω, 63 %) |
 | an142 Differentiator | heat detector in a kitchen (8 °C per minute), car window that feels a hand (motor current 5 A, 20 ms) |
 | an143 V to I and I to V | current through sea water that stops rust on a ship (10 A), sound stripe at the edge of a cinema film (0.5 µA) |
+| an144 Log and antilog | signal bars of a phone (a million to one), one slider for forty microphones of a choir (36 mV = half) |

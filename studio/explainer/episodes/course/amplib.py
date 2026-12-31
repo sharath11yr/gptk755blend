@@ -410,3 +410,15 @@ def IVC(i=1e-6, rf=1e6, lim=14, lab=True, A=2e5):
     k = Ckt(); t = lambda s: s if lab else ""
     k.OA((-1.7, 1.6), "U1", up="-", vs=lim, A=A, tau=1e-12).I((-5.8, 2.1), (-5.8, -.2), "S", i, nm="", vt=t(eng(i, "A")), side=-1).gnd((-5.8, -.2)).wire((-5.8, 2.1), (-3.7, 2.1)).wire((-3.7, 2.1), (-2.85, 2.1)).wire((-3.7, 2.1), (-3.7, 3.9)).R((-3.7, 3.9), (.4, 3.9), "RF", rf, nm="", vt=t(eng(rf, "Ω"))).wire((.4, 3.9), (.4, 1.6)).wire((-.45, 1.6), (.4, 1.6)).wire((.4, 1.6), (1.6, 1.6)).R((1.6, 1.6), (1.6, -.6), "RL", 2000, nm="", vt="").gnd((1.6, -.6))
     return k.wire((-2.85, 1.1), (-3.3, 1.1)).wire((-3.3, 1.1), (-3.3, .3)).gnd((-3.3, .3))
+def LOG(vi=1.0, r=1e4, lab=True, lim=14, wave=None, rl=1e5):
+    """log amplifier: source - R1 - minus input, a diode back from the minus input to the output"""
+    k = Ckt(); t = lambda s: s if lab else ""
+    k.OA((-1.9, 1.6), "U1", up="-", vs=lim, A=2e5, tau=1e-12); (k.AC if wave else k.BAT)((-6.8, 2.1), (-6.8, -.2), "S", wave or vi, nm="", vt="").gnd((-6.8, -.2)).R((-6.8, 2.1), (-3.9, 2.1), "R1", r, nm="", vt=t(eng(r, "Ω"))).wire((-3.9, 2.1), (-3.05, 2.1))
+    k.wire((-3.9, 2.1), (-3.9, 3.8)).D((-3.9, 3.8), (.3, 3.8), "D1", nm="", vt="").wire((.3, 3.8), (.3, 1.6)).wire((-.65, 1.6), (.3, 1.6)).wire((.3, 1.6), (1.5, 1.6)).R((1.5, 1.6), (1.5, -.6), "RL", rl, nm="", vt="").gnd((1.5, -.6))
+    return k.wire((-3.05, 1.1), (-3.5, 1.1)).wire((-3.5, 1.1), (-3.5, .3)).gnd((-3.5, .3))
+def ALOG(vi=.58, r=1e4, lab=True, lim=14):
+    """antilog: source - diode - minus input, RF back"""
+    k = Ckt(); t = lambda s: s if lab else ""
+    k.OA((-1.9, 1.6), "U1", up="-", vs=lim, A=2e5, tau=1e-12).BAT((-6.8, 2.1), (-6.8, -.2), "S", vi, nm="", vt="").gnd((-6.8, -.2)).D((-6.8, 2.1), (-3.9, 2.1), "D1", nm="", vt="").wire((-3.9, 2.1), (-3.05, 2.1))
+    k.wire((-3.9, 2.1), (-3.9, 3.8)).R((-3.9, 3.8), (.3, 3.8), "RF", r, nm="", vt=t(eng(r, "Ω"))).wire((.3, 3.8), (.3, 1.6)).wire((-.65, 1.6), (.3, 1.6)).wire((.3, 1.6), (1.5, 1.6)).R((1.5, 1.6), (1.5, -.6), "RL", 2000, nm="", vt="").gnd((1.5, -.6))
+    return k.wire((-3.05, 1.1), (-3.5, 1.1)).wire((-3.5, 1.1), (-3.5, .3)).gnd((-3.5, .3))
