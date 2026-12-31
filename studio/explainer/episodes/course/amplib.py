@@ -422,3 +422,13 @@ def ALOG(vi=.58, r=1e4, lab=True, lim=14):
     k.OA((-1.9, 1.6), "U1", up="-", vs=lim, A=2e5, tau=1e-12).BAT((-6.8, 2.1), (-6.8, -.2), "S", vi, nm="", vt="").gnd((-6.8, -.2)).D((-6.8, 2.1), (-3.9, 2.1), "D1", nm="", vt="").wire((-3.9, 2.1), (-3.05, 2.1))
     k.wire((-3.9, 2.1), (-3.9, 3.8)).R((-3.9, 3.8), (.3, 3.8), "RF", r, nm="", vt=t(eng(r, "Ω"))).wire((.3, 3.8), (.3, 1.6)).wire((-.65, 1.6), (.3, 1.6)).wire((.3, 1.6), (1.5, 1.6)).R((1.5, 1.6), (1.5, -.6), "RL", 2000, nm="", vt="").gnd((1.5, -.6))
     return k.wire((-3.05, 1.1), (-3.5, 1.1)).wire((-3.5, 1.1), (-3.5, .3)).gnd((-3.5, .3))
+def CMP(va=3.0, r1=1e4, r2=1e4, v=12, wave=None, lab=True, ref=True, rl=1000, led=True, lim=14, nm=None):
+    """comparator: signal at the plus input, the reference (divider r1 over r2 from the supply, or the ground) at the minus input; LED at the output"""
+    k = Ckt(); t = lambda s: s if lab else ""
+    k.OA((-1.9, 2.2), "U1", up="-", vs=v if ref else lim, lo=0 if ref else -lim, A=2e5, tau=1e-12); (k.AC if wave else k.BAT)((-6.8, 1.7), (-6.8, -.6), "S", wave or va, nm="", vt=t(nm or f"{va:g} V") if not wave else "").gnd((-6.8, -.6)).wire((-6.8, 1.7), (-3.05, 1.7))
+    if ref: k.rail((-7.0, 4.3), f"+{v:g} V", v, h=.4).R((-7.0, 4.3), (-4.2, 4.3), "R1", r1, nm="", vt=t(eng(r1, "Ω")), side=-1).R((-4.2, 4.3), (-1.4, 4.3), "R2", r2, nm="", vt=t(eng(r2, "Ω")), side=-1).gnd((-1.4, 4.3)).wire((-4.2, 4.3), (-4.2, 2.7)).wire((-4.2, 2.7), (-3.05, 2.7))
+    else: k.wire((-3.05, 2.7), (-3.8, 2.7)).wire((-3.8, 2.7), (-3.8, 2.5)).gnd((-3.8, 2.5))
+    k.wire((-.65, 2.2), (1.5, 2.2))
+    if led: k.R((1.5, 2.2), (1.5, .7), "RL", rl, nm="", vt="").LED((1.5, .7), (1.5, -.7), "D1", nm="", vt="").gnd((1.5, -.7))
+    else: k.R((1.5, 2.2), (1.5, -.4), "RL", 2000, nm="", vt="").gnd((1.5, -.4))
+    return k

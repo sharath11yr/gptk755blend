@@ -333,3 +333,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an142 Differentiator | heat detector in a kitchen (8 °C per minute), car window that feels a hand (motor current 5 A, 20 ms) |
 | an143 V to I and I to V | current through sea water that stops rust on a ship (10 A), sound stripe at the edge of a cinema film (0.5 µA) |
 | an144 Log and antilog | signal bars of a phone (a million to one), one slider for forty microphones of a choir (36 mV = half) |
+| an145 Comparator, zero crossing | guitar tuner (9.09 ms from edge to edge), power good wire of a computer supply (4.75 to 5.25 V) |
