@@ -624,3 +624,17 @@ def BLO(v=1.5, rb=2200, lm=1e-4, n=1.0, load="LED", b=100, vf=3.0, lab=True, tur
     k.TR((-.6, 3.0), "T1", turn / n).L((.15, 3.95), (.15, 2.05), "LM", lm, nm="", vt="", hid=1).wire((-1.35, 2.05), (-1.35, .6)).wire((-1.35, .6), (-1.1, .6)).NPN((-.2, .6), "Q1", nm="Q1", b=b, lx=.95).wire((.15, 2.05), (.15, 1.7)).wire((.15, 1.7), (.15, 1.5)).wire((.15, -.3), (.15, G))
     k.wire((.15, 1.7), (2.3, 1.7)).LED((2.3, 1.7), (2.3, G), "D1", nm="", vt="", vf=vf, col="white") if load == "LED" else load(k)
     return k.wire((-6.0, G), (.15, G)).wire((.15, G), (2.3, G))
+def GT1(wave, gate, kind="diode", r=1e4, rl=1e4, lab=True):
+    """sampling gate. diode: one diode in series, the gate voltage comes over RG. shunt: resistor in series, NMOS to the ground. mos: NMOS in series"""
+    k = Ckt(); t = lambda s: s if lab else ""; Y = 2.6
+    k.AC((-7.0, Y), (-7.0, -.6), "S", wave, nm="", vt="").gnd((-7.0, -.6)).R((1.8, Y), (1.8, -.6), "RL", rl, nm="", vt=t(eng(rl, "Ω"))).gnd((1.8, -.6))
+    if kind == "diode": k.R((-7.0, Y), (-3.4, Y), "RS", r, nm="", vt=t(eng(r, "Ω"))).D((-3.4, Y), (-.6, Y), "D1", nm="").wire((-.6, Y), (1.8, Y)).R((-3.4, Y), (-3.4, .4), "RG", r, nm="", vt=t(eng(r, "Ω")), side=-1).rail((-3.4, .4), "gate", gate, up=0, h=.44)
+    elif kind == "shunt": k.R((-7.0, Y), (-3.4, Y), "RS", r, nm="", vt=t(eng(r, "Ω"))).wire((-3.4, Y), (-1.0, Y)).wire((-1.0, Y), (1.8, Y)).wire((-1.0, Y), (-1.0, 1.9)).NMOS((-1.35, 1.0), "Q1", nm="", ron=20, vt=2).wire((-1.0, .1), (-1.0, -.6)).gnd((-1.0, -.6)).wire((-2.25, 1.0), (-3.6, 1.0)).rail((-3.6, 1.0), "gate", gate, up=0, h=.44)
+    return k
+def GT4(wave, gate, rc=1e4, rl=1e4, lab=True):
+    """four diode gate: two control voltages +gate and -gate over two resistors"""
+    k = Ckt(); t = lambda s: s if lab else ""; Y, X = 1.7, -2.4
+    k.AC((-7.0, Y), (-7.0, -.8), "S", wave, nm="", vt="").gnd((-7.0, -.8)).wire((-7.0, Y), (X - 1.6, Y))
+    k.D((X, Y + 1.3), (X - 1.6, Y), "D1", nm="").D((X, Y + 1.3), (X + 1.6, Y), "D2", nm="").D((X - 1.6, Y), (X, Y - 1.3), "D3", nm="").D((X + 1.6, Y), (X, Y - 1.3), "D4", nm="")
+    k.R((X, 4.5), (X, Y + 1.3), "R1", rc, nm="", vt=t(eng(rc, "Ω"))).rail((X, 4.5), "+ gate", gate, h=.4).R((X, Y - 1.3), (X, -1.1), "R2", rc, nm="", vt=t(eng(rc, "Ω"))).rail((X, -1.1), "− gate", lambda s: -gate(s), up=0, h=.4)
+    return k.wire((X + 1.6, Y), (1.6, Y)).R((1.6, Y), (1.6, -.8), "RL", rl, nm="", vt=t(eng(rl, "Ω"))).gnd((1.6, -.8))
