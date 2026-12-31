@@ -1,0 +1,29 @@
+# listens to the finished cartoon films (release film-KEY) and says which language is really spoken -> branch film-language
+name: Film language check
+on:
+  workflow_dispatch:
+    inputs: {films: {description: "film keys, separated by spaces", type: string, default: "power why add diode charger capacitor led memory"}}
+permissions: {contents: write}
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env: {GH_TOKEN: "${{ github.token }}", FILMS: "${{ inputs.films }}"}
+    steps:
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q faster-whisper
+          mkdir -p a o
+          for k in $FILMS; do [[ $k =~ ^[a-z0-9_]+$ ]] || exit 1; for l in en hi te kn; do
+            curl -sfL -o v.mp4 "https://github.com/$GITHUB_REPOSITORY/releases/download/film-$k/$l.mp4" && ffmpeg -v error -y -i v.mp4 -ac 1 -ar 16000 a/${k}_$l.wav || echo "missing $k $l"; rm -f v.mp4; done; done
+          cat > c.py <<'P'
+          import glob, os
+          from faster_whisper import WhisperModel, decode_audio
+          m = WhisperModel("large-v3-turbo", compute_type="int8"); out = open("o/languages.txt", "w")
+          for f in sorted(glob.glob("a/*.wav")):
+              a = decode_audio(f); n = len(a) // 16000; r = []
+              for s in (0, n // 3, 2 * n // 3):
+                  seg, i = m.transcribe(a[s * 16000:(s + 20) * 16000], beam_size=1); r.append(f"{i.language} {i.language_probability:.2f} " + "".join(x.text for x in seg)[:70])
+              print(os.path.basename(f)[:-4], n, "s |", " | ".join(r), file=out, flush=True)
+          P
+          python c.py; cd o; git init -q; git checkout -q -b x; git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A; git commit -qm languages
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" x:film-language
