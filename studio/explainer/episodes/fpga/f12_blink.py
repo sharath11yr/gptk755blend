@@ -3,8 +3,8 @@ L = Lesson(__file__, "f12", "Project: Blink and a Real Button", {})
 D = lambda at="+0.0", **k: F("die", at, **{"y": 1.6, "s": 0.68, "dim": 0.75, "show": "-", **k})
 AR = lambda at="+0.0", **k: F("arty", at, **{"y": 1.6, "s": 0.78, **k})
 C = lambda at, x, y, w, lines, *hl, **k: Cd(at, x, y, w, lines, **{**({"mv": [[c, dict(hl=n), 1] for c, n in hl]} if hl else {}), **k})
-SL7 = [[90, y, "dec"] for y in range(47, 54)]
-CLK = [[113, 79], [100, 79], [100, 51], [60, 51]]; NET = [[60, 51], [60, 40], [86, 40], [86, 50], [90, 50]]; OUT = [[91, 53], [104, 53], [104, 54], [113, 54]]
+SL7 = [[90, y, "dec"] for y in range(44, 51)]
+CLK = [[113, 79], [100, 79], [100, 51], [60, 51]]; NET = [[60, 51], [60, 40], [86, 40], [86, 47], [90, 47]]; OUT = [[91, 50], [104, 50], [104, 54], [113, 54]]
 L.scene("hook", "", S(AR(done=1, led="1000", bl=18, hp="", mv=[["0.1", dict(s=1.5, x=0.4, y=3.4), 60]], till="0.2"), D("0.2", s=0.8, rx=-0.5, use=SL7, ways=[[CLK, "red", "0.2", 20], [NET, "red", "0.2+0.7", 20], [OUT, "dec", "0.2+1.4", 20]], mv=[["0.2", dict(s=1.5, x=-1.5, y=2.4), 120]]), acc="dec"),
   "One small lamp. On, off. On, off. |Everybody starts with it. But today, you don't only see the lamp. |You see the clock coming in at the pin, the counter in seven slices, and the bit, that walks out to the lamp. All of it, at the same time.")
 L.scene("title", "", title(12, "Blink and a Real Button", 0.95), "Part twelve. Our first two machines. |With every wire, and every clock step.")

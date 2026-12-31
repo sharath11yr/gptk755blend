@@ -1,0 +1,1488 @@
+{
+ "id": "v06",
+ "title": "Implementation: Places and Roads",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "steps": "Three steps",
+  "go": "Start it",
+  "done": "Finished: open it",
+  "dev": "The device window: your chip",
+  "reg": "Six districts",
+  "zoom": "Fly down to our houses",
+  "route": "The roads",
+  "cell": "Who lives here?",
+  "sum": "The summary: is everything fine?",
+  "bad": "What can go wrong?",
+  "strat": "Strategies: let it try harder",
+  "d1": "Common doubt: why does it look different every time I change something?",
+  "d2": "Common doubt: must I place the parts myself?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "die",
+     "s": 0.62,
+     "till": "0.2",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": -1.5,
+     "y": 3.6,
+     "m": "die",
+     "s": 1.3,
+     "use": [
+      [
+       90,
+       44,
+       "dec"
+      ],
+      [
+       90,
+       45,
+       "dec"
+      ],
+      [
+       90,
+       46,
+       "dec"
+      ],
+      [
+       90,
+       47,
+       "dec"
+      ],
+      [
+       90,
+       48,
+       "dec"
+      ],
+      [
+       90,
+       49,
+       "dec"
+      ],
+      [
+       90,
+       50,
+       "dec"
+      ]
+     ],
+     "ways": [
+      [
+       [
+        [
+         113,
+         79
+        ],
+        [
+         100,
+         79
+        ],
+        [
+         100,
+         51
+        ],
+        [
+         60,
+         51
+        ]
+       ],
+       "red",
+       "0.2",
+       20
+      ],
+      [
+       [
+        [
+         60,
+         51
+        ],
+        [
+         60,
+         40
+        ],
+        [
+         86,
+         40
+        ],
+        [
+         86,
+         47
+        ],
+        [
+         90,
+         47
+        ]
+       ],
+       "red",
+       "0.2+0.7",
+       20
+      ],
+      [
+       [
+        [
+         91,
+         50
+        ],
+        [
+         104,
+         50
+        ],
+        [
+         104,
+         54
+        ],
+        [
+         113,
+         54
+        ]
+       ],
+       "dec",
+       "0.2+1.4",
+       20
+      ]
+     ],
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "VIVADO COMPLETE COURSE",
+   "sub": "Part 6 of 12",
+   "text": "Implementation",
+   "size": 1.15
+  },
+  "steps": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 2.6,
+     "m": "eraser",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 0.6,
+     "t": "1  opt_design",
+     "h": 0.46,
+     "c": "hex",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": -0.1,
+     "t": "tidy up",
+     "h": 0.38,
+     "c": "soft",
+     "at": "+0.8"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.6,
+     "m": "houses",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.6,
+     "t": "2  place_design",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.1,
+     "t": "a house for every part",
+     "h": 0.38,
+     "c": "soft",
+     "at": "0.1+0.4"
+    },
+    {
+     "k": "mo",
+     "x": 5.4,
+     "y": 2.6,
+     "m": "car",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.4,
+     "y": 0.6,
+     "t": "3  route_design",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.4,
+     "y": -0.1,
+     "t": "a road for every wire",
+     "h": 0.38,
+     "c": "soft",
+     "at": "0.2+0.4"
+    }
+   ]
+  },
+  "go": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_go.jpg",
+     "w": 14.3,
+     "zx": 900,
+     "zy": 560,
+     "zs": 1.3,
+     "mv": [
+      [
+       "+0.8",
+       {
+        "zx": 145.5,
+        "zy": 694.0,
+        "zs": 1.3
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "+0.8",
+       "0.1",
+       53,
+       680,
+       185,
+       28,
+       "bin",
+       "click here",
+       "r"
+      ]
+     ],
+     "mouse": [
+      [
+       "0.1",
+       1532.5,
+       867.5,
+       0
+      ],
+      [
+       "0.1",
+       1272.5,
+       717.5,
+       1
+      ]
+     ],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.2"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_log.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.2+2.0",
+       {
+        "zx": 900,
+        "zy": 920,
+        "zs": 1.7
+       },
+       24
+      ],
+      [
+       "0.3",
+       {
+        "zx": 416.0,
+        "zy": 881.0,
+        "zs": 1.7
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.3",
+       "0.4",
+       294,
+       864,
+       244,
+       34,
+       "hex",
+       "tidy up",
+       "r"
+      ],
+      [
+       "0.4",
+       "0.5",
+       294,
+       894,
+       304,
+       94,
+       "bin",
+       "first roughly, then exactly",
+       "r"
+      ],
+      [
+       "0.5",
+       "0.6",
+       294,
+       984,
+       304,
+       34,
+       "oct",
+       "repair slow spots",
+       "r"
+      ],
+      [
+       "0.6",
+       null,
+       294,
+       1014,
+       268,
+       34,
+       "dec",
+       "the roads",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.2"
+    }
+   ]
+  },
+  "done": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_done.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 1060,
+        "zy": 340,
+        "zs": 1.5
+       },
+       24
+      ],
+      [
+       "0.1",
+       {
+        "zx": 144.0,
+        "zy": 789.0,
+        "zs": 1.5
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       54,
+       775,
+       180,
+       28,
+       "soft",
+       "that's part seven",
+       "r"
+      ],
+      [
+       "0.2",
+       null,
+       739,
+       551,
+       271,
+       30,
+       "bin",
+       "first we look",
+       "r"
+      ]
+     ],
+     "mouse": [
+      [
+       "0.2+2.5",
+       1432.5,
+       852.5,
+       0
+      ],
+      [
+       "0.2+2.5",
+       1172.5,
+       702.5,
+       1
+      ]
+     ],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "dev": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_dev.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 1380,
+        "zy": 480,
+        "zs": 1.7
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "+0.6",
+       "0.1",
+       845,
+       200,
+       1070,
+       580,
+       "bin",
+       "Device"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "die",
+     "s": 0.74,
+     "till": "0.3",
+     "cam": null,
+     "at": "0.2"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_dev.jpg",
+     "w": 14.3,
+     "zx": 1430,
+     "zy": 560,
+     "zs": 2.6,
+     "mv": [],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "at": "0.3"
+    }
+   ]
+  },
+  "reg": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_reg.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 1380,
+        "zy": 480,
+        "zs": 1.8
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1186,
+       603,
+       60,
+       28,
+       "dec",
+       "left, bottom",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       1383,
+       603,
+       60,
+       28,
+       "bin",
+       "here's our machine",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "zoom": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_z0.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "+0.5",
+       {
+        "zx": 1430,
+        "zy": 590,
+        "zs": 2.2
+       },
+       24
+      ]
+     ],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.1"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_z1.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "zx": 1185,
+        "zy": 470,
+        "zs": 2.0
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.2",
+       "0.3",
+       1163,
+       236,
+       28,
+       390,
+       "hex",
+       "7 slices, one above the other",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.1"
+    }
+   ]
+  },
+  "route": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_z2.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 1185,
+        "zy": 480,
+        "zs": 1.8
+       },
+       24
+      ],
+      [
+       "0.3",
+       {
+        "zx": 1400,
+        "zy": 330,
+        "zs": 1.6
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1060,
+       236,
+       105,
+       420,
+       "red",
+       "the clock comes to every slice"
+      ],
+      [
+       "0.2",
+       "0.3",
+       1166,
+       236,
+       22,
+       390,
+       "dec",
+       "the ladder",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       1190,
+       222,
+       600,
+       60,
+       "bin",
+       "bit 26 walks to the lamp",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "cell": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_cel.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.3",
+       {
+        "zx": 1185,
+        "zy": 470,
+        "zs": 1.8
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       385,
+       418,
+       155,
+       30,
+       "bin",
+       "click in the list",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       292,
+       731,
+       207,
+       30,
+       "oct",
+       "and read, where it lives",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "sum": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_sum.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 1380,
+        "zy": 400,
+        "zs": 1.4
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1393,
+       256,
+       269,
+       28,
+       "bin",
+       "positive = fast enough",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1393,
+       318,
+       269,
+       28,
+       "bin",
+       "0 = nobody is late",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       863,
+       474,
+       117,
+       28,
+       "oct",
+       "how full",
+       "r"
+      ],
+      [
+       "0.4",
+       null,
+       1393,
+       506,
+       197,
+       28,
+       "dec",
+       "power and heat",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "bad": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_err.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 900,
+        "zy": 920,
+        "zs": 1.6
+       },
+       24
+      ],
+      [
+       "0.2",
+       {
+        "zx": 1330,
+        "zy": 330,
+        "zs": 1.5
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       324,
+       867,
+       994,
+       29,
+       "red",
+       "this ball is taken",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       896,
+       234,
+       546,
+       66,
+       "red",
+       "two signals, one ball",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.05,
+     "t": "too full:  a smaller design, or a bigger chip",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "strat": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_set.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 1000,
+        "zy": 480,
+        "zs": 1.4
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       884,
+       266,
+       221,
+       29,
+       "dec",
+       "think longer, get faster",
+       "r"
+      ],
+      [
+       "0.2",
+       null,
+       680,
+       373,
+       209,
+       30,
+       "bin",
+       "saves power, if you want",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.3"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/i_two.jpg",
+     "w": 14.3,
+     "zx": 1000,
+     "zy": 900,
+     "zs": 1.5,
+     "mv": [
+      [
+       "0.3",
+       {
+        "zx": 361.5,
+        "zy": 967.0,
+        "zs": 1.5
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.3",
+       null,
+       315,
+       953,
+       93,
+       28,
+       "hex",
+       "a second try",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.6,
+     "y": 1.6,
+     "m": "die",
+     "s": 0.56,
+     "use": [
+      [
+       90,
+       44,
+       "dec"
+      ],
+      [
+       90,
+       45,
+       "dec"
+      ],
+      [
+       90,
+       46,
+       "dec"
+      ],
+      [
+       90,
+       47,
+       "dec"
+      ],
+      [
+       90,
+       48,
+       "dec"
+      ],
+      [
+       90,
+       49,
+       "dec"
+      ],
+      [
+       90,
+       50,
+       "dec"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 3.6,
+     "y": 1.6,
+     "m": "die",
+     "s": 0.56,
+     "use": [
+      [
+       60,
+       12,
+       "dec"
+      ],
+      [
+       60,
+       13,
+       "dec"
+      ],
+      [
+       60,
+       14,
+       "dec"
+      ],
+      [
+       60,
+       15,
+       "dec"
+      ],
+      [
+       60,
+       16,
+       "dec"
+      ],
+      [
+       60,
+       17,
+       "dec"
+      ],
+      [
+       60,
+       18,
+       "dec"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.05,
+     "t": "same text, same settings = same result",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.6,
+     "y": 1.6,
+     "m": "die",
+     "s": 0.56,
+     "use": [
+      [
+       90,
+       44,
+       "dec"
+      ],
+      [
+       90,
+       45,
+       "dec"
+      ],
+      [
+       90,
+       46,
+       "dec"
+      ],
+      [
+       90,
+       47,
+       "dec"
+      ],
+      [
+       90,
+       48,
+       "dec"
+      ],
+      [
+       90,
+       49,
+       "dec"
+      ],
+      [
+       90,
+       50,
+       "dec"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 3.0,
+     "t": "normally: never",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 1.6,
+     "t": "Pblock = a fence around one part",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "eraser",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "opt_design",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "tidy up",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "houses",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "place_design",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "a house for every part",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "car",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "route_design",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "a road for every wire",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "die",
+     "s": 0.2,
+     "use": [
+      [
+       90,
+       44,
+       "dec"
+      ],
+      [
+       90,
+       45,
+       "dec"
+      ],
+      [
+       90,
+       46,
+       "dec"
+      ],
+      [
+       90,
+       47,
+       "dec"
+      ],
+      [
+       90,
+       48,
+       "dec"
+      ],
+      [
+       90,
+       49,
+       "dec"
+      ],
+      [
+       90,
+       50,
+       "dec"
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "Device",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "the map of the chip",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "ok",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "WNS positive",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "fast enough",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "safe",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "Pblock",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "a fence on the map",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "We have thirty eight parts, and an empty city. |The chip has five thousand two hundred slices. Where does each part live? |And which road leads from one to the next? Nobody can solve this by hand. Vivado needs less than a minute.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part six. The implementation. |Places, and roads.",
+   "cap": ""
+  },
+  {
+   "scene": "steps",
+   "say": "The implementation has three main steps. First, it tidies up. What's still useless, goes away. That's called opt design. |Then it looks for a place for every part. Parts, that talk a lot, should live close together. That's place design. |And at the end, it looks for a road for every wire. All of them at the same time, and no two wires may share the same piece. That's route design.",
+   "cap": "Tidy up → place → route"
+  },
+  {
+   "scene": "go",
+   "say": "In the flow navigator, click on run implementation. |The same small window as before. Okay. |In the log, you can watch the steps. |Opt design. |Place design. First, it puts everything roughly into areas. Then, exactly into single slices. |In between, there's an extra step. It repairs spots, that are too slow. For example, it copies a flip-flop, that has too many listeners. |And route design.",
+   "cap": "Run Implementation → OK"
+  },
+  {
+   "scene": "done",
+   "say": "Implementation successfully completed. |You could make the file for the chip at once. |But we open the implemented design, because now comes the most beautiful window of Vivado.",
+   "cap": "Open Implemented Design"
+  },
+  {
+   "scene": "dev",
+   "say": "This is it. The device window. You see the whole chip from above. |Blue are the houses with tables and flip-flops. Purple is memory. Orange are the multipliers. |If you've seen our F P G A course, you know this city. It's the same map. |And these bright lines are our wires. Our whole machine is this tiny spot.",
+   "cap": "Device = a map of the real chip"
+  },
+  {
+   "scene": "reg",
+   "say": "The city has six districts. They're called clock regions. |X zero Y zero is at the bottom left. |Our machine sits at the top of X one Y zero, close to the pins of the clock and the lamp. |In each district, only some of the clocks can be used at the same time. In small projects, you don't need to care about it.",
+   "cap": "6 clock regions"
+  },
+  {
+   "scene": "zoom",
+   "say": "With the mouse wheel, you fly down. |Now you see single slices. In each one, there are four tables on the left, and flip-flops on the right. |These seven are ours. Look, they stand exactly one above the other. That's no accident. The fast ladder for adding only goes straight upwards. |So Vivado has to put them into one column. You can see the hardware in the picture.",
+   "cap": "7 slices in one column"
+  },
+  {
+   "scene": "route",
+   "say": "Click on the button for the wires, and you see the roads, too. |The red ones are the clock. It comes to every slice at nearly the same time. |This is the ladder. |And the green one is bit twenty six. It starts here, runs over many switch boxes to the edge of the chip, and leaves it at ball H five.",
+   "cap": "Routing Resources = show the roads"
+  },
+  {
+   "scene": "cell",
+   "say": "It also works the other way around. |In the list on the left, click on one part, for example the last flip-flop. |In the properties, you read what it is, and where it lives. |And in the map, it lights up. If you want to see it in colour, click with the right button, and take highlight. So you can paint every part of your project in its own colour.",
+   "cap": "Click in the list, see it in the city"
+  },
+  {
+   "scene": "sum",
+   "say": "Go back to the project summary. This one page tells you, if everything is fine. |Under timing, look at W N S. If this number is positive, all signals arrive in time. |Zero failing endpoints. Nobody comes too late. |Here, you see how full the chip is. |And here, how much power it needs, and how warm it gets. It's only an estimate. Make it a habit. After every implementation, look at this page first.",
+   "cap": "WNS positive? Then go on"
+  },
+  {
+   "scene": "bad",
+   "say": "What can go wrong here? |For example, this. A port can't be placed, because the site is already occupied. |Somebody copied a line, and forgot to change the ball. Two signals can't sit on one ball. |Or the chip is too full. Then there's no place, or no free road. In this case, the design must get smaller, or the chip bigger.",
+   "cap": "Read the first red message first"
+  },
+  {
+   "scene": "strat",
+   "say": "Sometimes, the result is nearly fast enough, but not quite. Then you can ask Vivado to try harder. |In the settings, there are strategies. Performance explore takes more time, and often finds better places. |Other ones save power, or area. |You can also create a second run, with another strategy, and compare both. But remember. A better text helps much more than a better strategy.",
+   "cap": "Strategy = how hard Vivado tries"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. I changed one line, and now everything sits in another place. |That's normal. A small change can lead to a completely different way. |But with exactly the same files, and the same settings, you get the same result again.",
+   "cap": "A small change can move everything"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Must I place the parts by myself? |Normally, never. Vivado is better at it than we are. |In big projects, engineers sometimes draw a fence, and say, this machine must live in here. That's called a P block, and the work is called floor planning. You'll hear these words in interviews.",
+   "cap": "Pblock = a fence on the map"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |First, it tidies up. |Then every part gets a house. |And every wire gets a road. |In the device window, you see it all. |In the summary, W N S must be positive. |And with a P block, you can draw a fence. Now the plan is finished. Next, it goes into the real chip, and the lamp blinks.",
+   "cap": ""
+  }
+ ]
+}
