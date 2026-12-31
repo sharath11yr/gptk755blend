@@ -1,0 +1,1461 @@
+{
+ "id": "f05",
+ "title": "Flip-Flop, Slice and CLB",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "doors": "The flip-flop: two rooms, two doors",
+  "why": "Why do we need that? A race without a line",
+  "pins": "Its three helpers: enable, set, reset",
+  "slice": "The slice: 4 tables, 8 flip-flops",
+  "skip": "Three ways out",
+  "mux": "Bigger tables: the wide switches",
+  "add": "Adding by hand, with bits",
+  "carry": "The lift: the carry chain",
+  "count": "Example: a counter lives here",
+  "mram": "A table can also be a small memory",
+  "srl": "Or a queue: the shift register",
+  "clb": "Two slices make one CLB",
+  "control": "A trap: one clock wire for all eight",
+  "d1": "Common doubt: is a flip-flop the same as a latch?",
+  "d2": "Common doubt: what is a logic cell? My chip has 33,280",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.3,
+     "m": "slice",
+     "s": 0.95,
+     "names": 0,
+     "lut": "0000",
+     "ff": "00000000",
+     "mv": [
+      [
+       "0.1",
+       {
+        "lut": "1111"
+       }
+      ],
+      [
+       "0.2",
+       {
+        "ff": "11111111",
+        "clk": 1
+       }
+      ],
+      [
+       "0.3",
+       {
+        "cy": 4,
+        "run": 1
+       }
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "FPGA COMPLETE COURSE",
+   "sub": "Part 5 of 14",
+   "text": "Flip-Flop, Slice and CLB",
+   "size": 0.95
+  },
+  "doors": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.0,
+     "m": "ff",
+     "d": "0110110",
+     "H": 55,
+     "sh": 0,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 3.8,
+     "m": "person",
+     "s": 0.6,
+     "c": "oct",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -0.8
+       },
+       60
+      ],
+      [
+       "0.2",
+       {
+        "x": 2.6
+       },
+       50
+      ],
+      [
+       "0.3",
+       {
+        "x": 6.0
+       },
+       40
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 1.9999999999999998,
+     "m": "person",
+     "s": 0.6,
+     "c": "bin",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": 1.2
+       },
+       60
+      ],
+      [
+       "0.2",
+       {
+        "x": 2.6
+       },
+       25
+      ],
+      [
+       "0.3",
+       {
+        "x": 6.0
+       },
+       40
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 0.19999999999999973,
+     "m": "person",
+     "s": 0.6,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -2.8
+       },
+       60
+      ],
+      [
+       "0.2",
+       {
+        "x": 2.6
+       },
+       80
+      ],
+      [
+       "0.3",
+       {
+        "x": 6.0
+       },
+       40
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.4,
+       4.8
+      ],
+      [
+       3.4,
+       -0.8
+      ]
+     ],
+     "w": 0.12,
+     "c": "red",
+     "glow": 0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": -1.4,
+     "t": "wait here for the clock",
+     "h": 0.45,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "pins": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -2.6,
+     "y": 2.4,
+     "m": "ff",
+     "s": 0.75,
+     "d": "1101011",
+     "wave": 0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 4.2,
+     "t": "CE: clock enable",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 3.5,
+     "t": "take the new bit, or keep the old one",
+     "h": 0.36,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 2.0,
+     "t": "R: reset",
+     "h": 0.55,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 1.3,
+     "t": "go to 0",
+     "h": 0.36,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": -0.1,
+     "t": "S: set",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": -0.8,
+     "t": "go to 1",
+     "h": 0.36,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -2.6,
+     "y": -0.8,
+     "t": "FDRE = flip-flop with reset and enable",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "slice": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.3,
+     "m": "slice",
+     "s": 0.92,
+     "names": 1,
+     "lut": "0000",
+     "ff": "00000000",
+     "mv": [
+      [
+       "0.1",
+       {
+        "lut": "1111"
+       }
+      ],
+      [
+       "0.2",
+       {
+        "ff": "11110000"
+       }
+      ],
+      [
+       "0.3",
+       {
+        "ff": "11111111"
+       }
+      ],
+      [
+       "0.4",
+       {
+        "clk": 1,
+        "run": 1
+       }
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "skip": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -1.6,
+     "y": 1.3,
+     "m": "slice",
+     "s": 0.85,
+     "lut": "0100",
+     "ff": "00000000",
+     "mv": [
+      [
+       "0.1",
+       {
+        "run": 0
+       }
+      ],
+      [
+       "0.2",
+       {
+        "ff": "01000000",
+        "clk": 1,
+        "run": 1
+       }
+      ],
+      [
+       "0.3",
+       {
+        "ff": "01000100"
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.6,
+     "y": 3.4,
+     "t": "straight out",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.6,
+     "y": 1.6,
+     "t": "through the flip-flop",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.6,
+     "y": -0.2,
+     "t": "flip-flop alone",
+     "h": 0.5,
+     "c": "hex",
+     "at": "0.3"
+    }
+   ]
+  },
+  "mux": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.3,
+     "m": "slice",
+     "s": 0.92,
+     "names": 1,
+     "lut": "1100",
+     "ff": "00000000",
+     "mv": [
+      [
+       "0.1",
+       {
+        "mux": 1
+       }
+      ],
+      [
+       "0.2",
+       {
+        "lut": "1111"
+       }
+      ],
+      [
+       "0.3",
+       {
+        "mux": 2
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -6.7,
+     "y": 3.2,
+     "t": "F7: 7 inputs",
+     "h": 0.42,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -6.7,
+     "y": 2.4,
+     "t": "F8: 8 inputs",
+     "h": 0.42,
+     "c": "hex",
+     "at": "0.3"
+    }
+   ]
+  },
+  "add": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0.4,
+     "y": 1.2,
+     "m": "carry",
+     "a": 6,
+     "b": 3,
+     "u": 0,
+     "s": 1.05,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1
+       },
+       8
+      ],
+      [
+       "0.2",
+       {
+        "u": 2
+       },
+       8
+      ],
+      [
+       "0.3",
+       {
+        "u": 3
+       },
+       8
+      ],
+      [
+       "0.4",
+       {
+        "u": 4
+       },
+       8
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 3.9,
+     "t": "6 + 3",
+     "h": 0.8,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 0.4,
+     "t": "= 9",
+     "h": 0.8,
+     "c": "dec",
+     "at": "0.4"
+    }
+   ]
+  },
+  "carry": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -2.4,
+     "y": 1.3,
+     "m": "slice",
+     "s": 0.88,
+     "names": 0,
+     "cy": 0,
+     "ff": "00000000",
+     "mv": [
+      [
+       "0.1",
+       {
+        "cy": 4
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 3.4,
+     "t": "4 bits through the lift",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 2.5,
+     "t": "0.11 ns",
+     "h": 0.9,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 0.6,
+     "t": "over normal roads",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": -0.3,
+     "t": "several ns",
+     "h": 0.9,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "count": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -0.6,
+     "y": 1.4,
+     "m": "carry",
+     "s": 1.0,
+     "n": 4,
+     "a": 0,
+     "b": 1,
+     "u": 4,
+     "mv": [
+      [
+       "0.1+0.7",
+       {
+        "a": 1
+       },
+       1
+      ],
+      [
+       "0.1+1.4",
+       {
+        "a": 2
+       },
+       1
+      ],
+      [
+       "0.1+2.0999999999999996",
+       {
+        "a": 3
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "a": 4
+       },
+       1
+      ],
+      [
+       "0.2+0.7",
+       {
+        "a": 5
+       },
+       1
+      ],
+      [
+       "0.2+1.4",
+       {
+        "a": 6
+       },
+       1
+      ],
+      [
+       "0.2+2.0999999999999996",
+       {
+        "a": 7
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "a": 8
+       },
+       1
+      ],
+      [
+       "0.3+0.7",
+       {
+        "a": 9
+       },
+       1
+      ],
+      [
+       "0.3+1.4",
+       {
+        "a": 10
+       },
+       1
+      ],
+      [
+       "0.3+2.0999999999999996",
+       {
+        "a": 11
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.9,
+     "y": 4.0,
+     "t": "always + 1",
+     "h": 0.55,
+     "c": "hex",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "8 bits: 2 slices     27 bits: 7 slices",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "mram": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.0,
+     "y": 1.5,
+     "m": "lut",
+     "n": 4,
+     "init": "0000000000000000",
+     "a": 0,
+     "h": 5.6,
+     "w": 7,
+     "s": 0.9,
+     "mv": [
+      [
+       "0.1",
+       {
+        "a": 5
+       }
+      ],
+      [
+       "0.2",
+       {
+        "init": "0000010000000000"
+       },
+       1
+      ],
+      [
+       "0.2+1.2",
+       {
+        "a": 9,
+        "init": "0000010001000000"
+       },
+       1
+      ],
+      [
+       "0.2+2.4",
+       {
+        "a": 5
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 3.2,
+     "t": "write while running",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 1.6,
+     "t": "1 table = 64 bits",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 0.0,
+     "t": "only in SLICEM",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.4"
+    }
+   ]
+  },
+  "srl": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.6,
+     "y": 2.4,
+     "m": "person",
+     "s": 0.6,
+     "c": "oct",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -4.0
+       },
+       14
+      ],
+      [
+       "0.1+1.2",
+       {
+        "x": -2.4
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -3.9999999999999996,
+     "y": 2.4,
+     "m": "person",
+     "s": 0.6,
+     "c": "bin",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -2.4
+       },
+       14
+      ],
+      [
+       "0.1+1.2",
+       {
+        "x": -0.7999999999999998
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -2.3999999999999995,
+     "y": 2.4,
+     "m": "person",
+     "s": 0.6,
+     "c": "dec",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": -0.7999999999999998
+       },
+       14
+      ],
+      [
+       "0.1+1.2",
+       {
+        "x": 0.8000000000000003
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -0.7999999999999989,
+     "y": 2.4,
+     "m": "person",
+     "s": 0.6,
+     "c": "hex",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": 0.8000000000000007
+       },
+       14
+      ],
+      [
+       "0.1+1.2",
+       {
+        "x": 2.400000000000001
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0.8000000000000007,
+     "y": 2.4,
+     "m": "person",
+     "s": 0.6,
+     "c": "red",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": 2.4000000000000004
+       },
+       14
+      ],
+      [
+       "0.1+1.2",
+       {
+        "x": 4.0
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 2.4000000000000004,
+     "y": 2.4,
+     "m": "person",
+     "s": 0.6,
+     "c": "oct",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": 4.0
+       },
+       14
+      ],
+      [
+       "0.1+1.2",
+       {
+        "x": 5.6
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.000000000000002,
+     "y": 2.4,
+     "m": "person",
+     "s": 0.6,
+     "c": "bin",
+     "mv": [
+      [
+       "0.1",
+       {
+        "x": 5.600000000000001
+       },
+       14
+      ],
+      [
+       "0.1+1.2",
+       {
+        "x": 7.200000000000001
+       },
+       14
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.3,
+     "t": "1 table = up to 32 places",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "without it: 32 flip-flops",
+     "h": 0.5,
+     "c": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "clb": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.0,
+     "y": 1.4,
+     "m": "slice",
+     "s": 0.68,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.0,
+     "y": 1.4,
+     "m": "slice",
+     "s": 0.68,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.9,
+     "t": "1 CLB = 8 tables + 16 flip-flops",
+     "h": 0.6,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.0,
+     "t": "the two lifts are separate",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "control": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -2.6,
+     "y": 1.3,
+     "m": "slice",
+     "s": 0.85,
+     "clk": 1,
+     "ff": "11110000",
+     "fv": "1111",
+     "mv": [
+      [
+       "0.1",
+       {
+        "ff": "11111111"
+       }
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 3.6,
+     "t": "all 8 share:",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 2.7,
+     "t": "clock",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 1.9,
+     "t": "enable",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 1.1,
+     "t": "reset",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": -0.7,
+     "t": "many different ones: empty places",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.2,
+     "y": 2.4,
+     "m": "ff",
+     "s": 0.6,
+     "d": "0110",
+     "wave": 0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 3.4,
+     "y": 2.2,
+     "m": "person",
+     "s": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 5.4,
+     "y": 2.2,
+     "m": "tap",
+     "s": 0.8,
+     "v": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.6,
+     "t": "flip-flop: only at the edge",
+     "h": 0.45,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.6,
+     "t": "latch: open the whole time",
+     "h": 0.45,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.0,
+     "t": "33,280 logic cells",
+     "h": 0.8,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.4,
+     "t": "5,200 slices × 6.4",
+     "h": 0.7,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "really there: 20,800 tables",
+     "h": 0.6,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.1,
+     "t": "41,600 flip-flops",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "ff",
+     "s": 0.27,
+     "wave": 0,
+     "d": "0110",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "flip-flop",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "two doors, one step",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "slice",
+     "s": 0.24,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "slice",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "4 tables, 8 flip-flops",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "slice",
+     "s": 0.24,
+     "mux": 2,
+     "lut": "1111",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "F7, F8",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "bigger tables",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "carry",
+     "s": 0.32,
+     "a": 6,
+     "b": 3,
+     "u": 4,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "carry chain",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "adding is fast",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "lut",
+     "s": 0.26,
+     "n": 4,
+     "init": "0100010001000100",
+     "a": 5,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "SLICEM",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "small memory, queue",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "fab",
+     "s": 0.3,
+     "nx": 3,
+     "ny": 3,
+     "use": [
+      [
+       1,
+       1
+      ]
+     ],
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "CLB",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "2 slices",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is one room of the city. They call it a slice. |Here are the four tables, that you already know. |Here, eight flip-flops, that remember. |And in the middle, there's a lift, that goes up through the whole house. It makes adding very fast. Today, we open everything in here.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part five. The flip-flop, the slice, |and the whole logic tile.",
+   "cap": ""
+  },
+  {
+   "scene": "doors",
+   "say": "Let's open a flip-flop. It has two rooms, and two doors. The trick is, the doors are never open at the same time. |While the clock is low, the left door is open. The new bit walks into room one. But it can't go on. |Then the clock goes up. The left door closes, and the right door opens. The bit goes into room two, and out. |If the input changes now, it doesn't matter. The left door is shut. It has to wait for the next step. That's why the output only changes at one single moment, when the clock goes up. This moment is called the rising edge.",
+   "cap": "The output changes only at the rising edge"
+  },
+  {
+   "scene": "why",
+   "say": "Why so complicated? Because in a chip, signals are never equally fast. |One has a short road, and one has a long road. One arrives early, one arrives late. |So we put a line there. Everybody stops at the line, and waits. |When the clock comes, all of them go on together. Without that, you'd add half of an old number, and half of a new one. The flip-flops are this line.",
+   "cap": "Fast or slow: all wait for the clock"
+  },
+  {
+   "scene": "pins",
+   "say": "A real flip-flop has a few more wires. |With clock enable, you can say, not now. Then the step comes, but the flip-flop keeps its old bit. |Reset brings it to zero. |Or set brings it to one. |In reports, you read names like F D R E. That's only a flip-flop with a reset, and an enable. And one more thing. After loading the plan, every flip-flop has a start value. You can choose it.",
+   "cap": "Enable, reset, set, and a start value"
+  },
+  {
+   "scene": "slice",
+   "say": "Now we put it together. |In one slice, there are four tables. They're called A, B, C and D, from the bottom to the top. |Behind each table, there's a flip-flop. The answer can go straight into it. |And each table has a second flip-flop, for its second answer. So there are eight. |One clock wire goes to all eight. At every step, they all take their bit together. Think on the left, remember on the right. That's part one, in real silicon.",
+   "cap": "Think on the left, remember on the right"
+  },
+  {
+   "scene": "skip",
+   "say": "The bit doesn't have to stop here. |It can go straight out, to the next table, without waiting for the clock. |Or it goes through the flip-flop, and waits. |And you can also use a flip-flop alone, with a bit from outside. Small switches decide that. And who tells the switches? The bits of the plan, again.",
+   "cap": "With or without the flip-flop"
+  },
+  {
+   "scene": "mux",
+   "say": "Six inputs are not enough? There's a short cut inside the slice. |A small switch, called F seven, can choose between two neighbour tables. Two times sixty four answers, so it's a table with seven inputs. |There's one for the lower pair, and one for the upper pair. |And a last switch, F eight, chooses between those two. That makes eight inputs, with two hundred and fifty six answers, and the signal never leaves the slice. That's much faster than a trip through the city.",
+   "cap": "F7 and F8 join tables: 7 or 8 inputs"
+  },
+  {
+   "scene": "add",
+   "say": "Now, the lift. How does a chip add? Exactly like you did at school. From right to left. Six plus three. |Zero plus one is one. |One plus one is two. But with bits, two is written one zero. So we write zero, and carry a one to the next place. |One and nothing, and the carried one. That's two again. Write zero, carry one. |And the last place gets this one. One, zero, zero, one. That's nine.",
+   "cap": "Write one bit, carry the other"
+  },
+  {
+   "scene": "carry",
+   "say": "The problem is this carry. The last place has to wait for all the others. With thirty two bits, that's a long wait. |So the chip has a private road for it. The carry goes straight up, from table to table, and into the slice above. No switch box, no street. |Four bits take only about a tenth of a nanosecond. |Over normal roads, it would take many times longer. So when you write a plus in your design, the tools use this lift. That's why counters and adders are so fast in an F P G A.",
+   "cap": "A plus sign uses the carry chain"
+  },
+  {
+   "scene": "count",
+   "say": "Here's the most common machine of all. A counter. The flip-flops hold a number. The adder makes it one bigger. |At the next step, the flip-flops take the new number. |And again, and again. |A counter with eight bits fits into two slices. Our blinking lamp in part twelve needs twenty seven bits. That's seven slices, one on top of the other, joined by the lift.",
+   "cap": "Counter = flip-flops + carry chain"
+  },
+  {
+   "scene": "mram",
+   "say": "A table is made of memory cells. So can't we use it as a memory? Yes. |In some slices, your machine itself can write into the cells, while it's running. |Put a bit in here, one there, and read it later. |One table gives you sixty four bits. That's called distributed memory. It's perfect for small lists. |But not every slice can do it. Those that can are called slice M. M for memory. The others are slice L. On our chip, about every third slice is an M.",
+   "cap": "SLICEM: a table as a small memory"
+  },
+  {
+   "scene": "srl",
+   "say": "Slice M has one more trick. People stand in a queue. |At every step, everyone moves one place on. The first one leaves, and a new one comes in. That's a shift register. You use it, when a signal has to wait for a few steps. |One single table can hold a queue of thirty two places. |Without it, you'd need thirty two flip-flops. And the tools find that by themselves.",
+   "cap": "One table = a queue of 32 bits"
+  },
+  {
+   "scene": "clb",
+   "say": "One slice, |and a second one beside it. Together, that's the tile, that you saw on the map. A C L B, a configurable logic block. It has eight tables, and sixteen flip-flops. |The two slices in it don't touch each other. Each one has its own lift, going up. Over the whole chip, that's five thousand two hundred slices.",
+   "cap": "CLB = 2 slices"
+  },
+  {
+   "scene": "control",
+   "say": "One last thing, that many beginners don't know. |All eight flip-flops in a slice share the same clock, the same enable, and the same reset. |So if you use twenty different resets, they can't live in the same room, and many places stay empty. The report calls that control sets. So keep it simple. One clock, and few resets.",
+   "cap": "Few different clocks, enables and resets"
+  },
+  {
+   "scene": "d1",
+   "say": "Some people mix them up. |A latch has only one door. As long as it's open, everything runs through. That makes the timing hard. So we use flip-flops, and if a tool says, that it has built a latch, it's almost always a mistake. You'll see why in part ten.",
+   "cap": "One door = latch. Two doors = flip-flop"
+  },
+  {
+   "scene": "d2",
+   "say": "In the shop, you read thirty three thousand logic cells. But we counted twenty thousand tables. |A logic cell is only a number to compare, as if the tables had just four inputs. |The real things are the tables, and the flip-flops. Look at those.",
+   "cap": "Count tables and flip-flops"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A flip-flop has two doors, and changes only at the rising edge. |A slice has four tables and eight flip-flops. |Small switches join tables to bigger ones. |The carry chain makes a plus fast. |Slice M can be a small memory, or a queue. |And two slices are one C L B. Now we leave the house, and go out on the street. How does a signal find its way?",
+   "cap": ""
+  }
+ ]
+}
