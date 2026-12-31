@@ -364,3 +364,30 @@ def ADD(vs=(1.0, 2.0, .5), rs=(1e4, 1e4, 1e4), rf=1e4, lim=14, A=2e5, lab=True, 
     c.wire((P, 3.9), (P, 2.5)); len(vs) > 2 and c.wire((P, 2.5), (P, 1.1))
     c.wire((P, 3.9), (P, 4.6)).R((P, 4.6), (.6, 4.6), "RF", rf, nm="", vt=t(eng(rf, "Ω")), side=-1).wire((.6, 4.6), (.6, 2.0)).wire((-.15, 2.0), (.6, 2.0)).wire((.6, 2.0), (1.7, 2.0)).R((1.7, 2.0), (1.7, -.4), "RL", 2000, nm="", vt="").gnd((1.7, -.4))
     return c
+def SUB(va=3.0, vb=5.0, r1=1e4, r2=1e4, r3=None, r4=None, lim=14, A=2e5, lab=True, rsa=0, rl=2000, nm=("A", "B"), low=False):
+    """subtractor: A over R1 to the minus input (R2 back), B over R3 to the plus input (R4 to the ground). out = (B - A) · R2 / R1. low: nothing but the picture of A and B"""
+    c = Ckt(); t = lambda s: s if lab else ""; P = -3.4; f = lambda n, v: n if callable(v) else f"{n}  {v:g} V"; r3, r4 = r3 or r1, r4 or r2
+    c.OA((-1.4, 2.0), "U1", up="-", vs=lim, A=A, tau=1e-12).wire((P, 2.5), (-2.55, 2.5)).wire((P, 1.5), (-2.55, 1.5))
+    c.rail((-6.4, 2.5), f(nm[0], va), va, h=.42).rail((-6.4, 1.5), f(nm[1], vb), vb, up=False, h=.42)
+    c.wire((-6.4, 2.5), (-5.6, 2.5)).R((-5.6, 2.5), (P, 2.5), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).wire((-6.4, 1.5), (-5.6, 1.5)).R((-5.6, 1.5), (P, 1.5), "R3", r3, nm="", vt=t(eng(r3, "Ω")), side=-1)
+    c.wire((P, 2.5), (P, 4.2)).R((P, 4.2), (.6, 4.2), "R2", r2, nm="", vt=t(eng(r2, "Ω"))).wire((.6, 4.2), (.6, 2.0)).wire((-.15, 2.0), (.6, 2.0)).wire((.6, 2.0), (1.7, 2.0)).R((1.7, 2.0), (1.7, -.4), "RL", rl, nm="", vt="").gnd((1.7, -.4))
+    return c.R((P, 1.5), (P, -.7), "R4", r4, nm="", vt=t(eng(r4, "Ω"))).gnd((P, -.7))
+def INA(va=2.5, vb=2.51, rg=2000, r=1e4, rs=1e4, rf=1e4, lim=14, A=2e5, lab=True, nm=("A", "B")):
+    """instrumentation amplifier: two op-amps in front that share RG, then the subtractor. out = (B - A) · (1 + 2 R / RG) · RF / RS"""
+    c = Ckt(); t = lambda s: s if lab else ""; X, M = -2.9, -1.1; f = lambda n, v: n if callable(v) else f"{n}  {v:g} V"
+    c.OA((-4.6, 3.9), "U1", up="+", k=.8, vs=lim, A=A, tau=1e-12).OA((-4.6, .3), "U2", up="-", k=.8, vs=lim, A=A, tau=1e-12).OA((1.0, 2.1), "U3", up="-", k=.8, vs=lim, A=A, tau=1e-12)
+    c.node("A", (-6.4, 4.3)).node("B", (-6.4, -.1)); c.rail((-6.4, 4.3), f(nm[0], va), va, h=.4).rail((-6.4, -.1), f(nm[1], vb), vb, up=False, h=.4).wire((-6.4, 4.3), (-5.52, 4.3)).wire((-6.4, -.1), (-5.52, -.1))
+    c.wire((-3.6, 3.9), (X, 3.9)).wire((-3.6, .3), (X, .3)).R((X, 3.9), (X, 2.7), "Ra", r, nm="", vt=t(eng(r, "Ω"))).R((X, 2.7), (X, 1.5), "RG", rg, nm="", vt=t("RG " + eng(rg, "Ω"))).R((X, 1.5), (X, .3), "Rb", r, nm="", vt=t(eng(r, "Ω")))
+    c.wire((-5.52, 3.5), (-5.9, 3.5)).wire((-5.9, 3.5), (-5.9, 2.7)).wire((-5.9, 2.7), (X, 2.7)).wire((-5.52, .7), (-5.9, .7)).wire((-5.9, .7), (-5.9, 1.5)).wire((-5.9, 1.5), (X, 1.5))
+    c.wire((X, 3.9), (X, 4.4)).R((X, 4.4), (M, 4.4), "R1", rs, nm="", vt="").wire((M, 4.4), (M, 2.5)).wire((M, 2.5), (.08, 2.5)).R((M, 4.4), (2.6, 4.4), "R2", rf, nm="", vt="").wire((2.6, 4.4), (2.6, 2.1)).wire((2.0, 2.1), (2.6, 2.1))
+    c.wire((X, .3), (X, -.2)).R((X, -.2), (M, -.2), "R3", rs, nm="", vt="").wire((M, -.2), (M, 1.7)).wire((M, 1.7), (.08, 1.7)).R((M, -.2), (1.2, -.2), "R4", rf, nm="", vt="").gnd((1.2, -.2))
+    return c.wire((2.6, 2.1), (3.3, 2.1)).R((3.3, 2.1), (3.3, -.2), "RL", 2000, nm="", vt="").gnd((3.3, -.2))
+def ITG(vi=1.0, r=1e5, c=1e-6, rp=None, sw=None, lim=14, A=2e5, lab=True, wave=None, cap=True):
+    """integrator: source - R1 - minus input, C1 back from the output (rp: resistor across C1, sw: switch across C1 that empties it)"""
+    k = Ckt(); t = lambda s: s if lab else ""; cu = lambda q: (f"{q * 1e6:g} µF" if q >= 1e-6 else f"{q * 1e9:g} nF")
+    k.OA((-1.9, 1.6), "U1", up="-", vs=lim, A=A, tau=1e-12)
+    (k.AC if wave else k.BAT)((-6.8, 2.1), (-6.8, -.2), "S", wave or vi, nm="", vt="").gnd((-6.8, -.2)).R((-6.8, 2.1), (-3.9, 2.1), "R1", r, nm="", vt=t(eng(r, "Ω"))).wire((-3.9, 2.1), (-3.05, 2.1))
+    k.wire((-3.9, 2.1), (-3.9, 3.4)).C((-3.9, 3.4), (.3, 3.4), "C1", c, nm="", vt=t(cu(c)), side=-1).wire((.3, 3.4), (.3, 1.6)).wire((-.65, 1.6), (.3, 1.6)).wire((.3, 1.6), (1.5, 1.6)).R((1.5, 1.6), (1.5, -.6), "RL", 2000, nm="", vt="").gnd((1.5, -.6))
+    if rp: k.wire((-3.9, 3.4), (-3.9, 4.6)).R((-3.9, 4.6), (.3, 4.6), "RP", rp, nm="", vt=t(eng(rp, "Ω"))).wire((.3, 4.6), (.3, 3.4))
+    if sw: k.wire((-3.9, 3.4), (-3.9, 4.6)).SW((-3.9, 4.6), (.3, 4.6), "SW", sw, lab=False).wire((.3, 4.6), (.3, 3.4))
+    return k.wire((-3.05, 1.1), (-3.5, 1.1)).wire((-3.5, 1.1), (-3.5, .3)).gnd((-3.5, .3))

@@ -328,3 +328,5 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an137 Inverting amplifier | phase button of a mixing desk (two microphones on a drum), mains voltage measured in a solar inverter |
 | an138 Non-inverting amplifier | light at pin 13 of the Arduino Uno (follower), microphone for whales with its amplifier at the disk |
 | an139 Adder | color picture for a black and white TV (30, 59, 11 percent), one bass box for left and right |
+| an140 Subtractor, instrumentation amplifier | watts of a cyclist from four foil strips in the pedal arm (21 N·m, 200 W), water meter without moving parts (magnet, 1 mV) |
+| an141 Integrator | rope coil around a welding cable (10 000 A), phone battery that counts its charge (0.01 Ω, 63 %) |
