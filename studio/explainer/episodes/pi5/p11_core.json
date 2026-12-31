@@ -1,0 +1,1056 @@
+{
+ "id": "p11",
+ "title": "Inside One Core",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "cook": "A core is a cook",
+  "one": "Watch it calculate",
+  "four": "Four steps for each command",
+  "pipe": "The assembly line",
+  "lap": "Example: 100 commands",
+  "wait": "The problem: one waits for the other",
+  "ooo": "The waiting room: overtaking is allowed",
+  "units": "The workers inside the core",
+  "simd": "One command, four calculations",
+  "guess": "The fortune teller",
+  "asm": "Look at the real commands",
+  "d1": "Common doubt: what does 64 bit mean?",
+  "d2": "Common doubt: are 4 cores 4 times as fast?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.0,
+     "m": "pipe",
+     "st": [
+      "fetch",
+      "decode",
+      "rename",
+      "wait",
+      "do",
+      "done"
+     ],
+     "lanes": 4,
+     "bub": 7,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RASPBERRY PI COMPLETE COURSE",
+   "sub": "Part 11 of 24",
+   "text": "Inside One Core",
+   "size": 1.25
+  },
+  "cook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.2,
+     "m": "book",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.4,
+     "t": "recipe = program",
+     "h": 0.46,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.2,
+     "m": "cook",
+     "s": 1.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "cook = core",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.8,
+     "y": 2.2,
+     "m": "board",
+     "s": 1.2,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": 0.4,
+     "t": "board = registers",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.2"
+    }
+   ]
+  },
+  "one": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "core1",
+     "u": 0,
+     "mv": [
+      [
+       "+0.5",
+       {
+        "u": 3.98
+       },
+       430
+      ]
+     ],
+     "s": 0.95,
+     "prog": [
+      [
+       "x1 = 5",
+       "x1",
+       5
+      ],
+      [
+       "x2 = 7",
+       "x2",
+       7
+      ],
+      [
+       "x3 = x1 + x2",
+       "x3",
+       12,
+       5,
+       "+",
+       7
+      ],
+      [
+       "x3 = x3 - 1",
+       "x3",
+       11,
+       12,
+       "-",
+       1
+      ]
+     ],
+     "reg": [
+      [
+       "x1",
+       0
+      ],
+      [
+       "x2",
+       0
+      ],
+      [
+       "x3",
+       0
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "four": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "pipe",
+     "st": [
+      "fetch",
+      "decode",
+      "do",
+      "store"
+     ],
+     "lanes": 1,
+     "solo": 1,
+     "sp": 26,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.8,
+     "t": "only one station works, three are waiting",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "pipe": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "pipe",
+     "st": [
+      "fetch",
+      "decode",
+      "do",
+      "store"
+     ],
+     "lanes": 1,
+     "sp": 26,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.8,
+     "t": "same work for each, but 4 times as many",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "lap": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.4,
+     "y": -0.8,
+     "m": "lev",
+     "s": 0.85,
+     "rows": [
+      [
+       "one by one",
+       400,
+       "red"
+      ],
+      [
+       "pipeline",
+       103,
+       "bin"
+      ],
+      [
+       "4 lanes",
+       28,
+       "dec"
+      ]
+     ],
+     "h": 4.0,
+     "w": 2.8,
+     "max": 400,
+     "un": "beats",
+     "nh": 0.36,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 3.0,
+     "t": "one by one: 100 × 4 = 400",
+     "h": 0.4,
+     "c": "red",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 2.0,
+     "t": "pipeline: 4 + 99 = 103",
+     "h": 0.4,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 1.0,
+     "t": "4 lanes: 4 + 24 = 28",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "wait": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.1,
+     "m": "train",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 2.4,
+     "y": 3.2,
+     "w": 6.6,
+     "lines": [
+      "a = memory[100]    // 240 beats",
+      "b = a + 1          // needs a",
+      "c = 7 * 3          // doesn't need a"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "hls": [
+      [
+       "0.1",
+       2
+      ],
+      [
+       "0.2",
+       3
+      ]
+     ],
+     "at": "+0.4"
+    }
+   ]
+  },
+  "ooo": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "pipe",
+     "st": [
+      "fetch",
+      "decode",
+      "rename",
+      "wait",
+      "do",
+      "done"
+     ],
+     "lanes": 4,
+     "bub": 7,
+     "mv": [
+      [
+       "0.1",
+       {
+        "lit": "3"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "lit": "4"
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "lit": "5"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "units": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.2,
+     "y": 2.9,
+     "m": "plate",
+     "s": 0.42,
+     "w": 6.6,
+     "h": 1.6,
+     "t": "jump",
+     "c": "red",
+     "at": "+0.4"
+    },
+    {
+     "k": "fp",
+     "x": -1.7000000000000002,
+     "y": 2.9,
+     "m": "plate",
+     "s": 0.42,
+     "w": 6.6,
+     "h": 1.6,
+     "t": "add",
+     "c": "bin",
+     "at": "+0.8"
+    },
+    {
+     "k": "fp",
+     "x": 1.7999999999999998,
+     "y": 2.9,
+     "m": "plate",
+     "s": 0.42,
+     "w": 6.6,
+     "h": 1.6,
+     "t": "add",
+     "c": "bin",
+     "at": "+1.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 2.9,
+     "m": "plate",
+     "s": 0.42,
+     "w": 6.6,
+     "h": 1.6,
+     "t": "multiply",
+     "c": "dec",
+     "at": "+1.6"
+    },
+    {
+     "k": "fp",
+     "x": -5.2,
+     "y": 0.8999999999999999,
+     "m": "plate",
+     "s": 0.42,
+     "w": 6.6,
+     "h": 1.6,
+     "t": "load, store",
+     "c": "oct",
+     "at": "+2.0"
+    },
+    {
+     "k": "fp",
+     "x": -1.7000000000000002,
+     "y": 0.8999999999999999,
+     "m": "plate",
+     "s": 0.42,
+     "w": 6.6,
+     "h": 1.6,
+     "t": "load, store",
+     "c": "oct",
+     "at": "+2.4"
+    },
+    {
+     "k": "fp",
+     "x": 1.7999999999999998,
+     "y": 0.8999999999999999,
+     "m": "plate",
+     "s": 0.42,
+     "w": 6.6,
+     "h": 1.6,
+     "t": "vector",
+     "c": "hex",
+     "at": "+2.8"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 0.8999999999999999,
+     "m": "plate",
+     "s": 0.42,
+     "w": 6.6,
+     "h": 1.6,
+     "t": "vector",
+     "c": "hex",
+     "at": "+3.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "8 ways: up to 8 small jobs start in one beat",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "simd": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 3.0,
+     "t": "1",
+     "h": 0.7,
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -1.4000000000000004,
+     "y": 3.0,
+     "t": "2",
+     "h": 0.7,
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 1.3999999999999995,
+     "y": 3.0,
+     "t": "3",
+     "h": 0.7,
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.199999999999998,
+     "y": 3.0,
+     "t": "4",
+     "h": 0.7,
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 1.9,
+     "t": "+ 10",
+     "h": 0.7,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -1.4000000000000004,
+     "y": 1.9,
+     "t": "+ 20",
+     "h": 0.7,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.3999999999999995,
+     "y": 1.9,
+     "t": "+ 30",
+     "h": 0.7,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.199999999999998,
+     "y": 1.9,
+     "t": "+ 40",
+     "h": 0.7,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.4,
+     "t": "= 11",
+     "h": 0.8,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -1.4000000000000004,
+     "y": 0.4,
+     "t": "= 22",
+     "h": 0.8,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.3999999999999995,
+     "y": 0.4,
+     "t": "= 33",
+     "h": 0.8,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.199999999999998,
+     "y": 0.4,
+     "t": "= 44",
+     "h": 0.8,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "NEON: 128 bits = 4 numbers with 32 bits, or 16 with 8 bits",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "guess": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.1,
+     "m": "thinker",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 2.2,
+     "y": 3.2,
+     "w": 6.6,
+     "lines": [
+      "for i in 1..1000:",
+      "    add",
+      "    jump back? yes yes yes ..."
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "hls": [
+      [
+       "0.1",
+       3
+      ]
+     ],
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 0.2,
+     "t": "right: no time lost",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": -0.7,
+     "t": "wrong: throw away, about 11 beats lost",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "asm": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.4,
+     "w": 11.5,
+     "lines": [
+      "int add(int a, int b) { return a + b; }",
+      "",
+      "add  w0, w0, w1    // w0 = w0 + w1",
+      "ret                // go back"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "hls": [
+      [
+       "0.1",
+       3
+      ],
+      [
+       "0.2",
+       4
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "31 registers with 64 bits: x0 ... x30",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.2,
+     "t": "32 bit address: 4 GB, then it's over",
+     "h": 0.5,
+     "c": "red",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.9,
+     "t": "64 bit register: 0 ... 18,446,744,073,709,551,615",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 2.1,
+     "m": "cook",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -3.4,
+     "y": 2.1,
+     "m": "cook",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -1.6,
+     "y": 2.1,
+     "m": "cook",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0.2,
+     "y": 2.1,
+     "m": "cook",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 2.6,
+     "t": "4 soups: yes",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 1.4,
+     "t": "1 egg: no",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "cook",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "core",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "takes small steps",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "board",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "registers",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "31, right at hand",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "pipe",
+     "s": 0.27,
+     "st": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "lanes": 1,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "pipeline",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "an assembly line",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "drawers",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "waiting room",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "up to 128 commands",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "calc",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "NEON",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "many at once",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "thinker",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "guessing",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "branch prediction",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "one",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Four commands go in at the same time. |They overtake each other, they wait for each other, and some are even done, before anybody knows, if they're needed. |This is one core of your Pi. It's much cleverer than most people think. And we start with something very simple.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part eleven. Inside one core. |From one plus one, to a hundred and twenty eight commands at once.",
+   "cap": ""
+  },
+  {
+   "scene": "cook",
+   "say": "Imagine a kitchen. The recipe is the program. A list of very small steps. |The cook does one step after the other. That's the core. |And right in front of the cook lies a small board. Only a few things have space there, but they're right at hand. In the core, these places are called registers. Everything, that the core calculates with, must first be there.",
+   "cap": "Program = recipe, core = cook, register = board"
+  },
+  {
+   "scene": "one",
+   "say": "On the left, there's the program. On the right, three registers. In the middle, the calculator. Watch what happens. |First command. Put a five into x one. Second. A seven into x two. |Third. Take both of them, and add. Twelve goes into x three. |And the last one. Take away one. Eleven. That's all a core can do! Copy, calculate, compare, and jump. But billions of times per second.",
+   "cap": "Fetch, decode, do, store"
+  },
+  {
+   "scene": "four",
+   "say": "For every command, four things must happen. Fetch it from the memory. Decode it, that means, understand it. Do it. And store the result. |Look at one cube going through. |While one station works, the other three do nothing. What a waste! Can you see, how we could do it better?",
+   "cap": "One command: four stations"
+  },
+  {
+   "scene": "pipe",
+   "say": "Like in a car factory! As soon as the first cube moves on, the next one comes in. |Now all four stations always have something to do. |Every single command still takes four beats. But at the end, one is finished in every beat. That's called a pipeline.",
+   "cap": "Pipeline: one finished in every beat"
+  },
+  {
+   "scene": "lap",
+   "say": "Let's count. A hundred commands, one by one, four beats for each. Four hundred beats. |With the pipeline, the first one needs four beats, and then one comes out in every beat. That's a hundred and three. |And if four lanes run side by side, only twenty eight. The core in your Pi has about thirteen stations, and it can take in four commands in every beat.",
+   "cap": "400 → 103 → 28 beats"
+  },
+  {
+   "scene": "wait",
+   "say": "But there's a problem. The first line gets a number from the RAM. That can take two hundred and forty beats. |The second line needs this number. It has to wait. |But the third line has nothing to do with it! Why should it wait, too? In a simple core, it would. Like all cars behind a truck, in a street with only one lane.",
+   "cap": "Some must wait, others needn't"
+  },
+  {
+   "scene": "ooo",
+   "say": "So a modern core has a waiting room. |Up to a hundred and twenty eight commands can be on their way. Everyone waits only for the things, that they really need. |As soon as everything is there, off you go! No matter, who came first. There are eight ways to the calculators. |But at the end, they line up again in the old order. So for your program, it looks, as if everything was done one after the other. That's called out of order.",
+   "cap": "Out of order: who's ready, goes first"
+  },
+  {
+   "scene": "units",
+   "say": "These are the workers. One for jumps. Three for whole numbers, and one of them can also multiply and divide. |Two, that load and store. And two for numbers with a point, and for whole rows of numbers. |So in the best case, eight small jobs start in the same beat. In real life, it's less. But that's why this core is so much faster than an old one with the same beat.",
+   "cap": "8 workers side by side"
+  },
+  {
+   "scene": "simd",
+   "say": "The two for rows are something special. They don't take one number, but four. |One single command, and all four additions happen at the same time. |With small numbers, for example the points of a picture, it's even sixteen. |On Arm, this is called neon. Pictures, sound, and A I use it all the time. So a good library can be ten times faster than your own loop.",
+   "cap": "NEON: up to 16 calculations at once"
+  },
+  {
+   "scene": "guess",
+   "say": "One more trick. In a program, there are many questions. If this, go there. Else, go here. But the assembly line can't wait for the answer. |So the core guesses! It remembers, what happened the last times. In a loop, the answer was yes, a thousand times. So, probably yes again. |If it's right, nothing was lost. And it's right in most cases. |If it's wrong, everything behind it is thrown away, and about eleven beats are gone. That's called branch prediction.",
+   "cap": "Branch prediction: guess, and keep going"
+  },
+  {
+   "scene": "asm",
+   "say": "Do you want to see such commands? Here's a tiny function in C. It adds two numbers. |And that's what the compiler makes out of it. One command. Add w one to w zero. |And the second one, go back. |The core has thirty one of these registers, with sixty four bits each. If you call only half of one, the name begins with a w. Now you can read the language of your Pi!",
+   "cap": "C becomes: add, ret"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. What does sixty four bit mean? |The registers have sixty four places for zero and one. So the numbers can be enormous. And the addresses, too. With thirty two bits, you can only count up to four gigabytes. So big memories need sixty four.",
+   "cap": "Wider registers, longer addresses"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Are four cores four times as fast? |Only if the work can be divided. Four cooks make four soups in the same time as one. But one egg doesn't cook faster with four cooks. A simple program uses only one core.",
+   "cap": "Only if the work can be divided"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A core is a cook, who takes very small steps. |The registers are the board. |The pipeline finishes one after the other in every beat. |In the waiting room, the ones who are ready, go first. |Neon does many calculations with one command. |And the core guesses the way. But all of that only helps, if the data is there in time. So now, we look at the shelves.",
+   "cap": ""
+  }
+ ]
+}

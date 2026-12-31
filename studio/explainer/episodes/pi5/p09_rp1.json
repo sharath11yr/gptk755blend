@@ -1,0 +1,839 @@
+{
+ "id": "p09",
+ "title": "RP1: The Second Chip",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Why two chips?",
+  "road": "The road: PCI express",
+  "ex": "Example: is the road wide enough?",
+  "city": "The city plan of RP1",
+  "m3": "A surprise: two more processors",
+  "trip": "What happens when you switch a pin?",
+  "late": "Example: how long does the trip take?",
+  "dma": "DMA: the postman without a brain",
+  "irq": "The doorbell",
+  "old": "And how is it in the Pi 4?",
+  "d1": "Common doubt: can I burn RP1 with a wrong wire?",
+  "d2": "Common doubt: is RP1 the same as the RP2040?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.44,
+     "y": -0.72,
+     "m": "rpi5",
+     "s": 2.6,
+     "rx": -0.5,
+     "z": 1.22,
+     "hp": "rp1",
+     "till": "0.2",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "city",
+     "ld": 0.15,
+     "s": 0.86,
+     "rx": -0.32,
+     "map": "rp1",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RASPBERRY PI COMPLETE COURSE",
+   "sub": "Part 9 of 24",
+   "text": "The Second Chip",
+   "size": 1.2
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.2,
+     "m": "chip",
+     "s": 1.3,
+     "t": "BCM2712",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.3,
+     "t": "thinks: small, fast transistors",
+     "h": 0.42,
+     "c": "bin",
+     "at": "+0.4"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.2,
+     "m": "porter",
+     "s": 1.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.3,
+     "t": "carries: strong pins, many plugs",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.6,
+       2.2
+      ],
+      [
+       2.6,
+       2.2
+      ]
+     ],
+     "c": "oct",
+     "at": "0.2"
+    }
+   ]
+  },
+  "road": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "pcie",
+     "n": 4,
+     "t": [
+      "main chip",
+      "RP1"
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "4 lanes, both directions at the same time",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "ex": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.6,
+     "y": -0.8,
+     "m": "lev",
+     "s": 0.8,
+     "rows": [
+      [
+       "USB",
+       1000,
+       "oct"
+      ],
+      [
+       "network",
+       125,
+       "bin"
+      ],
+      [
+       "the road",
+       2000,
+       "dec"
+      ]
+     ],
+     "h": 4.0,
+     "w": 2.6,
+     "max": 2000,
+     "un": "MB/s",
+     "nh": 0.36,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 3.0,
+     "t": "5,000 Mbit/s × 4 lanes",
+     "h": 0.4,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 2.1,
+     "t": "÷ 10 = 2,000 MB/s",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 0.9,
+     "t": "2 × blue USB + network",
+     "h": 0.4,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 0.0,
+     "t": "= 1,125 MB/s",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "city": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "city",
+     "ld": 0.1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "show": "usb0,usb1,eth"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "show": "mipi0,mipi1"
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "show": "uart,spi,i2c,pwm,i2s,adc"
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "show": "m3a,m3b,ram,dma"
+       },
+       1
+      ]
+     ],
+     "s": 0.86,
+     "rx": -0.32,
+     "map": "rp1",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.2,
+     "t": "simplified plan",
+     "h": 0.34,
+     "c": "soft",
+     "at": "+0.4"
+    }
+   ]
+  },
+  "m3": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "city",
+     "ld": 0.15,
+     "show": "m3a,m3b",
+     "s": 0.86,
+     "rx": -0.32,
+     "map": "rp1",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.2,
+     "t": "2 × Cortex-M3 + 64 kB shared memory",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    }
+   ]
+  },
+  "trip": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "city",
+     "ld": 0.08,
+     "show": "pcie,gpio",
+     "rt": [
+      [
+       [
+        "pcie",
+        "gpio"
+       ],
+       "dec",
+       "0.2"
+      ]
+     ],
+     "s": 0.86,
+     "rx": -0.32,
+     "map": "rp1",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.2,
+     "t": "1: a core writes to an address",
+     "h": 0.44,
+     "c": "white",
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.2,
+     "t": "2: over the road to the pins",
+     "h": 0.44,
+     "c": "dec",
+     "till": "0.3",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.2,
+     "t": "3: the pin gets 3.3 V",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "late": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.0,
+     "m": "watch",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.2,
+     "t": "write: send the letter, go on",
+     "h": 0.46,
+     "c": "bin",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.1,
+     "t": "read: wait until the answer is back",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 0.8,
+     "t": "about 1 µs = 2,400 beats of a core",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "for a finger or a lamp: no problem at all",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "dma": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "city",
+     "ld": 0.1,
+     "show": "spi,dma,pcie",
+     "rt": [
+      [
+       [
+        "spi",
+        "dma"
+       ],
+       "bin",
+       "0.1"
+      ],
+      [
+       [
+        "dma",
+        "pcie"
+       ],
+       "dec",
+       "0.2"
+      ]
+     ],
+     "s": 0.86,
+     "rx": -0.32,
+     "map": "rp1",
+     "at": "+0.0"
+    }
+   ]
+  },
+  "irq": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "bell",
+     "s": 1.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 2.4,
+     "y": 1.3,
+     "m": "city",
+     "s": 0.6,
+     "rx": -0.32,
+     "ld": 0.1,
+     "show": "c0,c1,c2,c3",
+     "rt": [
+      [
+       [
+        "p4",
+        "c0"
+       ],
+       "red",
+       "0.1"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.8,
+     "t": "interrupt: stop, look, go on",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "old": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "rpi4",
+     "s": 0.85,
+     "rx": -0.5,
+     "hp": "soc,vl805",
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "warn",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 2.8,
+     "t": "yes: 5 V on a pin",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 1.6,
+     "t": "yes: a motor directly on a pin",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 0.4,
+     "t": "3.3 V, some milliampere: fine",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.0,
+     "y": 2.2,
+     "m": "chip",
+     "s": 1.1,
+     "t": "RP1",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 0.5,
+     "t": "only on a big board",
+     "h": 0.42,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "mo",
+     "x": 4.0,
+     "y": 2.2,
+     "m": "chip",
+     "s": 1.1,
+     "t": "RP2040",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 0.5,
+     "t": "alone: Raspberry Pi Pico",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "porter",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "RP1",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "carries, doesn't think",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "pcie",
+     "s": 0.27,
+     "n": 4,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "the road",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "2,000 MB/s",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "house",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "departments",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "USB, network, pins ...",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "phonebook",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "addresses",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "write = switch a pin",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "letter",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "DMA",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "carries without a core",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "bell",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "interrupt",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "RP1 rings",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "city",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Look at this chip. It isn't made by the maker of the main chip. |The people of Raspberry Pi built it themselves. It took them many years. |And without it, no pin moves, no mouse works, and no network cable. Let's open it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part nine. R P one. |The clever porter of your Pi.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "Why doesn't one chip do everything? The main chip must be fast. So its transistors are very small, and each square millimetre is very expensive. |But a plug, or a pin, needs strong transistors. They can't get smaller. It would be like letting a brain surgeon carry boxes. |So the work is divided. The main chip thinks, and R P one carries the boxes. And between them runs a fast road.",
+   "cap": "One thinks, one carries"
+  },
+  {
+   "scene": "road",
+   "say": "This road is called P C I express. It has four lanes. |And every lane has two pairs of wires. One pair for going there, and one for coming back. So nobody has to wait for the traffic from the other side. |The data drives in small packets, like letters. Each one has an address, the content, and a check number. If something was damaged on the way, it's sent again, by the hardware itself.",
+   "cap": "4 lanes, packets in both directions"
+  },
+  {
+   "scene": "ex",
+   "say": "Is this road wide enough? Every lane carries five thousand million bits per second. Times four lanes. |Ten bits carry one byte. So it's two thousand megabytes per second, in each direction. |Now, all doors at once. Two blue U S B plugs with full speed, and the network cable. Together, that's a little more than eleven hundred. So there's still space for cameras. In the Pi four, all four U S B plugs had to share a single lane.",
+   "cap": "2,000 MB/s: enough for all doors"
+  },
+  {
+   "scene": "city",
+   "say": "Here's the inside, like a city from above. The real plan isn't published, so our picture is simplified. |Here are the big doors. Two departments for U S B, and one for the network. |Here are the cameras and the small screens. |Here are the small talkers, for sensors and motors. U A R T, S P I, I two C, P W M, sound, and a measuring device for voltage. |And up here, there are helpers for the chip itself.",
+   "cap": "Every block has one job"
+  },
+  {
+   "scene": "m3",
+   "say": "And here's a surprise. In R P one, there are two more small processors. Cortex M three. |It's the same kind, that sits in many small microcontrollers, for example in the S T M thirty two. |They look after the chip itself, when the power comes, and when something must be switched. You normally don't program them. So your Raspberry Pi has not only four cores. It has several small brains more.",
+   "cap": "Two small processors inside"
+  },
+  {
+   "scene": "trip",
+   "say": "Now follow one single command. Your program says, switch the pin on. |For the core, that's just writing a number to an address. As if it were memory! But this address doesn't lead to the RAM. |It leads onto the road, over to R P one, and there to the department for the pins. |A transistor closes, and the pin gets three point three volts. That's called memory mapped. Every department has its own addresses.",
+   "cap": "Writing to an address moves a pin"
+  },
+  {
+   "scene": "late",
+   "say": "The way is longer now. Writing isn't bad. The core sends the letter, and goes on. |But if you want to read a pin, the core must wait, until the answer is back. |That can take around one millionth of a second. For the core, that's more than two thousand beats. |For a button, or a lamp, that doesn't matter at all. But for very fast signals, you let the departments do the work. They have their own beat, and need no core.",
+   "cap": "Reading a pin: about one microsecond"
+  },
+  {
+   "scene": "dma",
+   "say": "And here's the most important helper. D M A. Imagine, a camera, or a microphone, sends thousands of numbers. |If a core had to fetch each one, it would have no time for anything else. |So it gives an order. Dear D M A, take ten thousand numbers from here, and put them into the RAM over there. Ring the bell, when you're ready. And then the core does something else. In R P one, there are eight such postmen.",
+   "cap": "DMA carries data without a core"
+  },
+  {
+   "scene": "irq",
+   "say": "But how does the main chip know, that something happened? It can't look at everything all the time. |So R P one rings. It sends a small message over the road, and one core stops, what it's doing. It looks at the thing, and then it goes on exactly, where it was. |That's called an interrupt. Every key you press, and every packet from the network, comes this way.",
+   "cap": "Interrupt: RP1 rings, a core answers"
+  },
+  {
+   "scene": "old",
+   "say": "In the Raspberry Pi four, there's no R P one. |There, the main chip does the pins and the network itself, and a small bought chip only does the U S B. That's why some old programs, that wrote directly to the old addresses, don't work on the Pi five any more. The pins live in another chip now! We use a modern library, and that works on both.",
+   "cap": "Pi 4: the pins are in the main chip"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Can I break it with a wrong wire? |Yes, you can. Never put five volts on a pin. And never connect a motor directly. The pins want three point three volts, and only a few milliampere. In part seventeen, we'll look at that very carefully.",
+   "cap": "Never 5 V on a pin"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Is that the same as the chip on the Raspberry Pi Pico? |No. The R P twenty forty on the Pico is a small computer of its own. It works alone. R P one is a helper. It needs a main chip.",
+   "cap": "RP1 helps, RP2040 works alone"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |R P one is the porter of the Pi. |A road with four lanes leads to it. |Inside, every door has its own department. |A core reaches them through addresses. |D M A carries the data. |And an interrupt rings, when something happens. Now we go to the other end of the road. Into the main chip.",
+   "cap": ""
+  }
+ ]
+}
