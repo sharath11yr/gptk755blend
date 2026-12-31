@@ -18,7 +18,7 @@ def eng(v, u, d=None):
     return f"{v} {u}"
 UNIT = dict(R="Ω", POT="Ω", C="F", CP="F", L="H", V="V", BAT="V", I="A", Z="V", NTC="Ω", LDR="Ω")
 class Ckt:
-    def __init__(s): s.scr = {}; s.P = []; s.W = []; s.G = []; s.labs = []; s.probes = []; s.vals = {}; s.N = {}; s.extra = []
+    def __init__(s): s.scr = {}; s.P = []; s.W = []; s.G = []; s.labs = []; s.probes = []; s.vals = {}; s.N = {}; s.extra = []; s.cst = 0
     # ---- drawing ----
     def wire(s, *pts, at=None, off=None): s.W.append(dict(p=[key(p) for p in pts], at=at, off=off)); return s
     def gnd(s, *ps, at=None):
@@ -138,6 +138,8 @@ class Ckt:
                 if a: A[a - 1, k] += 1; A[k, a - 1] += 1
                 if c: A[c - 1, k] -= 1; A[k, c - 1] -= 1
             lim = 0.0
+            if s.cst and "#x" in st:  # stray capacitance of every node, so that two transistors can flip
+                for q in range(min(s.br.values(), default=s.m)): A[q, q] += s.cst / dt; b[q] += s.cst / dt * st["#x"][q]
             for p in s.P:
                 t_, n, K = p["t"], p["n"], p["k"]; N = [s.net(q) for q in p["pins"]]; v = va.get(n); v = v(t) if callable(v) else v
                 if isinstance(v, str): continue  # "x": this part is broken
@@ -301,6 +303,7 @@ class Ckt:
         for k in va: assert k in s.vals or k.split(".")[0] in s.vals, f"no part {k}"
         st = dict(ic or {})
         def keep(x, d):
+            if s.cst: st["#x"] = x.copy()
             for p in s.P:
                 N = [s.net(q) for q in p["pins"]]; V = lambda n: 0.0 if n == 0 else x[n - 1]
                 if p["t"] in ("C", "CP"): st[p["n"]] = V(N[0]) - V(N[1])
@@ -312,7 +315,19 @@ class Ckt:
             x = s._dc0(x, -warm, va); keep(x, 0)
         k = int(round((T + warm) / dt)); ts, X, I = [], [], []
         for j in range(k + 1):
-            t = -warm + j * dt; y = s._step(x, st, t, dt, va, x)
+            t = -warm + j * dt
+            try: y = s._step(x, st, t, dt, va, x)
+            except RuntimeError:
+                if not s.cst or j == 0: raise
+                u, h = 0.0, dt * 1e-6  # the flip in very small steps, that get longer again
+                while u < dt * .999999:
+                    h = min(h, dt - u)
+                    try: y = s._step(x, st, t - dt + u + h, h, va, x)
+                    except RuntimeError:
+                        h /= 4
+                        if h < 1e-16: raise
+                        continue
+                    u += h; h *= 1.6; x = y; keep(x, h)
             if t > -dt / 2: ts.append(t); X.append(y.copy()); I.append(s._cur(y, st, t, dt, va))
             x = y; keep(x, dt)
         return ts, np.array(X), I

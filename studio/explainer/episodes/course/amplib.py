@@ -565,3 +565,18 @@ def NRO(rn=900, rp=1000, l=1e-2, c=1e-6, lim=10, A=2e5, lab=True):
     k.wire((-6.05, y), (-4.98, y)).wire((-4.98, y), (-3.3, y)).wire((-3.3, y), (-2.0, y)).wire((-2.0, y), (-.75, y)).L((-6.05, y), (-6.05, .2), "L1", l, nm="", vt=t(f"{l * 1e3:g} mH"), side=-1).gnd((-6.05, .2)).C((-4.98, y), (-4.98, .2), "C1", c, nm="", vt=t(f"{c * 1e6:g} µF")).gnd((-4.98, .2)).R((-3.3, y), (-3.3, .2), "RP", rp, nm="", vt=t(eng(rp, "Ω"))).gnd((-3.3, .2))
     k.OA((.4, 2.0), "U1", up="+", vs=lim, A=A, tau=1e-12).wire((1.65, 2.0), (O, 2.0)).wire((O, 2.0), (O, 4.0)).R((O, 4.0), (-2.0, 4.0), "RN", rn, nm="", vt=t(eng(rn, "Ω"))).wire((-2.0, 4.0), (-2.0, y))
     return k.wire((-.75, 1.5), (-1.2, 1.5)).wire((-1.2, 1.5), (-1.2, 0)).R((-1.2, 0), (-1.2, -1.5), "R2", 1e4, nm="", vt="").gnd((-1.2, -1.5)).R((-1.2, 0), (O, 0), "R1", 1e4, nm="", vt="").wire((O, 0), (O, 2.0))
+def MVB(ra=1e4, rb=1e4, ca=1e-5, cb=1e-5, rc=1000, v=5, kind="astable", lab=True, led=False, src=None):
+    """two transistors that switch each other. astable: CA from collector 1 to base 2 (RB2 = rb fills it), CB from collector 2 to base 1 (RB1 = ra).
+    monostable: resistor from collector 2 to base 1, trigger at base 2 (src); bistable: two resistors, triggers"""
+    k = Ckt(); k.cst = 1e-10; t = lambda s: s if lab else ""; Y = 4.4; cu = lambda q: t(f"{q * 1e6:g} µF" if q >= 1e-6 else f"{q * 1e9:g} nF"); ro = lambda q: t(eng(q, "Ω"))
+    A, B, P, Q = -6.4, 1.4, -4.1, -.9     # collectors at A, B; the base resistors come down at P (goes to base 2) and Q (goes to base 1)
+    k.rail((A, Y), f"+{v:g} V", v, h=.42).wire((A, Y), (P, Y)).wire((P, Y), (Q, Y)).wire((Q, Y), (B, Y))
+    [k.R((x, Y), (x, 3.45), n, rc, nm="", vt="").LED((x, 3.45), (x, 2.5), m, nm="", vt="", col=u) if led else k.R((x, Y), (x, 2.9), n, rc, nm="", vt="").wire((x, 2.9), (x, 2.5)) for x, n, m, u in ((A, "RC1", "L1", "red"), (B, "RC2", "L2", "bin"))]
+    k.wire((A, 2.5), (A, .4)).wire((B, 2.5), (B, .4))
+    k.NPN((A + .35, -.5), "Q1", nm="Q1", fl=-1, b=100, lx=A - .75).NPN((B - .35, -.5), "Q2", nm="Q2", b=100, lx=B + .75).gnd((A, -1.4)).gnd((B, -1.4))
+    k.wire((A + 1.25, -.5), (-4.4, -.5)).wire((B - 1.25, -.5), (-.6, -.5))
+    return k, (A, B, P, Q, Y, cu, ro)
+def AST(ra=1e4, rb=1e4, ca=1e-5, cb=1e-5, rc=1000, v=5, lab=True, led=False):
+    k, (A, B, P, Q, Y, cu, ro) = MVB(ra, rb, ca, cb, rc, v, lab=lab, led=led)
+    k.C((A, 2.5), (P, 2.5), "CA", ca, nm="", vt=cu(ca), side=-1).C((B, 2.5), (Q, 2.5), "CB", cb, nm="", vt=cu(cb), side=-1).R((P, Y), (P, 2.5), "RB2", rb, nm="", vt=ro(rb), side=-1).R((Q, Y), (Q, 2.5), "RB1", ra, nm="", vt=ro(ra))
+    return k.wire((P, 2.5), (-.6, -.5)).wire((Q, 2.5), (-4.4, -.5))
