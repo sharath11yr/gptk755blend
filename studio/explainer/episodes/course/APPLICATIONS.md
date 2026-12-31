@@ -349,3 +349,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an158 Colpitts oscillator | cold mist maker (1.7 MHz ceramic disc), sender of a weather balloon (52 nH, 3 pF, 403 MHz) |
 | an159 Clapp oscillator | home-made radio of radio amateurs at 3.5 MHz, theremin (1 pF of the hand becomes 440 Hz) |
 | an160 RC phase shift oscillator | tremolo of old guitar amplifiers (5 Hz), Morse code training box (700 Hz) |
+| an161 Wien bridge oscillator | tone generator with a light bulb for a cinema film of 1940, pen that measures the salt in the water of a fish farm |

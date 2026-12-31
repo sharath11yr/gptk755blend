@@ -549,3 +549,13 @@ def PSO(r=1e4, c=1e-8, rf=3e5, lim=10, A=2e5, lab=True, r1=None, rows=3):
     k.C((-6.9, y), (-5.4, y), "C1", c, nm="", vt=t(cu)).R((-5.4, y), (-5.4, .4), "R1", r, nm="", vt="").gnd((-5.4, .4)).C((-5.4, y), (-3.9, y), "C2", c, nm="", vt=t(cu)).R((-3.9, y), (-3.9, .4), "R2", r, nm="", vt="").gnd((-3.9, .4)).C((-3.9, y), (-2.5, y), "C3", c, nm="", vt=t(cu)).R((-2.5, y), (-1.0, y), "R3", r1 or r, nm="", vt=t("3 × " + eng(r, "Ω")), side=-1)
     k.OA((.5, 2.0), "U1", up="-", vs=lim, A=A, tau=1e-12).wire((-1.0, y), (-.65, y)).wire((-1.0, y), (-1.0, 4.1)).R((-1.0, 4.1), (2.3, 4.1), "RF", rf, nm="", vt=t(eng(rf, "Ω"))).wire((2.3, 4.1), (2.3, 2.0)).wire((1.75, 2.0), (2.3, 2.0)).wire((-.65, 1.5), (-1.0, 1.5)).wire((-1.0, 1.5), (-1.0, .7)).gnd((-1.0, .7))
     return k.wire((2.3, 2.0), (2.3, -1.2)).wire((2.3, -1.2), (-6.9, -1.2)).wire((-6.9, -1.2), (-6.9, y))
+def WIE(r=1e4, c=1e-8, rf=2.2e4, rg=1e4, rd=None, lim=10, A=2e5, lab=True):
+    """Wien bridge oscillator: C and R in line from the output to the plus input, R and C side by side to the ground, RF and RG set the gain.
+    rd: a part of the way back with two diodes beside it (keeps the height steady)"""
+    k = Ckt(); t = lambda s: s if lab else ""; cu = t(f"{c * 1e9:g} nF"); ru = t(eng(r, "Ω")); O = 2.2
+    k.OA((0, 2.0), "U1", up="+", vs=lim, A=A, tau=1e-12).wire((1.25, 2.0), (O, 2.0)).wire((O, 2.0), (O, 4.2)).C((O, 4.2), (.2, 4.2), "C1", c, nm="", vt=cu).R((.2, 4.2), (-2.4, 4.2), "R1", r, nm="", vt=ru).wire((-2.4, 4.2), (-2.4, 2.5)).wire((-2.4, 2.5), (-1.15, 2.5))
+    k.wire((-2.4, 2.5), (-4.0, 2.5)).R((-4.0, 2.5), (-4.0, .3), "R2", r, nm="", vt=ru).gnd((-4.0, .3)).wire((-4.0, 2.5), (-5.8, 2.5)).C((-5.8, 2.5), (-5.8, .3), "C2", c, nm="", vt=cu, side=-1).gnd((-5.8, .3))
+    k.wire((-1.15, 1.5), (-1.7, 1.5)).wire((-1.7, 1.5), (-1.7, 0)).R((-1.7, 0), (-1.7, -1.5), "RG", rg, nm="", vt=t(eng(rg, "Ω")), side=-1).gnd((-1.7, -1.5))
+    if rd: k.R((-1.7, 0), (.2, 0), "RF", rf, nm="", vt=t(eng(rf, "Ω"))).R((.2, 0), (O, 0), "RD", rd, nm="", vt=t(eng(rd, "Ω"))).wire((.2, 0), (.2, -1.45)).wire((O, 0), (O, -1.45)).D((.2, -.75), (O, -.75), "D1", nm="", vt="").D((O, -1.45), (.2, -1.45), "D2", nm="", vt="")
+    else: k.R((-1.7, 0), (O, 0), "RF", rf, nm="", vt=t(eng(rf, "Ω")))
+    return k.wire((O, 0), (O, 2.0))
