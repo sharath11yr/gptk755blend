@@ -638,3 +638,27 @@ def GT4(wave, gate, rc=1e4, rl=1e4, lab=True):
     k.D((X, Y + 1.3), (X - 1.6, Y), "D1", nm="").D((X, Y + 1.3), (X + 1.6, Y), "D2", nm="").D((X - 1.6, Y), (X, Y - 1.3), "D3", nm="").D((X + 1.6, Y), (X, Y - 1.3), "D4", nm="")
     k.R((X, 4.5), (X, Y + 1.3), "R1", rc, nm="", vt=t(eng(rc, "Ω"))).rail((X, 4.5), "+ gate", gate, h=.4).R((X, Y - 1.3), (X, -1.1), "R2", rc, nm="", vt=t(eng(rc, "Ω"))).rail((X, -1.1), "− gate", lambda s: -gate(s), up=0, h=.4)
     return k.wire((X + 1.6, Y), (1.6, Y)).R((1.6, Y), (1.6, -.8), "RL", rl, nm="", vt=t(eng(rl, "Ω"))).gnd((1.6, -.8))
+def TIN(v=9, ra=1e4, rb=1e4, c=1e-5, wave=None, full=True, lab=True, vc="6 V", vt_="3 V"):
+    """the 555 from inside: divider, two comparators, memory, discharge transistor. wave: a source at pins 2 and 6 instead of RA, RB, C"""
+    k = Ckt(); t = lambda s: s if lab else ""; D = -4.0; fmt = lambda q: f"{q * 1e6:g} µF" if q >= 1e-6 else f"{q * 1e9:g} nF"
+    k.rail((D, 4.5), f"+{v:g} V", v, h=.4).R((D, 4.5), (D, 3.4), "R1", 5e3, nm="", vt=t("5 kΩ")).wire((D, 3.4), (D, 2.2)).R((D, 2.2), (D, 1.1), "R2", 5e3, nm="", vt=t("5 kΩ")).wire((D, 1.1), (D, 1.0)).wire((D, 1.0), (D, 0)).R((D, 0), (D, -1.1), "R3", 5e3, nm="", vt=t("5 kΩ")).gnd((D, -1.1))
+    k.OA((-1.8, 2.6), "U1", up="+", k=.8, vs=v, lo=0, A=2e5).OA((-1.8, .6), "U2", up="+", k=.8, vs=v, lo=0, A=2e5).wire((D, 2.2), (-2.72, 2.2)).wire((D, 1.0), (-2.72, 1.0)).wire((-4.9, 3.0), (-2.72, 3.0)).wire((-4.9, .2), (-2.72, .2)).wire((-4.9, 3.0), (-4.9, 1.6)).wire((-4.9, 1.6), (-4.9, .2))
+    k.SRF((.9, 1.6), "FF", vs=v, dy=1.0, bh=2.7).wire((-.8, 2.6), (-.2, 2.6)).wire((-.8, .6), (-.2, .6)).R((2.0, 2.6), (2.9, 2.6), "RO", 100, nm="", vt="").LED((2.9, 2.6), (2.9, .9), "LED", nm="", vt="", col="bin", r=300).gnd((2.9, .9))
+    if wave: k.AC((-6.4, 1.6), (-6.4, -.6), "S", wave, nm="", vt="").gnd((-6.4, -.6)).wire((-6.4, 1.6), (-4.9, 1.6)).R((2.0, .6), (2.0, -.6), "RX", 1e5, nm="", vt="").gnd((2.0, -.6))
+    else:
+        k.rail((-5.7, 4.5), "", v).R((-5.7, 4.5), (-5.7, 3.2), "RA", ra, nm="", vt=t(eng(ra, "Ω")), side=-1).R((-5.7, 3.1), (-5.7, 1.6), "RB", rb, nm="", vt=t(eng(rb, "Ω")), side=-1).wire((-5.7, 3.2), (-5.7, 3.1)).C((-5.7, 1.6), (-5.7, .2), "C", c, nm="", vt=t(fmt(c)), side=-1).gnd((-5.7, .2)).wire((-5.7, 1.6), (-4.9, 1.6))
+        k.wire((-5.7, 3.1), (-7.6, 3.1)).wire((-7.6, 3.1), (-7.6, .8)).NPN((-7.25, -.1), "Q1", lab=False, b=100, fl=-1).gnd((-7.6, -1.0)).R((2.0, -1.6), (.4, -1.6), "RBQ", 2200, nm="", vt="").wire((2.0, .6), (2.0, -1.6)).wire((.4, -1.6), (-6.0, -1.6)).wire((-6.0, -1.6), (-6.0, -.1))
+        k.wire((-6.35, -.1), (-6.0, -.1))
+    return k
+def T5A(v=9, ra=1e4, rb=1e4, c=1e-5, rl=330, load="LED", lab=True, dio=False, ctrl=None):
+    """555 astable from outside: RA, RB, C, LED at pin 3 (dio: diode across RB; ctrl: function, voltage at pin 5)"""
+    k = Ckt(); t = lambda s: s if lab else ""; fmt = lambda q: f"{q * 1e6:g} µF" if q >= 1e-6 else f"{q * 1e9:g} nF"; X = -5.0
+    k.rail((X, 4.4), f"+{v:g} V", v, h=.4).wire((X, 4.4), (-1.8, 4.4)).wire((-1.8, 4.4), (-.6, 4.4)).wire((-1.8, 4.4), (-1.8, 3.4)).wire((-.6, 4.4), (-.6, 3.4)).T555((-1.2, 1.5), "U1", rst=True).wire((-1.2, -.4), (-1.2, -.8)).gnd((-1.2, -.8))
+    k.R((X, 4.4), (X, 2.5), "RA", ra, nm="", vt=t(eng(ra, "Ω")), side=-1).wire((X, 2.5), (-3.0, 2.5)).R((X, 2.5), (X, .5), "RB", rb, nm="", vt=t(eng(rb, "Ω")), side=-1).C((X, .5), (X, -1.0), "C", c, nm="", vt=t(fmt(c)), side=-1).gnd((X, -1.0)).wire((X, .5), (-3.6, .5)).wire((-3.6, .5), (-3.0, .5)).wire((-3.6, .5), (-3.6, 1.5)).wire((-3.6, 1.5), (-3.0, 1.5))
+    if dio: k.wire((X, 2.5), (-4.1, 2.5)).D((-4.1, 2.5), (-4.1, .5), "DB", nm="")
+    if ctrl: k.wire((.6, .6), (1.0, .6)).rail((1.0, .6), "pin 5", ctrl, up=0, h=.4)
+    else: k.wire((.6, .6), (1.0, .6)).C((1.0, .6), (1.0, -.8), "C5", 1e-8, nm="", vt="").gnd((1.0, -.8))
+    k.wire((.6, 1.8), (2.3, 1.8))
+    if load == "LED": k.R((2.3, 1.8), (2.3, .5), "RL", rl, nm="", vt="").LED((2.3, .5), (2.3, -.8), "LED", nm="", vt="", col="bin").gnd((2.3, -.8))
+    else: k.R((2.3, 1.8), (2.3, -.8), "RL", rl, nm="", vt=t(eng(rl, "Ω"))).gnd((2.3, -.8))
+    return k

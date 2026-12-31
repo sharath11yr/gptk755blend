@@ -63,6 +63,14 @@ class Ckt:
         """op-amp; up = the input that stands at the top. pins + - O"""
         x, y = c; T, B = key((x - 1.15 * k, y + .5 * k)), key((x - 1.15 * k, y - .5 * k)); P = [B, T] if up == "-" else [T, B]
         s.P.append(dict(t="OA", n=n, c=key(c), s=k, up=up, pins=[*P, key((x + 1.25 * k, y))], names="+-O", at=at, off=None, k=dict(vs=vs, lo=-vs if lo is None else lo, **par))); s.vals[n] = None; return s
+    def SRF(s, c, n="FF", vs=9.0, at=None, w=1.5, bh=2.2, dy=.8, **par):
+        """the memory cell of a 555. pins R (upper left), S (lower left), Q (upper right), N = the opposite of Q (lower right)"""
+        x, y = c; X = w / 2 + .35; s.P.append(dict(t="SRF", n=n, c=key(c), pins=[key((x - X, y + dy)), key((x - X, y - dy)), key((x + X, y + dy)), key((x + X, y - dy))], names="RSQN", at=at, off=None, k=dict(vs=vs, w=w, bh=bh, **par))); s.vals[n] = None; return s
+    def T555(s, c, n="U1", at=None, w=2.6, bh=3.0, **par):
+        """timer chip. pins: V G T (trigger) H (threshold) C (control) O D (discharge) R (reset; rst=True if it's connected). left D H T, right O C, top V R, bottom G"""
+        x, y = c; X, Y = w / 2 + .5, bh / 2 + .4
+        P = dict(V=(x - .6, y + Y), G=(x, y - Y), T=(x - X, y - 1), H=(x - X, y), C=(x + X, y - .9), O=(x + X, y + .3), D=(x - X, y + 1), R=(x + .6, y + Y))
+        s.P.append(dict(t="T555", n=n, c=key(c), pins=[key(P[q]) for q in "VGTHCODR"], names="VGTHCODR", at=at, off=None, k=dict(w=w, bh=bh, **par))); s.vals[n] = None; return s
     def REG(s, c, name="L7805", vref=5.0, n="U1", neg=False, drop=2.0, iq=5e-3, at=None):
         """regulator chip with the middle c. pins I (left), O (right), G (below; the ADJ leg of an LM317). vref = V between O and G; neg = 79xx"""
         x, y = c; s.P.append(dict(t="REG", n=n, c=key(c), pins=[key((x - 1.5, y)), key((x, y - 1.2)), key((x + 1.5, y))], names="IGO", at=at, off=None, k=dict(vref=vref, w=-1 if neg else 1, drop=drop, iq=iq, name=name))); s.vals[n] = None; return s
@@ -177,6 +185,11 @@ class Ckt:
                     gm(Dn, S, Gt, S, Gm); g(Dn, S, Go); i(Dn, S, w * (I - Gm * (ov + vt) - Go * ds))
                 elif t_ == "DIAC":  # blocks up to vbo in both directions, then it conducts with von left on it
                     z = s.scr.get(n, 0); G = 1 / K.get("ron", 10) if z else 1e-9; g(*N, G); i(*N, -G * z * K.get("von", 22.0))
+                elif t_ == "SRF":
+                    z = s.scr.get(n, K.get("q0", 0)); vs = K.get("vs", 9.0)
+                    for o, q in ((N[2], z), (N[3], 1 - z)): g(o, 0, 1 / 50); i(o, 0, -vs * q / 50)
+                elif t_ == "T555":
+                    z = s.scr.get(n, K.get("q0", 0)); g(N[0], N[4], 1 / 5e3); g(N[4], N[1], 1 / 1e4); g(N[5], N[0] if z else N[1], 1 / K.get("ro", 20)); g(N[6], N[1], 1e-9 if z else 1 / K.get("rd", 10))
                 elif t_ == "UJT":
                     z = s.scr.get(n, 0); rb = K.get("rbb", 7e3)
                     if z: g(N[1], N[2], 1 / (rb * (1 - K.get("eta", .6)))); G = 1 / K.get("ron", 30); g(N[0], N[2], G); i(N[0], N[2], -G * K.get("von", 1.0))
@@ -222,6 +235,15 @@ class Ckt:
                 n, K = p["n"], p["k"]; E_, B2, B1 = [W(s.net(q)) for q in p["pins"]]; z = s.scr.get(n, 0); nz = z
                 if not z and E_ - B1 > K.get("eta", .6) * (B2 - B1) + K.get("vd", .6): nz = 1
                 elif z and (E_ - B1 - K.get("von", 1.0)) / K.get("ron", 30) < K.get("iv", 4e-3): nz = 0
+                if nz != z: s.scr[n] = nz; ch = True
+            for p in s.P:  # the memory of the 555: trigger under a third sets it, threshold over two thirds clears it
+                if p["t"] not in ("SRF", "T555") or mx > 1e-3: continue
+                n, K = p["n"], p["k"]; N = [s.net(q) for q in p["pins"]]; z = s.scr.get(n, K.get("q0", 0)); nz = z
+                if p["t"] == "SRF": st1, rs = W(N[1]) > K.get("vs", 9.0) / 2, W(N[0]) > K.get("vs", 9.0) / 2
+                else: b0 = W(N[1]); st1, rs = W(N[2]) - b0 < (W(N[4]) - b0) / 2, W(N[3]) > W(N[4])
+                if p["t"] == "T555" and K.get("rst") and W(N[7]) - W(N[1]) < .7: nz = 0
+                elif st1: nz = 1
+                elif rs: nz = 0
                 if nz != z: s.scr[n] = nz; ch = True
             for p in s.P:  # thyristors: a gate current starts them, too little current ends it
                 if p["t"] not in ("SCR", "TRIAC") or mx > 1e-3: continue
@@ -289,6 +311,11 @@ class Ckt:
                 if ds < 0 and 'ron' not in K: D, S, ds, r = S, D, -ds, -1
                 ov = max(0, w * (V(N[0]) - V(S)) - vt); I = (k * ov * ov if ds >= ov else k * (2 * ov * ds - ds * ds)) * (1 + la * ds) * r * w; I = (ds / K['ron'] if ov > 0 else 0.0) * r * w if 'ron' in K else I; O[n] = [0, I, -I] if w > 0 else [0, -I, I]
             elif t_ == "DIAC": z = s.scr.get(n, 0); I = (u - z * K.get("von", 22.0)) / K.get("ron", 10) if z else u * 1e-9; O[n] = [I, -I]
+            elif t_ == "SRF":
+                z = s.scr.get(n, K.get("q0", 0)); vs = K.get("vs", 9.0); O[n] = [0, 0, (V(N[2]) - vs * z) / 50, (V(N[3]) - vs * (1 - z)) / 50]
+            elif t_ == "T555":
+                z = s.scr.get(n, K.get("q0", 0)); vv, vg, vc, vo, vd = V(N[0]), V(N[1]), V(N[4]), V(N[5]), V(N[6]); i5 = (vv - vc) / 5e3; ig5 = (vc - vg) / 1e4; io = (vo - (vv if z else vg)) / K.get("ro", 20); id_ = (vd - vg) * (1e-9 if z else 1 / K.get("rd", 10))
+                O[n] = [i5 - (io if z else 0), -ig5 - id_ - (0 if z else io), 0, 0, ig5 - i5, io, id_, 0]
             elif t_ == "UJT":
                 z = s.scr.get(n, 0); u = V(N[0]) - V(N[2]); ie = (u - K.get("von", 1.0)) / K.get("ron", 30) if z else u * 1e-9; ib = (V(N[1]) - V(N[2])) / (K.get("rbb", 7e3) * (1 - K.get("eta", .6) if z else 1)); O[n] = [ie, ib, -ie - ib]
             elif t_ in ("SCR", "TRIAC"):
@@ -419,7 +446,7 @@ class Ckt:
             if p["t"] in ("C", "CP", "D", "Z", "LED", "SCH", "PD", "VAR", "TUN", "SOL", "DIAC"): o["u"] = ref(s._sig(f"V({p['n']})", X, I))
             for k in ("col", "load", "body", "name", "w", "bh"):
                 if k in p["k"]: o[k] = p["k"][k]
-            if p["t"] in ("NPN", "PNP", "NMOS", "PMOS", "NJF", "PJF", "DMOS", "IGBT", "SCR", "TRIAC", "UJT", "OA", "REG"): o["pins"] = p["pins"]
+            if p["t"] in ("NPN", "PNP", "NMOS", "PMOS", "NJF", "PJF", "DMOS", "IGBT", "SCR", "TRIAC", "UJT", "OA", "REG", "SRF", "T555"): o["pins"] = p["pins"]
             if p["t"] == "TR": o["pins"] = p["pins"]
             PT.append(o)
         pr = [{**{k: z[k] for k in ("x", "y", "u", "d", "c", "h", "at", "pre")}, **({"off": z["off"]} if z["off"] else {}), "k": z["k"], "r": ref(s._sig(z["q"], X, I))} for z in s.probes]

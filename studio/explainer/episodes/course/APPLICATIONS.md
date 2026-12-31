@@ -363,3 +363,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an172 Blocking oscillator | white LED on an empty cell (joule thief), cheapest phone charger without a chip, sensor on a hot pipe that lives from 20 mV |
 | an173 Synchronization | two pendulum clocks on one beam 1665 (hook), body clock of 24.2 h pulled by the morning light, whistle in a car radio from two converters (pin SYNC) |
 | an174 Sampling gates | ear of an ultrasound machine that closes during the 100 V scream (hook, solved), sampling oscilloscope for 10 GHz |
+| an175 Inside the 555 | roof tank pump with three wires, blinking cursor of the Apple II (555 on the main board) |
