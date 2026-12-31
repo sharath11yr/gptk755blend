@@ -617,3 +617,10 @@ def UJO(v=12, r=1e4, c=1e-7, r2=470, r1=47, eta=.6, lab=True, vr=None):
     k.rail((-4.6, 4.4), f"+{v:g} V", v, h=.4).R((-4.6, 4.4), (-4.6, 1.6), "R", r, nm="", vt=t(eng(r, "Ω")), side=-1).C((-4.6, 1.6), (-4.6, -1.0), "C", c, nm="", vt=t(cu), side=-1).gnd((-4.6, -1.0)).wire((-4.6, 1.6), (X - 1.25, 1.6))
     k.UJT((X - .35, 1.6), "Q1", nm="UJT", eta=eta, lx=X + .85).wire((-4.6, 4.4), (X, 4.4)).R((X, 4.4), (X, 2.5), "R2", r2, nm="", vt=t(eng(r2, "Ω")))
     return k.R((X, .7), (X, -1.0), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).gnd((X, -1.0))
+def BLO(v=1.5, rb=2200, lm=1e-4, n=1.0, load="LED", b=100, vf=3.0, lab=True, turn=-1):
+    """blocking oscillator: Q1 with a transformer, primary (LM, right) in the collector, feedback winding (n : 1) turned around, to the base. V(Q1.2) = collector, I(LM) = magnet current"""
+    k = Ckt(); k.cst = 3e-10; k.dry = [("Q1", 0), ("T1", 0)]; t = lambda s: s if lab else ""; T, G = 4.6, -.9
+    k.BAT((-6.0, T), (-6.0, G), "V", v, nm="", vt=f"{v:g} V").wire((-6.0, T), (-4.6, T)).wire((-4.6, T), (.15, T)).wire((.15, T), (.15, 3.95)).wire((-4.6, T), (-4.6, 3.6)).R((-4.6, 3.6), (-2.0, 3.6), "RB", rb, nm="", vt=t(eng(rb, "Ω")), side=-1).wire((-2.0, 3.6), (-2.0, 3.95)).wire((-2.0, 3.95), (-1.35, 3.95))
+    k.TR((-.6, 3.0), "T1", turn / n).L((.15, 3.95), (.15, 2.05), "LM", lm, nm="", vt="", hid=1).wire((-1.35, 2.05), (-1.35, .6)).wire((-1.35, .6), (-1.1, .6)).NPN((-.2, .6), "Q1", nm="Q1", b=b, lx=.95).wire((.15, 2.05), (.15, 1.7)).wire((.15, 1.7), (.15, 1.5)).wire((.15, -.3), (.15, G))
+    k.wire((.15, 1.7), (2.3, 1.7)).LED((2.3, 1.7), (2.3, G), "D1", nm="", vt="", vf=vf, col="white") if load == "LED" else load(k)
+    return k.wire((-6.0, G), (.15, G)).wire((.15, G), (2.3, G))
