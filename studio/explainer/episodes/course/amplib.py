@@ -680,3 +680,19 @@ def T5B(v=9, s=None, r=None, lab=True):
     k.wire((.6, .6), (1.0, .6)).C((1.0, .6), (1.0, -.8), "C5", 1e-8, nm="", vt="").gnd((1.0, -.8))
     k.wire((.6, 1.8), (1.4, 1.8)).wire((1.4, 1.8), (1.4, .9)).wire((1.4, .9), (2.4, .9)).R((2.4, .9), (2.4, .1), "RL", 330, nm="", vt="").LED((2.4, .1), (2.4, -.9), "LED", nm="", vt="", col="bin").gnd((2.4, -.9))
     return k
+def RSQ(r=1e4, c=1e-7, r1=1e4, r2=1e4, lim=12, lab=True):
+    """square wave with one op-amp: C at the minus input is charged through r from the output; divider r2 / r1 at the plus input"""
+    k = Ckt(); t = lambda s: s if lab else ""; k.OA((-2.6, 2.2), "U1", up="-", vs=lim, A=2e4, tau=2e-7).wire((-1.35, 2.2), (.4, 2.2)).wire((.4, 2.2), (1.7, 2.2)).R((1.7, 2.2), (1.7, .2), "RL", 2000, nm="", vt="").gnd((1.7, .2))
+    k.wire((-3.75, 2.7), (-6.0, 2.7)).wire((-4.4, 2.7), (-4.4, 4.2)).R((-4.4, 4.2), (.4, 4.2), "R", r, nm="", vt=t(eng(r, "Ω"))).wire((.4, 4.2), (.4, 2.2)).C((-6.0, 2.7), (-6.0, .6), "C", c, nm="", vt=t(f"{c * 1e9:g} nF"), side=-1).gnd((-6.0, .6))
+    return k.wire((-3.75, 1.7), (-4.4, 1.7)).wire((-4.4, 1.7), (-4.4, .8)).R((-4.4, .8), (.4, .8), "R2", r2, nm="", vt=t(eng(r2, "Ω"))).wire((.4, .8), (.4, 2.2)).R((-4.4, .8), (-4.4, -1.0), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).gnd((-4.4, -1.0))
+def FGN(r=1e4, c=1e-7, r1=1e4, r2=2e4, lim=12, lab=True):
+    """function generator: Schmitt trigger U1 (square) and integrator U2 (triangle) in a ring. limits +- lim · r1 / r2, f = r2 / (4 · r1 · r · c)"""
+    k = Ckt(); t = lambda s: s if lab else ""; k.OA((-4.6, 2.6), "U1", up="-", vs=lim, A=2e4, tau=2e-7).wire((-5.75, 3.1), (-6.2, 3.1)).wire((-6.2, 3.1), (-6.2, 3.5)).wire((-6.2, 3.5), (-7.0, 3.5)).gnd((-7.0, 3.5)).wire((-5.75, 2.1), (-6.6, 2.1)).wire((-6.6, 2.1), (-6.6, 1.1)).R((-6.6, 1.1), (-3.1, 1.1), "R2", r2, nm="", vt=t(eng(r2, "Ω")), side=-1).wire((-3.1, 1.1), (-3.1, 2.6)).wire((-3.35, 2.6), (-3.1, 2.6))
+    k.R((-3.1, 2.6), (-1.0, 2.6), "R", r, nm="", vt=t(eng(r, "Ω"))).OA((.6, 2.1), "U2", up="-", vs=lim + 2, A=2e5, tau=1e-12).wire((-1.0, 2.6), (-.55, 2.6)).wire((-1.0, 2.6), (-1.0, 4.35)).C((-1.0, 4.35), (2.2, 4.35), "C", c, nm="", vt=t(f"{c * 1e9:g} nF"), side=-1).wire((2.2, 4.35), (2.2, 2.1)).wire((1.85, 2.1), (2.2, 2.1)).wire((-.55, 1.6), (-1.0, 1.6)).wire((-1.0, 1.6), (-1.0, 1.0)).gnd((-1.0, 1.0))
+    return k.wire((2.2, 2.1), (2.2, -.6)).R((2.2, -.6), (-6.6, -.6), "R1", r1, nm="", vt=t(eng(r1, "Ω")), side=-1).wire((-6.6, -.6), (-6.6, 1.1))
+def SSH(wave, r=1e4, pairs=1, lab=True, rs=0):
+    """sine shaper: triangle over r to the output, diodes in both directions to the ground cut the tips"""
+    k = Ckt(); t = lambda s: s if lab else ""; k.AC((-6.0, 3.0), (-6.0, .4), "S", wave, nm="", vt="").gnd((-6.0, .4)).R((-6.0, 3.0), (-2.6, 3.0), "R1", r, nm="", vt=t(eng(r, "Ω"))).wire((-2.6, 3.0), (-1.8, 3.0)).wire((-1.8, 3.0), (.2, 3.0)).wire((.2, 3.0), (2.0, 3.0))
+    if rs: k.R((-1.8, 3.0), (-1.8, 1.8), "RS", rs, nm="", vt=t(eng(rs, "Ω")), side=-1).R((.2, 3.0), (.2, 1.8), "RT", rs, nm="", vt=t(eng(rs, "Ω")))
+    else: k.wire((-1.8, 3.0), (-1.8, 1.8)).wire((.2, 3.0), (.2, 1.8))
+    return k.D((-1.8, 1.8), (-1.8, .2), "D1", nm="").gnd((-1.8, .2)).D((.2, .2), (.2, 1.8), "D2", nm="").gnd((.2, .2)).R((2.0, 3.0), (2.0, .2), "RL", 1e6, nm="", vt="").gnd((2.0, .2))
