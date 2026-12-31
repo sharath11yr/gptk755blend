@@ -442,3 +442,17 @@ def SCH(wave=None, vi=0.0, r1=1e4, r2=5e4, lim=12, lab=True, non=False, tau=2e-7
     else:
         src(-6.6, 3.3, 1.0); k.wire((-6.6, 3.3), (-3.75, 3.3)).wire((-3.75, 2.3), (-4.4, 2.3)).wire((-4.4, 2.3), (-4.4, 1.0)).R((-4.4, 1.0), (.2, 1.0), "R2", r2, nm="", vt=t(eng(r2, "Ω")), side=-1).wire((.2, 1.0), (.2, 2.8)).R((-4.4, 1.0), (-4.4, -1.0), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).gnd((-4.4, -1.0))
     return k
+def PRH(wave=None, vi=.2, oa=True, lab=True, A=2e5, tau=1e-9):
+    """precision half-wave rectifier: the diode sits inside the feedback. oa=False: only the diode"""
+    k = Ckt(); (k.AC if wave else k.BAT)((-6.8, 3.1), (-6.8, .8), "S", wave or vi, nm="", vt="").gnd((-6.8, .8))
+    if not oa: return k.wire((-6.8, 3.1), (-3.4, 3.1)).D((-3.4, 3.1), (-1.2, 3.1), "D1", nm="", vt="").wire((-1.2, 3.1), (1.4, 3.1)).R((1.4, 3.1), (1.4, .4), "RL", 10000, nm="", vt="").gnd((1.4, .4))
+    k.wire((-6.8, 3.1), (-4.95, 3.1)).OA((-3.8, 2.6), "U1", up="+", vs=14, A=A, tau=tau).D((-2.55, 2.6), (-.5, 2.6), "D1", nm="", vt="").wire((-.5, 2.6), (1.4, 2.6)).R((1.4, 2.6), (1.4, .0), "RL", 10000, nm="", vt="").gnd((1.4, .0))
+    return k.wire((-.5, 2.6), (-.5, .9)).wire((-.5, .9), (-5.4, .9)).wire((-5.4, .9), (-5.4, 2.1)).wire((-5.4, 2.1), (-4.95, 2.1))
+def PRF(wave, r=1e4, lab=True, tau=1e-9):
+    """precision full-wave rectifier: inverting half-wave with two diodes, then an adder (input once, half-wave twice)"""
+    k = Ckt(); t = lambda s: s if lab else ""; R = lambda a, b, n, v, **q: k.R(a, b, n, v, nm="", vt=t(eng(v, "Ω")), **q)
+    k.AC((-7.0, 2.0), (-7.0, -.3), "S", wave, nm="", vt="").gnd((-7.0, -.3)); R((-7.0, 2.0), (-5.3, 2.0), "R1", r); k.OA((-3.9, 1.6), "U1", up="-", k=.8, vs=14, A=2e5, tau=tau).wire((-5.3, 2.0), (-4.82, 2.0)).wire((-4.82, 1.2), (-5.1, 1.2)).wire((-5.1, 1.2), (-5.1, .6)).gnd((-5.1, .6))
+    k.wire((-5.3, 2.0), (-5.3, 2.7)).D((-2.9, 2.7), (-5.3, 2.7), "D1", nm="", vt="").wire((-2.9, 2.7), (-2.9, 1.6)).D((-1.5, 1.6), (-2.9, 1.6), "D2", nm="", vt="").wire((-5.3, 2.7), (-5.3, 3.5)); R((-5.3, 3.5), (-1.5, 3.5), "R2", r); k.wire((-1.5, 3.5), (-1.5, 1.6))
+    R((-1.5, 1.6), (.2, 1.6), "R3", r / 2, side=-1); k.wire((-7.0, 2.0), (-7.0, 4.4)).wire((-7.0, 4.4), (-1.5, 4.4)); R((-1.5, 4.4), (.2, 4.4), "R4", r); k.wire((.2, 4.4), (.2, 3.0)).wire((.2, 3.0), (.2, 1.6))
+    k.OA((1.9, 1.2), "U2", up="-", k=.8, vs=14, A=2e5, tau=tau).wire((.2, 1.6), (.98, 1.6)).wire((.98, .8), (.6, .8)).wire((.6, .8), (.6, .2)).gnd((.6, .2)); R((.2, 3.0), (3.3, 3.0), "R5", r)
+    return k.wire((3.3, 3.0), (3.3, 1.2)).wire((2.9, 1.2), (3.3, 1.2)).R((3.3, 1.2), (3.3, -.8), "RL", 2000, nm="", vt="").gnd((3.3, -.8))

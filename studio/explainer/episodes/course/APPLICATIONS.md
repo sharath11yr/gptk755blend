@@ -335,3 +335,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an144 Log and antilog | signal bars of a phone (a million to one), one slider for forty microphones of a choir (36 mV = half) |
 | an145 Comparator, zero crossing | guitar tuner (9.09 ms from edge to edge), power good wire of a computer supply (4.75 to 5.25 V) |
 | an146 Schmitt trigger | scroll wheel of a mouse (light through slots), cordless drill that stops at 15 V and stays off until 17.5 V |
+| an147 Precision rectifier | artificial hand that reads the muscles (0.1 mV), loudness lamp at a concert (rectify, smooth, log) |
