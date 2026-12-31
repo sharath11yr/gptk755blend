@@ -358,3 +358,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an167 Monostable multivibrator | escalator that sleeps (retriggerable, 60 s), light at the network plug (12 µs stretched to 50 ms) |
 | an168 Bistable multivibrator | counting atoms in the 1930s (8 stages, divided by 256), saw that does not restart by itself after a power cut |
 | an169 Sweep generator | one ramp for 4000 columns of a phone camera sensor, time difference of two flashes in a PET scanner |
+| an170 Bootstrap and Miller sweep | long heads on old televisions (vertical linearity knob), finding lead in drinking water with a slow ramp |

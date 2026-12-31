@@ -603,3 +603,11 @@ def SWP(cc=False, v=12, r=1e4, re=1500, r1=2200, r2=1e4, c=1e-7, rb=1000, drive=
     else: k.R((X, 4.4), (X, 1.5), "R", r, nm="", vt=t(eng(r, "Ω")))
     k.wire((X, 1.5), (1.4, 1.5)).C((1.4, 1.5), (1.4, -1.0), "C", c, nm="", vt=t(cu)).gnd((1.4, -1.0)).wire((X, 1.5), (X, 1.2)).NPN((X - .35, .3), "Q2", nm="Q2", b=100, lx=X + .8).wire((X, -.6), (X, -1.0)).gnd((X, -1.0))
     return k.R((-5.0, .3), (X - 1.25, .3), "RB", rb, nm="", vt="").rail((-5.0, .3), "", drive, up=0)
+def BTS(v=12, r=1e4, c=1e-7, cb=1e-5, re=4700, drive=None, lab=True, half=.8e-3, back=.2e-3):
+    """bootstrap sweep: D - P - R - A (C to the ground, Q2 empties it), Q3 follows A and lifts P through CB. V(C) = ramp, V(CB.1) = P"""
+    k = Ckt(); t = lambda s: s if lab else ""; cu = lambda q: f"{q * 1e6:g} µF"; T_ = half + back; A = -4.6; drive = drive or (lambda s: 5 if (s % T_) > half else 0)
+    k.rail((A, 4.5), f"+{v:g} V", v, h=.4).D((A, 4.5), (A, 3.4), "D", nm="").R((A, 3.4), (A, 1.4), "R", r, nm="", vt=t(eng(r, "Ω")), side=-1).wire((A, 1.4), (A, 1.0)).NPN((A - .35, .1), "Q2", nm="Q2", b=100, lx=A + .75).wire((A, -.8), (A, -1.0)).gnd((A, -1.0))
+    k.R((-7.4, .1), (A - 1.25, .1), "RB", 1000, nm="", vt="").rail((-7.4, .1), "", drive, up=0)
+    k.wire((A, 1.4), (-2.6, 1.4)).C((-2.6, 1.4), (-2.6, -1.0), "C", c, nm="", vt=t(cu(c))).gnd((-2.6, -1.0)).wire((-2.6, 1.4), (-.75, 1.4)).NPN((.15, 1.4), "Q3", nm="Q3", b=100, lx=1.25).rail((.5, 2.3), f"+{v:g} V", v, h=.38)
+    k.R((.5, .5), (.5, -1.0), "RE", re, nm="", vt=t(eng(re, "Ω")), side=-1).gnd((.5, -1.0))
+    return k.wire((A, 3.4), (-2.4, 3.4)).C((-2.4, 3.4), (-.4, 3.4), "CB", cb, nm="", vt=t(cu(cb))).wire((-.4, 3.4), (2.2, 3.4)).wire((2.2, 3.4), (2.2, .5)).wire((2.2, .5), (.5, .5))
