@@ -611,3 +611,9 @@ def BTS(v=12, r=1e4, c=1e-7, cb=1e-5, re=4700, drive=None, lab=True, half=.8e-3,
     k.wire((A, 1.4), (-2.6, 1.4)).C((-2.6, 1.4), (-2.6, -1.0), "C", c, nm="", vt=t(cu(c))).gnd((-2.6, -1.0)).wire((-2.6, 1.4), (-.75, 1.4)).NPN((.15, 1.4), "Q3", nm="Q3", b=100, lx=1.25).rail((.5, 2.3), f"+{v:g} V", v, h=.38)
     k.R((.5, .5), (.5, -1.0), "RE", re, nm="", vt=t(eng(re, "Ω")), side=-1).gnd((.5, -1.0))
     return k.wire((A, 3.4), (-2.4, 3.4)).C((-2.4, 3.4), (-.4, 3.4), "CB", cb, nm="", vt=t(cu(cb))).wire((-.4, 3.4), (2.2, 3.4)).wire((2.2, 3.4), (2.2, .5)).wire((2.2, .5), (.5, .5))
+def UJO(v=12, r=1e4, c=1e-7, r2=470, r1=47, eta=.6, lab=True, vr=None):
+    """UJT relaxation oscillator. V(C) = the saw at the emitter, V(R1) = short pulses at base 1. vr: part values over time are not possible, so give r"""
+    k = Ckt(); t = lambda s: s if lab else ""; cu = f"{c * 1e6:g} µF" if c >= .9e-7 else f"{c * 1e9:g} nF"; X = -1.4
+    k.rail((-4.6, 4.4), f"+{v:g} V", v, h=.4).R((-4.6, 4.4), (-4.6, 1.6), "R", r, nm="", vt=t(eng(r, "Ω")), side=-1).C((-4.6, 1.6), (-4.6, -1.0), "C", c, nm="", vt=t(cu), side=-1).gnd((-4.6, -1.0)).wire((-4.6, 1.6), (X - 1.25, 1.6))
+    k.UJT((X - .35, 1.6), "Q1", nm="UJT", eta=eta, lx=X + .85).wire((-4.6, 4.4), (X, 4.4)).R((X, 4.4), (X, 2.5), "R2", r2, nm="", vt=t(eng(r2, "Ω")))
+    return k.R((X, .7), (X, -1.0), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).gnd((X, -1.0))

@@ -45,7 +45,7 @@ class Ckt:
         raise AttributeError(t)
     def three(s, t, c, n, fl=1, k=1, at=None, lab=True, h=.46, lx=None, nm=None, **par):
         """NPN, PNP, NMOS, PMOS, NJF, PJF, DMOS, IGBT with the middle c. fl = -1: control pin at the right. pins: c.pin(n, "B" | "C" | "E" or "G" | "D" | "S")"""
-        x, y = c; names = {"NPN": "BCE", "PNP": "BEC", "NMOS": "GDS", "PMOS": "GSD", "NJF": "GDS", "PJF": "GSD", "DMOS": "GDS", "IGBT": "GCE", "SCR": "GAK", "TRIAC": "G21"}[t]
+        x, y = c; names = {"NPN": "BCE", "PNP": "BEC", "NMOS": "GDS", "PMOS": "GSD", "NJF": "GDS", "PJF": "GSD", "DMOS": "GDS", "IGBT": "GCE", "SCR": "GAK", "TRIAC": "G21", "UJT": "E21"}[t]
         P = [key((x - .9 * fl * k, y)), key((x + .35 * fl * k, y + .9 * k)), key((x + .35 * fl * k, y - .9 * k))]
         s.P.append(dict(t=t, n=n, c=key(c), fl=fl, s=k, pins=P, names=names, at=at, off=None, k=par)); s.vals[n] = None
         if lab: z = nm or n; W = wid(z, h); s.labs.append(dict(x=round(lx if lx is not None else x + fl * ((1.15 if t in ("SCR", "TRIAC") else .85) * k + W / 2), 3), y=y, h=h, c="white", v=[[z, at or "0"]], of=(n, False), off=None))
@@ -58,6 +58,7 @@ class Ckt:
     def NJF(s, c, n="J1", **k): return s.three("NJF", c, n, **k)
     def SCR(s, c, n="T1", **k): return s.three("SCR", c, n, **k)      # G, A (top), K; igt = gate current that starts it, ih = holding current, von = volts when on
     def TRIAC(s, c, n="T1", **k): return s.three("TRIAC", c, n, **k)  # G, 2 (top), 1
+    def UJT(s, c, n="Q1", **k): return s.three("UJT", c, n, **k)      # E, 2 (top), 1; eta, rbb = bar resistance, vd = emitter junction, von + ron = after the breakdown, iv = valley current
     def OA(s, c, n="U1", up="-", k=1, vs=15, at=None, lo=None, **par):
         """op-amp; up = the input that stands at the top. pins + - O"""
         x, y = c; T, B = key((x - 1.15 * k, y + .5 * k)), key((x - 1.15 * k, y - .5 * k)); P = [B, T] if up == "-" else [T, B]
@@ -174,6 +175,10 @@ class Ckt:
                     gm(Dn, S, Gt, S, Gm); g(Dn, S, Go); i(Dn, S, w * (I - Gm * (ov + vt) - Go * ds))
                 elif t_ == "DIAC":  # blocks up to vbo in both directions, then it conducts with von left on it
                     z = s.scr.get(n, 0); G = 1 / K.get("ron", 10) if z else 1e-9; g(*N, G); i(*N, -G * z * K.get("von", 22.0))
+                elif t_ == "UJT":
+                    z = s.scr.get(n, 0); rb = K.get("rbb", 7e3)
+                    if z: g(N[1], N[2], 1 / (rb * (1 - K.get("eta", .6)))); G = 1 / K.get("ron", 30); g(N[0], N[2], G); i(N[0], N[2], -G * K.get("von", 1.0))
+                    else: g(N[1], N[2], 1 / rb); g(N[0], N[2], 1e-9)
                 elif t_ in ("SCR", "TRIAC"):
                     z = s.scr.get(n, 0); g(N[0], N[2], 1 / K.get("rg", 100))
                     if z: G = 1 / K.get("ron", .02); g(N[1], N[2], G); i(N[1], N[2], -G * z * K.get("von", 1.0))
@@ -209,6 +214,12 @@ class Ckt:
                 n, K = p["n"], p["k"]; u = W(s.net(p["pins"][0])) - W(s.net(p["pins"][1])); z = nz = s.scr.get(n, 0)
                 if not z and abs(u) > K.get("vbo", 32.0): nz = 1 if u > 0 else -1
                 elif z and (z * u - K.get("von", 22.0)) / K.get("ron", 10) < K.get("ih", 1e-4): nz = 0
+                if nz != z: s.scr[n] = nz; ch = True
+            for p in s.P:  # unijunction transistors: they break down at eta * VBB + vd, and recover below the valley current
+                if p["t"] != "UJT" or mx > 1e-3: continue
+                n, K = p["n"], p["k"]; E_, B2, B1 = [W(s.net(q)) for q in p["pins"]]; z = s.scr.get(n, 0); nz = z
+                if not z and E_ - B1 > K.get("eta", .6) * (B2 - B1) + K.get("vd", .6): nz = 1
+                elif z and (E_ - B1 - K.get("von", 1.0)) / K.get("ron", 30) < K.get("iv", 4e-3): nz = 0
                 if nz != z: s.scr[n] = nz; ch = True
             for p in s.P:  # thyristors: a gate current starts them, too little current ends it
                 if p["t"] not in ("SCR", "TRIAC") or mx > 1e-3: continue
@@ -276,6 +287,8 @@ class Ckt:
                 if ds < 0 and 'ron' not in K: D, S, ds, r = S, D, -ds, -1
                 ov = max(0, w * (V(N[0]) - V(S)) - vt); I = (k * ov * ov if ds >= ov else k * (2 * ov * ds - ds * ds)) * (1 + la * ds) * r * w; I = (ds / K['ron'] if ov > 0 else 0.0) * r * w if 'ron' in K else I; O[n] = [0, I, -I] if w > 0 else [0, -I, I]
             elif t_ == "DIAC": z = s.scr.get(n, 0); I = (u - z * K.get("von", 22.0)) / K.get("ron", 10) if z else u * 1e-9; O[n] = [I, -I]
+            elif t_ == "UJT":
+                z = s.scr.get(n, 0); u = V(N[0]) - V(N[2]); ie = (u - K.get("von", 1.0)) / K.get("ron", 30) if z else u * 1e-9; ib = (V(N[1]) - V(N[2])) / (K.get("rbb", 7e3) * (1 - K.get("eta", .6) if z else 1)); O[n] = [ie, ib, -ie - ib]
             elif t_ in ("SCR", "TRIAC"):
                 z = s.scr.get(n, 0); ig = (V(N[0]) - V(N[2])) / K.get("rg", 100); u = V(N[1]) - V(N[2]); I = (u - z * K.get("von", 1.0)) / K.get("ron", .02) if z else u * 1e-8; O[n] = [ig, I, -I - ig]
             elif t_ == "OA": O[n] = [0, 0, x[s.br[n]]]
@@ -401,7 +414,7 @@ class Ckt:
             if p["t"] in ("C", "CP", "D", "Z", "LED", "SCH", "PD", "VAR", "TUN", "SOL", "DIAC"): o["u"] = ref(s._sig(f"V({p['n']})", X, I))
             for k in ("col", "load", "body", "name", "w", "bh"):
                 if k in p["k"]: o[k] = p["k"][k]
-            if p["t"] in ("NPN", "PNP", "NMOS", "PMOS", "NJF", "PJF", "DMOS", "IGBT", "SCR", "TRIAC", "OA", "REG"): o["pins"] = p["pins"]
+            if p["t"] in ("NPN", "PNP", "NMOS", "PMOS", "NJF", "PJF", "DMOS", "IGBT", "SCR", "TRIAC", "UJT", "OA", "REG"): o["pins"] = p["pins"]
             if p["t"] == "TR": o["pins"] = p["pins"]
             PT.append(o)
         pr = [{**{k: z[k] for k in ("x", "y", "u", "d", "c", "h", "at", "pre")}, **({"off": z["off"]} if z["off"] else {}), "k": z["k"], "r": ref(s._sig(z["q"], X, I))} for z in s.probes]
