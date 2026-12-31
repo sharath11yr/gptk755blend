@@ -523,3 +523,9 @@ def LPS(ps, T, n, u=lambda t: 1.0, sub=20):
         for s, (w, q) in zip(st, ps): s[1] += dt * (w * w * (v - s[0]) - w / q * s[1]); s[0] += dt * s[1]; v = s[0]
         if (i + 1) % sub == 0: o.append(v)
     return o
+def TANK(v=10.0, l=1e-3, c=1e-6, r=0.0, lab=True):
+    """capacitor and coil as a ring, r: resistance of the wire (start with ic C1 = v)"""
+    k = Ckt(); t = lambda s: s if lab else ""; k.C((-6.0, 3.6), (-6.0, .4), "C1", c, nm="", vt=t(f"{c * 1e6:g} µF" if c >= 1e-7 else f"{c * 1e12:g} pF"), side=-1)
+    if r: k.R((-6.0, 3.6), (-2.0, 3.6), "RW", r, nm="", vt=t(f"{r:g} Ω"))
+    else: k.wire((-6.0, 3.6), (-2.0, 3.6))
+    return k.L((-2.0, 3.6), (-2.0, .4), "L1", l, nm="", vt=t(f"{l * 1e3:g} mH" if l >= 1e-3 else f"{l * 1e6:g} µH")).wire((-2.0, .4), (-6.0, .4)).gnd((-4.0, .4))

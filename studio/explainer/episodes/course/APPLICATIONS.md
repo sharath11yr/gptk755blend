@@ -344,3 +344,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an153 Op-amp problems 1 | cool box for vaccines (sensor 0.3 to 1.0 V stretched to 0 to 3.3 V) |
 | an154 Op-amp problems 2 | needle for the speed of a car engine (100 sparks per second = 0.5 V) |
 | an155 How an oscillator starts, Barkhausen | laser as an oscillator (mirror lets 2 percent out), regulator that swings because of the wrong capacitor |
+| an156 LC tank | hotel room card without a battery (1.2 µH, 115 pF, 13.56 MHz), spark radio of the first ships |
