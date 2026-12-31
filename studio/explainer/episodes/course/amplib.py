@@ -592,3 +592,14 @@ def BIS(r=1e4, rc=1000, v=5, p1=None, p2=None, lab=True, led=False):
     k.R((A, 2.5), (P, 2.5), "R1", r, nm="", vt=ro(r)).R((Q, 2.5), (B, 2.5), "R2", r, nm="", vt=ro(r))
     k.wire((A, 1.3), (-7.6, 1.3)).SW((-7.6, 1.3), (-7.6, -.9), "S1", p1 or 0, nm="", vt="").gnd((-7.6, -.9)).wire((B, 1.3), (2.7, 1.3)).SW((2.7, 1.3), (2.7, -.9), "S2", p2 or 0, nm="", vt="").gnd((2.7, -.9))
     return k.wire((P, 2.5), (-.6, -.5)).wire((Q, 2.5), (-4.4, -.5))
+def SWP(cc=False, v=12, r=1e4, re=1500, r1=2200, r2=1e4, c=1e-7, rb=1000, drive=None, lab=True, half=.8e-3, back=.2e-3):
+    """sweep: a resistor or (cc) a transistor as current source fills C, Q2 empties it when its base is driven. V(C) = ramp"""
+    k = Ckt(); t = lambda s: s if lab else ""; cu = f"{c * 1e6:g} µF" if c >= .9e-7 else f"{c * 1e9:g} nF"; X = -1.6; T_ = half + back
+    drive = drive or (lambda s: 5 if (s % T_) > half else 0)
+    k.rail((X, 4.4), f"+{v:g} V", v, h=.4)
+    if cc:
+        k.R((X, 4.4), (X, 3.7), "RE", re, nm="", vt=t(eng(re, "Ω"))).PNP((X - .35, 2.8), "Q1", nm="Q1", b=100, lx=X + .8).wire((X, 1.9), (X, 1.5))
+        k.wire((X, 4.4), (-4.4, 4.4)).R((-4.4, 4.4), (-4.4, 2.8), "R1", r1, nm="", vt=t(eng(r1, "Ω")), side=-1).R((-4.4, 2.8), (-4.4, 1.5), "R2", r2, nm="", vt=t(eng(r2, "Ω")), side=-1).gnd((-4.4, 1.5)).wire((-4.4, 2.8), (X - 1.25, 2.8))
+    else: k.R((X, 4.4), (X, 1.5), "R", r, nm="", vt=t(eng(r, "Ω")))
+    k.wire((X, 1.5), (1.4, 1.5)).C((1.4, 1.5), (1.4, -1.0), "C", c, nm="", vt=t(cu)).gnd((1.4, -1.0)).wire((X, 1.5), (X, 1.2)).NPN((X - .35, .3), "Q2", nm="Q2", b=100, lx=X + .8).wire((X, -.6), (X, -1.0)).gnd((X, -1.0))
+    return k.R((-5.0, .3), (X - 1.25, .3), "RB", rb, nm="", vt="").rail((-5.0, .3), "", drive, up=0)
