@@ -1,0 +1,1135 @@
+{
+ "id": "p18",
+ "title": "How Chips Talk: PWM, UART, I2C, SPI",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "pwm": "PWM: half on",
+  "servo": "Example: a motor that knows its angle",
+  "uart": "UART: two people on the phone",
+  "uartx": "Example: the letter A on the wire",
+  "i2c": "I2C: a street with many houses",
+  "i2cx": "Example: read a call bit by bit",
+  "open": "Why nobody can break the wire",
+  "spi": "SPI: the fast one",
+  "cmp": "Which one should I take?",
+  "on": "Switch them on",
+  "d1": "Common doubt: my sensor doesn't answer",
+  "d2": "Common doubt: can I connect a 5 V board?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.2,
+     "m": "waves",
+     "w": 11,
+     "u": 1,
+     "g": 1.3,
+     "rows": [
+      [
+       "wire 1",
+       "0101010101010101010",
+       "oct"
+      ],
+      [
+       "wire 2",
+       "0110100110010110010",
+       "dec"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "this means: 23.4 degrees",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RASPBERRY PI COMPLETE COURSE",
+   "sub": "Part 18 of 24",
+   "text": "How Chips Talk",
+   "size": 1.2
+  },
+  "pwm": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "waves",
+     "w": 11,
+     "u": 1,
+     "rows": [
+      [
+       "25 %",
+       "1000100010001000",
+       "dec"
+      ]
+     ],
+     "till": "0.2",
+     "at": "+0.2"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "waves",
+     "w": 11,
+     "u": 1,
+     "rows": [
+      [
+       "75 %",
+       "1110111011101110",
+       "dec"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 0.3,
+     "m": "bulb",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "on for a short time = dark, on for a long time = bright",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "servo": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -2.6,
+     "y": 2.0,
+     "m": "steps",
+     "w": 6.6,
+     "h": 2.0,
+     "lv": 2,
+     "v": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "u": 1,
+     "nm": [
+      "0",
+      "1"
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -2.6,
+     "y": 0.2,
+     "t": "one pulse every 20 ms",
+     "h": 0.44,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 3.0,
+     "t": "1.0 ms → −90°",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 2.0,
+     "t": "1.5 ms → 0° (middle)",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 1.0,
+     "t": "2.0 ms → +90°",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "typical values: see the paper of your servo",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.4"
+    }
+   ]
+  },
+  "uart": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 2.4,
+     "m": "person",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 5.2,
+     "y": 2.4,
+     "m": "person",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.0,
+       3.0
+      ],
+      [
+       4.0,
+       3.0
+      ]
+     ],
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.0,
+       1.8
+      ],
+      [
+       -4.0,
+       1.8
+      ]
+     ],
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.5,
+     "t": "TX → RX",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.2,
+     "t": "RX ← TX",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "no clock wire: both agree on the speed before",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "uartx": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.0,
+     "m": "waves",
+     "w": 11,
+     "u": 0,
+     "rows": [
+      [
+       "wire",
+       "110100000101111",
+       "dec"
+      ]
+     ],
+     "mv": [
+      [
+       "+0.4",
+       {
+        "u": 1
+       },
+       200
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.4,
+     "t": "start = 0",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "8 bits, the smallest first: 1 0 0 0 0 0 1 0",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.4,
+     "t": "stop = 1",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.1,
+     "t": "1 bit at 115,200 = 8.7 µs, one letter = 87 µs",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "i2c": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -6.0,
+       3.0
+      ],
+      [
+       6.0,
+       3.0
+      ]
+     ],
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -6.0,
+       2.4
+      ],
+      [
+       6.0,
+       2.4
+      ]
+     ],
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 3.5,
+     "t": "SCL: the beat",
+     "h": 0.36,
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 1.95,
+     "t": "SDA: data",
+     "h": 0.36,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "mo",
+     "x": -3.4,
+     "y": 0.9,
+     "m": "house",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 0.9,
+     "m": "house",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 3.4,
+     "y": 0.9,
+     "m": "house",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": -0.5,
+     "t": "0x76 weather",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "0x3C display",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": -0.5,
+     "t": "0x68 clock",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "Pi calls an address, only one answers",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "i2cx": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.2,
+     "m": "waves",
+     "w": 11,
+     "u": 0,
+     "g": 1.3,
+     "rows": [
+      [
+       "SCL",
+       "1101010101010101010111",
+       "oct"
+      ],
+      [
+       "SDA",
+       "1011111100111100000011",
+       "dec"
+      ]
+     ],
+     "mv": [
+      [
+       "+0.4",
+       {
+        "u": 1
+       },
+       220
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.2,
+     "t": "start",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "address 1110110 = 0x76, then 0 = write",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.9,
+     "y": 0.2,
+     "t": "0 = I'm here",
+     "h": 0.42,
+     "c": "hex",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "9 beats at 100 kHz = 90 µs",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "open": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.0,
+     "y": 2.3,
+     "m": "res",
+     "s": 0.8,
+     "t": "1800 Ω",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 0.4,
+     "t": "pulls gently up",
+     "h": 0.44,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "fp",
+     "x": 3.6,
+     "y": 1.6,
+     "m": "fet",
+     "s": 0.8,
+     "on": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": -0.5,
+     "t": "every chip can only pull down",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "nobody pulls = 1, someone pulls = 0",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "spi": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.9,
+     "m": "waves",
+     "w": 11,
+     "u": 0,
+     "g": 1.05,
+     "rows": [
+      [
+       "CS",
+       "1000000000000000001",
+       "white"
+      ],
+      [
+       "SCLK",
+       "0001010101010101010",
+       "oct"
+      ],
+      [
+       "MOSI",
+       "0011001100000011000",
+       "dec"
+      ],
+      [
+       "MISO",
+       "0000110011001100110",
+       "bin"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1
+       },
+       160
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "cmp": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 3.4,
+     "t": "UART",
+     "h": 0.56,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.4,
+     "t": "I2C",
+     "h": 0.56,
+     "c": "bin",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 3.4,
+     "t": "SPI",
+     "h": 0.56,
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 2.3,
+     "t": "2 wires",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.3,
+     "t": "2 wires",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 2.3,
+     "t": "4 wires or more",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 1.3,
+     "t": "115,200 bit/s",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.3,
+     "t": "100,000 – 400,000 bit/s",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 1.3,
+     "t": "10,000,000 bit/s and more",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.1,
+     "t": "GPS, other boards",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "many sensors",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.1,
+     "t": "displays, memory",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "typical speeds",
+     "h": 0.36,
+     "c": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "on": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.5,
+     "w": 11.0,
+     "lines": [
+      "$ sudo raspi-config        # Interface Options → I2C",
+      "$ ls /dev/i2c-1",
+      "/dev/i2c-1",
+      "$ i2cdetect -y 1            # who's in the street?",
+      "70: -- -- -- -- -- -- 76 --"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "hls": [
+      [
+       "0.1",
+       3
+      ],
+      [
+       "0.2",
+       5
+      ]
+     ],
+     "at": "+0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.1,
+     "m": "magnifier",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.0,
+     "t": "SDA and SCL swapped?",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.0,
+     "t": "ground connected?",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.0,
+     "t": "other address: 0x77?",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "warn",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 2.8,
+     "t": "5 V signal → Pi: no!",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 1.5,
+     "t": "level shifter in between: yes",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "bulb",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "PWM",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "share of the time",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "gears",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "servo",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "pulse = angle",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "person",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "UART",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "two on the phone",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "houses",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "I2C",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "a street with numbers",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "train",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "SPI",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "fast, 4 wires",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "magnifier",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "i2cdetect",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "who's there?",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "i2cx",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two wires. Up and down, up and down. For you, it's only chaos. |But for a small chip on the table, it's a clear sentence. It's twenty three point four degrees in here. |After this part, you can read such lines, like letters in a book.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part eighteen. How chips talk. |Four languages on forty pins.",
+   "cap": ""
+  },
+  {
+   "scene": "pwm",
+   "say": "A pin can only be on or off. So how do you make a lamp half bright? You switch it on and off, very quickly. Your eye is too slow to see it. |Here, it's on only for a quarter of the time. You see a weak light. |Now it's on for three quarters. It's bright. That's called P W M. Pulse width modulation. It also works for the speed of motors.",
+   "cap": "PWM: the share of the time decides"
+  },
+  {
+   "scene": "servo",
+   "say": "A servo is a small motor with an arm. Every twenty milliseconds, it gets one pulse. And the length of the pulse is the order. |One millisecond means, all the way to the left. |One and a half, to the middle. |Two, all the way to the right. |Inside, a small circuit compares the order with the real angle, and turns the motor, until it fits. These are typical values.",
+   "cap": "Servo: the length of the pulse is the angle"
+  },
+  {
+   "scene": "uart",
+   "say": "The oldest language is U A R T. Two talk with each other. |Each one has a wire for talking, T X, and one for listening, R X. So my mouth goes to your ear, and your mouth to mine. The wires are crossed! |There's no wire for the beat. Both sides must agree on the speed before. For example, a hundred and fifteen thousand two hundred bits per second.",
+   "cap": "UART: TX to RX, same speed on both sides"
+  },
+  {
+   "scene": "uartx",
+   "say": "Let's read a letter A. When nobody talks, the wire is high. |Then it goes down for one bit. That's the start. Attention, here I come! |Now eight bits, the smallest one first. One, zero, zero, zero, zero, zero, one, zero. Turn them around, and you get sixty five. That's the number for the letter A. |Then one bit high. Stop. |At this speed, one bit takes eight point seven millionths of a second. And the whole letter eighty seven.",
+   "cap": "Start, 8 bits, stop"
+  },
+  {
+   "scene": "i2c",
+   "say": "The second language is I two C. It needs only two wires, for many chips! One for the beat, S C L, and one for the data, S D A. |It's like a street. Every chip has a house number. |The Pi calls, number seventy six, please! All of them hear it, but only one answers. |That's perfect for sensors. In a normal case, there's space for more than a hundred chips on the same two wires.",
+   "cap": "I2C: 2 wires, everyone has an address"
+  },
+  {
+   "scene": "i2cx",
+   "say": "Look closely. Blue is the beat, orange is the data. |The data goes down, while the beat is high. That's the start. |Then, at every beat, you read one bit. One, one, one, zero, one, one, zero. That's the address, seventy six in hex. And one more zero. It means, I want to write. |At the ninth beat, the Pi lets go of the wire. If the chip is there, it pulls it down. Yes, I'm here! |Nine beats, at a hundred thousand beats per second. That's ninety millionths of a second.",
+   "cap": "Start, address, yes I'm here"
+  },
+  {
+   "scene": "open",
+   "say": "But what, if two chips talk at the same time? One says high, and the other one low? That would be a short circuit! |So there's a clever rule. No chip may push the wire up. They can only pull it down. |A resistor pulls it gently up again. On the Pi, two of them are already on the board, at pins three and five. |So nothing can break. It's like a rope for a bell. Everybody can pull it, nobody can push it.",
+   "cap": "Only pull down, a resistor pulls up"
+  },
+  {
+   "scene": "spi",
+   "say": "The third one is S P I. It has more wires, but it's much faster. |One wire chooses the chip. It goes low, and that means, you're meant. One is the beat. One goes from the Pi to the chip. And one goes back, at the same time! |There's no address, and no yes, I'm here. So it can run with many millions of bits per second. For displays, memory chips, and fast converters.",
+   "cap": "SPI: 4 wires, both directions, fast"
+  },
+  {
+   "scene": "cmp",
+   "say": "Which one do you take? Mostly, the sensor has already decided that. |U A R T and I two C need two wires, S P I four or more. |I two C is slow, but it's enough for a temperature. S P I is about a hundred times faster. |So, another computer, or a G P S? U A R T. Many sensors? I two C. A display? S P I. All the details, and many more languages, will come in a course of their own.",
+   "cap": "Sensor: I2C. Display: SPI. Computer: UART"
+  },
+  {
+   "scene": "on",
+   "say": "At the beginning, these languages are switched off. In this menu, you switch them on, once. |After that, there's a new file. Everything is a file, do you remember? |And this command calls every house number in the street. Is anybody there? Seventy six answers. So the wires are right. This is always the first test, before you write any program.",
+   "cap": "i2cdetect: is anybody there?"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. My sensor doesn't answer. |In most cases, the two wires are swapped. Or the ground is missing. Without a common ground, both have a different idea of zero. Or it simply has another address. Many have a small bridge for that.",
+   "cap": "Swapped wires, or no ground"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Can I connect an old Arduino with five volts? |Not directly. Its T X gives five volts, and that's too much for the Pi. Put a level shifter in between. It's a tiny board, that translates between five, and three point three volts.",
+   "cap": "Use a level shifter"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |P W M decides by the share of the time. |A servo reads the length of the pulse. |U A R T is a phone call between two. |I two C is a street with house numbers. |S P I is the fast one. |And I two C detect shows, who's there. Enough theory. Get your breadboard. We build!",
+   "cap": ""
+  }
+ ]
+}

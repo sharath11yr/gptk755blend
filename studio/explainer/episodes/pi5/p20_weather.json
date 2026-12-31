@@ -1,0 +1,1022 @@
+{
+ "id": "p20",
+ "title": "Project 2: A Weather Station with a Web Page",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "sens": "How can a chip feel?",
+  "build": "Four wires",
+  "test": "Is anybody there?",
+  "drv": "Let Linux do the work",
+  "wave": "Beat by beat on the wire",
+  "raw": "Example: from three bytes to a temperature",
+  "py": "The program",
+  "web": "What is a web server?",
+  "flask": "Your own web page",
+  "phone": "Open it on your phone",
+  "all": "Everything together",
+  "auto": "It should start by itself",
+  "d1": "Common doubt: it shows 3 degrees too much",
+  "d2": "Common doubt: there's no file iio:device0",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.1,
+     "m": "bench",
+     "s": 1.0,
+     "act": 1,
+     "parts": [
+      [
+       "bme",
+       0,
+       0,
+       1
+      ]
+     ],
+     "wires": [
+      [
+       1,
+       -0.45,
+       0.5,
+       "red"
+      ],
+      [
+       9,
+       -0.15,
+       0.5,
+       "oct"
+      ],
+      [
+       5,
+       0.15,
+       0.5,
+       "bin"
+      ],
+      [
+       3,
+       0.45,
+       0.5,
+       "dec"
+      ]
+     ],
+     "flow": "1,3,5,9",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.0,
+     "t": "temperature, humidity, pressure",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RASPBERRY PI COMPLETE COURSE",
+   "sub": "Part 20 of 24",
+   "text": "The Weather Station",
+   "size": 1.15
+  },
+  "sens": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.1,
+     "m": "thermo",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.2,
+     "t": "warm → voltage changes",
+     "h": 0.42,
+     "c": "red",
+     "at": "+0.4"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.1,
+     "m": "cap",
+     "s": 0.8,
+     "rx": 0.3,
+     "ry": -0.4,
+     "v": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "wet → capacitor changes",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 4.8,
+     "y": 2.1,
+     "m": "plate",
+     "s": 0.5,
+     "w": 5.0,
+     "h": 1.6,
+     "t": "thin skin",
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": 0.2,
+     "t": "pressure → bends",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "build": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.1,
+     "m": "bench",
+     "s": 1.0,
+     "act": 0,
+     "on": 0,
+     "parts": [
+      [
+       "bme",
+       0,
+       0,
+       0
+      ]
+     ],
+     "wires": [
+      [
+       1,
+       -0.45,
+       0.5,
+       "red",
+       "0.1"
+      ],
+      [
+       9,
+       -0.15,
+       0.5,
+       "oct",
+       "0.2"
+      ],
+      [
+       5,
+       0.15,
+       0.5,
+       "bin",
+       "0.3"
+      ],
+      [
+       3,
+       0.45,
+       0.5,
+       "dec",
+       "0.4"
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "test": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.6,
+     "w": 11.0,
+     "lines": [
+      "$ sudo raspi-config nonint do_i2c 0    # I2C on",
+      "$ sudo apt install i2c-tools",
+      "$ i2cdetect -y 1",
+      "     0  1  2  3  4  5  6  7",
+      "70: -- -- -- -- -- -- 76 --"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "hls": [
+      [
+       "0.1",
+       3
+      ],
+      [
+       "0.2",
+       5
+      ]
+     ],
+     "at": "+0.2"
+    }
+   ]
+  },
+  "drv": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.6,
+     "w": 11.5,
+     "lines": [
+      "# at the end of /boot/firmware/config.txt:",
+      "dtoverlay=i2c-sensor,bme280,addr=0x76",
+      "",
+      "$ sudo reboot",
+      "$ cd /sys/bus/iio/devices/iio:device0",
+      "$ cat in_temp_input",
+      "23480"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "hls": [
+      [
+       "0.1",
+       2
+      ],
+      [
+       "0.2",
+       4
+      ],
+      [
+       "0.3",
+       6
+      ],
+      [
+       "0.4",
+       7
+      ]
+     ],
+     "at": "+0.2"
+    }
+   ]
+  },
+  "wave": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.1,
+     "m": "waves",
+     "w": 11.5,
+     "g": 1.3,
+     "u": 0,
+     "rows": [
+      [
+       "SCL",
+       "1101010101010101010111",
+       "oct"
+      ],
+      [
+       "SDA",
+       "1011111100111100000011",
+       "dec"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1
+       },
+       200
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "call 76 → yes → register FA → 3 bytes come back",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "about 60 beats at 100 kHz = 0.6 ms",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "raw": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.5,
+     "t": "bytes: 0x7E, 0xED, 0x00",
+     "h": 0.5,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.4,
+     "t": "20 bits → 519,888",
+     "h": 0.54,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.2,
+     "t": "+ the numbers from the factory",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.1,
+     "t": "→ 25.08 °C",
+     "h": 0.64,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "example from the data sheet; the driver does this for you",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.4"
+    }
+   ]
+  },
+  "py": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.7,
+     "w": 11.5,
+     "lines": [
+      "P = \"/sys/bus/iio/devices/iio:device0/\"",
+      "def read(name):",
+      "    return float(open(P + name).read())",
+      "",
+      "t = read(\"in_temp_input\") / 1000",
+      "h = read(\"in_humidityrelative_input\") / 1000",
+      "p = read(\"in_pressure_input\") * 10",
+      "print(t, \"C\", h, \"%\", p, \"hPa\")"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "hls": [
+      [
+       "0.1",
+       3
+      ],
+      [
+       "0.2",
+       5
+      ],
+      [
+       "0.3",
+       7
+      ],
+      [
+       "0.4",
+       8
+      ]
+     ],
+     "at": "+0.2"
+    }
+   ]
+  },
+  "web": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.1,
+     "m": "screen",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 0.3,
+     "t": "phone: GET /",
+     "h": 0.42,
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.6,
+       2.8
+      ],
+      [
+       2.6,
+       2.8
+      ]
+     ],
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 4.8,
+     "y": 1.9,
+     "m": "rpi5",
+     "s": 0.38,
+     "rx": -0.5,
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.6,
+       1.6
+      ],
+      [
+       -3.6,
+       1.6
+      ]
+     ],
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -0.5,
+     "y": 3.3,
+     "t": "please, the page!",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -0.5,
+     "y": 1.0,
+     "t": "200 OK + the text of the page",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "flask": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.7,
+     "w": 11.5,
+     "lines": [
+      "$ sudo apt install python3-flask",
+      "",
+      "from flask import Flask",
+      "app = Flask(__name__)",
+      "@app.route(\"/\")",
+      "def home():",
+      "    t = read(\"in_temp_input\") / 1000",
+      "    return f\"<h1>My room: {t:.1f} C</h1>\"",
+      "app.run(host=\"0.0.0.0\", port=8000)"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "hls": [
+      [
+       "0.1",
+       5
+      ],
+      [
+       "0.2",
+       7
+      ],
+      [
+       "0.3",
+       8
+      ],
+      [
+       "0.4",
+       9
+      ]
+     ],
+     "at": "+0.2"
+    }
+   ]
+  },
+  "phone": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -3.8,
+     "y": 1.9,
+     "m": "screen",
+     "s": 1.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 3.0,
+     "y": 3.0,
+     "w": 6.4,
+     "lines": [
+      "http://mypi.local:8000",
+      "",
+      "My room: 23.5 C"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "hls": [
+      [
+       "0.2",
+       3
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "only inside your own wifi",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "all": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.1,
+     "m": "bench",
+     "s": 1.0,
+     "act": 1,
+     "parts": [
+      [
+       "bme",
+       0,
+       0,
+       1
+      ]
+     ],
+     "wires": [
+      [
+       1,
+       -0.45,
+       0.5,
+       "red"
+      ],
+      [
+       9,
+       -0.15,
+       0.5,
+       "oct"
+      ],
+      [
+       5,
+       0.15,
+       0.5,
+       "bin"
+      ],
+      [
+       3,
+       0.45,
+       0.5,
+       "dec"
+      ]
+     ],
+     "flow": "1,3,5,9",
+     "lk": 1,
+     "hp": "wifi",
+     "at": "+0.0"
+    }
+   ]
+  },
+  "auto": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.6,
+     "w": 11.0,
+     "lines": [
+      "# /etc/systemd/system/weather.service",
+      "[Service]",
+      "ExecStart=/usr/bin/python3 /home/asha/weather.py",
+      "User=asha",
+      "Restart=always",
+      "[Install]",
+      "WantedBy=multi-user.target",
+      "$ sudo systemctl enable --now weather"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "hls": [
+      [
+       "0.1",
+       3
+      ],
+      [
+       "0.2",
+       5
+      ],
+      [
+       "0.3",
+       8
+      ]
+     ],
+     "at": "+0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "thermo",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 2.4,
+     "t": "the Pi heats the sensor: use longer wires",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.1,
+     "m": "magnifier",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.0,
+     "t": "restarted after config.txt?",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.0,
+     "t": "address 0x77? → addr=0x77",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.0,
+     "t": "a BMP280 has no humidity",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "thermo",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "BME280",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "warm, wet, pressure",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "houses",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "I2C",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "0x76 answers",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "letter",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "driver",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "sensor = a file",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "code",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "Python",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "read and print",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "satellite",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "web server",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "question, answer",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "loop",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "systemd",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "always running",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "phone",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This purple board is smaller than your thumb. In its silver box, a chip feels how warm it is, how wet the air is, and if a storm is coming. |We connect it with four wires. |And at the end, you open your phone, and see the weather of your own room. On your own web page.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part twenty. Project two. |The weather station.",
+   "cap": ""
+  },
+  {
+   "scene": "sens",
+   "say": "The chip is called B M E two eighty. How does it feel? In a warm piece of silicon, a voltage changes a little. That can be measured. |For the humidity, there's a tiny capacitor with a special plastic. It drinks water from the air, and then it can store more charge. |And for the pressure, there's a skin of silicon, much thinner than a hair. The air presses on it, it bends, and its resistance changes.",
+   "cap": "Voltage, capacitor, and a thin skin"
+  },
+  {
+   "scene": "build",
+   "say": "The Pi is switched off. We put the sensor on the board. |Red. From pin one, three point three volts, to V I N or V C C. |Blue. From pin nine, ground, to G N D. |Green. From pin five to S C L, the beat. |And orange. From pin three to S D A, the data. Look at the names on your own board! On some, they're in another order.",
+   "cap": "3.3 V, ground, SCL, SDA"
+  },
+  {
+   "scene": "test",
+   "say": "Switch on the Pi. This line switches on I two C, and here, zero means yes. A bit strange, isn't it? |Now we call every house number. |Seventy six answers. The wires are right! If yours says seventy seven, that's fine, too. Then write seventy seven in the next step.",
+   "cap": "0x76 answers"
+  },
+  {
+   "scene": "drv",
+   "say": "Now we could read forty pages of data sheet. But somebody has already done that! In Linux, there's a driver for this chip. |We only add one line to the plan of the board. At seventy six, there's a B M E two eighty. |Restart. |And now, there's a new file. We read it. |Twenty three thousand four hundred and eighty. In thousandths of a degree. So it's twenty three point four eight. The weather is a file!",
+   "cap": "The sensor becomes a file"
+  },
+  {
+   "scene": "wave",
+   "say": "What happened on the wires, when you read this file? The driver called the house. |Start. Seventy six. The chip said, yes, I'm here. |Then it said, please begin at your drawer number F A. There lies the temperature. And then the chip sent three bytes back. At every beat, one bit. |About sixty beats. That's six tenths of a millisecond. And during this time, the core slept. R P one did the talking.",
+   "cap": "Address, drawer, three bytes"
+  },
+  {
+   "scene": "raw",
+   "say": "But the three bytes aren't a temperature yet. |Together, they're a raw number with twenty bits. Here, it's five hundred and nineteen thousand and something. |Every chip is a little bit different. So in the factory, each one was measured, and its own correction numbers were written into it. |With them, the driver calculates the real temperature. |You don't need to do that. But now you know, why a cheap chip can be so exact.",
+   "cap": "Raw number + factory numbers = °C"
+  },
+  {
+   "scene": "py",
+   "say": "Now in Python. First, the place of the files. |Our own small function opens a file, reads it, and makes a number out of it. |Temperature, and humidity, divided by a thousand. |The pressure comes in kilopascal. Times ten makes hectopascal, like in the weather report. |And print it. Sensors are simple, if the operating system helps you.",
+   "cap": "Open, read, divide, print"
+  },
+  {
+   "scene": "web",
+   "say": "Now it should go onto the phone. For that, we need a web server. That sounds big, but it's only a program, that waits. |The browser of your phone says, please, give me the page. |The server answers, okay, here it is. And it sends a text. The browser makes a page out of it. That's how the whole internet works. Question, answer, question, answer.",
+   "cap": "Question → answer"
+  },
+  {
+   "scene": "flask",
+   "say": "There's a ready tool for that. Flask. We put it into the same file, below our read function. |This line says, if somebody asks for the start page, run this function. |It reads the sensor, right now, fresh. |And gives back a line of text. H one means, a big headline. |And the last line says, listen to everybody in the house, at door number eight thousand.",
+   "cap": "Flask: a page in nine lines"
+  },
+  {
+   "scene": "phone",
+   "say": "Take your phone. It must be in the same wifi. |Type the name of your Pi, and the door number. |And there it is. The temperature of your room, on your own page! If you load it again, it's measured again. |Only people in your wifi can see it. And that's good. Never open this door to the whole internet, before you know, how to protect it.",
+   "cap": "http://mypi.local:8000"
+  },
+  {
+   "scene": "all",
+   "say": "Let's follow the whole way. Your finger taps on the phone. Radio waves reach the antenna of the Pi. |The radio chip rings, a core wakes up. The kernel sees, it's for door eight thousand, and wakes up your Python. |Python opens the file. The driver calls the sensor, sixty beats, three bytes. It calculates, and builds the page. And the answer flies back through the air. |A few hundredths of a second, for all of it. And you know every single step.",
+   "cap": "Phone → radio → kernel → Python → sensor → back"
+  },
+  {
+   "scene": "auto",
+   "say": "At the moment, the program ends, when you close the window. We want it to run always. Do you remember system D, the first program? |We write a small order for it. Start this program, as this user. |And if it crashes, start it again. |This command switches it on, now, and after every start. Now you can hide the Pi behind the cupboard. It works, for months.",
+   "cap": "systemd starts it, and watches over it"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. My sensor shows too much. |The Pi gets warm, and heats the sensor next to it. Use longer wires, and put it away from the Pi. Then it's right.",
+   "cap": "Keep it away from the warm Pi"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. I can't find the file. |Did you restart? Is the address right? And look at the name of your chip. The B M P two eighty looks the same, but it can't measure humidity. For this one, write B M P two eighty in the line.",
+   "cap": "Restart, address, name of the chip"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A small chip feels the weather. |It answers in the street of I two C. |A driver makes a file out of it. |Python reads it. |A web server sends it to your phone. |And system D keeps it running. In the next project, the Pi gets an eye, and it watches your door.",
+   "cap": ""
+  }
+ ]
+}
