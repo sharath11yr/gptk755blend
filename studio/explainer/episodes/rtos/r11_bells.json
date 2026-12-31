@@ -1,0 +1,1054 @@
+{
+ "id": "r11",
+ "title": "Bells: Semaphores, Notifications, Events",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "bin": "The binary semaphore: a flag",
+  "def": "The interrupt rings, the task works",
+  "count": "The counting semaphore: a parking lot",
+  "diff": "Semaphore or mutex?",
+  "notif": "Faster: ring one task directly",
+  "ev": "Wait for several things: event group",
+  "evc": "The event group in the program",
+  "rule": "The trap with the interrupt numbers",
+  "which": "Which one do I take?",
+  "calc": "Example: rings can get lost",
+  "d1": "Common doubt: may an interrupt take a mutex?",
+  "d2": "Common doubt: why is my button counted 5 times?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -3.8,
+     "y": 2.2,
+     "m": "bell",
+     "s": 1.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 3.6,
+     "y": 2.0,
+     "m": "bot",
+     "s": 1.4,
+     "c": "red",
+     "n": 3,
+     "st": "sleep",
+     "till": "0.1",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 3.6,
+     "y": 2.0,
+     "m": "bot",
+     "s": 1.4,
+     "c": "red",
+     "n": 3,
+     "st": "run",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "9 µs later",
+     "h": 0.7,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RTOS COMPLETE COURSE",
+   "sub": "Part 11 of 16",
+   "text": "Bells That Wake Tasks",
+   "size": 1.03
+  },
+  "bin": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.3,
+     "m": "bell",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0.4,
+     "y": 1.9,
+     "m": "flags",
+     "s": 0.9,
+     "on": "0",
+     "nm": "",
+     "want": "1",
+     "t": "Lamp",
+     "mv": [
+      [
+       "0.2",
+       {
+        "on": "1"
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "on": "0"
+       },
+       1
+      ]
+     ],
+     "at": "0.1"
+    }
+   ]
+  },
+  "def": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "track",
+     "s": 1.0,
+     "tk": [
+      [
+       "interrupt",
+       "red"
+      ],
+      [
+       "Lamp task",
+       "dec"
+      ],
+      [
+       "Screen",
+       "oct"
+      ]
+     ],
+     "seg": [
+      [
+       2,
+       0,
+       4
+      ],
+      [
+       0,
+       4,
+       4.3
+      ],
+      [
+       1,
+       4.3,
+       7
+      ],
+      [
+       2,
+       7,
+       10
+      ]
+     ],
+     "end": 10,
+     "step": 2,
+     "u": 0,
+     "un": "time",
+     "ev": [
+      [
+       0,
+       4,
+       "button"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 4.3,
+        "lin": 1
+       },
+       130
+      ],
+      [
+       "0.2",
+       {
+        "u": 10,
+        "lin": 1
+       },
+       170
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "count": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.4,
+     "m": "car",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -1.6,
+     "y": 2.4,
+     "m": "car",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 1.6,
+     "y": 2.4,
+     "m": "car",
+     "s": 0.9,
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 5.0,
+     "y": 2.4,
+     "m": "fence",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "free places: 1",
+     "h": 0.64,
+     "c": "dec",
+     "till": "0.1",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "free places: 0",
+     "h": 0.64,
+     "c": "red",
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "free places: 1",
+     "h": 0.64,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "give: +1        take: −1        at 0: wait",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "diff": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.6,
+     "m": "bell",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.8,
+     "t": "semaphore: a signal",
+     "h": 0.5,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.0,
+     "t": "A gives, B takes",
+     "h": 0.42,
+     "c": "soft",
+     "at": "+0.4"
+    },
+    {
+     "k": "mo",
+     "x": 4.2,
+     "y": 2.6,
+     "m": "key",
+     "s": 1.1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.8,
+     "t": "mutex: a key",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.0,
+     "t": "the same one takes and gives",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "only the mutex lends its importance",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "notif": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.6,
+     "y": 2.0,
+     "m": "bot",
+     "s": 1.1,
+     "c": "red",
+     "t": "ISR",
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.4,
+       2.2
+      ],
+      [
+       1.6,
+       2.2
+      ]
+     ],
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 3.0,
+     "y": 2.0,
+     "m": "bot",
+     "s": 1.1,
+     "c": "bin",
+     "n": 3,
+     "st": "run",
+     "at": "0.1"
+    },
+    {
+     "k": "code",
+     "x": 0,
+     "y": 0.1,
+     "w": 9.6,
+     "lines": [
+      "vTaskNotifyGiveFromISR(lamp, &w);",
+      "ulTaskNotifyTake(pdTRUE, portMAX_DELAY);"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "0.2"
+    }
+   ]
+  },
+  "ev": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "flags",
+     "s": 1.05,
+     "on": "000",
+     "nm": "Wifi,sensor,clock",
+     "want": "111",
+     "t": "Start",
+     "mv": [
+      [
+       "0.1",
+       {
+        "on": "100"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "on": "101"
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "on": "111"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "evc": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.3,
+     "w": 11.4,
+     "lines": [
+      "#define WIFI  (1 << 0)",
+      "#define SENS  (1 << 1)",
+      "#define CLOCK (1 << 2)",
+      "",
+      "xEventGroupSetBits(ready, WIFI);",
+      "",
+      "xEventGroupWaitBits(ready, WIFI|SENS|CLOCK,",
+      "      pdFALSE, pdTRUE, portMAX_DELAY);"
+     ],
+     "lh": 0.5,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 4
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 6
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    }
+   ]
+  },
+  "rule": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.7,
+     "m": "shelf",
+     "s": 0.85,
+     "sh": [
+      [
+       0,
+       "Motor"
+      ],
+      [
+       2,
+       "Alarm"
+      ],
+      [
+       3,
+       "UART"
+      ],
+      [
+       5,
+       "Button"
+      ],
+      [
+       7,
+       "Tick"
+      ]
+     ],
+     "c": {
+      "Motor": "red",
+      "Alarm": "red",
+      "UART": "bin",
+      "Button": "bin",
+      "Tick": "oct"
+     },
+     "u": 0,
+     "t": "interrupts",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -5.6,
+       2.12
+      ],
+      [
+       4.6,
+       2.12
+      ]
+     ],
+     "w": 0.08,
+     "c": "#ff5f6d",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.95,
+     "t": "below the red line: may call the kernel",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "which": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 3.6,
+     "t": "send data",
+     "h": 0.5,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 3.6,
+     "t": "queue",
+     "h": 0.54,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 2.5,
+     "t": "wake one task",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 2.5,
+     "t": "notification",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 1.4,
+     "t": "protect something",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 1.4,
+     "t": "mutex",
+     "h": 0.54,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 0.3,
+     "t": "count things",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 0.3,
+     "t": "counting semaphore",
+     "h": 0.54,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": -0.8,
+     "t": "wait for several",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": -0.8,
+     "t": "event group",
+     "h": 0.54,
+     "c": "hex",
+     "at": "0.4"
+    }
+   ]
+  },
+  "calc": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.0,
+     "m": "track",
+     "s": 0.95,
+     "tk": [
+      [
+       "bell",
+       "red"
+      ],
+      [
+       "task",
+       "dec"
+      ]
+     ],
+     "seg": [
+      [
+       0,
+       0,
+       0.3
+      ],
+      [
+       0,
+       2,
+       2.3
+      ],
+      [
+       0,
+       4,
+       4.3
+      ],
+      [
+       1,
+       0.3,
+       6
+      ]
+     ],
+     "end": 8,
+     "step": 2,
+     "u": 0,
+     "mv": [
+      [
+       "+0.4",
+       {
+        "u": 8,
+        "lin": 1
+       },
+       200
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "3 rings, the task was still working",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": -1.2,
+     "t": "binary: 1 waits, 1 is lost",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": -1.2,
+     "t": "counting: 2 are waiting",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.2,
+     "m": "no",
+     "s": 1.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "an interrupt can't sleep, and it isn't a task",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.9,
+     "m": "waves",
+     "w": 11,
+     "rows": [
+      [
+       "button",
+       "1110100110100000000",
+       "red"
+      ]
+     ],
+     "u": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "bouncing: wait 20 ms, then look once more",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "bell",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "binary semaphore",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "a pure signal",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "car",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "counting",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "places or events",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "bot",
+     "s": 0.55,
+     "c": "bin",
+     "st": "run",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "notification",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "rings one task, fast",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "flags",
+     "s": 0.36,
+     "on": "101",
+     "nm": "",
+     "want": "111",
+     "t": "",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "event group",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "wait for several",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "key",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "mutex",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "for protecting",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "warn",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "FromISR",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "only below the line",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "calc",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Sometimes, there's no number to send. Only one word. Now! |The bell rings, and nine microseconds later, somebody is awake and working.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part eleven. Bells, that wake tasks. |Semaphores, notifications, and event groups.",
+   "cap": ""
+  },
+  {
+   "scene": "bin",
+   "say": "The simplest bell is called binary semaphore. Think of a small lamp, that's on or off. |A task waits in front of it, and sleeps. The lamp is off. |The interrupt gives. The lamp goes on, and the task wakes up. |It takes the light, and works. The lamp is off again. Give, and take. That's all. It's a pure signal, without any data.",
+   "cap": "Give = ring. Take = wait for it"
+  },
+  {
+   "scene": "def",
+   "say": "This is the most important pattern of all. Do almost nothing in the interrupt. |It only rings the bell, and it's gone again. |The real work is done by a task. It may take time, it may use keys and boxes, and it has a priority. So the interrupts stay short, and everything can be planned. It's called deferred work.",
+   "cap": "Interrupt: only ring. Task: do the work"
+  },
+  {
+   "scene": "count",
+   "say": "The second kind can count. Think of a parking lot with three places. Two are taken, one is free. |A car drives in. Zero places left. The next one must wait at the gate. |One car leaves. Now there's a place again, and the one who waits, may go in. Give adds one, take subtracts one, and at zero, you sleep. You use it for things, that exist several times. Or for counting events, that come faster than you can work.",
+   "cap": "Counting semaphore: at 0, wait"
+  },
+  {
+   "scene": "diff",
+   "say": "In every interview, somebody asks for the difference. A semaphore is a bell. One rings, and another one hears it. |A mutex is a key. The one, who took it, must also give it back. |And there's a second difference. Only the mutex can lend importance. You'll see in part twelve, why that saved a robot on Mars. So for protecting, always take the mutex. For signals, take the semaphore.",
+   "cap": "Bell for signals, key for protection"
+  },
+  {
+   "scene": "notif",
+   "say": "A semaphore is an extra thing, that needs memory. But often, you know exactly, who should wake up. |Then you can ring at the task directly. Every task has a small bell on its own card. |It's called task notification. It's faster, and it needs no extra memory. In our button test, we used exactly this. If there's only one receiver, take the notification.",
+   "cap": "Notification: a bell on the card of the task"
+  },
+  {
+   "scene": "ev",
+   "say": "And what, if you must wait for three things? The machine may only start, when the wifi, the sensor, and the clock are ready. For that, there's a row of lamps. |The wifi is ready. |The clock is ready. The task is still asleep. |Now the sensor, too. All three are on, and the task wakes up. It's called an event group. You can wait for all of them, or for any one of them.",
+   "cap": "Event group: wait for all, or for any"
+  },
+  {
+   "scene": "evc",
+   "say": "In the program, every lamp is one bit in a number. |One shifted by zero, by one, and by two. That makes one, two, and four. |Each task sets its own bit, when it's ready. |And the start task waits for all three. One, plus two, plus four is seven. When the number is seven, it goes on. The word true here means, I want all of them.",
+   "cap": "Bits: 1 + 2 + 4 = 7 → all ready"
+  },
+  {
+   "scene": "rule",
+   "say": "Now comes the trap, that I promised you. Not every interrupt may use these calls. |There's a line. Everything above it is so urgent, that even the kernel can't stop it. But for that, it may never call the kernel. |Everything on the line and below, with the same or a bigger number, may use the from I S R calls. In our tests, the line is at three. If you do it wrong, the system crashes, sometimes after hours. That's the most common question in every forum.",
+   "cap": "FromISR only at or below configMAX_SYSCALL_INTERRUPT_PRIORITY"
+  },
+  {
+   "scene": "which",
+   "say": "So many tools! Here's the short list. You want to send data? Take a queue. |You want to wake one certain task? Take a notification. |You want to protect something? Take a mutex. |You want to count things? A counting semaphore. |And you want to wait for several things at once? An event group. With these five, you can build almost everything.",
+   "cap": "5 tools for almost everything"
+  },
+  {
+   "scene": "calc",
+   "say": "One last example. The bell rings three times, but the task is still busy with the first one. |What happens with the other two? |With the binary semaphore, the lamp is already on. On and on again is still only on. So one ring is lost. |With a counting semaphore, there's a two. Nothing is lost. For a door bell, that doesn't matter. For counting coins, it does.",
+   "cap": "Binary forgets, counting doesn't"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Can I take a mutex in an interrupt? |No, never. If the key isn't there, you'd have to sleep. But an interrupt can't sleep. Ring a bell, and let a task do it.",
+   "cap": "Never a mutex in an interrupt"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. I press once, but my task wakes up five times? |The metal in the button jumps a few times, like a ball. That's called bouncing. So after the first ring, sleep for about twenty milliseconds, and then look at the pin once more.",
+   "cap": "Bouncing: wait about 20 ms"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A binary semaphore is a pure signal. |A counting one counts places, or events. |A notification rings one task directly, and it's the fastest. |An event group waits for several things. |A mutex is only for protecting. |And in interrupts, take only the special calls, below the line. Now you have all the tools. But with these tools, you can also build beautiful traps.",
+   "cap": ""
+  }
+ ]
+}

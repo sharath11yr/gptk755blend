@@ -1,0 +1,1002 @@
+{
+ "id": "r07",
+ "title": "The Switch: From One Task to the Next",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "What must be saved?",
+  "start": "Moment 0: the blue task is working",
+  "bell": "Moment 1: the bell. Hardware saves 8",
+  "soft": "Moment 2: the kernel saves the other 8",
+  "pick": "Moment 3: who's next?",
+  "load": "Moment 4: and everything backwards",
+  "slow": "The whole dance, once more",
+  "three": "Three bells with three jobs",
+  "pend": "Why a bell only for the switch?",
+  "psp": "Two stack pointers",
+  "cost": "Example: how long does it take?",
+  "first": "But how does a new task begin?",
+  "d1": "Common doubt: what about the numbers in the RAM?",
+  "d2": "Common doubt: does a chip with floating point save more?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "swap",
+     "s": 0.92,
+     "u": 0,
+     "mv": [
+      [
+       "+0.4",
+       {
+        "u": 5,
+        "lin": 1
+       },
+       200
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RTOS COMPLETE COURSE",
+   "sub": "Part 7 of 16",
+   "text": "The Switch",
+   "size": 1.2
+  },
+  "idea": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.2,
+     "m": "book",
+     "s": 1.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 2.4,
+     "y": 1.6,
+     "m": "swap",
+     "s": 0.62,
+     "u": 0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "line in the program + numbers in the hands + place in the stack",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "start": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "swap",
+     "s": 0.92,
+     "u": 0,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "bell": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "swap",
+     "s": 0.92,
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       160
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "soft": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -2.2,
+     "y": 1.5,
+     "m": "swap",
+     "s": 0.7,
+     "u": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 2,
+        "lin": 1
+       },
+       160
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 5.3,
+     "y": 2.4,
+     "w": 4.4,
+     "lines": [
+      "mrs   r0, psp",
+      "stmdb r0!, {r4-r11}",
+      "str   r0, [r2]"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 2
+       },
+       1
+      ]
+     ],
+     "at": "0.1"
+    }
+   ]
+  },
+  "pick": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0.2,
+     "y": 1.5,
+     "m": "shelf",
+     "s": 0.9,
+     "sh": [
+      [
+       3,
+       ""
+      ],
+      [
+       2,
+       "Sensor"
+      ],
+      [
+       1,
+       "Screen"
+      ],
+      [
+       0,
+       "Idle"
+      ]
+     ],
+     "c": {
+      "Sensor": "bin",
+      "Screen": "oct",
+      "Idle": "soft"
+     },
+     "u": 0,
+     "t": "vTaskSwitchContext()",
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 2
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "load": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -2.2,
+     "y": 1.5,
+     "m": "swap",
+     "s": 0.7,
+     "u": 3,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 4,
+        "lin": 1
+       },
+       140
+      ],
+      [
+       "0.2",
+       {
+        "u": 5,
+        "lin": 1
+       },
+       140
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 5.3,
+     "y": 2.4,
+     "w": 4.4,
+     "lines": [
+      "ldr   r0, [r1]",
+      "ldmia r0!, {r4-r11}",
+      "msr   psp, r0",
+      "bx    r14"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 3
+       },
+       1
+      ]
+     ],
+     "at": "0.1"
+    }
+   ]
+  },
+  "slow": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "swap",
+     "s": 0.92,
+     "u": 0,
+     "mv": [
+      [
+       "+0.6",
+       {
+        "u": 5,
+        "lin": 1
+       },
+       420
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "three": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.6,
+     "m": "bell",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.9,
+     "t": "SysTick",
+     "h": 0.52,
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.2,
+     "t": "counts the time",
+     "h": 0.4,
+     "c": "soft",
+     "at": "+0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.6,
+     "m": "bell",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.9,
+     "t": "PendSV",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "does the switch",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.8,
+     "y": 2.6,
+     "m": "bell",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": 0.9,
+     "t": "SVC",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": 0.2,
+     "t": "starts the first task",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "pend": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "track",
+     "s": 1.0,
+     "tk": [
+      [
+       "Button",
+       "red"
+      ],
+      [
+       "Switch",
+       "dec"
+      ],
+      [
+       "Screen",
+       "oct"
+      ],
+      [
+       "Lamp",
+       "bin"
+      ]
+     ],
+     "seg": [
+      [
+       2,
+       0,
+       3
+      ],
+      [
+       0,
+       3,
+       5
+      ],
+      [
+       1,
+       5,
+       6
+      ],
+      [
+       3,
+       6,
+       9
+      ]
+     ],
+     "end": 9,
+     "step": 1,
+     "u": 0,
+     "un": "time",
+     "ev": [
+      [
+       0,
+       3,
+       "pressed"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 5,
+        "lin": 1
+       },
+       170
+      ],
+      [
+       "0.2",
+       {
+        "u": 9,
+        "lin": 1
+       },
+       130
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "psp": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.7,
+     "m": "ram",
+     "s": 0.95,
+     "tk": [
+      [
+       "interrupts",
+       "red",
+       100,
+       40,
+       "MSP"
+      ],
+      [
+       "Lamp",
+       "red",
+       60,
+       20,
+       ""
+      ],
+      [
+       "Sensor",
+       "bin",
+       60,
+       35,
+       "PSP"
+      ],
+      [
+       "Screen",
+       "oct",
+       60,
+       45,
+       ""
+      ]
+     ],
+     "u": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.95,
+     "t": "MSP: one for all interrupts.   PSP: the running task",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "cost": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.9,
+     "y": 1.7,
+     "m": "swap",
+     "s": 0.5,
+     "u": 0,
+     "mv": [
+      [
+       "+0.4",
+       {
+        "u": 5,
+        "lin": 1
+       },
+       300
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 3.0,
+     "t": "84 beats of the clock",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 1.5,
+     "t": "84 ÷ 25 MHz = 3.4 µs",
+     "h": 0.54,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 0.1,
+     "t": "84 ÷ 100 MHz = 0.84 µs",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "from the makers of FreeRTOS, for a Cortex-M3 with the best settings",
+     "h": 0.38,
+     "c": "soft",
+     "at": "0.1"
+    }
+   ]
+  },
+  "first": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.6,
+     "y": 1.8,
+     "m": "ram",
+     "s": 0.8,
+     "tk": [
+      [
+       "new task",
+       "bin",
+       100,
+       45
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 3.4,
+     "y": 3.0,
+     "w": 6.4,
+     "lines": [
+      "xPSR = 0x01000000",
+      "PC   = Sensor",
+      "LR   = error exit",
+      "R0   = parameter",
+      "R4..R11 = 0"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "hl": 1
+       },
+       1
+      ]
+     ],
+     "at": "0.1"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "ram",
+     "s": 0.9,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       100,
+       40
+      ],
+      [
+       "Sensor",
+       "bin",
+       100,
+       60
+      ],
+      [
+       "Screen",
+       "oct",
+       100,
+       80
+      ]
+     ],
+     "u": 1,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.6,
+     "t": "Cortex-M4F: 32 more registers, S0 to S31",
+     "h": 0.54,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "saved only for tasks that calculate with commas",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "swap",
+     "s": 0.2,
+     "u": 0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "16 registers",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "the whole moment",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "bell",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "hardware",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "saves 8 by itself",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "swap",
+     "s": 0.2,
+     "u": 2,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "kernel",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "saves the other 8",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "shelf",
+     "s": 0.24,
+     "u": 2,
+     "sh": [
+      [
+       2,
+       "B"
+      ],
+      [
+       1,
+       "A"
+      ],
+      [
+       0,
+       "C"
+      ]
+     ],
+     "c": {
+      "B": "bin",
+      "A": "oct",
+      "C": "soft"
+     },
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "pointer",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "to the next card",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "swap",
+     "s": 0.2,
+     "u": 5,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "backwards",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "and B goes on",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "time",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "a few microseconds",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "cost",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Sixteen numbers. That's all, what separates one program from another. |Exchange these sixteen numbers, and the processor believes, it was always doing something else.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part seven. The switch. |We stop the time, and look at every single step.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "You read a book, and you're interrupted. What do you need, to go on later? The page, and what you had in mind. |For the processor, that's the registers. The program counter is the page. The other registers are, what it had in mind. |Everything else already lies safe in the memory. Nobody touches it. So sixteen registers are enough.",
+   "cap": "16 registers = the whole memory of the moment"
+  },
+  {
+   "scene": "start",
+   "say": "Let's stop the time. The blue task is working. Its numbers are in the registers, in the middle. |On the right, you see the stack of the green task. Its sixteen numbers lie there, since it was stopped the last time. It's sleeping, and it waits.",
+   "cap": "Blue is in the CPU, green is on its stack"
+  },
+  {
+   "scene": "bell",
+   "say": "Now the tick rings. The hardware reacts by itself, without any program. |It takes eight registers, and puts them on the stack of the blue task. R zero to R three, R twelve, the link register, the program counter, and the status. In a Cortex M three, that takes only twelve beats of the clock.",
+   "cap": "Hardware: 8 registers, 12 clock beats"
+  },
+  {
+   "scene": "soft",
+   "say": "Now the kernel wakes up. It saves the other eight, by itself. |This is a single line in the real source code. Store R four to R eleven, one after the other, on the stack. |And then it writes one last number onto the card of the task. Where the top of this stack is now. That's enough, to find everything again.",
+   "cap": "Kernel: R4 to R11, then the top into the TCB"
+  },
+  {
+   "scene": "pick",
+   "say": "Both hands are empty now. The kernel asks the question from part five. Who's the highest on the shelf? |It's the green one. A single variable in the kernel now points to the card of green. It's called P X Current T C B. This is the moment of the change. One pointer.",
+   "cap": "pxCurrentTCB now points to the green card"
+  },
+  {
+   "scene": "load",
+   "say": "And now everything backwards. The kernel reads the top of the stack from the green card. |It loads the eight registers of green. |Then it says, I'm finished, and the hardware brings the other eight. Also the program counter. And in this moment, the processor stands in the middle of the green program, on exactly the line, where it was stopped.",
+   "cap": "Load B, return, and B goes on"
+  },
+  {
+   "scene": "slow",
+   "say": "Now once more, without a stop. Blue is saved. The pointer changes. Green is loaded. |Neither of them has noticed anything. For blue, it's as if the time had stood still. When it's blue's turn again, the same dance goes in the other direction. In a real chip, this happens hundreds of times in every second.",
+   "cap": "Save, change the pointer, load"
+  },
+  {
+   "scene": "three",
+   "say": "In a Cortex M chip, the kernel uses three special interrupts. The first is SysTick. It counts the time, and wakes up the sleepers. |The second is Pend S V. That's the dance, that you have just seen. |And the third is S V C. It's used only one time, for starting the very first task.",
+   "cap": "SysTick, PendSV, SVC"
+  },
+  {
+   "scene": "pend",
+   "say": "Why doesn't the button do the switch itself? Because maybe another, more urgent bell rings at the same time. |So the button only leaves a note. Please switch later. And it finishes its own work. |The bell for the switch has the lowest rank of all. So it only rings, when all the other bells are silent. The P in the name stands for pending. That means, waiting.",
+   "cap": "Urgent bells first, then the switch"
+  },
+  {
+   "scene": "psp",
+   "say": "A small detail, that is often asked in interviews. The Cortex M has two stack pointers. |The first one, M S P, is for all interrupts, and for the kernel. The second one, P S P, points to the stack of the running task. So an interrupt doesn't need much space on the stack of every single task.",
+   "cap": "MSP for interrupts, PSP for tasks"
+  },
+  {
+   "scene": "cost",
+   "say": "How long does it take? |The makers of Free R T O S write, eighty four beats of the clock, for a Cortex M three with the best settings. |With twenty five megahertz, that's about three and a half microseconds. |With a hundred megahertz, it's less than one. A blink of your eye takes a hundred thousand times longer.",
+   "cap": "A few microseconds"
+  },
+  {
+   "scene": "first",
+   "say": "One question is still open. A new task has never run. What should we load? The kernel uses a beautiful trick. |When you create a task, it writes a false memory onto the stack. As if the task had just been interrupted. |And as the program counter, it writes the first line of your function. So the first start is just a normal switch. Nobody needs a special case.",
+   "cap": "A new stack is prepared, as if it had been interrupted"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Don't we have to save the memory, too? |No. Everyone has his own place there. Nobody touches the numbers of the other one. Only the registers are used by all of them. That's why only they must be saved.",
+   "cap": "Only the registers are shared"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. And if the chip has a floating point unit? |Then there are thirty two more registers. But the hardware and the kernel are lazy, in a good way. They save them only for tasks, that really use them.",
+   "cap": "FPU: 32 more, only if used"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Sixteen registers are the whole moment of a task. |The hardware saves eight of them. |The kernel saves the other eight. |It moves one pointer to the next card. |And then everything goes backwards. |It takes only a few microseconds. Now you know the heart. Next, we look at the whole body.",
+   "cap": ""
+  }
+ ]
+}

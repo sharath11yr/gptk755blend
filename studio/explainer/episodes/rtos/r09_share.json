@@ -1,0 +1,886 @@
+{
+ "id": "r09",
+ "title": "Two Tasks, One Number",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "prog": "The program looks perfect",
+  "three": "But it's three orders",
+  "race": "Watch how one step gets lost",
+  "real": "How often does it happen?",
+  "mean": "Why is it so nasty?",
+  "crit": "Medicine 1: please don't disturb",
+  "mutex": "Medicine 2: one key",
+  "code": "The mutex in the program",
+  "price": "Example: what does the safety cost?",
+  "when": "Which one do I take?",
+  "d1": "Common doubt: is one single write also dangerous?",
+  "d2": "Common doubt: does 'volatile' help?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.0,
+     "t": "100,000 + 100,000 = ?",
+     "h": 0.8,
+     "c": "white",
+     "at": "+0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "163,061",
+     "h": 1.3,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "really measured",
+     "h": 0.46,
+     "c": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RTOS COMPLETE COURSE",
+   "sub": "Part 9 of 16",
+   "text": "Two Tasks, One Number",
+   "size": 0.94
+  },
+  "prog": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.4,
+     "y": 3.3,
+     "w": 6.6,
+     "lines": [
+      "int count = 0;",
+      "",
+      "void Add(void *p) {",
+      "  for (i = 0; i < 100000; i++)",
+      "    count++;",
+      "}"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 4
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "fp",
+     "x": 3.4,
+     "y": 2.0,
+     "m": "bot",
+     "s": 1.1,
+     "c": "bin",
+     "n": "A",
+     "st": "run",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 5.9,
+     "y": 2.0,
+     "m": "bot",
+     "s": 1.1,
+     "c": "oct",
+     "n": "B",
+     "st": "run",
+     "at": "+0.0"
+    }
+   ]
+  },
+  "three": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "core1",
+     "s": 0.92,
+     "prog": [
+      [
+       "read count",
+       "reg",
+       5
+      ],
+      [
+       "reg + 1",
+       "reg",
+       6,
+       5,
+       "+",
+       1
+      ],
+      [
+       "write count",
+       "count",
+       6
+      ]
+     ],
+     "reg": [
+      [
+       "reg",
+       0
+      ],
+      [
+       "count",
+       5
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 3,
+        "lin": 1
+       },
+       300
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "race": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.3,
+     "m": "race",
+     "s": 1.05,
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 2,
+        "lin": 1
+       },
+       130
+      ],
+      [
+       "0.2",
+       {
+        "u": 2.9,
+        "lin": 1
+       },
+       90
+      ],
+      [
+       "0.3",
+       {
+        "u": 6,
+        "lin": 1
+       },
+       230
+      ],
+      [
+       "0.4",
+       {
+        "u": 7.2,
+        "lin": 1
+       },
+       130
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "real": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.3,
+     "w": 11,
+     "lines": [
+      "$ bash run.sh 3_race",
+      "expected 200000, got 163061"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "200,000 − 163,061 = 36,939 lost",
+     "h": 0.62,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "only in 33 milliseconds!",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "mean": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.2,
+     "m": "bug",
+     "s": 1.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 3.0,
+     "t": "today: fine",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 2.0,
+     "t": "tomorrow: fine",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 0.8,
+     "t": "in 3 weeks: crash",
+     "h": 0.6,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "crit": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.2,
+     "m": "shield",
+     "s": 1.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 2.4,
+     "y": 3.0,
+     "w": 7.4,
+     "lines": [
+      "taskENTER_CRITICAL();",
+      "count++;",
+      "taskEXIT_CRITICAL();"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 1
+       },
+       1
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "got 200000",
+     "h": 0.7,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.9,
+     "t": "only for a few lines, a few microseconds",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "mutex": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "keyroom",
+     "s": 0.95,
+     "who": [
+      [
+       "A",
+       "bin",
+       1
+      ],
+      [
+       "B",
+       "oct",
+       1
+      ]
+     ],
+     "hold": -1,
+     "val": "5",
+     "run": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hold": 0,
+        "run": 0,
+        "val": "6"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hold": 1,
+        "run": 1,
+        "val": "7"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.3,
+     "w": 10.6,
+     "lines": [
+      "key = xSemaphoreCreateMutex();      // once",
+      "",
+      "xSemaphoreTake(key, portMAX_DELAY);",
+      "count++;",
+      "xSemaphoreGive(key);"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 2
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 4
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "got 200000",
+     "h": 0.7,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "price": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.6,
+     "m": "lev",
+     "rows": [
+      [
+       "nothing",
+       33,
+       "red"
+      ],
+      [
+       "bells off",
+       215,
+       "dec"
+      ],
+      [
+       "key",
+       1260,
+       "oct"
+      ]
+     ],
+     "h": 3.8,
+     "w": 3.4,
+     "un": "ms",
+     "max": 1260,
+     "nh": 0.38,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.95,
+     "t": "(1,260 − 33) ms ÷ 200,000 ≈ 6 µs for one take + give",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.1"
+    }
+   ]
+  },
+  "when": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.8,
+     "m": "shield",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 1.2,
+     "t": "bells off",
+     "h": 0.5,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.4,
+     "t": "one number, a few lines",
+     "h": 0.4,
+     "c": "soft",
+     "at": "+0.4"
+    },
+    {
+     "k": "mo",
+     "x": 4.2,
+     "y": 2.8,
+     "m": "key",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 1.2,
+     "t": "mutex",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.4,
+     "t": "screen, card, I2C, printing",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "best: only one task owns the thing",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.0,
+     "w": 9.0,
+     "lines": [
+      "flag = 1;       // one step: fine",
+      "time64 = now;   // two steps: danger!"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "on a 32-bit chip",
+     "h": 0.46,
+     "c": "soft",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.0,
+     "w": 9.0,
+     "lines": [
+      "volatile int count;"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "volatile = always look into the memory",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "it doesn't lock anything!",
+     "h": 0.54,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "race",
+     "s": 0.24,
+     "u": 6.5,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "race condition",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "one step gets lost",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "bug",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "nasty",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "it works almost always",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "shield",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "critical section",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "bells off, very short",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "key",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "mutex",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "one at a time",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "coin",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "the price",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "about 6 µs for a lock",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "letter",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "best way",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "one owner, others send",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "price",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two tasks count together. Each of them adds one, a hundred thousand times. What's the result? |A hundred and sixty three thousand and sixty one. |No joke. This is what our chip really answered. Almost forty thousand steps have disappeared. This is the most famous mistake with an R T O S, and it makes people crazy.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part nine. Two tasks, one number. |Why it goes wrong, and three ways to repair it.",
+   "cap": ""
+  },
+  {
+   "scene": "prog",
+   "say": "Here's the program. One number in the memory, and two tasks, that use the same function. |The only important line is this one. Count plus plus. One line. What could go wrong there?",
+   "cap": "count++ : one line in C"
+  },
+  {
+   "scene": "three",
+   "say": "For you, it's one line. But the processor can't add in the memory. It needs three orders. |Read the number into a register. Add one. Write it back. And between these three, the bell of the tick can ring, at any moment.",
+   "cap": "Read, add, write: 3 steps"
+  },
+  {
+   "scene": "race",
+   "say": "Now look closely. The number in the memory is five. |A reads the five, and makes a six out of it. It's in its register. |Stop! Now the bell rings. A is interrupted, before it could write. |B comes. It reads the memory, there's still a five. It makes a six, and writes it. Fine. |Now A goes on. It doesn't know anything, and writes its old six. Two tasks have added, but the number only went from five to six. One step is lost.",
+   "cap": "Two added, but only +1"
+  },
+  {
+   "scene": "real",
+   "say": "In our real run, both tasks were finished after thirty three milliseconds. And in this short time, |almost thirty seven thousand steps were lost. That's strange. There were only about thirty changes between the tasks. |But when A is interrupted, B can count for a whole millisecond. Thousands of steps. And then, A writes its old number over it, and all of them are gone. It's called a race condition. Two are racing, and the result depends on, who comes first.",
+   "cap": "Race condition: the result depends on luck"
+  },
+  {
+   "scene": "mean",
+   "say": "Why do experienced people fear it so much? Because it's so rare. |In a normal program, both tasks touch the number only sometimes. It works today, and it works tomorrow. |And in three weeks, once, it's wrong. You search, and you never see it again. So you have to know the danger, and never let it in at all.",
+   "cap": "It works... almost always"
+  },
+  {
+   "scene": "crit",
+   "say": "The first medicine. Before the dangerous line, you hang a sign on the door. Please don't disturb. |For this moment, the kernel switches the bells off. No tick, no change. Then you take the sign off again. |We ran it. Exactly two hundred thousand. |But be careful. During this time, the whole system is deaf. So use it only for very short things. A few lines, and never a delay inside.",
+   "cap": "Critical section: bells off, very short"
+  },
+  {
+   "scene": "mutex",
+   "say": "The second medicine is more elegant. The number lies in a room, and there's only one key. |A takes the key, goes in, and counts. B also wants to go in. But the key is gone. So B lies down, and sleeps in front of the door. |A gives the key back. In this moment, the kernel wakes B, and now B goes in. This key is called a mutex. Mutual exclusion. Only one at a time.",
+   "cap": "Mutex: one key, one at a time"
+  },
+  {
+   "scene": "code",
+   "say": "In the program, it looks like this. |You make the key once, at the beginning. |Then, take the key. If it isn't there, sleep, until it comes. |And after the work, give it back. Never forget this line, or the door stays closed for ever. |And our result? Two hundred thousand. Correct.",
+   "cap": "Take, work, give"
+  },
+  {
+   "scene": "price",
+   "say": "But safety costs time. Without protection, the test took thirty three milliseconds, and it was wrong. With the bells off, two hundred and fifteen. With the key, one thousand two hundred and sixty. |That's about six microseconds for each time, that we take the key, and give it back. That's a lot, for one small addition. So don't lock for every tiny thing. Do some work first, and then store the result with one lock.",
+   "cap": "Lock rarely, and only shortly"
+  },
+  {
+   "scene": "when",
+   "say": "So, when do you take what? For one number, or a few lines, switch the bells off. |For everything, that takes longer, take the key. The screen, the memory card, or the wires to a sensor. If two tasks print at once without a key, their letters get mixed. |But the best medicine is another one. Don't share at all. Give the thing to one single task, and all the others send it messages. That's part ten.",
+   "cap": "Short: bells off. Long: key. Best: don't share"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. If one task only writes, and the other one only reads? |For a number with up to thirty two bits, that's one single step on our chip. It's fine. But a number with sixty four bits needs two steps. There, the reader can catch it half finished.",
+   "cap": "Up to 32 bits: one step"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Somebody told me, volatile solves it. |No! Our number was volatile, and it still went wrong. This word only says to the compiler, look into the memory every time. It doesn't stop the bell.",
+   "cap": "volatile is not a lock"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Count plus plus is three steps, and the bell can ring between them. |This mistake is rare, and hard to find. |For a few lines, switch the bells off. |For longer things, take a key. |Every lock costs time. |And the best way is, one owner, and the others send letters. That's what we do now.",
+   "cap": ""
+  }
+ ]
+}

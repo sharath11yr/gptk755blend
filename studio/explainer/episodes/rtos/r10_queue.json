@@ -1,0 +1,907 @@
+{
+ "id": "r10",
+ "title": "The Post Box: Queues",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "what": "What is a queue?",
+  "copy": "It makes a copy",
+  "sleep": "Nobody has to ask",
+  "code": "Three calls",
+  "run": "We really run it",
+  "calc": "Example: how big must the box be?",
+  "full": "Full: three ways out",
+  "struct": "A letter with more in it",
+  "isr": "Sending from an interrupt",
+  "bigd": "Big things: send only the address",
+  "d1": "Common doubt: queue or global variable?",
+  "d2": "Common doubt: can two tasks read from one box?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "tube",
+     "s": 1.0,
+     "n": 5,
+     "seq": "21,22,23,-,24,-,-",
+     "u": 0,
+     "mv": [
+      [
+       "+0.2",
+       {
+        "u": 7,
+        "lin": 1
+       },
+       300
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RTOS COMPLETE COURSE",
+   "sub": "Part 10 of 16",
+   "text": "The Post Box",
+   "size": 1.2
+  },
+  "what": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "tube",
+     "s": 1.0,
+     "n": 5,
+     "seq": "21,22,23,-,-",
+     "u": 0,
+     "mv": [
+      [
+       "+0.4",
+       {
+        "u": 3,
+        "lin": 1
+       },
+       160
+      ],
+      [
+       "0.1",
+       {
+        "u": 5,
+        "lin": 1
+       },
+       160
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "copy": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.4,
+     "m": "paper",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0.6,
+     "y": 1.8,
+     "m": "tube",
+     "s": 0.66,
+     "n": 3,
+     "seq": "21,22",
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 2,
+        "lin": 1
+       },
+       110
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "the sender can change its number at once",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "sleep": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "tube",
+     "s": 1.0,
+     "n": 5,
+     "seq": "21,-",
+     "u": 0,
+     "a": "Sensor",
+     "b": "Screen",
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       60
+      ],
+      [
+       "0.2",
+       {
+        "u": 2,
+        "lin": 1
+       },
+       70
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.3,
+     "w": 11.4,
+     "lines": [
+      "box = xQueueCreate(3, sizeof(int));",
+      "",
+      "xQueueSend(box, &value, 0);",
+      "",
+      "xQueueReceive(box, &value, portMAX_DELAY);"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 2
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 4
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    }
+   ]
+  },
+  "run": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -2.9,
+     "y": 3.3,
+     "w": 7.4,
+     "lines": [
+      " 0 ms  send 21 ok",
+      " 0 ms          got 21",
+      "10 ms  send 22 ok",
+      "20 ms  send 23 ok",
+      "25 ms          got 22",
+      "30 ms  send 24 ok",
+      "40 ms  send 25 ok",
+      "50 ms  send 26 FULL, lost",
+      "50 ms          got 23"
+     ],
+     "lh": 0.5,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 4
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 7
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "fp",
+     "x": 4.9,
+     "y": 1.4,
+     "m": "tube",
+     "s": 0.42,
+     "n": 3,
+     "seq": "21,-,22,23,-,24,25,26,-,27,28,-,29",
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 2,
+        "lin": 1
+       },
+       60
+      ],
+      [
+       "0.2",
+       {
+        "u": 5,
+        "lin": 1
+       },
+       120
+      ],
+      [
+       "0.3",
+       {
+        "u": 8,
+        "lin": 1
+       },
+       120
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "calc": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.3,
+     "t": "in: 100 per second      out: 40 per second",
+     "h": 0.52,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.1,
+     "t": "100 − 40 = 60 too many, every second",
+     "h": 0.54,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "no box in the world is big enough",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "short burst: 10 letters in 50 ms, out 2",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "10 − 2 = 8 places",
+     "h": 0.62,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "full": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.5,
+     "m": "tube",
+     "s": 0.72,
+     "n": 3,
+     "seq": "1,2,3,4",
+     "u": 3.7,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.5,
+     "t": "1. wait: the sender sleeps, until there's space",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "2. throw the new one away (time 0)",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "3. only the newest counts: box of 1, xQueueOverwrite",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "struct": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.2,
+     "y": 3.3,
+     "w": 7.0,
+     "lines": [
+      "typedef struct {",
+      "  char     who;",
+      "  int      value;",
+      "  uint32_t time;",
+      "} Letter;"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.2"
+    },
+    {
+     "k": "fp",
+     "x": 2.4,
+     "y": 2.9,
+     "m": "bot",
+     "s": 0.75,
+     "c": "bin",
+     "n": 2,
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 2.4,
+     "y": 0.6,
+     "m": "bot",
+     "s": 0.75,
+     "c": "dec",
+     "n": 2,
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.1,
+       2.7
+      ],
+      [
+       4.4,
+       1.9
+      ]
+     ],
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.1,
+       0.8
+      ],
+      [
+       4.4,
+       1.5
+      ]
+     ],
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 5.4,
+     "y": 1.8,
+     "m": "bot",
+     "s": 0.9,
+     "c": "oct",
+     "n": 1,
+     "st": "run",
+     "at": "0.1"
+    }
+   ]
+  },
+  "isr": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.3,
+     "m": "bell",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 2.2,
+     "y": 3.2,
+     "w": 8.2,
+     "lines": [
+      "void UART_IRQHandler(void) {",
+      "  BaseType_t w = pdFALSE;",
+      "  xQueueSendFromISR(box, &c, &w);",
+      "  portYIELD_FROM_ISR(w);",
+      "}"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 2
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 3
+       },
+       1
+      ]
+     ],
+     "at": "0.1"
+    }
+   ]
+  },
+  "bigd": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.2,
+     "t": "a picture: 4,096 bytes",
+     "h": 0.54,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 1.6,
+     "t": "copy: 2 × 4,096 bytes",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 1.6,
+     "t": "address: 4 bytes",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": -3.6,
+     "y": 0.0,
+     "m": "crate",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 3.6,
+     "y": 0.0,
+     "m": "letter",
+     "s": 1.0,
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.2,
+     "m": "board",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.2,
+     "t": "global: only the last value",
+     "h": 0.42,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "fp",
+     "x": 3.6,
+     "y": 2.2,
+     "m": "tube",
+     "s": 0.5,
+     "n": 4,
+     "seq": "1,2,3",
+     "u": 3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 0.2,
+     "t": "queue: every value, and it wakes",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.8,
+     "m": "tube",
+     "s": 0.8,
+     "n": 4,
+     "seq": "1,2,3",
+     "u": 3,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "every letter goes to only one of them",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "tube",
+     "s": 0.2,
+     "n": 4,
+     "seq": "1,2,3",
+     "u": 3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "queue",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "first in, first out",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "paper",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "a copy",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "no race",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "bot",
+     "s": 0.55,
+     "c": "oct",
+     "st": "sleep",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "empty",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "the receiver sleeps",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "bucket",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "full",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "wait, drop, overwrite",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "bell",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "...FromISR",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "for interrupts",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "crate",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "big data",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "send the address",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "calc",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "One task measures. The other one draws. How does the number get from here to there? |Not over a shared number. Over a small post box, that never loses the order.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part ten. The post box. |In Free R T O S, it's called a queue.",
+   "cap": ""
+  },
+  {
+   "scene": "what",
+   "say": "A queue is a tube with a few places. One task puts numbers in on the left side. |Another one takes them out on the right side. What came in first, goes out first. Just like people, who stand in line at a shop. This is also called FIFO. First in, first out.",
+   "cap": "First in, first out"
+  },
+  {
+   "scene": "copy",
+   "say": "One thing is important. The queue doesn't take your number away. |It makes a copy, and puts the copy into the tube. |So afterwards, you can change your own number, or forget it. The letter in the box stays, as it was. Because of that, there's no race. And the kernel protects the tube itself.",
+   "cap": "The queue stores a copy: no race"
+  },
+  {
+   "scene": "sleep",
+   "say": "And now the best thing. The box is empty. What does the screen do? It sleeps. In the room blocked. It costs nothing. |The sensor puts a number in. |In this moment, the kernel wakes the screen, and gives it the number. Nobody has to ask again and again, is there something? Is there something? The data itself wakes the task.",
+   "cap": "Empty box = the receiver sleeps"
+  },
+  {
+   "scene": "code",
+   "say": "You need only three calls. |Create the box. How many places, and how big is one letter? |Send. The last number says, how long I want to wait, if the box is full. Zero means, not at all. |And receive. Here, we wait for ever, until something comes.",
+   "cap": "Create, send, receive"
+  },
+  {
+   "scene": "run",
+   "say": "Here's a real run. The sensor sends every ten milliseconds. The screen is slow. It needs twenty five for each number. The box has three places. |At zero, twenty one goes in, and comes out at once. |At twenty five, the screen comes back, and takes twenty two. But more and more numbers are waiting. |At fifty, the box is full. Twenty six doesn't fit any more. It's lost. The sending call told us so. It didn't answer, ok.",
+   "cap": "Full box: the new letter is lost"
+  },
+  {
+   "scene": "calc",
+   "say": "Would a bigger box help? Let's calculate. Every ten milliseconds one goes in, so a hundred per second. Every twenty five, one comes out. That's forty. |So in every second, sixty are too many. |No box is big enough for that. It only takes longer, until it's full. The receiver must become faster, or the sender must send less. |A box only helps against short bursts. If ten letters come within fifty milliseconds, and two are taken out in this time, you need eight places.",
+   "cap": "A box helps for bursts, not for a slow receiver"
+  },
+  {
+   "scene": "full",
+   "say": "What do you do, when it's full? You have three choices. |Wait. Then the sender sleeps, until there's a free place. Good for things, that may not get lost. |Throw it away. Good, if the next number comes soon anyway. |Or take a box with only one place, and always write over the old one. For a temperature, nobody needs the old value. That's called a mailbox.",
+   "cap": "Wait, throw away, or overwrite"
+  },
+  {
+   "scene": "struct",
+   "say": "A letter can also hold more than one number. You put several things into one packet. Who sends it, the value, and the time. |Then, many tasks can write to the same box. The receiver looks, who has sent it. This is the usual way for a screen, or for writing on a memory card. One task owns it, and everybody else sends letters.",
+   "cap": "Many senders, one owner"
+  },
+  {
+   "scene": "isr",
+   "say": "An interrupt may also send a letter. For example, when a character arrives on the serial line. |But an interrupt can't sleep. So there's a special call for it, with the ending, from I S R. It never waits. |And the last line says, if this letter has woken somebody important, then change to him now, and not only at the next tick. That's how we got our nine microseconds.",
+   "cap": "In an interrupt: only the ...FromISR calls"
+  },
+  {
+   "scene": "bigd",
+   "say": "What about something big, like a picture with four kilobytes? |If you send it as a copy, it's copied twice. Once in, once out. That takes long. |So you only send the address, with four bytes. Like a note, on which is written, the parcel stands in shelf seven. But then, you have a new rule. After sending, the sender must not touch the parcel any more.",
+   "cap": "Big data: send a pointer"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Why not just use a global variable? |If you only need the last value, and it fits in thirty two bits, that's fine. But a variable can't wake anybody. And if two values come quickly, you miss the first one. The queue does both.",
+   "cap": "A queue keeps all values, and wakes the receiver"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Can two tasks receive from the same box? |Yes. But every letter goes to only one of them, and to the more important one first. If both need the same news, make two boxes.",
+   "cap": "One letter, one receiver"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A queue is a tube. First in, first out. |It stores a copy, so there's no race. |If it's empty, the receiver sleeps for free. |If it's full, you choose. |Interrupts use their own calls. |And for big things, send the address. But sometimes, there's nothing to send. You only want to say, now! For that, we have bells.",
+   "cap": ""
+  }
+ ]
+}
