@@ -3,7 +3,7 @@ L = Lesson(__file__, "v11", "A Computer Inside the Chip: Block Design", {})
 D = lambda at="+0.0", **k: F("die", at, **{"y": 1.6, "s": 0.74, "dim": 0.7, "show": "-", **k})
 CPU = [[x, y, "dec"] for x in range(82, 92) if x not in (87,) for y in range(38, 52)]; RAM = [[95, y, "hex"] for y in range(30, 62)]
 RX = 843; Z = lambda x, y, z=1.5: [["+0.0", (x, y), z]]
-L.scene("hook", "", S(F("arty", x=-3.4, y=1.6, s=0.72, done=1, hp="chip"), M("bigchip", "0.1", x=3.6, y=2.9, s=0.9), Lb("0.1", 3.6, 0.7, "a processor", 0.5, "dec"), Lb("0.2", 3.6, -0.3, "+ memory + lamps + USB", 0.45, "bin")),
+L.scene("hook", "", S(F("arty", x=-3.4, y=1.6, s=0.72, done=1, hp="chip"), M("bigchip", "0.1", t="CPU", x=3.6, y=2.9, s=0.9), Lb("0.1", 3.6, 0.7, "a processor", 0.5, "dec"), Lb("0.2", 3.6, -0.3, "+ memory + lamps + USB", 0.45, "bin")),
   "Our chip has no processor inside. Only tables, flip-flops, memory, and roads. |But from these, we can build one. A real computer, |with memory, with lamps, with a line to your P C. And we won't write one single line of Verilog for it.")
 L.scene("title", "", title(11, "A Computer Inside the Chip", 1.0), "Part eleven. The block design. |We build a complete computer, by drawing it.")
 L.scene("why", "Why a processor, when I have an FPGA?", S(M("train", x=-4.4, y=2.8, s=1.05), Lb("+0.6", -4.4, 0.6, "own logic: very fast", 0.48, "bin"), M("cook", "0.1", x=4.2, y=2.8, s=1.05), Lb("0.1", 4.2, 0.6, "processor: does one step after another", 0.46, "dec"), Lb("0.2", 0, -1.2, "the best machine has both", 0.52, "white")),
@@ -35,7 +35,7 @@ L.doubts(
   ("Common doubt. In my list, there are no lamps, only custom. |Then your project knows only the chip, and not the board. |Go to settings, general, project device, and choose the board. After that, the lamps appear.", "The board file knows the lamps")),
  ("can I add my own Verilog to the drawing?", S(M("puzzle", x=-4.2, y=2.4, s=1.0) if 0 else M("gears", x=-4.2, y=2.4, s=1.0), Lb("0.1", 2.4, 3.0, "right click → Add Module", 0.5, "bin"), Lb("0.2", 2.4, 1.5, "part 16: your own IP with AXI", 0.44, "dec")),
   ("Common doubt. Can I put my own Verilog in the drawing? |Yes. Right click on the empty place, and choose add module. Your module appears as a block, and you connect its wires. |And later, in part sixteen, we make a real I P from it, with its own address.", "Add Module = your Verilog as a block")))
-L.scene("recap", "What you know now", tour([("bigchip", "MicroBlaze V", "a processor out of tables", "dec"), ("shelf", "local memory", "program and numbers", "hex"), ("clockgen", "clock and reset", "start in order", "red"), ("letter", "AXI", "letters with an address", "oct"), ("houses", "Address Editor", "the street map", "bin"), ("crate", "XSA", "for the software", "white")]),
+L.scene("recap", "What you know now", tour([(M("bigchip", t="CPU"), "MicroBlaze V", "a processor out of tables", "dec"), ("shelf", "local memory", "program and numbers", "hex"), ("clockgen", "clock and reset", "start in order", "red"), ("letter", "AXI", "letters with an address", "oct"), ("houses", "Address Editor", "the street map", "bin"), ("parcel", "XSA", "for the software", "white")]),
   "Let's put it together. |MicroBlaze V is a processor, built from tables. |The local memory holds its program. |Clock and reset start everybody in the right order. |A X I carries letters with addresses. |The address editor is the street map. |And the X S A file goes to the software. Our computer is ready. But it's still stupid. In the next part, we give it a program.")
 L.opening(early=["recap"])
 L.save()
