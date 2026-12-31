@@ -352,3 +352,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an161 Wien bridge oscillator | tone generator with a light bulb for a cinema film of 1940, pen that measures the salt in the water of a fish farm |
 | an162 Crystal oscillator | crystal as a scale for the 100 nm layer on glasses (1800 Hz), silver box in a USB stick (12 MHz × 40) |
 | an163 Negative resistance oscillator | radar box above a sliding door (24 GHz, 161 Hz for a walk), crossed pair in the Wi-Fi part of a phone |
+| an164 Oscillator problems | silent phase shift oscillator (220 kΩ instead of 330 kΩ), lab generator with one knob |
