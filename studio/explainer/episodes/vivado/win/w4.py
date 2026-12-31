@@ -47,7 +47,7 @@ Start RTL Component Statistics
 Start Cross Boundary and Area Optimization
 Start Technology Mapping
 Start IO Insertion"""
-W["y_log"] = main(PM, sources(sel=1, **N2) + props() + editor("blink.v", BN) + results("<div class=code style='padding:8px 18px;line-height:28px'>" + E(LOG) + "</div>", on=2), stat="Running synth_design &nbsp; <u>Cancel</u>", on="Synthesis")
+W["y_log"] = main(PM, sources(sel=1, **N2) + props() + editor("blink.v", BN) + results("<div class=code style='padding:8px 18px;line-height:28px'>" + "".join(f"<div>{E(x)}</div>" for x in LOG.split("\n")) + "</div>", on=2), stat="Running synth_design &nbsp; <u>Cancel</u>", on="Synthesis")
 done = lambda t, opts: dlg(t, 560, 400, f"<div style='padding:22px 34px;line-height:46px'>{ic('check', 26)} {t.split()[0]} successfully completed.<br><b>Next</b><br>" + "".join(rd(o, i == 1) for i, o in enumerate(opts)) + "</div>", ("Cancel", "*OK"))
 S1 = ["", "", "", "", "", "1", "27", "0", "0", "00:00:41"]
 W["y_done"] = base(s="synth_design Complete!", sv=S1, over=done("Synthesis Completed", ["Run Implementation", "Open Synthesized Design", "View Reports"]))
