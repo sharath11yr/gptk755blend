@@ -703,3 +703,8 @@ def PLLSIM(fin, T=6e-4, f0=1e5, ko=2e3, tau=5e-5, dt=1e-7, v0=2.5):
         t = i * dt; p, q = a % 1 < .5, b % 1 < .5; f = f0 + ko * (v - 2.5); v += (5 * (p != q) - v) * dt / tau; a += fin(t) * dt; b += f * dt
         for r, z in zip(R, (t, v, f, int(p), int(q))): r.append(z)
     return R
+def AMD(wave, r=1e4, c=47e-9, lab=True, src=0.0):
+    """AM detector: source - diode - C and R side by side"""
+    k = Ckt(); t = lambda s: s if lab else ""; k.AC((-6.6, 3.2), (-6.6, .4), "S", wave, nm="", vt="").gnd((-6.6, .4)).D((-6.6, 3.2), (-3.4, 3.2), "D1", nm="").wire((-3.4, 3.2), (-2.6, 3.2)).wire((-2.6, 3.2), (.2, 3.2))
+    if c: k.C((-2.6, 3.2), (-2.6, .4), "C", c, nm="", vt=t(f"{c * 1e9:g} nF"), side=-1).gnd((-2.6, .4))
+    return k.R((.2, 3.2), (.2, .4), "R", r, nm="", vt=t(eng(r, "Ω"))).gnd((.2, .4))
