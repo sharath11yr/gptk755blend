@@ -432,3 +432,13 @@ def CMP(va=3.0, r1=1e4, r2=1e4, v=12, wave=None, lab=True, ref=True, rl=1000, le
     if led: k.R((1.5, 2.2), (1.5, .7), "RL", rl, nm="", vt="").LED((1.5, .7), (1.5, -.7), "D1", nm="", vt="").gnd((1.5, -.7))
     else: k.R((1.5, 2.2), (1.5, -.4), "RL", 2000, nm="", vt="").gnd((1.5, -.4))
     return k
+def SCH(wave=None, vi=0.0, r1=1e4, r2=5e4, lim=12, lab=True, non=False, tau=2e-7):
+    """Schmitt trigger. inverting: signal at the minus input, the plus input at the divider r2 / r1 from the output. limits = +- lim · r1 / (r1 + r2)
+    non: signal over r1 to the plus input, r2 from the output; limits = +- lim · r1 / r2"""
+    k = Ckt(); t = lambda s: s if lab else ""; src = lambda x, y, z: (k.AC if wave else k.BAT)((x, y), (x, z), "S", wave or vi, nm="", vt="").gnd((x, z))
+    k.OA((-2.6, 2.8), "U1", up="-", vs=lim, A=2e4, tau=tau).wire((-1.35, 2.8), (.2, 2.8)).wire((.2, 2.8), (1.6, 2.8)).R((1.6, 2.8), (1.6, .2), "RL", 2000, nm="", vt="").gnd((1.6, .2))
+    if non:
+        k.wire((-3.75, 3.3), (-4.4, 3.3)).wire((-4.4, 3.3), (-4.4, 3.1)).gnd((-4.4, 3.1)); src(-7.0, 1.2, -1.0); k.R((-7.0, 1.2), (-4.4, 1.2), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).wire((-4.4, 1.2), (-4.4, 2.3)).wire((-4.4, 2.3), (-3.75, 2.3)).R((-4.4, 1.2), (.2, 1.2), "R2", r2, nm="", vt=t(eng(r2, "Ω")), side=-1).wire((.2, 1.2), (.2, 2.8))
+    else:
+        src(-6.6, 3.3, 1.0); k.wire((-6.6, 3.3), (-3.75, 3.3)).wire((-3.75, 2.3), (-4.4, 2.3)).wire((-4.4, 2.3), (-4.4, 1.0)).R((-4.4, 1.0), (.2, 1.0), "R2", r2, nm="", vt=t(eng(r2, "Ω")), side=-1).wire((.2, 1.0), (.2, 2.8)).R((-4.4, 1.0), (-4.4, -1.0), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).gnd((-4.4, -1.0))
+    return k

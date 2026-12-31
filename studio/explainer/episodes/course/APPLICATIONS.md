@@ -334,3 +334,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an143 V to I and I to V | current through sea water that stops rust on a ship (10 A), sound stripe at the edge of a cinema film (0.5 µA) |
 | an144 Log and antilog | signal bars of a phone (a million to one), one slider for forty microphones of a choir (36 mV = half) |
 | an145 Comparator, zero crossing | guitar tuner (9.09 ms from edge to edge), power good wire of a computer supply (4.75 to 5.25 V) |
+| an146 Schmitt trigger | scroll wheel of a mouse (light through slots), cordless drill that stops at 15 V and stays off until 17.5 V |
