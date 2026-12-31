@@ -364,3 +364,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an173 Synchronization | two pendulum clocks on one beam 1665 (hook), body clock of 24.2 h pulled by the morning light, whistle in a car radio from two converters (pin SYNC) |
 | an174 Sampling gates | ear of an ultrasound machine that closes during the 100 V scream (hook, solved), sampling oscilloscope for 10 GHz |
 | an175 Inside the 555 | roof tank pump with three wires, blinking cursor of the Apple II (555 on the main board) |
+| an176 555 astable | soil moisture sensor for a dollar (555 at some 100 kHz), beep of a truck in reverse (1 Hz switches 1300 Hz) |
