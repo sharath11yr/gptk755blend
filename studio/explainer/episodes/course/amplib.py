@@ -670,3 +670,13 @@ def T5M(v=9, ra=1e5, c=1e-5, press=None, rl=330, lab=True):
     k.R((Y, 4.4), (Y, 2.5), "RT", 1e4, nm="", vt=t("10 kΩ"), side=-1).wire((Y, 2.5), (Y, 1.2)).SW((Y, 1.2), (Y, -.4), "S", press or 0, nm="", vt="").gnd((Y, -.4)).wire((Y, 1.2), (-5.6, 1.2)).wire((-5.6, 1.2), (-5.6, -1.2)).wire((-5.6, -1.2), (-3.3, -1.2)).wire((-3.3, -1.2), (-3.3, .5)).wire((-3.3, .5), (-3.0, .5))
     k.wire((.6, .6), (1.0, .6)).C((1.0, .6), (1.0, -.8), "C5", 1e-8, nm="", vt="").gnd((1.0, -.8))
     return k.wire((.6, 1.8), (2.3, 1.8)).R((2.3, 1.8), (2.3, .5), "RL", rl, nm="", vt="").LED((2.3, .5), (2.3, -.8), "LED", nm="", vt="", col="bin").gnd((2.3, -.8))
+def T5B(v=9, s=None, r=None, lab=True):
+    """555 bistable: button ON at pin 2, button OFF at pin 4 (functions of time), pin 6 at the ground, no capacitor for time"""
+    k = Ckt(); t = lambda q: q if lab else ""; X = -5.6; U = 2.4
+    k.rail((X, 4.4), f"+{v:g} V", v, h=.4).wire((X, 4.4), (-1.8, 4.4)).wire((-1.8, 4.4), (U, 4.4)).wire((-1.8, 4.4), (-1.8, 3.4)).T555((-1.2, 1.5), "U1", rst=True, nc=True).wire((-1.2, -.4), (-1.2, -.8)).gnd((-1.2, -.8))
+    k.R((X, 4.4), (X, 2.5), "RT", 1e4, nm="", vt=t("10 kΩ"), side=-1).wire((X, 2.5), (X, .5)).SW((X, .5), (X, -1.0), "SA", s or 0, nm="", vt="").gnd((X, -1.0)).wire((X, .5), (-3.0, .5))
+    k.wire((-3.0, 1.5), (-4.3, 1.5)).gnd((-4.3, 1.5))
+    k.R((U, 4.4), (U, 3.4), "RR", 1e4, nm="", vt=t("10 kΩ")).wire((U, 3.4), (-.6, 3.4)).SW((U, 3.4), (U, 2.4), "SB", r or 0, nm="", vt="").gnd((U, 2.4))
+    k.wire((.6, .6), (1.0, .6)).C((1.0, .6), (1.0, -.8), "C5", 1e-8, nm="", vt="").gnd((1.0, -.8))
+    k.wire((.6, 1.8), (1.4, 1.8)).wire((1.4, 1.8), (1.4, .9)).wire((1.4, .9), (2.4, .9)).R((2.4, .9), (2.4, .1), "RL", 330, nm="", vt="").LED((2.4, .1), (2.4, -.9), "LED", nm="", vt="", col="bin").gnd((2.4, -.9))
+    return k

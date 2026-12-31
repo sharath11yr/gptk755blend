@@ -366,3 +366,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an175 Inside the 555 | roof tank pump with three wires, blinking cursor of the Apple II (555 on the main board) |
 | an176 555 astable | soil moisture sensor for a dollar (555 at some 100 kHz), beep of a truck in reverse (1 Hz switches 1300 Hz) |
 | an177 555 monostable | joystick of the first PC games (558, 24 to 1124 microseconds), rev counter in an old car (4 ms per spark) |
+| an178 555 bistable, PWM | dark stripes when a phone films an LED strip, laser engraver that burns a photo into wood |
