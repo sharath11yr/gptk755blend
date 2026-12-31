@@ -1,0 +1,1542 @@
+{
+ "id": "c05",
+ "title": "Inside the UART",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "parts": "Four small helpers",
+  "shift": "A shift register is a row of people",
+  "div": "Making the speed",
+  "x16": "The receiver looks 16 times",
+  "startok": "Was that really a start?",
+  "drift": "When the watches run apart",
+  "limit": "How much is allowed?",
+  "parity": "The parity bit",
+  "errors": "Three bells for trouble",
+  "take": "Who carries the letters away?",
+  "fifo": "A small waiting room",
+  "flow": "Stop! My room is full",
+  "clock": "Clock by clock: one letter A arrives",
+  "d1": "Common doubt: can the receiver find the speed alone?",
+  "d2": "Common doubt: what is a USART?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.2,
+     "m": "watch",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.2,
+     "y": 2.2,
+     "m": "watch",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.4,
+     "t": "never exactly the same",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "how much difference is allowed?",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "COMMUNICATION PROTOCOLS COMPLETE COURSE",
+   "sub": "Part 5 of 24",
+   "text": "Inside the UART",
+   "size": 1.2
+  },
+  "parts": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.2,
+     "m": "shift",
+     "s": 0.8,
+     "lsb": 1,
+     "u": 3.4,
+     "lb": [
+      "out: shift register",
+      "in: shift register",
+      "wire",
+      ""
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 0.0,
+     "m": "gears",
+     "s": 0.7,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": -1.2,
+     "t": "divider: makes the speed",
+     "h": 0.4,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 0.0,
+     "m": "counter",
+     "s": 0.7,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "counter: which bit now?",
+     "h": 0.4,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": 4.8,
+     "y": 0.0,
+     "m": "bell",
+     "s": 0.7,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": -1.2,
+     "t": "flags: I'm ready",
+     "h": 0.4,
+     "c": "hex",
+     "at": "0.4"
+    }
+   ]
+  },
+  "shift": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 2.2,
+     "m": "person",
+     "s": 0.72,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -3.8600000000000003,
+     "y": 2.2,
+     "m": "person",
+     "s": 0.72,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -2.3200000000000003,
+     "y": 2.2,
+     "m": "person",
+     "s": 0.72,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -0.7800000000000002,
+     "y": 2.2,
+     "m": "person",
+     "s": 0.72,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0.7599999999999998,
+     "y": 2.2,
+     "m": "person",
+     "s": 0.72,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 2.3,
+     "y": 2.2,
+     "m": "person",
+     "s": 0.72,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 3.84,
+     "y": 2.2,
+     "m": "person",
+     "s": 0.72,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 5.380000000000001,
+     "y": 2.2,
+     "m": "person",
+     "s": 0.72,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -4.9,
+     "y": 2.8,
+     "m": "ball",
+     "s": 0.35,
+     "c": "oct",
+     "mv": [
+      [
+       "0.2",
+       {
+        "x": -3.3600000000000003
+       },
+       26
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -3.3600000000000003,
+     "y": 2.8,
+     "m": "ball",
+     "s": 0.35,
+     "c": "dec",
+     "mv": [
+      [
+       "0.2",
+       {
+        "x": -1.8200000000000003
+       },
+       26
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -1.8200000000000003,
+     "y": 2.8,
+     "m": "ball",
+     "s": 0.35,
+     "c": "oct",
+     "mv": [
+      [
+       "0.2",
+       {
+        "x": -0.28000000000000025
+       },
+       26
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -0.28000000000000025,
+     "y": 2.8,
+     "m": "ball",
+     "s": 0.35,
+     "c": "oct",
+     "mv": [
+      [
+       "0.2",
+       {
+        "x": 1.2599999999999998
+       },
+       26
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 1.2599999999999998,
+     "y": 2.8,
+     "m": "ball",
+     "s": 0.35,
+     "c": "oct",
+     "mv": [
+      [
+       "0.2",
+       {
+        "x": 2.8
+       },
+       26
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 2.8,
+     "y": 2.8,
+     "m": "ball",
+     "s": 0.35,
+     "c": "oct",
+     "mv": [
+      [
+       "0.2",
+       {
+        "x": 4.34
+       },
+       26
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.34,
+     "y": 2.8,
+     "m": "ball",
+     "s": 0.35,
+     "c": "oct",
+     "mv": [
+      [
+       "0.2",
+       {
+        "x": 5.88
+       },
+       26
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 5.880000000000001,
+     "y": 2.8,
+     "m": "ball",
+     "s": 0.35,
+     "c": "dec",
+     "mv": [
+      [
+       "0.2",
+       {
+        "x": 7.420000000000001
+       },
+       26
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "at every beat: one place to the right",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "the last one gives his ball to the wire",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "div": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.2,
+     "m": "gears",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.3,
+     "t": "clock of the chip: 16,000,000 per second",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.4,
+     "t": "16,000,000 ÷ 115,200 = 138.9",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.5,
+     "t": "we can only take 139",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 0.4,
+     "t": "16,000,000 ÷ 139 = 115,108",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": -0.6,
+     "t": "0.08 % too slow: no problem",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "x16": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.8,
+     "m": "samp",
+     "u": 0,
+     "v": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 16,
+        "lin": 1
+       },
+       170
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "beats 8, 9, 10: three looks in the middle",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "startok": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.2,
+     "m": "waves",
+     "w": 11,
+     "u": 1,
+     "rows": [
+      [
+       "wire",
+       "111111111111111101111111111",
+       "dec"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.7,
+     "t": "very short: only a spark",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "half a bit later: still 0?  →  a real start",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "back to 1?  →  forget it",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "drift": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.6,
+     "m": "waves",
+     "w": 12,
+     "u": 1,
+     "g": 1.6,
+     "rows": [
+      [
+       "sender",
+       "10100000101",
+       "dec"
+      ]
+     ],
+     "at": "+0.3"
+    },
+    {
+     "k": "mo",
+     "x": -4.363636363636363,
+     "y": 1.55,
+     "m": "ball",
+     "s": 0.28,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -3.223636363636364,
+     "y": 1.55,
+     "m": "ball",
+     "s": 0.28,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -2.083636363636364,
+     "y": 1.55,
+     "m": "ball",
+     "s": 0.28,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -0.9436363636363643,
+     "y": 1.55,
+     "m": "ball",
+     "s": 0.28,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.1963636363636354,
+     "y": 1.55,
+     "m": "ball",
+     "s": 0.28,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 1.336363636363635,
+     "y": 1.55,
+     "m": "ball",
+     "s": 0.28,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 2.4763636363636348,
+     "y": 1.55,
+     "m": "ball",
+     "s": 0.28,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 3.6163636363636353,
+     "y": 1.55,
+     "m": "ball",
+     "s": 0.28,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.756363636363634,
+     "y": 1.55,
+     "m": "ball",
+     "s": 0.28,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 5.896363636363635,
+     "y": 1.55,
+     "m": "ball",
+     "s": 0.34,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.5,
+     "t": "every look comes a little later",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "4.5 % slower: after 9 bits it's 0.4 bits too late",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "then the next start sets the watch again",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "limit": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.3,
+     "t": "from the start to the middle of the stop bit: 9.5 bits",
+     "h": 0.48,
+     "c": "white",
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.2,
+     "t": "allowed: less than half a bit",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.1,
+     "t": "0.5 ÷ 9.5 = 5 %",
+     "h": 0.62,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "with safety: about 2 % for each side",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -3.6,
+     "y": -1.4,
+     "m": "ok",
+     "s": 0.45,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0.6,
+     "y": -1.4,
+     "t": "a quartz: 0.01 %      cheap clock in the chip: 1 %",
+     "h": 0.42,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "parity": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "train",
+     "s": 0.9,
+     "w": 12,
+     "fl": [
+      [
+       "start",
+       1,
+       "red"
+      ],
+      [
+       "0 1 0 0 0 0 0 1",
+       8,
+       "bin",
+       "+0.3",
+       "two ones"
+      ],
+      [
+       "parity",
+       1,
+       "hex",
+       "0.1",
+       "0: even"
+      ],
+      [
+       "stop",
+       1,
+       "oct"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "8N1: no parity       8E1: even       8O1: odd",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.1,
+     "t": "finds one wrong bit, but can't repair it",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "errors": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5,
+     "y": 2.6,
+     "m": "bell",
+     "s": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.6,
+     "m": "bucket",
+     "s": 0.8,
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5,
+     "y": 2.6,
+     "m": "bug",
+     "s": 0.8,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -5,
+     "y": 1.0,
+     "t": "framing error",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5,
+     "y": 0.3,
+     "t": "no stop bit found",
+     "h": 0.36,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "overrun error",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.3,
+     "t": "the old letter wasn't taken",
+     "h": 0.36,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5,
+     "y": 1.0,
+     "t": "noise, parity",
+     "h": 0.46,
+     "c": "hex",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5,
+     "y": 0.3,
+     "t": "the bits don't agree",
+     "h": 0.36,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "mostly: wrong speed, or a slow program",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "take": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5,
+     "y": 2.6,
+     "m": "person",
+     "s": 0.9,
+     "at": "+0.3"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.6,
+     "m": "bell",
+     "s": 0.9,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 5,
+     "y": 2.6,
+     "m": "porter",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -5,
+     "y": 0.8,
+     "t": "polling",
+     "h": 0.5,
+     "c": "red",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5,
+     "y": 0.1,
+     "t": "stand there and wait",
+     "h": 0.36,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "interrupt",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "a bell for every letter",
+     "h": 0.36,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5,
+     "y": 0.8,
+     "t": "DMA",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5,
+     "y": 0.1,
+     "t": "a porter fills a shelf",
+     "h": 0.36,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "11,520 letters/s: 11,520 bells, or 1 full shelf",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "fifo": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 1.8,
+     "m": "shelf",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 3.0,
+     "t": "FIFO: first in, first out",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 2.0,
+     "t": "a room for 8 or 16 letters",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 0.9,
+     "t": "16 × 87 µs = 1.4 ms time to come",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "in software: a ring buffer",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "flow": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.8,
+     "y": 1.9,
+     "m": "node",
+     "s": 1.2,
+     "t": "A",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.8,
+     "y": 1.9,
+     "m": "node",
+     "s": 1.2,
+     "t": "B",
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.4,
+       2.5
+      ],
+      [
+       3.4,
+       2.5
+      ]
+     ],
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.85,
+     "t": "data",
+     "h": 0.38,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.4,
+       1.4
+      ],
+      [
+       -3.4,
+       1.4
+      ]
+     ],
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.95,
+     "t": "RTS → CTS:  I have space / please wait",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "or as letters: XOFF = 19 stop, XON = 17 go on",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "flow control",
+     "h": 0.55,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "clock": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.6,
+     "m": "waves",
+     "w": 12,
+     "u": 0,
+     "rows": [
+      [
+       "wire",
+       "110100000101",
+       "dec"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 0.25
+       },
+       40
+      ],
+      [
+       "0.2",
+       {
+        "u": 0.92,
+        "lin": 1
+       },
+       190
+      ],
+      [
+       "0.4",
+       {
+        "u": 1
+       },
+       30
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.2,
+     "t": "0 µs: the edge. Start counting",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "13 µs: middle of bit 0.  Then every 8.7 µs",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "82 µs: middle of the stop bit. Is it 1?",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "bell: a letter is here",
+     "h": 0.46,
+     "c": "hex",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "waves",
+     "w": 11,
+     "u": 1,
+     "rows": [
+      [
+       "U",
+       "1101010101011",
+       "dec"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "the letter U = 0x55 = 01010101",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "measure one bit, and you know the speed",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.6,
+     "y": 2.0,
+     "m": "node",
+     "s": 1.2,
+     "t": "USART",
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 2.8,
+     "t": "S = synchronous",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 1.8,
+     "t": "it can also send a clock",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "shift",
+     "s": 0.26,
+     "lsb": 1,
+     "u": 3.4,
+     "lb": [
+      "",
+      "",
+      "",
+      ""
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "shift register",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "bits one by one",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "gears",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "divider",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "makes the speed",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "magnifier",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "16 beats",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "look in the middle",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "2 %",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "limit for each side",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "porter",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "DMA",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "carries letters",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "shelf",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "FIFO",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "a waiting room",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "x16",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two chips, two watches, and no wire between them for the beat. |But no watch in this world is exactly like another one. One of them is always a little faster. |So why does a U A R T work at all? And when does it stop working? Let's open the box, and look inside.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part five. |Inside the U A R T.",
+   "cap": ""
+  },
+  {
+   "scene": "parts",
+   "say": "Inside, there are only a few simple things. |The most important one is a shift register. One for sending, one for receiving. |Then a divider. It makes the right speed out of the fast clock of the chip. |A counter knows, which bit is on the wire now. |And some flags. They're small bells, which tell the processor, I'm finished, or, there's a new letter.",
+   "cap": "Shift register, divider, counter, flags"
+  },
+  {
+   "scene": "shift",
+   "say": "What is a shift register? Think of eight people in a row. |Every one has a ball in the hand. Orange is a one, blue is a zero. |Now somebody claps, and everyone gives the ball to the neighbour. |The last one has no neighbour. He puts his ball on the wire. After eight claps, all balls are gone, one after the other. That's how eight bits at once become a train of bits.",
+   "cap": "At every beat, each bit moves one place"
+  },
+  {
+   "scene": "div",
+   "say": "Now the speed. |The clock of our chip beats sixteen million times in a second. We want a hundred and fifteen thousand two hundred. |So we divide. We get a hundred and thirty eight point nine. |But the counter can only count whole beats. So we take a hundred and thirty nine. |The real speed is a hundred and fifteen thousand, one hundred and eight. It's not perfect. Less than a tenth of a percent wrong. Nobody will notice that.",
+   "cap": "Clock ÷ whole number = almost the right speed"
+  },
+  {
+   "scene": "x16",
+   "say": "Now the clever half, the receiver. It has no clock from the sender. So it makes a very fast beat of its own. |Sixteen small beats for every bit. It counts from the start edge. |At the edges of a bit, the wire is still moving. In the middle, it's calm. So it looks three times in the middle, and the majority wins. If a short spark breaks one of them, the two others are still right.",
+   "cap": "16 beats per bit, look in the middle"
+  },
+  {
+   "scene": "startok",
+   "say": "But what if there's only a spark on the wire? It looks like a start bit! |So the receiver isn't naive. |It waits for half a bit, and looks again. Is the wire still low? Then it's a real start. Is it high again? Then it was only noise, and it forgets it. Simple, but very effective.",
+   "cap": "A start must still be low after half a bit"
+  },
+  {
+   "scene": "drift",
+   "say": "Now our question. What, if the two watches are different? Let's say, the receiver is four and a half percent slower. |The first look is in the middle. The second one is a bit too late. The third one, a bit more. The mistakes add up. |At the stop bit, it's already four tenths of a bit too late. It's nearly on the edge. A little more, and it reads the neighbour. |But then comes the next start bit, and the watch starts new. That's why there are only eight bits in one packet, and not a thousand!",
+   "cap": "Mistakes add up, the start bit resets them"
+  },
+  {
+   "scene": "limit",
+   "say": "Let's calculate the limit. From the start edge to the middle of the stop bit, there are nine and a half bits. |We may be wrong by less than half a bit. |A half, divided by nine and a half. That's about five percent, for both sides together. |With some safety, engineers say, two percent for each side. |A quartz is a hundred times better than that. The cheap clock inside of a chip has around one percent. It works, but when it's very hot or cold, be careful.",
+   "cap": "About 2 % per side is the limit"
+  },
+  {
+   "scene": "parity",
+   "say": "If you want some more safety, you can add one bit after the data. |You know it from part two. Parity. Here are two ones, so the number is already even, and the extra bit is zero. |Now you can read the short names. Eight N one means eight bits, no parity, one stop. Eight E one is with even parity, eight O one with odd. |It only finds one wrong bit. It can't repair it. Then you must send the letter again.",
+   "cap": "8N1, 8E1, 8O1"
+  },
+  {
+   "scene": "errors",
+   "say": "The circuit can also tell you, what went wrong. |Framing error. There should be a stop bit, but the wire was low. Mostly, that's a wrong speed. |Overrun error. A new letter is here, but your program didn't take away the old one. It's lost. |Noise, and parity error. The bits don't agree. |When you see one of these flags, you know at once, where to look.",
+   "cap": "Framing = speed, overrun = too slow"
+  },
+  {
+   "scene": "take",
+   "say": "A new letter arrives every eighty seven millionths of a second. Who carries it away? The simplest way is, the processor stands there and waits. That's polling. A waste of time. |Better is a bell. It rings for every letter, and the processor comes quickly. |The best one is a porter. D M A. He puts every letter on a shelf in the memory, all alone. |And the processor gets only one bell, when the shelf is full, or when the wire is quiet again.",
+   "cap": "Polling, interrupt, DMA"
+  },
+  {
+   "scene": "fifo",
+   "say": "Many U A R T circuits have a small waiting room, too. |It's called FIFO. First in, first out. Like people in front of a shop. |With sixteen places, the processor has one point four milliseconds of time, until it must come. That's a lot for a processor. |And in your program, you build the same thing, but bigger. A ring buffer. We've built it in the R T O S course.",
+   "cap": "FIFO: a waiting room for letters"
+  },
+  {
+   "scene": "flow",
+   "say": "And if B is slower than A? Then the waiting room is full, and letters get lost. |So there can be a wire back. B says with it, I have space, or, please wait. These wires are called R T S and C T S. |Or you do it without a wire, with two special letters. Number nineteen says stop, number seventeen says, go on. |Both ways have the same name. Flow control.",
+   "cap": "Flow control: please wait"
+  },
+  {
+   "scene": "clock",
+   "say": "Now all together, clock by clock. A letter A arrives, at a hundred and fifteen thousand two hundred. |Time zero. The wire falls. The counter starts. Four millionths later, it looks again. Still low. A real start. |At thirteen, it's in the middle of the first bit. A one. It goes into the shift register. Then every eight point seven, the next one. |At eighty two, it's in the middle of the stop bit. High? Good. |The eight bits go into the waiting room together, and the bell rings. The processor reads sixty five. An A.",
+   "cap": "Edge, eight looks, stop, bell"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Can the receiver find out the speed alone? |Yes, some can. The sender sends the letter U. It's a perfect zigzag. The receiver measures the time between two edges, and that's exactly one bit. It's called auto baud. Boot programs use it often.",
+   "cap": "Letter U: a zigzag to measure"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. My chip has a U S A R T. Is that something else? |The S means synchronous. It can do the same as a U A R T, and it can also send a clock on an extra wire, if you want. Most people never use that.",
+   "cap": "USART = UART + optional clock"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A shift register turns eight bits into a train. |A divider makes the speed. |The receiver counts sixteen small beats, and looks in the middle. |Each watch may be about two percent wrong. |D M A carries the letters away. |And a FIFO is a waiting room. But all this only works on a short wire. What if the cable is ten metres long? Then we need more power. R S two thirty two.",
+   "cap": ""
+  }
+ ]
+}
