@@ -570,7 +570,7 @@ def MVB(ra=1e4, rb=1e4, ca=1e-5, cb=1e-5, rc=1000, v=5, kind="astable", lab=True
     monostable: resistor from collector 2 to base 1, trigger at base 2 (src); bistable: two resistors, triggers"""
     k = Ckt(); k.cst = 1e-10; t = lambda s: s if lab else ""; Y = 4.4; cu = lambda q: t(f"{q * 1e6:g} µF" if q >= 1e-6 else f"{q * 1e9:g} nF"); ro = lambda q: t(eng(q, "Ω"))
     A, B, P, Q = -6.4, 1.4, -4.1, -.9     # collectors at A, B; the base resistors come down at P (goes to base 2) and Q (goes to base 1)
-    k.rail((A, Y), f"+{v:g} V", v, h=.42).wire((A, Y), (P, Y)).wire((P, Y), (Q, Y)).wire((Q, Y), (B, Y))
+    k.rail((A, Y), f"+{v:g} V", v, h=.42); [k.wire(a, b) for a, b in ([((A, Y), (P, Y)), ((P, Y), (Q, Y)), ((Q, Y), (B, Y))] if ca else [((A, Y), (B, Y))])]
     [k.R((x, Y), (x, 3.45), n, rc, nm="", vt="").LED((x, 3.45), (x, 2.5), m, nm="", vt="", col=u) if led else k.R((x, Y), (x, 2.9), n, rc, nm="", vt="").wire((x, 2.9), (x, 2.5)) for x, n, m, u in ((A, "RC1", "L1", "red"), (B, "RC2", "L2", "bin"))]
     k.wire((A, 2.5), (A, .4)).wire((B, 2.5), (B, .4))
     k.NPN((A + .35, -.5), "Q1", nm="Q1", fl=-1, b=100, lx=A - .75).NPN((B - .35, -.5), "Q2", nm="Q2", b=100, lx=B + .75).gnd((A, -1.4)).gnd((B, -1.4))
@@ -585,4 +585,10 @@ def MNO(rb=4.7e4, ca=1e-5, rc=1000, r=1e4, v=5, press=None, lab=True, led=False)
     k, (A, B, P, Q, Y, cu, ro) = MVB(rb, rb, ca, ca, rc, v, lab=lab, led=led)
     k.C((A, 2.5), (P, 2.5), "CA", ca, nm="", vt=cu(ca), side=-1).R((Q, 2.5), (B, 2.5), "RF", r, nm="", vt=ro(r)).R((P, Y), (P, 2.5), "RB2", rb, nm="", vt=ro(rb), side=-1)
     k.wire((A, 1.3), (-7.6, 1.3)).SW((-7.6, 1.3), (-7.6, -.9), "S", press or 0, nm="", vt="").gnd((-7.6, -.9))
+    return k.wire((P, 2.5), (-.6, -.5)).wire((Q, 2.5), (-4.4, -.5))
+def BIS(r=1e4, rc=1000, v=5, p1=None, p2=None, lab=True, led=False):
+    """bistable: two transistors, each base gets its current from the other collector. Buttons p1, p2 pull collector 1 or 2 to the ground"""
+    k, (A, B, P, Q, Y, cu, ro) = MVB(r, r, 0, 0, rc, v, lab=lab, led=led)
+    k.R((A, 2.5), (P, 2.5), "R1", r, nm="", vt=ro(r)).R((Q, 2.5), (B, 2.5), "R2", r, nm="", vt=ro(r))
+    k.wire((A, 1.3), (-7.6, 1.3)).SW((-7.6, 1.3), (-7.6, -.9), "S1", p1 or 0, nm="", vt="").gnd((-7.6, -.9)).wire((B, 1.3), (2.7, 1.3)).SW((2.7, 1.3), (2.7, -.9), "S2", p2 or 0, nm="", vt="").gnd((2.7, -.9))
     return k.wire((P, 2.5), (-.6, -.5)).wire((Q, 2.5), (-4.4, -.5))
