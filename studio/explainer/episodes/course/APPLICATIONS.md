@@ -372,3 +372,5 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an181 Complete radio | pilots still talk in AM (two at once whistle), radio from a razor blade and a pencil in 1944 |
 | an182 Fault finding | swollen capacitors in computers of 2002 to 2007, Apollo 12 hit by lightning (SCE to AUX) |
 | an183 Interview diodes | coin cell that keeps the clock of an unplugged computer, diode thermometer inside a processor |
+| an184 Interview transistors | motor that starts while the controller boots (gate left alone), dozens of parallel MOSFETs in an electric car |
+| an185 Interview op-amps | microphone on a 5 V board (lifted by 2.5 V), 1 MΩ in every real integrator |
