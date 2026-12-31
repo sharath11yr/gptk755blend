@@ -1,0 +1,913 @@
+{
+ "id": "r14",
+ "title": "Timers, Sleep, and Two Cores",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "timer": "The software timer",
+  "svc": "Who calls the function?",
+  "cmp": "Example: what does it save?",
+  "stream": "Streams: for many small bytes",
+  "idle": "What does the chip do, when nobody works?",
+  "tickl": "Tickless: don't wake me every millisecond",
+  "batt": "Example: how long does the battery last?",
+  "two": "Two cores: two workers",
+  "other": "Are there other RTOS?",
+  "d1": "Common doubt: timer or vTaskDelay?",
+  "d2": "Common doubt: does the RTOS time stay exact?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.0,
+     "m": "clock",
+     "s": 1.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.0,
+     "m": "bed",
+     "s": 1.3,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.2,
+     "y": 2.0,
+     "m": "bigchip",
+     "s": 1.3,
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RTOS COMPLETE COURSE",
+   "sub": "Part 14 of 18",
+   "text": "The Extras",
+   "size": 1.2
+  },
+  "timer": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.2,
+     "m": "clock",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 2.2,
+     "y": 3.3,
+     "w": 8.4,
+     "lines": [
+      "void Blink(TimerHandle_t t) {",
+      "  toggle(LED);",
+      "}",
+      "",
+      "t = xTimerCreate(\"b\", 500, pdTRUE, 0, Blink);",
+      "xTimerStart(t, 0);"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 4
+       },
+       1
+      ]
+     ],
+     "at": "0.1"
+    }
+   ]
+  },
+  "svc": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.4,
+     "y": 2.0,
+     "m": "bot",
+     "s": 1.1,
+     "c": "hex",
+     "t": "Tmr Svc",
+     "st": "run",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -0.4,
+     "y": 2.2,
+     "m": "clock",
+     "s": 0.75,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 2.0,
+     "y": 2.2,
+     "m": "clock",
+     "s": 0.75,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.3999999999999995,
+     "y": 2.2,
+     "m": "clock",
+     "s": 0.75,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "one task for all timers: never sleep in the function!",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "cmp": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.8,
+     "m": "ram",
+     "s": 0.85,
+     "tk": [
+      [
+       "10 tasks",
+       "red",
+       11360,
+       11360,
+       "11,360 B"
+      ],
+      [
+       "10 timers",
+       "bin",
+       11360,
+       520,
+       "about 500 B"
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       90
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "10 × 1,136 = 11,360 bytes",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    }
+   ]
+  },
+  "stream": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "tube",
+     "s": 0.95,
+     "n": 7,
+     "seq": "h,e,l,l,o,-,-,-",
+     "u": 0,
+     "a": "UART",
+     "b": "Reader",
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 5,
+        "lin": 1
+       },
+       170
+      ],
+      [
+       "0.2",
+       {
+        "u": 8,
+        "lin": 1
+       },
+       90
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "idle": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.2,
+     "y": 2.0,
+     "m": "bot",
+     "s": 1.2,
+     "c": "soft",
+     "n": 0,
+     "t": "Idle",
+     "st": "run",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 2.8,
+     "t": "2,821 of 3,000 ms",
+     "h": 0.6,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 1.7,
+     "t": "≈ 94 % of the time",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "the best moment to save energy",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "tickl": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.2,
+     "m": "track",
+     "s": 0.9,
+     "tk": [
+      [
+       "normal",
+       "red"
+      ],
+      [
+       "tickless",
+       "bin"
+      ]
+     ],
+     "seg": [
+      [
+       0,
+       0,
+       0.25
+      ],
+      [
+       0,
+       1,
+       1.25
+      ],
+      [
+       0,
+       2,
+       2.25
+      ],
+      [
+       0,
+       3,
+       3.25
+      ],
+      [
+       0,
+       4,
+       4.25
+      ],
+      [
+       0,
+       5,
+       5.25
+      ],
+      [
+       0,
+       6,
+       6.25
+      ],
+      [
+       0,
+       7,
+       7.25
+      ],
+      [
+       0,
+       8,
+       8.25
+      ],
+      [
+       0,
+       9,
+       9.25
+      ],
+      [
+       0,
+       10,
+       10.25
+      ],
+      [
+       0,
+       11,
+       11.25
+      ],
+      [
+       1,
+       0,
+       0.25
+      ],
+      [
+       1,
+       11,
+       11.25
+      ]
+     ],
+     "end": 12,
+     "step": 2,
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 12,
+        "lin": 1
+       },
+       200
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 0,
+     "y": -0.5,
+     "w": 8.4,
+     "lines": [
+      "#define configUSE_TICKLESS_IDLE 1"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "0.2"
+    }
+   ]
+  },
+  "batt": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 2.0,
+     "m": "battery",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 3.5,
+     "t": "for example: 10 mA awake, 0.02 mA asleep",
+     "h": 0.46,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 2.4,
+     "t": "always awake: 1,000 mAh ÷ 10 mA = 100 h ≈ 4 days",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 1.2,
+     "t": "awake 1 %: 0.1 + 0.02 = 0.12 mA",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 0.0,
+     "t": "1,000 ÷ 0.12 = 8,333 h ≈ 347 days",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "two": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.0,
+     "y": 2.2,
+     "m": "bot",
+     "s": 0.9,
+     "c": "red",
+     "t": "Wifi",
+     "st": "run",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": -3.0,
+     "y": 2.2,
+     "m": "bot",
+     "s": 0.9,
+     "c": "soft",
+     "t": "Idle 0",
+     "st": "ready",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 3.0,
+     "y": 2.2,
+     "m": "bot",
+     "s": 0.9,
+     "c": "bin",
+     "t": "Sensor",
+     "st": "run",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 5.0,
+     "y": 2.2,
+     "m": "bot",
+     "s": 0.9,
+     "c": "oct",
+     "t": "Screen",
+     "st": "ready",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 3.9,
+     "t": "core 0",
+     "h": 0.44,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 3.9,
+     "t": "core 1",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "code",
+     "x": 0,
+     "y": 0.0,
+     "w": 11.2,
+     "lines": [
+      "xTaskCreatePinnedToCore(Sensor, \"Sensor\", 4096,",
+      "                        NULL, 2, NULL, 1);"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "0.2"
+    }
+   ]
+  },
+  "other": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.5,
+     "t": "FreeRTOS: small, free, everywhere",
+     "h": 0.5,
+     "c": "bin",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.4,
+     "t": "Zephyr: free, with many drivers",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.3,
+     "t": "ThreadX: free, in many devices",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "VxWorks, QNX: paid, space, cars, industry",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "tasks, priorities, queues, mutexes: the same everywhere",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.2,
+     "m": "clock",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.4,
+     "t": "timer: one short action",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 4.2,
+     "y": 2.2,
+     "m": "bot",
+     "s": 1.1,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.4,
+     "t": "task: work with several steps",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.2,
+     "m": "watch",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 2.6,
+     "t": "20 ppm crystal",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 1.4,
+     "t": "86,400 s × 0.00002 = 1.7 s per day",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "clock",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "software timer",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "one short action",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "twist",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "stream",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "one writer, one reader",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "bed",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "idle",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "time to sleep",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "battery",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "tickless",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "days become months",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "bigchip",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "two cores",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "really at once",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "book",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "other RTOS",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "the same ideas",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "batt",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "An alarm clock, without a task. |A chip, that sleeps, so that the battery lasts for years. |And two processors, that share the work. These are the extras, that make a good system out of a normal one.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part fourteen. The extras. |Software timers, streams, deep sleep, and two cores.",
+   "cap": ""
+  },
+  {
+   "scene": "timer",
+   "say": "A lamp should blink. Do you really need a whole task with its own stack for that? No. |You write a small function. |And you say to the kernel, call it every five hundred milliseconds. True means, again and again. False would mean, only once. This is a software timer. You can have dozens of them, and they need very little memory.",
+   "cap": "A function, called at a certain time"
+  },
+  {
+   "scene": "svc",
+   "say": "Who calls this function? You already saw it in our lists. T M R, S V C, the timer task. The kernel makes it by itself. |It takes care of all the timers, one after the other. |That's why there's an important rule. In such a function, you must never sleep, and never work for long. Otherwise, all the other timers come too late.",
+   "cap": "Timer functions: short, never sleep"
+  },
+  {
+   "scene": "cmp",
+   "say": "Is it worth it? Ten blinking lamps. |With ten tasks, each needs one thousand one hundred and thirty six bytes. We've measured that. So eleven kilobytes, for ten lamps. |With ten timers, it's about fifty bytes for each. Around five hundred. So for small, short things take a timer. For real work, take a task.",
+   "cap": "Small and short: timer. Real work: task"
+  },
+  {
+   "scene": "stream",
+   "say": "The queue has fixed letters. But what about a serial line, where the characters just keep on coming? For that, there's a stream buffer. |It's like a water pipe. Bytes run in, one after the other. |And the reader says, wake me up, when at least ten are there, or after some time. So it doesn't wake up for every single one. But only one may write, and only one may read.",
+   "cap": "Stream buffer: bytes, one writer, one reader"
+  },
+  {
+   "scene": "idle",
+   "say": "Do you remember Idle, the task with the number zero? It runs, when nobody else wants to. |In our fan project, which comes next, it had more than ninety percent of the time. The chip runs in circles, and burns energy, for nothing. |That's the best moment to save. Let the chip sleep, until the next bell rings.",
+   "cap": "Idle time = time to sleep"
+  },
+  {
+   "scene": "tickl",
+   "say": "But there's a problem. The tick rings a thousand times per second. As if somebody woke you up every minute, only to say, you can go on sleeping. |So the kernel looks into the list of sleepers. If the next one wakes up only in eleven milliseconds, it switches the tick off for this time, sleeps through, and then corrects the clock. |You need just one option for that. It's called tickless idle.",
+   "cap": "Tickless: sleep through until the next job"
+  },
+  {
+   "scene": "batt",
+   "say": "How much does it help? Let's take example numbers. The chip needs ten milliamperes awake, and zero point zero two asleep. The battery has a thousand milliampere hours. |Always awake, that's a hundred hours. Four days. |If it's awake only one percent of the time, that's zero point one on average, plus the sleep. Zero point one two. |A thousand, divided by zero point one two, is more than eight thousand hours. Almost a year. The same battery, the same program.",
+   "cap": "4 days, or almost a year"
+  },
+  {
+   "scene": "two",
+   "say": "The E S P thirty two has two cores. So for the first time, two tasks really work at the same moment. |On one core the wifi, and on the other one your sensor. |With this call, you say, on which core a task should live. The last number is the core. |But be careful. Now a high number alone doesn't protect you any more. While the important one works on core one, a less important one can run on core zero, and touch the same number. So locks are even more important here.",
+   "cap": "Two cores: two tasks really at once"
+  },
+  {
+   "scene": "other",
+   "say": "Is Free R T O S the only one? No. It's just small, free, and you find it everywhere. |Zephyr is also free, and brings many drivers with it. |ThreadX is free as well, and works in a lot of devices. |V X Works and Q N X cost money. You find them in space, in cars, and in industry. The Mars lander ran on V X Works. |But the ideas are the same in all of them. Tasks, priorities, queues, keys. If you know one, you learn the next one in a week.",
+   "cap": "Learn one, and you understand them all"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. When do I take a timer, and when a task with a delay? |If it's one short action, take a timer. If it has several steps, must wait, or takes long, take a task.",
+   "cap": "One short action: timer"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Can I use the tick as a clock? |It's as exact as your crystal. With twenty parts per million, that's up to one point seven seconds per day. For a real clock, you need the R T C, or the time from the internet.",
+   "cap": "Up to 1.7 seconds per day"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A software timer does one short action, without its own stack. |A stream carries many bytes. |When Idle runs, the chip may sleep. |With tickless, days become months. |On two cores, tasks really run at the same time. |And all the other systems use the same ideas. Now it's your turn. We'll run it on your own computer.",
+   "cap": ""
+  }
+ ]
+}

@@ -1,0 +1,1011 @@
+{
+ "id": "r15",
+ "title": "Run It Yourself: The Tools",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "qemu": "Way 1: a chip, made of software",
+  "inst": "Step 1: get the tools",
+  "build": "Step 2: choose the simple example",
+  "go": "Step 3: start it",
+  "wok": "Way 2: in the browser",
+  "cube": "Way 3: a real STM32",
+  "list": "Look inside 1: the list of all tasks",
+  "stats": "Look inside 2: who uses the time?",
+  "trace": "Look inside 3: a film of your tasks",
+  "gdb": "Look inside 4: stop the time",
+  "ex": "Three exercises for today",
+  "d1": "Common doubt: is QEMU as exact as a real chip?",
+  "d2": "Common doubt: nothing runs. Where do I look?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.0,
+     "y": 2.0,
+     "m": "laptop",
+     "s": 1.5,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 3.0,
+     "t": "no board",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 2.0,
+     "t": "no money",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 1.0,
+     "t": "a real RTOS",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RTOS COMPLETE COURSE",
+   "sub": "Part 15 of 18",
+   "text": "Run It Yourself",
+   "size": 1.2
+  },
+  "qemu": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.0,
+     "m": "laptop",
+     "s": 1.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.9,
+       2.0
+      ],
+      [
+       -0.2,
+       2.0
+      ]
+     ],
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 1.4,
+     "y": 2.0,
+     "m": "bigchip",
+     "s": 1.2,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 0.2,
+     "t": "Cortex-M3, 25 MHz",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 2.2,
+     "t": "QEMU",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "inst": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.3,
+     "w": 11.8,
+     "lines": [
+      "sudo apt install git make gcc-arm-none-eabi \\",
+      "                 libnewlib-arm-none-eabi qemu-system-arm",
+      "",
+      "git clone --recurse-submodules \\",
+      "    https://github.com/FreeRTOS/FreeRTOS.git"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 3
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "on Windows: first install WSL with Ubuntu",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "build": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.3,
+     "w": 11.8,
+     "lines": [
+      "cd FreeRTOS/FreeRTOS/Demo/CORTEX_MPS2_QEMU_IAR_GCC",
+      "",
+      "// in main.c:",
+      "#define mainCREATE_SIMPLE_BLINKY_DEMO_ONLY    1",
+      "",
+      "cd build/gcc",
+      "make"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 3
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 6
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    }
+   ]
+  },
+  "go": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.3,
+     "w": 11.8,
+     "lines": [
+      "qemu-system-arm -machine mps2-an385 -cpu cortex-m3 \\",
+      "  -kernel output/RTOSDemo.out -monitor none \\",
+      "  -nographic -serial stdio",
+      "",
+      "Message received from task",
+      "Message received from task",
+      "Message received from software timer"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 4
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 6
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "stop it with Ctrl + C",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "wok": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "screen",
+     "s": 1.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 2.2,
+     "y": 3.3,
+     "w": 8.2,
+     "lines": [
+      "void Lamp(void *p) {",
+      "  for (;;) {",
+      "    digitalWrite(2, !digitalRead(2));",
+      "    vTaskDelay(pdMS_TO_TICKS(500));",
+      "  } }",
+      "void setup() { pinMode(2, OUTPUT);",
+      "  xTaskCreate(Lamp, \"Lamp\", 2048, 0, 1, 0); }",
+      "void loop() {}"
+     ],
+     "lh": 0.5,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 6
+       },
+       1
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.0,
+     "t": "wokwi.com",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "cube": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.1,
+     "m": "bluepill",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.6,
+     "t": "STM32CubeMX",
+     "h": 0.54,
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.5,
+     "t": "1. Middleware → FREERTOS → CMSIS_V2",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.4,
+     "t": "2. SYS → Timebase Source: TIM4, not SysTick",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 0.3,
+     "t": "3. Tasks and Queues → add → generate code",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "list": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -2.8,
+     "y": 3.3,
+     "w": 7.4,
+     "lines": [
+      "vTaskList(text);",
+      "",
+      "Name     State  Prio  Stack  Num"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.1",
+       {
+        "hl": 2
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.0,
+     "y": 0.4,
+     "t": "X = running   R = ready",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.0,
+     "y": -0.4,
+     "t": "B = blocked   S = suspended",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.1,
+     "m": "magnifier",
+     "s": 1.2,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "stats": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.2,
+     "m": "lev",
+     "rows": [
+      [
+       "Idle",
+       94,
+       "white"
+      ],
+      [
+       "Screen",
+       5,
+       "oct"
+      ],
+      [
+       "Sensor",
+       1,
+       "bin"
+      ]
+     ],
+     "h": 3.4,
+     "w": 3.4,
+     "un": "%",
+     "max": 100,
+     "nh": 0.38,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "vTaskGetRunTimeStats(text);",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "trace": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "track",
+     "s": 1.0,
+     "tk": [
+      [
+       "Lamp",
+       "red"
+      ],
+      [
+       "Sensor",
+       "bin"
+      ],
+      [
+       "Screen",
+       "oct"
+      ]
+     ],
+     "seg": [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       2,
+       2,
+       10
+      ],
+      [
+       1,
+       10,
+       12
+      ],
+      [
+       2,
+       12,
+       20
+      ],
+      [
+       1,
+       20,
+       22
+      ],
+      [
+       2,
+       22,
+       23.3
+      ],
+      [
+       0,
+       23.3,
+       23.8
+      ],
+      [
+       2,
+       23.8,
+       26
+      ]
+     ],
+     "end": 30,
+     "step": 5,
+     "u": 0,
+     "ev": [
+      [
+       0,
+       23.3,
+       "button"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 26,
+        "lin": 1
+       },
+       220
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "gdb": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.1,
+     "m": "scissors",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 1.6,
+     "y": 3.3,
+     "w": 9.4,
+     "lines": [
+      "qemu-system-arm ... -s -S     // wait for me",
+      "",
+      "arm-none-eabi-gdb output/RTOSDemo.out",
+      "(gdb) target remote :1234",
+      "(gdb) break vTaskSwitchContext",
+      "(gdb) continue",
+      "(gdb) print pxCurrentTCB->pcTaskName"
+     ],
+     "lh": 0.5,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 3
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 4
+       },
+       1
+      ],
+      [
+       "0.4",
+       {
+        "hl": 6
+       },
+       1
+      ]
+     ],
+     "at": "0.1"
+    }
+   ]
+  },
+  "ex": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.2,
+     "t": "1. two lamps: 300 ms and 700 ms",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.8,
+     "t": "2. queue of 3, slow receiver: which number is lost first?",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "3. two tasks, count++: repair it with a mutex",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "scale",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 2.6,
+     "t": "logic and order: yes",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 1.5,
+     "t": "every single beat: no",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.2,
+     "t": "1. answer of xTaskCreate?",
+     "h": 0.5,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.2,
+     "t": "2. vTaskStartScheduler() called?",
+     "h": 0.5,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.2,
+     "t": "3. enough heap?   4. stack × 4",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "5. does a task with a high number never sleep?",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "laptop",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "QEMU",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "a chip in software",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "screen",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "Wokwi",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "in the browser",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "bluepill",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "CubeMX",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "a real board",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "magnifier",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "vTaskList",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "who's in which room",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "scope",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "trace",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "a film of the tasks",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "pen",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "3 exercises",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "guess, then run",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "go",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You want to try all of this, but you don't have a board? |No problem. You need no board, and no money. In ten minutes, a real R T O S is running on your own computer.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part fifteen. Run it yourself. |Four ways, and the tools, with which you can look inside.",
+   "cap": ""
+  },
+  {
+   "scene": "qemu",
+   "say": "The first way is the one, that I used for all the measurements in this course. |It's a program, that behaves like a chip. With a Cortex M three, with memory, and with interrupts. |It's called Q E M U. It's free. The program, that you run in it, is the same machine code, as for the real chip.",
+   "cap": "QEMU: a chip in your computer"
+  },
+  {
+   "scene": "inst",
+   "say": "We need three things. A compiler, that writes machine code for Arm. The software chip. And Free R T O S itself. |On Linux, this line brings the compiler and the chip. |And this line gets Free R T O S, with all its examples. The long word is important. It also brings the kernel, which lies in an extra folder. |Do you have Windows? Then first install W S L with Ubuntu. That's a Linux inside Windows, from Microsoft. Then it goes on in the same way.",
+   "cap": "Compiler + QEMU + FreeRTOS"
+  },
+  {
+   "scene": "build",
+   "say": "Go into the folder of the example. |It has a long name. In it you find the words M P S two, that's the board, and Q E M U. |Open the file main dot c, and look for this line. If there's a one, you get the simple example. With a zero, you'd get the big test. |Then build it, with make. After some seconds, you have a file with the name R T O S Demo dot out.",
+   "cap": "Folder, one setting, make"
+  },
+  {
+   "scene": "go",
+   "say": "And start it. |This says, take this board, with this core, load my file, and print here in the window. |And there it is! A task sends a letter every two hundred milliseconds, and the second task prints it. |And every two seconds, a message comes from a software timer. You know all of these parts. A queue, two tasks, and a timer. Now change the two hundred to a thousand, build it again, and look what happens.",
+   "cap": "Your first running RTOS"
+  },
+  {
+   "scene": "wok",
+   "say": "The second way is even easier. On the website Wokwi, you can put an E S P thirty two on a table, with lamps and buttons, all in the browser. |On this chip, Free R T O S is already inside. You don't have to install anything. |You only write your task, and create it in setup. Remember, here the stack is in bytes, so take two thousand and forty eight. |Press play, and the lamp blinks. Then add a second lamp with another rhythm. Now you see, that the two don't disturb each other.",
+   "cap": "Wokwi: ESP32 in the browser"
+  },
+  {
+   "scene": "cube",
+   "say": "The third way is a real board. With the program Cube M X, you click Free R T O S into your project. |Under middleware, choose the interface C M S I S version two. |And now something important. The helper library of the chip also wants to use the SysTick. But this bell belongs to the R T O S now. So give the library another timer, for example timer four. If you forget it, the program warns you. |Then add your tasks, and let it write the code. The loops are ready, you only fill them.",
+   "cap": "Give the HAL its own timer"
+  },
+  {
+   "scene": "list",
+   "say": "Now the tools for looking inside. The first one is only one call. |It writes a list of all your tasks. The name, the state, the priority, and how much stack was never used. |You know the letters. X is running now, R is ready, B is blocked, and S is suspended. This one list answers half of all the questions. Send it over the serial line once per second.",
+   "cap": "vTaskList: who's in which room?"
+  },
+  {
+   "scene": "stats",
+   "say": "The second one shows, how much time each task has used. |This is from our fan project. Idle has almost everything. The screen needs five percent, the sensor less than one. |If Idle is near zero, your chip is full. Then either something is stuck in a loop without a delay, or you need a faster chip.",
+   "cap": "Idle near 0 % = the chip is full"
+  },
+  {
+   "scene": "trace",
+   "say": "And the third one is the most beautiful one. These colored tracks, that I've shown you the whole time, you can get them from your own chip. |The programs are called SystemView, and Tracealyzer. There's also a free small one, Percepio View. They write down every switch, and draw it. |You see with your own eyes, who interrupts whom, and who waits for too long. And the example that we just built, is already prepared for it.",
+   "cap": "SystemView, Tracealyzer, Percepio View"
+  },
+  {
+   "scene": "gdb",
+   "say": "And with the debugger, you can stop the whole chip. |Start Q E M U with these two letters. Then it stands still, and waits. |The debugger connects. |Now set a stop point exactly at the place, where the kernel chooses the next task. |And ask for the name of the current one. With every continue, you see the next switch. That's the switch from part seven, live in your hands.",
+   "cap": "Watch the kernel, step by step"
+  },
+  {
+   "scene": "ex",
+   "say": "Only watching isn't enough. So here are three exercises. |First, let two lamps blink with different times. |Second, build a queue with three places, and a slow receiver. Before you start it, write down, which number will be lost first. Then compare. |Third, let two tasks count together, see how it goes wrong, and repair it. If you've done these three, you really know, what an R T O S is.",
+   "cap": "Guess first, then run it"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Can I trust such a software chip? |For the logic, and for the order of things, yes. But it doesn't count every single beat like the real chip. So our microseconds are close, but not perfect. For exact times, measure on the real board, with a pin and an oscilloscope.",
+   "cap": "Logic yes, exact beats no"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. It builds, but nothing happens. |Go through this list. Did the create call say yes? Was the scheduler started? Is there enough heap? Is the stack big enough? And is there a task with a high number, that never sleeps? With these five, you find almost everything.",
+   "cap": "Five questions find almost everything"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |With Q E M U, you need no board. |With Wokwi, you only need a browser. |With Cube M X, it runs on a real chip. |The list shows, who's in which room. |The trace shows the film. |And three exercises wait for you. In the next part, you'll learn how to plan a system, before you write a single line.",
+   "cap": ""
+  }
+ ]
+}
