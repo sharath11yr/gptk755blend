@@ -506,3 +506,20 @@ def APF(wave, r=1e4, c=16e-9, r1=1e4, lab=True, tau=1e-9):
     k.AC((-7.1, 2.6), (-7.1, .4), "S", wave, nm="", vt="").gnd((-7.1, .4)).wire((-7.1, 2.6), (-5.9, 2.6)).R((-5.9, 2.6), (-3.7, 2.6), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).wire((-3.7, 2.6), (-2.75, 2.6)).wire((-3.7, 2.6), (-3.7, 4.0)).R((-3.7, 4.0), (.4, 4.0), "R2", r1, nm="", vt=t(eng(r1, "Ω"))).wire((.4, 4.0), (.4, 2.1))
     k.wire((-5.9, 2.6), (-5.9, 1.6)).R((-5.9, 1.6), (-3.7, 1.6), "R3", r, nm="", vt=t(eng(r, "Ω")), side=-1).wire((-3.7, 1.6), (-2.75, 1.6)).C((-3.7, 1.6), (-3.7, -.4), "C1", c, nm="", vt=t(f"{c * 1e9:g} nF")).gnd((-3.7, -.4))
     return k.OA((-1.6, 2.1), "U1", up="-", vs=14, A=2e5, tau=tau).wire((-.35, 2.1), (.4, 2.1)).wire((.4, 2.1), (1.9, 2.1)).R((1.9, 2.1), (1.9, -.3), "RL", 2000, nm="", vt="").gnd((1.9, -.3))
+import cmath
+def LPB(kind="bu", n=4, rip=1.0):
+    """low-pass prototype, corner 1 rad/s: list of (w0, Q) pairs (even n) for bu(tterworth), ch(ebyshev, rip dB), be(ssel, n = 4, corner at 71 %)"""
+    if kind == "be": return [(1.4302, .5219), (1.6034, .8055)]
+    e = math.sqrt(10 ** (rip / 10) - 1); a = math.asinh(1 / e) / n if kind == "ch" else None; o = []
+    for i in range(n // 2):
+        th = math.pi * (2 * i + 1) / (2 * n); p = complex(-math.sin(th), math.cos(th)) if a is None else complex(-math.sinh(a) * math.sin(th), math.cosh(a) * math.cos(th)); o.append((abs(p), abs(p) / (-2 * p.real)))
+    return o
+def LPM(ps, x): return math.prod(1 / math.sqrt((1 - (x / w) ** 2) ** 2 + (x / w / q) ** 2) for w, q in ps)
+def LPS(ps, T, n, u=lambda t: 1.0, sub=20):
+    """time response of the cascade to u(t), n+1 points"""
+    dt = T / n / sub; st = [[0.0, 0.0] for _ in ps]; o = [0.0]
+    for i in range(n * sub):
+        v = u(i * dt)
+        for s, (w, q) in zip(st, ps): s[1] += dt * (w * w * (v - s[0]) - w / q * s[1]); s[0] += dt * s[1]; v = s[0]
+        if (i + 1) % sub == 0: o.append(v)
+    return o

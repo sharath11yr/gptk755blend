@@ -339,3 +339,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an148 Peak detector, sample and hold | digital torque wrench for wheel nuts (118 N m), oxygen clip on a finger (red and infrared take turns) |
 | an149 Active low-pass, high-pass | drone whose motors shake its own sensor (200 Hz, corner 40 Hz), wall filter when a doctor listens to blood (32 Hz and 1600 Hz) |
 | an150 Band-pass, notch, all-pass | two tones of the 5 on a phone (770 and 1336 Hz), box that stops a whistling microphone (notch 160 Hz wide) |
+| an151 Butterworth, Chebyshev, Bessel, order | DSL box between phone and wall (voice 3.4 kHz, internet from 25 kHz), oscilloscope that must not ring; compact disc: order 37 or 4 |
