@@ -370,3 +370,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an179 Function generator | chorus pedal (triangle moves a delay of 4 to 8 ms), new battery material tested with 0.1 mV per second |
 | an180 Phase locked loop | FM radio with typed station (N = 911, 983, 1064), solar inverter that gets in step with the grid |
 | an181 Complete radio | pilots still talk in AM (two at once whistle), radio from a razor blade and a pencil in 1944 |
+| an182 Fault finding | swollen capacitors in computers of 2002 to 2007, Apollo 12 hit by lightning (SCE to AUX) |
