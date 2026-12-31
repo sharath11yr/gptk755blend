@@ -331,3 +331,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an140 Subtractor, instrumentation amplifier | watts of a cyclist from four foil strips in the pedal arm (21 N·m, 200 W), water meter without moving parts (magnet, 1 mV) |
 | an141 Integrator | rope coil around a welding cable (10 000 A), phone battery that counts its charge (0.01 Ω, 63 %) |
 | an142 Differentiator | heat detector in a kitchen (8 °C per minute), car window that feels a hand (motor current 5 A, 20 ms) |
+| an143 V to I and I to V | current through sea water that stops rust on a ship (10 A), sound stripe at the edge of a cinema film (0.5 µA) |

@@ -351,7 +351,8 @@ def NIV(vi=1.0, r1=1000, r2=9000, A=2e5, lim=14, lab=True, wave=None, rs=0, rl=2
     if rs: c.R((-7.0, 3.5), a, "RS", rs, nm="", vt=t(eng(rs, "Ω")))
     else: c.wire((-7.0, 3.5), a)
     if not oa: return c.wire(a, (1.9, 3.5)).R((1.9, 3.5), (1.9, .4), "RL", rl, nm="", vt=t(eng(rl, "Ω"))).gnd((1.9, .4))
-    c.wire(a, (-3.65, 3.5)).OA((-2.5, 3.0), "U1", up="+", vs=lim, A=A, tau=1e-12).wire((-1.25, 3.0), (X, 3.0)).wire((X, 3.0), (1.9, 3.0)).R((1.9, 3.0), (1.9, -.6), "RL", rl, nm="", vt=t(eng(rl, "Ω")) if rs else "").gnd((1.9, -.6))
+    c.wire(a, (-3.65, 3.5)).OA((-2.5, 3.0), "U1", up="+", vs=lim, A=A, tau=1e-12).wire((-1.25, 3.0), (X, 3.0))
+    if rl: c.wire((X, 3.0), (1.9, 3.0)).R((1.9, 3.0), (1.9, -.6), "RL", rl, nm="", vt=t(eng(rl, "Ω")) if rs else "").gnd((1.9, -.6))
     if r1: c.R((X, 3.0), (X, 1.2), "R2", r2, nm="", vt=t(eng(r2, "Ω"))).R((X, 1.2), (X, -.6), "R1", r1, nm="", vt=t(eng(r1, "Ω"))).gnd((X, -.6)).wire((X, 1.2), (-3.65, 1.2)).wire((-3.65, 1.2), (-3.65, 2.5))
     else: c.wire((X, 3.0), (X, 1.2)).wire((X, 1.2), (-3.65, 1.2)).wire((-3.65, 1.2), (-3.65, 2.5))
     return c
@@ -398,3 +399,14 @@ def DFT(wave, rf=1e4, c=1e-7, rs=0, lim=14, A=2e5, lab=True):
     if rs: k.R((-6.8, 2.1), (a, 2.1), "RS", rs, nm="", vt=t(eng(rs, "Ω")))
     k.C((a, 2.1), (-3.5, 2.1), "C1", c, nm="", vt=t(cu(c))).wire((-3.5, 2.1), (-2.65, 2.1)).wire((-3.5, 2.1), (-3.5, 3.9)).R((-3.5, 3.9), (.6, 3.9), "RF", rf, nm="", vt=t(eng(rf, "Ω"))).wire((.6, 3.9), (.6, 1.6)).wire((-.25, 1.6), (.6, 1.6)).wire((.6, 1.6), (1.7, 1.6)).R((1.7, 1.6), (1.7, -.6), "RL", 2000, nm="", vt="").gnd((1.7, -.6))
     return k.wire((-2.65, 1.1), (-3.1, 1.1)).wire((-3.1, 1.1), (-3.1, .3)).gnd((-3.1, .3))
+def VIT(vi=1.0, re=100, rl=200, v=12, b=150, wave=None, lab=True, A=2e5):
+    """voltage to current with a transistor: vi - plus input, output - base, RE at the emitter back to the minus input, load RL between the supply and the collector"""
+    k = Ckt(); t = lambda s: s if lab else ""
+    k.OA((-3.2, 1.9), "U1", up="+", vs=v, lo=0, A=A, tau=1e-12); (k.AC if wave else k.BAT)((-6.6, 2.4), (-6.6, .1), "S", wave or vi, nm="", vt=t(f"{vi:g} V") if not wave else "").gnd((-6.6, .1)).wire((-6.6, 2.4), (-4.35, 2.4))
+    k.NPN((-.4, 1.9), "Q1", nm="", b=b, lab=False).wire((-1.95, 1.9), (-1.3, 1.9)).rail((-.05, 4.7), f"+{v:g} V", v, h=.4).R((-.05, 4.7), (-.05, 2.8), "RL", rl, nm="", vt=t(eng(rl, "Ω")))
+    return k.wire((-.05, 1.0), (-.05, .7)).R((-.05, .7), (-.05, -1.0), "RE", re, nm="", vt=t(eng(re, "Ω"))).gnd((-.05, -1.0)).wire((-.05, .7), (-4.8, .7)).wire((-4.8, .7), (-4.8, 1.4)).wire((-4.8, 1.4), (-4.35, 1.4))
+def IVC(i=1e-6, rf=1e6, lim=14, lab=True, A=2e5):
+    """current to voltage: a current source at the minus input, RF back from the output. out = - i · RF (the source pulls the current out of the input: + )"""
+    k = Ckt(); t = lambda s: s if lab else ""
+    k.OA((-1.7, 1.6), "U1", up="-", vs=lim, A=A, tau=1e-12).I((-5.8, 2.1), (-5.8, -.2), "S", i, nm="", vt=t(eng(i, "A")), side=-1).gnd((-5.8, -.2)).wire((-5.8, 2.1), (-3.7, 2.1)).wire((-3.7, 2.1), (-2.85, 2.1)).wire((-3.7, 2.1), (-3.7, 3.9)).R((-3.7, 3.9), (.4, 3.9), "RF", rf, nm="", vt=t(eng(rf, "Ω"))).wire((.4, 3.9), (.4, 1.6)).wire((-.45, 1.6), (.4, 1.6)).wire((.4, 1.6), (1.6, 1.6)).R((1.6, 1.6), (1.6, -.6), "RL", 2000, nm="", vt="").gnd((1.6, -.6))
+    return k.wire((-2.85, 1.1), (-3.3, 1.1)).wire((-3.3, 1.1), (-3.3, .3)).gnd((-3.3, .3))
