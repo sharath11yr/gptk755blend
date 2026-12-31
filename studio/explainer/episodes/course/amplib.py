@@ -391,3 +391,10 @@ def ITG(vi=1.0, r=1e5, c=1e-6, rp=None, sw=None, lim=14, A=2e5, lab=True, wave=N
     if rp: k.wire((-3.9, 3.4), (-3.9, 4.6)).R((-3.9, 4.6), (.3, 4.6), "RP", rp, nm="", vt=t(eng(rp, "Ω"))).wire((.3, 4.6), (.3, 3.4))
     if sw: k.wire((-3.9, 3.4), (-3.9, 4.6)).SW((-3.9, 4.6), (.3, 4.6), "SW", sw, lab=False).wire((.3, 4.6), (.3, 3.4))
     return k.wire((-3.05, 1.1), (-3.5, 1.1)).wire((-3.5, 1.1), (-3.5, .3)).gnd((-3.5, .3))
+def DFT(wave, rf=1e4, c=1e-7, rs=0, lim=14, A=2e5, lab=True):
+    """differentiator: source - (RS) - C1 - minus input, RF back from the output"""
+    k = Ckt(); t = lambda s: s if lab else ""; cu = lambda q: (f"{q * 1e6:g} µF" if q >= 1e-6 else f"{q * 1e9:g} nF"); a = -5.2 if rs else -6.8
+    k.OA((-1.5, 1.6), "U1", up="-", vs=lim, A=A, tau=1e-12).AC((-6.8, 2.1), (-6.8, -.2), "S", wave, nm="", vt="").gnd((-6.8, -.2))
+    if rs: k.R((-6.8, 2.1), (a, 2.1), "RS", rs, nm="", vt=t(eng(rs, "Ω")))
+    k.C((a, 2.1), (-3.5, 2.1), "C1", c, nm="", vt=t(cu(c))).wire((-3.5, 2.1), (-2.65, 2.1)).wire((-3.5, 2.1), (-3.5, 3.9)).R((-3.5, 3.9), (.6, 3.9), "RF", rf, nm="", vt=t(eng(rf, "Ω"))).wire((.6, 3.9), (.6, 1.6)).wire((-.25, 1.6), (.6, 1.6)).wire((.6, 1.6), (1.7, 1.6)).R((1.7, 1.6), (1.7, -.6), "RL", 2000, nm="", vt="").gnd((1.7, -.6))
+    return k.wire((-2.65, 1.1), (-3.1, 1.1)).wire((-3.1, 1.1), (-3.1, .3)).gnd((-3.1, .3))
