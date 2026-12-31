@@ -12,6 +12,10 @@ def _cues(s):
     yield from (c[0] for c in s.get("cam", []))
 class Lesson(_m.Lesson):
     def scene(self, i, title, stage, say, key=None, **k):
+        big = [q for q in stage.get("o", []) if q.get("m") == "arty" and max([q.get("s", 1)] + [m[1].get("s", 0) for m in q.get("mv", [])]) > 1.05]
+        if big and self.ep["id"][:1] == "b" or big and self.ep["id"] == "f00":   # the white board fills the picture: names get a dark plate in front of it
+            for q in stage["o"]:
+                if q["k"] == "lbl": q.update(k="fp", m="plate", z=2.4, s=0.86, x=round(q["x"] * 0.86, 2), y=round((q["y"] - 1.4) * 0.86 + 1.4, 2), pop=0)
         super().scene(i, title, stage, (say, key) if key else say)
         if key:
             for q in stage.get("o", []):
