@@ -1,0 +1,865 @@
+{
+ "id": "p07",
+ "title": "The Memory Card: Electrons in Prison",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "in": "Where does it go?",
+  "open": "Inside the card",
+  "trap": "One cell: a prison for electrons",
+  "levels": "Three bits in one prison",
+  "tower": "Cells in a skyscraper",
+  "erase": "You can't just write over it",
+  "wear": "Example: how long does it last?",
+  "speed": "How fast is it?",
+  "buy": "Which card should I buy?",
+  "ssd": "The big brother: the SSD",
+  "parts": "What's on the card of the Pi?",
+  "d1": "Common doubt: my card broke. Why?",
+  "d2": "Common doubt: is flash the same as RAM?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.8,
+     "m": "sdcard",
+     "s": 1.6,
+     "rx": -0.4,
+     "till": "0.1",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "sdopen",
+     "v": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "v": 1
+       },
+       70
+      ]
+     ],
+     "rx": -0.9,
+     "ry": 0.1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.9,
+     "t": "10 years without power",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RASPBERRY PI COMPLETE COURSE",
+   "sub": "Part 7 of 24",
+   "text": "The Memory Card",
+   "size": 1.2
+  },
+  "in": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "rpi5",
+     "s": 1.0,
+     "rx": 0,
+     "ry": 3.14159,
+     "sd": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "sd": 1
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "open": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "sdopen",
+     "v": 1,
+     "ctl": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "ctl": 1
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "ctl": 0,
+        "run": 1
+       },
+       1
+      ]
+     ],
+     "rx": -0.9,
+     "ry": 0.1,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "trap": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "fet",
+     "s": 1.0,
+     "on": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "on": 1,
+        "jump": 1
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "trapped electrons: the switch opens later",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "levels": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.8,
+     "m": "steps",
+     "w": 10,
+     "h": 3.4,
+     "lv": 8,
+     "v": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1
+       },
+       120
+      ]
+     ],
+     "nm": [
+      "000",
+      "001",
+      "010",
+      "011",
+      "100",
+      "101",
+      "110",
+      "111"
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "2 × 2 × 2 = 8 levels = 3 bits",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "tower": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.3,
+     "m": "nand",
+     "rx": 0.3,
+     "ry": -0.4,
+     "mv": [
+      [
+       "0.1",
+       {
+        "lit": 6
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "lit": 2
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "erase": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.2,
+     "m": "eraser",
+     "s": 1.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.2,
+     "t": "write: one page, for example 16 kB",
+     "h": 0.46,
+     "c": "bin",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.1,
+     "t": "delete: a whole block, several MB",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.0,
+     "t": "one small change → a new page somewhere else",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "each cell survives only some thousand deletes",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "wear": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.4,
+     "t": "card: 64 GB, each cell 1,000 times (example)",
+     "h": 0.48,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.3,
+     "t": "64 × 1,000 = 64,000 GB can be written",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.1,
+     "t": "10 GB per day → 6,400 days ≈ 17 years",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "but: many tiny writes cost 10 times more",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "speed": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.8,
+     "m": "lev",
+     "rows": [
+      [
+       "card, Pi 4",
+       50,
+       "oct"
+      ],
+      [
+       "card, Pi 5",
+       104,
+       "bin"
+      ],
+      [
+       "SSD, PCIe ×1",
+       500,
+       "red"
+      ]
+     ],
+     "h": 4.0,
+     "w": 3.6,
+     "max": 500,
+     "un": "MB/s",
+     "nh": 0.36,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.0,
+     "t": "highest speed of the connection",
+     "h": 0.38,
+     "c": "soft",
+     "at": "0.1"
+    }
+   ]
+  },
+  "buy": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.1,
+     "m": "magnifier",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.2,
+     "t": "32 GB or more",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 2.1,
+     "t": "A1 or A2: good with small files",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 1.0,
+     "t": "a known maker, a known shop",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "ssd": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 7.93,
+     "y": 0.59,
+     "m": "rpi5",
+     "s": 2.0,
+     "rx": -0.5,
+     "z": 0.5,
+     "hp": "pcie",
+     "mv": [
+      [
+       "0.1",
+       {
+        "rt": [
+         [
+          [
+           [
+            3.8,
+            24
+           ],
+           [
+            20,
+            28
+           ],
+           [
+            33,
+            32
+           ]
+          ],
+          "dec"
+         ]
+        ]
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "parts": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.6,
+     "m": "lev",
+     "rows": [
+      [
+       "start: FAT",
+       0.5,
+       "dec"
+      ],
+      [
+       "Linux: ext4",
+       31,
+       "bin"
+      ]
+     ],
+     "h": 3.6,
+     "w": 4.4,
+     "max": 31,
+     "un": "GB",
+     "nh": 0.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.8,
+     "t": "two rooms on one card",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "warn",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 3.0,
+     "t": "plug pulled while writing",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 2.0,
+     "t": "weak power supply",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 1.0,
+     "t": "fake or very cheap card",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": -0.2,
+     "t": "→ always make a copy!",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "safe",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.1,
+     "t": "flash: stays",
+     "h": 0.46,
+     "c": "bin",
+     "at": "+0.4"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.1,
+     "m": "bucket",
+     "s": 1.2,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.1,
+     "t": "RAM: leaks, but fast",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "sdopen",
+     "s": 0.3,
+     "v": 1,
+     "rx": -0.9,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "the card",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "controller + chips",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "safe",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "one cell",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "trapped electrons",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "calc",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "8 levels",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "3 bits per cell",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "eraser",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "blocks",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "deleted all at once",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "gears",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "wear levelling",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "all cells age together",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "train",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "SSD",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "up to 500 MB/s",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "speed",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "As big as a fingernail, and thinner than a coin. The whole Linux, all your programs, and your photos fit on it. |Let's break it open. Inside are memory chips, thin like paper, stacked like stairs. |And they remember everything for years, without any power. How can a stone remember something?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part seven. The memory card. |And its big brother, the S S D.",
+   "cap": ""
+  },
+  {
+   "scene": "in",
+   "say": "Turn the Pi over. On the back, there's a flat metal slot. |The card goes in there, with the golden contacts to the board. The Pi has no disk inside. This card is its disk. Without it, the Pi doesn't know, what to do. With another card, it's another computer. You can have one card for a robot, and one for games.",
+   "cap": "The card is the disk of the Pi"
+  },
+  {
+   "scene": "open",
+   "say": "Inside, there are only two kinds of things. |The small one is a controller. That's a tiny computer of its own! It talks with the Pi, corrects mistakes, and decides, where everything is stored. |The big ones are the memory chips. Thin golden wires, thinner than a hair, connect all of them.",
+   "cap": "A small computer + thin memory chips"
+  },
+  {
+   "scene": "trap",
+   "say": "Now one single cell. It's a transistor, a switch, like you know it. But with one extra thing. Under the gate, there's a small island, with glass all around. |With a high voltage, electrons are shot through the glass onto the island. Then the voltage is gone, and they can't get out any more. They're trapped, for years. And they block the switch a little. So the chip can feel, if somebody is in the prison. That's the bit.",
+   "cap": "Trapped electrons = stored bit"
+  },
+  {
+   "scene": "levels",
+   "say": "Now it gets clever. You don't only ask, is it empty or full? |You ask, how full? With eight different levels. |Two times two times two is eight. So one single cell stores three bits. That's why the cards are so cheap. But the levels lie close together. So reading takes longer, and small mistakes happen. The controller must correct them all the time.",
+   "cap": "8 levels in one cell = 3 bits"
+  },
+  {
+   "scene": "tower",
+   "say": "For more space, the cells are stacked upwards. |Every plate here is one floor with cells. Thin holes go from the top down to the bottom, and at every crossing, there's one cell. |In real chips, that's more than a hundred floors. Our picture only shows a few. It's a skyscraper, but it's thinner than a sheet of paper.",
+   "cap": "More than 100 floors of cells"
+  },
+  {
+   "scene": "erase",
+   "say": "But this memory has a strange rule. You can write one page. |But you can only delete a whole block with hundreds of pages. Like a notebook, where you can only tear out a whole chapter. |So if you change one letter, the controller writes a new page at another place, and marks the old one as old. Later, it cleans up. |And every time, when electrons are shot through the glass, it suffers a bit. After some thousand times, the cell is worn out.",
+   "cap": "Write pages, delete blocks"
+  },
+  {
+   "scene": "wear",
+   "say": "Is that bad? Let's calculate with an example. Sixty four gigabytes, and every cell survives a thousand times. |So you can write sixty four thousand gigabytes. |With ten gigabytes per day, that's more than seventeen years. |But if a program writes a tiny line into a file every second, the controller has to move whole pages for that. This can cost ten times more. The controller also spreads the work, so that all cells get old at the same speed. That's called wear levelling.",
+   "cap": "Wear levelling: all cells age together"
+  },
+  {
+   "scene": "speed",
+   "say": "How fast can it be? In the Pi four, the way to the card can carry up to fifty megabytes per second. In the Pi five, it's twice as fast. A hundred and four. |And with a real S S D on the flat plug at the edge, up to five hundred. |But for Linux, something else is even more important. Not one big file, but thousands of tiny ones, from everywhere. There, an S S D is many times faster. The Pi feels like a new one.",
+   "cap": "104 MB/s for the card, 500 for the SSD"
+  },
+  {
+   "scene": "buy",
+   "say": "So which card do you take? |Thirty two gigabytes are fine for the beginning. |Look for the letter A, with a one or a two. It means, the card was tested with many small files. That's exactly, what Linux needs. |And buy it in a shop, that you know. There are many fake cards. They say, that they have a lot of space, and after some gigabytes, they forget everything.",
+   "cap": "A1 or A2, from a shop you trust"
+  },
+  {
+   "scene": "ssd",
+   "say": "At the left edge, the Pi five has this flat plug. It's the direct way into the main chip. It's called P C I express. |With a small board and a flat cable, you connect an S S D there, the same kind as in a laptop. Inside is the same flash memory, but with a much better controller, and with many chips, that work at the same time. If your Pi runs day and night, that's the best choice.",
+   "cap": "PCIe: an SSD directly at the main chip"
+  },
+  {
+   "scene": "parts",
+   "say": "When Linux is on the card, it's divided into two rooms. |A small one, with about half a gigabyte. There lies everything for the start. The kernel, and a file with settings. Your Windows computer can also read this room. |And a big one with the rest. The programs, and your own files. Windows can't read this one, and wants to format it. Don't let it do that!",
+   "cap": "A small start room, and a big Linux room"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Why do so many people say, that cards break? |Mostly, the plug was pulled out during writing. Or the power supply was too weak. Or the card was a fake. So shut down properly, take a good supply, and make a copy of everything, that's important to you.",
+   "cap": "Shut down, good supply, make copies"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Both store electrons. So what's the difference? |In flash, they sit behind glass walls. They stay for years, but getting in is slow and hard. In RAM, they sit in an open bucket. Quick in, quick out, but they run away.",
+   "cap": "Glass prison, or open bucket"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A card is a small computer with thin memory chips. |A bit is a group of trapped electrons. |Eight levels make three bits in one cell. |You write pages, but you delete whole blocks. |The controller lets all cells age together. |And an S S D is the faster brother. Now the Pi can think, and remember. But how does it talk with the world?",
+   "cap": ""
+  }
+ ]
+}

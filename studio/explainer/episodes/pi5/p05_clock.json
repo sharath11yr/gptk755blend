@@ -1,0 +1,952 @@
+{
+ "id": "p05",
+ "title": "The Heartbeat: Crystal and Clock",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Why does a computer need a beat?",
+  "xtal": "The stone that swings",
+  "where": "Several hearts on one board",
+  "half": "Example: why 32,768?",
+  "pll": "The trick: a fast follower",
+  "mul": "Example: from 54 MHz to 2.4 GHz",
+  "tree": "The beat must arrive everywhere",
+  "many": "Everyone gets their own speed",
+  "change": "The beat follows the work",
+  "cmd": "Look at the beat of your Pi",
+  "d1": "Common doubt: does a double beat make it twice as fast?",
+  "d2": "Common doubt: can I make it faster myself?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "waves",
+     "w": 11,
+     "rows": [
+      [
+       "clock",
+       "0101010101010101",
+       "red"
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "+0.3",
+       {
+        "u": 1
+       },
+       110
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "2,400,000,000 beats per second",
+     "h": 0.7,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "in one beat, light flies only 12.5 cm",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RASPBERRY PI COMPLETE COURSE",
+   "sub": "Part 5 of 24",
+   "text": "The Heartbeat",
+   "size": 1.25
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.2,
+     "m": "person",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -2.8,
+     "y": 2.2,
+     "m": "person",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -0.5999999999999996,
+     "y": 2.2,
+     "m": "person",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.2,
+     "m": "bell",
+     "s": 1.2,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "one beat: everybody takes one step",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "xtal": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "xtal",
+     "s": 1.2,
+     "lid": 0,
+     "on": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "lid": 1
+       },
+       50
+      ],
+      [
+       "0.2",
+       {
+        "on": 1
+       },
+       30
+      ]
+     ],
+     "rx": 0.4,
+     "ry": -0.5,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.9,
+     "t": "quartz: voltage bends it, bending makes voltage",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "where": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 2.1,
+     "y": 2.28,
+     "m": "rpi5",
+     "s": 1.7,
+     "rx": -0.5,
+     "z": -0.42,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hp": "soc"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hp": "rp1"
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hp": "pmic"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": -3.82,
+     "y": 2.73,
+     "t": "main chip: 54 MHz",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1",
+     "m": "plate",
+     "z": 2.9,
+     "s": 0.83,
+     "pop": 0
+    },
+    {
+     "k": "fp",
+     "x": 3.82,
+     "y": 2.73,
+     "t": "RP1: 50 MHz",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2",
+     "m": "plate",
+     "z": 2.9,
+     "s": 0.83,
+     "pop": 0
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": -1.09,
+     "t": "small clock: 32,768 Hz",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3",
+     "m": "plate",
+     "z": 2.9,
+     "s": 0.83,
+     "pop": 0
+    }
+   ]
+  },
+  "half": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.4,
+     "t": "32,768 → 16,384 → 8,192 → 4,096 → 2,048",
+     "h": 0.5,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.3,
+     "t": "→ 1,024 → 512 → 256 → 128 → 64 → 32",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.2,
+     "t": "→ 16 → 8 → 4 → 2 → 1",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "halved 15 times = exactly 1 second",
+     "h": 0.64,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "2 × 2 × 2 ... (15 times) = 32,768",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "pll": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 3.4,
+     "t": "crystal: slow, exact",
+     "h": 0.42,
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "fp",
+     "x": -4.4,
+     "y": 2.2,
+     "m": "waves",
+     "w": 4.0,
+     "g": 1.0,
+     "rows": [
+      [
+       "",
+       "00001111",
+       "oct"
+      ]
+     ],
+     "u": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 3.4,
+     "t": "oscillator: fast, but not exact",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 4.4,
+     "y": 2.2,
+     "m": "waves",
+     "w": 4.6,
+     "g": 1.0,
+     "rows": [
+      [
+       "",
+       "0101010101010101",
+       "red"
+      ]
+     ],
+     "u": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.4,
+       1.2
+      ],
+      [
+       4.4,
+       -0.5
+      ],
+      [
+       1.6,
+       -0.5
+      ]
+     ],
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.5,
+     "m": "plate",
+     "s": 0.7,
+     "w": 3.0,
+     "h": 0.9,
+     "t": "count and compare",
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.4,
+       1.2
+      ],
+      [
+       -4.4,
+       -0.5
+      ],
+      [
+       -1.6,
+       -0.5
+      ]
+     ],
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0,
+       2.2
+      ],
+      [
+       1.7,
+       2.2
+      ]
+     ],
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "too slow? faster!   too fast? slower!",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "mul": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.0,
+     "t": "2,400 MHz ÷ 54 MHz = 44.4",
+     "h": 0.66,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.5,
+     "t": "1 beat of the crystal ≈ 44 beats of the core",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "1 ÷ 2,400,000,000 = 0.42 ns",
+     "h": 0.56,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "0.3 m per ns × 0.42 ns = 12.5 cm",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "tree": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "city",
+     "s": 0.85,
+     "rx": -0.35,
+     "ld": 0.05,
+     "mv": [
+      [
+       "0.1",
+       {
+        "ld": 0.5
+       },
+       40
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "many": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.8,
+     "m": "lev",
+     "rows": [
+      [
+       "cores",
+       2400,
+       "red"
+      ],
+      [
+       "GPU",
+       960,
+       "hex"
+      ],
+      [
+       "RP1",
+       200,
+       "dec"
+      ],
+      [
+       "crystal",
+       54,
+       "oct"
+      ]
+     ],
+     "h": 4.2,
+     "w": 3.0,
+     "max": 2400,
+     "un": "MHz",
+     "nh": 0.38,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "change": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.6,
+     "m": "waves",
+     "w": 11,
+     "g": 1.4,
+     "rows": [
+      [
+       "resting",
+       "0000111100001111",
+       "oct"
+      ],
+      [
+       "working",
+       "0101010101010101",
+       "red"
+      ]
+     ],
+     "u": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.3,
+     "t": "nothing to do: 1.5 GHz",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "a lot to do: 2.4 GHz",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.8,
+     "t": "too hot: it slows down by itself",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "cmd": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.0,
+     "w": 12.4,
+     "lines": [
+      "$ vcgencmd measure_clock arm",
+      "frequency(0)=2400012000",
+      "$ cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq",
+      "1500000"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "first in Hz, second in kHz (examples)",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "shelf",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 2.6,
+     "t": "calculating: yes",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 1.4,
+     "t": "waiting for the memory: no",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "oven",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 2.8,
+     "t": "yes: overclocking",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 1.7,
+     "t": "more heat, more power, maybe crashes",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "bell",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "clock",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "all step together",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "xtal",
+     "s": 0.36,
+     "lid": 1,
+     "rx": 0.4,
+     "ry": -0.5,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "crystal",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "a stone that swings",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "loop",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "PLL",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "the fast one follows",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "32,768 Hz",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "halved 15 times: 1 s",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "car",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "2.4 GHz",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "0.42 ns per beat",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "bed",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "gating",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "no beat, no power",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "mul",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Every core of your Pi has a heart. |It beats two thousand four hundred million times in every second. |In the time of one single beat, light, the fastest thing in the world, only comes from your wrist to your fingers. Who can beat that fast? Nobody. And that's why there's a trick.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part five. The heartbeat. |From a small stone to two point four gigahertz.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "Think of many people, who carry a long table together. If everybody walks, when they want, the table falls. |So one of them counts. One, two. One, two. |In a chip, billions of transistors work together. Some are quicker, some are slower. The beat tells all of them, now! Take the next step. That's the clock.",
+   "cap": "The clock tells everyone: now!"
+  },
+  {
+   "scene": "xtal",
+   "say": "The beat begins in a small metal box. |We open the lid. Inside lies a thin plate of quartz. That's a stone, the same stuff as in sand. |If you give it a voltage, it bends a tiny bit. If you let it go, it swings back, and makes a voltage by itself. |It always swings with the same speed, like a bell that always has the same tone. The thinner the plate, the faster.",
+   "cap": "Quartz: always the same beat"
+  },
+  {
+   "scene": "where",
+   "say": "On the Raspberry Pi five, there isn't only one beat. |The main chip gets fifty four million beats per second. |The helper chip, R P one, gets fifty million. |And the small clock, that knows the time of the day, uses a very slow one. Thirty two thousand seven hundred and sixty eight. A strange number? You'll understand it in a moment.",
+   "cap": "54 MHz, 50 MHz, and 32,768 Hz"
+  },
+  {
+   "scene": "half",
+   "say": "Take this number, and halve it. Again and again. |A very simple circuit can do that. It only lets every second beat through. |After fifteen times, exactly one is left. One beat per second! |So it's two, multiplied by itself, fifteen times. The same small crystal sits in almost every watch with a battery.",
+   "cap": "Halve it 15 times: one second"
+  },
+  {
+   "scene": "pll",
+   "say": "No stone can swing two thousand four hundred million times. So how is it done? On the left, the crystal. Slow, but very exact. |On the right, a circuit in the chip, that swings very fast, but not exactly. |Now somebody counts. For every beat of the crystal, how many fast beats came? |Too few? Then go a little faster. Too many? A little slower. After some millionths of a second, the fast one runs exactly in step with the slow one. This circuit is called P L L.",
+   "cap": "PLL: the fast one follows the exact one"
+  },
+  {
+   "scene": "mul",
+   "say": "Let's calculate. Two thousand four hundred, divided by fifty four, is about forty four. |So while the stone swings once, the core has already done forty four steps. |One step takes less than half of a nanosecond. |Light flies thirty centimetres in one nanosecond. So twelve and a half in one beat. And a signal in copper is even slower. Now you see, why the parts of a chip must be so close together.",
+   "cap": "One beat = 0.42 nanoseconds"
+  },
+  {
+   "scene": "tree",
+   "say": "Now the beat must go to every corner of the chip. At the same moment! |For that, it runs through wires, that branch like a tree. All ways have the same length. In every branch sits a small amplifier. |If a part has nothing to do, its beat is switched off. That's called clock gating, and it saves a lot of energy. No beat, no steps, almost no power.",
+   "cap": "Clock tree: to every corner at the same time"
+  },
+  {
+   "scene": "many",
+   "say": "Not everything must be that fast. The cores have up to two thousand four hundred megahertz. |The graphics part runs with up to nine hundred and sixty. |In R P one, the two small helper processors run with two hundred. |So the chip makes many different beats out of one crystal, by multiplying and dividing. Everybody only gets, what he really needs.",
+   "cap": "Many clocks out of one crystal"
+  },
+  {
+   "scene": "change",
+   "say": "And the beat can change, while the Pi is running. |When there's little work, the cores go down to one point five gigahertz. When you open a web page, they jump up to two point four. |And if the chip gets too hot, it slows down by itself, before something breaks. In part twenty two, we'll measure that.",
+   "cap": "From 1.5 to 2.4 GHz and back"
+  },
+  {
+   "scene": "cmd",
+   "say": "Later, you can ask your own Pi. This command measures the beat of the cores. Here, it's two point four gigahertz. |And this file shows it, too, but in thousands. Ask it a few times in a row, and you see, how it jumps up and down. These numbers are examples.",
+   "cap": "measure_clock arm"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. If I double the beat, is everything twice as fast? |Only the calculating. But a core often waits for the memory, and the memory doesn't get faster. That's why the memory, and the shelves in between, are just as important.",
+   "cap": "Fast beat doesn't help while waiting"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Can I turn the beat up myself? |Yes, in a settings file. It's called overclocking. But it needs more power, it gets hotter, and at some point it crashes. For learning, leave it as it is.",
+   "cap": "Overclocking: possible, but hot"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The clock tells everybody, when to step. |It begins in a small stone. |A P L L makes a fast beat out of the slow one. |The time of the day comes from thirty two thousand beats, halved fifteen times. |The cores beat up to two point four billion times per second. |And who sleeps, gets no beat. Now the heart beats. But a core without memory is like a cook without a kitchen.",
+   "cap": ""
+  }
+ ]
+}

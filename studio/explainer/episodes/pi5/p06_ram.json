@@ -1,0 +1,838 @@
+{
+ "id": "p06",
+ "title": "The Memory Chip: 34 Billion Buckets",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "desk": "Card or RAM: what's the difference?",
+  "cell": "One bit is one tiny bucket",
+  "leak": "The buckets have holes",
+  "count": "Example: how many buckets are there?",
+  "row": "Reading: open a whole row",
+  "ddr": "32 lanes, and two cars per beat",
+  "bw": "Example: how much per second?",
+  "lat": "Fast, but far away",
+  "ctrl": "Who does all that work?",
+  "how": "How much do you need?",
+  "cmd": "Look at the memory of your Pi",
+  "d1": "Common doubt: what happens when the RAM is full?",
+  "d2": "Common doubt: is RAM with 8 GB faster than with 4?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 2.47,
+     "y": -1.12,
+     "m": "rpi5",
+     "s": 2.0,
+     "rx": -0.5,
+     "z": 1.43,
+     "hp": "ram",
+     "till": "0.1",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.75,
+     "m": "dram",
+     "leak": 1,
+     "s": 0.94,
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": -1.5,
+     "t": "it forgets everything, many times per second",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2",
+     "m": "plate",
+     "z": 2.9,
+     "s": 0.83,
+     "pop": 0
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RASPBERRY PI COMPLETE COURSE",
+   "sub": "Part 6 of 24",
+   "text": "The Memory",
+   "size": 1.3
+  },
+  "desk": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "shelf",
+     "s": 1.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.1,
+     "m": "board",
+     "s": 1.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": -0.2,
+     "t": "card: a shelf",
+     "h": 0.5,
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": -1.0,
+     "t": "slow, but it remembers",
+     "h": 0.4,
+     "c": "soft",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": -0.2,
+     "t": "RAM: your desk",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": -1.0,
+     "t": "fast, but empty without power",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.1"
+    }
+   ]
+  },
+  "cell": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.75,
+     "m": "dram",
+     "s": 0.94,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.1,
+     "t": "1 transistor + 1 capacitor = 1 bit",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "leak": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.75,
+     "m": "dram",
+     "leak": 1,
+     "till": "0.1",
+     "s": 0.94,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.75,
+     "m": "dram",
+     "ref": 1,
+     "s": 0.94,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.1,
+     "t": "refresh: read it, and fill it up again",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "count": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.4,
+     "t": "4 GB = 4 × 1,024 × 1,024 × 1,024 bytes",
+     "h": 0.5,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.2,
+     "t": "= 4,294,967,296 bytes",
+     "h": 0.56,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.9,
+     "t": "× 8 = 34,359,738,368 bits",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "4 buckets for every human on earth",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "row": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.75,
+     "m": "dram",
+     "mv": [
+      [
+       "0.1",
+       {
+        "row": 2,
+        "jump": 1
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "row": 4,
+        "jump": 1
+       },
+       1
+      ]
+     ],
+     "s": 0.94,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.1,
+     "t": "same row: fast      new row: wait",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "ddr": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.7,
+     "m": "waves",
+     "w": 11,
+     "g": 1.4,
+     "rows": [
+      [
+       "clock",
+       "00110011001100110011",
+       "white"
+      ],
+      [
+       "data",
+       "01101001011001101001",
+       "dec"
+      ]
+     ],
+     "u": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "DDR: one bit up, one bit down",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "32 lanes side by side",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.9,
+     "t": "LPDDR4X: low power, double data rate",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "bw": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.3,
+     "t": "4,267 million bits per second, on each lane",
+     "h": 0.5,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.0,
+     "t": "4,267 × 32 lanes = 136,544 million bits",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.7,
+     "t": "÷ 8 = 17,068 million bytes ≈ 17 GB/s",
+     "h": 0.56,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "about 3 films in full HD, every second",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "lat": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "far",
+     "rows": [
+      [
+       "registers",
+       "in the core",
+       "0.4 ns"
+      ],
+      [
+       "L1",
+       "64 kB",
+       "1.7 ns"
+      ],
+      [
+       "L2",
+       "512 kB",
+       "4 ns"
+      ],
+      [
+       "RAM",
+       "4 GB",
+       "100 ns"
+      ]
+     ],
+     "to": 3,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.8,
+     "t": "100 ns × 2.4 GHz = 240 beats of waiting",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "ctrl": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "city",
+     "s": 0.85,
+     "rx": -0.3,
+     "show": "mem,l3",
+     "ld": 0.15,
+     "rt": [
+      [
+       [
+        "l3",
+        "mem"
+       ],
+       "dec",
+       "0.1"
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "how": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.8,
+     "m": "lev",
+     "rows": [
+      [
+       "Linux + desktop",
+       0.8,
+       "oct"
+      ],
+      [
+       "+ browser",
+       1.8,
+       "bin"
+      ],
+      [
+       "+ big project",
+       3.2,
+       "dec"
+      ],
+      [
+       "our Pi",
+       4,
+       "white"
+      ]
+     ],
+     "h": 4.0,
+     "w": 3.2,
+     "max": 4,
+     "un": "GB",
+     "nh": 0.32,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.0,
+     "t": "rough example values",
+     "h": 0.36,
+     "c": "soft",
+     "at": "0.1"
+    }
+   ]
+  },
+  "cmd": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.0,
+     "w": 12.6,
+     "lines": [
+      "$ free -h",
+      "        total   used   free   buff/cache   available",
+      "Mem:    3.9Gi  620Mi  2.6Gi       780Mi       3.3Gi"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "look at 'available', not at 'free'",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "bucket",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 2.8,
+     "t": "swap: old pages go to the card",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 1.7,
+     "t": "everything gets slow",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 0.6,
+     "t": "at last: Linux closes a program",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "scale",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 2.4,
+     "t": "bigger desk, not a faster hand",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "board",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "RAM = desk",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "empty without power",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "dram",
+     "s": 0.27,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "a bucket",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "1 transistor + 1 capacitor",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "tap",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "refresh",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "filled up again",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "shelf",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "rows",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "neighbours are fast",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "street",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "17 GB/s",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "32 lanes, 2 per beat",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "100 ns",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "240 beats of waiting",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "bw",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "In this black chip, everything lies, that your Pi is thinking about right now. |We zoom in. There are thirty four thousand million tiny buckets. And every one of them has a hole! |They lose their water all the time. And still, not a single bit gets lost. How does that work?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part six. The memory. |R A M, from the bucket to seventeen gigabytes per second.",
+   "cap": ""
+  },
+  {
+   "scene": "desk",
+   "say": "First, one thing, that many people mix up. The memory card is a shelf. Everything stays there, even without power. But it's slow. |The RAM is your desk. When you open a program, it's copied from the shelf onto the desk. There, the cores can reach it quickly. When the power goes off, the desk is empty.",
+   "cap": "Card = shelf, RAM = desk"
+  },
+  {
+   "scene": "cell",
+   "say": "Now we go into the chip. You see a big grid. At every crossing sits a tiny bucket. |A full bucket means one. An empty one means zero. |The bucket is a capacitor, and in front of it, there's a transistor, as a door. One transistor, and one capacitor. It can't be smaller, and that's why so much fits into it.",
+   "cap": "Full = 1, empty = 0"
+  },
+  {
+   "scene": "leak",
+   "say": "The buckets are so small, that the electrons slowly run away. After a short time, a one would become a zero. |So before that happens, the chip reads row after row, and fills every full bucket up to the top again. |That's called refresh. It happens many times in every second, all day long, and you never notice it. The D in the name D RAM stands for dynamic. Something always moves.",
+   "cap": "Refresh: filled again, all the time"
+  },
+  {
+   "scene": "count",
+   "say": "How many are there, in our Pi with four gigabytes? |Four times one thousand and twenty four, three times. That's more than four thousand million bytes. |Every byte has eight bits. So it's more than thirty four thousand million buckets. |There are about eight thousand million people on the earth. So everybody could have four. And all of that in a chip, as big as a stamp.",
+   "cap": "4 GB = 34 billion buckets"
+  },
+  {
+   "scene": "row",
+   "say": "How do you read one of them? You can't open only one. |You open the doors of a whole row. Thousands of bits fall down into a line of small amplifiers. |From there, you take, what you need. If the next number lies in the same row, it's there at once. |If it lies in another row, the old one must be written back first, and the new one must be opened. That takes time. So neighbours are fast, and jumping around is slow.",
+   "cap": "Neighbours are fast"
+  },
+  {
+   "scene": "ddr",
+   "say": "Then the bits must go to the main chip. There's a nice trick. Look at the white line. That's the beat. |Usually, one bit goes over at every beat. Here, one goes when the beat goes up, and another one, when it goes down. Double data rate. D D R. |And that happens on thirty two lanes at the same time. |The full name is L P D D R four X. L P means low power. It's the same kind of memory, that sits in phones.",
+   "cap": "Two bits per beat, on 32 lanes"
+  },
+  {
+   "scene": "bw",
+   "say": "Let's calculate the speed. On every lane, four thousand two hundred and sixty seven million bits per second. |Times thirty two lanes. |Divided by eight, because a byte has eight bits. That's about seventeen thousand million bytes. Seventeen gigabytes per second. That's also, what the maker writes. |If a film has five gigabytes, that's about three films in one second. The Pi four reaches less.",
+   "cap": "4,267 × 32 ÷ 8 = 17 GB/s"
+  },
+  {
+   "scene": "lat",
+   "say": "Seventeen gigabytes sounds great. But there's one problem. Until the first byte arrives, it takes about one hundred nanoseconds. |In this time, the core beats two hundred and forty times. And it waits! Like a cook, who needs one egg, and must walk to the supermarket for it. That's why there are small, fast shelves right next to the core. Part twelve is only about them.",
+   "cap": "About 100 ns = 240 beats of waiting"
+  },
+  {
+   "scene": "ctrl",
+   "say": "Who opens the rows, and who thinks about the refreshing? Not your program. |In the main chip, there's a memory controller. It gets wishes from the cores, from the graphics, and from the network. It sorts them, so that many in the same row come one after the other. It's like a clever worker at the counter of a big store.",
+   "cap": "Memory controller: sorts all the wishes"
+  },
+  {
+   "scene": "how",
+   "say": "Is four gigabytes enough? For learning, for robots, and for a small server, yes, easily. Linux with a desktop takes less than one. With a browser and some pages, maybe two. |If you want to run many programs in parallel, or big A I models, then more is better. But you must decide, when you buy it. The chip is soldered. You can't change it later.",
+   "cap": "4 GB is a good choice for learning"
+  },
+  {
+   "scene": "cmd",
+   "say": "With this command, you see your memory. The numbers are an example. |Don't be shocked, if little is free. Linux uses empty memory as an extra shelf for files. If a program needs it, Linux gives it back at once. So the last number is the important one. Available.",
+   "cap": "free -h: look at 'available'"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. What happens, if the desk is full? |Linux moves things, that nobody has used for long, to another place. That's called swap. If this place is the card, everything gets slow. And if nothing helps any more, Linux closes one program, to save the others.",
+   "cap": "Swap, then it closes a program"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Is the Pi with eight gigabytes faster? |Not by itself. The desk is bigger, but your hand isn't quicker. You only notice it, if four gigabytes weren't enough before.",
+   "cap": "Bigger, not faster"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |RAM is the desk, and it's empty without power. |One bit is a bucket with a door. |The buckets leak, so they are filled up again and again. |A whole row is opened at once, so neighbours are fast. |Thirty two lanes bring seventeen gigabytes per second. |But the first byte takes a hundred nanoseconds. And where does everything stay, when you pull the plug? On the card.",
+   "cap": ""
+  }
+ ]
+}
