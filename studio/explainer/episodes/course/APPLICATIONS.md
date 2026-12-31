@@ -348,3 +348,4 @@ The owner's rule (23 December 2026): every lesson brings **new** applications, s
 | an157 Hartley oscillator | church organ with one oscillator per tone (1 H, 131 nF, 440 Hz), tuning knob of a radio 455 kHz above the station |
 | an158 Colpitts oscillator | cold mist maker (1.7 MHz ceramic disc), sender of a weather balloon (52 nH, 3 pF, 403 MHz) |
 | an159 Clapp oscillator | home-made radio of radio amateurs at 3.5 MHz, theremin (1 pF of the hand becomes 440 Hz) |
+| an160 RC phase shift oscillator | tremolo of old guitar amplifiers (5 Hz), Morse code training box (700 Hz) |

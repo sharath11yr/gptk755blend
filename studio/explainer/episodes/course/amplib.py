@@ -546,6 +546,6 @@ def LCO(kind="hartley", a=1e-4, b=1e-5, c=2.3e-10, v=9, re=1000, r1=47e3, r2=1e4
 def PSO(r=1e4, c=1e-8, rf=3e5, lim=10, A=2e5, lab=True, r1=None, rows=3):
     """RC phase shift oscillator: three times C in line and R to the ground (the last R is the input resistor of the op-amp), RF back"""
     k = Ckt(); t = lambda s: s if lab else ""; cu = f"{c * 1e9:g} nF"; y = 2.5
-    k.C((-6.9, y), (-5.4, y), "C1", c, nm="", vt=t(cu)).R((-5.4, y), (-5.4, .4), "R1", r, nm="", vt=t(eng(r, "Ω"))).gnd((-5.4, .4)).C((-5.4, y), (-3.9, y), "C2", c, nm="", vt=t(cu)).R((-3.9, y), (-3.9, .4), "R2", r, nm="", vt=t(eng(r, "Ω"))).gnd((-3.9, .4)).C((-3.9, y), (-2.5, y), "C3", c, nm="", vt=t(cu)).R((-2.5, y), (-1.0, y), "R3", r1 or r, nm="", vt="")
+    k.C((-6.9, y), (-5.4, y), "C1", c, nm="", vt=t(cu)).R((-5.4, y), (-5.4, .4), "R1", r, nm="", vt="").gnd((-5.4, .4)).C((-5.4, y), (-3.9, y), "C2", c, nm="", vt=t(cu)).R((-3.9, y), (-3.9, .4), "R2", r, nm="", vt="").gnd((-3.9, .4)).C((-3.9, y), (-2.5, y), "C3", c, nm="", vt=t(cu)).R((-2.5, y), (-1.0, y), "R3", r1 or r, nm="", vt=t("3 × " + eng(r, "Ω")), side=-1)
     k.OA((.5, 2.0), "U1", up="-", vs=lim, A=A, tau=1e-12).wire((-1.0, y), (-.65, y)).wire((-1.0, y), (-1.0, 4.1)).R((-1.0, 4.1), (2.3, 4.1), "RF", rf, nm="", vt=t(eng(rf, "Ω"))).wire((2.3, 4.1), (2.3, 2.0)).wire((1.75, 2.0), (2.3, 2.0)).wire((-.65, 1.5), (-1.0, 1.5)).wire((-1.0, 1.5), (-1.0, .7)).gnd((-1.0, .7))
     return k.wire((2.3, 2.0), (2.3, -1.2)).wire((2.3, -1.2), (-6.9, -1.2)).wire((-6.9, -1.2), (-6.9, y))
