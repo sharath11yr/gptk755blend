@@ -5,7 +5,21 @@ from gqlib import *
 from ckt import Ckt, plot, sine, square, eng, inner
 def rect(st=(), at="0", **k): return dict(k="rect", at=at, st=[dict(at=a, to=b, sec=c) for a, b, c in st], **k)
 OWN = {"jfet", "mosin", "rect", "avg", "radio", "torch", "wirein", "cellin", "tank", "bird", "car", "usb", "pack", "ckt", "plot", "bar", "loop", "walk", "bigr", "gen", "capin", "capreal", "coilin", "indreal", "trafoin", "sheets", "domains", "cable", "tri", "phasor", "scr", "lattice", "bands", "lev", "peltier", "barsi", "bfan", "pnj", "dep", "tubs", "aval", "tunnel", "photon", "dpart"}  # blocks with cues inside: they are checked here
+def empty_openings(ep, least=3.0):
+    """scenes that would talk for `least` seconds or more before the first thing stands on the stage (bare axes of a graph count as nothing)"""
+    z = lambda a: str(a) in ("0", "0.0", ""); out = []
+    def vis(b):
+        if b.get("k") == "plot": return any(z(c.get("at", "0")) for c in b.get("curves", []) + b.get("lines", []) + b.get("labs", []) if isinstance(c, dict)) or any(z(v[2]) if len(v) > 2 else True for p in b.get("pts", []) for v in p.get("v", [])[:1])
+        if isinstance(b.get("v"), list): return any(z(x[1]) for x in b["v"] if isinstance(x, list) and len(x) > 1)
+        return z(b.get("at", "0"))
+    for n, st in ep["sets"].items():
+        say = [b["say"] for b in ep["beats"] if b["scene"] == n]; B = [b for b in st.get("blocks", []) if isinstance(b, dict)]
+        if B and say and "|" in say[0] and not any(vis(b) for b in B) and len(say[0].split("|")[0].split()) / 2.6 >= least: out.append(n)
+    return out
 class A(G):
+    def save(s):  # no lesson talks over an empty stage: the first cue of such a scene comes at once (lessons 1 to 7 were finished before this rule)
+        if int(re.match(r"an(\d+)|", s.ep["id"])[1] or 0) >= 8: s.ep["early"] = list(dict.fromkeys([*s.ep["early"], *empty_openings(s.ep)]))
+        super().save()
     def __init__(s, file, id, title, head, sub="Cycle by cycle"):
         super().__init__(file, id, title, head, sub); s.ep["speed"] = 0.9
     def board(s, name, chapter, blocks, *beats, **k):
