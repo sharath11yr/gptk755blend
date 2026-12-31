@@ -1,0 +1,1409 @@
+{
+ "id": "v03",
+ "title": "Simulation: Try It Without a Chip",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Why simulate at all?",
+  "bench": "A testbench: the workbench around your machine",
+  "param": "First, make the counter small",
+  "add": "Add a file, that is only for the test",
+  "tb": "The testbench, line by line",
+  "run": "Start it",
+  "fit": "Empty? Zoom Fit!",
+  "inside": "Look inside the machine",
+  "radix": "Read the numbers",
+  "meas": "Measure time with two markers",
+  "self": "Let the testbench check it",
+  "bad": "Does the test really find a mistake?",
+  "d1": "Common doubt: everything is red, and there's an X",
+  "d2": "Common doubt: it works in the simulation, but not on the board",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_run.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [],
+     "mouse": [
+      [
+       "+0.0",
+       1300,
+       960,
+       0
+      ],
+      [
+       "+0.8",
+       388.5,
+       445.0,
+       1
+      ]
+     ],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.1"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_c1.jpg",
+     "w": 14.3,
+     "zx": 1500,
+     "zy": 420,
+     "zs": 1.5,
+     "mv": [],
+     "marks": [],
+     "mouse": [],
+     "len": 8,
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "VIVADO COMPLETE COURSE",
+   "sub": "Part 3 of 12",
+   "text": "Simulation",
+   "size": 1.2
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.4,
+     "m": "person",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.4,
+     "y": 2.7,
+     "m": "arty",
+     "s": 0.42,
+     "led": "0000",
+     "done": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.4,
+     "t": "it doesn't work. why?",
+     "h": 0.45,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.7,
+     "m": "scope",
+     "s": 1.0,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "here you see everything",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "bench": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 2.6,
+     "m": "clockgen",
+     "s": 0.95,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 0.7,
+     "t": "a clock",
+     "h": 0.45,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.5,
+     "m": "slice",
+     "s": 0.45,
+     "cy": 4,
+     "clk": 1,
+     "at": "0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.5,
+     "t": "your machine",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.0,
+       2.6
+      ],
+      [
+       -2.2,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 5.2,
+     "y": 2.6,
+     "m": "magnifier",
+     "s": 0.95,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 0.7,
+     "t": "somebody who looks",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.2,
+       2.6
+      ],
+      [
+       4.0,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "testbench: only for the test, never in the chip",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "param": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_par.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 1300,
+        "zy": 330,
+        "zs": 1.6
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       906,
+       264,
+       88,
+       34,
+       "dec",
+       "a number, that you can change",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       905,
+       372,
+       420,
+       32,
+       "oct",
+       "N bits",
+       "r"
+      ],
+      [
+       "0.3",
+       "0.4",
+       905,
+       515,
+       420,
+       32,
+       "bin",
+       "the highest bit",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "add": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_add.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 760,
+        "zy": 300,
+        "zs": 1.6
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       397,
+       401,
+       362,
+       32,
+       "bin",
+       "the third one",
+       "r"
+      ]
+     ],
+     "mouse": [
+      [
+       "+0.0",
+       1300,
+       960,
+       0
+      ],
+      [
+       "0.1+2.0",
+       1504.5,
+       942.5,
+       1
+      ]
+     ],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.2"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_file.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 520,
+     "zs": 1.5,
+     "mv": [],
+     "marks": [
+      [
+       "0.2",
+       "0.3",
+       825,
+       503,
+       34,
+       29,
+       "dec",
+       "short for testbench",
+       1
+      ]
+     ],
+     "mouse": [
+      [
+       "+0.0",
+       1300,
+       960,
+       0
+      ],
+      [
+       "0.3",
+       1212.5,
+       682.5,
+       1
+      ]
+     ],
+     "len": 8,
+     "at": "0.2"
+    }
+   ]
+  },
+  "tb": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_tb0.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 1300,
+        "zy": 330,
+        "zs": 1.6
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       906,
+       264,
+       88,
+       34,
+       "white",
+       "no pins",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       905,
+       256,
+       420,
+       62,
+       "oct",
+       "our own wires",
+       "r"
+      ],
+      [
+       "0.3",
+       "0.4",
+       905,
+       343,
+       760,
+       33,
+       "bin",
+       "put the machine on the bench"
+      ],
+      [
+       "0.4",
+       null,
+       905,
+       400,
+       420,
+       33,
+       "dec",
+       "turn around every 5 ns",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "run": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_run.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 470,
+        "zy": 470,
+        "zs": 1.7
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1+3.0",
+       null,
+       238,
+       460,
+       480,
+       160,
+       "soft",
+       "these come after synthesis",
+       "r"
+      ]
+     ],
+     "mouse": [
+      [
+       "+0.0",
+       1300,
+       960,
+       0
+      ],
+      [
+       "0.1",
+       388.5,
+       445.0,
+       1
+      ]
+     ],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.2"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_w1.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.2",
+       "0.3",
+       285,
+       163,
+       466,
+       296,
+       "oct",
+       "Scope: the parts",
+       "r"
+      ],
+      [
+       "0.3",
+       "0.4",
+       285,
+       463,
+       466,
+       316,
+       "dec",
+       "Objects: the signals",
+       "r"
+      ],
+      [
+       "0.4",
+       "0.5",
+       755,
+       163,
+       1160,
+       616,
+       "bin",
+       "the waves"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.2"
+    }
+   ]
+  },
+  "fit": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_w0.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "+0.5",
+       null,
+       1040,
+       203,
+       876,
+       90,
+       "red",
+       "nothing to see?",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.1"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_w1.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.2",
+       {
+        "zx": 1500,
+        "zy": 330,
+        "zs": 1.6
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       882,
+       201,
+       34,
+       34,
+       "dec",
+       "Zoom Fit",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       1040,
+       280,
+       876,
+       40,
+       "oct",
+       "the clock",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1040,
+       324,
+       876,
+       40,
+       "bin",
+       "the lamp blinks!",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.1"
+    }
+   ]
+  },
+  "inside": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_sc.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 560,
+        "zy": 360,
+        "zs": 1.6
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "+0.0",
+       "0.1",
+       311,
+       302,
+       45,
+       28,
+       "bin",
+       "our machine",
+       1
+      ],
+      [
+       "0.1",
+       null,
+       535,
+       311,
+       217,
+       30,
+       "dec",
+       "right click",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.2"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_c0.jpg",
+     "w": 14.3,
+     "zx": 1500,
+     "zy": 420,
+     "zs": 1.4,
+     "mv": [],
+     "marks": [
+      [
+       "0.3",
+       null,
+       1040,
+       366,
+       876,
+       42,
+       "bin",
+       "the counter, inside",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.2"
+    }
+   ]
+  },
+  "radix": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_rad.jpg",
+     "w": 14.3,
+     "zx": 1150,
+     "zy": 470,
+     "zs": 1.6,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1205,
+       588,
+       189,
+       30,
+       "dec",
+       "normal numbers",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.2"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_z.jpg",
+     "w": 14.3,
+     "zx": 1450,
+     "zy": 330,
+     "zs": 1.6,
+     "mv": [],
+     "marks": [
+      [
+       "0.2",
+       "0.3",
+       1320,
+       366,
+       420,
+       42,
+       "dec",
+       "7, then 8",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1320,
+       324,
+       420,
+       42,
+       "bin",
+       "and the lamp goes on",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.2"
+    }
+   ]
+  },
+  "meas": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_m1.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 1450,
+        "zy": 330,
+        "zs": 1.5
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1180,
+       236,
+       125,
+       36,
+       "oct",
+       "marker 1: on",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1530,
+       236,
+       135,
+       36,
+       "dec",
+       "marker 2: on again",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.0,
+     "t": "235 ns − 75 ns = 160 ns = 16 clocks",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "self": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_tb1.jpg",
+     "w": 14.3,
+     "zx": 1200,
+     "zy": 480,
+     "zs": 1.5,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       810,
+       443,
+       420,
+       34,
+       "oct",
+       "wait for 8 clocks",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       810,
+       500,
+       780,
+       62,
+       "dec",
+       "right or wrong?"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.3"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_ok.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.4",
+       {
+        "zx": 900,
+        "zy": 900,
+        "zs": 1.7
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.3",
+       "0.4",
+       1040,
+       78,
+       60,
+       40,
+       "bin",
+       "Relaunch",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       292,
+       864,
+       616,
+       94,
+       "bin",
+       "no eyes needed"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.3"
+    }
+   ]
+  },
+  "bad": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_bad.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 1200,
+        "zy": 500,
+        "zs": 1.5
+       },
+       24
+      ],
+      [
+       "0.2",
+       {
+        "zx": 900,
+        "zy": 900,
+        "zs": 1.7
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       810,
+       472,
+       420,
+       34,
+       "red",
+       "the wrong bit",
+       "r"
+      ],
+      [
+       "0.2",
+       null,
+       292,
+       864,
+       616,
+       94,
+       "red",
+       "caught!"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "vivado/s_x.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 1450,
+        "zy": 340,
+        "zs": 1.6
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1040,
+       324,
+       876,
+       84,
+       "red",
+       "X = nobody knows",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.05,
+     "t": "reg [N-1:0] count = 0;",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.6,
+     "m": "scope",
+     "s": 1.0,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.6,
+     "y": 2.4,
+     "m": "arty",
+     "s": 0.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -0.1,
+     "y": 3.9,
+     "t": "wrong pins?",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -0.1,
+     "y": 2.7,
+     "t": "too slow? timing",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -0.1,
+     "y": 1.5,
+     "t": "a button bounces",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "clockgen",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "testbench",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "a clock and a check",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "ruler",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "parameter",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "small for the test",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "scope",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "waves",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "Zoom Fit first",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "magnifier",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "Scope",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "look inside",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "letter",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "$display",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "the test speaks",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "warn",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "X",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "a start value is missing",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "One click, and time starts to run. |You see every signal, at every moment. You can stop time, go back, and look inside. No real chip lets you do that.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part three. The simulation. |We try our machine, before there's any hardware.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "Why do we need this? We could also load the plan into the chip, and look. |But if the lamp stays dark, you see nothing. A dark lamp doesn't tell you, why. |In the simulation, you see every wire, in every step. And a new try takes seconds, not many minutes. In a company, people spend more time on testing than on writing.",
+   "cap": "Find mistakes, where you can see them"
+  },
+  {
+   "scene": "bench",
+   "say": "A machine alone does nothing. It has an input for a clock, but nobody makes a clock. |So we build a workbench around it. On the left, somebody makes the clock. |On the right, somebody looks at the output. |This workbench is called a testbench. It's written in Verilog, too. But it never goes into the chip.",
+   "cap": "Testbench = clock + your machine + a check"
+  },
+  {
+   "scene": "param",
+   "say": "But there's a problem. Our counter has twenty seven bits. Until the lamp changes, sixty seven million clocks go by. The simulation would run for a very long time. |So we make the size a parameter. Its name is N, and normally it's twenty seven. |The counter now has N bits. |And the lamp shows the highest one. |In the chip, N stays twenty seven. In the test, we say four. It's the same machine, only smaller. Everybody does it this way.",
+   "cap": "parameter N: 27 in the chip, 4 in the test"
+  },
+  {
+   "scene": "add",
+   "say": "In the flow navigator, click on add sources. Vivado asks, which kind. |We take simulation sources. That's important. These files are only for testing. |Then create file, like last time. We call it T B. |Okay, and finish. The window for the ports comes again. A testbench has no pins, so simply click okay.",
+   "cap": "Add Sources → simulation sources → tb"
+  },
+  {
+   "scene": "tb",
+   "say": "The testbench is very short. |A module without pins, because it's the whole world. |Then a clock, that we drive by ourselves, and a wire for the lamp. |This line puts our machine on the bench. N is four. Its pin C L K goes to our clock, and its pin L E D goes to our wire. U U T means, unit under test. |And this is the clock. Every five nanoseconds, it turns around. Five high, five low, makes ten. That's a hundred megahertz, exactly like on our board.",
+   "cap": "#5 clk = ~clk → 100 MHz"
+  },
+  {
+   "scene": "run",
+   "say": "Now click on run simulation. |A small menu opens. We take behavioral simulation. It tests, what your text means. The others need the results of the next steps, so they're still grey. |The view changes. Here's the scope. It shows the parts. Our testbench, and in it, our machine. |Here are the signals of the chosen part. |And in the middle, there are the waves. Time runs from left to right. |Vivado stops after one thousand nanoseconds. That's one microsecond.",
+   "cap": "Run Behavioral Simulation"
+  },
+  {
+   "scene": "fit",
+   "say": "Often, you see only flat lines at first. Don't worry. You're only looking at the last few nanoseconds. |Click on this button with the four arrows, zoom fit, and you see the whole time. |This is the clock. So many steps, that it looks like a fence. |And there's our lamp. On, off, on, off. It blinks!",
+   "cap": "Zoom Fit shows the whole time"
+  },
+  {
+   "scene": "inside",
+   "say": "But we also want to see the counter. In the scope, there's U U T, our machine. |With a right click on it, you take add to wave window. |Now there's a new line, but it's empty. Vivado only recorded, what was in the window before. So we press restart, and run it again. |And there it is. Every number of the counter. This is the big advantage. You can look inside, where no measuring device ever comes.",
+   "cap": "Add to Wave Window, restart, run"
+  },
+  {
+   "scene": "radix",
+   "say": "A, B, C. These numbers are hexadecimal. If you like normal numbers more, click on the name with the right button. |Then radix, and unsigned decimal. |We zoom in. Here the counter is seven. Then comes a rising edge of the clock, and it's eight. |Eight is one zero zero zero in binary. The highest bit becomes one, and in the same moment, the lamp goes on. Exactly, what we wanted.",
+   "cap": "Radix → Unsigned Decimal"
+  },
+  {
+   "scene": "meas",
+   "say": "How long is one blink? We measure it. |The first marker sits, where the lamp goes on. Seventy five nanoseconds. |The yellow line sits, where it goes on again. Two hundred and thirty five. |The difference is a hundred and sixty nanoseconds. So sixteen clocks, with ten nanoseconds each. A counter with four bits has sixteen steps. It fits. And with twenty seven bits, it's a hundred and thirty four million clocks. That's one point three seconds.",
+   "cap": "16 clocks × 10 ns = 160 ns"
+  },
+  {
+   "scene": "self",
+   "say": "Looking at waves is fine for a small machine. But with a hundred signals, your eyes get tired. So the testbench should check it by itself. |We wait for eight rising edges of the clock. |Now the lamp must be on. If it is, we print okay. If not, we print wrong. |Save it, and click on relaunch. This round arrow translates everything again, and starts from zero. |And in the T C L console, there it is. Okay. Real teams have thousands of tests like this, and they run every night.",
+   "cap": "$display prints, Relaunch runs again"
+  },
+  {
+   "scene": "bad",
+   "say": "One more thing, that good engineers always do. They break the machine on purpose. |I take the wrong bit for the lamp. Then relaunch. |Wrong. Very good! Now we know, that our test isn't sleeping. Then we repair it again.",
+   "cap": "A test, that never fails, is no test"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. My waves are red, and there's an X. What is it? |X means unknown. The simulator doesn't know the value. Mostly, the register has no start value. Unknown plus one is still unknown, forever. |So give it a start value. Equals zero. In an F P G A, that really works, because the start values are part of the plan.",
+   "cap": "X = unknown. Give a start value"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. The simulation is fine, but the board does nothing. |Maybe the pins are wrong. The simulation knows nothing about pins. |Maybe the machine is too slow for the clock. That's timing, and we do it in part eight. |Or the real world is dirty. A real button bounces, a simulated one doesn't. So build the bouncing into your testbench.",
+   "cap": "Simulation knows no pins, no delays, no dirt"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A testbench makes a clock, and puts your machine on the bench. |A parameter makes the counter small. |In the waves, zoom fit comes first. |In the scope, you can look inside. |And a good test speaks by itself. |An X means, that a start value is missing. The machine is right. Next, Vivado turns it into real tables and flip-flops.",
+   "cap": ""
+  }
+ ]
+}
