@@ -1,0 +1,895 @@
+{
+ "id": "b3",
+ "title": "The Board 3: Where the Power Comes From",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "ins": "Two doors for the power",
+  "need": "Who needs which voltage?",
+  "bad": "The bad way: burn the rest",
+  "buck": "The clever way: switch, and make it smooth",
+  "duty": "Example: turn the knob",
+  "chip": "One chip does it four times",
+  "two": "Two small extra voltages",
+  "order": "Switch on, in the right order",
+  "good": "The lamp, that says: all is well",
+  "meas": "The board can feel its own hunger",
+  "d1": "Common doubt: can I give 5 volts to a pin of the FPGA?",
+  "d2": "Common doubt: how much power does the board use?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "arty",
+     "s": 0.95,
+     "rx": -0.6,
+     "pw": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "pw": 1,
+        "done": 1,
+        "led": "1111",
+        "rx": -0.35,
+        "s": 2.2,
+        "x": 7.49,
+        "y": 6.58
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "FPGA COMPLETE COURSE",
+   "sub": "The board, 3 of 6",
+   "text": "The Power Station",
+   "size": 1.15
+  },
+  "ins": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 6.13,
+     "y": 1.32,
+     "m": "arty",
+     "s": 1.5,
+     "rx": -0.35,
+     "hp": "usb",
+     "mv": [
+      [
+       "0.1",
+       {
+        "hp": "pwr"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hp": "usb,pwr"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 3.2,
+     "t": "USB: 5 V",
+     "h": 0.5,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 2.2,
+     "t": "round plug: 7 to 15 V",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 1.0,
+     "t": "the board chooses",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.4,
+     "t": "by itself",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "need": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.7,
+     "m": "lev",
+     "rows": [
+      [
+       "core",
+       0.95,
+       "bin"
+      ],
+      [
+       "RAM",
+       1.35,
+       "oct"
+      ],
+      [
+       "helpers",
+       1.8,
+       "hex"
+      ],
+      [
+       "pins",
+       3.3,
+       "dec"
+      ],
+      [
+       "USB",
+       5,
+       "red"
+      ]
+     ],
+     "h": 4.2,
+     "w": 2.6,
+     "max": 5,
+     "nh": 0.36,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "bad": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.4,
+     "y": 2.0,
+     "m": "res",
+     "s": 0.9,
+     "i": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 3.6,
+     "y": 2.0,
+     "m": "heater",
+     "s": 1.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 0.2,
+     "t": "4 of 5 parts become heat",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "buck": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 0.6,
+     "m": "buck",
+     "s": 0.98,
+     "d": 0.2,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "duty": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 0.6,
+     "m": "buck",
+     "s": 0.98,
+     "d": 0.19,
+     "mv": [
+      [
+       "0.1",
+       {
+        "d": 0.36,
+        "out": "1.8 V",
+        "jump": 1
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "d": 0.66,
+        "out": "3.3 V",
+        "jump": 1
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "chip": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 4.59,
+     "y": 6.58,
+     "m": "arty",
+     "s": 2.6,
+     "rx": -0.35,
+     "hp": "reg",
+     "mv": [
+      [
+       "0.1",
+       {
+        "hp": "coil"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hp": "reg",
+        "rt": [
+         [
+          [
+           [
+            480,
+            622
+           ],
+           [
+            600,
+            600
+           ],
+           [
+            718,
+            492
+           ]
+          ],
+          "bin",
+          "0.2",
+          40
+         ],
+         [
+          [
+           [
+            480,
+            622
+           ],
+           [
+            700,
+            640
+           ],
+           [
+            850,
+            560
+           ],
+           [
+            895,
+            492
+           ]
+          ],
+          "oct",
+          "0.3",
+          50
+         ],
+         [
+          [
+           [
+            480,
+            622
+           ],
+           [
+            420,
+            700
+           ],
+           [
+            380,
+            712
+           ]
+          ],
+          "dec",
+          "0.4",
+          40
+         ]
+        ],
+        "s": 1.6,
+        "x": -0.45,
+        "y": 3.71
+       },
+       50
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "two": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.19,
+     "y": 1.55,
+     "m": "arty",
+     "s": 1.8,
+     "rx": -0.35,
+     "hp": "ddr",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "0.675 V: the middle, for the memory wires",
+     "h": 0.46,
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.0,
+     "t": "1.25 V: the ruler, for measuring",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "order": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.5,
+     "y": -0.4,
+     "m": "lev",
+     "rows": [
+      [
+       "1 core",
+       0.95,
+       "bin"
+      ]
+     ],
+     "h": 4,
+     "max": 3.4,
+     "nh": 0.4,
+     "w": 3,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.4,
+     "m": "lev",
+     "rows": [
+      [
+       "2 helpers",
+       1.8,
+       "hex"
+      ]
+     ],
+     "h": 4,
+     "max": 3.4,
+     "nh": 0.4,
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 4.5,
+     "y": -0.4,
+     "m": "lev",
+     "rows": [
+      [
+       "3 pins",
+       3.3,
+       "dec"
+      ]
+     ],
+     "h": 4,
+     "max": 3.4,
+     "nh": 0.4,
+     "at": "0.2"
+    }
+   ]
+  },
+  "good": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 13.49,
+     "y": 9.01,
+     "m": "arty",
+     "s": 3.0,
+     "rx": -0.35,
+     "hp": "good",
+     "pw": 0,
+     "mv": [
+      [
+       "+1.6",
+       {
+        "pw": 1
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 3.0,
+     "t": "dark? try another cable,",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 2.4,
+     "t": "then another USB port",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "meas": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.6,
+     "y": 2.2,
+     "m": "res",
+     "s": 0.7,
+     "i": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 0.8,
+     "t": "0.01 Ω in the core line",
+     "h": 0.42,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "fp",
+     "x": 3.8,
+     "y": 2.0,
+     "m": "die",
+     "s": 0.46,
+     "live": 1,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 0.1,
+     "t": "1 A makes 0.01 V",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": -0.6,
+     "t": "× 50 = 0.5 V",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": -0.8,
+     "t": "the chip measures it itself",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.6,
+     "y": 2.0,
+     "m": "pkg",
+     "s": 0.6,
+     "rx": -0.7,
+     "v": 0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 3.6,
+     "y": 2.2,
+     "m": "no",
+     "s": 1.4,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "3.3 V at most. 5 V can destroy the pin",
+     "h": 0.54,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.2,
+     "m": "bulb",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 3.2,
+     "y": 2.2,
+     "m": "arty",
+     "s": 0.42,
+     "led": "1111",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "small projects: far less than an old light bulb",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "usb",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "two doors",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "USB or round plug",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "lev",
+     "s": 0.3,
+     "rows": [
+      [
+       "core",
+       0.95,
+       "bin"
+      ],
+      [
+       "RAM",
+       1.35,
+       "oct"
+      ],
+      [
+       "helpers",
+       1.8,
+       "hex"
+      ],
+      [
+       "pins",
+       3.3,
+       "dec"
+      ],
+      [
+       "USB",
+       5,
+       "red"
+      ]
+     ],
+     "w": 1.7,
+     "nh": 0.01,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "many voltages",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "0.95 to 3.3",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "buck",
+     "s": 0.27,
+     "d": 0.2,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "converter",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "switch and smooth",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "arty",
+     "s": 0.2,
+     "hp": "reg",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "one chip",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "four converters",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "bulb",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "red lamp",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "power is good",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "no",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "5 V on a pin",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "never",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Five volts come in through the plug. The heart of the F P G A would die from that. It only wants one volt. |So between the plug and the chip, there's a small power station.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "The board, part three. The power station. |Out of one voltage, we make six.",
+   "cap": ""
+  },
+  {
+   "scene": "ins",
+   "say": "There are two doors. The first is the small USB plug. It brings five volts from your laptop. For our projects, that's enough. |The second is the round plug. Here you can connect a power supply with seven to fifteen volts. The plus must be in the middle. You need it, when you connect motors, or many lamps, or when no laptop is there. |If both are plugged in, the board takes the round one, all by itself. Small transistors do this switching.",
+   "cap": "USB is enough for learning"
+  },
+  {
+   "scene": "need",
+   "say": "And now the problem. Every part on the board wants its own voltage. The core of the chip, where it thinks, takes zero point nine five volts. The big memory works with one point three five. Some helpers inside of the chip want one point eight. And the pins, the lamps and the buttons want three point three. |Why isn't everything the same? Small transistors have very thin walls. Too much voltage breaks through. And less voltage also means less heat. But the outside world is used to three point three.",
+   "cap": "Core 0.95 V, memory 1.35 V, helpers 1.8 V, pins 3.3 V"
+  },
+  {
+   "scene": "bad",
+   "say": "How do we get one volt out of five? The simple idea is a resistor. It takes away the rest. |But then, the rest becomes heat. From five parts of energy, four are only warming the room. The part gets hot, and the USB plug is overloaded. There must be a better way.",
+   "cap": "Burning the rest wastes most of it"
+  },
+  {
+   "scene": "buck",
+   "say": "Here's the better way. A transistor switches on and off, very, very fast. On for a short time, off for a longer time. |If it's on for one fifth of the time, the average is one fifth of five volts. So about one volt. |But this voltage jumps. Now our friends from part one come in. The coil, the heavy wheel, doesn't like jumps. It makes the current flow evenly. |And the capacitor, the small tank, fills the last gaps. Behind it, the voltage is calm. |Almost nothing is wasted. This is called a step down converter, or a buck converter. There's one in every laptop and in every phone charger.",
+   "cap": "Fast switch + coil + capacitor = calm small voltage"
+  },
+  {
+   "scene": "duty",
+   "say": "On for nineteen percent of the time, that gives zero point nine five volts. |On for thirty six percent, and we get one point eight. |On for sixty six percent, three point three. The same circuit, the same input. Only the timing is different. A controller measures the output all the time, and corrects it.",
+   "cap": "Output = input × the share of on-time"
+  },
+  {
+   "scene": "chip",
+   "say": "On our board, this black chip has four such converters inside. |The grey cubes around it are its coils. The biggest one belongs to the core voltage. |From here, zero point nine five volts run to the core of the F P G A. |One point three five go to the big memory. |And three point three volts go to the lamps, the buttons, the plugs and the pins. The fourth one makes the one point eight.",
+   "cap": "One power chip, four converters"
+  },
+  {
+   "scene": "two",
+   "say": "Two more are missing. The memory needs zero point six seven five volts. That's exactly half of one point three five. The memory compares every bit with this middle. Is it higher? A one. Is it lower? A zero. |And one point two five volts are a very exact ruler. The F P G A can measure voltages, and for that, it needs something to compare with.",
+   "cap": "0.675 V = the middle, 1.25 V = the ruler"
+  },
+  {
+   "scene": "order",
+   "say": "The voltages don't come all at once. The maker of the chip recommends an order. First the core, so that the inside is awake. |Then the helpers. |And the pins come last. So no pin sends out nonsense, while the chip is still half asleep. When you switch off, it's the other way round. All of this happens in a small part of a second.",
+   "cap": "Core first, pins last"
+  },
+  {
+   "scene": "good",
+   "say": "How do I know, that the power is fine? This red lamp is connected to the three point three volts. Is it on, everything is well. |Is it dark? Then take another cable first. Many USB cables only charge, and some are simply broken. It's the most common mistake of all.",
+   "cap": "Red lamp on = power is good"
+  },
+  {
+   "scene": "meas",
+   "say": "One more nice trick. In the line to the core, there's a resistor with only one hundredth of an ohm. |If one ampere flows, it makes one hundredth of a volt. A small amplifier makes it fifty times bigger. Half a volt. |And the F P G A can measure that with its own measuring device. So your machine can find out, how much power it's using, while it runs.",
+   "cap": "A tiny resistor turns current into a voltage"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. My sensor gives five volts. Can I connect it to a pin? |No! The pins are made for three point three. Five volts can destroy them forever. Between them, you need a small level shifter, or two resistors, that divide the voltage.",
+   "cap": "Never 5 V on a pin"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Will it eat a lot of electricity? |No. USB can give a few watts, and small projects need only a part of it. The chip gets warm, but not hot. If it's too hot to touch, pull the plug, and look for a mistake in your wiring.",
+   "cap": "Hot? Pull the plug"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Power comes through USB, or the round plug. |Every part wants its own voltage. |A fast switch, a coil and a capacitor make a smaller one, almost without loss. |One chip does that four times. |The red lamp says, all is well. |And never put five volts on a pin. The board is alive. But how does it get its plan? That's next.",
+   "cap": ""
+  }
+ ]
+}

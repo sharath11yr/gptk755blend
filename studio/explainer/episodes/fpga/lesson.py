@@ -38,3 +38,8 @@ def tour(items, last=None, **k):
         x, y, at = -5.3 + (i % 3) * 5.3, 3.9 - (i // 3) * 3.1, f"0.{i+1}"
         o.append({**m, "at": at, "x": x, "y": y} if isinstance(m, dict) else M(m, at, x, y, s=0.8, c=c)); o += [Lb(at, x, y - 1.3, n, 0.44, c), Lb(at, x, y - 1.72, d, 0.32, "soft")]
     return S(*o, *([Lb(last[0], 0, -2.6, last[1], 0.5, "dec")] if last else []), acc="dec", **k)
+
+def near(px, py, s, dy=1.6, dx=0.0): return dict(s=s, x=round(-(px - 629.5) / 73.3 * s + dx, 2), y=round(-(474 - py) / 73.3 * s + dy, 2))   # puts the place px, py of the board (pixels of the maker's photo) into the middle
+AR = lambda at="+0.0", **k: F("arty", at, **{"y": 1.5, "s": 0.92, **k})
+def btitle(n, text, size=1.2): return dict(type="title", over="FPGA COMPLETE COURSE", sub=f"The board, {n} of 6", text=text, size=size)
+V = dict(rx=0.35, ry=-0.4)   # a model seen a little from above

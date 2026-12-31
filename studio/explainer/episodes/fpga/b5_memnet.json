@@ -1,0 +1,2351 @@
+{
+ "id": "b5",
+ "title": "The Board 5: Big Memory and Network",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Why do we need more memory?",
+  "cell": "One bit = one tiny bucket",
+  "leak": "The buckets leak. So we fill them again",
+  "row": "Reading: open a whole row",
+  "ddr": "DDR: data on both edges",
+  "wires": "Wires with the same length",
+  "mig": "Who does all this work?",
+  "eth": "The metal box: the network",
+  "phy": "The PHY: from clean bits to waves",
+  "trafo": "Two coils that never touch",
+  "mac": "A name for every board",
+  "d1": "Common doubt: do I need this memory for my first projects?",
+  "d2": "Common doubt: why not make all memory out of the fast kind?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 0.8,
+     "m": "dram",
+     "s": 1.15,
+     "leak": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.1,
+     "t": "this memory forgets after a moment",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "FPGA COMPLETE COURSE",
+   "sub": "The board, 5 of 6",
+   "text": "Big Memory and Network",
+   "size": 0.92
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.8,
+     "y": 2.0,
+     "m": "die",
+     "s": 0.5,
+     "show": "B",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": -0.8,
+     "t": "inside: 225 KB",
+     "h": 0.5,
+     "c": "hex",
+     "at": "+0.4"
+    },
+    {
+     "k": "fp",
+     "x": 4.0,
+     "y": 2.2,
+     "m": "arty",
+     "s": 0.5,
+     "hp": "ddr",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": -0.8,
+     "t": "outside: 256 MB",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.9,
+     "t": "one full HD picture: 6 MB",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "cell": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 0.8,
+     "m": "dram",
+     "s": 1.15,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.1,
+     "t": "1 transistor + 1 capacitor = 1 bit",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "leak": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 0.8,
+     "m": "dram",
+     "s": 1.15,
+     "leak": 1,
+     "till": "0.1",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 0.8,
+     "m": "dram",
+     "s": 1.15,
+     "ref": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.1,
+     "t": "refresh: every row, at least every 64 ms",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "row": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 0.8,
+     "m": "dram",
+     "s": 1.15,
+     "mv": [
+      [
+       "0.1",
+       {
+        "row": 2,
+        "jump": 1
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "row": 4,
+        "jump": 1
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.1,
+     "t": "same row: fast      new row: wait",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "ddr": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 1,
+     "y": 3.6,
+     "m": "waves",
+     "w": 10,
+     "rows": [
+      [
+       "clock",
+       "00110011001100110011",
+       "red"
+      ]
+     ],
+     "u": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 1,
+     "y": 2.0,
+     "m": "waves",
+     "w": 10,
+     "rows": [
+      [
+       "data",
+       "01010101010101010101",
+       "oct"
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       100
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.5,
+     "t": "667 million × 16 wires = more than 1 GB per second",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "DDR3L: third kind, low voltage (1.35 V)",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "wires": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -7.39,
+     "y": 2.14,
+     "m": "arty",
+     "s": 3.0,
+     "rx": -0.35,
+     "hp": "ddr",
+     "rt": [
+      [
+       [
+        [
+         760,
+         470
+        ],
+        [
+         850,
+         470
+        ]
+       ],
+       "oct",
+       "0.1",
+       20
+      ],
+      [
+       [
+        [
+         760,
+         485
+        ],
+        [
+         850,
+         485
+        ]
+       ],
+       "oct",
+       "0.1",
+       20
+      ],
+      [
+       [
+        [
+         760,
+         500
+        ],
+        [
+         850,
+         500
+        ]
+       ],
+       "oct",
+       "0.1",
+       20
+      ],
+      [
+       [
+        [
+         760,
+         515
+        ],
+        [
+         850,
+         515
+        ]
+       ],
+       "oct",
+       "0.1",
+       20
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "mig": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.6,
+     "y": 2.0,
+     "m": "die",
+     "s": 0.5,
+     "use": [
+      [
+       100,
+       4,
+       "bin"
+      ],
+      [
+       100,
+       6,
+       "bin"
+      ],
+      [
+       100,
+       8,
+       "bin"
+      ],
+      [
+       100,
+       10,
+       "bin"
+      ],
+      [
+       100,
+       12,
+       "bin"
+      ],
+      [
+       100,
+       14,
+       "bin"
+      ],
+      [
+       100,
+       16,
+       "bin"
+      ],
+      [
+       100,
+       18,
+       "bin"
+      ],
+      [
+       100,
+       20,
+       "bin"
+      ],
+      [
+       100,
+       22,
+       "bin"
+      ],
+      [
+       100,
+       24,
+       "bin"
+      ],
+      [
+       100,
+       26,
+       "bin"
+      ],
+      [
+       100,
+       28,
+       "bin"
+      ],
+      [
+       100,
+       30,
+       "bin"
+      ],
+      [
+       100,
+       32,
+       "bin"
+      ],
+      [
+       100,
+       34,
+       "bin"
+      ],
+      [
+       100,
+       36,
+       "bin"
+      ],
+      [
+       100,
+       38,
+       "bin"
+      ],
+      [
+       100,
+       40,
+       "bin"
+      ],
+      [
+       100,
+       42,
+       "bin"
+      ],
+      [
+       100,
+       44,
+       "bin"
+      ],
+      [
+       100,
+       46,
+       "bin"
+      ],
+      [
+       101,
+       4,
+       "bin"
+      ],
+      [
+       101,
+       6,
+       "bin"
+      ],
+      [
+       101,
+       8,
+       "bin"
+      ],
+      [
+       101,
+       10,
+       "bin"
+      ],
+      [
+       101,
+       12,
+       "bin"
+      ],
+      [
+       101,
+       14,
+       "bin"
+      ],
+      [
+       101,
+       16,
+       "bin"
+      ],
+      [
+       101,
+       18,
+       "bin"
+      ],
+      [
+       101,
+       20,
+       "bin"
+      ],
+      [
+       101,
+       22,
+       "bin"
+      ],
+      [
+       101,
+       24,
+       "bin"
+      ],
+      [
+       101,
+       26,
+       "bin"
+      ],
+      [
+       101,
+       28,
+       "bin"
+      ],
+      [
+       101,
+       30,
+       "bin"
+      ],
+      [
+       101,
+       32,
+       "bin"
+      ],
+      [
+       101,
+       34,
+       "bin"
+      ],
+      [
+       101,
+       36,
+       "bin"
+      ],
+      [
+       101,
+       38,
+       "bin"
+      ],
+      [
+       101,
+       40,
+       "bin"
+      ],
+      [
+       101,
+       42,
+       "bin"
+      ],
+      [
+       101,
+       44,
+       "bin"
+      ],
+      [
+       101,
+       46,
+       "bin"
+      ],
+      [
+       102,
+       4,
+       "bin"
+      ],
+      [
+       102,
+       6,
+       "bin"
+      ],
+      [
+       102,
+       8,
+       "bin"
+      ],
+      [
+       102,
+       10,
+       "bin"
+      ],
+      [
+       102,
+       12,
+       "bin"
+      ],
+      [
+       102,
+       14,
+       "bin"
+      ],
+      [
+       102,
+       16,
+       "bin"
+      ],
+      [
+       102,
+       18,
+       "bin"
+      ],
+      [
+       102,
+       20,
+       "bin"
+      ],
+      [
+       102,
+       22,
+       "bin"
+      ],
+      [
+       102,
+       24,
+       "bin"
+      ],
+      [
+       102,
+       26,
+       "bin"
+      ],
+      [
+       102,
+       28,
+       "bin"
+      ],
+      [
+       102,
+       30,
+       "bin"
+      ],
+      [
+       102,
+       32,
+       "bin"
+      ],
+      [
+       102,
+       34,
+       "bin"
+      ],
+      [
+       102,
+       36,
+       "bin"
+      ],
+      [
+       102,
+       38,
+       "bin"
+      ],
+      [
+       102,
+       40,
+       "bin"
+      ],
+      [
+       102,
+       42,
+       "bin"
+      ],
+      [
+       102,
+       44,
+       "bin"
+      ],
+      [
+       102,
+       46,
+       "bin"
+      ],
+      [
+       103,
+       4,
+       "bin"
+      ],
+      [
+       103,
+       6,
+       "bin"
+      ],
+      [
+       103,
+       8,
+       "bin"
+      ],
+      [
+       103,
+       10,
+       "bin"
+      ],
+      [
+       103,
+       12,
+       "bin"
+      ],
+      [
+       103,
+       14,
+       "bin"
+      ],
+      [
+       103,
+       16,
+       "bin"
+      ],
+      [
+       103,
+       18,
+       "bin"
+      ],
+      [
+       103,
+       20,
+       "bin"
+      ],
+      [
+       103,
+       22,
+       "bin"
+      ],
+      [
+       103,
+       24,
+       "bin"
+      ],
+      [
+       103,
+       26,
+       "bin"
+      ],
+      [
+       103,
+       28,
+       "bin"
+      ],
+      [
+       103,
+       30,
+       "bin"
+      ],
+      [
+       103,
+       32,
+       "bin"
+      ],
+      [
+       103,
+       34,
+       "bin"
+      ],
+      [
+       103,
+       36,
+       "bin"
+      ],
+      [
+       103,
+       38,
+       "bin"
+      ],
+      [
+       103,
+       40,
+       "bin"
+      ],
+      [
+       103,
+       42,
+       "bin"
+      ],
+      [
+       103,
+       44,
+       "bin"
+      ],
+      [
+       103,
+       46,
+       "bin"
+      ],
+      [
+       104,
+       4,
+       "bin"
+      ],
+      [
+       104,
+       6,
+       "bin"
+      ],
+      [
+       104,
+       8,
+       "bin"
+      ],
+      [
+       104,
+       10,
+       "bin"
+      ],
+      [
+       104,
+       12,
+       "bin"
+      ],
+      [
+       104,
+       14,
+       "bin"
+      ],
+      [
+       104,
+       16,
+       "bin"
+      ],
+      [
+       104,
+       18,
+       "bin"
+      ],
+      [
+       104,
+       20,
+       "bin"
+      ],
+      [
+       104,
+       22,
+       "bin"
+      ],
+      [
+       104,
+       24,
+       "bin"
+      ],
+      [
+       104,
+       26,
+       "bin"
+      ],
+      [
+       104,
+       28,
+       "bin"
+      ],
+      [
+       104,
+       30,
+       "bin"
+      ],
+      [
+       104,
+       32,
+       "bin"
+      ],
+      [
+       104,
+       34,
+       "bin"
+      ],
+      [
+       104,
+       36,
+       "bin"
+      ],
+      [
+       104,
+       38,
+       "bin"
+      ],
+      [
+       104,
+       40,
+       "bin"
+      ],
+      [
+       104,
+       42,
+       "bin"
+      ],
+      [
+       104,
+       44,
+       "bin"
+      ],
+      [
+       104,
+       46,
+       "bin"
+      ],
+      [
+       105,
+       4,
+       "bin"
+      ],
+      [
+       105,
+       6,
+       "bin"
+      ],
+      [
+       105,
+       8,
+       "bin"
+      ],
+      [
+       105,
+       10,
+       "bin"
+      ],
+      [
+       105,
+       12,
+       "bin"
+      ],
+      [
+       105,
+       14,
+       "bin"
+      ],
+      [
+       105,
+       16,
+       "bin"
+      ],
+      [
+       105,
+       18,
+       "bin"
+      ],
+      [
+       105,
+       20,
+       "bin"
+      ],
+      [
+       105,
+       22,
+       "bin"
+      ],
+      [
+       105,
+       24,
+       "bin"
+      ],
+      [
+       105,
+       26,
+       "bin"
+      ],
+      [
+       105,
+       28,
+       "bin"
+      ],
+      [
+       105,
+       30,
+       "bin"
+      ],
+      [
+       105,
+       32,
+       "bin"
+      ],
+      [
+       105,
+       34,
+       "bin"
+      ],
+      [
+       105,
+       36,
+       "bin"
+      ],
+      [
+       105,
+       38,
+       "bin"
+      ],
+      [
+       105,
+       40,
+       "bin"
+      ],
+      [
+       105,
+       42,
+       "bin"
+      ],
+      [
+       105,
+       44,
+       "bin"
+      ],
+      [
+       105,
+       46,
+       "bin"
+      ],
+      [
+       106,
+       4,
+       "bin"
+      ],
+      [
+       106,
+       6,
+       "bin"
+      ],
+      [
+       106,
+       8,
+       "bin"
+      ],
+      [
+       106,
+       10,
+       "bin"
+      ],
+      [
+       106,
+       12,
+       "bin"
+      ],
+      [
+       106,
+       14,
+       "bin"
+      ],
+      [
+       106,
+       16,
+       "bin"
+      ],
+      [
+       106,
+       18,
+       "bin"
+      ],
+      [
+       106,
+       20,
+       "bin"
+      ],
+      [
+       106,
+       22,
+       "bin"
+      ],
+      [
+       106,
+       24,
+       "bin"
+      ],
+      [
+       106,
+       26,
+       "bin"
+      ],
+      [
+       106,
+       28,
+       "bin"
+      ],
+      [
+       106,
+       30,
+       "bin"
+      ],
+      [
+       106,
+       32,
+       "bin"
+      ],
+      [
+       106,
+       34,
+       "bin"
+      ],
+      [
+       106,
+       36,
+       "bin"
+      ],
+      [
+       106,
+       38,
+       "bin"
+      ],
+      [
+       106,
+       40,
+       "bin"
+      ],
+      [
+       106,
+       42,
+       "bin"
+      ],
+      [
+       106,
+       44,
+       "bin"
+      ],
+      [
+       106,
+       46,
+       "bin"
+      ],
+      [
+       107,
+       4,
+       "bin"
+      ],
+      [
+       107,
+       6,
+       "bin"
+      ],
+      [
+       107,
+       8,
+       "bin"
+      ],
+      [
+       107,
+       10,
+       "bin"
+      ],
+      [
+       107,
+       12,
+       "bin"
+      ],
+      [
+       107,
+       14,
+       "bin"
+      ],
+      [
+       107,
+       16,
+       "bin"
+      ],
+      [
+       107,
+       18,
+       "bin"
+      ],
+      [
+       107,
+       20,
+       "bin"
+      ],
+      [
+       107,
+       22,
+       "bin"
+      ],
+      [
+       107,
+       24,
+       "bin"
+      ],
+      [
+       107,
+       26,
+       "bin"
+      ],
+      [
+       107,
+       28,
+       "bin"
+      ],
+      [
+       107,
+       30,
+       "bin"
+      ],
+      [
+       107,
+       32,
+       "bin"
+      ],
+      [
+       107,
+       34,
+       "bin"
+      ],
+      [
+       107,
+       36,
+       "bin"
+      ],
+      [
+       107,
+       38,
+       "bin"
+      ],
+      [
+       107,
+       40,
+       "bin"
+      ],
+      [
+       107,
+       42,
+       "bin"
+      ],
+      [
+       107,
+       44,
+       "bin"
+      ],
+      [
+       107,
+       46,
+       "bin"
+      ],
+      [
+       108,
+       4,
+       "bin"
+      ],
+      [
+       108,
+       6,
+       "bin"
+      ],
+      [
+       108,
+       8,
+       "bin"
+      ],
+      [
+       108,
+       10,
+       "bin"
+      ],
+      [
+       108,
+       12,
+       "bin"
+      ],
+      [
+       108,
+       14,
+       "bin"
+      ],
+      [
+       108,
+       16,
+       "bin"
+      ],
+      [
+       108,
+       18,
+       "bin"
+      ],
+      [
+       108,
+       20,
+       "bin"
+      ],
+      [
+       108,
+       22,
+       "bin"
+      ],
+      [
+       108,
+       24,
+       "bin"
+      ],
+      [
+       108,
+       26,
+       "bin"
+      ],
+      [
+       108,
+       28,
+       "bin"
+      ],
+      [
+       108,
+       30,
+       "bin"
+      ],
+      [
+       108,
+       32,
+       "bin"
+      ],
+      [
+       108,
+       34,
+       "bin"
+      ],
+      [
+       108,
+       36,
+       "bin"
+      ],
+      [
+       108,
+       38,
+       "bin"
+      ],
+      [
+       108,
+       40,
+       "bin"
+      ],
+      [
+       108,
+       42,
+       "bin"
+      ],
+      [
+       108,
+       44,
+       "bin"
+      ],
+      [
+       108,
+       46,
+       "bin"
+      ],
+      [
+       109,
+       4,
+       "bin"
+      ],
+      [
+       109,
+       6,
+       "bin"
+      ],
+      [
+       109,
+       8,
+       "bin"
+      ],
+      [
+       109,
+       10,
+       "bin"
+      ],
+      [
+       109,
+       12,
+       "bin"
+      ],
+      [
+       109,
+       14,
+       "bin"
+      ],
+      [
+       109,
+       16,
+       "bin"
+      ],
+      [
+       109,
+       18,
+       "bin"
+      ],
+      [
+       109,
+       20,
+       "bin"
+      ],
+      [
+       109,
+       22,
+       "bin"
+      ],
+      [
+       109,
+       24,
+       "bin"
+      ],
+      [
+       109,
+       26,
+       "bin"
+      ],
+      [
+       109,
+       28,
+       "bin"
+      ],
+      [
+       109,
+       30,
+       "bin"
+      ],
+      [
+       109,
+       32,
+       "bin"
+      ],
+      [
+       109,
+       34,
+       "bin"
+      ],
+      [
+       109,
+       36,
+       "bin"
+      ],
+      [
+       109,
+       38,
+       "bin"
+      ],
+      [
+       109,
+       40,
+       "bin"
+      ],
+      [
+       109,
+       42,
+       "bin"
+      ],
+      [
+       109,
+       44,
+       "bin"
+      ],
+      [
+       109,
+       46,
+       "bin"
+      ],
+      [
+       110,
+       4,
+       "bin"
+      ],
+      [
+       110,
+       6,
+       "bin"
+      ],
+      [
+       110,
+       8,
+       "bin"
+      ],
+      [
+       110,
+       10,
+       "bin"
+      ],
+      [
+       110,
+       12,
+       "bin"
+      ],
+      [
+       110,
+       14,
+       "bin"
+      ],
+      [
+       110,
+       16,
+       "bin"
+      ],
+      [
+       110,
+       18,
+       "bin"
+      ],
+      [
+       110,
+       20,
+       "bin"
+      ],
+      [
+       110,
+       22,
+       "bin"
+      ],
+      [
+       110,
+       24,
+       "bin"
+      ],
+      [
+       110,
+       26,
+       "bin"
+      ],
+      [
+       110,
+       28,
+       "bin"
+      ],
+      [
+       110,
+       30,
+       "bin"
+      ],
+      [
+       110,
+       32,
+       "bin"
+      ],
+      [
+       110,
+       34,
+       "bin"
+      ],
+      [
+       110,
+       36,
+       "bin"
+      ],
+      [
+       110,
+       38,
+       "bin"
+      ],
+      [
+       110,
+       40,
+       "bin"
+      ],
+      [
+       110,
+       42,
+       "bin"
+      ],
+      [
+       110,
+       44,
+       "bin"
+      ],
+      [
+       110,
+       46,
+       "bin"
+      ],
+      [
+       111,
+       4,
+       "bin"
+      ],
+      [
+       111,
+       6,
+       "bin"
+      ],
+      [
+       111,
+       8,
+       "bin"
+      ],
+      [
+       111,
+       10,
+       "bin"
+      ],
+      [
+       111,
+       12,
+       "bin"
+      ],
+      [
+       111,
+       14,
+       "bin"
+      ],
+      [
+       111,
+       16,
+       "bin"
+      ],
+      [
+       111,
+       18,
+       "bin"
+      ],
+      [
+       111,
+       20,
+       "bin"
+      ],
+      [
+       111,
+       22,
+       "bin"
+      ],
+      [
+       111,
+       24,
+       "bin"
+      ],
+      [
+       111,
+       26,
+       "bin"
+      ],
+      [
+       111,
+       28,
+       "bin"
+      ],
+      [
+       111,
+       30,
+       "bin"
+      ],
+      [
+       111,
+       32,
+       "bin"
+      ],
+      [
+       111,
+       34,
+       "bin"
+      ],
+      [
+       111,
+       36,
+       "bin"
+      ],
+      [
+       111,
+       38,
+       "bin"
+      ],
+      [
+       111,
+       40,
+       "bin"
+      ],
+      [
+       111,
+       42,
+       "bin"
+      ],
+      [
+       111,
+       44,
+       "bin"
+      ],
+      [
+       111,
+       46,
+       "bin"
+      ],
+      [
+       112,
+       4,
+       "bin"
+      ],
+      [
+       112,
+       6,
+       "bin"
+      ],
+      [
+       112,
+       8,
+       "bin"
+      ],
+      [
+       112,
+       10,
+       "bin"
+      ],
+      [
+       112,
+       12,
+       "bin"
+      ],
+      [
+       112,
+       14,
+       "bin"
+      ],
+      [
+       112,
+       16,
+       "bin"
+      ],
+      [
+       112,
+       18,
+       "bin"
+      ],
+      [
+       112,
+       20,
+       "bin"
+      ],
+      [
+       112,
+       22,
+       "bin"
+      ],
+      [
+       112,
+       24,
+       "bin"
+      ],
+      [
+       112,
+       26,
+       "bin"
+      ],
+      [
+       112,
+       28,
+       "bin"
+      ],
+      [
+       112,
+       30,
+       "bin"
+      ],
+      [
+       112,
+       32,
+       "bin"
+      ],
+      [
+       112,
+       34,
+       "bin"
+      ],
+      [
+       112,
+       36,
+       "bin"
+      ],
+      [
+       112,
+       38,
+       "bin"
+      ],
+      [
+       112,
+       40,
+       "bin"
+      ],
+      [
+       112,
+       42,
+       "bin"
+      ],
+      [
+       112,
+       44,
+       "bin"
+      ],
+      [
+       112,
+       46,
+       "bin"
+      ]
+     ],
+     "live": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.0,
+     "y": 1.4,
+     "m": "dram",
+     "s": 0.6,
+     "ref": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": -0.8,
+     "t": "memory controller",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.9,
+     "t": "you ask: write here, read there",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "eth": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 8.17,
+     "y": 1.04,
+     "m": "arty",
+     "s": 2.4,
+     "rx": -0.35,
+     "hp": "eth",
+     "mv": [
+      [
+       "0.2",
+       {
+        "hp": "phy"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 3.6,
+     "t": "10 or 100 Mbit/s",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "phy": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.6,
+     "y": 3.2,
+     "m": "waves",
+     "w": 4.6,
+     "rows": [
+      [
+       "",
+       "0110100101",
+       "bin"
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "+0.4",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "arrow",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -0.8,
+       3.1
+      ],
+      [
+       0.8,
+       3.1
+      ]
+     ],
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.0,
+     "y": 2.8,
+     "m": "scope",
+     "s": 1.2,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.6,
+     "t": "4 wires for sending, 4 for receiving, each 25 MHz",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "4 × 25 million = 100 million bits per second",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "trafo": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "trafo",
+     "s": 1.15,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.6,
+     "y": 3.2,
+     "t": "board",
+     "h": 0.46,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 5.6,
+     "y": 3.2,
+     "t": "cable",
+     "h": 0.46,
+     "c": "bin",
+     "at": "+0.4"
+    }
+   ]
+  },
+  "mac": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.4,
+     "m": "letter",
+     "s": 1.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 3.0,
+     "t": "48 bits, only once in the world",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 1.9,
+     "t": "for example  00:18:3E:01:02:03",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "the FPGA has none, so your machine must tell it",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.6,
+     "y": 2.0,
+     "m": "die",
+     "s": 0.5,
+     "show": "B",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 3.6,
+     "y": 2.2,
+     "m": "ok",
+     "s": 1.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "the memory inside is enough, and much easier",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.8,
+     "y": 2.0,
+     "m": "sram",
+     "s": 0.42,
+     "v": 1,
+     "wl": 0,
+     "d": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 3.9,
+     "y": 1.6,
+     "m": "dram",
+     "s": 0.55,
+     "ref": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": -0.6,
+     "t": "6 transistors per bit",
+     "h": 0.44,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 3.9,
+     "y": -0.6,
+     "t": "1 transistor per bit",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "dram",
+     "s": 0.27,
+     "ref": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "DRAM",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "buckets, always refilled",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "waves",
+     "s": 0.34,
+     "w": 8,
+     "u": 1,
+     "rows": [
+      [
+       "",
+       "00110011",
+       "red"
+      ],
+      [
+       "",
+       "01010101",
+       "oct"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "DDR",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "two bits per beat",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "factory",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "MIG",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "builds the controller",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "arty",
+     "s": 0.2,
+     "hp": "phy",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "PHY",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "bits and waves",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "trafo",
+     "s": 0.4,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "two coils",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "keep danger out",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "letter",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "MAC",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "one address per board",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "These buckets are your data. And every bucket has a hole. |If nobody took care of it, everything would soon be gone. And yet, your laptop, your phone, and our board use exactly this memory.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "The board, part five. The big memory, and the network. |Two neighbours, that make the F P G A strong.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "Inside of the F P G A, there's fast memory. The violet columns. All together, two hundred and twenty five kilobytes. |Beside the chip, there's this black one. It has two hundred and fifty six megabytes. That's more than a thousand times as much. |One single picture for a big screen needs six megabytes. It would never fit inside. So for pictures, films, or a big program, we need the neighbour.",
+   "cap": "Small and fast inside, big outside"
+  },
+  {
+   "scene": "cell",
+   "say": "We look inside. Every bit is a tiny capacitor. You know it from part one. A small bucket for electricity. Full is a one. Empty is a zero. |Over every bucket, there's one transistor. That's the lid. |That's all. One transistor and one bucket. The cell in the F P G A needs six transistors. That's why this chip can hold so much more. This kind of memory is called D RAM. Dynamic memory.",
+   "cap": "DRAM: a bucket with a lid"
+  },
+  {
+   "scene": "leak",
+   "say": "But the buckets are so small, that the electricity leaks out. A one slowly turns into a zero. |So the memory must be refreshed. Row by row, it's read, and the full buckets are filled up again. |Every row must be visited at least every sixty four milliseconds. That's about fifteen times in a second. If the power goes off, nobody fills them, and everything is gone.",
+   "cap": "Refresh: read and fill up, again and again"
+  },
+  {
+   "scene": "row",
+   "say": "How do we get one bit out? You can't open a single bucket. |You give a row number, and all the lids in this row open at once. The whole row pours into a row of small amplifiers. |Then you give a column number, and take, what you need. If the next data is in the same row, it's very fast. |If it's in another row, you first have to close this one, and open the new one. That costs time. So clever machines read their data in long rows, one after the other.",
+   "cap": "Row first, then column"
+  },
+  {
+   "scene": "ddr",
+   "say": "On the black chip, it says D D R three L. What does that mean? Normal machines send one bit in one beat. |D D R sends one, when the clock goes up, and one more, when it goes down. Double data rate. |On our board, every wire carries six hundred and sixty seven million bits in a second. And there are sixteen of these wires. Together, that's more than one gigabyte in every second. |The three means third generation, and the L stands for low voltage.",
+   "cap": "DDR = two bits per beat"
+  },
+  {
+   "scene": "wires",
+   "say": "Look, how near the memory sits to the F P G A. That's no accident. |At this speed, the sixteen bits must arrive together, like runners in a line. If one wire is longer, its bit comes too late. So the wires are short, and drawn with nearly the same length. If you ever see wires with small waves on a board, that's the reason. They're made longer on purpose.",
+   "cap": "Short wires, equal lengths"
+  },
+  {
+   "scene": "mig",
+   "say": "Opening rows, refreshing, sending at the right moment. That sounds hard. And it is. |So nobody builds it alone. The tool has a wizard. It's called M I G, the memory interface generator. You choose the memory chip, and it builds a finished controller out of the houses in your F P G A. |After that, your machine simply says: write this to address one hundred. Or: read address two hundred. The controller does the rest.",
+   "cap": "MIG builds the memory controller for you"
+  },
+  {
+   "scene": "eth",
+   "say": "Now the big metal box. You put a network cable in here. |It's called ethernet. It runs with ten, or with a hundred million bits in a second. |Behind it, there's another black chip. It's called a P H Y. The physical part. Why do we need it? We follow one bit from the F P G A to the cable.",
+   "cap": "Ethernet: a plug, and a PHY chip"
+  },
+  {
+   "scene": "phy",
+   "say": "The F P G A speaks clean ones and zeros. |But a cable can be a hundred metres long. On the way, the edges get round, and noise comes in. So the P H Y makes special waves out of the bits, that survive the long way. And it turns the waves, that arrive, back into bits. |It talks to the F P G A over four wires for sending, and four for receiving. |Each has a beat of twenty five megahertz. Four times twenty five makes a hundred. Now you also know, why it needs this clock.",
+   "cap": "PHY = bits ↔ waves on the cable"
+  },
+  {
+   "scene": "trafo",
+   "say": "And in the plug, there's a last surprise. Two coils on one ring. They don't touch each other. The signal jumps over as magnetism. |Why? At the other end of the cable, there's a different device, in a different room, with a different power socket. If something goes wrong there, no dangerous current can reach your board. Only the signal passes.",
+   "cap": "The signal passes, dangerous current doesn't"
+  },
+  {
+   "scene": "mac",
+   "say": "In a network, every device needs an address, like a house in a street. |It's called the MAC address. Forty eight bits, and every device in the world has a different one. On the Arty, there's a sticker with such an address. |Your F P G A doesn't know it by itself. When you build a network machine, you write this number into your plan.",
+   "cap": "MAC address: on the sticker"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. It all sounds difficult. Do I need the big memory at the beginning? |No. For lamps, buttons, sounds and small games, the memory inside is enough. It answers in one beat, and needs no refresh. Take the big one, when you need pictures, or a processor with a large program.",
+   "cap": "Start with the memory inside"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. The fast memory is better. Why not use only that? |It needs six transistors for every bit. For the same size, the chip would be much bigger, and very expensive. So every computer mixes both. A little fast memory near the thinking, and a lot of slow memory outside.",
+   "cap": "Fast is expensive, big is slow"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The big memory is full of small buckets, that must be refilled. |D D R sends two bits in every beat. |The M I G builds the controller for you. |The P H Y makes waves out of bits. |Two coils keep danger away. |And every board has its own address. Now only one thing is left. Everything, that your fingers can touch.",
+   "cap": ""
+  }
+ ]
+}
