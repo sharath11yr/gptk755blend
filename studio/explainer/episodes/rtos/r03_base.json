@@ -1,0 +1,948 @@
+{
+ "id": "r03",
+ "title": "The Base: What the Chip Can Do",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "cpu": "1. The processor: one step after the other",
+  "reg": "2. Registers: what's in the hands",
+  "mem": "3. The memory: flash and RAM",
+  "stack": "4. The stack: a pile of plates",
+  "stackx": "Example: three functions",
+  "int": "5. The interrupt: the door bell",
+  "nvic": "Who decides, which bell is first?",
+  "tick": "6. The clock that rings: SysTick",
+  "trick": "Now comes the big trick",
+  "d1": "Common doubt: why does every job need its own stack?",
+  "d2": "Common doubt: does the interrupt save everything?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "core1",
+     "s": 0.95,
+     "prog": [
+      [
+       "x = 5",
+       "x",
+       5
+      ],
+      [
+       "y = 7",
+       "y",
+       7
+      ],
+      [
+       "z = x + y",
+       "z",
+       12,
+       5,
+       "+",
+       7
+      ],
+      [
+       "z = z - 1",
+       "z",
+       11,
+       12,
+       "-",
+       1
+      ]
+     ],
+     "reg": [
+      [
+       "x",
+       0
+      ],
+      [
+       "y",
+       0
+      ],
+      [
+       "z",
+       0
+      ],
+      [
+       "SP",
+       "2F8"
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "+0.3",
+       {
+        "u": 1.5,
+        "lin": 1
+       },
+       110
+      ],
+      [
+       "0.1",
+       {
+        "u": 1.5,
+        "lin": 1
+       },
+       10
+      ],
+      [
+       "0.2",
+       {
+        "u": 4,
+        "lin": 1
+       },
+       220
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 3.9,
+     "m": "warn",
+     "s": 0.6,
+     "till": "0.2",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RTOS COMPLETE COURSE",
+   "sub": "Part 3 of 16",
+   "text": "What the Chip Can Do",
+   "size": 1.06
+  },
+  "cpu": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "core1",
+     "s": 0.95,
+     "prog": [
+      [
+       "x = 5",
+       "x",
+       5
+      ],
+      [
+       "y = 7",
+       "y",
+       7
+      ],
+      [
+       "z = x + y",
+       "z",
+       12,
+       5,
+       "+",
+       7
+      ],
+      [
+       "z = z - 1",
+       "z",
+       11,
+       12,
+       "-",
+       1
+      ]
+     ],
+     "reg": [
+      [
+       "x",
+       0
+      ],
+      [
+       "y",
+       0
+      ],
+      [
+       "z",
+       0
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 4,
+        "lin": 1
+       },
+       380
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "reg": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "swap",
+     "s": 0.85,
+     "u": 0,
+     "nm": "this task,other",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.0,
+     "t": "16 registers, 32 bits each",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "mem": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.4,
+     "m": "book",
+     "s": 1.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.4,
+     "t": "flash: the program",
+     "h": 0.5,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": -0.4,
+     "t": "stays without power",
+     "h": 0.4,
+     "c": "soft",
+     "at": "+0.4"
+    },
+    {
+     "k": "fp",
+     "x": 4.0,
+     "y": 1.9,
+     "m": "ram",
+     "s": 0.5,
+     "tk": [
+      [
+       "",
+       "bin",
+       100,
+       70
+      ],
+      [
+       "",
+       "oct",
+       100,
+       40
+      ],
+      [
+       "",
+       "red",
+       100,
+       90
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 0.4,
+     "t": "RAM: the changing numbers",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": -0.4,
+     "t": "empty without power",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.1"
+    }
+   ]
+  },
+  "stack": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "ram",
+     "s": 0.95,
+     "tk": [
+      [
+       "stack",
+       "bin",
+       100,
+       80
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "+0.8",
+       {
+        "u": 0.4
+       },
+       40
+      ],
+      [
+       "0.1",
+       {
+        "u": 0.8
+       },
+       40
+      ],
+      [
+       "0.1+1.5",
+       {
+        "u": 1
+       },
+       40
+      ],
+      [
+       "0.2",
+       {
+        "u": 0.4
+       },
+       50
+      ],
+      [
+       "0.2+1.6",
+       {
+        "u": 0.1
+       },
+       40
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "stackx": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.8,
+     "y": 3.3,
+     "w": 6.0,
+     "lines": [
+      "main()        24 bytes",
+      "  draw()      80 bytes",
+      "    line()    40 bytes"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 2.8,
+     "t": "24 + 80 + 40 = 144 bytes",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "the stack must be bigger than the deepest call",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "int": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -3.8,
+     "y": 2.2,
+     "m": "person",
+     "s": 1.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0.2,
+     "y": 3.0,
+     "m": "bell",
+     "s": 1.2,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.2,
+     "y": 2.2,
+     "m": "porter",
+     "s": 1.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "put a mark in the book → open the door → read on",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "nvic": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "shelf",
+     "s": 0.85,
+     "sh": [
+      [
+       0,
+       "Motor"
+      ],
+      [
+       5,
+       "Button"
+      ],
+      [
+       7,
+       "Tick"
+      ]
+     ],
+     "c": {
+      "Motor": "red",
+      "Button": "dec",
+      "Tick": "oct"
+     },
+     "u": 0,
+     "t": "interrupts: a small number is more urgent!",
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 2
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "tick": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "track",
+     "s": 1.05,
+     "tk": [
+      [
+       "program",
+       "oct"
+      ],
+      [
+       "tick",
+       "red"
+      ]
+     ],
+     "seg": [
+      [
+       0,
+       0.06,
+       1
+      ],
+      [
+       1,
+       0,
+       0.06
+      ],
+      [
+       0,
+       1.06,
+       2
+      ],
+      [
+       1,
+       1,
+       1.06
+      ],
+      [
+       0,
+       2.06,
+       3
+      ],
+      [
+       1,
+       2,
+       2.06
+      ],
+      [
+       0,
+       3.06,
+       4
+      ],
+      [
+       1,
+       3,
+       3.06
+      ],
+      [
+       0,
+       4.06,
+       5
+      ],
+      [
+       1,
+       4,
+       4.06
+      ]
+     ],
+     "end": 5,
+     "step": 1,
+     "u": 0,
+     "mv": [
+      [
+       "+0.4",
+       {
+        "u": 5,
+        "lin": 1
+       },
+       260
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "25,000,000 ÷ 1,000 = 25,000 beats between two rings",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "trick": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "swap",
+     "s": 0.92,
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 5,
+        "lin": 1
+       },
+       330
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.7,
+     "m": "ram",
+     "s": 0.8,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       100,
+       40
+      ],
+      [
+       "Sensor",
+       "bin",
+       100,
+       60
+      ],
+      [
+       "Screen",
+       "oct",
+       100,
+       85
+      ]
+     ],
+     "u": 1,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "swap",
+     "s": 0.8,
+     "u": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.0,
+     "t": "hardware: 8 registers.   the other 8: software",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "core1",
+     "s": 0.17,
+     "prog": [
+      [
+       "x = 5",
+       "x",
+       5
+      ],
+      [
+       "y = 7",
+       "y",
+       7
+      ],
+      [
+       "z = x + y",
+       "z",
+       12,
+       5,
+       "+",
+       7
+      ]
+     ],
+     "reg": [
+      [
+       "x",
+       0
+      ],
+      [
+       "y",
+       0
+      ],
+      [
+       "z",
+       0
+      ]
+     ],
+     "u": 2.6,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "processor",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "one order at a time",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "swap",
+     "s": 0.2,
+     "u": 0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "registers",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "the whole state",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "book",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "flash, RAM",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "book and whiteboard",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "ram",
+     "s": 0.3,
+     "tk": [
+      [
+       "",
+       "bin",
+       100,
+       70
+      ]
+     ],
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "stack",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "a pile of plates",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "bell",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "interrupt",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "save, serve, go on",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "tick",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "a bell every 1 ms",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "stackx",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "The processor is in the middle of a calculation. |Stop! Something more important comes. And a moment later, |it goes on, as if nothing had happened. How can it remember, where it was? For that, you need to know five simple things.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part three. The base. |If you already know registers, stack, and interrupts, enjoy the pictures. If not, this part is for you.",
+   "cap": ""
+  },
+  {
+   "scene": "cpu",
+   "say": "Number one. The processor. It reads a list of small orders. This list is your program. |Take an order. Understand it. Calculate. And store the result. Then the next one. It can't do two things at once, and it never thinks about the future. It only does the next line.",
+   "cap": "The CPU does one small order after the other"
+  },
+  {
+   "scene": "reg",
+   "say": "Number two. The registers. Here in the middle. They're the hands of the processor. What it works with right now, lies in these few places. |In our Cortex M three, there are about sixteen of them. One has a special job. P C, the program counter. It says, which line comes next. |Remember this sentence. If you know all the registers, you know exactly, what the processor was doing.",
+   "cap": "Registers = the whole state of the work"
+  },
+  {
+   "scene": "mem",
+   "say": "Number three. The memory. In the flash lies your program, like in a printed book. It stays there, even without power. |In the RAM lie the numbers, that change all the time. Like a whiteboard. In a small chip, that's often only twenty or a hundred kilobytes. So every task has to live with little space.",
+   "cap": "Flash = the book. RAM = the whiteboard"
+  },
+  {
+   "scene": "stack",
+   "say": "Number four, and this is the most important one for us. The stack. It's a pile, like plates in a kitchen. You put something on top. |When your program calls a function, it puts on the pile, where it has to come back to, and the small numbers of this function. The next function goes on top of that. |When a function is finished, its plates are taken away again. The last one that came, is the first one that goes. A register, the stack pointer, always shows the top.",
+   "cap": "Stack: last in, first out"
+  },
+  {
+   "scene": "stackx",
+   "say": "An example. The main function needs twenty four bytes. It calls draw, that needs eighty. And draw calls line, with forty bytes more. |In the deepest moment, all three are on the pile. A hundred and forty four bytes. |So the stack must be at least as big as the deepest moment. Otherwise, it grows into the memory of somebody else. We'll really see that happen in part thirteen.",
+   "cap": "Deepest moment: 144 bytes"
+  },
+  {
+   "scene": "int",
+   "say": "Number five. The interrupt. You're reading a book. |The door bell rings. |What do you do? You put a mark into the book. You open the door. You come back, and read on at the same line. The processor does the same. A pin, or a clock, rings. The hardware puts eight registers onto the stack, by itself. That's the mark in the book. Then it runs a small function. And then it takes the eight registers back.",
+   "cap": "The bell rings: save, serve, go on"
+  },
+  {
+   "scene": "nvic",
+   "say": "And if two bells ring at once? In the chip sits a small circuit with the name N V I C. Every bell has a number there. |But be careful, here comes a trap, that catches everybody. With these bells, a small number is more urgent. Zero is the strongest. With the tasks of Free R T O S, it's the other way round. There, a big number wins. We'll come back to that.",
+   "cap": "Interrupt: small number wins. Task: big number wins"
+  },
+  {
+   "scene": "tick",
+   "say": "And one last thing. There's a clock inside, that rings the bell again and again. Its name is SysTick. We set it to a thousand times in a second, so once in every millisecond. |Our processor makes twenty five million beats in a second. So between two rings, there are twenty five thousand beats. That's plenty of time for real work. This ringing is the heart beat of the R T O S.",
+   "cap": "SysTick: a bell every 1 ms"
+  },
+  {
+   "scene": "trick",
+   "say": "And now, put all of this together. The bell rings. The registers of the blue job go onto its own stack. |But then, we don't take the same ones back. We take the registers of the green job, from its stack. And suddenly, the processor goes on in a completely different program. It doesn't even notice. That's the whole trick behind every operating system. In part seven, we watch it in slow motion.",
+   "cap": "Save A, load B: that's the trick"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Couldn't all jobs share one stack? |No. Think of the pile of plates. If the green job puts its plates on top of the blue ones, the blue job can't reach its own plates any more. So everybody gets his own pile.",
+   "cap": "One pile for every task"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Does the hardware save all the registers? |No, only eight. A short function needs no more. The other eight stay in the hands. When the R T O S wants to change the task, it must save them by itself.",
+   "cap": "8 by hardware, 8 by the kernel"
+  },
+  {
+   "scene": "recap",
+   "say": "That was the base. |The processor does one order at a time. |The registers hold its whole state. |Flash is the book, and RAM is the whiteboard. |The stack is a pile of plates. |An interrupt is a door bell. |And the tick rings a thousand times per second. Now we're ready for our first task.",
+   "cap": ""
+  }
+ ]
+}

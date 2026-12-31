@@ -1,0 +1,1061 @@
+{
+ "id": "r06",
+ "title": "The Four Rooms of a Task",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "run": "Room 1: running",
+  "ready": "Room 2: ready",
+  "block": "Room 3: blocked",
+  "susp": "Room 4: suspended",
+  "bad": "The wrong way to wait",
+  "good": "The right way: vTaskDelay",
+  "comp": "Example: how much time do you win?",
+  "until": "Small trap: the delay slips",
+  "wait": "Waiting with a time limit",
+  "idle": "Everybody sleeps. And the chip?",
+  "trip": "Follow one task through the rooms",
+  "d1": "Common doubt: is 'ready' the same as 'blocked'?",
+  "d2": "Common doubt: why is delay() in Arduino on the ESP32 fine?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "rooms",
+     "s": 0.98,
+     "who": [
+      [
+       "Lamp",
+       "red",
+       3
+      ],
+      [
+       "Sensor",
+       "bin",
+       2
+      ],
+      [
+       "Screen",
+       "oct",
+       1
+      ]
+     ],
+     "st": [
+      [
+       "",
+       "ready,ready,running"
+      ],
+      [
+       "+0.7",
+       "running,ready,ready"
+      ],
+      [
+       "+1.6",
+       "blocked,running,ready"
+      ],
+      [
+       "+2.5",
+       "blocked,blocked,running"
+      ],
+      [
+       "0.1",
+       "blocked,blocked,running"
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RTOS COMPLETE COURSE",
+   "sub": "Part 6 of 16",
+   "text": "The Four Rooms",
+   "size": 1.2
+  },
+  "run": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "rooms",
+     "s": 0.98,
+     "who": [
+      [
+       "Lamp",
+       "red",
+       3
+      ],
+      [
+       "Sensor",
+       "bin",
+       2
+      ],
+      [
+       "Screen",
+       "oct",
+       1
+      ]
+     ],
+     "show": "running",
+     "st": [
+      [
+       "",
+       "running,out,out"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "one core = one place",
+     "h": 0.56,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "ready": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "rooms",
+     "s": 0.98,
+     "who": [
+      [
+       "Lamp",
+       "red",
+       3
+      ],
+      [
+       "Sensor",
+       "bin",
+       2
+      ],
+      [
+       "Screen",
+       "oct",
+       1
+      ]
+     ],
+     "show": "running,ready",
+     "st": [
+      [
+       "",
+       "running,ready,ready"
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "block": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "rooms",
+     "s": 0.98,
+     "who": [
+      [
+       "Lamp",
+       "red",
+       3
+      ],
+      [
+       "Sensor",
+       "bin",
+       2
+      ],
+      [
+       "Screen",
+       "oct",
+       1
+      ]
+     ],
+     "show": "running,ready,blocked",
+     "st": [
+      [
+       "",
+       "running,ready,ready"
+      ],
+      [
+       "0.1",
+       "blocked,running,ready"
+      ],
+      [
+       "0.2",
+       "running,ready,ready"
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "susp": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "rooms",
+     "s": 0.98,
+     "who": [
+      [
+       "Lamp",
+       "red",
+       3
+      ],
+      [
+       "Sensor",
+       "bin",
+       2
+      ],
+      [
+       "Screen",
+       "oct",
+       1
+      ]
+     ],
+     "st": [
+      [
+       "",
+       "blocked,running,ready"
+      ],
+      [
+       "0.1",
+       "blocked,running,suspended"
+      ],
+      [
+       "0.2",
+       "blocked,running,ready"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": -1.4,
+     "t": "vTaskSuspend(screen);",
+     "h": 0.36,
+     "c": "hex",
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": -1.4,
+     "t": "vTaskResume(screen);",
+     "h": 0.36,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "bad": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.4,
+     "y": 3.3,
+     "w": 6.6,
+     "lines": [
+      "for (;;) {",
+      "  read_sensor();",
+      "  while (time() < next)",
+      "    ;            // wait",
+      "}"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 2
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "fp",
+     "x": 4.6,
+     "y": 1.9,
+     "m": "bot",
+     "s": 1.3,
+     "c": "bin",
+     "n": 2,
+     "st": "run",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "it looks at the clock 100 % of the time",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "good": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.4,
+     "y": 3.3,
+     "w": 6.6,
+     "lines": [
+      "for (;;) {",
+      "  read_sensor();",
+      "  vTaskDelay(10);",
+      "}"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 2
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "fp",
+     "x": 4.6,
+     "y": 1.9,
+     "m": "bot",
+     "s": 1.3,
+     "c": "bin",
+     "n": 2,
+     "st": "sleep",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "0 % while it waits",
+     "h": 0.56,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "comp": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.6,
+     "m": "track",
+     "s": 0.8,
+     "tk": [
+      [
+       "Sensor",
+       "bin"
+      ],
+      [
+       "others",
+       "oct"
+      ]
+     ],
+     "seg": [
+      [
+       0,
+       0,
+       40
+      ]
+     ],
+     "end": 40,
+     "step": 10,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.9,
+     "t": "with the loop: 0 % for the others",
+     "h": 0.46,
+     "c": "red",
+     "at": "+0.4"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.4,
+     "m": "track",
+     "s": 0.8,
+     "tk": [
+      [
+       "Sensor",
+       "bin"
+      ],
+      [
+       "others",
+       "oct"
+      ]
+     ],
+     "seg": [
+      [
+       0,
+       0,
+       0.3
+      ],
+      [
+       1,
+       0.3,
+       10
+      ],
+      [
+       0,
+       10,
+       10.3
+      ],
+      [
+       1,
+       10.3,
+       20
+      ],
+      [
+       0,
+       20,
+       20.3
+      ],
+      [
+       1,
+       20.3,
+       30
+      ],
+      [
+       0,
+       30,
+       30.3
+      ],
+      [
+       1,
+       30.3,
+       40
+      ]
+     ],
+     "end": 40,
+     "step": 10,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.0,
+     "t": "reading 0.3 ms, sleeping 9.7 ms → 97 % for the others",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "until": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.3,
+     "m": "track",
+     "s": 0.88,
+     "tk": [
+      [
+       "delay",
+       "red"
+      ]
+     ],
+     "seg": [
+      [
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       12,
+       14
+      ],
+      [
+       0,
+       24,
+       26
+      ],
+      [
+       0,
+       36,
+       38
+      ]
+     ],
+     "end": 40,
+     "step": 10,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "vTaskDelay: 0, 12, 24, 36",
+     "h": 0.48,
+     "c": "red",
+     "at": "+0.4"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.4,
+     "m": "track",
+     "s": 0.88,
+     "tk": [
+      [
+       "until",
+       "bin"
+      ]
+     ],
+     "seg": [
+      [
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       10,
+       12
+      ],
+      [
+       0,
+       20,
+       22
+      ],
+      [
+       0,
+       30,
+       32
+      ]
+     ],
+     "end": 40,
+     "step": 10,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.75,
+     "t": "vTaskDelayUntil: 0, 10, 20, 30",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "wait": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.3,
+     "m": "bell",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -1.4,
+     "y": 2.3,
+     "m": "watch",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 3.4,
+     "y": 3.0,
+     "w": 6.4,
+     "lines": [
+      "if (wait(button, 100))",
+      "  lamp_on();",
+      "else",
+      "  nobody_came();"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "portMAX_DELAY = wait for ever",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "idle": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "rooms",
+     "s": 0.98,
+     "who": [
+      [
+       "Lamp",
+       "red",
+       3
+      ],
+      [
+       "Sensor",
+       "bin",
+       2
+      ],
+      [
+       "Screen",
+       "oct",
+       1
+      ],
+      [
+       "Idle",
+       "soft",
+       0
+      ]
+     ],
+     "st": [
+      [
+       "",
+       "blocked,blocked,blocked,running"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": -1.4,
+     "t": "WFI: the core sleeps",
+     "h": 0.4,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "trip": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "rooms",
+     "s": 0.98,
+     "who": [
+      [
+       "Lamp",
+       "red",
+       3
+      ],
+      [
+       "Sensor",
+       "bin",
+       2
+      ],
+      [
+       "Screen",
+       "oct",
+       1
+      ]
+     ],
+     "st": [
+      [
+       "",
+       "blocked,blocked,running"
+      ],
+      [
+       "0.1",
+       "running,blocked,ready"
+      ],
+      [
+       "0.2",
+       "blocked,blocked,running"
+      ],
+      [
+       "0.3",
+       "blocked,running,ready"
+      ],
+      [
+       "0.4",
+       "blocked,blocked,running"
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "rooms",
+     "s": 0.98,
+     "who": [
+      [
+       "Sensor",
+       "bin",
+       2
+      ],
+      [
+       "Screen",
+       "oct",
+       1
+      ]
+     ],
+     "show": "ready,blocked",
+     "st": [
+      [
+       "",
+       "blocked,ready"
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.2,
+     "m": "chip",
+     "s": 1.2,
+     "t": "ESP32",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.4,
+     "t": "delay(10)  →  vTaskDelay(10)",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "bot",
+     "s": 0.55,
+     "c": "red",
+     "st": "run",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "running",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "has the processor",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "bot",
+     "s": 0.55,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "ready",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "wants to work",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "bot",
+     "s": 0.55,
+     "c": "oct",
+     "st": "sleep",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "blocked",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "waits, costs nothing",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "no",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "suspended",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "switched off",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "bed",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "vTaskDelay",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "sleep, don't loop",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "...Until",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "an exact beat",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "comp",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Every task in your chip is always in one of four rooms. Right now, and at every moment. |If you know in which room it is, you know, why your program works. Or why it doesn't.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part six. The four rooms of a task. |Running, ready, blocked, and suspended.",
+   "cap": ""
+  },
+  {
+   "scene": "run",
+   "say": "The first room is called running. Here's the processor. Whoever is in here, works. |And there's only one chair. One core, one task. If your chip has two cores, like many E S P thirty two chips, there are two chairs.",
+   "cap": "RUNNING: only one, per core"
+  },
+  {
+   "scene": "ready",
+   "say": "The second room is ready. These tasks want to work, and they could start at once. But somebody more important is on the chair. |They wait only for the processor, and for nothing else.",
+   "cap": "READY: only the processor is missing"
+  },
+  {
+   "scene": "block",
+   "say": "The third room is the most important one. Blocked. That sounds bad, but it's good. It means, the task sleeps. It waits for something. For a time, for a button, or for a message. |And while it sleeps, it needs no processor at all. Not even a little bit. The others can work. |And when the thing happens, that it's waiting for, the kernel wakes it up, and it goes to ready, or directly onto the chair.",
+   "cap": "BLOCKED: sleeps, and costs nothing"
+  },
+  {
+   "scene": "susp",
+   "say": "The fourth room is rarely used. Suspended. Somebody has switched this task off. |No time, and no message can wake it. |It only comes back, when somebody calls resume. For example, you switch off the screen task, while the lid of the laptop is closed.",
+   "cap": "SUSPENDED: switched off, until resume"
+  },
+  {
+   "scene": "bad",
+   "say": "You want to wait ten milliseconds. A beginner writes a loop, that looks at the clock again and again. |Is it time? No. Is it time? No. Is it time? No. |This task never sleeps. It sits on the chair, and does nothing useful. Everybody below it starves. Like a child in the car, who asks every second, are we there yet?",
+   "cap": "Never wait in a loop"
+  },
+  {
+   "scene": "good",
+   "say": "The right way is one line. v Task Delay, ten. |It tells the kernel, wake me up in ten ticks. And then the task goes to the room blocked, and sleeps. |It costs nothing. The kernel has an alarm clock, and looks at it with every tick. If you want to write milliseconds, there's a helper for that. p d M S to ticks.",
+   "cap": "vTaskDelay(pdMS_TO_TICKS(10))"
+  },
+  {
+   "scene": "comp",
+   "say": "Let's compare. With the loop, the green task takes everything. |Now with the delay. Reading needs, let's say, zero point three milliseconds. Then it sleeps for the rest. |So out of every ten milliseconds, nine point seven are free. Ninety seven percent of the processor is given back, with a single line.",
+   "cap": "1 line gives back 97 %"
+  },
+  {
+   "scene": "until",
+   "say": "There's one small trap. If your work takes two milliseconds, and then you sleep for ten, you come every twelve milliseconds, not every ten. After one minute, you're far behind. |For an exact beat, there's a second call. v Task Delay Until. It says, wake me ten milliseconds after my last start. Now it's exact. In our real run, the thermometer came two hundred times in two seconds. That's why.",
+   "cap": "Exact beat: vTaskDelayUntil"
+  },
+  {
+   "scene": "wait",
+   "say": "A task can also wait for something else than time. For a button, or a message. And almost every waiting call has a time limit. |Wait for the button, but at most a hundred ticks. If it comes, good. If not, the task wakes up anyway, and can look, what's wrong. Maybe the wire is broken. |And if you really want to wait for ever, there's a word for that, too. port MAX delay.",
+   "cap": "Every wait can have a time limit"
+  },
+  {
+   "scene": "idle",
+   "say": "Now all three are asleep. Then only idle is left, on the chair. |And it can stop the core with a special order. Wait for interrupt. Then the chip needs much less current, until the next bell rings. That's how a watch can run for weeks. We'll look closer at it, in part fourteen.",
+   "cap": "All asleep → the chip saves power"
+  },
+  {
+   "scene": "trip",
+   "say": "Let's follow them once more. Blue is drawing. The other two are asleep. |The button is pressed. Red jumps from blocked to running, and pushes blue into the room ready. |Red has switched on the lamp, and goes back to sleep. Blue draws on. |The ten milliseconds are over. Green wakes up, and blue must wait again. |Green is finished. And blue goes on, as if nothing had happened. This is the whole life of an R T O S.",
+   "cap": "Sleep → wake up → work → sleep"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. In both rooms, the task doesn't run. So what's the difference? |A ready task wants to work now, and gets the chair, as soon as it's free. A blocked task doesn't want to. It's still waiting for something.",
+   "cap": "Ready: wants to. Blocked: waits for something"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. In Arduino, everybody says, delay is bad. Is that true here? |On a simple Arduino, delay is a waiting loop. But on the E S P thirty two, Free R T O S runs underneath. There, delay calls v Task Delay, and the task really sleeps.",
+   "cap": "On the ESP32, delay() really sleeps"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Running has the processor. |Ready only waits for the chair. |Blocked sleeps, and costs nothing. |Suspended is switched off. |Never wait in a loop. Use the delay. |And for an exact beat, take delay until. Now we open the most beautiful part. How can a task be stopped in the middle, and go on, without noticing anything?",
+   "cap": ""
+  }
+ ]
+}

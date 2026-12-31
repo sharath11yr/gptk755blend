@@ -1,0 +1,1499 @@
+{
+ "id": "r05",
+ "title": "Who Works Next? The Scheduler",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "rule": "The one and only rule",
+  "when": "When does he look?",
+  "pre": "Preemption: the important one interrupts",
+  "trace": "This really happened: 60 milliseconds",
+  "read": "Read the list yourself",
+  "same": "Two tasks with the same number",
+  "coop": "The polite way: cooperative",
+  "starve": "The danger: somebody starves",
+  "cost": "Example: what does the boss cost?",
+  "d1": "Common doubt: is the task with priority 3 faster?",
+  "d2": "Common doubt: does an interrupt beat every task?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "hall",
+     "s": 1.1,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       3,
+       "lamp"
+      ],
+      [
+       "Sensor",
+       "bin",
+       2,
+       "sensor"
+      ],
+      [
+       "Screen",
+       "oct",
+       1,
+       "screen"
+      ]
+     ],
+     "seg": [
+      [
+       1,
+       0.229,
+       2.391
+      ],
+      [
+       2,
+       2.391,
+       10.202
+      ],
+      [
+       1,
+       10.202,
+       12.365
+      ],
+      [
+       2,
+       12.365,
+       20.202
+      ],
+      [
+       1,
+       20.202,
+       22.365
+      ],
+      [
+       2,
+       22.365,
+       23.434
+      ],
+      [
+       0,
+       23.434,
+       23.983
+      ],
+      [
+       2,
+       23.983,
+       26.675
+      ],
+      [
+       1,
+       30.202,
+       32.367
+      ],
+      [
+       2,
+       32.367,
+       40.202
+      ],
+      [
+       1,
+       40.202,
+       42.365
+      ],
+      [
+       2,
+       42.365,
+       46.734
+      ],
+      [
+       0,
+       46.734,
+       47.284
+      ],
+      [
+       2,
+       47.284,
+       50.202
+      ],
+      [
+       1,
+       50.202,
+       52.365
+      ],
+      [
+       2,
+       52.365,
+       56.651
+      ]
+     ],
+     "u": 0,
+     "ev": [
+      [
+       0,
+       23.3,
+       23.5
+      ]
+     ],
+     "mv": [
+      [
+       "+0.2",
+       {
+        "u": 40,
+        "lin": 1
+       },
+       300
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RTOS COMPLETE COURSE",
+   "sub": "Part 5 of 16",
+   "text": "Who Works Next?",
+   "size": 1.2
+  },
+  "rule": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "shelf",
+     "s": 0.95,
+     "sh": [
+      [
+       3,
+       "Lamp"
+      ],
+      [
+       2,
+       "Sensor"
+      ],
+      [
+       1,
+       "Screen"
+      ],
+      [
+       0,
+       "Idle"
+      ]
+     ],
+     "c": {
+      "Lamp": "red",
+      "Sensor": "bin",
+      "Screen": "oct",
+      "Idle": "soft",
+      "Radio": "dec"
+     },
+     "u": 0,
+     "t": "the shelf of the ready tasks",
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 2
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "when": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.4,
+     "m": "watch",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.5,
+     "t": "1. at every tick",
+     "h": 0.48,
+     "c": "oct",
+     "at": "+0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.4,
+     "m": "bed",
+     "s": 1.2,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.5,
+     "t": "2. a task goes to sleep",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.4,
+     "m": "bell",
+     "s": 1.2,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.5,
+     "t": "3. something wakes a task",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "pre": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.45,
+     "m": "hall",
+     "s": 0.7,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       3,
+       "lamp"
+      ],
+      [
+       "Sensor",
+       "bin",
+       2,
+       "sensor"
+      ],
+      [
+       "Screen",
+       "oct",
+       1,
+       "screen"
+      ]
+     ],
+     "seg": [
+      [
+       1,
+       0.229,
+       2.391
+      ],
+      [
+       2,
+       2.391,
+       10.202
+      ],
+      [
+       1,
+       10.202,
+       12.365
+      ],
+      [
+       2,
+       12.365,
+       20.202
+      ],
+      [
+       1,
+       20.202,
+       22.365
+      ],
+      [
+       2,
+       22.365,
+       23.434
+      ],
+      [
+       0,
+       23.434,
+       23.983
+      ],
+      [
+       2,
+       23.983,
+       26.675
+      ],
+      [
+       1,
+       30.202,
+       32.367
+      ],
+      [
+       2,
+       32.367,
+       40.202
+      ],
+      [
+       1,
+       40.202,
+       42.365
+      ],
+      [
+       2,
+       42.365,
+       46.734
+      ],
+      [
+       0,
+       46.734,
+       47.284
+      ],
+      [
+       2,
+       47.284,
+       50.202
+      ],
+      [
+       1,
+       50.202,
+       52.365
+      ],
+      [
+       2,
+       52.365,
+       56.651
+      ]
+     ],
+     "u": 20.3,
+     "jd": 0.25,
+     "ev": [
+      [
+       0,
+       23.3,
+       23.55
+      ]
+     ],
+     "mv": [
+      [
+       "+0.6",
+       {
+        "u": 23.2,
+        "lin": 1
+       },
+       150
+      ],
+      [
+       "0.1",
+       {
+        "u": 24.6,
+        "lin": 1
+       },
+       240
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.95,
+     "m": "track",
+     "s": 0.9,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       3,
+       "lamp"
+      ],
+      [
+       "Sensor",
+       "bin",
+       2,
+       "sensor"
+      ],
+      [
+       "Screen",
+       "oct",
+       1,
+       "screen"
+      ]
+     ],
+     "seg": [
+      [
+       1,
+       0.20200000000000173,
+       2.3649999999999984
+      ],
+      [
+       2,
+       2.3649999999999984,
+       3.434000000000001
+      ],
+      [
+       0,
+       3.434000000000001,
+       3.9830000000000005
+      ],
+      [
+       2,
+       3.9830000000000005,
+       6.675000000000001
+      ]
+     ],
+     "end": 7,
+     "step": 1,
+     "u": 0.3,
+     "ev": [
+      [
+       0,
+       3.3,
+       "button"
+      ]
+     ],
+     "mv": [
+      [
+       "+0.6",
+       {
+        "u": 3.2,
+        "lin": 1
+       },
+       150
+      ],
+      [
+       "0.1",
+       {
+        "u": 4.6,
+        "lin": 1
+       },
+       240
+      ],
+      [
+       "0.2",
+       {
+        "u": 7,
+        "lin": 1
+       },
+       90
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "trace": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "track",
+     "s": 1.05,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       3,
+       "lamp"
+      ],
+      [
+       "Sensor",
+       "bin",
+       2,
+       "sensor"
+      ],
+      [
+       "Screen",
+       "oct",
+       1,
+       "screen"
+      ]
+     ],
+     "seg": [
+      [
+       1,
+       0.229,
+       2.391
+      ],
+      [
+       2,
+       2.391,
+       10.202
+      ],
+      [
+       1,
+       10.202,
+       12.365
+      ],
+      [
+       2,
+       12.365,
+       20.202
+      ],
+      [
+       1,
+       20.202,
+       22.365
+      ],
+      [
+       2,
+       22.365,
+       23.434
+      ],
+      [
+       0,
+       23.434,
+       23.983
+      ],
+      [
+       2,
+       23.983,
+       26.675
+      ],
+      [
+       1,
+       30.202,
+       32.367
+      ],
+      [
+       2,
+       32.367,
+       40.202
+      ],
+      [
+       1,
+       40.202,
+       42.365
+      ],
+      [
+       2,
+       42.365,
+       46.734
+      ],
+      [
+       0,
+       46.734,
+       47.284
+      ],
+      [
+       2,
+       47.284,
+       50.202
+      ],
+      [
+       1,
+       50.202,
+       52.365
+      ],
+      [
+       2,
+       52.365,
+       56.651
+      ]
+     ],
+     "end": 60,
+     "step": 10,
+     "u": 0,
+     "ev": [
+      [
+       0,
+       23.3,
+       "button"
+      ],
+      [
+       0,
+       46.6,
+       "button"
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 60,
+        "lin": 1
+       },
+       420
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "read": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.0,
+     "y": 3.3,
+     "w": 7.4,
+     "lines": [
+      "20202 us  Sensor",
+      "22365 us  Screen",
+      "23434 us  Lamp",
+      "23983 us  Screen",
+      "26675 us  IDLE",
+      "30202 us  Sensor"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 2
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 4
+       },
+       1
+      ]
+     ],
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 2.0,
+     "t": "23983 − 23434",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 1.2,
+     "t": "= 549 µs",
+     "h": 0.62,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": -0.2,
+     "t": "30202 − 26675",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": -1.0,
+     "t": "= 3.5 ms free",
+     "h": 0.62,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "same": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -0.3,
+     "y": 2.6,
+     "m": "shelf",
+     "s": 0.62,
+     "sh": [
+      [
+       2,
+       ""
+      ],
+      [
+       1,
+       "Screen,Radio"
+      ],
+      [
+       0,
+       "Idle"
+      ]
+     ],
+     "c": {
+      "Lamp": "red",
+      "Sensor": "bin",
+      "Screen": "oct",
+      "Idle": "soft",
+      "Radio": "dec"
+     },
+     "u": 2,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.9,
+     "m": "track",
+     "s": 0.95,
+     "tk": [
+      [
+       "Screen",
+       "oct"
+      ],
+      [
+       "Radio",
+       "dec"
+      ]
+     ],
+     "seg": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       1,
+       3,
+       4
+      ],
+      [
+       0,
+       4,
+       5
+      ],
+      [
+       1,
+       5,
+       6
+      ],
+      [
+       0,
+       6,
+       7
+      ],
+      [
+       1,
+       7,
+       8
+      ],
+      [
+       0,
+       8,
+       9
+      ],
+      [
+       1,
+       9,
+       10
+      ],
+      [
+       0,
+       10,
+       11
+      ],
+      [
+       1,
+       11,
+       12
+      ]
+     ],
+     "end": 12,
+     "step": 2,
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 12,
+        "lin": 1
+       },
+       300
+      ]
+     ],
+     "at": "0.1"
+    }
+   ]
+  },
+  "coop": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "track",
+     "s": 1.0,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       3,
+       "lamp"
+      ],
+      [
+       "Sensor",
+       "bin",
+       2,
+       "sensor"
+      ],
+      [
+       "Screen",
+       "oct",
+       1,
+       "screen"
+      ]
+     ],
+     "seg": [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       2,
+       2,
+       20
+      ],
+      [
+       0,
+       20,
+       20.6
+      ],
+      [
+       1,
+       20.6,
+       22.6
+      ],
+      [
+       2,
+       22.6,
+       40
+      ]
+     ],
+     "end": 40,
+     "step": 10,
+     "u": 0,
+     "ev": [
+      [
+       0,
+       8,
+       "button"
+      ]
+     ],
+     "red": [
+      [
+       0,
+       8,
+       20
+      ]
+     ],
+     "mv": [
+      [
+       "+0.8",
+       {
+        "u": 40,
+        "lin": 1
+       },
+       260
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "configUSE_PREEMPTION 0",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "starve": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "hall",
+     "s": 1.05,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       3,
+       "lamp"
+      ],
+      [
+       "Sensor",
+       "bin",
+       2,
+       "sensor"
+      ],
+      [
+       "Screen",
+       "oct",
+       1,
+       "screen"
+      ]
+     ],
+     "seg": [
+      [
+       0,
+       0,
+       300
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "+0.4",
+       {
+        "u": 300,
+        "lin": 1
+       },
+       400
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "a loop without sleep, with a high number",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "cost": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.2,
+     "t": "one switch: about 9 µs in our test",
+     "h": 0.52,
+     "c": "white",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.0,
+     "t": "500 switches per second × 9 µs = 4,500 µs",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.6,
+     "t": "4,500 ÷ 1,000,000 = 0.45 %",
+     "h": 0.72,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -1.2,
+     "m": "track",
+     "s": 0.7,
+     "lh": 0.8,
+     "tk": [
+      [
+       "work",
+       "oct"
+      ],
+      [
+       "boss",
+       "red"
+      ]
+     ],
+     "seg": [
+      [
+       0,
+       0,
+       99.5
+      ],
+      [
+       1,
+       99.5,
+       100
+      ]
+     ],
+     "end": 100,
+     "step": 25,
+     "un": "%",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.4,
+     "y": 2.0,
+     "m": "bot",
+     "s": 1.2,
+     "c": "red",
+     "n": 3,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 3.4,
+     "y": 2.0,
+     "m": "bot",
+     "s": 1.2,
+     "c": "oct",
+     "n": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "the same speed, only another turn",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.2,
+     "m": "bell",
+     "s": 1.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.0,
+     "t": "interrupts",
+     "h": 0.56,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.0,
+     "t": "above",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.0,
+     "t": "every task, even the highest",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "shelf",
+     "s": 0.24,
+     "u": 2,
+     "sh": [
+      [
+       3,
+       "A"
+      ],
+      [
+       2,
+       "B"
+      ],
+      [
+       1,
+       "C"
+      ],
+      [
+       0,
+       "D"
+      ]
+     ],
+     "c": {
+      "A": "red",
+      "B": "bin",
+      "C": "oct",
+      "D": "soft"
+     },
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "the rule",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "highest ready one runs",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "watch",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "when?",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "tick, sleep, wake up",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "track",
+     "s": 0.25,
+     "tk": [
+      [
+       "",
+       "red"
+      ],
+      [
+       "",
+       "oct"
+      ]
+     ],
+     "seg": [
+      [
+       1,
+       0,
+       4
+      ],
+      [
+       0,
+       4,
+       6
+      ],
+      [
+       1,
+       6,
+       10
+      ]
+     ],
+     "end": 10,
+     "step": 5,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "preemption",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "important interrupts",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "track",
+     "s": 0.25,
+     "tk": [
+      [
+       "",
+       "dec"
+      ],
+      [
+       "",
+       "oct"
+      ]
+     ],
+     "seg": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       1,
+       3,
+       4
+      ],
+      [
+       0,
+       4,
+       5
+      ],
+      [
+       1,
+       5,
+       6
+      ],
+      [
+       0,
+       6,
+       7
+      ],
+      [
+       1,
+       7,
+       8
+      ]
+     ],
+     "end": 8,
+     "step": 4,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "time slice",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "equals take turns",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "no",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "starving",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "every task must sleep",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "coin",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "the price",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "under 1 percent",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "cost",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Who's next? Who's next? A thousand times in every second, this question is asked in the chip. |And the answer is so simple, that a child can give it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part five. Who works next? |The scheduler, the boss of the whole system.",
+   "cap": ""
+  },
+  {
+   "scene": "rule",
+   "say": "Here's the whole rule. All tasks, that are ready to work, lie on a shelf. Every priority has its own board. |The boss looks from the top to the bottom. The first card, that he finds, gets the processor. That's it. There's no voting, and no fairness. The highest number, that is ready, runs.",
+   "cap": "The highest ready priority runs. Always"
+  },
+  {
+   "scene": "when",
+   "say": "When does the boss look at the shelf? At three moments. First, at every tick, so once in each millisecond. |Second, when the running task goes to sleep, or waits for something. Then the processor is free. |And third, when something wakes up a task. A button, a message, or a finished measurement. For that, he doesn't wait for the next tick. He looks at once.",
+   "cap": "Tick, sleep, wake up"
+  },
+  {
+   "scene": "pre",
+   "say": "Watch it slowly. The blue one is drawing. Then somebody presses the button. |The red task becomes ready. It has a three, and blue has only a one. So blue is stopped, in the middle of its work. Red switches the lamp. |Then it goes back to sleep, and blue goes on. This has a name. Preemption. It means, that the more important one may push the other one away, at any time.",
+   "cap": "Preemption: more important = goes first, at once"
+  },
+  {
+   "scene": "trace",
+   "say": "This isn't a drawing. We told the kernel to write down every change, and this is the true list from our simulator. |Green comes exactly every ten milliseconds, and works for about two. Blue fills the time between. At twenty three milliseconds, the button was pressed, and the red task worked for half a millisecond. At twenty seven, and at fifty seven, everybody was finished. In these gaps, the idle task was running.",
+   "cap": "A real trace, measured"
+  },
+  {
+   "scene": "read",
+   "say": "Here are a few lines of this list. On the left, the time in microseconds. On the right, who begins to work. |The lamp starts at twenty three thousand, four hundred and thirty four. The next one starts at twenty three thousand, nine hundred and eighty three. So the lamp worked for five hundred and forty nine microseconds. |And here, idle ran for three and a half milliseconds. That's free time, that you could use for something else.",
+   "cap": "Difference of two lines = working time"
+  },
+  {
+   "scene": "same",
+   "say": "And what, if two tasks have the same number? Then they share. |Each one gets one millisecond, till the next tick. Then it's the other one's turn. One, the other, one, the other. This is called time slicing, or round robin. But only between equals. If a more important one is ready, both of them wait.",
+   "cap": "Same priority: they take turns, 1 ms each"
+  },
+  {
+   "scene": "coop",
+   "say": "There's also a polite kind of boss. He never interrupts anybody. He waits, until a task goes to sleep by itself. That's called cooperative. The button waits again. |You choose it with one line in the settings. It's simpler, because nobody can disturb you in the middle. But then, every single task must be short. Almost everybody uses the other kind.",
+   "cap": "Cooperative: nobody is interrupted"
+  },
+  {
+   "scene": "starve",
+   "say": "And now the most common beginner's mistake. The red task has the highest number, and it never goes to sleep. |It asks and asks in a loop, is the button pressed? Is it pressed now? Then nobody else ever gets the processor. The others starve. So this is the golden rule. Every task must sleep, or wait for something. The more important it is, the shorter it must work.",
+   "cap": "Every task must wait somewhere"
+  },
+  {
+   "scene": "cost",
+   "say": "Does the boss himself need much time? From the button to the lamp task, we measured nine microseconds. In this time are the interrupt, the decision, and the change. |Say, we have five hundred changes in every second. That makes four thousand five hundred microseconds. |Out of a million. That's less than half a percent. A tiny price. And a faster chip needs even less.",
+   "cap": "Less than half a percent"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Does a task with a higher number work faster? |No. Both use the same processor, with the same beat. The number only decides, who may go first.",
+   "cap": "Priority = who goes first, not how fast"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. What's stronger, a task with the highest number, or an interrupt? |The interrupt. Always. It comes from the hardware, and stops any task. That's why it must be very, very short.",
+   "cap": "Interrupts stand above all tasks"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The highest number, that is ready, runs. |The boss looks at every tick, and when somebody sleeps or wakes. |An important task interrupts the others. |Equals take turns. |Every task must sleep somewhere, or the others starve. |And the boss costs almost nothing. But where are the tasks, while they sleep? They have their own room.",
+   "cap": ""
+  }
+ ]
+}

@@ -1,0 +1,1257 @@
+{
+ "id": "r01",
+ "title": "RTOS: Why Do We Need It?",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "jobs": "One small machine, three jobs",
+  "loop": "The normal way: one long loop",
+  "bad": "Watch what goes wrong",
+  "run1": "We really run it: without an RTOS",
+  "bus": "Is 210 ms bad?",
+  "isr": "Can't an interrupt do that?",
+  "idea": "The idea: a boss, who plans",
+  "good": "The same time, with the boss",
+  "run2": "We really run it: with an RTOS",
+  "magic": "The processor didn't get faster",
+  "d1": "Common doubt: do they really work at the same time?",
+  "d2": "Common doubt: must every program have an RTOS?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.0,
+     "m": "finger",
+     "s": 1.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 3.8,
+     "y": 2.0,
+     "m": "bulb",
+     "s": 1.3,
+     "on": 0,
+     "till": "0.2",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 3.8,
+     "y": 2.0,
+     "m": "bulb",
+     "s": 1.3,
+     "on": 1,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "nothing happens...",
+     "h": 0.6,
+     "c": "red",
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "210 ms without   →   0.009 ms with an RTOS",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "RTOS COMPLETE COURSE",
+   "sub": "Part 1 of 16",
+   "text": "Why Do We Need It?",
+   "size": 1.14
+  },
+  "jobs": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.2,
+     "m": "hall",
+     "s": 1.15,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       3,
+       "lamp"
+      ],
+      [
+       "Sensor",
+       "bin",
+       2,
+       "sensor"
+      ],
+      [
+       "Screen",
+       "oct",
+       1,
+       "screen"
+      ]
+     ],
+     "seg": [],
+     "u": 0,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "loop": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.6,
+     "y": 3.3,
+     "w": 6.2,
+     "lines": [
+      "while (1) {",
+      "  read_sensor();",
+      "  if (button) lamp_on();",
+      "  draw_screen();   // 200 ms",
+      "}"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.2"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.2,
+     "m": "person",
+     "s": 1.2,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": -0.2,
+     "t": "one thing after the other",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "bad": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.45,
+     "m": "hall",
+     "s": 0.7,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       3,
+       "lamp"
+      ],
+      [
+       "Sensor",
+       "bin",
+       2,
+       "sensor"
+      ],
+      [
+       "Screen",
+       "oct",
+       1,
+       "screen"
+      ]
+     ],
+     "seg": [
+      [
+       1,
+       0,
+       3
+      ],
+      [
+       2,
+       3,
+       203
+      ],
+      [
+       0,
+       203,
+       206
+      ],
+      [
+       1,
+       206,
+       209
+      ],
+      [
+       2,
+       209,
+       300
+      ]
+     ],
+     "u": 0,
+     "jd": 3,
+     "ev": [
+      [
+       0,
+       60,
+       203
+      ]
+     ],
+     "mv": [
+      [
+       "+0.8",
+       {
+        "u": 203,
+        "lin": 1
+       },
+       330
+      ],
+      [
+       "0.2",
+       {
+        "u": 300,
+        "lin": 1
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.95,
+     "m": "track",
+     "s": 0.95,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       3,
+       "lamp"
+      ],
+      [
+       "Sensor",
+       "bin",
+       2,
+       "sensor"
+      ],
+      [
+       "Screen",
+       "oct",
+       1,
+       "screen"
+      ]
+     ],
+     "seg": [
+      [
+       1,
+       0,
+       3
+      ],
+      [
+       2,
+       3,
+       203
+      ],
+      [
+       0,
+       203,
+       206
+      ],
+      [
+       1,
+       206,
+       209
+      ],
+      [
+       2,
+       209,
+       300
+      ]
+     ],
+     "end": 300,
+     "step": 50,
+     "u": 0,
+     "ev": [
+      [
+       0,
+       60,
+       "button"
+      ]
+     ],
+     "red": [
+      [
+       0,
+       60,
+       203
+      ]
+     ],
+     "mv": [
+      [
+       "+0.8",
+       {
+        "u": 203,
+        "lin": 1
+       },
+       330
+      ],
+      [
+       "0.2",
+       {
+        "u": 300,
+        "lin": 1
+       },
+       60
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "run1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.3,
+     "w": 12.6,
+     "lines": [
+      "$ bash run.sh 1_no_rtos",
+      "button -> lamp after  85.0 ms",
+      "button -> lamp after 170.1 ms",
+      "button -> lamp after 125.2 ms",
+      "button -> lamp after 210.3 ms",
+      "worst answer: 210 ms, sensor reads in 2 s: 10 of 200"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "190 of 200 measurements are missing",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "bus": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -3.6,
+     "y": 2.0,
+     "m": "car",
+     "s": 1.6,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 3.0,
+     "t": "100 km/h = 28 m every second",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 1.8,
+     "t": "28 m × 0.21 s = 5.9 m",
+     "h": 0.62,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "one car length and more, before the brake even starts",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "isr": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.4,
+     "m": "bell",
+     "s": 1.4,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.4,
+     "t": "interrupt: a bell in the chip",
+     "h": 0.42,
+     "c": "dec",
+     "at": "+0.4"
+    },
+    {
+     "k": "fp",
+     "x": 1.0,
+     "y": 2.0,
+     "m": "bot",
+     "s": 1.1,
+     "c": "red",
+     "n": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 3.4,
+     "y": 2.0,
+     "m": "bot",
+     "s": 1.1,
+     "c": "red",
+     "n": 2,
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 5.8,
+     "y": 2.0,
+     "m": "bot",
+     "s": 1.1,
+     "c": "red",
+     "n": 3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "small jobs: yes. Long and many jobs: chaos",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "idea": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.35,
+     "m": "hall",
+     "s": 1.05,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       3,
+       "lamp"
+      ],
+      [
+       "Sensor",
+       "bin",
+       2,
+       "sensor"
+      ],
+      [
+       "Screen",
+       "oct",
+       1,
+       "screen"
+      ]
+     ],
+     "seg": [
+      [
+       1,
+       0,
+       3
+      ],
+      [
+       2,
+       3,
+       50
+      ],
+      [
+       1,
+       50,
+       53
+      ],
+      [
+       2,
+       53,
+       95
+      ],
+      [
+       0,
+       95,
+       98
+      ],
+      [
+       2,
+       98,
+       100
+      ],
+      [
+       1,
+       100,
+       103
+      ],
+      [
+       2,
+       103,
+       150
+      ],
+      [
+       1,
+       150,
+       153
+      ],
+      [
+       2,
+       153,
+       200
+      ],
+      [
+       1,
+       200,
+       203
+      ],
+      [
+       2,
+       203,
+       250
+      ],
+      [
+       1,
+       250,
+       253
+      ],
+      [
+       2,
+       253,
+       300
+      ]
+     ],
+     "u": 0,
+     "jd": 2,
+     "ev": [
+      [
+       0,
+       94,
+       95.5
+      ]
+     ],
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 150,
+        "lin": 1
+       },
+       420
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.7,
+     "t": "the boss is called: scheduler",
+     "h": 0.5,
+     "c": "white",
+     "at": "+0.4"
+    }
+   ]
+  },
+  "good": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "track",
+     "s": 0.95,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       3,
+       "lamp"
+      ],
+      [
+       "Sensor",
+       "bin",
+       2,
+       "sensor"
+      ],
+      [
+       "Screen",
+       "oct",
+       1,
+       "screen"
+      ]
+     ],
+     "seg": [
+      [
+       1,
+       0,
+       3
+      ],
+      [
+       2,
+       3,
+       50
+      ],
+      [
+       1,
+       50,
+       53
+      ],
+      [
+       2,
+       53,
+       95
+      ],
+      [
+       0,
+       95,
+       98
+      ],
+      [
+       2,
+       98,
+       100
+      ],
+      [
+       1,
+       100,
+       103
+      ],
+      [
+       2,
+       103,
+       150
+      ],
+      [
+       1,
+       150,
+       153
+      ],
+      [
+       2,
+       153,
+       200
+      ],
+      [
+       1,
+       200,
+       203
+      ],
+      [
+       2,
+       203,
+       250
+      ],
+      [
+       1,
+       250,
+       253
+      ],
+      [
+       2,
+       253,
+       300
+      ]
+     ],
+     "end": 300,
+     "step": 50,
+     "u": 0,
+     "ev": [
+      [
+       0,
+       95,
+       "button"
+      ]
+     ],
+     "mv": [
+      [
+       "+0.8",
+       {
+        "u": 300,
+        "lin": 1
+       },
+       330
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.6,
+     "t": "the long job is cut into pieces",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    }
+   ]
+  },
+  "run2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": 0,
+     "y": 3.3,
+     "w": 12.6,
+     "lines": [
+      "$ bash run.sh 2_rtos",
+      "button -> lamp after 9 us",
+      "button -> lamp after 9 us",
+      "button -> lamp after 9 us",
+      "worst answer: 9 us, sensor reads in 2 s: 200 of 200"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "210 ms = 210,000 µs",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "210,000 ÷ 9 = about 23,000 times faster",
+     "h": 0.58,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "magic": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "ram",
+     "s": 1.0,
+     "tk": [
+      [
+       "loop",
+       "red",
+       100,
+       100,
+       "work"
+      ],
+      [
+       "RTOS",
+       "bin",
+       100,
+       100,
+       "the same work"
+      ],
+      [
+       "boss",
+       "dec",
+       100,
+       2,
+       "a little extra"
+      ]
+     ],
+     "max": 100,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.3,
+     "m": "hall",
+     "s": 0.82,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       3,
+       "lamp"
+      ],
+      [
+       "Sensor",
+       "bin",
+       2,
+       "sensor"
+      ],
+      [
+       "Screen",
+       "oct",
+       1,
+       "screen"
+      ]
+     ],
+     "seg": [
+      [
+       1,
+       0,
+       3
+      ],
+      [
+       2,
+       3,
+       50
+      ],
+      [
+       1,
+       50,
+       53
+      ],
+      [
+       2,
+       53,
+       95
+      ],
+      [
+       0,
+       95,
+       98
+      ],
+      [
+       2,
+       98,
+       100
+      ],
+      [
+       1,
+       100,
+       103
+      ],
+      [
+       2,
+       103,
+       150
+      ],
+      [
+       1,
+       150,
+       153
+      ],
+      [
+       2,
+       153,
+       200
+      ],
+      [
+       1,
+       200,
+       203
+      ],
+      [
+       2,
+       203,
+       250
+      ],
+      [
+       1,
+       250,
+       253
+      ],
+      [
+       2,
+       253,
+       300
+      ]
+     ],
+     "u": 50,
+     "jd": 1,
+     "mv": [
+      [
+       "+0.5",
+       {
+        "u": 106,
+        "lin": 1
+       },
+       260
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4,
+     "y": 2.2,
+     "m": "bulb",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4,
+     "y": 0.2,
+     "t": "one lamp: no RTOS",
+     "h": 0.46,
+     "c": "bin",
+     "at": "+0.4"
+    },
+    {
+     "k": "mo",
+     "x": 4,
+     "y": 2.2,
+     "m": "fancase",
+     "s": 1.2,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4,
+     "y": 0.2,
+     "t": "many jobs in time: RTOS",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "bot",
+     "s": 0.55,
+     "c": "oct",
+     "n": 1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "job",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "one small program",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "person",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "super loop",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "one after the other",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "bell",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "late",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "a long job blocks all",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "hall",
+     "s": 0.2,
+     "tk": [
+      [
+       "Lamp",
+       "red",
+       3,
+       "lamp"
+      ],
+      [
+       "Sensor",
+       "bin",
+       2,
+       "sensor"
+      ],
+      [
+       "Screen",
+       "oct",
+       1,
+       "screen"
+      ]
+     ],
+     "seg": [
+      [
+       1,
+       0,
+       9
+      ]
+     ],
+     "u": 5,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "RTOS",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "a boss, who plans",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "bulb",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "9 µs",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "instead of 210 ms",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "the order",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "important things first",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "bus",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You press a button, and a lamp should light up. |But nothing happens. The processor is busy with something else. You press again, and again. |We measured it. Without an R T O S, the lamp came up to two hundred and ten milliseconds late. With an R T O S, nine millionths of a second. The same processor, and the same jobs. How is that possible?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "The R T O S course, from zero. Part one. |Why do we need it?",
+   "cap": ""
+  },
+  {
+   "scene": "jobs",
+   "say": "Think of a small machine. It has a button and a lamp. It has a thermometer. And it has a screen. |So there are three jobs. The red one waits for the button, and switches the lamp. The green one reads the thermometer, a hundred times in every second. The blue one draws the picture on the screen, and that takes long. |Here above them, you see the processor. In a small chip, there's only one. One worker for three jobs.",
+   "cap": "3 jobs, but only 1 worker"
+  },
+  {
+   "scene": "loop",
+   "say": "How does a beginner write this program? As one long loop. Read the thermometer. Look at the button. Draw the screen. And again from the start. |It's like a person, who does one thing after the other, and never lets anybody interrupt. This is called a super loop. For small programs, it's perfectly fine.",
+   "cap": "Super loop: one after the other"
+  },
+  {
+   "scene": "bad",
+   "say": "Now look at the time. The worker reads the thermometer. Then he begins to draw. Now you press the button! The bell rings. |But nobody comes. The worker is still drawing, and he can't stop in the middle. The red bar is the time, that you wait. |Only when the picture is finished, he looks at the button. And the thermometer was forgotten, too. It should have been read many times.",
+   "cap": "A long job blocks all the others"
+  },
+  {
+   "scene": "run1",
+   "say": "This isn't only a drawing. We wrote this program, and ran it on a Cortex M three processor, inside of a simulator. |Here's the true answer. Eighty five milliseconds. A hundred and seventy. In the worst case, two hundred and ten. It's different every time, because it depends on, when you press. |And the thermometer was read ten times in two seconds. It should have been two hundred times.",
+   "cap": "Measured: up to 210 ms late"
+  },
+  {
+   "scene": "bus",
+   "say": "For a lamp in your room, you wouldn't care much. But now think of a brake in a car. |At a hundred kilometres per hour, a car moves twenty eight metres in one second. |In two hundred and ten milliseconds, it moves almost six metres. |That's more than the length of the car, before the brake even begins to work. Here, late is the same as wrong.",
+   "cap": "Late = wrong"
+  },
+  {
+   "scene": "isr",
+   "say": "Maybe you already know interrupts. A button can ring a bell inside of the chip, and the processor jumps to a small function. |For one lamp, that's enough. But what if ten things need time? The network, the motor, the memory card. |If you do all of that inside of interrupts, they block each other, and you lose control. We need somebody, who plans the work.",
+   "cap": "Interrupts help, but they don't plan"
+  },
+  {
+   "scene": "idea",
+   "say": "And that's exactly the R T O S. It's a small piece of software, a boss, who plans the time of the worker. |Every job is now its own small program. The boss lets the worker jump between them, very fast. The worker draws a bit. Then he quickly reads the thermometer. Then he goes on drawing, exactly where he stopped. The button rings, and he goes there at once, because this job is the most important one.",
+   "cap": "The boss gives the worker to the most important job"
+  },
+  {
+   "scene": "good",
+   "say": "Look at the time again. The blue job is cut into pieces, and the others slip in between. The thermometer is read regularly. In reality, it happens even more often than in our picture. |And the button gets its answer at once. The picture on the screen is finished a tiny bit later. Nobody notices that.",
+   "cap": "The long job is interrupted, and then goes on"
+  },
+  {
+   "scene": "run2",
+   "say": "Now the same three jobs, on the same processor, with an R T O S. |Nine microseconds. Every time the same. And the thermometer was read two hundred times out of two hundred. Nothing is missing. |Two hundred and ten milliseconds are two hundred and ten thousand microseconds. So the lamp answers about twenty three thousand times faster.",
+   "cap": "Measured: 9 µs, every time"
+  },
+  {
+   "scene": "magic",
+   "say": "And please remember this. The processor did not become faster. The work is the same. The boss even takes a little time for himself. |What changed, is only the order. The important thing comes first. That's the whole secret of an R T O S.",
+   "cap": "Not faster. In a better order"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Do the three jobs run at the same moment? |No. With one core, only one of them runs at any moment. But the worker changes so quickly, that it looks like all at once. It's like a film. Single pictures, but you see a movement.",
+   "cap": "Fast changes look like 'at once'"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Should I always use one? |No. For a blinking lamp, or a simple thermometer, a loop is enough. When there are many jobs, and some of them must be in time, you take an R T O S.",
+   "cap": "Many jobs + must be in time → RTOS"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A machine has several jobs. |In a super loop, they come one after the other. |A long job makes all the others late. |An R T O S is a boss, who plans the worker. |Our lamp answers in nine microseconds. |And the secret is only the order. But what do these four letters really mean?",
+   "cap": ""
+  }
+ ]
+}
