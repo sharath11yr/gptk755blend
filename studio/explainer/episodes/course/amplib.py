@@ -662,3 +662,11 @@ def T5A(v=9, ra=1e4, rb=1e4, c=1e-5, rl=330, load="LED", lab=True, dio=False, ct
     if load == "LED": k.R((2.3, 1.8), (2.3, .5), "RL", rl, nm="", vt="").LED((2.3, .5), (2.3, -.8), "LED", nm="", vt="", col="bin").gnd((2.3, -.8))
     else: k.R((2.3, 1.8), (2.3, -.8), "RL", rl, nm="", vt=t(eng(rl, "Ω"))).gnd((2.3, -.8))
     return k
+def T5M(v=9, ra=1e5, c=1e-5, press=None, rl=330, lab=True):
+    """555 monostable: button at pin 2 (press: function of time), RA and C at pins 6 and 7, LED at pin 3"""
+    k = Ckt(); t = lambda s: s if lab else ""; fmt = lambda q: f"{q * 1e6:g} µF" if q >= 1e-6 else f"{q * 1e9:g} nF"; X = -3.9; Y = -6.6
+    k.rail((Y, 4.4), f"+{v:g} V", v, h=.4).wire((Y, 4.4), (X, 4.4)).wire((X, 4.4), (-1.8, 4.4)).wire((-1.8, 4.4), (-.6, 4.4)).wire((-1.8, 4.4), (-1.8, 3.4)).wire((-.6, 4.4), (-.6, 3.4)).T555((-1.2, 1.5), "U1", rst=True).wire((-1.2, -.4), (-1.2, -.8)).gnd((-1.2, -.8))
+    k.R((X, 4.4), (X, 2.5), "RA", ra, nm="", vt=t(eng(ra, "Ω"))).wire((X, 2.5), (-3.0, 2.5)).wire((X, 2.5), (X, 1.5)).wire((X, 1.5), (-3.0, 1.5)).C((X, 1.5), (X, 0), "C", c, nm="", vt=t(fmt(c)), side=-1).gnd((X, 0))
+    k.R((Y, 4.4), (Y, 2.5), "RT", 1e4, nm="", vt=t("10 kΩ"), side=-1).wire((Y, 2.5), (Y, 1.2)).SW((Y, 1.2), (Y, -.4), "S", press or 0, nm="", vt="").gnd((Y, -.4)).wire((Y, 1.2), (-5.6, 1.2)).wire((-5.6, 1.2), (-5.6, -1.2)).wire((-5.6, -1.2), (-3.3, -1.2)).wire((-3.3, -1.2), (-3.3, .5)).wire((-3.3, .5), (-3.0, .5))
+    k.wire((.6, .6), (1.0, .6)).C((1.0, .6), (1.0, -.8), "C5", 1e-8, nm="", vt="").gnd((1.0, -.8))
+    return k.wire((.6, 1.8), (2.3, 1.8)).R((2.3, 1.8), (2.3, .5), "RL", rl, nm="", vt="").LED((2.3, .5), (2.3, -.8), "LED", nm="", vt="", col="bin").gnd((2.3, -.8))
