@@ -1,0 +1,1107 @@
+{
+ "id": "c03",
+ "title": "What Really Happens on a Wire",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "ground": "Voltage needs two points",
+  "levels": "What counts as a one?",
+  "slow": "Every wire is a small bucket",
+  "noise": "Noise: other machines shout",
+  "diff": "The best trick: two wires",
+  "diff2": "The receiver only looks at the difference",
+  "diffx": "Let's calculate it",
+  "twist": "Why twisted?",
+  "echo": "The echo",
+  "term": "The cure: a resistor at the end",
+  "two": "Two ends, two resistors",
+  "when": "When does the echo matter?",
+  "drive": "Push, or only pull",
+  "d1": "Common doubt: can I connect 5 V and 3.3 V?",
+  "d2": "Common doubt: where do I put the shield?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "echo",
+     "u": 0,
+     "mv": [
+      [
+       "+0.5",
+       {
+        "u": 2,
+        "lin": 1
+       },
+       170
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "a bit can come back, like an echo",
+     "h": 0.6,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "COMMUNICATION PROTOCOLS COMPLETE COURSE",
+   "sub": "Part 3 of 24",
+   "text": "What Really Happens on a Wire",
+   "size": 0.74
+  },
+  "ground": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -3.6,
+     "y": 2.5,
+     "m": "person",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 3.6,
+     "y": 2.0,
+     "m": "house",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 0.7,
+     "t": "how high am I? above what?",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "3.3 V is always measured against ground (GND)",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "no common ground = no conversation",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "levels": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -1.2,
+     "y": 2.0,
+     "m": "steps",
+     "w": 7.6,
+     "h": 2.6,
+     "lv": 2,
+     "v": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1
+     ],
+     "u": 1,
+     "nm": [
+      "0 V",
+      "3.3 V"
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.9,
+     "y": 3.0,
+     "t": "above 2.0 V: 1",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.9,
+     "y": 1.0,
+     "t": "below 0.8 V: 0",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.9,
+     "y": 2.0,
+     "t": "between: nobody knows",
+     "h": 0.4,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "typical limits for 3.3 V chips",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "slow": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.4,
+     "m": "tap",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 0.6,
+     "m": "bucket",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 2.6,
+     "y": 2.0,
+     "m": "steps",
+     "w": 6.4,
+     "h": 2.2,
+     "lv": 2,
+     "v": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1
+     ],
+     "u": 1,
+     "nm": [
+      "0",
+      "1"
+     ],
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 0.2,
+     "t": "how you think it looks",
+     "h": 0.42,
+     "c": "bin",
+     "till": "0.2",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 2.6,
+     "y": 2.0,
+     "m": "eye",
+     "s": 0.75,
+     "op": 0.65,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": -0.1,
+     "t": "how it really looks: round corners",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "long wire = big bucket = slower",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "noise": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "twp",
+     "two": 0,
+     "noise": 0,
+     "nt": "noise",
+     "mv": [
+      [
+       "0.1",
+       {
+        "noise": 1
+       },
+       20
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "one wire: the hit looks like a bit",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "motors, radios, lightning, ignition",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "diff": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.7,
+     "m": "twp",
+     "two": 1,
+     "noise": 0,
+     "mv": [
+      [
+       "0.2",
+       {
+        "noise": 1
+       },
+       20
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.4,
+     "t": "one says it, the other one says the opposite",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "the noise hits both in the same way",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "diff2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.3,
+     "m": "dif",
+     "u": 1,
+     "nz": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "nz": 1
+       },
+       40
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.75,
+     "t": "the noise is gone",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "diffx": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 3.4,
+     "t": "clean",
+     "h": 0.5,
+     "c": "bin",
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 3.4,
+     "t": "with 2 V of noise",
+     "h": 0.5,
+     "c": "red",
+     "at": "+0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 2.4,
+     "t": "A = 3.5 V",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 1.6,
+     "t": "B = 1.5 V",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 2.4,
+     "t": "A = 3.5 + 2 = 5.5 V",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 1.6,
+     "t": "B = 1.5 + 2 = 3.5 V",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 0.5,
+     "t": "A − B = 2 V",
+     "h": 0.58,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 0.5,
+     "t": "A − B = 2 V",
+     "h": 0.58,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": -1.0,
+     "m": "ok",
+     "s": 0.7,
+     "at": "0.3"
+    }
+   ]
+  },
+  "twist": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.4,
+     "m": "twp",
+     "s": 0.75,
+     "far": 1,
+     "noise": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 0.3,
+     "m": "twp",
+     "s": 0.75,
+     "noise": 0.04,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 2.4,
+     "t": "straight",
+     "h": 0.42,
+     "c": "red",
+     "at": "+0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 0.3,
+     "t": "twisted",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "each wire is near the noise for the same time",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "echo": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "echo",
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       70
+      ],
+      [
+       "0.2",
+       {
+        "u": 2,
+        "lin": 1
+       },
+       90
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "it meets the next bit",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "term": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "echo",
+     "u": 0,
+     "term": "120 Ω",
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1.4,
+        "lin": 1
+       },
+       100
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "it swallows the wave: termination",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "two": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.6,
+     "m": "net",
+     "s": 0.88,
+     "nd": [
+      [
+       "A",
+       "dec"
+      ],
+      [
+       "B",
+       "bin"
+      ],
+      [
+       "C",
+       "oct"
+      ],
+      [
+       "D",
+       "hex"
+      ]
+     ],
+     "wr": [
+      [
+       "",
+       "dec"
+      ],
+      [
+       "",
+       "oct"
+      ]
+     ],
+     "term": "120 Ω",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "120 Ω and 120 Ω side by side = 60 Ω",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -2.0,
+     "t": "power off, measure: 60 Ω means both are there",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "when": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.4,
+     "t": "in a cable, a signal runs about 20 cm in 1 ns",
+     "h": 0.5,
+     "c": "dec",
+     "at": "+0.2"
+    },
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 1.8,
+     "m": "breadboard",
+     "s": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.4,
+     "t": "10 cm: there and back in 1 ns",
+     "h": 0.4,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 1.8,
+     "m": "factory",
+     "s": 0.8,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.4,
+     "t": "100 m: there and back in 1000 ns",
+     "h": 0.4,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "1 bit at 1 Mbit/s = 1000 ns",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "drive": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4,
+     "y": 2.0,
+     "m": "fet",
+     "s": 0.75,
+     "on": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4,
+     "y": -0.1,
+     "t": "push-pull: pushes up and pulls down",
+     "h": 0.38,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 3.2,
+     "y": 2.6,
+     "m": "res",
+     "s": 0.7,
+     "t": "4.7 kΩ",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.6,
+     "y": 1.8,
+     "m": "bell",
+     "s": 0.7,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4,
+     "y": -0.1,
+     "t": "open drain: only pulls down",
+     "h": 0.38,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "open drain: many chips may share one wire",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "warn",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 2.8,
+     "t": "5 V → 3.3 V chip: it can break",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 1.4,
+     "t": "level shifter in between",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.0,
+     "m": "twp",
+     "s": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 0.2,
+     "m": "shield",
+     "s": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "a metal skin around the pair keeps noise out",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "house",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "ground",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "common for both",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "bucket",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "round corners",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "long wire = slow",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "twp",
+     "s": 0.32,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "two wires",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "the noise cancels",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "echo",
+     "s": 0.3,
+     "u": 0.5,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "echo",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "comes from the end",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "res",
+     "s": 0.5,
+     "t": "120 Ω",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "termination",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "swallows the echo",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "bell",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "open drain",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "only pull down",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "diff2",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You send a one into a long cable. It runs to the end. And then, it comes back! Nobody has answered. |It's the echo of your own signal. And it destroys the next bit. |A real wire isn't just a line on paper. In this part, we look, what happens inside of it, and how the engineers solved every problem.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part three. |What really happens on a wire.",
+   "cap": ""
+  },
+  {
+   "scene": "ground",
+   "say": "How high is the third floor? You can only say it, when you know, where the ground is. |Voltage is exactly the same. |Three point three volts, that's always the height above the ground. |If two boards don't have the same ground, one of them says high, and the other one doesn't understand it. That's why the most important wire is the one, that beginners forget. The ground wire.",
+   "cap": "Always connect the grounds"
+  },
+  {
+   "scene": "levels",
+   "say": "A wire never has exactly three point three, or zero volts. So every chip has two limits. |In many three point three volt chips, everything above two volts is a one. |Everything under zero point eight is a zero. |And between them? There, nobody knows. The chip may read this or that. So a signal must run through this zone quickly. The space above and below is our safety, when there's a bit of noise.",
+   "cap": "Two limits, and a forbidden zone between"
+  },
+  {
+   "scene": "slow",
+   "say": "Here's the first problem. Every wire stores a little electricity, like a small bucket. Before the voltage is high, the bucket must be filled. |In the book, a bit has sharp corners. |In reality, they're round. This picture shows many bits, drawn over each other. |A long wire is a big bucket, and it takes longer to fill. So on a long wire, you can't be very fast. That's why the paper always says, how long a cable may be.",
+   "cap": "A wire must be filled like a bucket"
+  },
+  {
+   "scene": "noise",
+   "say": "The second problem is noise. Our wire lies there, and everything is fine. |Then a motor starts beside it. Its field pushes the electrons in our wire. |The voltage jumps for a short moment. And the receiver thinks, that was a bit! |On a small board, that's rare. But in a factory, or beside the engine of a car, it happens all the time.",
+   "cap": "Noise can look like a bit"
+  },
+  {
+   "scene": "diff",
+   "say": "And here comes the most beautiful trick of this whole course. Take two wires instead of one, and twist them. |When the first one goes up, the second one goes down. Always the opposite. |Now the noise comes. |But the wires lie so close together, that it pushes both in the same way. Both go up a bit, or both go down.",
+   "cap": "Differential: a pair with opposite signals"
+  },
+  {
+   "scene": "diff2",
+   "say": "Now look at the two signals on top. They always go against each other. |The noise makes both of them dirty. If you looked at only one of them, you'd read wrong bits. |But the receiver subtracts them. A minus B. The noise is in both, so it disappears. Below, the signal is clean again. R S four eight five, CAN, Flex Ray, U S B, and Ethernet all use this trick.",
+   "cap": "A − B: the noise cancels out"
+  },
+  {
+   "scene": "diffx",
+   "say": "Let's calculate it, with the numbers of the CAN bus. |A has three point five volts, B has one point five. The difference is two. |Now two volts of noise come to both. A has five point five, and B three point five. |And the difference? Still two! The receiver doesn't notice anything. That's the whole secret.",
+   "cap": "Same noise on both: the difference stays"
+  },
+  {
+   "scene": "twist",
+   "say": "Why do we twist them? If the wires lie straight, one of them is always nearer to the motor. It gets more noise than the other one, and a rest remains. |When they're twisted, they change their place, again and again. First one is nearer, then the other. |In the end, both have got the same. And a twisted pair also sends out less noise itself. It costs almost nothing.",
+   "cap": "Twisting makes the noise equal"
+  },
+  {
+   "scene": "echo",
+   "say": "The third problem is the echo, from the beginning. Think of a rope on a wall. You shake it once, and a wave runs along. |At the end, it can't go on. |So it turns around, and runs back. On a wire, it's the same. |If the wire is long, and the bits are short, the echo meets the next bit. And then there's chaos.",
+   "cap": "An open end throws the signal back"
+  },
+  {
+   "scene": "term",
+   "say": "The cure is small and cheap. A resistor at the end of the line. |The wave comes, and the resistor swallows it. Like a sponge at the end of a swimming pool. No echo. |But it must have the right value. The usual cables for CAN and R S four eight five want a hundred and twenty ohms. This is called termination.",
+   "cap": "Termination: 120 Ω at the end"
+  },
+  {
+   "scene": "two",
+   "say": "A bus has two ends. So it needs two resistors, one at every end. Not in the middle, and not on every box! |Two of them, side by side, give sixty ohms. |That's a wonderful test. Switch the power off, and measure between the two wires. Sixty ohms, good. A hundred and twenty, then one is missing. Forty, then there's one too many.",
+   "cap": "Measure 60 Ω: the bus is right"
+  },
+  {
+   "scene": "when",
+   "say": "Do I need this on my breadboard? Let's calculate. In a cable, a signal runs about twenty centimetres in one billionth of a second. |On ten centimetres, the echo is back after one nanosecond. Nobody sees it. |On a hundred metres, it's back after a thousand nanoseconds. |And that's exactly the length of one bit, at one million bits per second. So the echo sits on the next bit. There, you need the resistors.",
+   "cap": "Long cable + fast bits = termination"
+  },
+  {
+   "scene": "drive",
+   "say": "One more thing. Who makes the wire high? There are two ways. |The first one is push pull. One switch pushes the wire up, another one pulls it down. That's fast. U A R T and S P I do that. But only one chip may do it at a time. Two against each other would be a short circuit! |The second way is open drain. Every chip can only pull down. A resistor pulls gently up. |So, many chips can share one wire, and nothing breaks. I two C lives from this.",
+   "cap": "Push-pull is fast, open drain can be shared"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Can I connect a five volt board with a three point three volt board? |Not directly. Too much voltage can kill the smaller one, if its pin isn't made for that. |Use a level shifter. It's a tiny translator between the two heights. And don't forget the ground.",
+   "cap": "Different heights need a translator"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Some cables have a metal skin. What does it do? |This shield catches the noise, and leads it away to ground, before it reaches the wires. The twisted pair is enough for most jobs. In a factory with big motors, you take both.",
+   "cap": "Shield: a metal skin against noise"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Both sides need the same ground. |A wire must be filled like a bucket, so long wires are slow. |Two wires with opposite signals beat the noise. |An open end makes an echo. |A resistor swallows it. |And with open drain, many can share one wire. Now you're ready for the first protocol. The oldest, and the simplest one. U A R T.",
+   "cap": ""
+  }
+ ]
+}
