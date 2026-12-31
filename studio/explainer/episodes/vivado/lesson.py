@@ -1,7 +1,7 @@
 "The Vivado course: same stage as the FPGA course, plus our own drawn Vivado windows (win/*.py -> public/vivado)."
 import pathlib, importlib.util, json, sys
 H = pathlib.Path(__file__).parent; _fs = importlib.util.spec_from_file_location("fpga_lesson", H.parent / "fpga" / "lesson.py"); _fm = importlib.util.module_from_spec(_fs); _fs.loader.exec_module(_fm)
-globals().update({k: v for k, v in vars(_fm).items() if not k.startswith("__")}); PARTS = 12
+globals().update({k: v for k, v in vars(_fm).items() if not k.startswith("__")}); PARTS = 18
 POS = json.loads((H / "win" / "pos.json").read_text())
 def title(n, text, size=1.2): return dict(type="title", over="VIVADO COMPLETE COURSE", sub=f"Part {n} of {PARTS}", text=text, size=size)
 def at(win, text, n=0, pad=8):
