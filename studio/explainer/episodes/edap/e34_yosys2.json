@@ -1,0 +1,938 @@
+{
+ "id": "e34",
+ "title": "Yosys, Part 2: Real Cells, and What Costs What",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "mul": "The expensive one",
+  "mul8": "The free one",
+  "price": "A price list",
+  "ram": "Memory: 296 or 1",
+  "opts": "The four options",
+  "lib": "A library is a menu",
+  "ys": "Write your own commands",
+  "res": "The half adder, for the factory",
+  "area": "And the size",
+  "vtr": "And what's VTR?",
+  "d1": "Common doubt: fewer cells = a better circuit?",
+  "d2": "Common doubt: can I make a real chip with this?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 3.3,
+     "t": "a * b",
+     "h": 1.3,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 3.3,
+     "t": "a * 8",
+     "h": 1.3,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 1.6,
+     "t": "354 gates",
+     "h": 0.66,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 1.6,
+     "t": "0 gates!",
+     "h": 0.66,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 34 of 48",
+   "text": "Real Cells",
+   "size": 1.25
+  },
+  "mul": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/mul_r.jpg",
+     "w": 14.3,
+     "zx": 700,
+     "zy": 880,
+     "zs": 1.8,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       842,
+       396,
+       27,
+       "red",
+       "for one single star!",
+       "r"
+      ],
+      [
+       "0.2",
+       null,
+       311,
+       1044,
+       396,
+       27,
+       "dec",
+       "a whole field of adders",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "mul8": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/mul8_r.jpg",
+     "w": 14.3,
+     "zx": 700,
+     "zy": 860,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       842,
+       396,
+       27,
+       "bin",
+       "nothing at all",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "price": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 4.3,
+     "t": "shift by a fixed number",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 4.3,
+     "t": "free",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 3.48,
+     "t": "AND, OR, XOR",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 3.48,
+     "t": "1 gate for each bit",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 2.66,
+     "t": "plus, minus",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 2.66,
+     "t": "some gates for each bit",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 1.8399999999999999,
+     "t": "compare",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 1.8399999999999999,
+     "t": "about like a minus",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 1.02,
+     "t": "multiply",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 1.02,
+     "t": "hundreds",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 0.20000000000000018,
+     "t": "divide by a signal",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 0.20000000000000018,
+     "t": "even more, and very slow",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "ram": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.5,
+     "m": "drawers",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 3.7,
+     "t": "our RAM from part 16",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 2.6,
+     "t": "out of flip-flops: 296 cells",
+     "h": 0.56,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 1.5,
+     "t": "option memory -nomap: 1 memory block",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "opts": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 4.0,
+     "t": "use ABC with cell library",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 4.0,
+     "t": "use real cells from a file",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 2.9,
+     "t": "memory -nomap",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 2.9,
+     "t": "keep memories in one piece",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 1.7999999999999998,
+     "t": "fsm -nomap",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 1.7999999999999998,
+     "t": "keep state machines in one piece",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 0.6999999999999997,
+     "t": "skip FSM step",
+     "h": 0.5,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 3.8,
+     "y": 0.6999999999999997,
+     "t": "don't change my state numbers",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "lib": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/lib_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 280,
+     "zs": 2.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       149,
+       141,
+       102,
+       "oct",
+       "INV: an inverter",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       168,
+       131,
+       27,
+       "dec",
+       "how much place it needs",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1169,
+       411,
+       525,
+       27,
+       "bin",
+       "what it does",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "ys": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/runys_r.jpg",
+     "w": 14.3,
+     "zx": 1380,
+     "zy": 200,
+     "zs": 2.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       131,
+       283,
+       45,
+       "oct",
+       "read, and make gates",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       168,
+       285,
+       46,
+       "dec",
+       "now with the cells from the menu",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       1169,
+       224,
+       237,
+       27,
+       "bin",
+       "show the size",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "res": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/yshl_d.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 480,
+     "zs": 1.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       320,
+       290,
+       260,
+       110,
+       "dec",
+       "two inverters, three NORs",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "area": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/runys_r.jpg",
+     "w": 14.3,
+     "zx": 680,
+     "zy": 860,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       864,
+       396,
+       27,
+       "oct",
+       "2 x 2 = 4",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       311,
+       887,
+       434,
+       27,
+       "dec",
+       "3 x 4 = 12",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       311,
+       909,
+       436,
+       27,
+       "bin",
+       "together 16",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "vtr": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.5,
+     "m": "house",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 3.5,
+     "t": "Verilog To Routing",
+     "h": 0.66,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 2.3,
+     "t": "a tool from universities",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 1.2,
+     "t": "places and connects on an invented FPGA",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "scale",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.1,
+     "t": "small, fast, little power: pick two",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.9,
+     "t": "the longest path decides the speed",
+     "h": 0.54,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "factory",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.1,
+     "t": "Yosys is part of open chip flows",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.9,
+     "t": "with an open library, for example SKY130",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "money",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "price list",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "a star is expensive",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "loop",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "times 8",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "only wires",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "drawers",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "memory",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "keep it as one block",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "book",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "library",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "the menu of the factory",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "pen",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "run.ys",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "your own flow",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "ruler",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "area",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "the sum of all cells",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two lines, that look almost the same. |The first one costs three hundred fifty four gates. |The second one costs nothing. Zero. If you know why, you think like a hardware engineer.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part thirty four. Yosys, part two. |Real cells, and what costs what.",
+   "cap": ""
+  },
+  {
+   "scene": "mul",
+   "say": "Here's a multiplication, eight bits times eight bits. One little star in the code. |Three hundred fifty four cells! |Why? It's like on paper, in school. You write eight rows, and add them all up. So that's a whole field of adders.",
+   "cap": "a * b = many rows added together"
+  },
+  {
+   "scene": "mul8",
+   "say": "And now, times eight. |Zero cells! |Eight is two times two times two. So every bit just moves three places to the left. And moving is only a question of how you connect the wires. No gate is needed for that. So times two, times four, times eight, these are all free.",
+   "cap": "Times 2, 4, 8 … = only wires"
+  },
+  {
+   "scene": "price",
+   "say": "So let's make a little price list. |Shifting by a fixed number is free. And, or, and XOR cost one gate for each bit. |Plus and minus cost a few gates for each bit. Comparing is similar. |Multiplying costs hundreds. And dividing by something, that changes, is even more expensive, and slow. That's why FPGAs have ready made multipliers inside.",
+   "cap": "Know the price before you write"
+  },
+  {
+   "scene": "ram",
+   "say": "The same is true for memory. Take our small RAM, |with sixteen drawers. |If Yosys builds it out of flip-flops, it needs two hundred ninety six cells. |But there's an option. Memory, no map. Then it leaves the memory in one piece. One block, and a few muxes. That's what happens in an FPGA, if you write your RAM correctly.",
+   "cap": "memory -nomap: keep it as one block"
+  },
+  {
+   "scene": "opts",
+   "say": "You find these options on the left side, in the list synthesis options. There are four of them. |The first one takes real cells from a file. We'll do that in a moment. |The second one keeps memories in one piece. |The third one does the same for state machines. So you can see them as one block. |And the last one says, leave my state numbers alone. With that, our sequence detector needs only two flip-flops, and not four.",
+   "cap": "skip FSM step: 2 flip-flops instead of 4"
+  },
+  {
+   "scene": "lib",
+   "say": "Now let's go to the factory. A chip factory can't build any gate you like. It has a menu. That's called a cell library. |We've written a tiny one, with five cells. The first one is an inverter. |Area says, how much place it needs on the chip. |And function says, what it does. This one is NAND. A and B, and the small line at the end means not. Real libraries look exactly like this. Only with hundreds of cells, and with all the delays.",
+   "cap": "A .lib file: name, area, function, delays"
+  },
+  {
+   "scene": "ys",
+   "say": "With the box, use run dot y s, you can give your own commands. You make a new file with this name. |Read the code, and make general gates. Flatten opens all the boxes. |Then replace them by cells from the menu. First the flip-flops, then all the rest. A B C is the name of the program, that does this. |And at the end, show the size. Six lines, and you've got your own synthesis flow. That's a word, that looks good in an interview!",
+   "cap": "read → synth → map to the library → stat"
+  },
+  {
+   "scene": "res",
+   "say": "And here's our half adder again. Now it's only made of cells from the menu. |There's no AND any more, and no XOR. Two inverters, and three NOR gates. But it does exactly the same thing. |Follow the path for the carry. Not A, not B, and then a NOR. That's the same as A and B. De Morgan, from your first semester. So this is, what it was good for!",
+   "cap": "Same function, other gates: De Morgan"
+  },
+  {
+   "scene": "area",
+   "say": "Let's check the size. |Two inverters, with an area of two. That's four. |Three NORs, with an area of four. That's twelve. |Sixteen all together. And the tool says sixteen, too. For a real library, this number would be in square micrometers.",
+   "cap": "area = the sum of all cells"
+  },
+  {
+   "scene": "vtr",
+   "say": "There was another name in the list. V T R. |It means, Verilog to routing. |It comes from universities, where people research new FPGAs. |It goes one step further than Yosys. It gives every piece a place on an invented FPGA, and connects them with wires. For a real board, take the tool of its maker, for example Vivado.",
+   "cap": "VTR: for research on FPGAs"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Is a circuit with fewer cells always better? |Not always. Small, fast, and little power. You rarely get all three. |The speed depends on the longest path from one flip-flop to the next. A bigger circuit can have shorter paths. So first ask, what's important here?",
+   "cap": "Area, speed, power: a trade"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Can I really make a chip with Yosys? |Yes! It's the first step in open chip flows, like OpenLane. |They use the free library of a real factory process, called Sky one thirty. Students have already made real chips like that.",
+   "cap": "Yosys + SKY130 = real chips"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Multiplying is expensive. |Times eight is free. |Keep memories in one piece. |A library is the menu of a factory. |With run dot y s, you write your own flow. |And the area is the sum of all cells. Next comes a completely different language. V H D L.",
+   "cap": ""
+  }
+ ]
+}

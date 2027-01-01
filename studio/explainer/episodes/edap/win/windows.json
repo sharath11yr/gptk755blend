@@ -791,7 +791,7 @@
 "prog.hex"
 ],
 "log": "",
-"js": "(()=>{const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim()==='testbench.sv'),l=a.closest('li')||a,c=l.cloneNode(true);l.after(c);const t=c.querySelector('a')||c;t.innerHTML='prog.hex';l.classList.remove('active')})()"
+"js": "(()=>{const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim()==='testbench.sv'),l=a.closest('li')||a,c=l.cloneNode(true);c.dataset.x=1;l.dataset.off=1;l.after(c);const t=c.querySelector('a')||c;t.innerHTML='prog.hex';l.classList.remove('active')})()"
 },
 {
 "id": "dec_v",
@@ -1098,7 +1098,7 @@
 "design": "none.v",
 "tool": "Icarus",
 "cmd": "iverilog -g2012 -Ptb.N=2 -DFAST design.sv testbench.sv && vvp a.out +k=7 +loud",
-"js": "(()=>{const a=[...document.querySelectorAll('input')].filter(e=>e.offsetParent&&e.placeholder==='Compile Options')[0];a.value=\"-g2012 -Ptb.N=2 -DFAST\";const b=[...document.querySelectorAll('input')].filter(e=>e.offsetParent&&e.placeholder==='Run Options')[0];b.value=\"+k=7 +loud\"})()"
+"js": "(()=>{const a=[...document.querySelectorAll('input')].filter(e=>e.offsetParent&&e.placeholder==='Compile Options')[0];a.dataset.v=a.value;a.value=\"-g2012 -Ptb.N=2 -DFAST\";const b=[...document.querySelectorAll('input')].filter(e=>e.offsetParent&&e.placeholder==='Run Options')[0];b.dataset.v=b.value;b.value=\"+k=7 +loud\"})()"
 },
 {
 "id": "nxi_r",
@@ -1124,5 +1124,75 @@
 "check": [
 "diagram"
 ]
+},
+{
+"id": "mul_r",
+"tb": "empty_tb.v",
+"design": "mul.v",
+"tool": "Yosys",
+"nocmd": 1,
+"cmd": "yosys -q -p 'read_verilog -sv design.sv; synth -top mul; tee -o s.txt stat' >/dev/null 2>&1; cat s.txt | grep -v '^$' | grep -v -e Printing -e public -e memor -e processes"
+},
+{
+"id": "mul8_r",
+"tb": "empty_tb.v",
+"design": "mul8.v",
+"tool": "Yosys",
+"nocmd": 1,
+"cmd": "yosys -q -p 'read_verilog -sv design.sv; synth -top mul8; tee -o s.txt stat' >/dev/null 2>&1; cat s.txt | grep -v '^$' | grep -v -e Printing -e public -e memor -e processes"
+},
+{
+"id": "lib_w",
+"tb": "empty_tb.v",
+"design": "cells.lib",
+"tool": "Yosys",
+"hidelog": 1,
+"log": "",
+"js": "(()=>{const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim().startsWith('design.')),l=a.closest('li')||a;let p=l;for(const n of [\"cells.lib\", \"run.ys\"]){const c=l.cloneNode(true);c.dataset.x=1;p.after(c);(c.querySelector('a')||c).innerHTML=n;if(n===\"cells.lib\"){l.classList.remove('active');l.dataset.off=1}else c.classList.remove('active');p=c}})()"
+},
+{
+"id": "runys_r",
+"tb": "empty_tb.v",
+"design": "run.ys",
+"tool": "Yosys",
+"nocmd": 1,
+"files": [
+"cells.lib",
+"run.ys"
+],
+"check": [
+"run.ys"
+],
+"cmd": "cp /home/user/gptk755blend/studio/explainer/episodes/edap/code/half.v design.sv; yosys -s run.ys > o.txt 2>&1; tac o.txt | sed '/=== /q' | tac | grep -v '^$' | grep -v -e public -e memor -e processes | sed '/area/q'",
+"js": "(()=>{const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim().startsWith('design.')),l=a.closest('li')||a;let p=l;for(const n of [\"cells.lib\", \"run.ys\"]){const c=l.cloneNode(true);c.dataset.x=1;p.after(c);(c.querySelector('a')||c).innerHTML=n;if(n===\"run.ys\"){l.classList.remove('active');l.dataset.off=1}else c.classList.remove('active');p=c}})()"
+},
+{
+"id": "files_r",
+"tb": "files_tb.v",
+"design": "files.v",
+"tool": "Icarus",
+"files": [
+"defs.vh",
+"cell.sv"
+],
+"js": "(()=>{const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim().startsWith('testbench.')),l=a.closest('li')||a;let p=l;for(const n of [\"defs.vh\"]){const c=l.cloneNode(true);c.dataset.x=1;p.after(c);(c.querySelector('a')||c).innerHTML=n;if(n===\"\"){l.classList.remove('active');l.dataset.off=1}else c.classList.remove('active');p=c}})();(()=>{const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim().startsWith('design.')),l=a.closest('li')||a;let p=l;for(const n of [\"cell.sv\"]){const c=l.cloneNode(true);c.dataset.x=1;p.after(c);(c.querySelector('a')||c).innerHTML=n;if(n===\"\"){l.classList.remove('active');l.dataset.off=1}else c.classList.remove('active');p=c}})()"
+},
+{
+"id": "bash_r",
+"tb": "run.bash",
+"design": "files.v",
+"tool": "Icarus",
+"files": [
+"defs.vh",
+"cell.sv",
+"run.bash",
+"files_tb.v"
+],
+"check": [
+"run.bash"
+],
+"nocmd": 1,
+"cmd": "cp files_tb.v testbench.sv; bash run.bash",
+"js": "(()=>{const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim().startsWith('testbench.')),l=a.closest('li')||a;let p=l;for(const n of [\"defs.vh\", \"run.bash\"]){const c=l.cloneNode(true);c.dataset.x=1;p.after(c);(c.querySelector('a')||c).innerHTML=n;if(n===\"run.bash\"){l.classList.remove('active');l.dataset.off=1}else c.classList.remove('active');p=c}})();(()=>{const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim().startsWith('design.')),l=a.closest('li')||a;let p=l;for(const n of [\"cell.sv\"]){const c=l.cloneNode(true);c.dataset.x=1;p.after(c);(c.querySelector('a')||c).innerHTML=n;if(n===\"\"){l.classList.remove('active');l.dataset.off=1}else c.classList.remove('active');p=c}})()"
 }
 ]
