@@ -1085,5 +1085,44 @@
 "tool": "GHDL",
 "cmd": "cp design.sv design.vhd; cp testbench.sv testbench.vhd; ghdl -a --std=08 design.vhd testbench.vhd && ghdl -e --std=08 tb && ghdl -r --std=08 tb",
 "nocmd": 1
+},
+{
+"id": "opt_r",
+"tb": "opt_tb.v",
+"design": "none.v",
+"tool": "Icarus"
+},
+{
+"id": "opt2_r",
+"tb": "opt_tb.v",
+"design": "none.v",
+"tool": "Icarus",
+"cmd": "iverilog -g2012 -Ptb.N=2 -DFAST design.sv testbench.sv && vvp a.out +k=7 +loud",
+"js": "(()=>{const a=[...document.querySelectorAll('input')].filter(e=>e.offsetParent&&e.placeholder==='Compile Options')[0];a.value=\"-g2012 -Ptb.N=2 -DFAST\";const b=[...document.querySelectorAll('input')].filter(e=>e.offsetParent&&e.placeholder==='Run Options')[0];b.value=\"+k=7 +loud\"})()"
+},
+{
+"id": "nxi_r",
+"tb": "nx_tb.v",
+"design": "none.v",
+"tool": "Icarus"
+},
+{
+"id": "nxv_r",
+"tb": "nx_tb.v",
+"design": "none.v",
+"tool": "Verilator",
+"nocmd": 1,
+"cmd": "verilator --binary -Wno-fatal --timescale 1ns/1ns --top-module tb testbench.sv -o sim >/dev/null 2>&1; ./obj_dir/sim"
+},
+{
+"id": "yshalf_w",
+"tb": "empty_tb.v",
+"design": "half.v",
+"tool": "Yosys",
+"hidelog": 1,
+"log": "",
+"check": [
+"diagram"
+]
 }
 ]

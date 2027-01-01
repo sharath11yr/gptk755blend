@@ -1,0 +1,879 @@
+{
+ "id": "e31",
+ "title": "Icarus Verilog in Detail",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "two": "Two programs, not one",
+  "fields": "Two fields, two programs",
+  "std": "The two you already have",
+  "code": "A test with switches",
+  "run1": "Without anything",
+  "run2": "And with options",
+  "plus": "$plusargs, the remote control",
+  "top": "And one for big projects",
+  "home": "The same at home",
+  "not": "What Icarus can't do",
+  "d1": "Common doubt: my option does nothing?",
+  "d2": "Common doubt: who is Icarus?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.4,
+     "t": "-Wall -g2012",
+     "h": 1.4,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.7,
+     "t": "you've seen this line a hundred times",
+     "h": 0.54,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.6,
+     "t": "what does it mean?",
+     "h": 0.56,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 31 of 48",
+   "text": "Icarus in Detail",
+   "size": 1.15
+  },
+  "two": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.6,
+     "m": "factory",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.9,
+     "t": "iverilog: translates",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.8,
+       2.6
+      ],
+      [
+       2.8,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.2,
+     "t": "a.out",
+     "h": 0.56,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 4.8,
+     "y": 2.6,
+     "m": "engine",
+     "s": 1.0,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": 0.9,
+     "t": "vvp: runs it",
+     "h": 0.52,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "fields": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/opt2_r.jpg",
+     "w": 14.3,
+     "zx": 420,
+     "zy": 290,
+     "zs": 2.3,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       10,
+       300,
+       250,
+       38,
+       "dec",
+       "for iverilog",
+       "r"
+      ],
+      [
+       "0.2",
+       null,
+       10,
+       359,
+       250,
+       38,
+       "oct",
+       "for vvp",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "std": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 4.0,
+     "t": "-Wall",
+     "h": 1.0,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 2.7,
+     "t": "show all warnings",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 4.0,
+     "t": "-g2012",
+     "h": 1.0,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 2.7,
+     "t": "SystemVerilog from 2012",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.1,
+     "t": "never delete them!",
+     "h": 0.6,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/opt_r.jpg",
+     "w": 14.3,
+     "zx": 600,
+     "zy": 260,
+     "zs": 2.1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       149,
+       189,
+       27,
+       "dec",
+       "a parameter",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       205,
+       621,
+       46,
+       "oct",
+       "questions for the run",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       340,
+       243,
+       122,
+       64,
+       "bin",
+       "only with FAST",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "run1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/opt_r.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 860,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       null,
+       311,
+       842,
+       424,
+       27,
+       "bin",
+       "three lines, times 1",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "run2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/opt2_r.jpg",
+     "w": 14.3,
+     "zx": 660,
+     "zy": 860,
+     "zs": 1.85,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       842,
+       136,
+       27,
+       "bin",
+       "-DFAST",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       311,
+       887,
+       424,
+       27,
+       "dec",
+       "-Ptb.N=2: only two lines",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       311,
+       819,
+       154,
+       27,
+       "oct",
+       "+loud and +k=7",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "plus": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.5,
+     "m": "antenna",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.8,
+     "t": "$test$plusargs(\"loud\")",
+     "h": 0.62,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.0,
+     "t": "is the word there?",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.9,
+     "t": "$value$plusargs(\"k=%d\", k)",
+     "h": 0.62,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.1,
+     "t": "read a number",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "top": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.0,
+     "t": "-s tb",
+     "h": 0.9,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.0,
+     "t": "start with this module",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.8,
+     "t": "-o sim",
+     "h": 0.9,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "another name for a.out (at home)",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "home": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.5,
+     "m": "laptop",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.9,
+     "t": "iverilog -Wall -g2012 -o sim design.sv testbench.sv",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 2.8,
+     "t": "vvp sim",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 1.7,
+     "t": "gtkwave dump.vcd",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 0.5,
+     "t": "no internet, no limits",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "not": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.6,
+     "m": "no",
+     "s": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 3.9,
+     "t": "constraints and randomize() with them",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 2.8,
+     "t": "covergroups",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 1.9,
+     "t": "UVM",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 0.6,
+     "t": "for that: a commercial simulator",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "warn",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.1,
+     "t": "+loud belongs into Run Options",
+     "h": 0.52,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.9,
+     "t": "no blank: -Ptb.N=2",
+     "h": 0.56,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "book",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.9,
+     "t": "Icarus: the boy who flew with wings of wax",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.7,
+     "t": "free, and open for everybody",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "factory",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "iverilog",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "translates",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "engine",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "vvp",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "runs it",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "warn",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "-Wall",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "all warnings",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "knob",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "-P and -D",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "change the code from outside",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "antenna",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "+name",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "remote control for the run",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "house",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "at home",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "iverilog, vvp, gtkwave",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2",
+  "home"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Minus, W all. Minus, g two thousand twelve. |You've seen it a hundred times by now. It's on the left side, in every picture. |But what does it mean? And what else can you write there?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part thirty one. Icarus Verilog in detail. |Every option, that you'll ever need.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "Icarus is made of two programs. |The first one, iverilog, reads your files, and translates them. That's where the error messages come from. |The result is a file with the name A dot out. |And the second one, V V P, lets it run. That's where your displays come from. So it's like cooking, and then eating.",
+   "cap": "iverilog → a.out → vvp"
+  },
+  {
+   "scene": "fields",
+   "say": "And that's why there are two fields on the left side. |Compile options go to the first program. They change, how your code is translated. |Run options go to the second program. They change the run, without translating again. Put something into the wrong field, and nothing happens. That's a classic.",
+   "cap": "Compile options ≠ run options"
+  },
+  {
+   "scene": "std",
+   "say": "These two are already there, when you choose Icarus. |Warnings, all. Show me every warning. You know from part twenty eight, why that's important. |And g two thousand twelve is the year of the language. It switches on SystemVerilog, as it was defined in two thousand twelve. |So leave them in there. Write your own ones behind them.",
+   "cap": "-Wall = all warnings · -g2012 = the language"
+  },
+  {
+   "scene": "code",
+   "say": "For the other ones, here's a small test, with a few switches. |There's a parameter N. |These two lines ask, if somebody has sent something, when the run was started. |And this part, between the two backticks, is only translated, if the word FAST exists. Now we'll change all of it from the outside, without touching the code.",
+   "cap": "Three kinds of switches in the code"
+  },
+  {
+   "scene": "run1",
+   "say": "First without anything. |Three lines, and everything is multiplied by one. These are the values from the code.",
+   "cap": "The values from the code"
+  },
+  {
+   "scene": "run2",
+   "say": "And now the same code with options. |Minus D, FAST. D for define. Now the word exists, and this line appears. |Minus P, t b dot N equals two. That changes the parameter. Only two lines now. |And plus loud, and plus K equals seven. These two go to the run. So you can run the same test with a hundred different numbers, without translating it again.",
+   "cap": "-D word · -P parameter · +name for the run"
+  },
+  {
+   "scene": "plus",
+   "say": "The plus sign is like a remote control for your test. |Test plusargs only asks, is this word there? |Value plusargs reads a number, and puts it into your variable. In companies, the seed for the random numbers comes in like this. Every night, the same test with other numbers.",
+   "cap": "Same test, every night other numbers"
+  },
+  {
+   "scene": "top",
+   "say": "Two more, for bigger projects. |Minus S says, which module is at the top. You need it, if there are several testbenches in your files. |And minus O gives the result another name. In the playground, you don't need that one. But you will at home.",
+   "cap": "-s = which module is the top"
+  },
+  {
+   "scene": "home",
+   "say": "And because Icarus is free, you can do all of this at home, too. |Translate it, with this line. |Run it. |And for the waves, take GTKWave. It opens the same dump file. |No internet, no sixty seconds. But for learning, and for showing something to a friend, the playground is more comfortable.",
+   "cap": "iverilog → vvp → gtkwave"
+  },
+  {
+   "scene": "not",
+   "say": "And let's be honest about the limits. |Random numbers with rules, so called constraints, don't work. |Neither do covergroups, and the U V M library. |For these, you need one of the commercial simulators. But that's only the last step of the way. Everything in this course up to here, Icarus can do.",
+   "cap": "No constraints, no covergroups, no UVM"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. I've written an option, and nothing happens. |Look, if it's in the right field. Everything with a plus belongs to the run options. |And there must be no blanks inside. Minus P, t b, dot N, equals two, all in one word.",
+   "cap": "Right field, no blanks"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Who is Icarus? |In an old Greek story, Icarus is the boy, who flew with wings of feathers and wax. |And the simulator with this name was written mainly by Stephen Williams. Everybody may read the code, and help.",
+   "cap": "An open project"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Iverilog translates. |V V P runs it. |Minus W all shows all warnings. |With P and D, you change parameters and words from the outside. |A plus is the remote control for the run. |And at home, it works exactly the same. Next comes the strict one.",
+   "cap": ""
+  }
+ ]
+}

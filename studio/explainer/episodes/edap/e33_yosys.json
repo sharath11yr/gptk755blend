@@ -1,0 +1,923 @@
+{
+ "id": "e33",
+ "title": "Yosys: See Your Gates",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "what": "No clock, no waves",
+  "how": "How to start it",
+  "half": "The half adder",
+  "cnt": "The counter",
+  "mux": "The mux",
+  "seq": "The state machine",
+  "log": "And the numbers in the log",
+  "four": "Wait. Four flip-flops?",
+  "latch": "The latch detector",
+  "names": "Read the signs",
+  "d1": "Common doubt: only a box, and nothing inside?",
+  "d2": "Common doubt: will it look like this in a real chip?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "paper",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.5,
+     "m": "gears",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.5,
+     "m": "bigchip",
+     "s": 1.0,
+     "t": "gates",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.0,
+     "t": "what does my code become?",
+     "h": 0.56,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 33 of 48",
+   "text": "Yosys: See Your Gates",
+   "size": 1.05
+  },
+  "what": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.6,
+     "m": "scope",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.9,
+     "t": "simulator: what does it do?",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.8,
+     "y": 2.6,
+     "m": "gears",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": 0.9,
+     "t": "synthesis: what is it made of?",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.3,
+     "t": "the testbench isn't used at all",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "how": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/yshalf_w.jpg",
+     "w": 14.3,
+     "zx": 420,
+     "zy": 330,
+     "zs": 2.2,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       8,
+       226,
+       264,
+       34,
+       "dec",
+       "choose Yosys",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       8,
+       346,
+       244,
+       28,
+       "bin",
+       "tick this box",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "half": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/yshalf_d.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       70,
+       120,
+       360,
+       690,
+       "oct",
+       "inputs",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       620,
+       110,
+       680,
+       320,
+       "dec",
+       "the AND: carry",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       620,
+       510,
+       680,
+       320,
+       "bin",
+       "the XOR: sum",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "cnt": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/yscnt_d.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       400,
+       290,
+       560,
+       370,
+       "dec",
+       "the flip-flops",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1410,
+       440,
+       420,
+       200,
+       "oct",
+       "the adder: + 1",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       370,
+       190,
+       1480,
+       420,
+       "bin",
+       "and back again: the circle",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "mux": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/ysmux_d.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       360,
+       40,
+       440,
+       720,
+       "oct",
+       "which number is sel?",
+       1
+      ],
+      [
+       "0.2",
+       null,
+       1210,
+       270,
+       370,
+       220,
+       "bin",
+       "the switch",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "seq": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/ysseq_d.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1.0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "zx": 300,
+        "zy": 240,
+        "zs": 2.0
+       },
+       24
+      ],
+      [
+       "0.2",
+       {
+        "zx": 1400,
+        "zy": 800,
+        "zs": 1.8
+       },
+       24
+      ],
+      [
+       "0.3",
+       {
+        "zx": 960,
+        "zy": 540,
+        "zs": 1.0
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       190,
+       170,
+       200,
+       110,
+       "dec",
+       "the state",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1270,
+       510,
+       170,
+       430,
+       "oct",
+       "where to go next",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/ysseq_r.jpg",
+     "w": 14.3,
+     "zx": 600,
+     "zy": 880,
+     "zs": 1.95,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       842,
+       396,
+       27,
+       "dec",
+       "15 pieces",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       311,
+       887,
+       396,
+       27,
+       "bin",
+       "4 flip-flops",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       316,
+       916,
+       420,
+       90,
+       "oct",
+       "the rest: small gates",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "four": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.0,
+     "t": "4 states → 2 bits → 2 flip-flops",
+     "h": 0.58,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.9,
+     "t": "but Yosys has 4!",
+     "h": 0.66,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.6,
+     "t": "0001   0010   0100   1000",
+     "h": 0.72,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "one-hot: one flip-flop for each state",
+     "h": 0.54,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "latch": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/yslatch_r.jpg",
+     "w": 14.3,
+     "zx": 600,
+     "zy": 860,
+     "zs": 2.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       null,
+       311,
+       864,
+       396,
+       27,
+       "red",
+       "a latch!",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "names": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 4.1,
+     "t": "$_DFF_P_",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 4.1,
+     "t": "flip-flop, rising edge",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 2.9999999999999996,
+     "t": "$_AND_  $_OR_  $_XOR_",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 2.9999999999999996,
+     "t": "gates",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 1.8999999999999995,
+     "t": "$_ANDNOT_",
+     "h": 0.6,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 1.8999999999999995,
+     "t": "a AND NOT b",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -3.8,
+     "y": 0.7999999999999994,
+     "t": "$_DLATCH_P_",
+     "h": 0.6,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 0.7999999999999994,
+     "t": "latch: careful!",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "parcel",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.0,
+     "t": "a module inside another one = a closed box",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.8,
+     "t": "command flatten opens all boxes",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "factory",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.1,
+     "t": "here: general gates",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.0,
+     "t": "FPGA: lookup tables",
+     "h": 0.54,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 0.9,
+     "t": "chip: cells of the factory",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "gears",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "synthesis",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "code becomes gates",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "screen",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "diagram",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "tick the box",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "loop",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "counter",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "you can see the circle",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "ruler",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "cells",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "how big is it?",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "drawers",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "one-hot",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "the tool thinks along",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "warn",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "DLATCH",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "search for it",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You write words. |And somehow, |a chip with gates comes out at the end. Did you ever want to see that? With your own code? Now you can.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part thirty three. Yosys. |We look at the gates, that your code becomes.",
+   "cap": ""
+  },
+  {
+   "scene": "what",
+   "say": "This is something completely different from a simulator. |A simulator answers, what does my circuit do? |Yosys answers, what is it made of? It translates your code into gates and flip-flops. That's called synthesis. |There's no time, no waves, and it doesn't look at your testbench at all. It only reads the right window.",
+   "cap": "Synthesis: code → gates"
+  },
+  {
+   "scene": "how",
+   "say": "It's very easy to start. |Choose Yosys from the list. |And then tick this box. Show diagram after run. |Press run. After a moment, a picture opens in a new window. If it doesn't open, your browser has blocked it. Just like with the waves.",
+   "cap": "Yosys + Show diagram after run → Run"
+  },
+  {
+   "scene": "half",
+   "say": "Here's our half adder from part nine. |On the left, the inputs, A and B. |This box is an AND. It makes the carry. |And this one is an XOR. It makes the sum. Two lines of code, two gates. Exactly what we wrote!",
+   "cap": "2 lines of code = 2 gates"
+  },
+  {
+   "scene": "cnt",
+   "say": "And this is the counter from part thirteen. Do you remember the circle, that we've drawn? |Here are the flip-flops. They've got a clock, an enable, and a reset. |Here's the adder. Plus one. |And the thick line goes from the adder back to the flip-flops. There's our circle! The thick lines are buses, with several bits.",
+   "cap": "flip-flops + adder + the way back"
+  },
+  {
+   "scene": "mux",
+   "say": "Now the mux. |These four boxes compare. Is sel zero, one, two, or three? |And this one is the switch. P mux means, it has several inputs, and only one is chosen. Yosys understood your case perfectly.",
+   "cap": "$eq compares · $pmux chooses"
+  },
+  {
+   "scene": "seq",
+   "say": "And here's our state machine from part seventeen. Don't be scared, we know all of it. |This is the memory. Where am I? |And these are the muxes. Each question mark in your code became one of them. Is D one? Then go there. |It looks wild. But it's your drawing with four states. Only drawn by a machine.",
+   "cap": "Every ? : in the code is one mux"
+  },
+  {
+   "scene": "log",
+   "say": "In the log, there's a list of all the pieces. |Number of cells. Fifteen. That's the size of your circuit. |DFF. These are the flip-flops. |And the others are small gates, like nor, and or. So you can really compare, if your idea made the circuit smaller, or bigger.",
+   "cap": "Number of cells = how big is it?"
+  },
+  {
+   "scene": "four",
+   "say": "But wait a moment. We've got four states. Two bits are enough for that. |So why are there four flip-flops? |Yosys has noticed, that it's a state machine, and changed the numbers by itself. One flip-flop for each state. One hot! |You know it from part seventeen. It costs more memory, but less gates. So the tool thinks along with you.",
+   "cap": "The tool may choose its own state numbers"
+  },
+  {
+   "scene": "latch",
+   "say": "And this is my favourite use. Do you remember the trap with the latch? |D latch. There it is, black on white. So whenever you've finished a design, send it through Yosys, and search the log for the word latch. It takes ten seconds, and it can save you a whole evening.",
+   "cap": "Search the log for LATCH"
+  },
+  {
+   "scene": "names",
+   "say": "The names look strange, but they're easy to read. |DFF with a P is a flip-flop at the positive edge. |And, or, and XOR, you know. |Andnot is A, and not B. Two gates in one. |And D latch means, be careful.",
+   "cap": "$_NAME_ = one small piece"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. I only see a box, with the name of my module. Where are the gates? |If you put one module into another one, Yosys keeps it as a closed box. |The command flatten opens all the boxes. How you give your own commands, you'll see in the next part.",
+   "cap": "flatten opens the boxes"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Does a real chip have exactly these gates? |Not yet. These are general gates. They don't belong to any factory. |In an FPGA, they become lookup tables. |For a real chip, the tool takes cells from the library of the factory. We'll do exactly that next.",
+   "cap": "First general gates, then real cells"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Synthesis turns code into gates. |Tick the box, and you get a diagram. |In the counter, you can see the circle. |The number of cells is the size. |The tool may choose its own numbers for the states. |And always search for latches. In the next part, we go one step deeper, to the cells of a real factory.",
+   "cap": ""
+  }
+ ]
+}
