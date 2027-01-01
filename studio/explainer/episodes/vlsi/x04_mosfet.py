@@ -1,7 +1,7 @@
 from lesson import *
 L = Lesson(__file__, "x04", "The Transistor From Inside", {})
 Mx = lambda at="+0.0", **k: F("mosx", at, **{"y": 1.3, "s": 0.85, "rx": 0.25, "ry": -0.3, **k})
-L.scene("hook", "", S(Mx(s=0.95, mv=[["0.2", dict(g=1), 40]]), acc="red"),
+L.scene("hook", "", S(Mx(s=0.95, mv=[["0.1", dict(g=1), 40]]), acc="red"),
   "This is the most built thing in human history. Nothing moves in it, and nothing touches. |And still, a voltage on the red plate opens a road for the current. Let's go inside.")
 L.scene("title", "", title(4, "The Transistor From Inside", 1.0), "Part four. The transistor, from inside.")
 L.scene("parts", "Four places", S(Mx(nm=1)),
