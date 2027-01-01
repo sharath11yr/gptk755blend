@@ -8,3 +8,4 @@
 - Still to check: Intel 4004 (2,300, 1971), limits of SSI/MSI/LSI/VLSI, wafers per hour, TSMC facts
 - TSMC N2 (2 nm): volume production since 4Q25 (TSMC 2nm page, quoted by TechSpot, EE News Europe), first nanosheet/gate-all-around node of TSMC; against N3E 10-15 % faster at the same power, or 25-30 % less power at the same speed (TSMC's own numbers)
 - Intel 4004: 2,300 transistors, 10 um, November 1971 (intel.com)
+- FinFET: first volume product at Intel's 22 nm generation, 2011/2012; gate-all-around: Samsung 3 nm, start of production June 2022; high-k gate: Intel 45 nm, 2007 (to be confirmed on the makers' pages before voicing)
