@@ -1,5 +1,5 @@
 // A real program window (picture from public/) as a tilted 3D screen: zoom to a place, frames and a mouse pointer at pixel positions (1920 x 1080).
-// zx, zy = middle of the view in pixels, zs = zoom (1 = everything). marks: [[at, till, x, y, w, h, colour, text]], mouse: [[at, x, y, click]]
+// zx, zy = middle of the view in pixels, zs = zoom (1 = everything), vis = how many pixels from the top are shown (default 1080). marks: [[at, till, x, y, w, h, colour, text]], mouse: [[at, x, y, click]]
 import React from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
@@ -16,8 +16,8 @@ const useTex = (src: string) => {
   return t;
 };
 export const Shot: React.FC<{ T: any; q: any; a: number }> = ({ T, q, a }) => {
-  const t = useTex(q.src), W = q.w || 15.6, H = (W * 9) / 16, z = Math.max(1, q.zs ?? 1), vw = 1920 / z, vh = 1080 / z;
-  const cx = Math.max(vw / 2, Math.min(1920 - vw / 2, q.zx ?? 960)), cy = Math.max(vh / 2, Math.min(1080 - vh / 2, q.zy ?? 540));
+  const t = useTex(q.src), W = q.w || 15.6, PH = q.vis || 1080, H = (W * PH) / 1920, z = Math.max(1, q.zs ?? 1), vw = 1920 / z, vh = PH / z;
+  const cx = Math.max(vw / 2, Math.min(1920 - vw / 2, q.zx ?? 960)), cy = Math.max(vh / 2, Math.min(PH - vh / 2, q.zy ?? 540));
   const geo = React.useMemo(() => new THREE.PlaneGeometry(W, H), [W, H]); const u0 = (cx - vw / 2) / 1920, u1 = (cx + vw / 2) / 1920, v1 = 1 - (cy - vh / 2) / 1080, v0 = 1 - (cy + vh / 2) / 1080;
   const uv = geo.attributes.uv as THREE.BufferAttribute; uv.setXY(0, u0, v1); uv.setXY(1, u1, v1); uv.setXY(2, u0, v0); uv.setXY(3, u1, v0); uv.needsUpdate = true;
   const X = (x: number) => ((x - cx) / vw) * W, Y = (y: number) => (-(y - cy) / vh) * H, S = W / vw;

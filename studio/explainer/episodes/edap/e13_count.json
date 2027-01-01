@@ -1,0 +1,1016 @@
+{
+ "id": "e13",
+ "title": "Counter and Blinker",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "How does a chip count?",
+  "code": "The code",
+  "rst": "Why a reset?",
+  "tb": "The test",
+  "walk1": "Clock by clock",
+  "walk2": "What comes after 15?",
+  "log": "The log says 3",
+  "blink": "From counter to blinker",
+  "bcode": "The blinker in code",
+  "bwalk": "And it blinks",
+  "small": "Why a small number in the test?",
+  "d1": "Common doubt: why N-1 and not N?",
+  "d2": "Common doubt: one bit for plus one: 1'b1?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.5,
+     "m": "leds",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.2,
+     "y": 2.5,
+     "m": "counter",
+     "s": 1.1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "a clock + a counter = a blinking light",
+     "h": 0.56,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 13 of 40",
+   "text": "Counter and Blinker",
+   "size": 1.1
+  },
+  "idea": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.6,
+     "m": "drawers",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.8,
+     "t": "flip-flops: the number now",
+     "h": 0.46,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.6,
+     "m": "calc",
+     "s": 0.9,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.8,
+     "t": "adder: plus one",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.9,
+       3.1
+      ],
+      [
+       2.9,
+       3.1
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.9,
+       2.1
+      ],
+      [
+       -2.9,
+       2.1
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "at every edge: take the new number",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    }
+   ]
+  },
+  "code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/cnt_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 210,
+     "zs": 2.1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       149,
+       352,
+       27,
+       "oct",
+       "four bits: 0 to 15",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       187,
+       247,
+       27,
+       "red",
+       "reset first",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1169,
+       205,
+       314,
+       27,
+       "bin",
+       "if allowed: plus one",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "rst": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "warn",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.6,
+     "t": "x + 1 = x",
+     "h": 0.62,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.5,
+     "m": "finger",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.6,
+     "t": "reset: start at 0",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "tb": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/cnt_w.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 240,
+     "zs": 2.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       187,
+       514,
+       27,
+       "dec",
+       "the clock",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       243,
+       437,
+       27,
+       "oct",
+       "reset off at 12",
+       "r"
+      ],
+      [
+       "0.3",
+       "0.4",
+       340,
+       261,
+       437,
+       27,
+       "red",
+       "hold on for a while",
+       "r"
+      ],
+      [
+       "0.4",
+       null,
+       340,
+       280,
+       323,
+       46,
+       "bin",
+       "and let it run",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "walk1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 3.1608072916666665,
+     "src": "edap/cnt_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 327.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       278,
+       409,
+       74,
+       137,
+       "red",
+       "reset: 0",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       353,
+       361,
+       74,
+       185,
+       "bin",
+       "first edge without reset: 1",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       353,
+       505,
+       372,
+       41,
+       "dec",
+       "1, 2, 3, 4, 5",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       703,
+       457,
+       149,
+       89,
+       "oct",
+       "en = 0: it stays at 5",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 655,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "walk2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 3.1608072916666665,
+     "src": "edap/cnt_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 327.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1545,
+       505,
+       74,
+       41,
+       "dec",
+       "15 = 1111",
+       1
+      ],
+      [
+       "0.2",
+       null,
+       1619,
+       505,
+       74,
+       41,
+       "red",
+       "0 again!",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 655,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "1111 + 1 = 1 0000   →   the fifth bit has no place",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "log": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/cnt_r.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 860,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       null,
+       311,
+       819,
+       474,
+       27,
+       "bin",
+       "19 - 16 = 3",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "blink": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.5,
+     "m": "clockgen",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.6,
+     "t": "100 million edges per second",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.5,
+     "m": "counter",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.6,
+     "t": "count to 50 million",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 4.8,
+     "y": 2.5,
+     "m": "bulb",
+     "s": 1.0,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": 0.6,
+     "t": "then turn the light around",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "bcode": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/blink_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 220,
+     "zs": 2.05,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       131,
+       314,
+       27,
+       "dec",
+       "a number you can change",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       168,
+       247,
+       27,
+       "oct",
+       "as many bits as needed",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1169,
+       224,
+       285,
+       27,
+       "red",
+       "is it full?",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1169,
+       261,
+       189,
+       27,
+       "bin",
+       "turn the light around",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "bwalk": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 3.1608072916666665,
+     "src": "edap/blink_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 327.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       280,
+       457,
+       312,
+       41,
+       "dec",
+       "0, 1, 2, 3",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       592,
+       457,
+       312,
+       89,
+       "bin",
+       "on: 4 clocks",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       904,
+       457,
+       312,
+       89,
+       "oct",
+       "off: 4 clocks",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 655,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "small": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "watch",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.6,
+     "t": "50 million: more than 60 seconds?",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.5,
+     "m": "ok",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.6,
+     "t": "4: the same logic, at once",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.4,
+     "t": "0   1   2   3",
+     "h": 1.0,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.0,
+     "t": "that is 4 numbers",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "one too many: the light is a little too slow",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 3.4,
+     "t": "1'b1",
+     "h": 1.0,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 2.0,
+     "t": "1 bit, binary, value 1",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 3.4,
+     "t": "1",
+     "h": 1.0,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 2.0,
+     "t": "32 bits wide",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "counter",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "counter",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "memory plus one",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "finger",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "reset",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "a clean start",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "knob",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "enable",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "run or hold",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "car",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "overflow",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "after 15 comes 0",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "bulb",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "blinker",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "count, then turn around",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "key",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "parameter",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "small for the test",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A light, that blinks once in a second. It's the hello of the hardware world. |And behind it, there's always the same thing. A counter. |If you understand it, you understand half of all digital circuits.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part thirteen. Counter and blinker. |Our first circuits, that live by themselves.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "We already have both parts. Here are flip-flops. They keep the number. |And here's an adder. It always works out the number plus one. |At every clock edge, the flip-flops take the new number. Then the adder starts again. Around and around. That's a counter.",
+   "cap": "Memory + adder, in a circle"
+  },
+  {
+   "scene": "code",
+   "say": "In code, it's quite short. |Q has four bits. So it can count from zero to fifteen. |First we ask for the reset. If it's one, we start at zero. That's the most important question, so it stands at the top. |And only if enable is one, we add one. Otherwise, Q keeps its value. Here that's fine, because it's a real memory with a clock.",
+   "cap": "Reset first, then enable, then + 1"
+  },
+  {
+   "scene": "rst",
+   "say": "Why do we need the reset at all? |After switching on, nobody knows, what's in the flip-flops. And unknown plus one, is still unknown. The counter would be red forever. |So at the beginning, we press reset once. Then everybody has the same starting point.",
+   "cap": "Without a reset: red forever"
+  },
+  {
+   "scene": "tb",
+   "say": "The test plays a little story. |The clock runs. |At twelve, we let go of the reset. |At sixty two, we switch enable off. The counter should stand still. |And twenty steps later, we let it run again, and look what happens, when it's full.",
+   "cap": "reset → run → stop → run on"
+  },
+  {
+   "scene": "walk1",
+   "say": "Now we walk along, edge by edge. |At five, there's the first edge. Reset is one, so Q becomes zero. |At fifteen, reset is gone. Zero plus one. Q is one. |Two, three, four, five. With each edge, one more. |Then enable goes down. The edges still come, but Q stays at five.",
+   "cap": "Every edge: one more, if en = 1"
+  },
+  {
+   "scene": "walk2",
+   "say": "Now the interesting moment. |Q is fifteen. All four bits are one. What's next? |Zero! It starts again from the beginning. |Fifteen plus one would be one, and four zeros. But we only have four places. So the one at the front falls off. This is called an overflow. Like the mileage counter in an old car.",
+   "cap": "Overflow: after 15 comes 0"
+  },
+  {
+   "scene": "log",
+   "say": "At the end, the log shows, Q is three. |Let's check it. Five edges before the stop, and fourteen after it. That's nineteen. Minus sixteen, is three. It's right. Always do this small calculation yourself. That way, you learn to trust your circuit, or not.",
+   "cap": "5 + 14 = 19, minus 16 = 3"
+  },
+  {
+   "scene": "blink",
+   "say": "How do we make a light blink? |A clock on a board is fast. For example, a hundred million edges in every second. No eye can see that. |So we count. Up to fifty million, that's half a second. |And then we turn the light around, and start again at zero. Half a second on, half a second off.",
+   "cap": "Count, then toggle"
+  },
+  {
+   "scene": "bcode",
+   "say": "Here it is. |N is a parameter. A number, that you can change from outside. For the test, we take four. On a board, fifty million. |Dollar C log two works out, how many bits we need. For four, it's two. |Then the question. Have we reached N minus one? We start at zero, so three is already the fourth one. |If yes, back to zero, and the wave turns the light around.",
+   "cap": "Count from 0 to N-1, that's N steps"
+  },
+  {
+   "scene": "bwalk",
+   "say": "And the waves show it nicely. |The little counter goes zero, one, two, three. |Then the light goes on, and the counting starts again. Four clocks. |And off, for four clocks. If you put fifty million instead of four, you'd see it with your own eyes.",
+   "cap": "Small N for the test, big N for the board"
+  },
+  {
+   "scene": "small",
+   "say": "Why don't we test with the real number? |The simulator would have to work out millions of edges. And write them all into the wave file. The playground stops you after sixty seconds. |The logic is the same with four. So use a parameter, and test with small numbers. Everybody does that.",
+   "cap": "Parameters make tests short"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Why do we compare with N minus one? |Because we start with zero. Zero, one, two, three. That's already four clocks. |If you compare with N, you get five. The light would be a little too slow, and nobody would notice. It's the most famous mistake of all. Off by one.",
+   "cap": "From 0 to N-1 are N steps"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. What does this strange one mean? |First, the number of bits. Then a little tick, and B for binary. And then the value. |If you only write a one, it's thirty two bits wide. It works, but strict tools complain, because the sizes don't fit.",
+   "cap": "size ' base value"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A counter is a memory, plus one. |The reset gives it a clean start. |Enable lets it run, or hold. |After the last number, it starts again. |A blinker counts, and turns the light around. |And with a parameter, your test stays short. Next, bits learn to walk.",
+   "cap": ""
+  }
+ ]
+}

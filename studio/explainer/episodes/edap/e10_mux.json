@@ -1,0 +1,1066 @@
+{
+ "id": "e10",
+ "title": "The Multiplexer, and the Latch Trap",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "What does it do?",
+  "where": "Where do you find it?",
+  "code": "The code",
+  "reg": "Why is y called reg?",
+  "log": "Does it work?",
+  "short": "Shorter ways",
+  "trap": "And now, the trap",
+  "latchlog": "You can see it in the log",
+  "why": "Why is that bad?",
+  "proof": "Let's ask Yosys",
+  "fix": "Two ways out",
+  "comb": "The newer word helps",
+  "d1": "Common doubt: is a latch always wrong?",
+  "d2": "Common doubt: if or case, which one is better?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.5,
+     "m": "train",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.4,
+     "m": "roads",
+     "s": 1.1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.3,
+     "t": "who may use the track?",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 10 of 40",
+   "text": "Multiplexer and Latch",
+   "size": 1.1
+  },
+  "idea": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 4.3,
+     "m": "ball",
+     "s": 0.42,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 4.3,
+     "t": "in[0]",
+     "h": 0.42,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 3.15,
+     "m": "ball",
+     "s": 0.42,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 3.15,
+     "t": "in[1]",
+     "h": 0.42,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 2.0,
+     "m": "ball",
+     "s": 0.42,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 2.0,
+     "t": "in[2]",
+     "h": 0.42,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 0.8500000000000001,
+     "m": "ball",
+     "s": 0.42,
+     "c": "hex",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -6.4,
+     "y": 0.8500000000000001,
+     "t": "in[3]",
+     "h": 0.42,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.5,
+     "m": "knob",
+     "s": 1.2,
+     "v": 0.6,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.3,
+     "t": "sel = 2",
+     "h": 0.56,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.7,
+       2.0
+      ],
+      [
+       -1.3,
+       2.5
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.3,
+       2.5
+      ],
+      [
+       4.4,
+       2.5
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.0,
+     "y": 2.5,
+     "m": "ball",
+     "s": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 1.4,
+     "t": "y = in[2]",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "where": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.5,
+     "m": "speaker",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 0.6,
+     "t": "headphones or loudspeaker",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.5,
+     "m": "lut",
+     "s": 0.36,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.6,
+     "t": "in every FPGA cell",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.0,
+     "y": 2.5,
+     "m": "bigchip",
+     "s": 0.8,
+     "t": "CPU",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 0.6,
+     "t": "in every processor",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/mux_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 210,
+     "zs": 2.1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       131,
+       439,
+       27,
+       "oct",
+       "4 inputs, 2 bits to choose",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       168,
+       141,
+       27,
+       "dec",
+       "if anything changes",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1169,
+       187,
+       400,
+       120,
+       "bin",
+       "one line for each case",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "reg": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/mux_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 210,
+     "zs": 2.1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       149,
+       266,
+       27,
+       "red",
+       "reg, but no memory!",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/mux_r.jpg",
+     "w": 14.3,
+     "zx": 600,
+     "zy": 860,
+     "zs": 1.8,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       842,
+       116,
+       27,
+       "bin",
+       "in = 0110",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.2"
+    },
+    {
+     "k": "img",
+     "x": 0,
+     "y": 3.339557291666666,
+     "src": "edap/mux_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 303.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.2",
+       null,
+       683,
+       457,
+       808,
+       41,
+       "bin",
+       "the two ones in the middle",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 607,
+     "at": "0.2"
+    }
+   ]
+  },
+  "short": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.9,
+     "t": "assign y = in[sel];",
+     "h": 0.72,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.3,
+     "t": "assign y = s ? b : a;",
+     "h": 0.72,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.2,
+     "t": "question ? yes : no",
+     "h": 0.5,
+     "c": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "trap": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/latch_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 190,
+     "zs": 2.2,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       168,
+       189,
+       27,
+       "dec",
+       "if en is 1, y = d",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       168,
+       189,
+       27,
+       "red",
+       "and if en is 0?",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "latchlog": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/latch_r.jpg",
+     "w": 14.3,
+     "zx": 600,
+     "zy": 860,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       842,
+       136,
+       27,
+       "dec",
+       "door closed",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       311,
+       864,
+       136,
+       27,
+       "red",
+       "d is 0, y stays 1!",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       311,
+       887,
+       434,
+       27,
+       "bin",
+       "door open again",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.5,
+     "m": "warn",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 3.5,
+     "t": "no clock: changes come at any time",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 2.3,
+     "t": "timing is hard to check",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 1.1,
+     "t": "and nobody knows it is there",
+     "h": 0.48,
+     "c": "hex",
+     "at": "0.3"
+    }
+   ]
+  },
+  "proof": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.5,
+     "m": "gears",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.4,
+     "t": "Number of cells:   1",
+     "h": 0.56,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.3,
+     "t": "$_DLATCH_P_   1",
+     "h": 0.62,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 0.8,
+     "t": "D-latch: here it is",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "fix": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -3.9,
+     "y": 4.1,
+     "t": "1. always say 'else'",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.9,
+     "y": 3.0,
+     "t": "if (en) y = d;",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.9,
+     "y": 2.1,
+     "t": "else    y = 0;",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.9,
+     "y": 4.1,
+     "t": "2. a value at the start",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.9,
+     "y": 3.0,
+     "t": "y = 0;",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.9,
+     "y": 2.1,
+     "t": "if (en) y = d;",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.3,
+     "t": "case: never forget 'default'",
+     "h": 0.54,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "comb": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.6,
+     "t": "always_comb",
+     "h": 1.0,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.0,
+     "t": "I want gates, no memory",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "the tool may complain, if a latch appears",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "scale",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.9,
+     "t": "on purpose: sometimes useful",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.8,
+     "t": "by accident: always a mistake",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "roads",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.9,
+     "t": "if … else: one after the other, first wins",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.8,
+     "t": "case: all the same importance",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "roads",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "mux",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "one of many",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "knob",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "sel",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "chooses by number",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "loop",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "always @(*)",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "if anything changes",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "safe",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "latch",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "remembers by accident",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "ok",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "else, default",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "an answer for all",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "gears",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "Yosys",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "shows the latch",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Four trains, but only one track. |Somebody must set the points, and decide, who may go. |In a chip, this happens billions of times in every second.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part ten. The multiplexer. |And the trap, that catches almost every beginner.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "A multiplexer has several inputs, and only one output. |With a small number, you select, who gets through. |If sel is two, then input two comes out. The others have to wait. In short, people say, mux.",
+   "cap": "sel chooses, which input gets through"
+  },
+  {
+   "scene": "where",
+   "say": "You use them every day. |If you plug in your headphones, a switch sends the sound another way. |In an FPGA, the smallest cell is nothing but a tiny memory, with a multiplexer. |And a processor is full of them. Which register? Which result? It's always a mux.",
+   "cap": "The most useful switch in a chip"
+  },
+  {
+   "scene": "code",
+   "say": "Now there's something new in the design. |Four inputs need two bits to choose. Zero, one, two, three. |Then always, at, star. It means, whenever any of the inputs changes, do this block again. The star stands for, everything that I use. |And case is like a switch. If sel is zero, Y gets input zero. And so on, for all four.",
+   "cap": "always @(*) = whenever something changes"
+  },
+  {
+   "scene": "reg",
+   "say": "One thing confuses everybody. |Y is a reg here. But it isn't a register. Nothing is stored. |The rule is only about the language. Whatever gets its value inside of an always block, must be a reg. If memory comes out of it, that depends on what you write in the block. And that's exactly where the trap is waiting.",
+   "cap": "reg is a word of the language, not a memory"
+  },
+  {
+   "scene": "log",
+   "say": "We give it the four bits zero one one zero, and count sel from zero to three. |At one and two, a one comes out. At zero and three, a zero. |You see it in the waves, too. The number turns the switch, and Y follows immediately.",
+   "cap": "0110 → 0, 1, 1, 0"
+  },
+  {
+   "scene": "short",
+   "say": "There are shorter ways to write it. |You can simply use sel as the number of the bit. |And for two inputs, there's the question mark. Is S one? Then take B. Otherwise, take A. |You'll see this little line everywhere. Question, yes, no.",
+   "cap": "question ? yes : no"
+  },
+  {
+   "scene": "trap",
+   "say": "Look at this small circuit. It looks harmless. |If enable is one, then Y becomes D. |But what, if enable is zero? We've said nothing about that. |And the tool thinks, okay. If nothing is said, then Y stays as it was. But staying needs a memory! So without being asked, it builds one in.",
+   "cap": "Nothing said = keep the old value = memory"
+  },
+  {
+   "scene": "latchlog",
+   "say": "Let's look at it in the log. |Here, enable goes to zero. The door is closed. |Now D becomes zero. But Y stays at one. It remembers. |Only when the door opens again, Y follows. That's called a latch.",
+   "cap": "A latch remembers, while the door is closed"
+  },
+  {
+   "scene": "why",
+   "say": "Why is everybody so afraid of latches? |They don't have a clock edge. As long as the door is open, every small disturbance runs through. |For the tools, it's harder to check the time. |And the worst thing is, you didn't even know, that it's there. In the simulation, it may even look fine.",
+   "cap": "A memory that nobody ordered"
+  },
+  {
+   "scene": "proof",
+   "say": "Don't believe me. Ask the synthesizer. In part thirty, we do that in the playground. |Here's its answer for our little circuit. One cell. And it's called D latch. |We've written three harmless lines, and got a memory for it.",
+   "cap": "The report shows every latch"
+  },
+  {
+   "scene": "fix",
+   "say": "How do you avoid it? There are two ways. |First, give every if an else. Then every case has an answer. |Or second, set Y to a fixed value at the very beginning. The if can still change it afterwards. |And in a case, write a default line, for everything that's left. Then there's no gap, and no latch.",
+   "cap": "Every path must give y a value"
+  },
+  {
+   "scene": "comb",
+   "say": "In the newer language, there's a better word. Always, underscore, comb. |With that, you say your intention. I want gates, and no memory. |And good tools complain, if a latch appears anyway. You'll meet it again in part thirty three.",
+   "cap": "always_comb says what you mean"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Is a latch always wrong? |No. Experts use them on purpose, for example to save power in the clock. But if you find one, and you don't know why, then it's a mistake.",
+   "cap": "On purpose: fine. By accident: a mistake"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Should I use if, or case? |With if and else, the first one that fits, wins. Use it, when something is more important. With case, you choose between equal things, by a number. Both become multiplexers in the end.",
+   "cap": "if = priority, case = choice by number"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A mux lets one of many through. |Sel chooses by its number. |Always at star works, whenever something changes. |A latch is a memory by accident. |Else and default protect you. |And the synthesizer tells you the truth. But sometimes, we do want a memory. A good one, with a clock. That's next.",
+   "cap": ""
+  }
+ ]
+}

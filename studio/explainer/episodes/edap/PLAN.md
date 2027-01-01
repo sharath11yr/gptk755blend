@@ -4,25 +4,13 @@ Title: "EDA Playground Full Course ..." (never "3D"). Thumbnail in the KiCad loo
 Careful with words: the site is FREE, it is not itself open source. Some tools in it (Icarus, Verilator, Yosys) are open source, others are commercial and need a registered account.
 Every code in the film is run first. Every screen is taken from the real site or redrawn from it. What cannot be confirmed stays out.
 
-## A. Start
-1. Why: a chip laboratory in the browser (no installation, also on a weak laptop)
-2. What happens when you press Run: browser, server, compiler, simulator, log, waves
-3. Log in: Google account or full account, and what each one opens
-4. The whole page, button by button
-5. First run: "Hello, chip"
-6. Design and testbench: the two windows, and why there are two
-## B. Verilog by doing (each: circuit in pictures, code, test, run, waves, clock by clock)
-7. AND gate   8. EPWave: every button   9. Half and full adder   10. Multiplexer, and the latch trap
-11. Flip-flop: blocking and non-blocking   12. Counter and blinker   13. Shift register
-14. State machine: sequence detector   15. Small ALU with a test that checks itself   16. FIFO   17. UART transmitter and receiver
-## C. Reading mistakes
-18. Error messages, one by one (compile, elaboration, run)   19. x and z, endless runs, limits (60 s, 100 MB)
-## D. More tools and languages
-20. Synthesis with Yosys: see your gates   21. Several files, run options, download   22. VHDL, and the top entity
-23. SystemVerilog: logic, interface, always_ff   24. Classes and random tests   25. Coverage and assertions (only what the open tools can run is shown running)
-26. UVM: every box explained with our own pictures and code; NOT shown running in a commercial simulator   27. Save, share: private, public, published
-## E. End
-28. Project: the whole road with one design   29. EDA Playground, Vivado or Cadence: when which?   30. Interview questions, next steps
+## Wish of the owner (1 January 2027): examples of everything (mux, decoder ...), all big projects, the tool explained so thoroughly that nobody needs another video. -> 40 parts
+A. Start: 1 why  2 what happens at Run  3 log in  4 every button  5 hello  6 design and testbench
+B. Building blocks: 7 AND and the signs  8 EPWave, every button  9 adders  10 mux and latch trap  11 decoder, encoder, priority, 7 segments  12 flip-flop  13 counter, blinker  14 shift register  15 edge detector and button debounce  16 memory: registers, RAM, ROM  17 state machine: sequence detector
+C. Projects: 18 traffic light  19 ALU with a test that checks itself  20 FIFO  21 UART  22 SPI  23 PWM: breathing light  24 vending machine  25 digital clock  26 a small processor: plan and parts  27 the processor runs a program, clock by clock
+D. Mistakes: 28 error messages one by one  29 x and z, endless runs, limits
+E. The rest of the tool: 30 Yosys: see your gates  31 several files, run options, run.bash, download  32 VHDL with GHDL  33 SystemVerilog  34 classes and random tests  35 coverage and assertions  36 UVM (own pictures, not run)  37 save, share, find examples
+F. End: 38 one design, the whole road  39 EDA Playground, Vivado or Cadence  40 interview questions, next steps
 
 ## RULES OF THE SITE (read on edaplayground.com/register, 1 January 2027) - must be kept
 - A validated login must not be given to any other person: never use or ask for the login of the owner's college.

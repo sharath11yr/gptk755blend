@@ -1,0 +1,905 @@
+{
+ "id": "e14",
+ "title": "The Shift Register",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Why one wire?",
+  "idea": "Four places",
+  "code": "One line does it",
+  "glue": "The trick, slowly",
+  "tb": "The test sends 1011",
+  "log": "Watch it grow",
+  "wave": "Edge by edge",
+  "other": "The other way round",
+  "math": "It can also calculate",
+  "d1": "Common doubt: my bits are the wrong way round!",
+  "d2": "Common doubt: do I need a 4-bit register for 4 bits?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.6,
+     "m": "belt",
+     "s": 1.5,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "one wire, one bit after the other",
+     "h": 0.56,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 14 of 40",
+   "text": "The Shift Register",
+   "size": 1.15
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "cable",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.6,
+     "t": "32 bits = 32 wires?",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.5,
+     "m": "usb",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.6,
+     "t": "one after the other",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "idea": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.7,
+     "m": "chip",
+     "s": 0.72,
+     "t": "q[3]",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -1.5999999999999996,
+     "y": 2.7,
+     "m": "chip",
+     "s": 0.72,
+     "t": "q[2]",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 1.6000000000000005,
+     "y": 2.7,
+     "m": "chip",
+     "s": 0.72,
+     "t": "q[1]",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.800000000000002,
+     "y": 2.7,
+     "m": "chip",
+     "s": 0.72,
+     "t": "q[0]",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.9,
+       2.7
+      ],
+      [
+       2.6,
+       2.7
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0.6999999999999997,
+       2.7
+      ],
+      [
+       -0.6000000000000001,
+       2.7
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.5000000000000004,
+       2.7
+      ],
+      [
+       -3.8000000000000003,
+       2.7
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 6.6,
+     "y": 3.9,
+     "t": "si: new bit",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       7.2,
+       2.7
+      ],
+      [
+       5.9,
+       2.7
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.6,
+     "y": 0.7,
+     "t": "the oldest one falls out",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/shift_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 210,
+     "zs": 2.15,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       187,
+       266,
+       27,
+       "red",
+       "reset: all zero",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       205,
+       314,
+       27,
+       "bin",
+       "glue together, shifted",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "glue": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.2,
+     "t": "q = 1 0 1 1      si = 0",
+     "h": 0.66,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.0,
+     "t": "q[2:0] = 0 1 1",
+     "h": 0.62,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.8,
+     "t": "{ 0 1 1 , 0 }",
+     "h": 0.66,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.5,
+     "t": "new q = 0 1 1 0",
+     "h": 0.72,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "tb": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/shift_w.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 250,
+     "zs": 2.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       168,
+       494,
+       27,
+       "oct",
+       "this is what we send",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       280,
+       552,
+       27,
+       "dec",
+       "from bit 3 down to 0",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       340,
+       299,
+       554,
+       45,
+       "bin",
+       "at the falling edge",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/shift_r.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 860,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       819,
+       474,
+       27,
+       "dec",
+       "the first bit",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       311,
+       842,
+       176,
+       27,
+       "dec",
+       "it moves left",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       311,
+       887,
+       434,
+       27,
+       "bin",
+       "complete!",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "wave": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 3.1608072916666665,
+     "src": "edap/shift_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 327.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       406,
+       361,
+       330,
+       185,
+       "soft",
+       "reset: 0",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       737,
+       457,
+       330,
+       89,
+       "dec",
+       "edge at 15: 1",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1067,
+       457,
+       330,
+       89,
+       "oct",
+       "edge at 25: 10",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1728,
+       505,
+       165,
+       41,
+       "bin",
+       "1011",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 655,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "other": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 3.9,
+     "t": "serial in",
+     "h": 0.56,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 2.7,
+     "t": "4 clocks, then read q",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 1.7,
+     "t": "= the receiver",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 3.9,
+     "t": "parallel in",
+     "h": 0.56,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 2.7,
+     "t": "load once, then shift out",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 1.7,
+     "t": "= the sender",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "math": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.9,
+     "t": "0 0 1 1 = 3",
+     "h": 0.72,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.6,
+     "t": "0 1 1 0 = 6",
+     "h": 0.72,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.1,
+     "t": "one place to the left = times 2",
+     "h": 0.54,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "q << 1",
+     "h": 0.6,
+     "c": "hex",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "loop",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.1,
+     "t": "MSB first: the highest bit first",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.0,
+     "t": "LSB first: the lowest bit first",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 0.7,
+     "t": "sender and receiver must agree",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "drawers",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 2.6,
+     "t": "parameter W, and {q[W-2:0], si}",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "usb",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "serial",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "one after the other",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "belt",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "shift",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "one step per clock",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "ok",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "{ , }",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "glue bits together",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "negedge",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "change inputs here",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "letter",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "4 clocks",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "4 bits have arrived",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "calc",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "<<",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "times two",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A parcel on a conveyor belt. With every beat, it moves on by one place. |If you do that with bits, you can send a whole number over one single wire.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part fourteen. The shift register. |It's in every USB cable, in every radio, and in every sensor.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "Inside of a chip, there's a lot of space for wires. Thirty two bits go side by side. |But between two devices, nobody wants thirty two cables. |So we send them one after the other. This is called serial. And somebody has to take the number apart, and put it together again. That's our shift register.",
+   "cap": "Serial = one after the other"
+  },
+  {
+   "scene": "idea",
+   "say": "It's simply four flip-flops in a row. |On the right, a new bit comes in. |At every edge, each one gives its value to its left neighbour. |And the oldest one falls out at the left. You know this already. It's the chain from part twelve, only longer.",
+   "cap": "Everybody gives to the left"
+  },
+  {
+   "scene": "code",
+   "say": "And how do you write that? |With a reset, all four places become zero. |And then this beautiful line. Take the lower three bits, and put the new one behind them. The curly brackets glue them together. |So the three old ones move up by one place, and the highest one is simply not taken along.",
+   "cap": "q <= {q[2:0], si};"
+  },
+  {
+   "scene": "glue",
+   "say": "Let's do it once by hand. There's one zero one one in it, and a zero is coming. |Take the lower three. Zero one one. |Glue the new zero behind them. |And the new value is zero one one zero. The one at the front is gone.",
+   "cap": "Cut off the front, glue on the back"
+  },
+  {
+   "scene": "tb",
+   "say": "Now we send a number into it. |One zero one one. |The loop starts with the highest bit, and counts down. |And it changes the input at the falling edge. That's a professional trick. At the rising edge, the design looks. So we change the input exactly in the middle, when nobody's looking.",
+   "cap": "Change inputs at negedge, look at posedge"
+  },
+  {
+   "scene": "log",
+   "say": "In the log, you can really see it walking. |First there's a one on the right. |Then it has moved one place to the left, and a zero is behind it. |And after four clocks, there's one zero one one. The whole number has arrived, over one single wire.",
+   "cap": "4 bits = 4 clocks"
+  },
+  {
+   "scene": "wave",
+   "say": "And the same in the waves. Remember, zeros at the front are left out. |At five, the reset makes everything zero. |At fifteen, a one comes in. |At twenty five, a zero. So now there's one zero. |Then a one, and another one. At forty five, the number is complete.",
+   "cap": "One edge, one step"
+  },
+  {
+   "scene": "other",
+   "say": "You can use it in both directions. |Bits come in one after the other, and then you read all of them at once. That's a receiver. |Or you load all of them at once, and push them out, one after the other. That's a sender. In part twenty one, we build both. That's the UART.",
+   "cap": "Receiver and sender are both shift registers"
+  },
+  {
+   "scene": "math",
+   "say": "And there's a little present. Three is zero zero one one. |Move it one place to the left. Zero one one zero. That's six! |Moving to the left means, times two. Moving to the right, divided by two. Without any multiplier. |In Verilog, there's a sign for it. Two small arrows.",
+   "cap": "<< 1 = times 2 · >> 1 = divided by 2"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. My number arrives in the wrong order. |Then the sender and the receiver don't agree. You can begin with the highest bit, or with the lowest one. |Both are fine, but both sides have to do the same. SPI usually begins with the highest one, UART with the lowest.",
+   "cap": "Agree: highest first, or lowest first"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. And if I need thirty two bits? |Then use a parameter for the width, like in the blinker. The line stays the same, only the numbers in the brackets change.",
+   "cap": "One line, any width"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Serial means, one bit after the other. |With every clock, everybody moves on by one. |Curly brackets glue bits together. |In the test, change the inputs at the falling edge. |After four clocks, four bits have arrived. |And shifting to the left means, times two. Next, our circuit gets a memory for a story. The state machine.",
+   "cap": ""
+  }
+ ]
+}
