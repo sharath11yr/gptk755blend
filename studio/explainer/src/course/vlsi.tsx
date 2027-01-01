@@ -140,5 +140,8 @@ const OpcM: FC = ({ q }) => { const k = q.kd || "wish", c = k === "wish" ? BIN :
 // ---- a reel of magnetic tape
 const Reel: FC = ({ f }) => <G r={[PI / 2, f / 40, 0]}><C pos={[0, 0, 0]} r={1.05} h={0.34} c="#5a3a28" />{[-0.22, 0.22].map((y) => <C key={y} pos={[0, y, 0]} r={1.5} h={0.05} c="#aebccb" metal={0.6} />)}<C pos={[0, 0, 0]} r={0.35} h={0.56} c="#e8eef5" />{range(3).map((i) => <C key={i} pos={[0.75 * Math.cos(i * 2.094), 0.26, 0.75 * Math.sin(i * 2.094)]} r={0.2} h={0.04} c="#1b2633" />)}</G>;
 
-Object.assign(FM, { sand: Sand, opc: OpcM, reel: Reel, mask: MaskM, chip18: Chip18, emig: Emig, lay: Lay, mosx: MosX, ivc: IvC, vtube: VTube, latt: Latt, pn: Pn, proc: Proc, layer: Layer, round: Round, ingot: Ingot, litho: Litho, trio: Shape3, floor: Floor, pack: Pack, cstack: Stack, mach: Mach, rocket: Rocket });
+// ---- fine lines printed in two rounds. u: 0 nothing, 1 every second line, 2 the lines between
+const LinesM: FC = ({ q }) => { const u = q.u ?? 2; return <><B size={[6.6, 0.3, 3]} pos={[0, -0.2, 0]} color="#4a5a6b" r={0.02} />{range(10).map((i) => { const k = sm(cl(u - (i % 2)) * 1.6 - (i >> 1) * 0.12); return k > 0.01 ? <B key={i} size={[0.3, 0.5 * k, 2.8]} pos={[-2.79 + i * 0.62, -0.05 + 0.25 * k, 0]} color={i % 2 ? "#ffb454" : "#5fb0ff"} glow={0.15} r={0.01} /> : null; })}</>; };
+
+Object.assign(FM, { lines: LinesM, sand: Sand, opc: OpcM, reel: Reel, mask: MaskM, chip18: Chip18, emig: Emig, lay: Lay, mosx: MosX, ivc: IvC, vtube: VTube, latt: Latt, pn: Pn, proc: Proc, layer: Layer, round: Round, ingot: Ingot, litho: Litho, trio: Shape3, floor: Floor, pack: Pack, cstack: Stack, mach: Mach, rocket: Rocket });
 export const VLK: Record<string, [React.FC<P>, Cam[]]> = { vlsi: FPG.fpga }; void HEX; void SOFT; void DK;
