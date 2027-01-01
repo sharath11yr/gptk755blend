@@ -1298,5 +1298,71 @@
 "run_co.py"
 ],
 "cmd": "cp testbench.sv testbench.py; PATH=/tmp/getyr/co/bin:$PATH python3 run_co.py 2>&1 | grep -E '\\*\\* |Error|assert dut' | sed -E 's/^.*regression +//; s/^ +//'"
+},
+{
+"id": "lock_r",
+"tb": "lock_tb.v",
+"design": "lock.v",
+"tool": "Icarus"
+},
+{
+"id": "lock2_r",
+"tb": "lock_tb.v",
+"design": "lock.v",
+"tool": "Icarus",
+"tscroll": 13,
+"dscroll": 8
+},
+{
+"id": "lockb_r",
+"tb": "lock_tb.v",
+"design": "lock_bad.v",
+"tool": "Icarus",
+"nocmd": 1,
+"tscroll": 13,
+"cmd": "iverilog -Wall -g2012 design.sv testbench.sv && vvp a.out > o; head -5 o; echo ...; tail -2 o"
+},
+{
+"id": "lockl_r",
+"tb": "lock_tb.v",
+"design": "lock.v",
+"tool": "Verilator",
+"nocmd": 1,
+"cmd": "verilator --binary -Wno-fatal -Wno-lint --timescale 1ns/1ns --top tb testbench.sv design.sv >/dev/null 2>&1; ./obj_dir/Vtb"
+},
+{
+"id": "lockg_r",
+"tb": "empty_tb.v",
+"design": "lock.v",
+"tool": "Yosys",
+"nocmd": 1,
+"cmd": "yosys -q -p 'read_verilog -sv design.sv; synth -top lock; tee -o s.txt stat' >/dev/null 2>&1; cat s.txt | grep -v '^$' | grep -v -e Printing -e public -e memor -e processes"
+},
+{
+"id": "lockn_r",
+"tb": "lock_tb.v",
+"design": "lock.v",
+"tool": "Icarus",
+"nocmd": 1,
+"check": [
+"run.bash"
+],
+"files": [
+"lock_run.bash"
+],
+"cmd": "bash lock_run.bash"
+},
+{
+"id": "lock_v",
+"tb": "lockw_tb.v",
+"design": "lock.v",
+"wave": [
+"tb.clk",
+"tb.press",
+"tb.key",
+"tb.pos",
+"tb.open"
+],
+"radix": "Decimal"
 }
 ]
