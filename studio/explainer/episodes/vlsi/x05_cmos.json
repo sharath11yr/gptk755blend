@@ -1,0 +1,865 @@
+{
+ "id": "x05",
+ "title": "CMOS: Two Twins That Calculate",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "bits": "First: what is a one, and a zero?",
+  "inv": "The inverter: two transistors",
+  "why": "Why are two better than one?",
+  "real": "And this is how it really looks",
+  "nand": "NAND: four transistors",
+  "nor": "Turn it around: NOR",
+  "all": "From NAND to everything",
+  "delay": "Nothing is instant",
+  "sram": "Six transistors remember one bit",
+  "dram": "One transistor and a bucket",
+  "ff": "The flip-flop: a camera for bits",
+  "rhythm": "Flip-flops, gates, flip-flops",
+  "d1": "Common doubt: what does a flash memory do differently?",
+  "d2": "Common doubt: why NAND, and not AND?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.6,
+     "y": 1.9,
+     "m": "gate",
+     "s": 0.9,
+     "g": "not",
+     "i": "0",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.9,
+     "m": "gate",
+     "s": 0.9,
+     "g": "and",
+     "i": "11",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 4.9,
+     "y": 1.9,
+     "m": "sram",
+     "s": 0.45,
+     "v": 1,
+     "wl": 0,
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "ROADMAP TO VLSI",
+   "sub": "Part 5 of 32",
+   "text": "CMOS: Two Twins That Calculate",
+   "size": 0.7
+  },
+  "bits": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.0,
+     "m": "battery",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 3.2,
+     "t": "1 = high voltage, like 0.8 V",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 2.1,
+     "t": "0 = zero volts",
+     "h": 0.52,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 0.5,
+     "t": "only two levels: hard to confuse",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "inv": {
+   "type": "cmosgate",
+   "acc": "dec",
+   "kind": "not",
+   "v0": "0",
+   "st": [
+    {
+     "at": "0.3",
+     "v": "0"
+    },
+    {
+     "at": "0.4",
+     "v": "1"
+    }
+   ]
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.0,
+     "m": "tap",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -1.9,
+     "y": 2.0,
+     "m": "tap",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 3.2,
+     "y": 2.1,
+     "m": "no",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.2,
+     "y": 0.0,
+     "t": "one is always closed",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.2,
+     "y": 0.0,
+     "t": "no way from supply to ground",
+     "h": 0.45,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.5,
+     "t": "C in CMOS = complementary",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "real": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "proc",
+     "s": 0.85,
+     "n": 11,
+     "rx": 0.3,
+     "ry": -0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 4.0,
+     "t": "NMOS",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 4.0,
+     "t": "PMOS",
+     "h": 0.5,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.9,
+     "t": "the same inverter, cut open",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "nand": {
+   "type": "cmosgate",
+   "acc": "bin",
+   "kind": "nand",
+   "v0": "00",
+   "st": [
+    {
+     "at": "0.2",
+     "v": "00"
+    },
+    {
+     "at": "0.3",
+     "v": "01"
+    },
+    {
+     "at": "0.3+2.0",
+     "v": "10"
+    },
+    {
+     "at": "0.4",
+     "v": "11"
+    }
+   ]
+  },
+  "nor": {
+   "type": "cmosgate",
+   "acc": "hex",
+   "kind": "nor",
+   "v0": "00",
+   "st": [
+    {
+     "at": "0.1",
+     "v": "00"
+    },
+    {
+     "at": "0.2",
+     "v": "01"
+    },
+    {
+     "at": "0.3",
+     "v": "11"
+    }
+   ]
+  },
+  "all": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.0,
+     "y": 2.4,
+     "m": "gate",
+     "s": 0.75,
+     "g": "not",
+     "i": "0",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": -1.7,
+     "y": 2.4,
+     "m": "gate",
+     "s": 0.75,
+     "g": "and",
+     "i": "11",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 1.7,
+     "y": 2.4,
+     "m": "gate",
+     "s": 0.75,
+     "g": "or",
+     "i": "01",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 5.0,
+     "y": 2.4,
+     "m": "gate",
+     "s": 0.75,
+     "g": "xor",
+     "i": "10",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": -0.3,
+     "m": "floor",
+     "s": 0.25,
+     "u": 2,
+     "at": "0.2"
+    }
+   ]
+  },
+  "delay": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 1.9,
+     "m": "bucket",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0.2,
+     "y": 2.0,
+     "m": "clockgen",
+     "s": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.0,
+     "m": "cable",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.1,
+     "t": "every gate = a bucket",
+     "h": 0.45,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0.2,
+     "y": 0.1,
+     "t": "filling takes time",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.1,
+     "t": "long wire: bigger bucket",
+     "h": 0.45,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "sram": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.4,
+     "m": "sram",
+     "s": 0.9,
+     "v": 1,
+     "wl": 0,
+     "mv": [
+      [
+       "0.3",
+       {
+        "wl": 1
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "dram": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.5,
+     "m": "dram",
+     "s": 0.85,
+     "ref": 1,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "ff": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.3,
+     "m": "ff",
+     "s": 0.8,
+     "d": "0110110",
+     "H": 55,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "rhythm": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.4,
+     "y": 2.1,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.8,
+     "w": 1.9,
+     "fl": [
+      [
+       "FF",
+       1,
+       "#5b4a93"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.1,
+     "m": "gate",
+     "s": 0.8,
+     "g": "xor",
+     "i": "10",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 5.4,
+     "y": 2.1,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.8,
+     "w": 1.9,
+     "fl": [
+      [
+       "FF",
+       1,
+       "#5b4a93"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "the gates must be ready in time",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "3 GHz: about 333 ps",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.9,
+     "m": "nand",
+     "s": 0.62,
+     "rx": 0.3,
+     "ry": -0.4,
+     "lit": 4,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "locked-in electrons: stays without power",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 3.2,
+     "t": "NAND",
+     "h": 0.7,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 3.2,
+     "t": "AND",
+     "h": 0.7,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 1.9,
+     "t": "4 transistors",
+     "h": 0.55,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 1.9,
+     "t": "NAND + inverter",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 0.9,
+     "t": "6 transistors",
+     "h": 0.55,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "smaller, faster, cheaper",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "gate",
+     "s": 0.45,
+     "g": "not",
+     "i": "0",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "inverter",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "2 transistors",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "proc",
+     "s": 0.25,
+     "n": 11,
+     "rx": 0.3,
+     "ry": -0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "in silicon",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "NMOS + PMOS",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "gate",
+     "s": 0.45,
+     "g": "and",
+     "i": "11",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "gates",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "NAND: 4 transistors",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "sram",
+     "s": 0.25,
+     "v": 1,
+     "wl": 0,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "SRAM",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "6 transistors",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "dram",
+     "s": 0.25,
+     "ref": 1,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "DRAM",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "1 transistor, 1 bucket",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "ff",
+     "s": 0.24,
+     "wave": 0,
+     "d": "0110",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "flip-flop",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "a photo per clock",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two little switches can turn a one into a zero. |Four can make a decision. |And six can remember something. That's all a chip is made of. Let's build it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part five. CMOS. |From two transistors to gates, and to memory.",
+   "cap": ""
+  },
+  {
+   "scene": "bits",
+   "say": "A chip knows only two values. |One means: the wire has the supply voltage. Zero means: the wire is at ground. |Why not ten levels, for the digits zero to nine? |Because there's always noise. With only two levels, a small disturbance doesn't matter. High stays high, and low stays low.",
+   "cap": "1 = supply, 0 = ground"
+  },
+  {
+   "scene": "inv",
+   "say": "Take one PMOS, and put it on top, at the supply. Take one NMOS, and put it below, at ground. |Connect both gates together. That's the input. |And the output is between them. |Put in a zero. The PMOS opens, the NMOS closes. The output is connected to the supply. It's a one. |Put in a one. Now the PMOS closes, and the NMOS opens. The output goes to ground. It's a zero. So it always gives the opposite. This is the inverter.",
+   "cap": "Inverter: 0 gives 1, 1 gives 0"
+  },
+  {
+   "scene": "why",
+   "say": "And now look, what's so clever here. |One of the two is always closed. |So there's never an open way from the supply straight to ground. While it holds its value, it needs almost no power. Only when it switches, it takes a small sip. |The C in CMOS stands for complementary: the two complete each other. This trick is the reason, why billions of switches fit into a phone, without melting it.",
+   "cap": "Holding costs almost nothing, switching costs a sip"
+  },
+  {
+   "scene": "real",
+   "say": "In the silicon, it looks like this. |The NMOS at one side, the PMOS at the other side. The PMOS needs an n-type body, so it sits in its own tub. It's called the n-well. |On top, metal connects the two. |So the symbol, the circuit, and this cut are three pictures of the same thing. In the factory part, we'll build exactly this, step by step.",
+   "cap": "Symbol, circuit, silicon: the same thing"
+  },
+  {
+   "scene": "nand",
+   "say": "Now two inputs. Two NMOS below, one after the other. And two PMOS on top, side by side. |Both inputs zero: the way to ground is closed, both ways to the supply are open. The output is one. |Only one input is one: the way down is still interrupted. The output stays one. |Both inputs are one: now the way to ground is open, and both upper doors are closed. The output is zero. |This is the NAND gate. It's zero only, when both are one.",
+   "cap": "NAND: 0 only when both inputs are 1"
+  },
+  {
+   "scene": "nor",
+   "say": "And if we swap series and side by side? |Now both inputs must be zero, to give a one. |A single one is enough, to pull the output to ground. |This is the NOR gate. Do you see the rule? What's in series at the bottom, is side by side at the top. With this rule, you can build any gate.",
+   "cap": "Series below = side by side above"
+  },
+  {
+   "scene": "all",
+   "say": "With NAND gates alone, you can build every other gate. |NOT, AND, OR, and exclusive OR. And from those come adders, counters, and whole processors. |In a real chip, there's a library with hundreds, or even thousands of ready made cells: small and big ones, fast and slow ones. They're called standard cells. A tool puts them in rows, like books in a shelf.",
+   "cap": "Standard cells: ready-made gates in rows"
+  },
+  {
+   "scene": "delay",
+   "say": "But nothing is instant. Every gate has to fill the small buckets of the next gates. |That takes some picoseconds, and a picosecond is a millionth of a millionth of a second. |Long wires, and many followers make it slower. |So if a signal goes through thirty gates, the times add up. This decides, how fast the clock of a chip can be. Remember this. Half of chip design is a fight against these picoseconds.",
+   "cap": "Delay = filling buckets, it adds up"
+  },
+  {
+   "scene": "sram",
+   "say": "Gates forget. Take the input away, and the output is gone. So how can a chip remember? |Take two inverters, and connect them in a circle. The first one says one, so the second one says zero. And this zero tells the first one, to say one. They hold each other. |That's four transistors. |Two more are the doors, to read and to write. Six transistors, one bit. This is SRAM, the fast memory right next to the processor.",
+   "cap": "SRAM: 6 transistors, fast, one bit"
+  },
+  {
+   "scene": "dram",
+   "say": "Can we do it with less? Yes. One transistor, and one tiny bucket of charge, a capacitor. |Full means one, and empty means zero. This is DRAM, the big memory of your laptop. |But the bucket leaks. So every row must be read and filled again, all the time, many times per second. That's called refresh. |SRAM is fast, but big. DRAM is small, but it needs care. So a computer uses both.",
+   "cap": "DRAM: 1 transistor + 1 bucket, needs refresh"
+  },
+  {
+   "scene": "ff",
+   "say": "The third kind of memory stands in the middle of the logic: the flip-flop. |It has two rooms with two doors, and a clock. The doors are never open at the same time. |On the edge of the clock, it takes a photo of its input, and keeps it until the next edge. |So all the flip-flops of a chip step together, like soldiers. Between two rows of them, the gates calculate. That's the heartbeat of every digital chip.",
+   "cap": "Flip-flop: takes a photo on each clock edge"
+  },
+  {
+   "scene": "rhythm",
+   "say": "Put it together. One flip-flop sends a value. |It runs through the gates. |And it must arrive at the next flip-flop, before the next clock edge. |At three gigahertz, there are only about three hundred and thirty three picoseconds for it. If one single path is too slow, the whole chip must run slower. We'll meet this path again and again in this course.",
+   "cap": "Every path must win the race against the clock"
+  },
+  {
+   "scene": "d1",
+   "say": "SRAM and DRAM forget everything without power. How does a USB stick keep your photos? |Flash cells have one more part: an island in the insulator, that catches electrons. |They stay there for years, without any battery. But writing is slow, and it wears out the cell.",
+   "cap": "Flash: caught electrons stay without power"
+  },
+  {
+   "scene": "d2",
+   "say": "Why do engineers like NAND so much? AND sounds easier. |A NAND needs four transistors. |An AND is a NAND with an inverter behind it. That's six. |CMOS always turns things around by itself. So the gates with the N in front are the natural ones, smaller and faster.",
+   "cap": "CMOS inverts by nature"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Two twins make an inverter. |In the silicon, they sit next to each other. |Four transistors make a NAND, and NANDs make everything. |Six hold a bit, and that's SRAM. |One and a bucket is DRAM. |And flip-flops give the rhythm. Now you have all the bricks. In the next part, we look at the map of the whole road: from an idea to a finished chip.",
+   "cap": ""
+  }
+ ]
+}
