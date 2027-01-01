@@ -24,6 +24,7 @@ VIS[36] = dict(
 sc = lambda w, c="dec", h=.8, fl=.25, **k: d("scope", tr=[[w, c, h, fl]], **k)
 wv = lambda w, c="dec", **k: d("wave", w=w, c=c, L=4.4, H=1.5, n=2, **k)
 VIS[37] = dict(
+  six=("side", [d("diode", s=1.5)]),
   two=("head", ["warn", d("meter", v=.93, dg=2)]),
   heat=("cols", [d("diode", hot=0, lit=.3), d("diode", lit=1), d("diode", bad=1)]),
   d2=("cols", ["diode", "scope", d("diode", bad=1)]))
@@ -96,3 +97,265 @@ VIS[63] = dict(
   three=("cols", [wv("sin"), wv("sin", a=.71), wv("sin", a=.12), wv("sin", a=.03)], dict(lab=1)),
   ex2=("cols", [d("speaker", v=1, s=1.1), d("speaker", v=.5, s=.9), d("speaker", v=.1, s=.7)], dict(lab=1)),
   d1=("side", ["speaker", d("ear", at="0")]))
+T_ = lambda v, **k: d("thermo", v=v, **k)
+ME = lambda v, **k: d("meter", v=v, **k)
+CU = dict(lab=1)
+def sp(*vs): return [d("speaker", v=v, s=round(.55 + .45 * v, 2)) for v in vs]
+def ws(*vs, w="sin"): return [wv(w, a=v) for v in vs]
+VIS[64] = dict(
+  idea=("cols", ["water", "trans"]),
+  relay=("cols", ["coil", "lamp", "trans"], CU),
+  ex1=("head", ["mic", None, "trans", None, "ear"]))
+VIS[65] = dict(
+  dope=("head", ["factory", "trans", "battery"]),
+  thin=("cols", [d("trans", s=1.1), d("trans", s=.85), d("trans", s=.6)], CU),
+  much=("cols", [ME(.60, dg=2), ME(.66, dg=2), ME(.72, dg=2)], CU),
+  ex1=("cols", [d("car", s=.9), d("tower", s=.9), d("chip", s=.9)], CU),
+  d1=("head", ["trans", d("trans", hot=.8, r=[0, 3.14, 0])]))
+VIS[66] = dict(sign=("head", [d("trans", t="NPN"), d("trans", t="PNP")]), d1=("head", [d("trans", t="NPN"), d("trans", t="PNP")]))
+VIS[67] = dict(
+  beta=("cols", [d("trans", s=.8), d("trans", s=.95), d("trans", s=1.1)], CU),
+  alpha=("cols", ["trans", "trans", "trans"], CU),
+  conv=("cols", [d("trans", s=.8), d("trans", s=.95), d("trans", s=1.1)], CU),
+  back=("cols", [d("trans", s=.8), d("trans", s=.95), d("trans", s=1.1)], CU),
+  ex=("cols", [d("trans", t="1"), d("trans", t="2"), d("trans", t="3")], CU),
+  spread=("cols", [T_(.15), T_(.45), T_(.9)], CU),
+  ex2=("side", [ME(234, dg=0, u=""), "trans"]))
+VIS[68] = dict(
+  tap=("cols", [d("tank", **{"in": 0}, out=0, v=.1), d("tank", **{"in": .4}, out=.4, v=.4), d("tank", **{"in": 1}, out=1, v=.9)]),
+  jun=("cols", [d("trans", s=.8), d("trans", hot=.3, s=.8), d("trans", hot=.7, s=.8), d("trans", s=.8, r=[0, 3.14, 0])], CU),
+  test=("cols", [d("res", bd="nkra"), d("res", bd="okra"), d("res", bd="yvna")], CU),
+  ex1=("cols", [d("led", v=1, c="bin"), d("led", v=0, c="bin")], CU),
+  ex2=("cols", ["tran", d("tran", hot=1), d("tran", hot=.1)], CU))
+VIS[69] = dict(ro=("cols", [d("trans"), d("trans", hot=.3), d("trans", hot=.7)], CU), ex2=("cols", [T_(.1), T_(.4), T_(.95)], CU))
+VIS[70] = dict(
+  three=("cols", ["led", "coil", "lamp"], CU),
+  ex1=("head", ["chip", None, "trans", None, "coil", None, "flame"]),
+  d1=("head", ["coil", "trans"]))
+VIS[71] = dict(num=("cols", ws(1, .4, .9), CU), ex1=("cols", [d("speaker", v=0), d("speaker", v=1)], CU))
+VIS[72] = dict(
+  three=("cols", ["trans", d("trans", hot=.4), d("trans", hot=.9)], CU),
+  b=("cols", [T_(.35), T_(.85), "trans"], CU),
+  leak=("cols", [T_(.3), T_(.6), T_(.95)], CU),
+  loop=("add", [d("flame", x=-1.8, y=2.3, s=.75)]),
+  how=("cols", [d("trans", hot=1), d("trans", hot=.55), d("trans", hot=.2), "trans"], CU),
+  s=("cols", [d("trans", hot=1), d("trans", hot=.3), "trans"], CU),
+  ex1=("head", ["trans", "trans", d("trans", hot=.9), None]),
+  ex2=("head", [T_(.35), d("sun")]),
+  d1=("head", ["flame", wv("sin", s=.8)]))
+VIS[73] = dict(
+  three=("cols", [d("battery", v=1), d("battery", v=.75), d("battery", v=.42)], CU),
+  back=("cols", [d("res", bd="ngyg"), d("res", bd="gbyg"), d("res", bd="rvgg")], CU),
+  heat=("cols", [T_(.1), T_(.4), T_(.8)], CU),
+  ex2=("side", ["radio", "drill"]),
+  d1=("cols", ["speaker", "lamp", "laptop"], CU))
+VIS[74] = dict(
+  loop=("add", [d("trans", x=0, y=2.6, s=.6)]),
+  three=("cols", [d("battery", v=1), d("battery", v=.75), d("battery", v=.42)], CU),
+  never=("cols", [d("res", bd="nkgg"), d("res", bd="eeog"), d("res", bd="nkrg")], CU),
+  ex1=("head", ["tower", None, "trans", None, "tv"]),
+  ex2=("cols", ["chip", d("led", v=1), d("led", v=.1)]))
+VIS[75] = dict(
+  three=("cols", [d("battery", v=1), d("battery", v=.75), d("battery", v=.42)], CU),
+  test2=("cols", [d("trans", s=.75), d("trans", s=.95), d("trans", s=1.1)], CU),
+  rule=("cols", [d("res", bd="yvrg"), d("res", bd="nkog"), d("res", bd="rrrg")], CU),
+  ex1=("cols", [T_(.05), T_(.15), T_(.9)], CU),
+  d1=("cols", ["res", "battery", d("res", s=.8)], CU))
+VIS[76] = dict(
+  three=("cols", [d("battery", v=1), d("battery", v=.75), d("battery", v=.42)], CU),
+  test=("head", [None, "res", d("res", hot=.3), "battery", "trans"]),
+  firm=("cols", [d("res", s=.7), d("res", s=.95), d("res", hot=.8)], CU),
+  heat=("cols", [d("trans", hot=1), d("trans", hot=.5), "trans"], CU),
+  ex1=("head", ["mic", None, "trans", None, "coil"]),
+  ex2=("cols", [d("battery", v=1), d("battery", v=.6), d("battery", v=.2)], CU),
+  d1=("cols", [d("trans", s=1.1), d("trans", s=.95), d("trans", s=.75)], CU))
+VIS[77] = dict(
+  hook=("cols", [d("diode"), d("tran", hot=1)]),
+  why=("cols", [d("trans"), d("tran", hot=.3), d("tran", hot=1)], CU),
+  track=("cols", [T_(.3), T_(.6), T_(.95)], CU),
+  ntc=("cols", [T_(.1), T_(.4), T_(.8)], CU),
+  ex1=("side", [d("speaker"), d("reg", sink=1, s=1.2)]),
+  ex2=("head", ["ear", "trans", "chip", "speaker"]),
+  d1=("cols", ["trans", "speaker", "chip"], CU))
+VIS[78] = dict(
+  plan=("side", ["battery", "trans", "meter"]),
+  p3=("cols", [d("res", bd="yvgg"), d("res", bd="nkrg"), "trans"]),
+  p6=("head", [None, d("heart"), d("heart", v=0), d("heart", v=0), d("heart", v=0)]),
+  ex1=("side", ["radio", ME(5.2)]),
+  d1=("cols", [ME(.60, dg=2), ME(.65, dg=2), ME(.70, dg=2)], CU))
+VIS[79] = dict(
+  much=("cols", ws(.08, .45, 1), CU),
+  rc=("cols", [d("res", bd="nkrg", s=.7), d("res", bd="rrrg", s=.9), d("res", bd="oorg", s=1.1)], CU),
+  ex1=("cols", [d("car", s=.9), d("man"), d("house")], CU),
+  ex2=("cols", sp(.15, .6, 1), CU),
+  d1=("cols", ["mic", "battery", "flame"], CU))
+VIS[80] = dict(
+  x=("cols", [d("chop", d=0, s=.45), d("res", s=.8, bd="oonk"), d("res", s=.5), d("chop", d=1, s=.45)], CU),
+  size=("cols", [d("cap", s=1.1), d("cap", s=.8), d("ccap", s=.8), d("ccap", s=.5)], CU),
+  dir=("side", ["ccap", "cap"]),
+  ex1=("cols", ["battery", "tv", d("scope", tr=[["chop", "hex", .7, .5]])], CU),
+  ex2=("cols", [d("cap", s=.55), d("cap", s=.85), d("cap", s=1.15)], CU))
+VIS[81] = dict(
+  hook=("head", [d("speaker", v=.1, s=.6), d("speaker", v=1)]),
+  two=("cols", ["flame", wv("sin")], CU),
+  size=("cols", [d("cap", s=.5), d("cap", s=.7), d("cap", s=.9), d("cap", s=1.1)], CU),
+  half=("cols", [d("res", s=.3), d("res", s=.55), d("res", s=.75), d("res", s=1)], CU),
+  ex1=("cols", [d("cap", s=1.1), d("cap", s=.7), d("cap", s=.45)], CU),
+  ex2=("cols", [d("cap", v=1), d("cap", v=.1, open=1), d("cap", v=.02, open=1), d("radio", on=0)], CU))
+VIS[82] = dict(
+  re=("cols", [d("res", s=1.1), d("res", s=.85), d("res", s=.65), d("res", s=.4)], CU),
+  gain=("side", ["trans", "res"]),
+  three=("cols", ["trans", d("trans", s=.8), d("trans", hot=.5)], CU),
+  ex1=("cols", ["laptop", "ear", "headphones"], CU),
+  ex2=("cols", sp(.1, .45, 1), CU),
+  d1=("cols", [wv("sin", a=.1), wv("sin"), "battery", wv("dc", a=.02)], CU))
+R3 = lambda *a: [d("res", s=x) for x in a]
+C3 = lambda *a: [d("ccap", s=x) for x in a]
+B3 = lambda *a: [d("battery", v=x) for x in a]
+Q3 = lambda *a: [d("trans", hot=x) for x in a]
+VIS[83] = dict(
+  same=("head", ["trans", "trans"]),
+  gm=("cols", ws(.15, .6, -.6), CU),
+  three=("cols", [d("trans", s=1.1), d("trans", s=.9), d("trans", s=.65)], CU),
+  src=("cols", sp(1, .8, .5, .1), CU),
+  exam=("side", ["trans", "res"]),
+  ex1=("cols", ["clock", "chip", d("chip", n=8)], CU),
+  ex2=("cols", B3(.1, .5, 1), CU),
+  d1=("head", ["trans", "trans"]))
+VIS[84] = dict(
+  hook=("side", [d("chip", s=1.6)]),
+  box=("side", [d("chip"), "meter"]),
+  m1=("side", ["trans", ME(.22, dg=2, u="µA")]),
+  m2=("side", ["trans", ME(30, dg=0, u="µA")]),
+  dic=("side", ["trans", "chip"]),
+  three=("cols", [d("trans", t="547A"), d("trans", t="547B"), d("trans", t="547C")], CU),
+  exact=("side", ["scope", "trans"]),
+  ex1=("side", ["tower", "chip"]),
+  ex2=("side", [ME(327, dg=0, u=""), "trans"]),
+  d1=("head", [wv("dc", a=.5), wv("sin", a=.5)]))
+VIS[85] = dict(
+  name=("cols", [d("trans", t="CE"), d("trans", t="CB"), d("trans", t="CC")], CU),
+  card=("side", ["trans", d("speaker", v=1)]),
+  load=("cols", sp(1, .95, .8, .3), CU),
+  swing=("cols", ws(1, .85, .35), CU),
+  ex1=("cols", ["man", d("card", c="#c9a23a", s=.6), d("fuse"), d("drill")], CU),
+  ex2=("cols", ["tower", "trans", "ear"], CU),
+  d1=("cols", [wv("sin", a=-.4), wv("sin", a=.7), wv("sin", a=-1)], CU))
+VIS[86] = dict(
+  card=("head", ["trans", "trans"]),
+  use=("cols", ["tower", "tv", "radio"], CU),
+  fast=("cols", [d("ccap", s=1.2), d("ccap", s=.4)], CU),
+  three=("cols", Q3(0, .3, .7), CU),
+  ex1=("cols", [d("disc", c2="#22262c"), d("coil", s=.6)], CU),
+  ex2=("cols", [d("disc"), d("disc", c="#802020"), d("disc", c="#401010")], CU),
+  d1=("head", ["mic", "speaker"]))
+VIS[87] = dict(
+  prob=("cols", [*sp(1, .5, .15), d("headphones", s=.8)], CU),
+  card=("head", ["trans", "trans"]),
+  gain=("cols", ws(1, .97, .85, .6), CU),
+  inout=("side", ["trans", d("motor", s=.9)]),
+  ex1=("cols", [d("zen"), d("zen", hot=.4), d("zen", hot=1)], CU),
+  ex2=("cols", ["mic", "trans"], CU),
+  d1=("cols", R3(.5, .8, 1.1), CU))
+VIS[88] = dict(
+  name=("cols", [d("trans", t="CE"), d("trans", t="CB"), d("trans", t="CC")], CU),
+  card=("head", [d("trans", t="CE"), d("trans", t="CB"), d("trans", t="CC")]),
+  build=("side", ["trans", "res"]),
+  three=("side", ["mic", "trans", "speaker"]),
+  team=("cols", [d("mic"), d("mic", v=.2), "speaker"], CU),
+  ex1=("cols", ["tower", "radio", "speaker"], CU),
+  ex2=("cols", ["guitar", d("led7", t="5.0"), "coil"], CU))
+VIS[89] = dict(
+  hook=("cols", [d("trans", s=.8), d("trans", s=1), d("meter", v=8800, dg=0, u="")]),
+  ten=("cols", sp(.09, .5, .9, 1), CU),
+  chain=("side", ["mic", "trans", "speaker"]),
+  fix=("cols", sp(.35, .92), CU),
+  mro=("cols", [ME(1.2), ME(.8), ME(.5)], CU),
+  pow=("cols", [d("lamp", v=.3), d("lamp", v=1), d("lamp", v=.3)], CU),
+  ex1=("cols", [ME(1.7), d("scope", tr=[["dc", "dec", .5, 0]]), d("scope", tr=[["dc", "bin", .9, 0]])], CU),
+  ex2=("cols", [d("headphones", s=1), d("headphones", s=.8), d("headphones", s=.6)], CU))
+VIS[90] = dict(
+  plan=("side", ["cap", "trans", "res"]),
+  p2=("side", ["mic", "trans", "res"]),
+  p3=("cols", [d("cap", s=1.1), d("res", s=.7), d("res", s=1)], CU),
+  p4=("side", [d("trans"), "res"]),
+  p5=("side", [d("scope", tr=[["sin", "dec", .9, 0]]), "trans"]),
+  ex1=("cols", ["heart", "mic", "trans", "headphones"]),
+  doc=("cols", [d("speaker", v=0), d("cap", v=.02, open=1), d("ccap"), d("trans", hot=1)], CU),
+  d1=("cols", [d("trans", s=.75), d("trans", s=.95), d("trans", s=1.1)], CU))
+VIS[91] = dict(
+  why=("cols", [d("res", s=.3), d("res", s=.65), d("res", s=1.1)], CU),
+  cor=("cols", [d("cap", s=.65), d("cap", s=.65), d("cap", s=1.1)], CU),
+  fix=("cols", [d("cap", s=.7), d("cap", s=.9), d("cap", s=1.15)], CU),
+  size=("cols", [d("cap", s=.7), d("cap", s=.9), d("cap", s=1.15)], CU),
+  ex1=("cols", ["ear", d("speaker", v=.1), "headphones"]),
+  ex2=("cols", ["fan", "train", "speaker"], CU),
+  d1=("cols", [d("clock", v=3), d("clock", v=1), d("clock", v=.2)], CU))
+VIS[92] = dict(
+  rule=("cols", C3(.35, .6, .85, 1.1), CU),
+  three=("cols", C3(1.15, .8, .4, .4), CU),
+  ex1=("head", ["heart", "heart"]),
+  ex2=("side", ["chip", "ccap"]),
+  ex3=("side", ["radio", "ccap"]),
+  d1=("cols", C3(.5, .8, 1.1), CU))
+VIS[93] = dict(
+  calc=("side", ["ccap", "res"]),
+  out=("cols", [d("ccap", s=1.1), d("ccap", s=.5)], CU),
+  four=("cols", [d("battery"), d("speaker", v=.4), d("trans", s=.6), d("trans")], CU),
+  ex1=("side", ["ear", "mic", "headphones"]),
+  ex2=("cols", ["laptop", d("laser", s=.7, x=-.6), "tv"], CU))
+VIS[93]["ex2"] = ("cols", ["laptop", "chip", "tv"], CU)
+VIS[94] = dict(
+  beta=("cols", [d("trans"), d("trans", s=.85), d("trans", s=1.15)], CU),
+  heat=("cols", [d("tran"), d("tran", hot=.4), d("tran", hot=1)], CU),
+  ex1=("cols", ["chip", "tran", "coil"]),
+  ex2=("cols", [d("tv", s=.9), "chip", "led", "trans"]),
+  cmp=("head", ["trans", "tran", "chip"]),
+  d1=("cols", [d("trans", s=.7), d("trans", s=.9), d("trans", s=1.1, hot=.6)], CU))
+VIS[94]["in"] = ("cols", ["speaker", "trans", d("trans", s=1.2)], CU)
+VIS[95] = dict(
+  calc=("head", ["trans", d("trans", s=1.1)]),
+  table=("cols", ws(1, .6, .3), CU),
+  ex1=("cols", ["sat", "phone", "chip", "trans"]),
+  ex2=("cols", ["charger", "tran", "chip"]),
+  d1=("head", ["motor", "radio"]))
+VIS[96] = dict(
+  one=("cols", [ME(.58, dg=2), ME(.64, dg=2), ME(.70, dg=2)], CU),
+  err=("cols", [d("trans", s=.65), d("trans", s=.8), d("trans", s=.95), d("trans", s=1.1)], CU),
+  early=("cols", B3(.2, .6, 1, .05), CU),
+  many=("cols", [d("trans", s=.75), d("trans", s=.95), d("trans", s=1.15), d("trans", s=.55)], CU),
+  ex1=("cols", [d("car", light=1), d("led", v=.5), d("fuse", i=1)], CU),
+  ex2=("cols", ["laptop", "battery", "chip", "lamp"]),
+  d1=("cols", [T_(.3), T_(.5), T_(.7), T_(1)], CU))
+VIS[97] = dict(
+  weak=("side", ["trans", "battery", "res"]),
+  tab=("cols", [d("trans", s=.75), d("trans", s=.95), d("trans", s=1.1)], CU),
+  load=("cols", B3(.25, .6, 1), CU),
+  calc=("cols", R3(1.1, .8, .5), CU),
+  bonus=("cols", B3(1, .6) + [None], CU),
+  ex1=("side", [d("chip", t="741"), "res"]),
+  ex2=("side", ["man", "chip", "speaker"]),
+  d1=("head", ["trans", "trans", "trans", "res"]))
+VIS[98] = dict(
+  table=("cols", ws(.02, .3, .8, 1), CU),
+  gain=("side", ["trans", d("speaker", v=1)]),
+  cmrr=("head", [None, wv("sin", s=.7), wv("sin", a=.1, s=.7), None], dict(merge=["at the bottom", "difference", "common", "ratio"])),
+  ways=("cols", ["mic", "chip", d("scope"), "trans"], CU),
+  ex1=("side", ["mic", "lamp", "speaker"]),
+  ex2=("side", ["man", "socket", "chip"]),
+  d1=("side", ["battery", "trans"]))
+VIS[99] = dict(
+  bjt=("head", [d("trans", t="BJT"), d("trans", t="FET")]),
+  on=("cols", [d("trans", t="BJT"), d("trans", t="JFET")], CU),
+  pch=("head", [d("trans", t="N"), d("trans", t="P")]),
+  ex1=("side", ["headphones", "mic", "trans"]),
+  ex2=("side", ["water", "mic", "headphones"]),
+  d1=("cols", [d("diode"), d("diode", lit=.3), d("diode", lit=1)], CU))
+VIS[100] = dict(
+  eq=("cols", [d("tank", **{"in": a}, out=a, v=.2 + .6 * a) for a in (1, .6, .3, .1)], CU),
+  fix=("cols", [d("trans", s=.75), d("trans", s=.95), d("trans", s=1.15, hot=.6)], CU),
+  help=("cols", [d("trans", s=.75), d("trans", s=.95), d("trans", s=1.15), d("res")], CU),
+  rs=("cols", R3(.5, .8, 1.1), CU),
+  ex1=("side", ["guitar", wv("sin", s=.8), "plane"]),
+  ex2=("side", ["diode", "battery", "led"]),
+  d1=("cols", [d("warn"), "res", d("res", s=.5)], CU))

@@ -42,3 +42,6 @@ Pictures can be changed without recording again: the render takes the newest set
 4. Only the part that is spoken about has the strong colour, everything else stays quiet. Few words on the screen, one of them yellow.
 5. A comparison from daily life only where it helps, short, and then it goes away.
 Do not copy its drawings or its story. Our look, voice and "no invented characters" stay.
+
+## No scene with words only (1 January 2027)
+Every whiteboard needs a picture of the thing that is being talked about. `pics.py` turns a table of words into columns with 3D things (what stands where: `picsdata.py`; the things: `src/course/propkit.tsx`, `powkit.tsx`). The spoken text stays the same, so no new voice. Done: Analog 31 to 100. Open: Analog 101 to 185 (add `VIS[n]`, run the lesson script, look at stills), then Digital.

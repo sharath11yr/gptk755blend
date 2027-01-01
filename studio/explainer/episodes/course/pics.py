@@ -9,7 +9,7 @@ VIS[lesson number][scene] = (kind, things, options)
 a thing = "phone" or ("phone", dict(v=.5, s=1.2, at="0.2")). Things: src/course/propkit.tsx and powkit.tsx."""
 from gqlib import wid
 def thing(t, x, y, at, s=1.0):
-    m, o = (t, {}) if isinstance(t, str) else t; return {**dict(k="prop", m=m, x=round(x, 2), y=round(y, 2), at=at, s=s), **o}
+    m, o = (t, {}) if isinstance(t, str) else t; o = {**dict(v=5.0), **o} if m == "meter" else o; return {**dict(k="prop", m=m, x=round(x, 2), y=round(y, 2), at=at, s=s), **o}
 def put(b, x, y, w, h=None):
     h = h or b.get("h", .5); g = wid(b["t"], h); return dict(b, x=round(x, 2), y=round(y, 2), h=round(h * min(1, w / g), 3))
 def two(b, x, y, w, h):
@@ -25,6 +25,8 @@ def rows(bl):
 def draw(bl, kind, things, o):
     txts = [b for b in bl if b["k"] == "txt" and "t" in b]; rest = [b for b in bl if b not in txts]; R = rows(txts); out = []
     if kind == "new": return things
+    if o.get("merge"):  # the two lines of names above the table become one: merge = the new names
+        R = R[1:]; R[0] = [dict(b, t=t) for b, t in zip(R[0], o["merge"])]
     if kind == "add": return bl + [thing(t, t[1]["x"], t[1]["y"], t[1].get("at", "0")) for t in things]
     if kind == "side":
         n = len(things); ys = {1: [1.7], 2: [3.1, .2], 3: [3.6, 1.5, -.6]}[n]; W = o.get("w", 9.4); c = 7.5 - W / 2
@@ -33,6 +35,12 @@ def draw(bl, kind, things, o):
             L = sorted((b for r in R for b in r), key=lambda b: ([float(q) for q in str(b["at"]).split(".")], -b["y"])); st = min(1.1, 5.6 / max(1, len(L) - 1)); R = [[dict(b, y=4.1 - i * st)] for i, b in enumerate(L)]
         for n in {len(r) for r in R if len(r) > 1}:
             Q = [r for r in R if len(r) == n]; gap = .55; cw = [max(wid(r[j]["t"], r[j].get("h", .5)) for r in Q) for j in range(n)]; k = min(1, (W - gap * (n - 1)) / sum(cw)); cw = [q * k for q in cw]; free = (W - sum(cw)) / n; x = 7.5 - W
+            if k < .8:  # too small: every cell gets its share of the width, and two lines if needed
+                q = [c ** .6 for c in cw]; cw = [(W - gap * (n - 1)) * c / sum(q) for c in q]; x = 7.5 - W
+                for j in range(n):
+                    for r in Q: out += two(r[j], x + cw[j] / 2, r[j]["y"], cw[j], .46)
+                    x += cw[j] + gap
+                continue
             for j in range(n):
                 mid = x + (cw[j] + free) / 2; x += cw[j] + free
                 for r in Q: out.append(dict(r[j], x=round(mid, 2), h=round(r[j].get("h", .5) * k, 3)))
@@ -47,19 +55,24 @@ def draw(bl, kind, things, o):
         lab = multi.pop(0) if o.get("lab") else None    # the words above the table become the names of the lines
         n = len(multi); assert n == len(things), (n, len(things)); g = {2: 7.2, 3: 5.0, 4: 3.8, 5: 3.0, 6: 2.5}[n]; x0 = 0
         if lab: g = {2: 5.6, 3: 4.1, 4: 3.1}[n]; x0 = 7.6 - g * n / 2
-        big = [any(len(two(r[j], 0, 0, g - .3, max(r[j].get("h", .46), .46))) > 1 for r in multi if j < len(r)) for j in range(max(map(len, multi)))]
+        full = [b["x"] for b in max(multi, key=len)]    # a line with a gap keeps its gap
+        multi = [r if len(r) == len(full) else (lambda m: [m.get(j) for j in range(max(m) + 1)])({min(range(len(full)), key=lambda j: abs(full[j] - b["x"])): b for b in r}) for r in multi]
+        big = [any(r[j] and len(two(r[j], 0, 0, g - .3, max(r[j].get("h", .46), .46))) > 1 for r in multi if j < len(r)) for j in range(len(full))]
         Y = [0]
         for j in range(1, len(big) + 1): Y.append(Y[-1] + .78 + .1 * (big[j - 1] + (big[j] if j < len(big) else 0)))
-        Y = Y[:len(big)]
+        Y = Y[:len(big)]; room = py - 1.75 + (1.75 - .55 * (len(low) - 1) - .75 if low else 1.8)
+        if Y[-1] > room: Y = [q * room / Y[-1] for q in Y]
         if lab:
-            for j, b in enumerate(lab): out += two(dict(b, c="soft"), -6.15, py - 1.75 - Y[j + len(multi[0]) - len(lab)], 2.7, .42)
+            for j, b in enumerate(lab): out += two(dict(b, c="soft"), -6.15, py - 1.75 - Y[j + len(full) - len(lab)], 2.7, .42)
         for i, (r, t) in enumerate(zip(multi, things)):
             x = x0 + (i - (n - 1) / 2) * g
-            if t: out.append(thing(t, x, py, r[0]["at"], s * (1 if n < 4 else .85 if n == 4 else .68)))
-            for j, b in enumerate(r): out += two(b, x, py - 1.75 - Y[j], g - .3, max(b.get("h", .46), .46))
+            if t: out.append(thing(t, x, py, next(b for b in r if b)["at"], s * (1 if n < 4 else .85 if n == 4 else .68)))
+            for j, b in enumerate(r): out += [] if not b else two(b, x, py - 1.75 - Y[j], g - .3, max(b.get("h", .46), .46))
         yb = py - 1.75 - Y[-1] - .93
     else:
-        h, body = multi[0], multi[1:]; off = len(body[0]) - len(h) if body else 0; cols = things
+        h, body = multi[0], multi[1:]; off = len(body[0]) - len(h) if body else 0; cols = list(things)
+        if body and len(h) == len(body[0]) == len(cols) + 1: cols = [None, *cols]    # the first cell only names the lines
+        assert len(cols) == len(h), (len(cols), [b["t"] for b in h])
         for b, t in zip(h, cols):
             if t: out.append(thing(t, b["x"], py, b["at"], s * .9))
             out.append(dict(b, y=round(py - 1.5, 2)))
