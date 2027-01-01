@@ -1,0 +1,873 @@
+{
+ "id": "e19",
+ "title": "Project: ALU and a Test That Checks Itself",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "what": "One calculator, many jobs",
+  "code": "A case with calculations",
+  "under": "What happens with 36 − 200?",
+  "how": "How would YOU test it?",
+  "task": "The checker",
+  "rand": "Let the computer roll the dice",
+  "log": "One line is enough",
+  "bad": "But does the test really work?",
+  "badlog": "And it shouts!",
+  "wave": "A look at the waves",
+  "d1": "Common doubt: random, but always the same numbers?",
+  "d2": "Common doubt: if the model is wrong, too?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.5,
+     "m": "bigchip",
+     "s": 1.0,
+     "t": "CPU",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.5,
+     "m": "calc",
+     "s": 1.1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "1000 sums checked, before you blink",
+     "h": 0.56,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 19 of 48",
+   "text": "Project: ALU",
+   "size": 1.25
+  },
+  "what": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.7,
+     "m": "calc",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 3.5,
+     "t": "a, b: two numbers",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 2.2,
+     "t": "op: what to do?",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 3.5,
+     "t": "y: the result",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 2.2,
+     "t": "zero: is it 0?",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/alu_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 250,
+     "zs": 2.05,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       205,
+       227,
+       46,
+       "dec",
+       "plus and minus",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       243,
+       227,
+       64,
+       "oct",
+       "and, or, exclusive or",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1169,
+       299,
+       304,
+       27,
+       "hex",
+       "is a smaller than b?",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1169,
+       355,
+       285,
+       27,
+       "red",
+       "the zero flag",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "under": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.0,
+     "t": "8 bits: 0 … 255",
+     "h": 0.6,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.8,
+     "t": "200 + 100 = 300 → 300 − 256 = 44",
+     "h": 0.6,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.6,
+     "t": "36 − 200 = −164 → −164 + 256 = 92",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.3,
+     "t": "like a clock: it goes round",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "how": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.5,
+     "m": "thinker",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.4,
+     "t": "a: 256   b: 256   op: 6",
+     "h": 0.56,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 2.2,
+     "t": "= 393 216 possibilities",
+     "h": 0.62,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 0.8,
+     "t": "nobody reads that in a log",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "task": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/alu_w.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 240,
+     "zs": 1.95,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       224,
+       523,
+       27,
+       "oct",
+       "w = the right answer",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       261,
+       725,
+       27,
+       "red",
+       "is y different?",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       340,
+       280,
+       727,
+       46,
+       "dec",
+       "count it, and shout",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "rand": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/alu_w.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 350,
+     "zs": 1.95,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       411,
+       590,
+       27,
+       "oct",
+       "a thousand times",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       429,
+       592,
+       27,
+       "dec",
+       "random numbers",
+       "r"
+      ],
+      [
+       "0.3",
+       "0.4",
+       340,
+       448,
+       160,
+       102,
+       "bin",
+       "what should come out",
+       "r"
+      ],
+      [
+       "0.4",
+       null,
+       340,
+       541,
+       581,
+       27,
+       "red",
+       "wait, then check",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/alu_r.jpg",
+     "w": 14.3,
+     "zx": 680,
+     "zy": 840,
+     "zs": 1.8,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       null,
+       311,
+       819,
+       474,
+       27,
+       "bin",
+       "done!",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "bad": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.5,
+     "m": "bug",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.2,
+     "t": "right:  y = a - b;",
+     "h": 0.62,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 1.9,
+     "t": "wrong:  y = b - a;",
+     "h": 0.62,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 0.5,
+     "t": "break it on purpose",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "badlog": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/alub_r.jpg",
+     "w": 14.3,
+     "zx": 660,
+     "zy": 870,
+     "zs": 1.8,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       819,
+       474,
+       27,
+       "red",
+       "must be 1",
+       "r"
+      ],
+      [
+       "0.2",
+       null,
+       311,
+       864,
+       374,
+       27,
+       "dec",
+       "always op = 1",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "wave": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 3.1608072916666665,
+     "src": "edap/alu_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 327.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       587,
+       361,
+       164,
+       185,
+       "bin",
+       "op 3: 101 OR 18 = 119",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1078,
+       361,
+       164,
+       185,
+       "dec",
+       "op 1: 198 - 197 = 1",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1241,
+       361,
+       164,
+       185,
+       "red",
+       "op 0: 229 + 119 = 348 - 256 = 92",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 655,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "loop",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 3.0,
+     "t": "same seed → same numbers",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 1.8,
+     "t": "good: you can find the mistake again",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "scale",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 3.0,
+     "t": "same mistake on both sides = nobody sees it",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 1.8,
+     "t": "so write it in a different way, or ask a friend",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "calc",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "ALU",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "one case, six jobs",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "warn",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "zero flag",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "equal or not",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "loop",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "random",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "a thousand tests",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "scale",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "model",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "knows the right answer",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "bug",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "break it",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "test the test",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "letter",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "log",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "only the mistakes",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Inside of every processor, there's a calculator. |It can add, subtract, and compare. We'll build it in fourteen lines. |And then we let the computer check a thousand sums for us. You'll never read a log line by line again.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part nineteen. The A L U, |and a test that checks itself.",
+   "cap": ""
+  },
+  {
+   "scene": "what",
+   "say": "A L U means arithmetic logic unit. |Two numbers go in. |And a third input, op, says, what to do with them. |Out comes the result. And a small flag, that says, the result is zero. Why is that so important? If A minus B is zero, then A and B are equal. That's how a computer compares things.",
+   "cap": "a, b, op → y, zero"
+  },
+  {
+   "scene": "code",
+   "say": "The code is a case again. Each line is one job. |Zero means plus, and one means minus. |Two, three and four, these are your gates, for eight bits at once. |Five compares. The answer is only one bit, so we glue seven zeros in front of it. |And the last line makes the flag. Under the hood, it's a lot of adders and gates, and a mux at the end.",
+   "cap": "op chooses the line"
+  },
+  {
+   "scene": "under",
+   "say": "Remember, we've only got eight bits. |Two hundred plus one hundred doesn't fit. It goes round, and forty four is left. |And thirty six minus two hundred goes round on the other side. Ninety two. |That's not a mistake. That's how every computer works. A good test has to know this, too.",
+   "cap": "Results go round at 256"
+  },
+  {
+   "scene": "how",
+   "say": "And now the test. How many cases are there? |Two hundred fifty six values for A, the same for B, and six jobs. |That's almost four hundred thousand. |Nobody can read that. So the testbench has to do two things by itself. It has to find the numbers, and it has to know the right answer.",
+   "cap": "Too many cases for your eyes"
+  },
+  {
+   "scene": "task",
+   "say": "First, we write a little helper. It's called a task. |You give it the right answer. |It compares. And look, there are two equal signs after the exclamation mark. So it also notices an X. |If something's wrong, it counts one more mistake, and prints all the numbers. If everything's right, it says nothing. No news is good news.",
+   "cap": "!== also catches x"
+  },
+  {
+   "scene": "rand",
+   "say": "And here's the heart of it. |Do this a thousand times. |Roll the dice for A, for B, and for the job. |Then the testbench calculates the right answer by itself. This is called a reference model. |Wait a moment, and call the checker. That's how it's done in every company. Only bigger.",
+   "cap": "Random numbers + a model of the right answer"
+  },
+  {
+   "scene": "log",
+   "say": "Run it. |A thousand tests, zero wrong. That's the whole log. Isn't that nice?",
+   "cap": "1000 tests, 0 wrong"
+  },
+  {
+   "scene": "bad",
+   "say": "Now a question, that good engineers always ask. Maybe the test is sleeping? Maybe it always says zero wrong. |So we put a mistake into the design, on purpose. |We turn the minus around. B minus A. |If the test is good, it must shout now.",
+   "cap": "Test the test: put in a mistake"
+  },
+  {
+   "scene": "badlog",
+   "say": "And it does! |A hundred ninety eight minus a hundred ninety seven should be one. But it says two hundred fifty five. |And do you see, it's always job number one. So you know at once, where to look. In the line with the minus. |A hundred sixty six mistakes out of a thousand. That's one sixth. Of course, there are six jobs, and one of them is broken!",
+   "cap": "The log tells you where to look"
+  },
+  {
+   "scene": "wave",
+   "say": "You can also check it by hand, in the waves. Each column is one test. |Job three is OR. A hundred one or eighteen is a hundred nineteen. |Job one is minus. The result is one. |And job zero is plus. Two hundred twenty nine plus a hundred nineteen is three hundred forty eight. That's too much for eight bits. So we take away two hundred fifty six, and ninety two is left.",
+   "cap": "Read it column by column"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. I run it again, and get exactly the same random numbers. Why? |The numbers come from a formula, with a start value, called the seed. Same seed, same numbers. |That's good for you! If a test fails today, you can repeat it tomorrow. If you want other numbers, change the seed.",
+   "cap": "Same seed, same test"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. And what if my reference model has got the same mistake? |Then nobody notices it. That's a real problem. |In companies, one person writes the design, and another person writes the test. Two heads rarely make the same mistake.",
+   "cap": "Two people, two ways of thinking"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |An A L U is a case with calculations. |The zero flag says, if two numbers are equal. |Random numbers find, what you'd never think of. |A model knows the right answer. |Break your design on purpose, to test the test. |And only print the mistakes. Keep this A L U in mind. We'll need it for our processor.",
+   "cap": ""
+  }
+ ]
+}

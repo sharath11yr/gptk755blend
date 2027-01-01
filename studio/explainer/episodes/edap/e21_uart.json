@@ -1,0 +1,951 @@
+{
+ "id": "e21",
+ "title": "Project: UART",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "frame": "One letter on the wire",
+  "baud": "Both must know the speed",
+  "tx1": "The sender: load",
+  "tx2": "The sender: shift",
+  "txw": "The sender at work",
+  "rx": "The receiver: aim at the middle",
+  "rxc": "The receiver in code",
+  "rxw": "The receiver at work",
+  "loop": "Sender meets receiver",
+  "log": "All of them",
+  "d1": "Common doubt: only strange signs on my screen?",
+  "d2": "Common doubt: how different may the clocks be?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "bluepill",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.8,
+       2.5
+      ],
+      [
+       2.8,
+       2.5
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.5,
+     "m": "laptop",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.3,
+     "t": "one wire, no clock: how can that work?",
+     "h": 0.56,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 21 of 48",
+   "text": "Project: UART",
+   "size": 1.25
+  },
+  "frame": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0.6,
+     "y": 3.2,
+     "m": "waves",
+     "w": 12,
+     "rows": [
+      [
+       "A = 41",
+       "11010000010111",
+       "dec"
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       120
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.0,
+     "y": 1.6,
+     "t": "start = 0",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.8,
+     "y": 1.6,
+     "t": "8 bits, lowest first",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 1.6,
+     "t": "stop = 1",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.4"
+    }
+   ]
+  },
+  "baud": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.5,
+     "m": "watch",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.5,
+     "t": "9600 baud = 9600 bits per second",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 2.3,
+     "t": "100 000 000 / 9600 = 10 417 clocks per bit",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 1.0,
+     "t": "in our test: DIV = 8",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "tx1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/uart_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 270,
+     "zs": 2.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       187,
+       160,
+       27,
+       "oct",
+       "a shift register with 10 places",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       392,
+       333,
+       27,
+       "dec",
+       "stop, letter, start",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1169,
+       411,
+       275,
+       27,
+       "bin",
+       "10 bits to go",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "tx2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/uart_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 350,
+     "zs": 2.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       485,
+       189,
+       27,
+       "dec",
+       "the lowest bit goes onto the wire",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       504,
+       275,
+       46,
+       "oct",
+       "one bit is over",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1169,
+       541,
+       304,
+       46,
+       "bin",
+       "push to the right, one less",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "txw": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 3.1608072916666665,
+     "src": "edap/utx_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 327.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       450,
+       457,
+       128,
+       41,
+       "red",
+       "start bit: 0",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       577,
+       457,
+       128,
+       41,
+       "bin",
+       "first bit: 1",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       705,
+       457,
+       894,
+       41,
+       "dec",
+       "0 0 0 0 0 1 0",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1599,
+       457,
+       120,
+       41,
+       "oct",
+       "stop bit: 1",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 655,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "rx": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0.6,
+     "y": 3.4,
+     "m": "waves",
+     "w": 12,
+     "rows": [
+      [
+       "line",
+       "111000011110000",
+       "dec"
+      ]
+     ],
+     "u": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -2.6,
+     "y": 2.1,
+     "t": "it falls: wait half a bit",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 2.1,
+     "t": "then one whole bit, again and again",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "in the middle, the bit is calm",
+     "h": 0.54,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "rxc": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/urx_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 320,
+     "zs": 2.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       243,
+       525,
+       27,
+       "oct",
+       "two doors: you know them",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       392,
+       564,
+       27,
+       "red",
+       "it falls: half a bit",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1169,
+       504,
+       487,
+       27,
+       "bin",
+       "collect 8 bits",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1169,
+       523,
+       439,
+       27,
+       "dec",
+       "good stop bit = valid",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "rxw": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 2.9820572916666666,
+     "src": "edap/urx_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 351.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       481,
+       409,
+       1226,
+       41,
+       "oct",
+       "on: a letter is coming",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       674,
+       505,
+       904,
+       41,
+       "dec",
+       "the letter grows",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1707,
+       505,
+       16,
+       89,
+       "bin",
+       "41 and valid!",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 703,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "loop": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/uart_w.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 280,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       205,
+       477,
+       83,
+       "oct",
+       "one wire between them",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       411,
+       466,
+       45,
+       "dec",
+       "all 256 values",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       340,
+       317,
+       437,
+       27,
+       "bin",
+       "the same as sent?",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/uart_r.jpg",
+     "w": 14.3,
+     "zx": 680,
+     "zy": 840,
+     "zs": 1.8,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       null,
+       311,
+       819,
+       474,
+       27,
+       "bin",
+       "perfect",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "screen",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 3.2,
+     "t": "wrong baud rate on one side",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 2.1,
+     "t": "or: a wrong DIV",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 0.9,
+     "t": "count the clocks of one bit in EPWave",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "clockgen",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.1,
+     "t": "the last look is 9.5 bits after the start",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.0,
+     "t": "it may slip by less than half a bit",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 0.8,
+     "t": "0.5 / 9.5 = about 5 %",
+     "h": 0.58,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "letter",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "frame",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "start, 8 bits, stop",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "watch",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "baud",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "both know the speed",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "train",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "sender",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "a shift register",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "magnifier",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "receiver",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "looks at the middle",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "loop",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "loopback",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "they test each other",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "ok",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "valid",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "only then use it",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your board wants to say hello to your computer. |There's only one wire for it. And nobody sends a clock along. |So how does the other side know, when a bit begins? We're going to build both sides, the sender and the receiver.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part twenty one. The UART.",
+   "cap": ""
+  },
+  {
+   "scene": "frame",
+   "say": "Let's look at one letter. A capital A. That's forty one in hex. |When nothing happens, the line is one. |Then it falls to zero. That's the start bit. It means, attention, here I come! |Then come eight bits, and the lowest one comes first. |And at the end, a stop bit, and the line is one again. So that's ten bits for one letter.",
+   "cap": "start 0 · 8 data bits · stop 1"
+  },
+  {
+   "scene": "baud",
+   "say": "There's no clock on the wire. So both sides must agree on the speed before. |For example, nine thousand six hundred bits in a second. |With a hundred megahertz, that's ten thousand four hundred seventeen clocks for each bit. |In our test, we only take eight clocks. Small numbers for the test. You know that already.",
+   "cap": "DIV = clock / baud"
+  },
+  {
+   "scene": "tx1",
+   "say": "The sender is a shift register. |It's got ten places. |When start comes, we glue it together. On the left the stop bit, in the middle the letter, and on the right the start bit. The right one goes out first. |And the counter says, ten bits to go.",
+   "cap": "sh <= {1, data, 0}"
+  },
+  {
+   "scene": "tx2",
+   "say": "And then it runs all by itself. |The lowest place is on the wire. |A counter waits, until the time for one bit is over. |Then everything moves one place to the right, and there's one bit less to go. At zero, it's finished. That's the whole sender.",
+   "cap": "Wait DIV clocks, then shift right"
+  },
+  {
+   "scene": "txw",
+   "say": "Look at it in the waves. Left counts down from ten. |The line falls. That's the start bit. |Then comes the lowest bit. A one. |Then five zeros, a one, and a zero. Read it backwards. Zero one zero, zero zero zero zero one. That's forty one in hex. An A! |And the stop bit. The line rests at one.",
+   "cap": "Read it backwards: 0100 0001 = 41 = A"
+  },
+  {
+   "scene": "rx",
+   "say": "The receiver is more interesting. When should it look at the line? At the edges, it's dangerous. |So it waits for the line to fall. Then it waits for half a bit. Now it stands exactly in the middle of the start bit. |And from there, always one whole bit further. So it always looks at the middle. |Even if the two clocks are a tiny bit different, it still hits the right bit.",
+   "cap": "Half a bit, then whole bits"
+  },
+  {
+   "scene": "rxc",
+   "say": "Here's the code of the receiver. |First, two flip-flops. The signal comes from outside, so it needs two doors. |If the line is zero, switch on, and wait for half a bit. |Then put eight bits into a shift register. New ones come in on the left. |And at the end, we look at the stop bit. If it's one, valid goes up for one clock. Then the letter is ready.",
+   "cap": "valid = 1: the letter is complete"
+  },
+  {
+   "scene": "rxw",
+   "say": "And in the waves. |On goes up, a little after the line falls. |Bit by bit, the letter is put together. In between, it looks like nonsense. That's normal. |And here, valid goes up. Forty one. The A has arrived! Before valid, never use the data.",
+   "cap": "Use the data only when valid = 1"
+  },
+  {
+   "scene": "loop",
+   "say": "How do you test this cleverly? You connect your sender to your own receiver. |They only share one wire, called line. This is called a loopback. |Then we send all two hundred fifty six possible values. |And compare each one of them. If what comes out is the same as what went in, both sides are right.",
+   "cap": "Loopback: the sender tests the receiver"
+  },
+  {
+   "scene": "log",
+   "say": "Two hundred fifty six right, |zero wrong. This circuit could go into a real chip, and talk to your computer.",
+   "cap": "256 right, 0 wrong"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. On my real board, I only see strange signs. |Nine times out of ten, the speed is wrong. One side is set to another baud rate, or you've made a mistake with DIV. |Measure the length of one bit in the waves. Then you know it for sure.",
+   "cap": "Strange signs = wrong speed"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. How different can the two clocks be? |The receiver looks for the last time nine and a half bits after the start. |Until then, it may only slip by less than half a bit. |So that's about five percent in total. In practice, stay under two percent on each side.",
+   "cap": "About 5 % together"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A letter has a start bit, eight data bits and a stop bit. |Both sides have to know the speed. |The sender is a shift register. |The receiver looks at the middle of each bit. |With a loopback, they test each other. |And only use the data, when valid is one. Next comes a faster way. With a clock on the wire.",
+   "cap": ""
+  }
+ ]
+}

@@ -1,0 +1,927 @@
+{
+ "id": "e20",
+ "title": "Project: FIFO",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Why do we need a queue?",
+  "ring": "Four places and two fingers",
+  "trick": "Full or empty?",
+  "code1": "The flags",
+  "code2": "Write and read",
+  "wave1": "Fill it up",
+  "wave2": "And empty it",
+  "tb": "And now the hard test",
+  "log": "The result",
+  "d1": "Common doubt: how deep must a FIFO be?",
+  "d2": "Common doubt: two different clocks?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 2.3,
+     "m": "person",
+     "s": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -3.9,
+     "y": 2.3,
+     "m": "person",
+     "s": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -2.4,
+     "y": 2.3,
+     "m": "person",
+     "s": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.5,
+     "m": "shelf",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "first in, first out",
+     "h": 0.64,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 20 of 48",
+   "text": "Project: FIFO",
+   "size": 1.25
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.5,
+     "m": "tap",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.6,
+     "t": "comes in bursts",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.5,
+     "m": "bucket",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.6,
+     "t": "FIFO: waits for you",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 4.8,
+     "y": 2.5,
+     "m": "valve",
+     "s": 1.0,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": 0.6,
+     "t": "taken out steadily",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "ring": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.5,
+     "y": 2.4,
+     "m": "parcel",
+     "s": 0.7,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.5,
+     "y": 1.2,
+     "t": "place 0",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -1.5,
+     "y": 2.4,
+     "m": "parcel",
+     "s": 0.7,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -1.5,
+     "y": 1.2,
+     "t": "place 1",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 1.5,
+     "y": 2.4,
+     "m": "parcel",
+     "s": 0.7,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.5,
+     "y": 1.2,
+     "t": "place 2",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.5,
+     "y": 2.4,
+     "m": "parcel",
+     "s": 0.7,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.5,
+     "y": 1.2,
+     "t": "place 3",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -1.5,
+     "y": 4.2,
+     "t": "rp: read here",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.5,
+     "y": 4.2,
+     "t": "wp: write here",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "after place 3 comes place 0 again",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.4"
+    }
+   ]
+  },
+  "trick": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.2,
+     "t": "both fingers at the same place: full or empty?",
+     "h": 0.54,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.0,
+     "t": "one more bit: the lap",
+     "h": 0.56,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.9,
+     "t": "wp = 0 01   rp = 0 01   → empty",
+     "h": 0.56,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "wp = 1 01   rp = 0 01   → full",
+     "h": 0.56,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "code1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/fifo_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 230,
+     "zs": 2.05,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       224,
+       199,
+       27,
+       "oct",
+       "one bit more than needed",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       243,
+       285,
+       27,
+       "bin",
+       "everything equal = empty",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1169,
+       261,
+       419,
+       46,
+       "red",
+       "only the lap differs = full",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1169,
+       299,
+       323,
+       27,
+       "dec",
+       "the first one is always ready",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "code2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/fifo_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 320,
+     "zs": 2.05,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       411,
+       285,
+       64,
+       "dec",
+       "write, but only if not full",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       485,
+       400,
+       27,
+       "bin",
+       "read, but only if not empty",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "wave1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 2.624557291666666,
+     "src": "edap/fifod_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 399.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       443,
+       409,
+       726,
+       137,
+       "dec",
+       "1, 2, 3, 4, and 5 too much",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       516,
+       649,
+       653,
+       41,
+       "bin",
+       "after the first one: not empty",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       951,
+       601,
+       290,
+       41,
+       "red",
+       "after the fourth one: full",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 799,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "wave2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 2.624557291666666,
+     "src": "edap/fifod_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 399.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       457,
+       726,
+       41,
+       "oct",
+       "now reading",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       553,
+       508,
+       41,
+       "bin",
+       "1, 2, 3, 4: the same order",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1677,
+       649,
+       218,
+       41,
+       "red",
+       "empty again",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 799,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "tb": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/fifo_w.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 290,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       373,
+       581,
+       27,
+       "dec",
+       "a wild mix",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       392,
+       583,
+       27,
+       "red",
+       "are the flags right?",
+       "r"
+      ],
+      [
+       "0.3",
+       "0.4",
+       340,
+       411,
+       581,
+       27,
+       "bin",
+       "is the data right?",
+       "r"
+      ],
+      [
+       "0.4",
+       null,
+       340,
+       448,
+       525,
+       46,
+       "oct",
+       "our own list",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/fifo_r.jpg",
+     "w": 14.3,
+     "zx": 680,
+     "zy": 840,
+     "zs": 1.8,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       819,
+       474,
+       27,
+       "bin",
+       "errors = 0",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.0,
+     "t": "a burst of 100 pieces, 1 per clock",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.9,
+     "t": "the reader takes 1 every 2 clocks → 50 in this time",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.6,
+     "t": "100 − 50 = 50 places",
+     "h": 0.66,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.6,
+     "m": "clockgen",
+     "s": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.8,
+     "y": 2.6,
+     "m": "clockgen",
+     "s": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.0,
+     "t": "this FIFO: one clock only",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.8,
+     "t": "two clocks: asynchronous FIFO",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "Gray code + two flip-flops",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "person",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "FIFO",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "first in, first out",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "loop",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "ring",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "the pointers move",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "counter",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "lap bit",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "full or empty",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "shield",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "guards",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "never write when full",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "paper",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "scoreboard",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "our own list",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "calc",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "depth",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "in minus out",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "People are standing in a line, in front of a shop. |Who comes first, is served first. |That's a FIFO. First in, first out. It's in your phone, in your keyboard, and in every network card. And it's one of the most popular interview questions.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part twenty. The FIFO.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "Why do we need something like this? |Data often comes in bursts. Nothing for a long time, and then a lot of it at once. |The FIFO is like a bucket in between. It keeps everything, in the right order. |And the other side takes it out, whenever it's got time. Nothing gets lost.",
+   "cap": "A buffer between fast and slow"
+  },
+  {
+   "scene": "ring",
+   "say": "How do you build it? You don't push the data along. That would be too much work. |The data stays, where it is. We've got a memory with four places. |And two fingers. One finger shows, where to read next. |And the other one shows, where to write next. |After the last place, they start again at the first one. So it's a ring.",
+   "cap": "The data stays, the pointers move"
+  },
+  {
+   "scene": "trick",
+   "say": "And now comes the famous trick. If both fingers show the same place, is it full, or is it empty? You can't tell! |So we give each finger one more bit. It counts the laps, like on a race track. |Same place and same lap. Then nothing's inside. Empty. |Same place, but the writer is one lap ahead. Then it's completely full. If somebody asks you about a FIFO in an interview, that's the answer they want to hear.",
+   "cap": "One extra bit = the lap"
+  },
+  {
+   "scene": "code1",
+   "say": "Here it is in code. |Look, the brackets go up to A, and not to A minus one. That's the extra bit. |Empty means, both are completely equal. |Full means, the lap bit is different, but the place is the same. |And the output always shows the oldest piece. You can look at it, before you take it.",
+   "cap": "empty: all equal · full: only the lap differs"
+  },
+  {
+   "scene": "code2",
+   "say": "And this is the work. |Write, but only if it isn't full. Put the data there, and move the finger on. |Read, but only if it isn't empty. Only the finger moves. The data isn't deleted. It's simply not interesting any more, and it'll be written over later. |Both can happen at the same clock. That's no problem at all.",
+   "cap": "No write when full, no read when empty"
+  },
+  {
+   "scene": "wave1",
+   "say": "Let's try it, with a simple test first. |We want to write one, two, three, four, and five. |After the first edge, it isn't empty any more. |And after the fourth one, full goes up. The five comes, but there's no place for it. Our FIFO just ignores it. The sender has to look at the full signal.",
+   "cap": "The 5th one doesn't fit"
+  },
+  {
+   "scene": "wave2",
+   "say": "Now we take everything out. |Read goes up. |One, two, three, four. Exactly the same order. First in, first out. |And with the fourth one, it's empty again. No five. Everything is, as it should be.",
+   "cap": "Out comes 1, 2, 3, 4"
+  },
+  {
+   "scene": "tb",
+   "say": "But you know it already. A nice test isn't enough. |So here, writing and reading happen at random, five hundred times. |In every clock, we check both flags. |We check the data, too. |And how do we know, what's right? We keep our own list next to it. What goes into the FIFO, also goes into the list. This is called a scoreboard.",
+   "cap": "Scoreboard: our own list beside it"
+  },
+  {
+   "scene": "log",
+   "say": "And here's the result. |Two hundred twenty four pieces went in, two hundred twenty three came out. One is still inside. Zero errors. |And it was full fifty three times. That number matters! If it was never full, we wouldn't have tested the most dangerous moment at all.",
+   "cap": "Also count: was it ever full?"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt, and a real interview question. How big must it be? |Say a hundred pieces arrive, one in every clock. |The reader only manages one every two clocks. So in this time, it takes fifty. |The other fifty have to wait somewhere. So you need fifty places. Always think, what comes in, minus what goes out.",
+   "cap": "Depth = what comes in − what goes out"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Can I write with one clock, and read with another one? |Not with this one! It's made for one clock. |For two clocks, you need an asynchronous FIFO. The fingers are sent over in Gray code, where only one bit changes at a time, and through two flip-flops. The idea with the lap stays the same.",
+   "cap": "Two clocks: Gray code"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A FIFO is a queue. |It's a ring, in which only the pointers move. |One more bit tells full from empty. |Never write, when it's full. |A scoreboard keeps its own list. |And the depth is, what comes in, minus what goes out. Next, two chips talk to each other, with a single wire.",
+   "cap": ""
+  }
+ ]
+}
