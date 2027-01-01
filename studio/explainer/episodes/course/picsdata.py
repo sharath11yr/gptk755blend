@@ -397,3 +397,22 @@ VIS[113] = dict(hook=C_(d("tran", hot=1), d("tran", hot=.3)), prob=C_(*R3(.4, .6
 VIS[114] = dict(lay=X_("diode", "trans", d("tran")), ex1=S_("tower", "factory", "led"), ex2=S_("zen", d("fuse", i=1), "chip"), d1=H_(d("tran"), d("tran")))
 VIS[115] = dict(old=C_(d("res", hot=1), d("tran")), diac=C_(*[d("diode", lit=x) for x in (0, .1, 1, 1)]), ex1=S_("fan", "chip"), ex2=S_("flame", "chip"))
 VIS[115]["d1"] = H_("lamp", "led")
+TR = lambda *a: [d("tran", hot=x) for x in a]
+VIS[116] = dict(one=C_(*ws(.1, .4, 1)), why=S_("trans", "res"), idea=S_(wv("sin", a=.2, s=.8), "trans", "trans"), rule=S_("speaker", "trans", "trans"), loads=C_(*sp(1, .5, .1)),
+  fol=C_(d("speaker", v=.3), d("trans"), d("speaker", v=1)), db=S_("trans", "trans"), jobs=H_("mic", "trans", "speaker"), ex2=S_("phone", "water", "tower"))
+VIS[117] = dict(drift=C_(T_(.3), T_(.6), T_(1)), cost=H_("ccap", "warn"), ex2=C_("ccap", "chip", "warn"))
+VIS[118] = dict(mis=S_("trans", "speaker"), three=C_(*sp(.2, 1, .4)), hand=C_(d("speaker", s=.9), d("speaker", s=1.1), "headphones"), inter=C_("res", "trafo"),
+  iron=C_(d("trafo", s=.45), d("trafo", s=.7), d("trafo", s=1)), cmp=H_("res", "trafo"), d1=S_("trafo", "speaker"))
+VIS[119] = dict(first=C_(*TS(1.1, .95, .8)), pair=C_(d("trans"), "chip", d("chip", s=1.2)), ways=S_("trans", "zen", "trans"), ex1=S_("flame", "chip"), cmp=H_("ccap", "trafo", "plug"))
+VIS[120] = dict(heat=C_(*TR(0, .4, 1)), ex1=C_("mic", d("speaker", s=.7), d("speaker", s=1.1, v=1)), ex2=S_("tv", "chip", "flame"))
+VIS[121] = dict(design=C_(*B3(.5, .3, 1)), limits=H_("speaker", "trafo"), ex1=S_("guitar", "trafo", "speaker"), ex2=S_("phone", "coil", "tower"), d1=C_("battery", "trafo"))
+VIS[122] = dict(idea=C_(d("tran", hot=1), d("tran")), eff=S_("battery", d("speaker", v=1)), hot=C_(*TR(.1, .5, 1)), three=C_(*sp(.3, .6, 1)), ex2=C_(d("battery", v=.1), d("battery", v=1)),
+  d1=H_(d("trans", t="NPN"), d("trans", t="PNP")))
+VIS[123] = dict(quiet=C_(*ws(1, .4, .08)), much=C_(*TR(0, .3, 1)), run=C_(T_(.3), T_(.6), T_(1)), d1=H_(d("speaker"), d("speaker", v=1)))
+VIS[124] = dict(num=S_("scope", "meter"), music=C_(*ws(1, .4, .03)), ok=C_("speaker", "tv", "radio"), cmp=C_("mic", "motor", "speaker", "tower"), ex2=C_("clock", "chip", "chip", "car"))
+VIS[125] = dict(heat=H_(d("tran", hot=1), "chip"), ex1=S_("tv", "chip", "speaker"), d1=S_("chip", wv("chop", s=.8)))
+VIS[126] = dict(law=H_("battery", "flame"), find=S_(d("tran", hot=1), d("thermo", v=.9)), p2=C_(*TR(.3, 1, .6)), ex2=S_("sat", "sun"), d1=C_(d("tran", hot=1), d("tran", hot=.4), d("tran")))
+VIS[127] = dict(z=S_("coil", "ccap", "radio"), cmp=H_("coil", "coil", "coil"))
+VIS[128] = dict(three=X_(*sp(.1, .4, 1)), cure=S_("res", "speaker", T_(0)), nf=S_("mic", "trans", "speaker"), d1=S_("res", "phone"))
+VIS[129] = dict(form=S_("trans", "res"), beta=C_(*ws(.4, .8, .1)), price=H_(d("speaker", v=.3), d("speaker", v=1)), ex1=S_("phone", "water", "man"))
+VIS[130] = dict(map=S_("meter", "chip"), old=C_("trans", "res", "trans", "trans"), ex2=C_("water", "man", "sun"))

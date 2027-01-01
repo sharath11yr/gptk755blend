@@ -8,8 +8,12 @@ VIS[lesson number][scene] = (kind, things, options)
   new:  all blocks are written new
 a thing = "phone" or ("phone", dict(v=.5, s=1.2, at="0.2")). Things: src/course/propkit.tsx and powkit.tsx."""
 from gqlib import wid
+import pathlib, re as _re
+WAVES = set(_re.findall(r"(\w+): \(", (pathlib.Path(__file__).parents[2] / "src/course/powkit.tsx").read_text().split("const W: Record", 1)[1].split("\n};" , 1)[0]))  # a wrong name would stop the drawing
 def thing(t, x, y, at, s=1.0):
-    m, o = (t, {}) if isinstance(t, str) else t; o = {**dict(v=5.0), **o} if m == "meter" else o; return {**dict(k="prop", m=m, x=round(x, 2), y=round(y, 2), at=at, s=s), **o}
+    m, o = (t, {}) if isinstance(t, str) else t; o = {**dict(v=5.0), **o} if m == "meter" else o
+    if m == "wave": assert o.get("w", "sin") in WAVES, ("no such wave", o["w"])
+    return {**dict(k="prop", m=m, x=round(x, 2), y=round(y, 2), at=at, s=s), **o}
 def put(b, x, y, w, h=None):
     h = h or b.get("h", .5); g = wid(b["t"], h); return dict(b, x=round(x, 2), y=round(y, 2), h=round(h * min(1, w / g), 3))
 def two(b, x, y, w, h):
