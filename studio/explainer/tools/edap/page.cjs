@@ -1,4 +1,4 @@
-const {chromium}=require('playwright'),fs=require('fs'),L=__dirname+'/lib/';
+const {chromium}=require('playwright'),fs=require('fs'),L=(process.env.EDAP_LIB||'/tmp/claude-0/s/895968274179/scratchpad/edap/lib')+'/';
 const first=(...a)=>a.find(f=>fs.existsSync(f));
 function map(u){let m;if(m=u.match(/codemirror\/4\.4\.0\/(.*)$/)){let q=m[1]==='codemirror.min.js'?'lib/codemirror.js':m[1];return first(L+'codemirror-4.4.0/'+q)}
 if(/jquery-2\.0\.3/.test(u))return first(L+'jquery-2.0.3/jquery.js',L+'jquery-2.0.3/dist/jquery.js',L+'jquery-2.1.4/dist/jquery.js');if(/jquery-ui/.test(u)&&/code\.jquery/.test(u))return L+'jquery-ui-dist-1.12.1/jquery-ui.min.js';if(/underscore/.test(u))return L+'underscore-1.5.1/underscore-min.js';if(/moment/.test(u))return L+'moment-2.2.1/min/moment.min.js';if(/bootstrap\.min\.js/.test(u))return L+'bootstrap-3.3.7/dist/js/bootstrap.min.js';if(/marked/.test(u))return L+'marked-0.3.6/lib/marked.js';if(/simplemde\.min\.(js|css)/.test(u))return L+'simplemde-1.11.2/dist/simplemde.min.'+u.match(/min\.(js|css)/)[1]}
