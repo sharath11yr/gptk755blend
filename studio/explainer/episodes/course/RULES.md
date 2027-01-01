@@ -44,4 +44,4 @@ Pictures can be changed without recording again: the render takes the newest set
 Do not copy its drawings or its story. Our look, voice and "no invented characters" stay.
 
 ## No scene with words only (1 January 2027)
-Every whiteboard needs a picture of the thing that is being talked about. `pics.py` turns a table of words into columns with 3D things (what stands where: `picsdata.py`; the things: `src/course/propkit.tsx`, `powkit.tsx`). The spoken text stays the same, so no new voice. Done: Analog 31 to 100. Open: Analog 101 to 185 (add `VIS[n]`, run the lesson script, look at stills), then Digital.
+Every whiteboard needs a picture of the thing that is being talked about. `pics.py` turns a table of words into columns with 3D things (what stands where: `picsdata.py`; the things: `src/course/propkit.tsx`, `powkit.tsx`). The spoken text stays the same, so no new voice. Done: Analog 31 to 115. Open: Analog 116 to 185 (add `VIS[n]`, run the lesson script, look at stills), then Digital.

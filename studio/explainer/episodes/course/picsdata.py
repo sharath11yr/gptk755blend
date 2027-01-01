@@ -174,7 +174,7 @@ VIS[77] = dict(
   why=("cols", [d("trans"), d("tran", hot=.3), d("tran", hot=1)], CU),
   track=("cols", [T_(.3), T_(.6), T_(.95)], CU),
   ntc=("cols", [T_(.1), T_(.4), T_(.8)], CU),
-  ex1=("side", [d("speaker"), d("reg", sink=1, s=1.2)]),
+  ex1=("side", [d("speaker"), d("reg", sink=1, s=1.2, t="NPN")]),
   ex2=("head", ["ear", "trans", "chip", "speaker"]),
   d1=("cols", ["trans", "speaker", "chip"], CU))
 VIS[78] = dict(
@@ -359,3 +359,41 @@ VIS[100] = dict(
   ex1=("side", ["guitar", wv("sin", s=.8), "plane"]),
   ex2=("side", ["diode", "battery", "led"]),
   d1=("cols", [d("warn"), "res", d("res", s=.5)], CU))
+TS = lambda *a: [d("trans", s=x) for x in a]
+S_ = lambda *a: ("side", list(a))
+H_ = lambda *a: ("head", list(a))
+C_ = lambda *a: ("cols", list(a), CU)
+X_ = lambda *a: ("cols", list(a))
+F_ = lambda s=1, **q: d("trans", t="FET", s=s, **q)
+BJ = lambda s=1, **q: d("trans", t="BJT", s=s, **q)
+def TK(a, **q): return d("tank", **{"in": a}, out=a, v=.2 + .6 * a, **q)
+VIS[101] = dict(gm=C_(*ws(1, .6, .3)), calc=C_(*R3(.5, .8, 1.05)), load=C_(*sp(1, .5, .3), "mic"), cmp=H_(BJ(), F_()),
+  ex1=S_("house", "man", F_()), ex2=S_("fridge", d("meter", v=.06), F_()))
+VIS[102] = dict(low=S_("ccap", "cap"), miller=S_(F_(), "ccap"), ex=C_("radio", d("speaker", v=1), d("speaker", v=.3)), cure=C_(d("speaker", v=.1), F_(), F_(1.1), "plug"),
+  ex1=S_("car", F_()), ex2=S_("drill", F_()), d1=H_(BJ(), F_()))
+VIS[103] = dict(prob=H_(F_(), "chip"), eq=C_(TK(.2), TK(.5), TK(1)), size=C_("motor", "tv", "phone"),
+  ex1=S_("clock", "chip", "battery"), ex2=S_("tv", "chip"), d1=S_("man", F_()))
+VIS[104] = dict(eq=C_(TK(.25), TK(.7), TK(1)), table=H_(d("trans", t="N"), d("trans", t="P")), ex1=S_("charger", "chip", "socket"), ex2=S_("tower", d("warn")),
+  d1=C_("lamp", "chip", "diode", "battery"))
+VIS[105] = dict(ask=S_("meter", F_()), ron=C_(*R3(1.05, .8, .5)), ex1=S_("tv", "speaker", F_()), ex2=S_("battery", ME(5, dg=1, u="A"), d("tran", hot=.8)),
+  d1=C_(d("tran"), d("tran", hot=1), d("tran", hot=.4)))
+VIS[106] = dict(vg=C_(d("tran", hot=1), d("tran", hot=.5), d("tran")), calc=C_(d("chip", s=.8), "trans", d("chip", n=8)), body=S_(d("tran"), "diode", "battery"),
+  ind=C_("lamp", "motor"), ex1=S_("flame", d("tran")), ex2=S_("drill", "battery"), d1=C_(d("tran"), d("tran"), d("tran")))
+VIS[107] = dict(hook=C_(d("trans", s=1.1, hot=.5), F_(), F_(.8)), find=S_(ME(3, dg=1), "res"), test=C_(TS(1.1)[0], *TS(.95, .8), None), ratio=H_(BJ(), F_()),
+  err=S_(F_(), F_()), ex1=S_("phone", "led", F_()), ex2=S_("chip", wv("sin", s=.8), "speaker"), d1=C_(d("trans"), "chip", "res"))
+VIS[107]["hook"] = X_(None, None, None) if 0 else S_(F_(.9), F_(.9), F_(.9))
+VIS[108] = dict(three=C_(*ws(.3, .6, 1)), root=H_(F_(), BJ()), ro=C_(*R3(1.05, .7, .4)), steps=S_("battery", "cap", F_()), calc=C_(R3(.5)[0], *R3(.8), "trans"),
+  small=C_(*ws(.1, .4, 1)), body=S_("chip", F_()), ex1=S_("water", "chip", "laptop"), ex2=S_("man", "chip", "battery"), d1=C_(*sp(.3, .7, .9, 1)))
+VIS[109] = dict(wish=S_("mic", F_(), d("speaker", v=1)), s12=C_(*B3(1, .6, .2)), s3=S_(F_(), "res"), s5=S_("res", "res", "meter"), s6=C_("ccap", d("cap", s=1.1), d("cap", s=.7)),
+  ch=C_("speaker", d("speaker", v=1), d("cap", v=.02, open=1), "res"), ex1=S_("heart", F_(), "tv"), ex2=S_("car", "tower", "coil"), d1=C_(*R3(.35, .6, .8, 1)))
+VIS[110] = dict(hook=C_(*sp(1, .4, .1)), sfg=C_(*ws(.5, .8, .95, 1)), load=C_(*sp(1, .7, .4)), rout=S_(F_(), d("speaker", v=1)), rin=C_(*sp(1, .6, .2)),
+  cable=C_("radio", "tv", "laptop"), cmp=H_(d("trans", t="CS"), d("trans", t="CD"), d("trans", t="CG")), ex1=S_("scope", F_(), "chip"), ex2=S_("chip", F_(), "tv"), d1=H_("mic", "speaker"))
+VIS[111] = dict(plan=S_("meter", F_()), p4=S_(ME(2, dg=1, u="mA"), F_()), p6=S_(F_(), "res"), p7=S_("speaker", F_()), p8=S_("battery", d("trans", t="P")), p9=S_("motor", d("tran", hot=.6)),
+  d1=S_(F_()))
+VIS[112] = dict(hook=S_(BJ(), F_()), r2=C_(*B3(.5, .2, 1)), r3=H_(BJ(), F_()), r4=H_(BJ(), F_()), r5=C_(T_(.3), T_(.6), T_(1)), chip=S_("chip", d("flame")),
+  ex1=S_("sun", "led", BJ()), ex2=S_("phone", "battery", F_()), d1=C_("lamp", "battery", "mic", "ear", "motor"))
+VIS[113] = dict(hook=C_(d("tran", hot=1), d("tran", hot=.3)), prob=C_(*R3(.4, .65, 1.05)), idea=S_(d("junc"), d("tran")), loss=C_(*sp(.2, .5, 1)), freq=C_(d("tran"), d("tran", hot=.5), d("tran", hot=1)),
+  map=C_("drill", "train", "car", "tower"), ex1=S_("train", "motor", "speaker"), ex2=S_("camera", "lamp", "cap"), d1=C_("car", "battery", "train"))
+VIS[114] = dict(lay=X_("diode", "trans", d("tran")), ex1=S_("tower", "factory", "led"), ex2=S_("zen", d("fuse", i=1), "chip"), d1=H_(d("tran"), d("tran")))
+VIS[115] = dict(old=C_(d("res", hot=1), d("tran")), diac=C_(*[d("diode", lit=x) for x in (0, .1, 1, 1)]), ex1=S_("fan", "chip"), ex2=S_("flame", "chip"))
+VIS[115]["d1"] = H_("lamp", "led")

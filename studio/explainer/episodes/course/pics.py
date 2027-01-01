@@ -54,7 +54,7 @@ def draw(bl, kind, things, o):
         if o.get("drop"): multi = multi[o["drop"]:]    # words above the table that the pictures make unnecessary
         lab = multi.pop(0) if o.get("lab") else None    # the words above the table become the names of the lines
         n = len(multi); assert n == len(things), (n, len(things)); g = {2: 7.2, 3: 5.0, 4: 3.8, 5: 3.0, 6: 2.5}[n]; x0 = 0
-        if lab: g = {2: 5.6, 3: 4.1, 4: 3.1}[n]; x0 = 7.6 - g * n / 2
+        if lab: g = {2: 5.6, 3: 4.1, 4: 3.1, 5: 2.5}[n]; x0 = 7.6 - g * n / 2
         full = [b["x"] for b in max(multi, key=len)]    # a line with a gap keeps its gap
         multi = [r if len(r) == len(full) else (lambda m: [m.get(j) for j in range(max(m) + 1)])({min(range(len(full)), key=lambda j: abs(full[j] - b["x"])): b for b in r}) for r in multi]
         big = [any(r[j] and len(two(r[j], 0, 0, g - .3, max(r[j].get("h", .46), .46))) > 1 for r in multi if j < len(r)) for j in range(len(full))]
@@ -77,7 +77,11 @@ def draw(bl, kind, things, o):
             if t: out.append(thing(t, b["x"], py, b["at"], s * .9))
             out.append(dict(b, y=round(py - 1.5, 2)))
         step = min(.85, (py - 2.2 + (.9 if low else 1.7)) / max(1, len(body)))
-        for j, r in enumerate(body): out += [dict(b, y=round(py - 2.3 - j * step, 2)) for b in r]
+        for j, r in enumerate(body):
+            q = [dict(b, y=round(py - 2.3 - j * step, 2)) for b in r]; E = [(b["x"] - wid(b["t"], b.get("h", .5)) / 2, b["x"] + wid(b["t"], b.get("h", .5)) / 2) for b in q]
+            if E[0][0] < -7.6 or E[-1][1] > 7.6 or any(a[1] > b[0] - .1 for a, b in zip(E, E[1:])):  # too long side by side: two lines
+                X = [b["x"] for b in q]; g = [min([2 * (7.7 - abs(x))] + [abs(x - z) - .2 for z in X if z != x]) for x in X]; q = [z for b, w in zip(q, g) for z in two(b, b["x"], b["y"], w, b.get("h", .5))]
+            out += q
         yb = py - 2.3 - len(body) * step - .1
     for j, b in enumerate(low): out.append(put(b, 0, max(yb - j * .72, -1.75 + .6 * (len(low) - 1 - j)), 14.6))
     return rest + out
