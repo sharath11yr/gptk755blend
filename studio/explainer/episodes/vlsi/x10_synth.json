@@ -1,0 +1,972 @@
+{
+ "id": "x10",
+ "title": "Synthesis: Text Becomes Gates",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "three": "Three things go in, one comes out",
+  "lib": "The library: a shelf of cells",
+  "step": "How the tool thinks",
+  "ours": "Our blinker, for real",
+  "where": "Which line became what?",
+  "sdc": "Your wishes as text",
+  "setup": "Setup: don't come too late",
+  "hold": "Hold: don't leave too early",
+  "sta": "Nobody simulates it: STA",
+  "d1": "Common doubt: does the tool keep my meaning?",
+  "d2": "Common doubt: can I write the gates myself?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 1.9,
+     "m": "code",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": -0.2,
+     "y": 2.9,
+     "m": "gate",
+     "s": 0.5,
+     "g": "xor",
+     "i": "10",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": -0.2,
+     "y": 1.0,
+     "m": "gate",
+     "s": 0.5,
+     "g": "not",
+     "i": "0",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 4.8,
+     "y": 1.9,
+     "m": "ff",
+     "s": 0.4,
+     "wave": 0,
+     "d": "0110",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "ROADMAP TO VLSI",
+   "sub": "Part 10 of 32",
+   "text": "Synthesis: Text Becomes Gates",
+   "size": 0.74
+  },
+  "three": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.6,
+     "y": 2.9,
+     "m": "code",
+     "s": 0.6,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -5.6,
+     "y": 1.1,
+     "m": "shelf",
+     "s": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -5.6,
+     "y": -0.5,
+     "m": "watch",
+     "s": 0.45,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.0,
+     "y": 2.9,
+     "t": "your RTL",
+     "h": 0.48,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.0,
+     "y": 1.1,
+     "t": "cell library",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.0,
+     "y": -0.5,
+     "t": "constraints",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 1.2,
+     "y": 1.6,
+     "m": "gears",
+     "s": 1.1,
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": 5.2,
+     "y": 1.6,
+     "m": "paper",
+     "s": 0.9,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 0.1,
+     "t": "netlist",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "lib": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.0,
+     "y": 2.5,
+     "m": "gate",
+     "s": 0.45,
+     "g": "not",
+     "i": "0",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": -1.7,
+     "y": 2.5,
+     "m": "gate",
+     "s": 0.6,
+     "g": "not",
+     "i": "0",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 2.6,
+     "y": 2.5,
+     "m": "gate",
+     "s": 0.95,
+     "g": "not",
+     "i": "0",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 0.7,
+     "t": "small: slow, saving",
+     "h": 0.42,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 0.7,
+     "t": "big: fast, hungry",
+     "h": 0.42,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "for each cell: size, delay, power",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "step": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.0,
+     "y": 2.6,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.4,
+     "w": 2.5,
+     "fl": [
+      [
+       "read",
+       1,
+       "#2f74b5"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": -1.7,
+     "y": 2.6,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.4,
+     "w": 2.5,
+     "fl": [
+      [
+       "simplify",
+       1,
+       "#7a5cc0"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 1.7,
+     "y": 2.6,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.4,
+     "w": 2.5,
+     "fl": [
+      [
+       "map",
+       1,
+       "#3fae7c"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.0,
+     "y": 2.6,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.4,
+     "w": 2.5,
+     "fl": [
+      [
+       "improve",
+       1,
+       "#e08a35"
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -1.7,
+     "y": 1.1,
+     "t": "less logic, same result",
+     "h": 0.38,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.7,
+     "y": 0.5,
+     "t": "real cells from the shelf",
+     "h": 0.38,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 1.1,
+     "t": "faster, smaller",
+     "h": 0.38,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "ours": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 2.0,
+     "m": "bigchip",
+     "t": "blink",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.9,
+     "t": "4 flip-flops",
+     "h": 0.55,
+     "c": "hex",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.8,
+     "t": "6 NOR,  3 NAND",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.9,
+     "t": "3 XOR / XNOR,  2 inverters",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 0.6,
+     "t": "18 cells, under 200 transistors",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "where": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.4,
+     "y": 3.3,
+     "w": 7.4,
+     "lines": [
+      "always @(posedge clk)",
+      "  if (rst) q <= 0;",
+      "  else if (en)",
+      "    q <= q+1;"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "+0.0",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.1",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 3
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.6,
+     "y": 3.0,
+     "m": "ff",
+     "s": 0.3,
+     "wave": 0,
+     "d": "0110",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.6,
+     "y": 1.3,
+     "m": "gate",
+     "s": 0.42,
+     "g": "and",
+     "i": "11",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 4.6,
+     "y": -0.2,
+     "m": "gate",
+     "s": 0.42,
+     "g": "xor",
+     "i": "10",
+     "at": "0.2"
+    }
+   ]
+  },
+  "sdc": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -2.2,
+     "y": 3.3,
+     "w": 9.6,
+     "lines": [
+      "create_clock -period 10 \\",
+      "  [get_ports clk]",
+      "set_input_delay 2 -clock clk \\",
+      "  [get_ports en]"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 2
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 5.4,
+     "y": 2.4,
+     "m": "watch",
+     "s": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 5.4,
+     "y": 0.8,
+     "t": "10 ns = 100 MHz",
+     "h": 0.42,
+     "c": "dec",
+     "at": "0.1"
+    }
+   ]
+  },
+  "setup": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.0,
+     "m": "train",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.1,
+     "m": "watch",
+     "s": 0.9,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.1,
+     "m": "no",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "be there before the edge",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "slack = the time that is left",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "hold": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.0,
+     "y": 2.0,
+     "m": "person",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 3.6,
+     "y": 2.1,
+     "m": "camera",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 0.2,
+     "t": "stand still for the photo",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "a slower clock does not repair hold",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "sta": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.0,
+     "y": 2.4,
+     "m": "gate",
+     "s": 0.45,
+     "g": "and",
+     "i": "11",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": -1.6,
+     "y": 2.4,
+     "m": "gate",
+     "s": 0.45,
+     "g": "xor",
+     "i": "10",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 1.8,
+     "y": 2.4,
+     "m": "gate",
+     "s": 0.45,
+     "g": "or",
+     "i": "01",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 5.2,
+     "y": 2.4,
+     "m": "gate",
+     "s": 0.45,
+     "g": "not",
+     "i": "0",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.5,
+     "t": "add the delays of every path",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "static timing analysis",
+     "h": 0.55,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "scale",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 2.8,
+     "t": "equivalence check",
+     "h": 0.58,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 1.3,
+     "t": "text = gates? Proven",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.1,
+     "m": "pen",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.2,
+     "y": 2.1,
+     "m": "gears",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.2,
+     "t": "by hand: a few special places",
+     "h": 0.44,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.2,
+     "t": "tool: the millions",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "gears",
+     "s": 0.45,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "synthesis",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "text to gates",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "shelf",
+     "s": 0.4,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "library",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "cells in many sizes",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "paper",
+     "s": 0.45,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "netlist",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "cells and wires",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "train",
+     "s": 0.4,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "setup",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "not too late",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "camera",
+     "s": 0.45,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "hold",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "not too early",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.45,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "STA",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "every path",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Nine lines of text. |Press one button, and a few seconds later, you have a list of real gates. Let's open the machine in between.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part ten. Synthesis.",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "The machine wants three things. Your text. |A library, with all the cells, that the factory offers. |And your wishes: how fast must it be? These are the constraints. |Out comes the netlist: a list of cells, and which wire goes where.",
+   "cap": "RTL + library + constraints = netlist"
+  },
+  {
+   "scene": "lib",
+   "say": "Look into the library. There isn't just one inverter. |There are many: small ones, and big ones, that can push a long wire. They do the same thing, with a different strength. |For each cell, there's a data sheet for the tool: how big is it, how long does it take, how much power does it use? So the tool can choose, like you choose a shoe.",
+   "cap": "Same function, many sizes"
+  },
+  {
+   "scene": "step",
+   "say": "The tool works in steps. It reads your text, and makes simple logic out of it. |Then it simplifies. Do you remember Boolean algebra, and the Karnaugh map? This is, where they live. Only with millions of gates. |Then it picks real cells from the shelf. |And then it looks at the slowest path, and makes it better, again and again, until your wishes are met.",
+   "cap": "Read, simplify, map, improve"
+  },
+  {
+   "scene": "ours",
+   "say": "I ran our counter through a real, free tool. It's called Yosys. Here's the result. |Four flip-flops, as we expected. One for each bit. |And fourteen gates around them: six NOR, three NAND, three of the exclusive kind, and two inverters. |Eighteen cells, less than two hundred transistors. Where's the plus sign? It's gone. It became a few of these gates.",
+   "cap": "Nine lines became 18 cells"
+  },
+  {
+   "scene": "where",
+   "say": "Look, how the lines turn into hardware. The clock edge: flip-flops. |The reset: a gate in front of each flip-flop, that can force a zero. Here, those are the NORs. |And plus one: an exclusive OR for each bit. It asks: must this bit flip? A bit flips, when all the bits below it are one. That's all, what counting is.",
+   "cap": "Edge = flip-flop, reset = a gate, + 1 = XOR"
+  },
+  {
+   "scene": "sdc",
+   "say": "And this is how you tell your wishes. |The clock has a period of ten nanoseconds. That's a hundred megahertz. |And enable arrives two nanoseconds after the clock edge, because somebody outside needs time, too. |If you forget this file, the tool thinks, that there's no hurry. And it gives you a slow chip, without any warning lamp in your head. So constraints are as important as the code.",
+   "cap": "No constraints = the tool does not hurry"
+  },
+  {
+   "scene": "setup",
+   "say": "Now the most famous word in this job: timing. The data is a passenger, and the clock edge is the train. |You must be on the platform a little before the train comes. This time is called setup. |If you come later, the train is gone, and the flip-flop stores something wrong. |The time, that's left over, is called slack. Positive slack is good. Negative slack means: this path is too slow.",
+   "cap": "Slack positive = in time"
+  },
+  {
+   "scene": "hold",
+   "say": "And there's a second rule. After the edge, you must stand still for a short moment. |Like for a photo. If you run away too early, the picture is blurred. This time is called hold. |And here's the nasty thing. If setup fails, you can run the chip with a slower clock. If hold fails, no clock helps. The chip is dead. So hold is checked again and again, until the very end.",
+   "cap": "Hold broken = the chip is dead at every speed"
+  },
+  {
+   "scene": "sta",
+   "say": "How can you check the time of millions of paths? You don't simulate them. |You take the delay of every cell from the library, |and add them up, path by path, like on a route planner. |This is static timing analysis, short S T A. It needs no test at all, and it looks at every path. In a job interview for physical design, this is topic number one.",
+   "cap": "STA = add up every path, no simulation"
+  },
+  {
+   "scene": "d1",
+   "say": "Is the netlist really the same as your text? You don't have to believe it. |There's another tool, that compares both with mathematics. Equivalence checking. |It's run after every big step. Because after synthesis, you don't want to test everything again from the start.",
+   "cap": "Equivalence check: proven to be the same"
+  },
+  {
+   "scene": "d2",
+   "say": "Can you choose the gates yourself? Yes, in Verilog you can place each cell by name. |People do it in a few special places, for example for a clock switch. For everything else, the tool is better, because it can try thousands of ways per second.",
+   "cap": "Trust the tool, and check its reports"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Synthesis turns text into gates. |The cells come from a library. |The result is the netlist. |Setup means: don't come too late. |Hold means: don't leave too early. |And static timing analysis checks every path. Now we have eighteen cells on a list. But how will anybody test them, when they're inside a closed black box?",
+   "cap": ""
+  }
+ ]
+}

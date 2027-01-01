@@ -9,3 +9,4 @@
 - TSMC N2 (2 nm): volume production since 4Q25 (TSMC 2nm page, quoted by TechSpot, EE News Europe), first nanosheet/gate-all-around node of TSMC; against N3E 10-15 % faster at the same power, or 25-30 % less power at the same speed (TSMC's own numbers)
 - Intel 4004: 2,300 transistors, 10 um, November 1971 (intel.com)
 - FinFET: first volume product at Intel's 22 nm generation, 2011/2012; gate-all-around: Samsung 3 nm, start of production June 2022; high-k gate: Intel 45 nm, 2007 (to be confirmed on the makers' pages before voicing)
+- Our blinker through Yosys (own run): 4 flip-flops and 14 gates (3 NAND, 6 NOR, 2 inverters, 2 XNOR, 1 XOR); simulated with Icarus: counts 0 to 15, light on from 8 to 15, holds with enable 0
