@@ -4,6 +4,7 @@ VIS[lesson number][scene] = (kind, things, options)
         options: drop = leave the first row out, lab = the first row becomes the names of the lines
   head: the table stays, one thing stands above every column of the first row (None = nothing)
   side: the lines move to the right, the thing stands on the left (several things: one below the other)
+        options: lines = keep the order of the lines (not of the speech)
   add:  nothing moves, the things are only added (each with x, y)
   new:  all blocks are written new
 a thing = "phone" or ("phone", dict(v=.5, s=1.2, at="0.2")). Things: src/course/propkit.tsx and powkit.tsx."""
@@ -11,7 +12,7 @@ from gqlib import wid
 import pathlib, re as _re
 WAVES = set(_re.findall(r"(\w+): \(", (pathlib.Path(__file__).parents[2] / "src/course/powkit.tsx").read_text().split("const W: Record", 1)[1].split("\n};" , 1)[0]))  # a wrong name would stop the drawing
 def thing(t, x, y, at, s=1.0):
-    m, o = (t, {}) if isinstance(t, str) else t; o = {**dict(v=5.0), **o} if m == "meter" else o
+    m, o = (t, {}) if isinstance(t, str) else t; o = {**dict(v=5.0), **o} if m == "meter" else {**dict(tr=[["sin", "dec", .9, 0]]), **o} if m == "scope" else o
     if m == "wave": assert o.get("w", "sin") in WAVES, ("no such wave", o["w"])
     return {**dict(k="prop", m=m, x=round(x, 2), y=round(y, 2), at=at, s=s), **o}
 def put(b, x, y, w, h=None):
@@ -36,7 +37,7 @@ def draw(bl, kind, things, o):
         n = len(things); ys = {1: [1.7], 2: [3.1, .2], 3: [3.6, 1.5, -.6]}[n]; W = o.get("w", 9.4); c = 7.5 - W / 2
         for t, y in zip(things, ys): out.append(thing(t, -5.3, y, "0", {1: 1.55, 2: 1.1, 3: .85}[n]))
         if any(len(r) == 1 and abs(r[0]["x"]) > .6 for r in R):  # two lists side by side become one list, in the order of the speech
-            L = sorted((b for r in R for b in r), key=lambda b: ([float(q) for q in str(b["at"]).split(".")], -b["y"])); st = min(1.1, 5.6 / max(1, len(L) - 1)); R = [[dict(b, y=4.1 - i * st)] for i, b in enumerate(L)]
+            L = sorted((b for r in R for b in r), key=(lambda b: (-b["y"], b["x"])) if o.get("lines") else lambda b: ([float(q) for q in str(b["at"]).split(".")], -b["y"])); st = min(1.1, 5.6 / max(1, len(L) - 1)); R = [[dict(b, y=4.1 - i * st)] for i, b in enumerate(L)]
         for n in {len(r) for r in R if len(r) > 1}:
             Q = [r for r in R if len(r) == n]; gap = .55; cw = [max(wid(r[j]["t"], r[j].get("h", .5)) for r in Q) for j in range(n)]; k = min(1, (W - gap * (n - 1)) / sum(cw)); cw = [q * k for q in cw]; free = (W - sum(cw)) / n; x = 7.5 - W
             if k < .8:  # too small: every cell gets its share of the width, and two lines if needed

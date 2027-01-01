@@ -89,7 +89,7 @@ VIS[62] = dict(
   p5=("side", ["mic", "ccap", "speaker"]),
   d1=("side", ["diode", d("meter", v=.7)]))
 VIS[63] = dict(
-  hook=("side", [d("man", s=.8), "speaker", "guitar"]),
+  hook=("side", ["ear", "mic", "guitar"]),
   idea=("cols", [d("speaker", v=.2, s=.5), d("speaker", v=.5, s=.75), d("speaker", v=1)], dict(lab=1)),
   pairs=("cols", [d("speaker", v=1), d("speaker", v=.6, s=.8), d("speaker", v=.3, s=.6)], dict(lab=1)),
   mix=("cols", [d("speaker", v=.5, s=.7), d("speaker", v=.3, s=.5), d("speaker", v=1), d("speaker", v=.1, s=.35)], dict(lab=1)),
@@ -186,7 +186,7 @@ VIS[78] = dict(
 VIS[79] = dict(
   much=("cols", ws(.08, .45, 1), CU),
   rc=("cols", [d("res", bd="nkrg", s=.7), d("res", bd="rrrg", s=.9), d("res", bd="oorg", s=1.1)], CU),
-  ex1=("cols", [d("car", s=.9), d("man"), d("house")], CU),
+  ex1=("cols", [d("car", s=.9), d("speaker"), d("house")], CU),
   ex2=("cols", sp(.15, .6, 1), CU),
   d1=("cols", ["mic", "battery", "flame"], CU))
 VIS[80] = dict(
@@ -238,7 +238,7 @@ VIS[85] = dict(
   card=("side", ["trans", d("speaker", v=1)]),
   load=("cols", sp(1, .95, .8, .3), CU),
   swing=("cols", ws(1, .85, .35), CU),
-  ex1=("cols", ["man", d("card", c="#c9a23a", s=.6), d("fuse"), d("drill")], CU),
+  ex1=("side", ["coil", "trans"]),
   ex2=("cols", ["tower", "trans", "ear"], CU),
   d1=("cols", [wv("sin", a=-.4), wv("sin", a=.7), wv("sin", a=-1)], CU))
 VIS[86] = dict(
@@ -334,7 +334,7 @@ VIS[97] = dict(
   calc=("cols", R3(1.1, .8, .5), CU),
   bonus=("cols", B3(1, .6) + [None], CU),
   ex1=("side", [d("chip", t="741"), "res"]),
-  ex2=("side", ["man", "chip", "speaker"]),
+  ex2=("side", ["scope", "chip", "speaker"]),
   d1=("head", ["trans", "trans", "trans", "res"]))
 VIS[98] = dict(
   table=("cols", ws(.02, .3, .8, 1), CU),
@@ -342,7 +342,7 @@ VIS[98] = dict(
   cmrr=("head", [None, wv("sin", s=.7), wv("sin", a=.1, s=.7), None], dict(merge=["at the bottom", "difference", "common", "ratio"])),
   ways=("cols", ["mic", "chip", d("scope"), "trans"], CU),
   ex1=("side", ["mic", "lamp", "speaker"]),
-  ex2=("side", ["man", "socket", "chip"]),
+  ex2=("side", ["scope", "socket", "chip"]),
   d1=("side", ["battery", "trans"]))
 VIS[99] = dict(
   bjt=("head", [d("trans", t="BJT"), d("trans", t="FET")]),
@@ -368,11 +368,11 @@ F_ = lambda s=1, **q: d("trans", t="FET", s=s, **q)
 BJ = lambda s=1, **q: d("trans", t="BJT", s=s, **q)
 def TK(a, **q): return d("tank", **{"in": a}, out=a, v=.2 + .6 * a, **q)
 VIS[101] = dict(gm=C_(*ws(1, .6, .3)), calc=C_(*R3(.5, .8, 1.05)), load=C_(*sp(1, .5, .3), "mic"), cmp=H_(BJ(), F_()),
-  ex1=S_("house", "man", F_()), ex2=S_("fridge", d("meter", v=.06), F_()))
+  ex1=S_("house", "lamp", F_()), ex2=S_("fridge", d("meter", v=.06), F_()))
 VIS[102] = dict(low=S_("ccap", "cap"), miller=S_(F_(), "ccap"), ex=C_("radio", d("speaker", v=1), d("speaker", v=.3)), cure=C_(d("speaker", v=.1), F_(), F_(1.1), "plug"),
   ex1=S_("car", F_()), ex2=S_("drill", F_()), d1=H_(BJ(), F_()))
 VIS[103] = dict(prob=H_(F_(), "chip"), eq=C_(TK(.2), TK(.5), TK(1)), size=C_("motor", "tv", "phone"),
-  ex1=S_("clock", "chip", "battery"), ex2=S_("tv", "chip"), d1=S_("man", F_()))
+  ex1=S_("clock", "chip", "battery"), ex2=S_("tv", "chip"), d1=S_("plug", F_()))
 VIS[104] = dict(eq=C_(TK(.25), TK(.7), TK(1)), table=H_(d("trans", t="N"), d("trans", t="P")), ex1=S_("charger", "chip", "socket"), ex2=S_("tower", d("warn")),
   d1=C_("lamp", "chip", "diode", "battery"))
 VIS[105] = dict(ask=S_("meter", F_()), ron=C_(*R3(1.05, .8, .5)), ex1=S_("tv", "speaker", F_()), ex2=S_("battery", ME(5, dg=1, u="A"), d("tran", hot=.8)),
@@ -383,7 +383,7 @@ VIS[107] = dict(hook=C_(d("trans", s=1.1, hot=.5), F_(), F_(.8)), find=S_(ME(3, 
   err=S_(F_(), F_()), ex1=S_("phone", "led", F_()), ex2=S_("chip", wv("sin", s=.8), "speaker"), d1=C_(d("trans"), "chip", "res"))
 VIS[107]["hook"] = X_(None, None, None) if 0 else S_(F_(.9), F_(.9), F_(.9))
 VIS[108] = dict(three=C_(*ws(.3, .6, 1)), root=H_(F_(), BJ()), ro=C_(*R3(1.05, .7, .4)), steps=S_("battery", "cap", F_()), calc=C_(R3(.5)[0], *R3(.8), "trans"),
-  small=C_(*ws(.1, .4, 1)), body=S_("chip", F_()), ex1=S_("water", "chip", "laptop"), ex2=S_("man", "chip", "battery"), d1=C_(*sp(.3, .7, .9, 1)))
+  small=C_(*ws(.1, .4, 1)), body=S_("chip", F_()), ex1=S_("water", "chip", "laptop"), ex2=S_("phone", "chip", "battery"), d1=C_(*sp(.3, .7, .9, 1)))
 VIS[109] = dict(wish=S_("mic", F_(), d("speaker", v=1)), s12=C_(*B3(1, .6, .2)), s3=S_(F_(), "res"), s5=S_("res", "res", "meter"), s6=C_("ccap", d("cap", s=1.1), d("cap", s=.7)),
   ch=C_("speaker", d("speaker", v=1), d("cap", v=.02, open=1), "res"), ex1=S_("heart", F_(), "tv"), ex2=S_("car", "tower", "coil"), d1=C_(*R3(.35, .6, .8, 1)))
 VIS[110] = dict(hook=C_(*sp(1, .4, .1)), sfg=C_(*ws(.5, .8, .95, 1)), load=C_(*sp(1, .7, .4)), rout=S_(F_(), d("speaker", v=1)), rin=C_(*sp(1, .6, .2)),
@@ -414,5 +414,60 @@ VIS[125] = dict(heat=H_(d("tran", hot=1), "chip"), ex1=S_("tv", "chip", "speaker
 VIS[126] = dict(law=H_("battery", "flame"), find=S_(d("tran", hot=1), d("thermo", v=.9)), p2=C_(*TR(.3, 1, .6)), ex2=S_("sat", "sun"), d1=C_(d("tran", hot=1), d("tran", hot=.4), d("tran")))
 VIS[127] = dict(z=S_("coil", "ccap", "radio"), cmp=H_("coil", "coil", "coil"))
 VIS[128] = dict(three=X_(*sp(.1, .4, 1)), cure=S_("res", "speaker", T_(0)), nf=S_("mic", "trans", "speaker"), d1=S_("res", "phone"))
-VIS[129] = dict(form=S_("trans", "res"), beta=C_(*ws(.4, .8, .1)), price=H_(d("speaker", v=.3), d("speaker", v=1)), ex1=S_("phone", "water", "man"))
-VIS[130] = dict(map=S_("meter", "chip"), old=C_("trans", "res", "trans", "trans"), ex2=C_("water", "man", "sun"))
+VIS[129] = dict(form=S_("trans", "res"), beta=C_(*ws(.4, .8, .1)), price=H_(d("speaker", v=.3), d("speaker", v=1)), ex1=S_("phone", "water", "tower"))
+VIS[130] = dict(map=S_("meter", "chip"), old=C_("trans", "res", "trans", "trans"), ex2=S_(ME(10, dg=0, u="mA"), "battery"))
+OP = d("chip", t="op-amp")
+IQ = S_(OP, "scope")
+VIS[131] = dict(num=S_("trans", "res"), rule=S_("meter", "chip"), ex2=S_("speaker", "chip"), d1=H_(d("speaker", v=.3), d("speaker", v=1)))
+VIS[132] = dict(steps=S_("chip", "res"), p3=S_("meter", "chip"), trap=H_("warn", "chip"), d1=C_(*ws(.1, .4, .8, 1)))
+VIS[133] = dict(cap=S_("ccap", "chip"), rules=H_("res", "chip"), ex1=S_("camera", "chip", "sun"), ex2=S_("chip", "diode", "meter"))
+VIS[134] = dict(real=S_(d("chip", t="741")), ex1=S_("guitar", OP, "speaker"), ex2=S_("ear", d("thermo", v=.7), OP))
+VIS[135] = dict(dirt=S_("plug", OP, T_(.6)), ideal=S_(d("chip", t="741")), when=S_(d("chip", t="741"), "lamp"), ex2=S_("usb", "plug", "chip"))
+VIS[136] = dict(rules=S_(OP, "meter"), more=C_(*ws(1, .5, .3)), ex1=S_(ME(0, dg=3), OP), d1=H_("plug", OP))
+VIS[137] = dict(three=C_(*ws(.5, 1, .05)), pick=C_(d("res", s=.5, hot=1), d("res", s=1.05), d("res", s=.8)), ex2=S_("socket", "res", "chip"), d1=S_("speaker", "thermo", OP))
+VIS[138] = dict(three=C_(*ws(.5, 1, .2)), rin=C_("trans", OP, OP), cmp=H_(OP, OP), ex2=S_("water", "mic", "headphones"))
+VIS[139] = dict(three=S_("mic", "mic", OP))
+VIS[140] = dict(hook=S_(ME(2.501, dg=3), OP), nums=S_("meter", OP), gain=C_(*R3(1, .75, .5), None), int=IQ)
+VIS[141] = dict(nums=S_("clock", "ccap", OP), trin=S_("scope", "ccap"), int=IQ)
+VIS[142] = dict(calc=S_("scope", "ccap"), nums=S_("ccap", OP), d1=S_("ccap", "speaker"), int=IQ)
+VIS[143] = dict(hook=S_("battery", OP), loads=C_(*R3(.35, .6, .8, 1)), nums=S_("res", OP), ivn=S_("sun", "res", OP), int=IQ)
+VIS[144] = dict(what=C_(*sp(.2, .4, .6, 1)), nums=S_("diode", "meter"), mul=("side", ["diode", OP], dict(lines=1)), ex2=C_(*sp(1, .6, .3, .1)), int=IQ)
+VIS[145] = dict(nums=S_("meter", "lamp"), chip=H_(OP, "chip"), int=IQ)
+VIS[146] = dict(lim=S_(OP, "res"), nums=S_("res", "scope"), int=IQ)
+VIS[147] = dict(small=S_("diode", OP), two=("side", ["diode", "diode", OP], dict(lines=1)), nums=S_(wv("sin", s=.8), wv("full", s=.8)), int=IQ)
+VIS[148] = dict(droop=C_("res", "meter", OP), why=S_("scope", "clock"), size=C_(*C3(.5, .8, 1.1)), int=IQ)
+VIS[149] = dict(prob=C_(*sp(1, .85, .5, .15)), nums=C_("mic", "speaker", "thermo"), comp=C_(*ws(1, .6, .3, .12)), ex2=S_("heart", "headphones"), d1=C_(*sp(.33, .5, .8)), int=IQ)
+VIS[150] = dict(calc=S_("ccap", "res"), n2=C_(*sp(.4, .1, 0, .4)), ap2=C_(*ws(1, 1, 1)), ex1=("add", [d("phone", x=3.2, y=-.4, s=.55), d("chip", x=6.0, y=-.4, s=.55)]), int=IQ)
+
+def IV(*a): return S_(*a)
+Z = "scope"
+VIS[151] = dict(nums=C_(*ws(1, .6, .3, .12)), choose=C_("chip", "ccap", "scope"), count=S_("speaker", "chip"), int=IV(OP))
+VIS[152] = dict(fp=S_("scope", OP), gbw=C_(*ws(.1, .5, 1)), bias=C_(*R3(.4, .7, 1.05), None), cm=C_(*ws(1, .4, .08)), d1=C_("speaker", "thermo", "res", "ear"), int=IV(OP))
+VIS[153] = dict(rules=S_(OP, "meter"), why=S_("res", OP), d1=S_(OP))
+VIS[154] = dict(p7=S_(OP, "scope"), d1=C_("ccap", "ccap", "res", "chip"), int=IV(OP))
+VIS[155] = dict(start=C_(*ws(.2, .5, 1)), bark=S_(OP, wv("sin", s=.8)), int=IV(OP))
+VIS[156] = dict(f=S_("coil", "ccap"), q=C_("res", "coil", "clock"), int=IV("coil", "ccap"))
+VIS[157] = dict(f=S_("coil", "ccap"), mut=S_("coil"), ex2=S_("radio", "tower"), int=IV("coil", "radio"))
+VIS[158] = dict(f=S_("coil", "ccap", "ccap"), cmp=H_("coil", "ccap"), int=IV("coil", "ccap"))
+VIS[159] = dict(f=S_("coil", "ccap"), price=S_("ccap", "warn"), int=IV("coil", "ccap"))
+VIS[160] = dict(f=S_("res", "ccap"), bjt=H_(OP, "trans"), int=IV("res", "ccap"))
+VIS[161] = dict(f=S_("res", "ccap"), int=IV("res", OP))
+VIS[162] = dict(load=S_("clock", "ccap"), int=IV("clock", "chip"))
+VIS[163] = dict(ex2=S_("phone", "trans", "trans"), int=IV("coil", "res"))
+VIS[165] = dict(int=IV("trans", "diode"))
+VIS[166] = dict(f=S_("led", "cap"), lim=S_("trans", "battery"), int=IV("trans", "cap"))
+VIS[167] = dict(f=S_("lamp", "cap"), int=IV("clock", "ccap"))
+VIS[168] = dict(int=IV("lamp", "trans"))
+VIS[169] = dict(err=S_("scope", "ccap"), int=IV("scope", "ccap"))
+VIS[170] = dict(eq=S_(OP, "ccap"), int=IV(OP, "ccap"))
+VIS[171] = dict(f=S_("res", "ccap"), int=IV("trans", "ccap"))
+VIS[172] = dict(int=IV("battery", "coil"))
+VIS[173] = dict(sine=S_("coil", "scope"), int=IV("clock", "chip"))
+VIS[174] = dict(int=IV("diode", "scope"))
+T5 = d("chip", t="555")
+for _n, _b in ((175, "ccap"), (176, "ccap"), (177, "res")): VIS[_n] = dict(int=IV(T5, _b))
+VIS[178] = dict(n1=S_(T5, "res", "ccap"), d1=S_(T5, "diode"))
+VIS[179] = dict(int=IV(OP, "scope"))
+VIS[180] = dict(int=IV("clock", "chip"))
+VIS[181] = dict(int=IV("radio", "tower"))
+VIS[182] = dict(int=IV("meter", "trans"))
