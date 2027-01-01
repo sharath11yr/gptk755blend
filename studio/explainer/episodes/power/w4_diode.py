@@ -15,5 +15,5 @@ L.go("half", "One diode in our machine", [m("one", -2.3, 1.1, s=.85), m("scope",
   "This is called a half wave rectifier. Rectify means: to make it go one way. Now the current never turns around. Our first wish is fulfilled!")
 L.go("bad", "But half of our energy is waiting outside", [m("wave", 0, 1.4, L=12, H=2.2, n=3, w="half", c="dec", roll=1), t("nothing", -4.0, .6, "0.1", "red", .5), t("nothing", 0, .6, "0.1", "red", .5), t("nothing", 4.0, .6, "0.1", "red", .5)],
   ("Look at the holes between the hills. |Half of the time, we get nothing at all. The wall is ready to give energy, but our door is closed. It's like a bus driver who only works every second hour, while the passengers are waiting.", "Half of every wave is lost"),
-  "For a small lamp, that's fine. But our phone needs more. Can we catch the lower half of the wave too, and turn it around? Yes, and it needs only three more doors.", ph=k(["0", 0], ["0.1", 3, 1.2], lin=1), acc="red")
+  "For a small lamp, that's fine. But our phone needs more. Can we catch the lower half of the wave too, and turn it around? Yes, and it needs only three more doors.", ph=k(["0", 2.3], ["0.1", 3, 1.2], lin=1), acc="red")
 L.save()
