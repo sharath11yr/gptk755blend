@@ -1,0 +1,6 @@
+const {open}=require('./page.cjs'),fs=require('fs'),C='/home/user/gptk755blend/studio/explainer/episodes/edap/code/';
+(async()=>{const {b,p}=await open();await p.evaluate(()=>{$('#myModal .close').first().trigger('click');$('#myModal,.modal-backdrop').hide();document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed'&&/cookies/.test(e.textContent)&&e.textContent.length<200)e.remove()})});await p.waitForTimeout(900);
+console.log(await p.evaluate(()=>[...document.querySelectorAll('select')].map(s=>s.id+':'+s.name+':'+[...s.options].map(o=>o.value).slice(0,18).join(',')).join('\n')));
+await p.evaluate(([t,d])=>{const c=[...document.querySelectorAll('.CodeMirror')].map(e=>e.CodeMirror);c[0].setValue(t);c[1].setValue(d)},[fs.readFileSync(C+'and2_tb.v','utf8'),fs.readFileSync(C+'and2.v','utf8')]);
+await p.getByText('Tools & Simulators').first().click({timeout:5000});await p.waitForTimeout(800);
+await p.evaluate(()=>{const s=[...document.querySelectorAll('select')].find(s=>[...s.options].some(o=>/Icarus/.test(o.text)));s.value=[...s.options].find(o=>/Icarus/.test(o.text)).value;$(s).trigger('change')});await p.waitForTimeout(900);await p.screenshot({path:'shots/p2.png'});await b.close()})()
