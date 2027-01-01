@@ -17,7 +17,9 @@ def empty_openings(ep, least=3.0):
         if B and say and "|" in say[0] and not any(vis(b) for b in B) and len(say[0].split("|")[0].split()) / 2.6 >= least: out.append(n)
     return out
 class A(G):
-    def save(s):  # no lesson talks over an empty stage: the first cue of such a scene comes at once (lessons 1 to 7 were finished before this rule)
+    def save(s):
+        import pics; pics.apply(s.ep)
+        # no lesson talks over an empty stage: the first cue of such a scene comes at once (lessons 1 to 7 were finished before this rule)
         if int(re.match(r"an(\d+)|", s.ep["id"])[1] or 0) >= 8: s.ep["early"] = list(dict.fromkeys([*s.ep["early"], *empty_openings(s.ep)]))
         super().save()
     def __init__(s, file, id, title, head, sub="Cycle by cycle"):

@@ -7,8 +7,8 @@ import { P, at, cam, col, cue, range } from "./helpers";
 import { Cyl } from "./system";
 const PI = Math.PI, LY: V3 = [0, 0, PI / 2], FL: V3 = [PI / 2, 0, 0], SOFT = "#9fb0c4", TIN = "#c9d0d8", CU = "#d07a3c", BLK = "#14181d", IRON = "#59636f", PCB = "#1d6b4a", AMP = "#ffd75e";
 const cl = (x: number) => Math.max(0, Math.min(1, x)), fr = (x: number) => ((x % 1) + 1) % 1;
-type FC = React.FC<{ q: any; f: number; T: Clock }>;
-const val = (T: Clock, v: any): any => {
+export type FC = React.FC<{ q: any; f: number; T: Clock }>;
+export const val = (T: Clock, v: any): any => {
   if (!v || typeof v !== "object" || !v.k) return v;
   let y = v.k[0][1]; for (const [c, z, sec = 0.7] of v.k.slice(1)) { let u = cl((T.f - cue(T, c)) / (sec * 30)); if (u <= 0) break; if (!v.lin) u = sm(u); y = Array.isArray(z) ? z.map((a: number, i: number) => mix(y[i], a, u)) : typeof z === "number" ? mix(y, z, u) : z; } return y; };
 const G: React.FC<{ p?: V3; r?: V3; s?: number | V3; children: React.ReactNode }> = ({ p, r, s = 1, children }) => <group position={p} rotation={r} scale={s as any}>{children}</group>;
@@ -101,7 +101,7 @@ const Col: FC = ({ q }) => <><Cyl pos={[0, (q.v * (q.H ?? 4)) / 2, 0]} r={q.w ??
 const DiodeM: FC = ({ q }) => <Diode lit={q.lit ?? 0} bad={q.bad ?? 0} />;
 const Wires: FC = ({ q }) => <><Way p={q.w} c={col(q.c ?? CU)} w={q.th ?? 0.07} g={q.g ?? 0.1} />{q.ac && <Flow p={q.w} ph={q.ph} ac={q.ac} r={(q.th ?? 0.07) * 1.5 + 0.06} />}</>;
 const Block: FC = ({ q }) => <><Box size={q.size ?? [2, 1, 1]} color={col(q.c ?? "#2a3b55")} glow={q.g ?? 0} r={0.08} metal={q.metal ?? 0.2} />{q.t && <Lbl t={q.t} pos={[0, 0, (q.size ?? [2, 1, 1])[2] / 2 + 0.02]} h={q.h ?? 0.45} color={col(q.tc ?? "white")} />}</>;
-const M: Record<string, FC> = { socket: Socket, phone: Phone, trafo: Trafo, junc: Junc, one: One, ring: Ring4, lamp: Lamp, cap: Cap, foils: Foils, tank: Tank, zen: Zen, reg: Reg, guard: Guard, meter: Meter, scope: Scope, wave: Wave, gen: Gen, fuse: Fuse, warn: Warn, charger: Charger, chop: Chop, machine: Machine, txt: Txt, num: Num, col: Col, diode: DiodeM, wires: Wires, block: Block };
+export const M: Record<string, FC> = { socket: Socket, phone: Phone, trafo: Trafo, junc: Junc, one: One, ring: Ring4, lamp: Lamp, cap: Cap, foils: Foils, tank: Tank, zen: Zen, reg: Reg, guard: Guard, meter: Meter, scope: Scope, wave: Wave, gen: Gen, fuse: Fuse, warn: Warn, charger: Charger, chop: Chop, machine: Machine, txt: Txt, num: Num, col: Col, diode: DiodeM, wires: Wires, block: Block };
 const Pow: React.FC<P> = ({ T, s }) => { const A = at(T), ph0 = val(T, s.ph) ?? T.f / 90; return <>{(s.items as any[]).map((it, i) => { const on = it.at && it.at !== "0" ? pop(A(it.at, 12)) : 1, of = it.off ? 1 - A(it.off, 9) : 1, z = on * of; if (z < 0.002) return null; const q: any = {}; for (const k in it) q[k] = k === "tr" || k === "w" ? it[k] : val(T, it[k]); q.T = T; q.ph = q.ph ?? ph0;
   // values that follow the mains: { wave: "fcap", d, lo, hi }
   for (const k in q) if (q[k] && typeof q[k] === "object" && q[k].wave) { const o = q[k]; q[k] = (val(T, o.lo) ?? 0) + ((val(T, o.hi) ?? 1) - (val(T, o.lo) ?? 0)) * W[o.wave](q.ph, val(T, o.d) ?? 0.25); }

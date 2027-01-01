@@ -1,5 +1,6 @@
 // The whiteboard of the GATE questions: any picture out of blocks, every block with its cue ("beat.cue"), the same blocks as in the Shorts (tall.tsx) and some more.
 // Stage: x -7.6..7.6, y -1.9..4.9. Written by episodes/course/gqlib.py, which also checks cues, widths and overlaps.
+import { PRP } from "./propkit";
 import React from "react";
 import { BIN, Ball, Box, Cam, DEC, Lbl, OCT, RED, Tile, WHITE, Wire, mix, pop, sm } from "./engine";
 import { P, at, cam, col, cue, range } from "./helpers";
@@ -56,5 +57,5 @@ const BK: Record<string, B> = {
   block: ({ b, p }) => { const o = p(b.at, 14) * (1 - p(b.off, 8)), h = p(b.hot, 10) * (1 - p(b.cool, 10)); return o <= 0.01 ? null : <group position={[b.x || 0, b.y || 0, 0]} scale={pop(o)}><Box size={[b.w, b.h, 0.3]} pos={[0, 0, -0.2]} color={h > 0.5 ? "#28537a" : b.bg || "#1b3047"} r={0.1} glow={0.08 + 0.3 * h} />{b.t && <Lbl t={b.t} pos={[0, b.ty || 0, 0.1]} h={b.th || 0.5} color={col(b.c || "white")} />}</group>; },
 };
 void OCT;
-const Board: React.FC<P> = ({ T, s }) => { const p = at(T); return <>{(s.blocks as any[]).map((b, i) => { const C = BK[b.k] || ANB[b.k] || BSK[b.k] || FTK[b.k] || CKB[b.k] || TK[b.k]; if (!C) throw new Error("no block " + b.k); return <C key={i} T={T} b={b} p={p} />; })}</>; };
+const Board: React.FC<P> = ({ T, s }) => { const p = at(T); return <>{(s.blocks as any[]).map((b, i) => { const C = BK[b.k] || PRP[b.k] || ANB[b.k] || BSK[b.k] || FTK[b.k] || CKB[b.k] || TK[b.k]; if (!C) throw new Error("no block " + b.k); return <C key={i} T={T} b={b} p={p} />; })}</>; };
 export const BRD: Record<string, [React.FC<P>, Cam[]]> = { board: [Board, cam(15.8, 1.6, 1.4)] };
