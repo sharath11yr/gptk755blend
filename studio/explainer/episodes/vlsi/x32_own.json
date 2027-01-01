@@ -1,0 +1,822 @@
+{
+ "id": "x32",
+ "title": "Your Own Chip, Step by Step",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "Step 1: a small idea",
+  "code": "Step 2: write it",
+  "sim": "Step 3: try to break it",
+  "run": "Step 4: let the road run",
+  "read": "Step 5: read the reports",
+  "play": "Step 6: play with it",
+  "bus": "Step 7: get on the bus",
+  "show": "Step 8: show it to the world",
+  "ladder": "And the next projects",
+  "d1": "Common doubt: does my laptop have enough power?",
+  "d2": "Common doubt: what if the real chip does not work?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.9,
+     "m": "chip18",
+     "s": 0.85,
+     "u": 3,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "ROADMAP TO VLSI",
+   "sub": "Part 32 of 33",
+   "text": "Your Own Chip, Step by Step",
+   "size": 0.8
+  },
+  "idea": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.1,
+     "m": "bulb",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.1,
+     "m": "bell",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.1,
+     "m": "counter",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.3,
+     "t": "a blinker",
+     "h": 0.5,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.3,
+     "t": "a melody",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.3,
+     "t": "a stopwatch, a dice",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "small, and finished",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.1,
+     "m": "code",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 3.1,
+     "t": "pins: clk, rst, en, q, led",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 1.9,
+     "t": "4 bits that count",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 0.7,
+     "t": "led = the highest bit",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "sim": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.3,
+     "m": "waves",
+     "w": 10,
+     "u": 1,
+     "rows": [
+      [
+       "clk",
+       "01010101010101010101010101010101",
+       "dec"
+      ],
+      [
+       "en",
+       "11111111111111111111000011111111",
+       "oct"
+      ],
+      [
+       "led",
+       "00000000000000001111111111111111",
+       "bin"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "Icarus Verilog + GTKWave",
+     "h": 0.52,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "reset? enable? the jump from 15 to 0?",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "run": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 1.9,
+     "m": "chip18",
+     "s": 0.85,
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1
+       },
+       70
+      ],
+      [
+       "0.2",
+       {
+        "u": 2
+       },
+       60
+      ],
+      [
+       "0.3",
+       {
+        "u": 3
+       },
+       80
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "read": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 3.6,
+     "t": "cells",
+     "h": 0.5,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 2.6,
+     "t": "slack",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 1.6,
+     "t": "area",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 0.6000000000000001,
+     "t": "power",
+     "h": 0.5,
+     "c": "hex",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": -0.3999999999999999,
+     "t": "DRC, LVS",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 3.6,
+     "t": "how many, which ones?",
+     "h": 0.46,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 2.6,
+     "t": "positive? setup and hold",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 1.6,
+     "t": "how full is the floor?",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 0.6000000000000001,
+     "t": "switching and leaking",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": -0.3999999999999999,
+     "t": "zero errors?",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "play": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "knob",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 3.1,
+     "t": "a faster clock: when does it break?",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 1.9,
+     "t": "a fuller floor: can it still route?",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 0.7,
+     "t": "32 bits instead of 4",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "bus": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.2,
+     "y": 2.0,
+     "m": "round",
+     "s": 0.5,
+     "u": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 3.2,
+     "t": "Tiny Tapeout",
+     "h": 0.62,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 2.0,
+     "t": "many small designs, one chip",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 0.8,
+     "t": "check price and dates on its page",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "show": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "laptop",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 3.1,
+     "t": "what, why, how",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 1.9,
+     "t": "picture of the layout",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 0.7,
+     "t": "what went wrong, and how you fixed it",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "ladder": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.1,
+     "m": "roadm",
+     "s": 0.95,
+     "names": [
+      "blinker",
+      "UART",
+      "FIFO",
+      "small CPU",
+      "CPU + UART"
+     ],
+     "cc": [
+      "bin",
+      "oct",
+      "dec",
+      "hex",
+      "red"
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 0.5
+       },
+       60
+      ],
+      [
+       "0.2",
+       {
+        "u": 0.75
+       },
+       50
+      ],
+      [
+       "0.3",
+       {
+        "u": 1
+       },
+       50
+      ]
+     ],
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.0,
+     "y": 2.1,
+     "m": "laptop",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 2.8,
+     "t": "small designs: yes",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 1.5,
+     "t": "8 GB memory, some free disk",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.0,
+     "y": 1.9,
+     "m": "pack",
+     "s": 0.5,
+     "rx": 0.45,
+     "ry": 0.5,
+     "u": 4,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 2.8,
+     "t": "then you find out why",
+     "h": 0.55,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 1.5,
+     "t": "the best story in an interview",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "bulb",
+     "s": 0.45,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "idea",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "small, and finished",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "code",
+     "s": 0.45,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "Verilog",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "and a test",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "chip18",
+     "s": 0.17,
+     "u": 3,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "flow",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "one command",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "magnifier",
+     "s": 0.45,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "reports",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "five questions",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "round",
+     "s": 0.25,
+     "u": 1,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "shuttle",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "a tile for you",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "laptop",
+     "s": 0.45,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "show it",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "with the mistakes",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This isn't a dream any more. A student, with a laptop, can design a real chip, and hold it in the hand some months later. Here's how.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part thirty two. Your own chip, step by step.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "Step one. Take a small idea. A blinker, like ours. |A small music box, a stopwatch, a dice, a UART. |Not a processor. The biggest danger of a first project is, that it never gets finished. Small, and finished, is wonderful.",
+   "cap": "1. Small, and finished"
+  },
+  {
+   "scene": "code",
+   "say": "Step two. Write it in Verilog. You know our example already from part eight. |It has a clock, a reset, and an enable. |Four bits, that count from zero to fifteen. |And the highest bit is connected to the light. Nine lines. Write a small text beside it: what goes in, what comes out. That's your specification.",
+   "cap": "2. Verilog and a short specification"
+  },
+  {
+   "scene": "sim",
+   "say": "Step three. Simulate it. Here you see the clock, the enable, and the light. |You need two free programs: one calculates, and one shows the waves. |And now be mean to your design. What happens at a reset in the middle? Does it stop without enable? Does it jump from fifteen to zero? When we tried our blinker, it counted from zero to fifteen, the light was on from eight to fifteen, and it held still without enable.",
+   "cap": "3. Simulate, and be mean to it"
+  },
+  {
+   "scene": "run",
+   "say": "Step four. Start the flow with one command. First, your code becomes gates. |Then they're placed in rows. |Then the clock gets its tree. |And then the wires are routed. Don't go and drink coffee now. Look into the folder! After every step, there are reports and pictures. That's, where you learn.",
+   "cap": "4. One command, but read every step"
+  },
+  {
+   "scene": "read",
+   "say": "Step five. Be your own boss, and ask five questions. How many cells are there, and which ones? Our blinker had eighteen. |Is the slack positive, for setup and for hold? |How full is the floor? |How much power does it need? |And are D R C and L V S clean, with zero errors? If you can answer these five questions for your own chip, you're better prepared than most people in an interview.",
+   "cap": "5. Cells, slack, area, power, DRC and LVS"
+  },
+  {
+   "scene": "play",
+   "say": "Step six is the best one. Play. |Make the clock faster and faster, until the slack gets negative. Then look, which path it is. |Make the floor fuller, until the router gives up. |Make the counter thirty two bits wide, and look at the long carry chain. Each of these experiments teaches you more than a whole chapter in a book.",
+   "cap": "6. Break it on purpose, and understand why"
+  },
+  {
+   "scene": "bus",
+   "say": "And step seven: make it real. Do you remember the shuttle bus from part sixteen? |There's a project for learners, called Tiny Tapeout. |It puts hundreds of small designs on one chip, and everybody rents a little tile. At the end, you can choose your own design, with switches, and see it run. |The price, the dates, and the rules change with every round. So please look at their page, before you plan. And even without it, your project has its full value: the layout is real.",
+   "cap": "7. Tiny Tapeout: a small tile for everybody"
+  },
+  {
+   "scene": "show",
+   "say": "Step eight. Put it on the internet. |Write, what it does, and why, and how you've tested it. |Show a picture of the layout. Everybody loves it. |And the most important part: write, what went wrong, and how you've fixed it. Because that's, what an interviewer wants to hear. Real engineers talk about their mistakes.",
+   "cap": "8. Show the work, and the mistakes"
+  },
+  {
+   "scene": "ladder",
+   "say": "And afterwards? Climb up the ladder. The blinker. |A UART, and a FIFO. |A small processor. There are open ones in RISC five, and you can read their code. |And then put them together, processor and UART. Now you've built a small system on a chip. If you do all five, you've walked the whole road five times.",
+   "cap": "Blinker, UART, FIFO, CPU, system"
+  },
+  {
+   "scene": "d1",
+   "say": "Is your laptop strong enough? |For small designs, yes. |Eight gigabytes of memory, and some free space on the disk, are fine for the start. And if not, there are ready notebooks in the browser.",
+   "cap": "A normal laptop is enough to start"
+  },
+  {
+   "scene": "d2",
+   "say": "And what, if the real chip doesn't work? |Then you search for the reason. That's exactly the job of bring-up. |And believe me, nobody forgets a candidate, who can tell this story.",
+   "cap": "Even a dead chip teaches you"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A small idea. |Verilog, and a mean test. |The flow, with one command. |Five questions to the reports. |A tile on the shuttle. |And show it to the world. Only one part is left. The interview, and the whole road, once again, in one go.",
+   "cap": ""
+  }
+ ]
+}
