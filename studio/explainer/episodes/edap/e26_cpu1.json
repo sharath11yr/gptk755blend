@@ -1,0 +1,1001 @@
+{
+ "id": "e26",
+ "title": "Our Own Processor, Part 1: The Plan",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "cook": "A cook with a recipe",
+  "parts": "The parts have names",
+  "instr": "One command is 8 bits",
+  "set": "Nine commands are enough",
+  "two": "Two steps, again and again",
+  "code1": "All parts in four lines",
+  "code2": "Step 1: fetch",
+  "code3": "Step 2: execute",
+  "size": "How big is it?",
+  "d1": "Common doubt: why only 16 lines of program?",
+  "d2": "Common doubt: what's RISC-V or ARM, then?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.8,
+     "m": "bigchip",
+     "s": 1.4,
+     "t": "CPU",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.6,
+     "t": "33 lines. And it runs programs.",
+     "h": 0.64,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 26 of 48",
+   "text": "Our Own Processor",
+   "size": 1.15
+  },
+  "cook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 2.6,
+     "m": "book",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.2,
+     "y": 0.8,
+     "t": "recipe = program",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -1.8,
+     "y": 2.6,
+     "m": "finger",
+     "s": 0.8,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -1.8,
+     "y": 0.8,
+     "t": "finger = which line",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 1.8,
+     "y": 2.6,
+     "m": "cook",
+     "s": 1.0,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 0.8,
+     "t": "cook = does it",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": 5.2,
+     "y": 2.6,
+     "m": "shelf",
+     "s": 0.9,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 0.8,
+     "t": "shelf = memory",
+     "h": 0.48,
+     "c": "hex",
+     "at": "0.4"
+    }
+   ]
+  },
+  "parts": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5,
+     "y": 3.9,
+     "m": "finger",
+     "s": 0.75,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5,
+     "y": 2.6,
+     "t": "PC: which line?",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 3.9,
+     "m": "book",
+     "s": 0.75,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.6,
+     "t": "ROM: the program",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5,
+     "y": 3.9,
+     "m": "paper",
+     "s": 0.75,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5,
+     "y": 2.6,
+     "t": "IR: the line in your hand",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5,
+     "y": 0.8999999999999999,
+     "m": "drawers",
+     "s": 0.75,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5,
+     "y": -0.3999999999999999,
+     "t": "A: one number in work",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 0.8999999999999999,
+     "m": "calc",
+     "s": 0.75,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.3999999999999999,
+     "t": "ALU: plus and minus",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5,
+     "y": 0.8999999999999999,
+     "m": "shelf",
+     "s": 0.75,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5,
+     "y": -0.3999999999999999,
+     "t": "RAM: 16 places",
+     "h": 0.46,
+     "c": "hex",
+     "at": "0.6"
+    }
+   ]
+  },
+  "instr": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.9,
+     "t": "0100  0001",
+     "h": 1.2,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -2.2,
+     "y": 2.6,
+     "t": "4 = ADD",
+     "h": 0.66,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -2.2,
+     "y": 1.7,
+     "t": "what to do",
+     "h": 0.48,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 2.6,
+     "t": "1 = place 1",
+     "h": 0.66,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 1.7,
+     "t": "with what",
+     "h": 0.48,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.3,
+     "t": "41 in hex = add what's in place 1",
+     "h": 0.56,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "set": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 3.9,
+     "t": "1 LDI  number → A",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 2.75,
+     "t": "2 LD  RAM → A",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 1.6,
+     "t": "3 ST  A → RAM",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 3.9,
+     "t": "4 ADD  A + RAM",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.75,
+     "t": "5 SUB  A − RAM",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 1.6,
+     "t": "6 JMP  jump",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 3.9,
+     "t": "7 JNC  jump if no carry",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 2.75,
+     "t": "8 OUT  show A",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 1.6,
+     "t": "F HLT  stop",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "with these, you can calculate almost anything",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "two": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.7,
+     "m": "loop",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 3.1,
+     "t": "1. fetch",
+     "h": 0.72,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 2.1,
+     "t": "get the line, finger + 1",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 3.1,
+     "t": "2. execute",
+     "h": 0.72,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 2.1,
+     "t": "do what it says",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.3,
+     "t": "a state machine with two states",
+     "h": 0.54,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "code1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/cpu_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 240,
+     "zs": 2.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       187,
+       448,
+       45,
+       "oct",
+       "names for the commands",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       224,
+       458,
+       27,
+       "dec",
+       "program and shelf",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1169,
+       243,
+       496,
+       27,
+       "bin",
+       "PC, IR, A, carry, run",
+       1
+      ],
+      [
+       "0.4",
+       "0.5",
+       1169,
+       261,
+       391,
+       27,
+       "red",
+       "cut the line into two halves",
+       1
+      ],
+      [
+       "0.5",
+       null,
+       1169,
+       280,
+       371,
+       27,
+       "hex",
+       "load the program from a file",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "code2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/cpu2_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 290,
+     "zs": 2.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       308,
+       189,
+       27,
+       "oct",
+       "0, 1, 0, 1: the two steps",
+       1
+      ],
+      [
+       "0.2",
+       null,
+       1169,
+       345,
+       400,
+       27,
+       "dec",
+       "get the line, finger + 1",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "code3": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/cpu2_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 390,
+     "zs": 2.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       401,
+       285,
+       65,
+       "dec",
+       "carry numbers around",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       457,
+       381,
+       46,
+       "red",
+       "calculate: 9 bits with carry",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1169,
+       495,
+       333,
+       45,
+       "oct",
+       "move the finger",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1169,
+       532,
+       429,
+       46,
+       "bin",
+       "show, or stop",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "size": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.6,
+     "m": "gears",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 3.3,
+     "t": "Yosys says: 414 cells",
+     "h": 0.66,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 2.0,
+     "t": "Arty A7-35T board: 20 800 LUTs",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 0.8,
+     "t": "4004 (1971): about 2300 transistors",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.0,
+     "t": "the right half has 4 bits",
+     "h": 0.56,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.9,
+     "t": "4 bits → 16 places",
+     "h": 0.56,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.5,
+     "t": "want more? make the command wider",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "bigchip",
+     "s": 0.9,
+     "t": "32 bit",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.2,
+     "t": "a list of commands, written down",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.1,
+     "t": "32 registers, not only A",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.0,
+     "t": "the same steps: fetch, execute",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "finger",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "PC",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "which line",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "book",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "ROM",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "the program",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "paper",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "IR",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "what, and with what",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "calc",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "A and ALU",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "the work",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "loop",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "two steps",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "fetch, execute",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "train",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "jump",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "a new PC",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "There's a processor in your phone, in your car, and in your washing machine. For most people, it's pure magic. |After these two parts, it won't be magic any more. We'll build one. In thirty three lines. And it will run a real program.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part twenty six. Our own processor. |First the plan, and all its parts.",
+   "cap": ""
+  },
+  {
+   "scene": "cook",
+   "say": "Imagine a cook, who knows nothing. Only how to read, line by line. |There's a recipe. That's the program. |A finger shows the line, where we are. |The cook reads the line, and does exactly what it says. Then the finger moves on to the next line. |And there's a shelf, where things can be put down. That's a processor. Nothing more! It's only incredibly fast.",
+   "cap": "Read a line, do it, next line"
+  },
+  {
+   "scene": "parts",
+   "say": "Let's give everything its real name. |The finger is called program counter. P C. |The recipe is in a ROM. |The line, that we've just read, is in the instruction register. I R. |The number, that we're working with, is in A. The accumulator. |The calculator is our A L U. |And the shelf is the RAM. You've already built every single one of them!",
+   "cap": "PC, ROM, IR, A, ALU, RAM"
+  },
+  {
+   "scene": "instr",
+   "say": "How does a line look in the recipe? It's only a number. Eight bits. |The left four bits say, what to do. Four means add. |The right four bits say, with what. Here, the number in place one. |So forty one in hex means, add what's in place one. That's machine language. And you can read it now!",
+   "cap": "left 4 bits: what · right 4 bits: with what"
+  },
+  {
+   "scene": "set",
+   "say": "Our processor only knows nine commands. |Three of them carry numbers around. A fixed number to A. From the RAM to A. And from A to the RAM. |Then plus, minus, and jump. Jump means, put the finger on another line. |The next one only jumps, if there was no carry. That's how a processor makes a decision! Then show the number, and stop. |That's all. And big processors? They've got more commands, and they're wider. But the idea is the same.",
+   "cap": "Move, calculate, jump, show"
+  },
+  {
+   "scene": "two",
+   "say": "And what does it do all day? Only two steps. |Fetch. Get the line from the ROM, and move the finger on. |Execute. Do, what it says. |And then again. Fetch, execute, fetch, execute. So it's a state machine with two states. One flip-flop is enough for that. In our code, it's called run.",
+   "cap": "fetch → execute → fetch → …"
+  },
+  {
+   "scene": "code1",
+   "say": "Now look at the code. You'll recognize everything. |The commands get names, like our states. |Here are the two memories, with sixteen places each. |And here are all the registers. Program counter, instruction register, A, the carry, and run. |This line cuts the command into two halves. What to do, and with what. |And this one reads the program from a file.",
+   "cap": "You know every line already"
+  },
+  {
+   "scene": "code2",
+   "say": "Here comes the first step. |Run changes in every clock. Zero, one, zero, one. |When it's zero, we fetch. The line, where the finger points, goes into the instruction register. And at the same time, the finger moves on. Because of the arrow, we still get the old line. You see, how important that arrow is!",
+   "cap": "ir <= rom[pc]; pc <= pc + 1"
+  },
+  {
+   "scene": "code3",
+   "say": "And the second step is one big case. That's your decoder. One line for each command. |Load and store only carry numbers around. |Add and subtract calculate. The ninth bit goes into the carry. |And jump? It simply writes a new number into the program counter. That's the whole secret of a jump! The next one only does it, if carry is zero. |Out shows the number. And halt stops everything.",
+   "cap": "A jump = a new number in the PC"
+  },
+  {
+   "scene": "size",
+   "say": "How big is our processor? |We asked Yosys. Four hundred fourteen cells, and most of that is for the memory. |On the Arty board, there's room for many of them. That FPGA has got more than twenty thousand look up tables. |The first processor on one chip, that you could buy, came in nineteen seventy one. The Intel four thousand four. It had about two thousand three hundred transistors. So ours is a real member of the family.",
+   "cap": "414 cells"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Why can it only have sixteen lines? |Because the address is in the command, and there are only four bits left for it. |If you want more, make the command sixteen bits wide. Then you have twelve bits for the address, and four thousand ninety six places. That's why real processors have commands with sixteen or thirty two bits.",
+   "cap": "Wider commands = more memory"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. And what are RISC five and ARM? |They are lists of commands, that everybody can look up. Just like our little list, only longer. |RISC five has got thirty two registers, and not only one A. |But inside, the same thing happens. Fetch, and execute. You've understood the core of it.",
+   "cap": "An agreed list of commands"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The program counter shows the line. |The program is in the ROM. |The instruction register holds the command. It says what, and with what. |A and the A L U do the work. |There are only two steps. Fetch and execute. |And a jump is a new number in the program counter. Now we only need a program!",
+   "cap": ""
+  }
+ ]
+}

@@ -1,0 +1,955 @@
+{
+ "id": "e25",
+ "title": "Project: Digital Clock",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "bcd": "People want digits",
+  "block": "One block, three times",
+  "code1": "The block",
+  "carry": "The small wire that does everything",
+  "wrong": "What beginners do",
+  "tb": "Test a whole day",
+  "log": "Midnight",
+  "wave": "9:59 → 10:00",
+  "real": "Onto a real board",
+  "d1": "Common doubt: how do I set the time?",
+  "d2": "Common doubt: does dividing cost a lot?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.0,
+     "t": "23:59:59",
+     "h": 1.7,
+     "c": "red",
+     "till": "0.1",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.0,
+     "t": "00:00:00",
+     "h": 1.7,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "six digits have to change in one moment",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 25 of 48",
+   "text": "Project: Digital Clock",
+   "size": 1.1
+  },
+  "bcd": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.0,
+     "t": "59 in binary: 111011",
+     "h": 0.62,
+     "c": "oct",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.7,
+     "t": "but the display needs a 5 and a 9",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.4,
+     "t": "0101   1001",
+     "h": 0.9,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "BCD: 4 bits for each digit",
+     "h": 0.54,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "block": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": 5,
+     "y": 2.7,
+     "m": "counter",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5,
+     "y": 0.9,
+     "t": "seconds: up to 59",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.7,
+     "m": "counter",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.9,
+     "t": "minutes: up to 59",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": -5,
+     "y": 2.7,
+     "m": "counter",
+     "s": 1.0,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -5,
+     "y": 0.9,
+     "t": "hours: up to 23",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       3.4,
+       2.7
+      ],
+      [
+       1.6,
+       2.7
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -1.6,
+       2.7
+      ],
+      [
+       -3.4,
+       2.7
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.3,
+     "t": "full? give one to the next",
+     "h": 0.54,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "code1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/clock_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 230,
+     "zs": 2.05,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       131,
+       640,
+       27,
+       "oct",
+       "TOP: how far to count",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       187,
+       468,
+       27,
+       "dec",
+       "are both digits at the end?",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1169,
+       280,
+       429,
+       27,
+       "red",
+       "at the end: back to 00",
+       1
+      ],
+      [
+       "0.4",
+       "0.5",
+       1169,
+       299,
+       583,
+       27,
+       "hex",
+       "9 → 0, and the other digit + 1",
+       1
+      ],
+      [
+       "0.5",
+       null,
+       1169,
+       317,
+       275,
+       27,
+       "bin",
+       "otherwise: plus one",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "carry": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/clock_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 300,
+     "zs": 2.05,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       205,
+       304,
+       27,
+       "bin",
+       "step now, and at the end",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       429,
+       554,
+       46,
+       "oct",
+       "seconds: carry goes to m",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1169,
+       467,
+       583,
+       45,
+       "dec",
+       "minutes: step is m",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1169,
+       504,
+       640,
+       46,
+       "hex",
+       "hours: step is h",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "wrong": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.0,
+     "t": "always @(posedge carry)",
+     "h": 0.72,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 2.0,
+     "m": "no",
+     "s": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0.6,
+     "y": 2.4,
+     "t": "a second clock, a little late",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 0.4,
+     "m": "ok",
+     "s": 0.8,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.6,
+     "y": 0.5,
+     "t": "one clock for all, plus an enable",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "tb": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/clock_w.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 260,
+     "zs": 1.95,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       187,
+       535,
+       27,
+       "dec",
+       "one tick in every clock",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       280,
+       437,
+       27,
+       "oct",
+       "all seconds of a day",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       340,
+       336,
+       525,
+       64,
+       "bin",
+       "calculate the right time",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/clock_r.jpg",
+     "w": 14.3,
+     "zx": 640,
+     "zy": 870,
+     "zs": 1.85,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       842,
+       236,
+       27,
+       "oct",
+       "the first minute",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       311,
+       887,
+       236,
+       27,
+       "dec",
+       "one second before",
+       "r"
+      ],
+      [
+       "0.3",
+       "0.4",
+       311,
+       909,
+       374,
+       27,
+       "red",
+       "midnight!",
+       "r"
+      ],
+      [
+       "0.4",
+       null,
+       311,
+       932,
+       474,
+       27,
+       "bin",
+       "not one mistake",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "wave": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 3.518307291666666,
+     "src": "edap/clock_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 279.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       669,
+       409,
+       164,
+       41,
+       "dec",
+       "00:09:59",
+       1
+      ],
+      [
+       "0.2",
+       null,
+       832,
+       409,
+       164,
+       41,
+       "bin",
+       "00:10:00, in one step",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 559,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "real": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 2.6,
+     "m": "clockgen",
+     "s": 0.8,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 0.9,
+     "t": "100 million → 1 tick",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -1.8,
+     "y": 2.6,
+     "m": "bigchip",
+     "s": 0.7,
+     "t": "clock",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -1.8,
+     "y": 0.9,
+     "t": "our clock",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 1.8,
+     "y": 2.6,
+     "m": "bigchip",
+     "s": 0.7,
+     "t": "7 seg",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 0.9,
+     "t": "part 11",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": 5.4,
+     "y": 2.6,
+     "m": "counter",
+     "s": 0.9,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.4,
+     "y": 0.9,
+     "t": "you can read it",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "finger",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.0,
+     "t": "button → debounce → edge",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.8,
+     "t": ".step(m | set_min)",
+     "h": 0.62,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "calc",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.1,
+     "t": "TOP / 10: only once, by the tool",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.9,
+     "t": "signal / 10: a lot of hardware",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "counter",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "BCD",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "one digit, 4 bits",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "loop",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "reuse",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "one block, three times",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "bell",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "carry",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "full: one to the next",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "clockgen",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "one clock",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "for everybody",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "a whole day",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "tested in a moment",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "wrench",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "small parts",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "make a big machine",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "One second before midnight. Everybody is waiting. |And now! |All six digits change at the same moment. If only one of them is late, the clock shows nonsense. Let's build it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part twenty five. The digital clock. |Small blocks become a big machine.",
+   "cap": ""
+  },
+  {
+   "scene": "bcd",
+   "say": "A counter would count in binary. Fifty nine would be one one one, zero one one. |But on the display, we need a five and a nine. Two separate digits. |So we count with digits from the beginning. Four bits for the five, and four bits for the nine. |This is called B C D. Binary coded decimal. It wastes a few bits, but it's very easy to show.",
+   "cap": "BCD: every digit has its own 4 bits"
+  },
+  {
+   "scene": "block",
+   "say": "Now think before you write. What do we need? |Something, that counts from zero to fifty nine. Those are the seconds. |For the minutes, we need the same thing again. |And for the hours, it's almost the same, only up to twenty three. |So we write one block, and use it three times. And when a block is full, it gives one to the next. Like your adders. Like the wheels in an old car.",
+   "cap": "Write once, use three times"
+  },
+  {
+   "scene": "code1",
+   "say": "Here's the block. |The parameter TOP says, how far it counts. |Last is true, when both digits are at the end. Fifty nine divided by ten is five. And the rest is nine. These two numbers are calculated by the tool, before anything runs. |If a step comes at the end, go back to zero zero. |If only the right digit is nine, it goes to zero, and the left one gets one more. |And otherwise, just add one to the right digit.",
+   "cap": "last? 00 · nine? next digit · else + 1"
+  },
+  {
+   "scene": "carry",
+   "say": "And this line is the secret. |Carry is one, if a step comes, and we're at the end. Look, it's only a wire, and not a flip-flop. So it's there in the same clock. |The carry of the seconds goes to the wire M. |And M is the step of the minutes. |Their carry is the step of the hours. So at midnight, the signal runs through all three blocks, before the next clock edge comes. And then, all of them change together.",
+   "cap": "carry = a wire → all change at one edge"
+  },
+  {
+   "scene": "wrong",
+   "say": "Many beginners write it like this. They use the carry as a clock for the minutes. |It works in the simulation. But in a real chip, that's a second clock, a little later than the first one. And then strange things happen. |The rule is, one clock for everybody. And an enable, that says, now it's your turn. Write this rule on your wall.",
+   "cap": "One clock everywhere, use enables"
+  },
+  {
+   "scene": "tb",
+   "say": "How do you test a clock? You don't want to wait for a day. |So we give it a tick in every clock. Now a second only takes ten steps. |And then we go through all eighty six thousand four hundred seconds of a day. |For each one, the test calculates the right time in another way, by dividing. And it compares all six digits.",
+   "cap": "86 400 seconds, all of them checked"
+  },
+  {
+   "scene": "log",
+   "say": "And here's the log. |After sixty seconds, the first minute is full. |One second before midnight. |And there it is. All six digits are zero. |And the whole day is right. Zero wrong seconds.",
+   "cap": "23:59:59 → 00:00:00"
+  },
+  {
+   "scene": "wave",
+   "say": "In the waves, you can see one of these jumps. |Nine minutes and fifty nine seconds. |And at the next edge, ten minutes. Three digits have changed at once, and there's nothing strange in between. And do you see, how nice B C D is? In hex, you can simply read the time!",
+   "cap": "BCD in hex = you can read the time"
+  },
+  {
+   "scene": "real",
+   "say": "What's missing for a real clock on your desk? |A tick once per second. That's the counter from part thirteen. |Then comes our clock. |And then the seven segments from part eleven, for every digit. You've already built all of these pieces! That's how big things are made. You put small things together, that you can trust.",
+   "cap": "tick → clock → 7 segments"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. How do I set the clock? |With a button for the minutes. Through the debouncer and the edge detector, so it's exactly one pulse. |And then you put an OR in front of the step. Either the seconds are full, or somebody presses the button. Be careful, if both come in the same clock, one of them is lost. But for setting a clock, nobody will notice.",
+   "cap": "step = carry OR button"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. There's a division in the code. Isn't that expensive? |Not here. TOP is a fixed number. So the tool calculates it once, and builds in the result. |But if you divide a signal, that changes, you get a lot of gates. In the testbench, that doesn't matter at all. There, nothing is ever built.",
+   "cap": "Constants are free, signals are not"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |B C D gives every digit its own four bits. |Write a block once, and use it three times. |The carry says, now it's your turn. |There's only one clock for everybody. |In a simulation, a day is over in a moment. |And big machines are made of small ones. Now we're ready for the biggest one. We build a processor.",
+   "cap": ""
+  }
+ ]
+}

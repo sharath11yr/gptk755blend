@@ -1,0 +1,944 @@
+{
+ "id": "e27",
+ "title": "Our Own Processor, Part 2: It Runs!",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "First on paper",
+  "prog1": "The program",
+  "asm": "Translate one line yourself",
+  "file": "How to put the file in",
+  "w1": "Clock by clock: the first line",
+  "w2": "The first number appears",
+  "w3": "It calculates",
+  "jump": "And it jumps",
+  "log": "And here it comes",
+  "think": "Think about this for a moment",
+  "your": "Your turn",
+  "d1": "Common doubt: it only prints x?",
+  "d2": "Common doubt: how do real ones get so fast?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.4,
+     "t": "0 1 1 2 3 5 8 13 …",
+     "h": 1.1,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.6,
+     "t": "each number is the sum of the two before",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.4,
+     "t": "our own processor will calculate it",
+     "h": 0.54,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 27 of 48",
+   "text": "It Runs a Program",
+   "size": 1.15
+  },
+  "idea": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.2,
+     "t": "a = 0     b = 1",
+     "h": 0.72,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.1,
+     "t": "show a",
+     "h": 0.62,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.1,
+     "t": "t = a + b",
+     "h": 0.62,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.1,
+     "t": "a = b,   b = t",
+     "h": 0.62,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.0,
+     "t": "and again, until it doesn't fit any more",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.4"
+    }
+   ]
+  },
+  "prog1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/prog_w.jpg",
+     "w": 14.3,
+     "zx": 560,
+     "zy": 250,
+     "zs": 2.15,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       131,
+       160,
+       83,
+       "dec",
+       "b = 1, a = 0",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       205,
+       266,
+       46,
+       "bin",
+       "show a",
+       "r"
+      ],
+      [
+       "0.3",
+       "0.4",
+       340,
+       243,
+       264,
+       45,
+       "oct",
+       "t = a + b",
+       "r"
+      ],
+      [
+       "0.4",
+       "0.5",
+       340,
+       280,
+       160,
+       83,
+       "hex",
+       "a = b, b = t",
+       "r"
+      ],
+      [
+       "0.5",
+       null,
+       340,
+       355,
+       160,
+       45,
+       "red",
+       "no carry? again. Else stop",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "asm": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.0,
+     "t": "ADD b",
+     "h": 0.9,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -2.6,
+     "y": 2.6,
+     "t": "ADD = 4",
+     "h": 0.66,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 2.6,
+     "t": "b = place 1",
+     "h": 0.66,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.2,
+     "t": "→ 41",
+     "h": 0.9,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.0,
+     "t": "a program that does this is called an assembler",
+     "h": 0.48,
+     "c": "soft",
+     "at": "0.4"
+    }
+   ]
+  },
+  "file": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/prog_w.jpg",
+     "w": 14.3,
+     "zx": 700,
+     "zy": 180,
+     "zs": 2.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       null,
+       406,
+       71,
+       72,
+       24,
+       "dec",
+       "a new file: click +",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "w1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 2.624557291666666,
+     "src": "edap/cpu_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 399.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       422,
+       457,
+       95,
+       89,
+       "dec",
+       "fetch: 11 comes, PC goes to 1",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       517,
+       553,
+       95,
+       41,
+       "bin",
+       "execute: A = 1",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       612,
+       505,
+       190,
+       41,
+       "oct",
+       "31: store A in b",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 799,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "w2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 2.624557291666666,
+     "src": "edap/cpuz_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 399.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       374,
+       505,
+       190,
+       41,
+       "dec",
+       "20: load a",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       564,
+       505,
+       190,
+       41,
+       "oct",
+       "80: show it",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       658,
+       601,
+       95,
+       89,
+       "bin",
+       "0! The first number",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 799,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "w3": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 2.624557291666666,
+     "src": "edap/cpuz_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 399.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       754,
+       505,
+       190,
+       41,
+       "red",
+       "41: add b",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       848,
+       455,
+       190,
+       41,
+       "bin",
+       "0 + 1 = 1",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       944,
+       505,
+       950,
+       41,
+       "oct",
+       "32 21 30 22 31: everybody moves up",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 799,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "jump": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.6,
+     "m": "train",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.8,
+     "t": "line 12: 74 = JNC 4",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.6,
+     "t": "no carry → PC = 4",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.4,
+     "t": "carry → PC stays 13 → HLT",
+     "h": 0.6,
+     "c": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "log": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/cpu_r.jpg",
+     "w": 14.3,
+     "zx": 660,
+     "zy": 850,
+     "zs": 1.85,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       819,
+       474,
+       27,
+       "bin",
+       "all of them!",
+       "r"
+      ],
+      [
+       "0.2",
+       null,
+       311,
+       842,
+       454,
+       27,
+       "dec",
+       "at 100 MHz: 2.4 µs",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "think": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "bigchip",
+     "s": 1.0,
+     "t": "CPU",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 3.3,
+     "t": "other numbers in the file",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 2.2,
+     "t": "= another program",
+     "h": 0.54,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 0.8,
+     "t": "the hardware stays the same",
+     "h": 0.58,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "your": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.0,
+     "t": "1. count from 0 to 9 and stop",
+     "h": 0.56,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.8,
+     "t": "2. multiply 3 x 5 with ADD",
+     "h": 0.56,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.6,
+     "t": "3. add a new command: XOR",
+     "h": 0.56,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "warn",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.3,
+     "t": "file name: exactly prog.hex?",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.3,
+     "t": "reset: on for at least one edge?",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.1,
+     "t": "look at PC and IR first",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "factory",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.3,
+     "t": "pipeline: many lines at once",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.2,
+     "t": "cache: a small shelf, very near",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.1,
+     "t": "several cores",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "pen",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "paper first",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "a, b and t",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "paper",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "prog.hex",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "the program",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "loop",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "two clocks",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "for each line",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "train",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "jump",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "makes the loop",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "bigchip",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "it runs",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "0 to 144",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "wrench",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "your turn",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "another program",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Zero, one, one, two, three, five, eight, thirteen. Do you see the rule? |Each number is the sum of the two before it. These are the Fibonacci numbers. |And our own processor is going to calculate them. With a program, that we write ourselves.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part twenty seven. It runs! |We write a program, and we follow it, clock by clock.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "First, we do it on paper. We need two numbers. A is zero, and B is one. |Show A. |Add them, and keep the sum in T. |Now everybody moves up. The old B becomes A, and the sum becomes B. |And again. Until the sum doesn't fit into eight bits any more. Then the carry comes, and we stop.",
+   "cap": "show a · t = a + b · a = b · b = t"
+  },
+  {
+   "scene": "prog1",
+   "say": "And this is the same as a program. On the left, there's the number for the processor. Behind the two slashes, there's our note for people. |The first four lines put a one into B, and a zero into A. |Load A, and show it. |Add B, and store it in T. |Then B goes to A, and T goes to B. |And if there was no carry, jump back to line four. Otherwise, stop. Fourteen lines. That's the whole program.",
+   "cap": "11 31 10 30 20 80 41 32 …"
+  },
+  {
+   "scene": "asm",
+   "say": "Let's translate one of these lines together. Add B. |Add is command number four. |And we've put B into place one. |So it's four, one. That's the forty one in our file. |For bigger programs, nobody does this by hand. There's a tool for it, called an assembler. And a compiler translates from C. But in the end, it's always numbers like these.",
+   "cap": "ADD b → 4 and 1 → 41"
+  },
+  {
+   "scene": "file",
+   "say": "How does the program get into the processor? |In the playground, click on the small plus, next to the testbench. Give the file the name prog, dot, hex. And paste the numbers. The processor reads it with dollar read mem H, at the very beginning. The name has to be exactly the same. If it's not, you'll only see X.",
+   "cap": "+ → prog.hex → $readmemh"
+  },
+  {
+   "scene": "w1",
+   "say": "And now the moment, that we've been waiting for. Switch on the power. |At fifteen, the first fetch. Eleven goes into the instruction register. And the program counter goes to one. |At twenty five, execute. Load the number one. And look, A is one! |Then the next line comes. Thirty one. Store A in place one. And so on, line by line. One line always takes two clocks.",
+   "cap": "odd step: fetch · next step: execute"
+  },
+  {
+   "scene": "w2",
+   "say": "A bit later. Now we're in the loop. |Twenty. That's load, from place zero. That's our number A. |Eighty. Show it. |And there it is. Out is zero, and show is one, for exactly one clock. Our processor has just said its first word!",
+   "cap": "The first output: 0"
+  },
+  {
+   "scene": "w3",
+   "say": "And now it calculates. |Forty one. Add, what's in place one. |And A becomes one. Zero plus one. The A L U has done its work. |Then five lines, that only carry numbers around. Store in T, load B, store in A, load T, store in B. A normal processor also spends a lot of its time with carrying things around.",
+   "cap": "41 → A = 0 + 1"
+  },
+  {
+   "scene": "jump",
+   "say": "At the end of the loop, there's the jump. Seventy four. |It means, if there's no carry, go to line four. |As long as the numbers are small, the program counter is set back to four. And the loop starts again. |But at some point, the sum is larger than two hundred fifty five. Then there's a carry. It doesn't jump, and goes on to line thirteen. And that says, halt.",
+   "cap": "A loop = a jump back"
+  },
+  {
+   "scene": "log",
+   "say": "Now we let it run to the end. |Zero, one, one, two, three, five, eight, thirteen, twenty one, thirty four, fifty five, eighty nine, a hundred forty four. It's alive! |And it stopped by itself, after two hundred forty three clocks. With a hundred megahertz, that would take less than three millionths of a second.",
+   "cap": "0 … 144, in 243 clocks"
+  },
+  {
+   "scene": "think",
+   "say": "And now think about it for a moment. |If you change the numbers in the file, it does something completely different. It can count. It can multiply. |And you don't change a single gate. That's the difference between hardware and software. And you've just built the bridge between them.",
+   "cap": "Same hardware, another program"
+  },
+  {
+   "scene": "your",
+   "say": "Now it's your turn. Here are three ideas. |Write a program, that counts from zero to nine, and then stops. |Multiply three times five. You don't have a command for it, but you can add several times. |And if that was too easy, build in a new command. Number nine is still free. You only need one more line in the case.",
+   "cap": "Try it, before you go on"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. I only see X, or nothing at all. |First, check the name of the file. Then the reset. It has to be on, while at least one clock edge comes. |And then look at the program counter and the instruction register in the waves. If the P C is right, and I R is X, the program wasn't loaded.",
+   "cap": "PC fine, IR = x → file missing"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Why are real processors so much faster? |They work like a factory line. While one command is executed, the next one is already being fetched. |They keep important things in a small memory, very close by. |And there are several of them on one chip. But each one of them still does, what ours does.",
+   "cap": "Pipeline, cache, cores"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Write the idea on paper first. |The program is a file with numbers. |Every line takes two clocks. |A jump makes the loop. |And our processor really runs! |Change the file, and it does something else. If you've come this far, you can be proud. From now on, we learn to find mistakes.",
+   "cap": ""
+  }
+ ]
+}

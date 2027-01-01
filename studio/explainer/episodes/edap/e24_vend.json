@@ -1,0 +1,847 @@
+{
+ "id": "e24",
+ "title": "Project: Vending Machine",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "wish": "The wishes first",
+  "two": "Two ways to think",
+  "code1": "What's the coin worth?",
+  "code2": "Three cases",
+  "tb": "People in front of the machine",
+  "wave": "Clock by clock",
+  "log1": "The same in words",
+  "law": "A law that must always be true",
+  "log2": "A thousand coins",
+  "d1": "Common doubt: a coin and cancel, in the same clock?",
+  "d2": "Common doubt: two kinds of drinks?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "money",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.5,
+     "m": "bigchip",
+     "s": 0.8,
+     "t": "?",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.5,
+     "m": "oven",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.1,
+     "t": "coins in, tea out, and the right change",
+     "h": 0.56,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 24 of 48",
+   "text": "Project: Vending Machine",
+   "size": 0.9
+  },
+  "wish": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.2,
+     "t": "one tea costs 20",
+     "h": 0.56,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.1,
+     "t": "coins: 5, 10 and 20",
+     "h": 0.56,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.0,
+     "t": "too much? give change",
+     "h": 0.56,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.9,
+     "t": "cancel? give everything back",
+     "h": 0.56,
+     "c": "red",
+     "at": "0.4"
+    }
+   ]
+  },
+  "two": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 4.0,
+     "t": "as states",
+     "h": 0.62,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 2.9,
+     "t": "0 → 5 → 10 → 15 → tea",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 4.0,
+     "t": "as a number",
+     "h": 0.62,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 2.9,
+     "t": "sum = sum + coin",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "price 200? the number still works",
+     "h": 0.54,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "code1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/vend_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 250,
+     "zs": 2.05,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       205,
+       170,
+       27,
+       "oct",
+       "money inside",
+       1
+      ],
+      [
+       "0.2",
+       null,
+       1169,
+       261,
+       218,
+       102,
+       "dec",
+       "coin 1, 2, 3 → 5, 10, 20",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "code2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/vend_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 360,
+     "zs": 2.05,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       392,
+       247,
+       27,
+       "soft",
+       "normally: nothing comes out",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       429,
+       525,
+       27,
+       "red",
+       "cancel: everything back",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1169,
+       448,
+       496,
+       46,
+       "bin",
+       "enough: tea and change",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1169,
+       504,
+       247,
+       27,
+       "dec",
+       "not enough: keep it",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "tb": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/vend_w.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 290,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       336,
+       429,
+       102,
+       "oct",
+       "a task: put in one coin",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       485,
+       437,
+       46,
+       "dec",
+       "10 + 5 + 10, then 20",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       340,
+       523,
+       420,
+       45,
+       "red",
+       "5 + 10, then cancel",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "wave": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 2.803307291666666,
+     "src": "edap/vend_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 375.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       564,
+       457,
+       355,
+       41,
+       "dec",
+       "10, then 15",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       919,
+       505,
+       177,
+       89,
+       "bin",
+       "25 is enough: tea, 5 back",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1096,
+       505,
+       177,
+       89,
+       "oct",
+       "20: tea again, 0 back",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1628,
+       553,
+       177,
+       89,
+       "red",
+       "cancel: 15 back",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 751,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/vend_r.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 890,
+     "zs": 1.85,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       232,
+       818,
+       210,
+       72,
+       "dec",
+       "customer 1",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       311,
+       887,
+       146,
+       27,
+       "bin",
+       "customer 2",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       311,
+       954,
+       364,
+       27,
+       "red",
+       "customer 3",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "law": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 3.0,
+     "m": "scale",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.0,
+     "t": "money in = 20 x teas + money back",
+     "h": 0.64,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "no matter, what anybody does!",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "log2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/vend_r.jpg",
+     "w": 14.3,
+     "zx": 640,
+     "zy": 940,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       977,
+       366,
+       27,
+       "dec",
+       "after 1000 random coins",
+       "r"
+      ],
+      [
+       "0.2",
+       null,
+       311,
+       999,
+       464,
+       27,
+       "bin",
+       "zero: not one coin lost",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "bug",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.2,
+     "t": "cancel is asked first",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.1,
+     "t": "the new coin is swallowed!",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 0.8,
+     "t": "better: back <= sum + v",
+     "h": 0.56,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "switches",
+     "s": 0.9,
+     "t": "1",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.0,
+     "t": "one more input: choice",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.8,
+     "t": "price = choice ? 30 : 20",
+     "h": 0.58,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "paper",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "wishes",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "always first",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "counter",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "register",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "better than 40 states",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "bell",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "pulse",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "default 0, then on",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "person",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "task",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "play the customer",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "scale",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "invariant",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "no money is lost",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "bug",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "holes",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "what did I not test?",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You put some coins in. |The machine thinks for a moment. |And out comes your tea, and your change. If it's wrong by one coin, somebody gets angry. So this machine must calculate correctly. Always.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part twenty four. The vending machine. |A favourite question in interviews and exams.",
+   "cap": ""
+  },
+  {
+   "scene": "wish",
+   "say": "As always, the wishes come first. |One tea costs twenty. |There are coins of five, ten, and twenty. |If you've paid too much, you get change. |And if you press cancel, you get everything back.",
+   "cap": "First the wishes, then the code"
+  },
+  {
+   "scene": "two",
+   "say": "There are two ways to build it. |In books, you'll mostly find a state machine. One state for each amount. Zero, five, ten, fifteen. |But we could also just remember the sum, in a register. |For a price of two hundred, you'd need forty states. With a number, you only change one value. Both are correct. In an exam, draw the states. In a project, take the number.",
+   "cap": "Small: states · big: a register with the sum"
+  },
+  {
+   "scene": "code1",
+   "say": "Let's go through the code. |Sum is the register. How much money is inside right now? |The coin slot only tells us a small number, one, two, or three. This table turns it into a value. And zero means, no coin. So the value is zero.",
+   "cap": "A table: coin → value"
+  },
+  {
+   "scene": "code2",
+   "say": "And now the work. |First, tea and back are set to zero. So they're only on for one clock, if something happens. You can find this trick in almost every good design. |If somebody presses cancel, give the sum back. |If the old sum and the new coin are enough, give a tea, and the rest as change. |And if it's not enough yet, add the coin to the sum.",
+   "cap": "default 0, then the exception"
+  },
+  {
+   "scene": "tb",
+   "say": "In the test, we play the customers. |A task puts in one coin, and prints, what happens. So later, each coin is only one short command. |The first one pays ten, five, and ten. That's five too much. The second one pays with a twenty. |And the third one puts in fifteen, and then doesn't want it any more.",
+   "cap": "A task makes the test readable"
+  },
+  {
+   "scene": "wave",
+   "say": "Look at the waves. |The sum grows. Ten, then fifteen. |With the next coin, it would be twenty five. That's enough. Tea goes up, and five comes back. And the sum is zero again. |Right after that, somebody pays with a twenty. Tea stays up for a second clock. So that's two teas! |And here, cancel. Fifteen comes back.",
+   "cap": "tea = 1 for two clocks = two teas"
+  },
+  {
+   "scene": "log1",
+   "say": "And in the log, you can read it like a story. |Ten, five, and ten. Tea, and five back. |The next one pays exactly. Zero back. |And the third one changes their mind. Fifteen back.",
+   "cap": "Three customers, three stories"
+  },
+  {
+   "scene": "law",
+   "say": "Now comes the best idea of this part. Is there something, that must always be true? |Yes! The money, that goes in, is the price of all teas, plus the money, that comes back. Money can't disappear. |This is always true, no matter what the customers do. So we don't need to know the right answer for every single coin. We only check this one law. Engineers call it an invariant.",
+   "cap": "Invariant: something that's always true"
+  },
+  {
+   "scene": "log2",
+   "say": "So the test throws in a thousand random coins. |Eleven thousand eight hundred eighty came in. There were five hundred one teas, and one thousand eight hundred sixty went back. |Five hundred one times twenty is ten thousand twenty. Plus one thousand eight hundred sixty. Exactly what came in! Not a single coin is lost.",
+   "cap": "501 x 20 + 1860 = 11880"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. And if somebody presses cancel, in the same moment as a coin falls? |Very good question. Cancel is asked first. So we give back the sum, but the new coin isn't in it. It's swallowed! |Our test never did that, so it didn't find it. The cure is easy. Give back sum plus V. Try it, and write a test for it. That's real engineering.",
+   "cap": "A hole in the test: find it, fix it"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. How do I add a coffee for thirty? |You need one more input. What does the customer want? |And then the price isn't a fixed number any more, but a small mux. Everything else stays the same. That's why we've taken a number, and not states.",
+   "cap": "price = choice ? 30 : 20"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Write down the wishes first. |A register can replace many states. |Set the outputs to zero first, then you get short pulses. |Tasks make a test readable. |Look for a law, that's always true. |And always ask, what did I not test? Next, we build a clock, that you can really read.",
+   "cap": ""
+  }
+ ]
+}
