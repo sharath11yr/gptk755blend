@@ -1,0 +1,9 @@
+module tb;
+  reg [3:0] a, b;
+  adder dut(.a(a), .b(b), .s(s));
+  initial begin
+    a = 7; b = 5; #10;
+    $display("%0d + %0d = %0d", a, b, s);
+    $finish;
+  end
+endmodule

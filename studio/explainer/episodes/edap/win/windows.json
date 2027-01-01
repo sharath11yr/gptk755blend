@@ -937,5 +937,153 @@
 ],
 "from": 85,
 "to": 255
+},
+{
+"id": "esemi_r",
+"tb": "er_tb.v",
+"design": "er_semi.v",
+"tool": "Icarus"
+},
+{
+"id": "emod_r",
+"tb": "er_mod_tb.v",
+"design": "er_good.v",
+"tool": "Icarus"
+},
+{
+"id": "eundecl_r",
+"tb": "er_tb.v",
+"design": "er_undecl.v",
+"tool": "Icarus"
+},
+{
+"id": "ereg_r",
+"tb": "er_tb.v",
+"design": "er_reg.v",
+"tool": "Icarus"
+},
+{
+"id": "eport_r",
+"tb": "er_port_tb.v",
+"design": "er_good.v",
+"tool": "Icarus"
+},
+{
+"id": "eend_r",
+"tb": "er_end_tb.v",
+"design": "er_good.v",
+"tool": "Icarus"
+},
+{
+"id": "eimpl_r",
+"tb": "er_impl_tb.v",
+"design": "er_good.v",
+"tool": "Icarus"
+},
+{
+"id": "xz_r",
+"tb": "xz_tb.v",
+"design": "xz.v",
+"tool": "Icarus"
+},
+{
+"id": "wdog_r",
+"tb": "wdog_tb.v",
+"design": "none.v",
+"tool": "Icarus"
+},
+{
+"id": "nofin_w",
+"tb": "nofin_tb.v",
+"design": "none.v",
+"tool": "Icarus",
+"hidelog": 1,
+"log": ""
+},
+{
+"id": "xz_v",
+"tb": "xz_tb.v",
+"design": "xz.v",
+"wave": [
+"tb.clk",
+"tb.a",
+"tb.b",
+"tb.y",
+"tb.z",
+"tb.n"
+],
+"radix": "bin"
+},
+{
+"id": "hang2_w",
+"tb": "hang2_tb.v",
+"design": "none.v",
+"tool": "Icarus",
+"hidelog": 1,
+"log": ""
+},
+{
+"id": "hang_r",
+"tb": "hang_tb.v",
+"design": "none.v",
+"tool": "Icarus"
+},
+{
+"id": "lint_r",
+"tb": "empty_tb.v",
+"design": "lint_demo.v",
+"tool": "Verilator",
+"cmd": "verilator --lint-only -Wall -Wno-DECLFILENAME design.sv 2>&1 | grep -v -e 'For warning' -e 'lint_off' -e Exiting",
+"nocmd": 1
+},
+{
+"id": "ver_r",
+"tb": "alu_tb.v",
+"design": "alu.v",
+"tool": "Verilator",
+"cmd": "verilator --binary --trace -Wno-fatal --timescale 1ns/1ns --top-module tb design.sv testbench.sv -o sim >/dev/null 2>&1; ./obj_dir/sim",
+"nocmd": 1
+},
+{
+"id": "ysand_r",
+"tb": "empty_tb.v",
+"design": "and2.v",
+"tool": "Yosys",
+"cmd": "yosys -q -p 'read_verilog -sv design.sv; synth -top and2; tee -o s.txt stat' >/dev/null 2>&1; grep -v '^$' s.txt | grep -v Printing | grep -v -e public -e memor -e processes",
+"nocmd": 1
+},
+{
+"id": "ysseq_r",
+"tb": "empty_tb.v",
+"design": "seq101.v",
+"tool": "Yosys",
+"cmd": "yosys -q -p 'read_verilog -sv design.sv; synth -top seq101; tee -o s.txt stat' >/dev/null 2>&1; grep -v '^$' s.txt | grep -v Printing | grep -v -e public -e memor -e processes",
+"nocmd": 1
+},
+{
+"id": "yslatch_r",
+"tb": "empty_tb.v",
+"design": "latch.v",
+"tool": "Yosys",
+"cmd": "yosys -q -p 'read_verilog -sv design.sv; synth -top keep; tee -o s.txt stat' >/dev/null 2>&1; grep -v '^$' s.txt | grep -v Printing | grep -v -e public -e memor -e processes",
+"nocmd": 1
+},
+{
+"id": "vhd_w",
+"tb": "counter_tb.vhd",
+"design": "counter.vhd",
+"lang": "VHDL",
+"tool": "GHDL",
+"hidelog": 1,
+"log": ""
+},
+{
+"id": "vhd_r",
+"tb": "counter_tb.vhd",
+"design": "counter.vhd",
+"lang": "VHDL",
+"tool": "GHDL",
+"cmd": "cp design.sv design.vhd; cp testbench.sv testbench.vhd; ghdl -a --std=08 design.vhd testbench.vhd && ghdl -e --std=08 tb && ghdl -r --std=08 tb",
+"nocmd": 1
 }
 ]
