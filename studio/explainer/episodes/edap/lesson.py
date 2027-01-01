@@ -6,7 +6,7 @@ POS = json.loads((H / "win" / "pos.json").read_text())
 def title(n, text, size=1.2): return dict(type="title", over="EDA PLAYGROUND FULL COURSE", sub=f"Part {n} of {PARTS}", text=text, size=size)
 def at(win, text, n=0, pad=8):
     "rectangle of a text in a window; text may be the beginning; n = which one if there are several (-1 = last)"
-    if text[0] == "@" and "-" in text: a, b = text[1:].split("-"); a, b = at(win, "@" + a, 0, pad), at(win, "@" + b, 0, pad); return [a[0], a[1], max(a[2], b[2]), b[1] + b[3] - a[1]]
+    if text[0] == "@" and "-" in text: a, b = text[1:].split("-"); b = ("d" if a[0] == "d" else "") + b.lstrip("d"); a, b = at(win, "@" + a, 0, pad), at(win, "@" + b, 0, pad); return [a[0], a[1], max(a[2], b[2]), b[1] + b[3] - a[1]]
     L = [r for r in POS[win] if r[0] == text] or [r for r in POS[win] if r[0].startswith(text)] or [r for r in POS[win] if text in r[0]]
     assert L, f"no text {text!r} in {win}"; r = L[n]; return [r[1] - pad, r[2] - pad // 2, r[3] + 2 * pad, r[4] + pad]
 def wv(win, sig, t0, t1):

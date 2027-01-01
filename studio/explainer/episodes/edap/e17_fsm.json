@@ -1,0 +1,1128 @@
+{
+ "id": "e17",
+ "title": "The State Machine",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "life": "You know state machines",
+  "plan": "Draw first, then write",
+  "wrong": "And if the wrong bit comes?",
+  "over": "Overlapping",
+  "code1": "States get names",
+  "code2": "One line for each state",
+  "moore": "And the output?",
+  "log": "Follow it in the log",
+  "wave": "Clock by clock",
+  "inside": "What is it made of?",
+  "d1": "Common doubt: how many flip-flops do I need?",
+  "d2": "Common doubt: my machine hangs!",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.5,
+     "m": "safe",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.9,
+     "t": "1  …  0  …  1",
+     "h": 1.0,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.2,
+     "t": "click. open.",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 17 of 40",
+   "text": "The State Machine",
+   "size": 1.15
+  },
+  "life": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.5,
+     "m": "train",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 0.6,
+     "t": "train: stop, ride, stop",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.5,
+     "m": "bucket",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.6,
+     "t": "washing: fill, turn, empty",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.0,
+     "y": 2.5,
+     "m": "counter",
+     "s": 0.9,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 0.6,
+     "t": "lift: which floor?",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "where am I?  what happens?  where do I go?",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "plan": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 2.9,
+     "m": "chip",
+     "s": 0.72,
+     "t": "IDLE",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 1.5,
+     "t": "nothing yet",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": -1.8,
+     "y": 2.9,
+     "m": "chip",
+     "s": 0.72,
+     "t": "S1",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -1.8,
+     "y": 1.5,
+     "t": "seen: 1",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 1.8,
+     "y": 2.9,
+     "m": "chip",
+     "s": 0.72,
+     "t": "S10",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.5,
+     "t": "seen: 1 0",
+     "h": 0.4,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 5.4,
+     "y": 2.9,
+     "m": "chip",
+     "s": 0.72,
+     "t": "S101",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.4,
+     "y": 1.5,
+     "t": "seen: 1 0 1",
+     "h": 0.4,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -4.45,
+       2.9
+      ],
+      [
+       -2.75,
+       2.9
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -0.8500000000000001,
+       2.9
+      ],
+      [
+       0.8500000000000001,
+       2.9
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       2.75,
+       2.9
+      ],
+      [
+       4.45,
+       2.9
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 3.4,
+     "t": "1",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 3.4,
+     "t": "0",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 3.4,
+     "t": "1",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "hit = 1 only in the last one",
+     "h": 0.54,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "wrong": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.2,
+     "t": "in S10 (seen: 1 0) comes a 0",
+     "h": 0.56,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.2,
+     "t": "1 0 0: no use → back to IDLE",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.8,
+     "t": "in S1 (seen: 1) comes a 1",
+     "h": 0.56,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.8,
+     "t": "the new 1 can be the beginning → stay in S1",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "over": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.6,
+     "t": "1  0  1  0  1",
+     "h": 1.2,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -1.5,
+     "y": 2.2,
+     "t": "1 0 1",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.5,
+     "y": 1.4,
+     "t": "1 0 1",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "the middle 1 counts twice",
+     "h": 0.54,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "code1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/seq_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 230,
+     "zs": 2.05,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       168,
+       525,
+       27,
+       "oct",
+       "names instead of numbers",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       187,
+       151,
+       27,
+       "dec",
+       "the memory: where am I?",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1169,
+       224,
+       237,
+       27,
+       "red",
+       "reset: to the beginning",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "code2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/seq_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 260,
+     "zs": 2.05,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       261,
+       314,
+       27,
+       "soft",
+       "1: one step on",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       280,
+       304,
+       27,
+       "oct",
+       "0: one step on, 1: stay",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1169,
+       299,
+       333,
+       27,
+       "dec",
+       "1: hit! 0: back",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1169,
+       317,
+       304,
+       27,
+       "bin",
+       "0: '10' is already there",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "moore": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/seq_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 290,
+     "zs": 2.05,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       null,
+       1169,
+       355,
+       275,
+       27,
+       "bin",
+       "only the state decides",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/seq_r.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 880,
+     "zs": 1.85,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       842,
+       226,
+       27,
+       "oct",
+       "seen: 1",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       311,
+       864,
+       226,
+       27,
+       "dec",
+       "seen: 1 0",
+       "r"
+      ],
+      [
+       "0.3",
+       "0.4",
+       311,
+       887,
+       226,
+       27,
+       "bin",
+       "hit!",
+       "r"
+      ],
+      [
+       "0.4",
+       null,
+       311,
+       1044,
+       444,
+       27,
+       "bin",
+       "three of them",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "wave": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 2.9820572916666666,
+     "src": "edap/seq_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 351.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       541,
+       457,
+       225,
+       89,
+       "oct",
+       "1 at 25: state 1",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       917,
+       457,
+       150,
+       137,
+       "bin",
+       "state 3: hit",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1217,
+       457,
+       150,
+       137,
+       "dec",
+       "only two clocks later: hit",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1368,
+       505,
+       150,
+       41,
+       "red",
+       "a 1 again: state 1, not 0",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 703,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "inside": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 3.0,
+     "m": "drawers",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.4,
+     "t": "state: flip-flops",
+     "h": 0.48,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -5.2,
+     "y": 3.0,
+     "m": "gears",
+     "s": 0.9,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.2,
+     "y": 1.4,
+     "t": "gates: where to go next?",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.8,
+       3.0
+      ],
+      [
+       -1.5,
+       3.0
+      ]
+     ],
+     "w": 0.06,
+     "c": "oct",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 5.2,
+     "y": 3.0,
+     "m": "leds",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.2,
+     "y": 1.4,
+     "t": "gates: what to show?",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.5,
+       3.0
+      ],
+      [
+       3.8,
+       3.0
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0,
+       0.9
+      ],
+      [
+       0,
+       0.2
+      ],
+      [
+       -5.2,
+       0.2
+      ],
+      [
+       -5.2,
+       0.9
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.6,
+     "t": "the state goes back to the beginning",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.8,
+     "t": "4 states → 2 bits     5 states → 3 bits",
+     "h": 0.6,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.4,
+     "t": "or one-hot: 1 flip-flop per state",
+     "h": 0.56,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.2,
+     "t": "0001   0010   0100   1000",
+     "h": 0.56,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "warn",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.1,
+     "t": "a state without a way out?",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.0,
+     "t": "no reset?",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 0.8,
+     "t": "put the state into the waves first",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "house",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "state",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "where am I?",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "pen",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "drawing",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "first, always",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "loop",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "overlap",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "use a part again",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "phonebook",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "case",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "one line per state",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "leds",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "Moore",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "output from the state",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "scope",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "waves",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "show the state",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A safe opens only, if the numbers come in the right order. |One. Zero. One. |So it has to remember, how far you've already got. And that's the most important idea in all of chip design.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part seventeen. The state machine. |If you understand only one part of this course, take this one.",
+   "cap": ""
+  },
+  {
+   "scene": "life",
+   "say": "You see state machines every day. |A train is standing, riding, or braking. |A washing machine fills, turns, and empties. |A lift knows, on which floor it is. |They all work in the same way. There's a place, where you are. Something happens. And then you go to another place. These places are called states.",
+   "cap": "State = where am I?"
+  },
+  {
+   "scene": "plan",
+   "say": "We want to find one zero one in a stream of bits. Always make a drawing first. |There are four states. Nothing yet. I've seen a one. I've seen one zero. And I've seen everything. |With the right bit, you go one step to the right. |And only in the last state, we say, hit! So each state is a small sentence. What have I seen so far?",
+   "cap": "Each state is a sentence: what have I seen?"
+  },
+  {
+   "scene": "wrong",
+   "say": "Now comes the part, where most people make mistakes. The wrong bits. |You've seen one zero, and now another zero comes. That's no use. Back to the start. |But what if you've seen a one, and now another one comes? |Don't go back to the start! The new one can be the beginning of a new pattern. So stay where you are. Always ask, can I still use a part of it?",
+   "cap": "Can a part of it still be used?"
+  },
+  {
+   "scene": "over",
+   "say": "Look at these five bits. How many times is one zero one in there? |Here's the first one. |And here's the second one! |The one in the middle belongs to both of them. So after a hit, we don't start again from zero. If a zero comes now, we've already seen one zero.",
+   "cap": "After a hit, a 1 is already there"
+  },
+  {
+   "scene": "code1",
+   "say": "Now into the code. |First, the states get names. Inside, they're only numbers from zero to three. But you can read names. |S is the memory. Two flip-flops, that know, where we are. |And with a reset, we go to the beginning.",
+   "cap": "localparam gives the states names"
+  },
+  {
+   "scene": "code2",
+   "say": "And then, there's one line for each state. The question mark again. Is D one? Then go here, otherwise go there. |In idle. With a one, we go to S one. |In S one. With a one, we stay. With a zero, we go on. |In S one zero. With a one, that's the hit. With a zero, back to the start. |And after the hit. With a zero, we already have one zero. Your drawing and these four lines are the same thing.",
+   "cap": "One state = one line: s <= d ? … : …"
+  },
+  {
+   "scene": "moore",
+   "say": "And the last line makes the output. |Hit is one, when we're in the last state. It only depends on the state, not on the input. This is called a Moore machine. There's also the other kind, Mealy. There, the output also looks at the input. It's one clock faster, but it also lets every disturbance through.",
+   "cap": "Moore: output from the state only"
+  },
+  {
+   "scene": "log",
+   "say": "We send ten bits. Zero, one, zero, one, zero, one, one, zero, one, zero. Count the hits yourself, before you look. |There's the first one. State one. |Zero. State two. |One. State three, hit! |And at the end, it's three hits. Two of them overlap. Did you find all of them?",
+   "cap": "0101011010 → 3 hits"
+  },
+  {
+   "scene": "wave",
+   "say": "And now in the waves. |At twenty five, the first one is seen. The state goes to one. |At forty five, we're in state three, and hit goes up for one clock. |Only two clocks later, the next hit. That's the overlapping one. |And here, another one comes after the hit. We don't fall back to zero, but to state one. Exactly like in the drawing.",
+   "cap": "The state changes only at the edge"
+  },
+  {
+   "scene": "inside",
+   "say": "If you look from above, every state machine has three pieces. In the middle, there's the memory. Where am I? |On the left, there are gates. They work out, where to go next. |On the right, there are gates for the output. |And the state goes back to the left side. A circle, just like in the counter. And yes, a counter is a state machine, too!",
+   "cap": "Next state · memory · output"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. How many bits do I need for my states? |For four states, two bits are enough. For five, you need three. But there's another way. One flip-flop for each state. |This is called one hot. It needs more memory, but less gates, and it's often faster. In an FPGA, tools like to use it. You don't have to do anything.",
+   "cap": "Binary saves bits, one-hot saves gates"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. My state machine hangs somewhere. |Maybe there's a state without a way out. Or the reset is missing, and it never begins. |The first thing to do is always the same. Get the state into the waves. Then you see in one second, where it's stuck.",
+   "cap": "Look at the state in EPWave"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A state says, where you are. |Always draw first. |If the wrong bit comes, maybe you can still use a part. |In the code, there's one line for each state. |A Moore output only looks at the state. |And if it hangs, look at the state in the waves. Now it gets real. We build a crossing with traffic lights.",
+   "cap": ""
+  }
+ ]
+}

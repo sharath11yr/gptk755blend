@@ -1,0 +1,1178 @@
+{
+ "id": "e11",
+ "title": "Decoder, Encoder, and a Number Display",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "The decoder",
+  "code": "One line",
+  "log1": "Like a running light",
+  "mem": "Where you need it",
+  "enc": "The other way: encoder",
+  "prio": "The most important one wins",
+  "log2": "Let's test it",
+  "seg": "A number you can see",
+  "segcode": "A table in code",
+  "seglog": "Draw it in the log!",
+  "d1": "Common doubt: common anode, common cathode?",
+  "d2": "Common doubt: how do four digits work with so few wires?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "house",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.0,
+     "t": "room 2, please",
+     "h": 0.7,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.5,
+     "t": "one number in, one door opens",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 11 of 40",
+   "text": "Decoder and Encoder",
+   "size": 1.1
+  },
+  "idea": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 2.5,
+     "t": "a = 2",
+     "h": 0.7,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -2.0,
+     "y": 2.5,
+     "m": "chip",
+     "s": 1.0,
+     "t": "2 : 4",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 2.8,
+     "y": 4.4,
+     "m": "bulb",
+     "s": 0.55,
+     "v": 0.05,
+     "mv": [],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 4.4,
+     "t": "y[0]",
+     "h": 0.44,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 2.8,
+     "y": 3.1500000000000004,
+     "m": "bulb",
+     "s": 0.55,
+     "v": 0.05,
+     "mv": [],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 3.1500000000000004,
+     "t": "y[1]",
+     "h": 0.44,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 2.8,
+     "y": 1.9000000000000004,
+     "m": "bulb",
+     "s": 0.55,
+     "v": 0.05,
+     "mv": [
+      [
+       "0.2",
+       {
+        "v": 1
+       },
+       12
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 1.9000000000000004,
+     "t": "y[2]",
+     "h": 0.44,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 2.8,
+     "y": 0.6500000000000004,
+     "m": "bulb",
+     "s": 0.55,
+     "v": 0.05,
+     "mv": [],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.6500000000000004,
+     "t": "y[3]",
+     "h": 0.44,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 1.4,
+     "t": "2 bits",
+     "h": 0.46,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -2.0,
+     "y": 0.3,
+     "t": "3 bits → 8 wires",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/dec_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 210,
+     "zs": 2.1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       131,
+       391,
+       45,
+       "oct",
+       "2 bits in, 4 wires out",
+       1
+      ],
+      [
+       "0.2",
+       null,
+       1169,
+       168,
+       429,
+       27,
+       "bin",
+       "a one walks to the left",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/dec_r.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 860,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       819,
+       474,
+       27,
+       "dec",
+       "wire 0",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       311,
+       887,
+       126,
+       27,
+       "bin",
+       "wire 3",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       311,
+       909,
+       184,
+       27,
+       "red",
+       "all off",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "mem": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.5,
+     "m": "shelf",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.6,
+     "t": "memory: choose one row",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.5,
+     "m": "bigchip",
+     "s": 0.8,
+     "t": "CPU",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.6,
+     "t": "processor: which command?",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 4.8,
+     "y": 2.5,
+     "m": "usb",
+     "s": 0.9,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": 0.6,
+     "t": "devices: who is meant?",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "enc": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.6,
+     "y": 4.5,
+     "m": "finger",
+     "s": 0.36,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 4.4,
+     "t": "button 0",
+     "h": 0.42,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -5.6,
+     "y": 3.2,
+     "m": "finger",
+     "s": 0.36,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 3.1000000000000005,
+     "t": "button 1",
+     "h": 0.42,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -5.6,
+     "y": 1.9,
+     "m": "finger",
+     "s": 0.36,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 1.8000000000000003,
+     "t": "button 2",
+     "h": 0.42,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -5.6,
+     "y": 0.5999999999999996,
+     "m": "finger",
+     "s": 0.36,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.5,
+     "t": "button 3",
+     "h": 0.42,
+     "c": "soft",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.5,
+     "m": "chip",
+     "s": 1.0,
+     "t": "4 : 2",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 2.5,
+     "t": "n = 2",
+     "h": 0.8,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "and if two are pressed?",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "prio": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.5,
+     "m": "hospital",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.5,
+     "t": "the worst case first",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "img",
+     "x": 3.0,
+     "y": 1.6,
+     "src": "edap/dec_w.jpg",
+     "w": 8.4,
+     "zx": 1440,
+     "zy": 250,
+     "zs": 2.1,
+     "mv": [],
+     "marks": [
+      [
+       "0.2",
+       "0.3",
+       1169,
+       299,
+       295,
+       27,
+       "red",
+       "3 is asked first",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1169,
+       261,
+       199,
+       27,
+       "bin",
+       "is anybody there?",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "0.2"
+    }
+   ]
+  },
+  "log2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/dec_r.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 900,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       932,
+       186,
+       27,
+       "dec",
+       "1 and 2: 2 wins",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       311,
+       954,
+       186,
+       27,
+       "red",
+       "0 and 3: 3 wins",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       311,
+       977,
+       434,
+       27,
+       "soft",
+       "nobody: any = 0",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "seg": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 4.5,
+     "t": "a",
+     "h": 0.5,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -5.5,
+       4.0
+      ],
+      [
+       -3.7,
+       4.0
+      ]
+     ],
+     "w": 0.22,
+     "c": "red",
+     "glow": 0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -3.5,
+       3.8
+      ],
+      [
+       -3.5,
+       2.6
+      ]
+     ],
+     "w": 0.22,
+     "c": "red",
+     "glow": 0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -5.5,
+       2.4
+      ],
+      [
+       -3.7,
+       2.4
+      ]
+     ],
+     "w": 0.22,
+     "c": "red",
+     "glow": 0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -5.7,
+       2.2
+      ],
+      [
+       -5.7,
+       1.0
+      ]
+     ],
+     "w": 0.22,
+     "c": "red",
+     "glow": 0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -5.5,
+       0.8
+      ],
+      [
+       -3.7,
+       0.8
+      ]
+     ],
+     "w": 0.22,
+     "c": "red",
+     "glow": 0.3,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.1,
+     "y": 3.2,
+     "t": "b",
+     "h": 0.5,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 2.9,
+     "t": "g",
+     "h": 0.5,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -6.1,
+     "y": 1.6,
+     "t": "e",
+     "h": 0.5,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.3,
+     "t": "d",
+     "h": 0.5,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 3.6,
+     "t": "7 little lamps, a to g",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 2.4,
+     "t": "for a 2: a, b, g, e, d",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 1.0,
+     "t": "1 0 1 1 0 1 1",
+     "h": 0.72,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 0.2,
+     "t": "g f e d c b a",
+     "h": 0.5,
+     "c": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "segcode": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/seg_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 260,
+     "zs": 2.05,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       205,
+       275,
+       195,
+       "oct",
+       "one line for each digit",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       243,
+       275,
+       27,
+       "red",
+       "here is our 2",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1169,
+       392,
+       304,
+       27,
+       "bin",
+       "10 to 15: all off",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "seglog": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/seg_r.jpg",
+     "w": 14.3,
+     "zx": 600,
+     "zy": 870,
+     "zs": 2.3,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       300,
+       796,
+       100,
+       112,
+       "red",
+       "a 2!",
+       "r"
+      ],
+      [
+       "0.2",
+       null,
+       300,
+       905,
+       100,
+       112,
+       "dec",
+       "a 3!",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "leds",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 3.0,
+     "t": "common cathode: 1 = on",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.9,
+     "t": "common anode: 0 = on",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 0.7,
+     "t": "then turn all bits around: ~s",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "counter",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 2.9,
+     "t": "only one digit is on at a time",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 1.8,
+     "t": "very fast, one after the other",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.2,
+     "y": 0.6,
+     "t": "your eye sees all four",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "house",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "decoder",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "number → one wire",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "loop",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "1 << a",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "a one walks left",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "finger",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "encoder",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "wire → number",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "hospital",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "priority",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "the first one wins",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "leds",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "7 segments",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "a table of lamps",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "ok",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "default",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "no latch",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A hotel has got a hundred rooms. |You say one number, and exactly one door opens. |The part, that does this in a chip, is called a decoder. Without it, no memory in the world could work.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part eleven. Decoder, encoder, and a number display.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "A small number goes in, and there are many wires coming out. |With two bits, you can count from zero to three. So there are four wires. |If the number is two, only wire two is switched on. All the others are off. |With three bits, there are eight wires. With ten bits, a thousand and twenty four.",
+   "cap": "n bits in → 2^n wires, only one is on"
+  },
+  {
+   "scene": "code",
+   "say": "And how long is the code? |Two bits for the number. And enable is the main switch. Four wires go out. |Here's the trick. Take a one, at the very right. And push it to the left, as many places as the number says. Two places, and it stands at wire two. If enable is zero, everything is off.",
+   "cap": "1 << a"
+  },
+  {
+   "scene": "log1",
+   "say": "Run it, and read the log. |For zero, the right wire is on. |For three, the left one. Do you see the one walking? |And with enable off, there's nothing at all.",
+   "cap": "Always exactly one wire, or none"
+  },
+  {
+   "scene": "mem",
+   "say": "You find decoders everywhere. |In a memory, the address chooses exactly one row. |In a processor, it finds out, which command it is. We build that in part twenty six. |And if several devices are connected to the same wires, it says, who's meant.",
+   "cap": "Address in, one row on"
+  },
+  {
+   "scene": "enc",
+   "say": "The other way round is called an encoder. Four buttons go in. |And out comes the number of the button, that is pressed. |But what if somebody presses two of them at the same time? Then we need a rule.",
+   "cap": "Encoder: which wire is on?"
+  },
+  {
+   "scene": "prio",
+   "say": "The rule is, the most important one wins. |Like in a hospital. The worst case comes first. |That's why we use if and else here. Input three is asked first. Only if it's zero, number two gets its turn. This is a priority encoder. |And the vertical line in front of a word is an OR of all its bits. So any is one, if at least one is waiting. Otherwise, you couldn't tell zero from nobody.",
+   "cap": "if … else if = priority"
+  },
+  {
+   "scene": "log2",
+   "say": "And it does, what we want. |One and two are pressed. Two comes out. |Zero and three are pressed. Three wins. |And if nobody presses, the number is zero, but any is zero, too. In microcontrollers, interrupts are sorted exactly like this.",
+   "cap": "Interrupts work like this"
+  },
+  {
+   "scene": "seg",
+   "say": "Now something, that you've seen a thousand times. The digits on a microwave. |Each digit has seven little lamps, called A to G. |For a two, we need A, B, G, E and D. |So that's our pattern, one zero one one zero one one, if G stands on the left. Our circuit must turn the number into this pattern.",
+   "cap": "Seven segments: a to g"
+  },
+  {
+   "scene": "segcode",
+   "say": "In code, it's simply a table. |One line for each digit, from zero to nine. |Here's our two. |And the default line says, for ten to fifteen, switch everything off. So there's no latch. You remember!",
+   "cap": "case = a table in hardware"
+  },
+  {
+   "scene": "seglog",
+   "say": "And now a nice trick. The testbench draws the lamps as small strokes in the log. |Look, a two! |And below it, a three. You don't need a board, to see your circuit. A bit of imagination in the testbench is enough.",
+   "cap": "The log can draw pictures, too"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. On my board, everything is inverted! |There are two kinds of displays. With a common cathode, a one switches the lamp on. With a common anode, a zero does. |If yours is the other kind, turn all the bits around with the wave sign. Done.",
+   "cap": "Inverted? Use ~"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. My display has four digits, but only a few wires. How's that possible? |Only one digit is on at any time. Then the next one, and the next one, very quickly. |A mux chooses the number, and a decoder chooses the digit. Your eye is too slow, and sees all four.",
+   "cap": "Mux + decoder + a slow eye"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A decoder turns a number into one wire. |The code is a one, that's pushed to the left. |An encoder turns it back into a number. |With a priority, the most important one wins. |Seven segments are only a table. |And default keeps the latch away. All of this has no memory. That changes now.",
+   "cap": ""
+  }
+ ]
+}

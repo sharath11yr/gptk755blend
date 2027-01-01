@@ -1,0 +1,810 @@
+{
+ "id": "e16",
+ "title": "Memory: RAM and ROM",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "legs": "The legs of a memory",
+  "arr": "An array of registers",
+  "code": "The whole RAM",
+  "tb": "Write, then read",
+  "log": "The answer",
+  "wave": "See the delay",
+  "why": "Why wait at all?",
+  "rom": "ROM: a book",
+  "size": "How many address bits?",
+  "d1": "Common doubt: how do I clear the whole memory?",
+  "d2": "Common doubt: read and write the same place, at the same time?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.5,
+     "m": "drawers",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.0,
+     "t": "drawer 3: 42",
+     "h": 0.7,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 1.5,
+     "t": "16 drawers, 4 lines of code",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 16 of 40",
+   "text": "RAM and ROM",
+   "size": 1.2
+  },
+  "legs": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.6,
+     "m": "drawers",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 3.6,
+     "t": "addr: which drawer",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 2.5,
+     "t": "din: what goes in",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 1.4,
+     "t": "we: really write?",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 2.5,
+     "t": "dout: what comes out",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "arr": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.8,
+     "t": "reg [7:0] mem [0:15];",
+     "h": 0.95,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 2.2,
+     "t": "each drawer: 8 bits",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 2.2,
+     "t": "16 drawers",
+     "h": 0.52,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.6,
+     "t": "16 x 8 = 128 bits",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/ram_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 210,
+     "zs": 2.1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       205,
+       295,
+       27,
+       "red",
+       "write, only if allowed",
+       1
+      ],
+      [
+       "0.2",
+       null,
+       1169,
+       224,
+       227,
+       27,
+       "bin",
+       "always read",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "tb": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/ram_w.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 260,
+     "zs": 1.95,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       299,
+       571,
+       45,
+       "dec",
+       "42 into 3, 99 into 7",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       336,
+       571,
+       27,
+       "red",
+       "stop writing!",
+       "r"
+      ],
+      [
+       "0.3",
+       "0.4",
+       340,
+       355,
+       573,
+       45,
+       "bin",
+       "read them again",
+       "r"
+      ],
+      [
+       "0.4",
+       null,
+       340,
+       392,
+       573,
+       27,
+       "hex",
+       "and an empty one",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/ram_r.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 860,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       819,
+       474,
+       27,
+       "bin",
+       "right",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       311,
+       842,
+       106,
+       27,
+       "bin",
+       "right",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       311,
+       864,
+       434,
+       27,
+       "red",
+       "nobody knows",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "wave": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 2.9820572916666666,
+     "src": "edap/ram_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 351.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       564,
+       409,
+       266,
+       137,
+       "red",
+       "edge at 15: 42 is stored",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1096,
+       457,
+       266,
+       41,
+       "dec",
+       "address 3 from 30 on",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1229,
+       553,
+       266,
+       41,
+       "bin",
+       "42 comes with the edge at 35",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 703,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "bigchip",
+     "s": 0.9,
+     "t": "RAM",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.5,
+     "t": "big memory blocks work with a clock",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.5,
+     "m": "ok",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.5,
+     "t": "the tool can use a ready block",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "rom": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "book",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.6,
+     "t": "only reading",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 3.4,
+     "t": "$readmemh(\"prog.hex\", mem);",
+     "h": 0.6,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 2.0,
+     "t": "11 31 10 30 20 80 …",
+     "h": 0.54,
+     "c": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 2.2,
+     "y": 1.0,
+     "t": "a text file with hex numbers",
+     "h": 0.46,
+     "c": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "size": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.0,
+     "t": "4 bits → 16 places",
+     "h": 0.62,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.8,
+     "t": "10 bits → 1024 places = 1 K",
+     "h": 0.62,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.6,
+     "t": "32 bits → 4 294 967 296 = 4 G",
+     "h": 0.62,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "eraser",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 2.9,
+     "t": "a reset for all places: very expensive",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 1.7,
+     "t": "a counter writes 0, place by place",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "drawers",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 2.9,
+     "t": "here: you get the OLD value",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 1.7,
+     "t": "because of the arrow <=",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "drawers",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "RAM",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "write and read",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "phonebook",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "address",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "which drawer",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "key",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "write enable",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "protects your data",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "one clock",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "until the answer comes",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "book",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "ROM",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "filled from a file",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "calc",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "2^n",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "places for n bits",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A cabinet, full of drawers. Each one has a number on it, and something inside. |Put forty two into drawer three. Later, look into drawer three again. |That's all, that a memory does. And in Verilog, it takes surprisingly little.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part sixteen. Memory. |We build a RAM, and we meet the famous one clock of delay.",
+   "cap": ""
+  },
+  {
+   "scene": "legs",
+   "say": "Which legs does it need? |The address. That's the number of the drawer. |Data in. That's what you want to store. |Write enable. Only if it's one, something is really written. Otherwise, you'd destroy your data by accident. |And data out. That's what's in the drawer.",
+   "cap": "address, data in, write enable, data out"
+  },
+  {
+   "scene": "arr",
+   "say": "This is the line, that makes a memory. |The brackets in front of the name say, how wide one drawer is. Eight bits. |The brackets behind the name say, how many drawers there are. Zero to fifteen, so sixteen. |Together, that's a hundred twenty eight bits. Before the name, width. Behind the name, number. People mix this up all the time.",
+   "cap": "width before the name, number behind it"
+  },
+  {
+   "scene": "code",
+   "say": "And here's the complete memory. |At the clock edge, if write enable is one, the data goes into the drawer. |And this line always reads the drawer at this address. But look, it's also inside of the clock block. So the answer only comes with the next edge. That's the one clock of delay.",
+   "cap": "Reading takes one clock, too"
+  },
+  {
+   "scene": "tb",
+   "say": "The test puts something in. |Forty two into drawer three, and ninety nine into drawer seven. |Then it switches write enable off. |Now it reads both of them again. |And at the end, it looks into drawer five. Nobody has ever put anything in there. What do you think comes out?",
+   "cap": "Write 3 and 7, read 3, 7 and 5"
+  },
+  {
+   "scene": "log",
+   "say": "Let's look. |Drawer three, forty two. |Drawer seven, ninety nine. |And drawer five says X. Unknown. In a real memory, there would be some random number. The simulator is honest, and tells you, that you've read something, that was never written.",
+   "cap": "Never written = x"
+  },
+  {
+   "scene": "wave",
+   "say": "In the waves, we see the delay. |At fifteen, there's the edge, and write enable is one. Forty two is stored. |Later, at thirty, we ask for address three. But nothing comes out yet. |Only with the edge at thirty five, the forty two appears. So ask first, then wait for a clock, and then take it. Everybody forgets this once.",
+   "cap": "Ask → one clock → answer"
+  },
+  {
+   "scene": "why",
+   "say": "Why do we do this to ourselves? |Because the big memory blocks in an FPGA are made exactly like this. They need a clock, also for reading. |If your code fits to them, the tool takes such a ready block. If not, it has to build your memory out of thousands of single flip-flops. That's expensive.",
+   "cap": "Read with the clock = a cheap memory block"
+  },
+  {
+   "scene": "rom",
+   "say": "There's also a memory, that you can only read. A ROM. |It's like a printed book. For example, for a program, a melody, or a picture. |You fill it from a file, with this command. Dollar, read, mem, H. The H stands for hex. |The file is only a text with numbers. You add it in the playground, with the little plus. We'll do that with our processor, in part twenty seven.",
+   "cap": "$readmemh fills a memory from a file"
+  },
+  {
+   "scene": "size",
+   "say": "How big can a memory be? That depends on the address. |With four bits, there are sixteen drawers. |With ten bits, a thousand and twenty four. That's called one K. |And with thirty two bits, more than four billion. That's the reason, why old computers with thirty two bits couldn't use more than four gigabytes that easily.",
+   "cap": "n address bits → 2^n places"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Can I simply reset the whole memory? |A big memory block has no reset for its contents. If you write one, the tool builds flip-flops again. |Better use a small counter. It goes through all addresses, and writes zeros. That takes a few clocks, but it costs almost nothing.",
+   "cap": "Clear it with a counter"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. What if I write and read the same drawer at the same edge? |In our code, you get the old value. |You know why. With the arrow, everybody looks at the old values first. Other memories give you the new one. It's in the data sheet of each memory.",
+   "cap": "Old value first: that's the arrow"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A RAM is a cabinet with numbered drawers. |The address chooses one. |Write enable protects your data. |The answer comes one clock later. |A ROM is filled from a file. |And with N address bits, you have two to the power of N places. Now we've got everything for a machine, that remembers what it's doing.",
+   "cap": ""
+  }
+ ]
+}

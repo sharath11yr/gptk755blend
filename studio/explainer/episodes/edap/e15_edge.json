@@ -1,0 +1,944 @@
+{
+ "id": "e15",
+ "title": "A Real Button: Edges and Bouncing",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "slow": "Problem 1: you are slow",
+  "idea1": "Only the moment counts",
+  "code1": "The edge detector",
+  "bounce": "Problem 2: metal jumps",
+  "idea2": "The cure: patience",
+  "sync": "Problem 3: it comes at any time",
+  "code2": "The debouncer",
+  "tb": "A nasty test",
+  "wave": "And look at this",
+  "log": "Once is once",
+  "real": "And on a real board?",
+  "d1": "Common doubt: can't a capacitor do that?",
+  "d2": "Common doubt: do I need this for a UART line, too?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.5,
+     "m": "finger",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.5,
+     "m": "counter",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "pressed once, counted: 7",
+     "h": 0.64,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 15 of 40",
+   "text": "A Real Button",
+   "size": 1.2
+  },
+  "slow": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.4,
+     "m": "person",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.4,
+     "t": "0.1 seconds",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.5,
+     "m": "clockgen",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.4,
+     "t": "10 million clock edges",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "idea1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 1,
+     "y": 3.9,
+     "m": "waves",
+     "w": 10,
+     "rows": [
+      [
+       "button",
+       "000111111000",
+       "dec"
+      ],
+      [
+       "old",
+       "000011111100",
+       "oct"
+      ],
+      [
+       "rise",
+       "000100000000",
+       "bin"
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       110
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "now 1, before 0  =  just pressed",
+     "h": 0.56,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "code1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/edge_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 210,
+     "zs": 2.1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       187,
+       352,
+       27,
+       "oct",
+       "the value one clock ago",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       205,
+       285,
+       27,
+       "bin",
+       "now yes, before no",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1169,
+       224,
+       285,
+       27,
+       "dec",
+       "now no, before yes",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "bounce": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.5,
+     "m": "switches",
+     "s": 0.9,
+     "t": "1",
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 2.0,
+     "y": 3.2,
+     "m": "waves",
+     "w": 9.5,
+     "rows": [
+      [
+       "button",
+       "000101101011111111",
+       "red"
+      ]
+     ],
+     "u": 0,
+     "mv": [
+      [
+       "0.1",
+       {
+        "u": 1,
+        "lin": 1
+       },
+       90
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 1.4,
+     "t": "on, off, on, off, on … for some milliseconds",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.0,
+     "y": 0.2,
+     "t": "every jump looks like a new press",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "idea2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "watch",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 3.3,
+     "t": "something new? start counting",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 2.2,
+     "t": "it jumps back? count from 0 again",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 1.1,
+     "t": "quiet long enough? now believe it",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "sync": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.5,
+     "m": "guard",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.6,
+     "m": "chip",
+     "s": 0.8,
+     "t": "s1",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 3.6,
+     "y": 2.6,
+     "m": "chip",
+     "s": 0.8,
+     "t": "s2",
+     "at": "0.1"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       1.0,
+       2.6
+      ],
+      [
+       2.6,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "bin",
+     "glow": 0.3,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.5,
+     "t": "two flip-flops in a row: a safe entrance",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "code2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/edge_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 330,
+     "zs": 2.05,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       355,
+       535,
+       27,
+       "oct",
+       "the two doors",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       411,
+       304,
+       27,
+       "red",
+       "nothing new: count from 0",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1169,
+       429,
+       496,
+       27,
+       "bin",
+       "quiet long enough: take it",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1169,
+       448,
+       237,
+       27,
+       "dec",
+       "still waiting",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "tb": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/edge_w.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 260,
+     "zs": 1.95,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       317,
+       619,
+       46,
+       "red",
+       "the button bounces",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       355,
+       619,
+       27,
+       "red",
+       "also when you let go",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       340,
+       243,
+       590,
+       27,
+       "bin",
+       "count the presses",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "wave": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 2.803307291666666,
+     "src": "edap/edge_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 375.5,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       561,
+       409,
+       253,
+       41,
+       "red",
+       "it bounces",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       814,
+       409,
+       448,
+       89,
+       "dec",
+       "quiet … waiting …",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1262,
+       505,
+       84,
+       41,
+       "bin",
+       "one single pulse",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1346,
+       601,
+       507,
+       41,
+       "oct",
+       "exactly 1",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "vis": 751,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/edge_r.jpg",
+     "w": 14.3,
+     "zx": 680,
+     "zy": 840,
+     "zs": 1.8,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       null,
+       311,
+       819,
+       474,
+       27,
+       "bin",
+       "right!",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "real": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 4.0,
+     "t": "100 MHz, wait 10 ms",
+     "h": 0.66,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.7,
+     "t": "100 000 000 x 0.01 = 1 000 000",
+     "h": 0.66,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.3,
+     "t": "debounce #(.N(1000000))",
+     "h": 0.66,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "resistor",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 2.6,
+     "t": "yes: resistor + capacitor",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 1.3,
+     "t": "but inside the chip, it costs nothing extra",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "antenna",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 2.9,
+     "t": "two flip-flops: always",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 1.7,
+     "t": "debounce: only for mechanical things",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "camera",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "edge",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "now 1, before 0",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "ball",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "bounce",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "metal jumps",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "watch",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "debounce",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "wait until it's quiet",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "guard",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "two doors",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "for all inputs",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "warn",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "nasty test",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "finds mistakes",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "calc",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "N",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "clock times waiting time",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You press a button. Once. |And the counter on your board jumps ahead by seven. |Your code is right. Your button is fine. So what's going on? Almost everybody has to learn this the hard way.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part fifteen. A real button. |Two small circuits, that you'll need in every project.",
+   "cap": ""
+  },
+  {
+   "scene": "slow",
+   "say": "The first problem is you. Sorry! |You press a button for about a tenth of a second. That's quick. |But with a hundred megahertz, the chip sees ten million clock edges in this time. If it adds one at every edge, you get ten million instead of one.",
+   "cap": "One press = millions of clocks"
+  },
+  {
+   "scene": "idea1",
+   "say": "So we don't want to know, that the button is pressed. We want the moment, when it's pressed. |We remember the value from one clock ago. That's simply one flip-flop. |Now it's one, and before, it was zero. That's the moment! For exactly one clock, rise is one.",
+   "cap": "rise = sig & ~old"
+  },
+  {
+   "scene": "code1",
+   "say": "In code, it's three lines. |Old is always one clock behind. |Rise means, now yes, and before no. |Fall is the other way round. The moment, when you let go.",
+   "cap": "One flip-flop and one AND gate"
+  },
+  {
+   "scene": "bounce",
+   "say": "The second problem is the button itself. There are two pieces of metal inside. |When they hit each other, they jump. Like a ball on the floor. |On, off, on, off. It takes a few thousandths of a second. You don't feel it. |But the chip is fast, and it counts every jump. This is called bouncing.",
+   "cap": "A button bounces for some milliseconds"
+  },
+  {
+   "scene": "idea2",
+   "say": "The cure is patience. |If the button shows something new, don't believe it yet. Start counting. |If it jumps back, start again from zero. |Only when it has been quiet for long enough, take the new value. It's like with a shaky table. Wait, until it's still.",
+   "cap": "Believe it only after a quiet time"
+  },
+  {
+   "scene": "sync",
+   "say": "And there's a third thing. Your finger doesn't know the clock. So the signal may change exactly at the edge. Then a flip-flop can hang between zero and one for a moment. |That's why every signal from outside goes through two flip-flops first. |The first one may hang for a moment. The second one gives it time to decide. Remember it as an entrance with two doors.",
+   "cap": "Signals from outside: two flip-flops first"
+  },
+  {
+   "scene": "code2",
+   "say": "Here's the code. Read it with these pictures in your head. |First the two doors, S one and S two. |If the button shows the same as our accepted value, there's nothing new. The counter goes back to zero. |If it's different, and we have counted to the end, we accept it. |Otherwise, we keep counting. That's all.",
+   "cap": "Same → 0 · different → count · full → accept"
+  },
+  {
+   "scene": "tb",
+   "say": "The testbench has to be nasty. A nice test doesn't find anything. |So it lets the button jump. On, off, on, off, on. With strange times, that don't fit the clock. |And the same again, when you let go. |And this line counts, how often rise was seen. The correct answer is one.",
+   "cap": "A good test is nasty"
+  },
+  {
+   "scene": "wave",
+   "say": "In the waves, it's beautiful. |At the top, the button jumps wildly. |Then it's quiet, and we wait. Two clocks for the doors, and four for the counter. |Now O K goes up, calm and clean. And rise is one for exactly one clock. |The counter goes from zero to one. And there it stays.",
+   "cap": "Wild at the input, calm at the output"
+  },
+  {
+   "scene": "log",
+   "say": "And the log says it in words. |The finger pressed once, counted, one. That's how it should be.",
+   "cap": "Pressed once = counted once"
+  },
+  {
+   "scene": "real",
+   "say": "On a real board, you have to wait longer. Ten milliseconds is a good value. |A hundred million edges per second, times one hundredth. That's one million. |So you only change the parameter. The circuit stays the same. And in the test, we leave it at four.",
+   "cap": "N = clock x waiting time"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Can't I solve it with a capacitor? |Yes, a resistor and a capacitor also make the signal smooth. |But that means more parts on your board. Inside the chip, you get it almost for free. And you can change the time, without a soldering iron.",
+   "cap": "Hardware or logic: both work"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Do I need this for every input? |The two flip-flops, yes. For everything, that comes from outside. |The waiting is only for buttons and switches. A data line doesn't bounce like metal, and the waiting would eat your bits.",
+   "cap": "Two doors: always. Waiting: only for buttons"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |An edge means, now one, and before zero. |A button bounces. |So we wait, until it's quiet. |Signals from outside go through two flip-flops. |A good test is nasty. |And the waiting time is only a parameter. Next, we need more than one drawer. We build a memory.",
+   "cap": ""
+  }
+ ]
+}
