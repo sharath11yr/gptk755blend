@@ -45,3 +45,5 @@ Do not copy its drawings or its story. Our look, voice and "no invented characte
 
 ## No scene with words only (1 January 2027)
 Every whiteboard needs a picture of the thing that is being talked about. `pics.py` turns a table of words into columns with 3D things (what stands where: `picsdata.py`; the things: `src/course/propkit.tsx`, `powkit.tsx`). The spoken text stays the same, so no new voice. No toy figures in long lessons (owner: "it should not be a cartoon"). Done: Analog 15 to 185. For others: (add `VIS[n]`, run the lesson script, look at stills), then Digital.
+
+**No empty start (1 January 2027):** `fill` in pics.py puts the first picture on the stage from the beginning when nothing but small grey words would stand there for more than 7 spoken words.

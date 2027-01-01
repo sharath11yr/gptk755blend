@@ -96,7 +96,14 @@ def apply(ep):
     m = re.match(r"an(\d+)_", ep["id"]); S = VIS.get(int(m[1]), {}) if m else {}
     for n, v in S.items():
         kind, things, o = (*v, {})[:3]; assert n in ep["sets"], (ep["id"], n); ep["sets"][n]["blocks"] = draw(ep["sets"][n]["blocks"], kind, things, o)
+        fill(ep, n)
         if kind != "add": touch(ep, n)
+def fill(ep, name):
+    """no empty stage: when nothing but small grey words would stand there for more than 7 spoken words, the first picture stands there from the beginning"""
+    num = lambda c: (0, 0) if c in ("0", "") or c[0] == "+" else tuple(map(int, c.split(".")))
+    bl, say = ep["sets"][name]["blocks"], [b["say"] for b in ep["beats"] if b["scene"] == name]
+    i, k = min(num(str(b.get("at", "0"))) for b in bl if not (b["k"] == "txt" and b.get("c") == "soft")); P = [b for b in bl if b["k"] == "prop"]
+    if P and sum(len(q.split()) for q in say[:i]) + len(" ".join(say[i].split("|")[:k]).split()) > 7: min(P, key=lambda b: (num(str(b["at"])), b["x"]))["at"] = "0"
 def touch(ep, name):
     """the same checks as in gqlib.board"""
     import gqlib
