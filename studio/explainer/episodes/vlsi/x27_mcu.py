@@ -1,6 +1,6 @@
 from lesson import *
 L = Lesson(__file__, "x27", "How a Die Becomes a Microcontroller", {})
-Mc = lambda at="+0.0", **k: F("mcu", at, **{"y": 1.75, "s": 0.78, "rx": -0.3, **k})
+Mc = lambda at="+0.0", **k: F("mcu", at, **{"y": 1.75, "s": 0.78, "rx": -0.12, **k})
 L.scene("hook", "", S(M("bluepill", x=-4.2, y=2.0, s=1.1), Mc("0.1", x=3.2, s=0.62), acc="bin"),
   "You know this little board. You write a program, and a light blinks. |Now we dive into the black chip on it, and you'll see, that you already know every single part.")
 L.scene("title", "", title(27, "How a Die Becomes a Microcontroller", 0.85), "Part twenty seven. How a die becomes a microcontroller.")
