@@ -1,6 +1,7 @@
 # Roadmap to VLSI - full course plan (3D, from zero)
 
 Title: "VLSI Full Course Roadmap" (never "3D" in a title). Thumbnail exactly in the KiCad look: white and orange "VLSI FULL COURSE", one big close-up, orange strip. Goes up directly as public, after Protocols.
+The owner says: the video may be long, understanding comes first. So no step is shortened.
 Every number and process step is checked on a source before it is spoken. What cannot be confirmed stays out.
 
 ## A. What is VLSI?
