@@ -32,6 +32,8 @@ Every number and process step is checked on a source before it is spoken. What c
 22. Copper roads: many metal layers
 23. Wafer test, sawing, yield
 
+23b. Where are chips made? World map in 3D: why Taiwan is so strong (foundry idea, one place for everything, experience, yield), and the others: South Korea, USA, China, Japan, Europe. Who does what: design, tools, machines, wafers, making, packaging. India's new plants. Why a new factory is so hard. Say clearly: not ONLY Taiwan. Every share and number from a source, with what it counts.
+
 ## D. From the die to the product
 24. Packages: wire bond, flip chip, chiplets
 25. Final test, and the trip to the board
