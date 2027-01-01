@@ -1,6 +1,6 @@
 from lesson import *
 L = Lesson(__file__, "e36", "The Tools of the Big Companies", {})
-L.scene("hook", "", S(M("factory", x=-4.6, y=2.5, s=1.2), Lb("0.1", 1.8, 3.2, "VCS · Xcelium · Questa", 0.72, "dec"), Lb("0.2", 1.8, 1.8, "in every job offer", 0.56, "white")),
+L.scene("hook", "", S(M("factory", x=-4.6, y=2.5, s=1.2), Lb("0.1", 1.8, 3.2, "VCS · Xcelium · Questa", 0.72, "dec"), Lb("0.2", 1.8, 1.8, "in many job offers", 0.56, "white")),
   "You're reading a job offer from a chip company. |And there are these names. V C S. Xcelium. Questa. |Do you need to be afraid of them? No. After this part, you'll know, what each of them is, and what you have to answer.")
 L.scene("title", "", title(36, "Tools of the Big Companies", 0.95), "Part thirty six. The tools of the big companies.")
 L.scene("rule", "Why we only draw them", S(M("shield", x=-4.8, y=2.5, s=1.0), Lb("0.1", 1.4, 3.3, "they're in the list, for registered users", 0.5, "dec"), Lb("0.2", 1.4, 2.2, "showing them running in public isn't allowed", 0.5, "red"), Lb("0.3", 1.4, 1.1, "so: what they are, without a demo", 0.5, "bin")),
