@@ -1,0 +1,1280 @@
+{
+ "id": "x09",
+ "title": "Verification: Prove It Before You Build It",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "bench": "The testbench: a world around the chip",
+  "code": "Our first test",
+  "waves": "When it fails: look at the waves",
+  "many": "Why not try everything?",
+  "rand": "Way one: let chance help",
+  "cov": "Way two: measure what you have seen",
+  "assert": "Way three: guards inside the chip",
+  "formal": "Way four: proof, like in math",
+  "uvm": "UVM: one way to build it, for everybody",
+  "big": "When the simulation is too slow",
+  "d1": "Common doubt: is verification a boring job?",
+  "d2": "Common doubt: is the chip right after this?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "red",
+   "o": [
+    {
+     "k": "mo",
+     "x": -3.6,
+     "y": 2.0,
+     "m": "calc",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.8,
+     "y": 2.6,
+     "t": "475,000,000 dollars",
+     "h": 0.75,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "ROADMAP TO VLSI",
+   "sub": "Part 9 of 32",
+   "text": "Verification: Prove It First",
+   "size": 0.92
+  },
+  "bench": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.1,
+     "m": "bigchip",
+     "t": "blink",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 2.1,
+     "m": "finger",
+     "s": 0.9,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 5.0,
+     "y": 2.1,
+     "m": "magnifier",
+     "s": 0.95,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -5.0,
+     "y": 0.2,
+     "t": "gives the inputs",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "design under test",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 0.2,
+     "t": "checks the answers",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "code": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -2.9,
+     "y": 3.3,
+     "w": 8.8,
+     "lines": [
+      "rst = 1; en = 1;",
+      "@(posedge clk); #1;",
+      "rst = 0;",
+      "repeat (5) @(posedge clk);",
+      "#1;",
+      "if (q !== 5)",
+      "  $display(\"WRONG\");"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 0
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 2
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 5
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.9,
+     "y": 2.7,
+     "m": "waves",
+     "w": 4.6,
+     "u": 1,
+     "rows": [
+      [
+       "clk",
+       "0101010101010",
+       "dec"
+      ],
+      [
+       "rst",
+       "1100000000000",
+       "red"
+      ],
+      [
+       "en",
+       "1111111111111",
+       "bin"
+      ]
+     ],
+     "at": "0.2"
+    }
+   ]
+  },
+  "waves": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.1,
+     "m": "waves",
+     "w": 11,
+     "u": 1,
+     "rows": [
+      [
+       "clk",
+       "01010101010101010101",
+       "dec"
+      ],
+      [
+       "en",
+       "11111111000011111111",
+       "bin"
+      ],
+      [
+       "q0",
+       "01100110000000110011",
+       "oct"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "enable = 0: does it really stand still?",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "many": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.6,
+     "y": 2.4,
+     "m": "train",
+     "s": 1,
+     "nb": 1,
+     "wh": 0,
+     "mn": 3.0,
+     "w": 3.1,
+     "fl": [
+      [
+       "counter",
+       1,
+       "#3fae7c"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.0,
+     "y": 2.4,
+     "m": "train",
+     "s": 1,
+     "nb": 1,
+     "wh": 0,
+     "mn": 3.0,
+     "w": 3.1,
+     "fl": [
+      [
+       "64-bit adder",
+       1,
+       "#b5483f"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.8,
+     "t": "16 states x 4 = 64 cases",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 0.8,
+     "t": "2 to the power of 128 cases",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "a billion per second: longer than the universe is old",
+     "h": 0.46,
+     "c": "white",
+     "at": "0.4"
+    }
+   ]
+  },
+  "rand": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.1,
+     "m": "knob",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.1,
+     "m": "switches",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.8,
+     "y": 2.1,
+     "m": "bug",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.2,
+     "t": "rules",
+     "h": 0.48,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "random inputs",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": 0.2,
+     "t": "strange cases",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "cov": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.0,
+     "y": 3.3,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": -3.0,
+     "y": 3.3,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": -1.0,
+     "y": 3.3,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 1.0,
+     "y": 3.3,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 3.0,
+     "y": 3.3,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 5.0,
+     "y": 3.3,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": -5.0,
+     "y": 2.1999999999999997,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": -3.0,
+     "y": 2.1999999999999997,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": -1.0,
+     "y": 2.1999999999999997,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 1.0,
+     "y": 2.1999999999999997,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 3.0,
+     "y": 2.1999999999999997,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.0,
+     "y": 2.1999999999999997,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "never",
+       1,
+       "#b5483f"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": -5.0,
+     "y": 1.0999999999999996,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -3.0,
+     "y": 1.0999999999999996,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -1.0,
+     "y": 1.0999999999999996,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "never",
+       1,
+       "#b5483f"
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": 1.0,
+     "y": 1.0999999999999996,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": 3.0,
+     "y": 1.0999999999999996,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": 5.0,
+     "y": 1.0999999999999996,
+     "m": "train",
+     "s": 0.85,
+     "nb": 1,
+     "wh": 0,
+     "mn": 1.7,
+     "w": 1.8,
+     "fl": [
+      [
+       "seen",
+       1,
+       "#2f7f62"
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "two cases were never tested",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.4"
+    }
+   ]
+  },
+  "assert": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.0,
+     "m": "guard",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 2.6,
+     "y": 3.3,
+     "w": 8.4,
+     "lines": [
+      "assert property (",
+      "  @(posedge clk)",
+      "  rst |=> q == 0);"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 0.2,
+     "t": "after a reset, q is 0. Always",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "formal": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.1,
+     "m": "book",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.1,
+     "m": "ok",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.2,
+     "t": "no tests, only logic",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.2,
+     "t": "true for all cases",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "great for small blocks, hard for big ones",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "uvm": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.1,
+     "y": 2.5,
+     "m": "train",
+     "s": 1,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.7,
+     "w": 2.8,
+     "fl": [
+      [
+       "sequencer",
+       1,
+       "#2f74b5"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": -1.6999999999999997,
+     "y": 2.5,
+     "m": "train",
+     "s": 1,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.7,
+     "w": 2.8,
+     "fl": [
+      [
+       "driver",
+       1,
+       "#7a5cc0"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 1.7000000000000002,
+     "y": 2.5,
+     "m": "train",
+     "s": 1,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.7,
+     "w": 2.8,
+     "fl": [
+      [
+       "monitor",
+       1,
+       "#3fae7c"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.1,
+     "y": 2.5,
+     "m": "train",
+     "s": 1,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.7,
+     "w": 2.8,
+     "fl": [
+      [
+       "scoreboard",
+       1,
+       "#e08a35"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.4,
+     "y": 0.9,
+     "t": "what to send, and sending it",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.4,
+     "y": 0.9,
+     "t": "watching, and comparing",
+     "h": 0.42,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "SystemVerilog + UVM = most job ads",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "big": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.1,
+     "m": "laptop",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0.2,
+     "y": 1.9,
+     "m": "hall",
+     "s": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 5.0,
+     "y": 2.1,
+     "m": "screen",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.2,
+     "t": "simulation: slow",
+     "h": 0.46,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0.2,
+     "y": 0.2,
+     "t": "emulator, FPGAs",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 0.2,
+     "t": "start the real software",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "magnifier",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.1,
+     "m": "bug",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.1,
+     "m": "key",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "find, what the author did not see",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.0,
+     "y": 2.1,
+     "m": "shield",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 2.8,
+     "t": "fewer risks, never zero",
+     "h": 0.55,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 1.3,
+     "t": "known bugs: the errata list",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "magnifier",
+     "s": 0.45,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "testbench",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "push and check",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "knob",
+     "s": 0.45,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "random",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "with rules",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "ok",
+     "s": 0.42,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "coverage",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "which corners?",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "guard",
+     "s": 0.45,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "assertion",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "always watching",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "book",
+     "s": 0.45,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "formal",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "a proof",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "gears",
+     "s": 0.45,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "UVM",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "the common way",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "In nineteen ninety four, people found a famous processor, that sometimes divided wrong. |Only in rare cases, and only a few digits behind the point. |Intel set aside four hundred and seventy five million dollars for it. That's why in a chip team, there are often more people who test, than people who write.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part nine. Verification.",
+   "cap": ""
+  },
+  {
+   "scene": "bench",
+   "say": "Our chip doesn't exist yet. So we build a small world around it, in software. It's called a testbench. |One part presses the buttons. It makes the clock, the reset, and the enable. |In the middle is our design, the design under test. |And one part watches the outputs, and compares them with the right answer. This world never goes to the factory. It's only there to find mistakes.",
+   "cap": "Testbench = push, design, check"
+  },
+  {
+   "scene": "code",
+   "say": "Here's a tiny one for our counter. |First, press reset, for one clock. |Then let it go, and wait for five clocks. |Now Q must be five. If it isn't, shout. Notice, that the program checks it, and not your eyes. You run this test again after every change, for months. Nobody wants to look at waves a thousand times.",
+   "cap": "A good test checks itself"
+  },
+  {
+   "scene": "waves",
+   "say": "And when a test fails, you open the waves. It's like a film of every wire, that you can stop, and rewind. |You find the first moment, when something is wrong. Then you go backwards: who made this value? |Debugging is detective work. Good engineers don't guess. They follow the signal back to its source.",
+   "cap": "Find the first wrong moment, then go back"
+  },
+  {
+   "scene": "many",
+   "say": "Why don't we simply try everything? |For our counter, we can. Sixteen numbers, and four combinations of reset and enable. Sixty four cases. |But now take an adder for two numbers with sixty four bits. |That's two to the power of a hundred and twenty eight cases. |With a billion tests per second, you'd still need far longer than the age of the universe. So we need smarter ways.",
+   "cap": "Trying everything is impossible"
+  },
+  {
+   "scene": "rand",
+   "say": "The first way: don't write every test by hand. You give rules, and the computer rolls the dice. |Press reset sometimes, enable mostly, in thousands of combinations. |It finds strange cases, that no human would think of. Like a small child, who presses all the buttons at once. This is called constrained random testing.",
+   "cap": "Random, but with rules"
+  },
+  {
+   "scene": "cov",
+   "say": "But how do you know, when you're done? You make a list of everything, that must happen once. |Did the counter reach fifteen? Was there a reset in the middle? |Did enable stop it at every number? |The computer ticks them off. |This is coverage. It doesn't say, that the chip is right. It says, which corners you've never looked into. And bugs love exactly those corners.",
+   "cap": "Coverage shows the corners you never visited"
+  },
+  {
+   "scene": "assert",
+   "say": "The third way: put guards into the design. |This is an assertion. It's a rule, that must always be true. |After a reset, in the next clock, Q is zero. Always. The guard watches it in every single test, day and night. And when it's broken, it tells you the exact place, and the exact time.",
+   "cap": "Assertion = a rule that is watched all the time"
+  },
+  {
+   "scene": "formal",
+   "say": "And the fourth way needs no tests at all. |A formal tool treats the design like a formula, and proves the rule with mathematics. |If it says yes, it's true for every case. If it says no, it shows you an example. |It's wonderful for small, tricky blocks, like the one, who decides who may go first. For a whole processor, it's too much.",
+   "cap": "Formal: a proof instead of tests"
+  },
+  {
+   "scene": "uvm",
+   "say": "In big teams, everybody builds testbenches in the same way. It's called U V M, a library for SystemVerilog. |A sequencer decides, what to send, and a driver sends it, pin by pin. |A monitor listens, and a scoreboard compares with the right answer. |It looks heavy at the beginning. But you can take your monitor for USB, and use it again in the next project. If you want to work in verification, learn this.",
+   "cap": "Sequencer, driver, monitor, scoreboard"
+  },
+  {
+   "scene": "big",
+   "say": "One last problem. Simulating a whole big chip is terribly slow. One second of real life can take weeks. |So companies buy emulators: cabinets full of special chips, that behave like your design. |Now it's fast enough, to start the real operating system on a chip, that doesn't exist yet. So the software is ready on the day, when the first chips arrive.",
+   "cap": "Emulation: run the software before the chip exists"
+  },
+  {
+   "scene": "d1",
+   "say": "Is testing the boring job for people, who can't design? Not at all. |You must understand the whole chip, and think like a burglar: how can I break it? |It needs strong programming, and there are many open jobs. For many people, it's the best door into this world.",
+   "cap": "You must understand it better than its author"
+  },
+  {
+   "scene": "d2",
+   "say": "After all of this, is the chip free of bugs? |No. But the risk is small enough to build it. |Every real chip has a list of known mistakes, called errata, and ways around them. If you use a microcontroller, read that list. It can save you a week.",
+   "cap": "Every real chip has an errata list"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A testbench pushes the inputs, and checks the answers. |Chance finds strange cases. |Coverage shows the corners, you missed. |Assertions watch all the time. |Formal proves. |And UVM is the common way to build it all. Our counter passed. Now the text becomes gates.",
+   "cap": ""
+  }
+ ]
+}

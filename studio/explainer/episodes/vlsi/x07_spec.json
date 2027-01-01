@@ -1,0 +1,927 @@
+{
+ "id": "x07",
+ "title": "Specification and Architecture",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "spec": "The specification: a promise on paper",
+  "ppa": "You can not have everything: PPA",
+  "ours": "The page for our blinker",
+  "arch": "Architecture: which rooms, which doors?",
+  "hwsw": "Hardware or software?",
+  "model": "Try it before it exists",
+  "reuse": "Nobody starts from zero",
+  "micro": "One step closer: micro-architecture",
+  "d1": "Common doubt: who writes the specification?",
+  "d2": "Common doubt: what if the specification changes later?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -3.4,
+     "y": 1.9,
+     "m": "house",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 3.0,
+     "y": 2.0,
+     "m": "letter",
+     "s": 1.0,
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "ROADMAP TO VLSI",
+   "sub": "Part 7 of 32",
+   "text": "Specification and Architecture",
+   "size": 0.77
+  },
+  "spec": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.0,
+     "y": 1.9,
+     "m": "paper",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 3.9,
+     "t": "function: what does it do?",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 2.9,
+     "t": "speed: how fast?",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 1.9,
+     "t": "power: how much?",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": 0.9,
+     "t": "area: how big, how expensive?",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 2.4,
+     "y": -0.1,
+     "t": "world: heat, cold, water, space?",
+     "h": 0.48,
+     "c": "hex",
+     "at": "0.5"
+    }
+   ]
+  },
+  "ppa": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.1,
+     "m": "watch",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.1,
+     "m": "battery",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.8,
+     "y": 2.1,
+     "m": "money",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.2,
+     "t": "performance",
+     "h": 0.5,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "power",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.8,
+     "y": 0.2,
+     "t": "area",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.3,
+     "t": "pull at one, and the other two move",
+     "h": 0.52,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "ours": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 2.0,
+     "m": "bulb",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 3.8,
+     "t": "counts 0 to 15, then starts again",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 2.8,
+     "t": "reset = 1: back to 0",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 1.8,
+     "t": "enable = 0: stands still",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": 0.8,
+     "t": "light = the highest bit",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8,
+     "y": -0.2,
+     "t": "works up to 100 MHz",
+     "h": 0.48,
+     "c": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "arch": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.0,
+     "y": 3.0,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.0,
+     "w": 2.1,
+     "fl": [
+      [
+       "CPU",
+       1,
+       "#2f74b5"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": -1.7,
+     "y": 3.0,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.0,
+     "w": 2.1,
+     "fl": [
+      [
+       "memory",
+       1,
+       "#7a5cc0"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 1.7,
+     "y": 3.0,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.0,
+     "w": 2.1,
+     "fl": [
+      [
+       "graphics",
+       1,
+       "#3fae7c"
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": 5.0,
+     "y": 3.0,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.0,
+     "w": 2.1,
+     "fl": [
+      [
+       "radio",
+       1,
+       "#e08a35"
+      ]
+     ],
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 0.9,
+     "m": "train",
+     "s": 1,
+     "nb": 1,
+     "wh": 0,
+     "mn": 12.5,
+     "w": 12.6,
+     "fl": [
+      [
+       "the road between them: bus",
+       1,
+       "#34465c"
+      ]
+     ],
+     "at": "0.4"
+    }
+   ]
+  },
+  "hwsw": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.0,
+     "m": "cook",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.0,
+     "m": "oven",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.1,
+     "t": "processor: can do everything",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.1,
+     "t": "own block: one job, very fast",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.4,
+     "t": "one job, a billion times? Build a block",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "model": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.0,
+     "m": "laptop",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 1.0,
+     "y": 1.8,
+     "m": "train",
+     "s": 0.8,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 5.0,
+     "y": 2.1,
+     "m": "watch",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 0.1,
+     "t": "a model of the traffic",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.0,
+     "y": 0.1,
+     "t": "hours, not months",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "reuse": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.0,
+     "m": "puzzle",
+     "s": 1.1,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 1.0,
+     "y": 3.2,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.0,
+     "w": 2.1,
+     "fl": [
+      [
+       "processor",
+       1,
+       "#2f74b5"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 4.4,
+     "y": 3.2,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.0,
+     "w": 2.1,
+     "fl": [
+      [
+       "USB",
+       1,
+       "#7a5cc0"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 1.0,
+     "y": 1.4,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.0,
+     "w": 2.1,
+     "fl": [
+      [
+       "memory",
+       1,
+       "#3fae7c"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 4.4,
+     "y": 1.4,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.0,
+     "w": 2.1,
+     "fl": [
+      [
+       "PCIe",
+       1,
+       "#e08a35"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.7,
+     "y": -0.4,
+     "t": "IP = a bought, ready block",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "micro": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -4.0,
+     "y": 2.0,
+     "m": "ff",
+     "s": 0.45,
+     "d": "0110110",
+     "H": 55,
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 2.6,
+     "y": 2.1,
+     "m": "train",
+     "s": 1.0,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.0,
+     "w": 2.1,
+     "fl": [
+      [
+       "+ 1",
+       1,
+       "#3fae7c"
+      ]
+     ],
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 6.0,
+     "y": 2.1,
+     "m": "loop",
+     "s": 0.7,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 0.1,
+     "t": "4 flip-flops: the number",
+     "h": 0.45,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 2.6,
+     "y": 0.1,
+     "t": "the adder",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.0,
+     "m": "person",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.0,
+     "m": "person",
+     "s": 0.9,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.0,
+     "m": "person",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.1,
+     "t": "customer",
+     "h": 0.45,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.1,
+     "t": "marketing",
+     "h": 0.45,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.1,
+     "t": "architect",
+     "h": 0.45,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "calendar",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 0,
+     "y": 2.1,
+     "m": "loop",
+     "s": 0.9,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.1,
+     "m": "money",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.7,
+     "t": "early: cheap. Late: very expensive",
+     "h": 0.52,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "paper",
+     "s": 0.5,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "specification",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "numbers, not wishes",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "watch",
+     "s": 0.45,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "PPA",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "speed, power, area",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "house",
+     "s": 0.45,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "architecture",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "rooms and roads",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "oven",
+     "s": 0.45,
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "own block",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "one job, very fast",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "puzzle",
+     "s": 0.5,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "IP",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "ready blocks",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "ff",
+     "s": 0.24,
+     "wave": 0,
+     "d": "0110",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "inside",
+     "h": 0.44,
+     "c": "soft",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "registers and logic",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Nobody builds a house by just starting with bricks. |First, somebody writes down: three rooms, two doors, this much money. With a chip, it's the same. And a mistake on this page is the most expensive one of all.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part seven. Specification, and architecture.",
+   "cap": ""
+  },
+  {
+   "scene": "spec",
+   "say": "The specification answers a few simple questions. |What should the chip do? |How fast must it be? |How much power may it use? |How big may it be? Because size is money. |And where will it live? In a warm room, or under the hood of a car? All of this is written down with numbers. Not fast, but two hundred megahertz. Not cool, but below one watt.",
+   "cap": "Numbers, not wishes"
+  },
+  {
+   "scene": "ppa",
+   "say": "Three words will follow you through your whole life in this job: performance, |power, |and area. Short: P P A. |You want it faster? Then you need bigger transistors, and more of them, so it's larger, and it needs more power. |You want to save power? Then you run it slower. A racing car and a bicycle are both good. It depends on the trip.",
+   "cap": "PPA = performance, power, area"
+  },
+  {
+   "scene": "ours",
+   "say": "Let's write this page for our little chip. |It counts from zero to fifteen, and then it starts again. |When reset is one, it goes back to zero. |When enable is zero, it stands still. |The light shows the highest bit of the counter. So it's off for eight steps, and on for eight steps. |And it must work with a clock of up to a hundred megahertz. Five lines. But now everybody knows, what right and wrong means.",
+   "cap": "Five lines, and right and wrong are clear"
+  },
+  {
+   "scene": "arch",
+   "say": "After the what comes the how. This is the architecture. An architect doesn't draw bricks. They draw rooms. |A processor here. |A memory there, and how big? |Something for pictures, something for the radio. |And a road between them, wide enough for the traffic. Often, one of these roads is the real bottleneck, and not the processor.",
+   "cap": "Architecture = blocks, and the roads between them"
+  },
+  {
+   "scene": "hwsw",
+   "say": "A big question here is: who does the job? |A processor is like a cook. They can make any dish, but one after the other. |A special block is like a bread machine. It can only bake bread, but it does it fast, and with little power. |So if a job comes again and again, like playing a video, it gets its own block. That's why your phone can play films for hours.",
+   "cap": "General = flexible, special = fast and saving"
+  },
+  {
+   "scene": "model",
+   "say": "How does the architect know, if the plan is good? They write a model, a program in C plus plus, or Python. |It doesn't know any gates. It only plays the traffic: how many data run over this road, how long does the processor wait? |You can try ten different plans in one day. Later, this model is also the referee. When the real design is ready, both must give the same answers.",
+   "cap": "The model is the first test, and later the referee"
+  },
+  {
+   "scene": "reuse",
+   "say": "And a big chip isn't written from the first to the last line. |Many blocks are bought, or reused: a processor from Arm, a USB block, a memory. |Such a ready block is called an IP. That means intellectual property, and has nothing to do with the address of your computer. |So a modern chip is often a puzzle. The art is to choose the right pieces, and to connect them well. Such a chip with everything on it is a system on chip, an S o C.",
+   "cap": "SoC = many blocks, some of them bought, on one chip"
+  },
+  {
+   "scene": "micro",
+   "say": "Then we go one step closer, into a single block. What's in our counter? |Four flip-flops, that hold the number. |A little adder, that makes one more. |And the result goes back to the flip-flops. On every clock, the new number goes in. |That's called micro-architecture. In a processor, people decide here: how many steps does the pipeline have, and how big is the cache? And now, we know enough to write.",
+   "cap": "Micro-architecture: registers, and what is between"
+  },
+  {
+   "scene": "d1",
+   "say": "Who writes this? It begins with the customers: what do they need? |Marketing knows, what it may cost. |And an experienced architect knows, what is possible. This is rarely your first job. But reading a specification carefully is something, you'll do from day one.",
+   "cap": "Your job from day one: read it carefully"
+  },
+  {
+   "scene": "d2",
+   "say": "And if somebody wants something new, when you're half done? That happens all the time. |Every change goes back to the start, and through all the stations again. |So at some point, the specification is frozen. After this day, new wishes go into the next chip.",
+   "cap": "Freeze the plan, then build"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The specification is a promise with numbers. |Speed, power, and area pull at each other. |The architecture chooses the rooms, and the roads. |Special jobs get their own block. |Many blocks are bought. |And inside, there are registers, with logic between them. Next, we write our chip. With a keyboard.",
+   "cap": ""
+  }
+ ]
+}

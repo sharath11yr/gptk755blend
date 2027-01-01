@@ -1,0 +1,972 @@
+{
+ "id": "x08",
+ "title": "RTL: The Chip as Text",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Why text, and not a drawing?",
+  "name": "What does RTL mean?",
+  "mod": "Line 1 to 4: the box and its pins",
+  "clk": "Line 5: wait for the edge",
+  "rst": "Line 6: reset wins",
+  "cnt": "Line 7: count",
+  "led": "Line 8: just a wire",
+  "par": "Everything happens at once",
+  "block": "The arrow and the equals sign",
+  "bad": "Three traps",
+  "d1": "Common doubt: can I not just use C, or let an AI write it?",
+  "d2": "Common doubt: is this the same as for an FPGA?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -3.2,
+     "y": 1.9,
+     "m": "code",
+     "s": 1.2,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 3.4,
+     "y": 1.9,
+     "m": "bigchip",
+     "t": "CHIP",
+     "s": 1.1,
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "ROADMAP TO VLSI",
+   "sub": "Part 8 of 32",
+   "text": "RTL: The Chip as Text",
+   "size": 1.06
+  },
+  "why": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.8,
+     "y": 2.1,
+     "m": "pen",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 3.6,
+     "y": 2.0,
+     "m": "keyboard",
+     "s": 1.1,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 0.1,
+     "t": "1970s: drawn by hand",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 0.1,
+     "t": "today: described as text",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "name": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.2,
+     "y": 2.2,
+     "m": "train",
+     "s": 1,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.0,
+     "w": 2.1,
+     "fl": [
+      [
+       "register",
+       1,
+       "#5b4a93"
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.2,
+     "m": "gate",
+     "s": 0.75,
+     "g": "and",
+     "i": "11",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 5.2,
+     "y": 2.2,
+     "m": "train",
+     "s": 1,
+     "nb": 1,
+     "wh": 0,
+     "mn": 2.0,
+     "w": 2.1,
+     "fl": [
+      [
+       "register",
+       1,
+       "#5b4a93"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "register transfer level",
+     "h": 0.6,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.2,
+     "t": "what goes from register to register?",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "mod": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.0,
+     "y": 3.3,
+     "w": 8.6,
+     "lines": [
+      "module blink(",
+      "  input clk, rst, en,",
+      "  output reg [3:0] q,",
+      "  output led);",
+      "  always @(posedge clk)",
+      "    if (rst) q <= 0;",
+      "    else if (en) q <= q+1;",
+      "  assign led = q[3];",
+      "endmodule"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "0.1",
+       {
+        "hl": 1
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "hl": 2
+       },
+       1
+      ],
+      [
+       "0.3",
+       {
+        "hl": 3
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 3.3,
+     "t": "3 wires go in",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 2.2,
+     "t": "4 wires come out: q",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 1.1,
+     "t": "1 wire for the light",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "clk": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.0,
+     "y": 3.3,
+     "w": 8.6,
+     "lines": [
+      "module blink(",
+      "  input clk, rst, en,",
+      "  output reg [3:0] q,",
+      "  output led);",
+      "  always @(posedge clk)",
+      "    if (rst) q <= 0;",
+      "    else if (en) q <= q+1;",
+      "  assign led = q[3];",
+      "endmodule"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "+0.0",
+       {
+        "hl": 4
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.7,
+     "y": 2.6,
+     "m": "waves",
+     "w": 4.6,
+     "u": 1,
+     "rows": [
+      [
+       "clk",
+       "01010101",
+       "dec"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.7,
+     "y": 1.0,
+     "t": "only at the step up",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "rst": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.0,
+     "y": 3.3,
+     "w": 8.6,
+     "lines": [
+      "module blink(",
+      "  input clk, rst, en,",
+      "  output reg [3:0] q,",
+      "  output led);",
+      "  always @(posedge clk)",
+      "    if (rst) q <= 0;",
+      "    else if (en) q <= q+1;",
+      "  assign led = q[3];",
+      "endmodule"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "+0.0",
+       {
+        "hl": 5
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.7,
+     "y": 2.5,
+     "m": "finger",
+     "s": 0.9,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.7,
+     "y": 0.9,
+     "t": "q = 0000",
+     "h": 0.6,
+     "c": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "cnt": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.0,
+     "y": 3.3,
+     "w": 8.6,
+     "lines": [
+      "module blink(",
+      "  input clk, rst, en,",
+      "  output reg [3:0] q,",
+      "  output led);",
+      "  always @(posedge clk)",
+      "    if (rst) q <= 0;",
+      "    else if (en) q <= q+1;",
+      "  assign led = q[3];",
+      "endmodule"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "+0.0",
+       {
+        "hl": 6
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "fp",
+     "x": 4.7,
+     "y": 2.8,
+     "m": "waves",
+     "w": 4.8,
+     "u": 1,
+     "rows": [
+      [
+       "clk",
+       "0101010101010101",
+       "dec"
+      ],
+      [
+       "q0",
+       "0110011001100110",
+       "oct"
+      ],
+      [
+       "q1",
+       "0001111000011110",
+       "bin"
+      ]
+     ],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.7,
+     "y": 0.3,
+     "t": "enable = 0: keeps its value",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "led": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.0,
+     "y": 3.3,
+     "w": 8.6,
+     "lines": [
+      "module blink(",
+      "  input clk, rst, en,",
+      "  output reg [3:0] q,",
+      "  output led);",
+      "  always @(posedge clk)",
+      "    if (rst) q <= 0;",
+      "    else if (en) q <= q+1;",
+      "  assign led = q[3];",
+      "endmodule"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "mv": [
+      [
+       "+0.0",
+       {
+        "hl": 7
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.7,
+     "y": 2.4,
+     "m": "bulb",
+     "s": 1.0,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.7,
+     "y": 0.6,
+     "t": "8 clocks off, 8 clocks on",
+     "h": 0.45,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "par": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.1,
+     "m": "cook",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 1.4,
+     "y": 2.1,
+     "m": "person",
+     "s": 0.7,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 3.0999999999999996,
+     "y": 2.1,
+     "m": "person",
+     "s": 0.7,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.8,
+     "y": 2.1,
+     "m": "person",
+     "s": 0.7,
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 6.5,
+     "y": 2.1,
+     "m": "person",
+     "s": 0.7,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.2,
+     "t": "program: line by line",
+     "h": 0.46,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.0,
+     "y": 0.2,
+     "t": "hardware: all at the same time",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "block": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "code",
+     "x": -3.6,
+     "y": 3.3,
+     "w": 5.6,
+     "lines": [
+      "a <= b;",
+      "b <= a;"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "+0.0"
+    },
+    {
+     "k": "code",
+     "x": 3.6,
+     "y": 3.3,
+     "w": 5.6,
+     "lines": [
+      "a = b;",
+      "b = a;"
+     ],
+     "lh": 0.56,
+     "hl": -1,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 0.6,
+     "t": "swapped",
+     "h": 0.55,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 0.6,
+     "t": "both the same: b is lost",
+     "h": 0.5,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -1.0,
+     "t": "clocked block: always use <=",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "bad": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 2.0,
+     "m": "warn",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 3.5,
+     "t": "an if without else, no clock: a latch",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 2.2,
+     "t": "one wire, two drivers: a fight",
+     "h": 0.46,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.4,
+     "y": 0.9,
+     "t": "a long loop: a mountain of gates",
+     "h": 0.46,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "laptop",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.4,
+     "y": 2.1,
+     "m": "magnifier",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.2,
+     "t": "tools can write lines",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.2,
+     "t": "you must judge them",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "fp",
+     "x": 4.4,
+     "y": 2.1,
+     "m": "round",
+     "s": 0.42,
+     "u": 1,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.1,
+     "m": "board",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.2,
+     "t": "FPGA: minutes, again and again",
+     "h": 0.44,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.4,
+     "y": 0.2,
+     "t": "chip: months, and only once",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "code",
+     "s": 0.45,
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "RTL",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "register to register",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "bigchip",
+     "s": 0.4,
+     "t": "blink",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "module",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "a box with pins",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "fp",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "ff",
+     "s": 0.24,
+     "wave": 0,
+     "d": "0110",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "posedge",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "flip-flops",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "gate",
+     "s": 0.45,
+     "g": "xor",
+     "i": "10",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "plus one",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "a small adder",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "bulb",
+     "s": 0.45,
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "assign",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "just a wire",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "warn",
+     "s": 0.45,
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "traps",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "latch, drivers, loops",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "These few lines look like a program. |But nothing here will be executed. Every line becomes hardware. Let's write our chip, and watch, what each line turns into.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part eight. R T L: the chip as text.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "Long ago, engineers drew every transistor by hand. |With a few thousand, that's possible. With billions, it isn't. |So today, we describe the behaviour as text, and a tool finds the gates. The languages are Verilog, SystemVerilog, and VHDL. You need one of them really well. In this course, we use Verilog.",
+   "cap": "Describe the behaviour, the tool finds the gates"
+  },
+  {
+   "scene": "name",
+   "say": "R T L means register transfer level. A register is a group of flip-flops. |You only describe, what happens between two registers in one clock. |Register, transfer, level. |You don't say, which gates. You say: on the next clock edge, this register gets that value. This is the height, from which we look at the chip.",
+   "cap": "On each clock: which register gets what?"
+  },
+  {
+   "scene": "mod",
+   "say": "The first lines are the box from outside. A module, called blink. |Three wires go in: the clock, reset, and enable. |Q comes out, and it's four wires wide. Three down to zero, that's four bits. |And one more wire for the light. Until now, there's nothing in the box. Only the pins.",
+   "cap": "module = a box with pins"
+  },
+  {
+   "scene": "clk",
+   "say": "Now the most important line. Always, at the positive edge of the clock. |Each time the clock goes from zero to one, do the things below. |And between two edges, nothing changes. This single line tells the tool: here, I need flip-flops.",
+   "cap": "posedge clk = here are flip-flops"
+  },
+  {
+   "scene": "rst",
+   "say": "If reset is one, Q gets zero. |When a chip wakes up, its flip-flops have random values. |So somebody must press start, and put everything to a known state. And because this line comes first, reset is stronger than everything else.",
+   "cap": "Reset: start from a known state"
+  },
+  {
+   "scene": "cnt",
+   "say": "Otherwise, if enable is one, Q gets Q plus one. |Look at the lowest bit: it changes on every clock. The next one changes half as often. That's how binary counting looks. |And if enable is zero? We wrote nothing about it. So the flip-flops simply keep their value. The plus becomes a small adder, and after fifteen, it falls back to zero, because there are only four bits.",
+   "cap": "q <= q + 1: an adder in front of flip-flops"
+  },
+  {
+   "scene": "led",
+   "say": "And this line has no clock. Assign means: connect it, all the time. |The light is connected to bit three, the highest one. |It's zero, while we count from zero to seven, and one from eight to fifteen. So the light blinks, sixteen times slower than the clock. And that's it. Our chip is written.",
+   "cap": "assign = a wire, always connected"
+  },
+  {
+   "scene": "par",
+   "say": "Here's, what beginners find hardest. A program is like one cook, who reads line by line. |Hardware is a full kitchen. Everybody works at the same moment. |The adder is always adding, even if nobody needs the result. The light is always connected. If you write ten blocks, then ten machines are running. Always ask yourself: what hardware does this line become?",
+   "cap": "Not a recipe: a kitchen where all work at once"
+  },
+  {
+   "scene": "block",
+   "say": "One small sign, that's in every interview. With the arrow, all the right sides are read first, and then everything is stored at the same moment. |So A and B change places. That's how flip-flops really work. |With the equals sign, it's done one after the other. A gets B, and then B gets the new A, which is B itself. The old A is lost. |So the rule is simple: in a clocked block, use the arrow. In a block without a clock, use the equals sign.",
+   "cap": "Clock: <=   no clock: ="
+  },
+  {
+   "scene": "bad",
+   "say": "And three traps, that catch everybody once. |In a block without a clock, you forget the else. Then the tool must remember the old value, and builds a latch, that you never wanted. |Two blocks write the same wire. One pulls up, one pulls down. |And a loop doesn't repeat in time. It makes copies. A loop over a thousand is a thousand adders. A checker, called a linter, finds many of these in seconds.",
+   "cap": "Latch, double driver, loops that copy"
+  },
+  {
+   "scene": "d1",
+   "say": "Can't you simply write C, or ask an AI? |There are tools, that turn C into RTL, and AI can write a counter. People use both. |But somebody must see, if the result is right, small, and fast. If you can't read the hardware behind the lines, you can't judge it. So learn to write it by hand first.",
+   "cap": "First by hand, then with helpers"
+  },
+  {
+   "scene": "d2",
+   "say": "Is it the same language as for an FPGA? Yes, the same text. |But on an FPGA, a mistake costs minutes. You load it again. On a chip, it's forever. |So many teams first run their chip design on big FPGAs, for weeks, before it goes to the factory. That's called prototyping.",
+   "cap": "Same text, but on a chip there is no undo"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |RTL says, which register gets what. |A module is a box with pins. |The clock edge makes flip-flops. |Plus one makes an adder. |Assign is a wire. |And you know the traps. Nine lines are written. But are they right? To answer that, other people need more time, than we needed to write it. That's verification.",
+   "cap": ""
+  }
+ ]
+}
