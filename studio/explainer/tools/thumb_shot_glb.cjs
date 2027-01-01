@@ -1,0 +1,3 @@
+const {chromium}=require('playwright'),fs=require('fs'),S=__dirname+'/';
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage({viewport:{width:1600,height:900}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>console.log(m.text().slice(0,900)));
+await p.setContent('<body style="margin:0"></body>');await p.addScriptTag({content:`window.GLB="${fs.readFileSync(S+'b.glb').toString('base64')}";window.CAM=${process.argv[2]||'null'}`});await p.addScriptTag({path:S+'vlsi.js'});await p.waitForFunction('window.ok',null,{timeout:90000});await p.screenshot({path:S+'thn/vlsi0.jpg',type:'jpeg',quality:96});await b.close()})()
