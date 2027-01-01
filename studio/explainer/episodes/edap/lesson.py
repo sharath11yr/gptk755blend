@@ -1,7 +1,7 @@
 "The EDA Playground course: same stage as the FPGA course, plus pictures of the page with our tested code (tools/edap/windows.cjs -> public/edap)."
 import pathlib, importlib.util, json, sys
 H = pathlib.Path(__file__).parent; _fs = importlib.util.spec_from_file_location("fpga_lesson", H.parent / "fpga" / "lesson.py"); _fm = importlib.util.module_from_spec(_fs); _fs.loader.exec_module(_fm)
-globals().update({k: v for k, v in vars(_fm).items() if not k.startswith("__")}); PARTS = 40
+globals().update({k: v for k, v in vars(_fm).items() if not k.startswith("__")}); PARTS = 48
 POS = json.loads((H / "win" / "pos.json").read_text())
 def title(n, text, size=1.2): return dict(type="title", over="EDA PLAYGROUND FULL COURSE", sub=f"Part {n} of {PARTS}", text=text, size=size)
 def at(win, text, n=0, pad=8):
