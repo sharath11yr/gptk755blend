@@ -1,7 +1,7 @@
 from lesson import *
 L = Lesson(__file__, "x25", "A House for the Die", {})
 Pk = lambda u, at="+0.0", **k: F("pack", at, u=u, **{"y": 1.8, "s": 0.72, "rx": 0.45, "ry": 0.5, **k})
-L.scene("hook", "", S(Pk(0, mv=[["0.1", dict(u=3), 160], ["0.1+5", dict(u=4), 30]], t="blink"), acc="dec"),
+L.scene("hook", "", S(Pk(0, mv=[["0.1", dict(u=3), 75], ["0.1+2.5", dict(u=4), 30]], t="blink"), acc="dec"),
   "The black thing on a board, that everybody calls a chip, isn't the chip. |It's only its house. The real chip sits inside, and it's much smaller.")
 L.scene("title", "", title(25, "A House for the Die", 1.2), "Part twenty five. A house for the die.")
 L.scene("why", "Why does it need a house?", S(M("shield", x=-5.1, y=2.1, s=0.9), M("plug", "0.1", x=-1.7, y=2.1, s=0.85), M("heater", "0.2", x=1.7, y=2.1, s=0.85), M("magnifier", "0.3", x=5.1, y=2.1, s=0.85), Lb("+0.0", -5.1, 0.2, "protect", 0.5, "oct"), Lb("0.1", -1.7, 0.2, "connect", 0.5, "bin"), Lb("0.2", 1.7, 0.2, "cool", 0.5, "red"), Lb("0.3", 5.1, 0.2, "make bigger", 0.5, "dec")),
