@@ -1,0 +1,939 @@
+{
+ "id": "e06",
+ "title": "Design and Testbench: Why Two Windows?",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "car": "First, a picture",
+  "dut": "The design",
+  "ports": "Its legs, in code",
+  "tbno": "The testbench has no legs",
+  "regwire": "reg and wire",
+  "inst": "Plugging it in",
+  "stim": "Now the buttons are pressed",
+  "who": "Who belongs where?",
+  "bad": "The most common mistake",
+  "d1": "Common doubt: is a file with two modules okay?",
+  "d2": "Common doubt: who writes the testbench in a company?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/and_w.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       282,
+       62,
+       818,
+       634,
+       "dec",
+       "this one never becomes a chip"
+      ],
+      [
+       "0.2",
+       null,
+       1112,
+       62,
+       800,
+       634,
+       "bin",
+       "this one does"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 6 of 30",
+   "text": "Design and Testbench",
+   "size": 1.04
+  },
+  "car": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.4,
+     "y": 2.3,
+     "m": "car",
+     "s": 1.15,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 0.5,
+     "t": "the thing you sell",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 3.0,
+     "y": 2.4,
+     "m": "wrench",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 6.0,
+     "y": 2.4,
+     "m": "scale",
+     "s": 0.8,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.5,
+     "y": 0.5,
+     "t": "the test hall around it",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "nobody sells the test hall",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "dut": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": 0,
+     "y": 2.3,
+     "m": "gate",
+     "g": "and",
+     "i": "11",
+     "s": 1.0,
+     "mv": [],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 2.4,
+     "t": "inputs a, b",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.4,
+     "y": 2.4,
+     "t": "output y",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.2,
+     "t": "it only answers, it never asks",
+     "h": 0.52,
+     "c": "oct",
+     "at": "0.2"
+    }
+   ]
+  },
+  "ports": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/and_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 190,
+     "zs": 2.1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       131,
+       400,
+       27,
+       "bin",
+       "its name, and its legs",
+       1
+      ],
+      [
+       "0.2",
+       null,
+       1169,
+       149,
+       199,
+       27,
+       "oct",
+       "the wire between them",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "tbno": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/and_w.jpg",
+     "w": 14.3,
+     "zx": 600,
+     "zy": 200,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       131,
+       321,
+       27,
+       "dec",
+       "no inputs, no outputs",
+       "r"
+      ],
+      [
+       "0.2",
+       null,
+       340,
+       149,
+       321,
+       27,
+       "oct",
+       "its own buttons and wires",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "regwire": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "finger",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -2.4,
+     "y": 2.5,
+     "m": "switches",
+     "s": 0.7,
+     "t": "10",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -3.6,
+     "y": 0.6,
+     "t": "reg: I set the value",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 3.0,
+     "y": 2.5,
+     "m": "cable",
+     "s": 0.9,
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.6,
+     "y": 2.5,
+     "m": "bulb",
+     "s": 0.8,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.3,
+     "y": 0.6,
+     "t": "wire: somebody else drives it",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.8,
+     "t": "new language: 'logic' fits for both",
+     "h": 0.48,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "inst": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/and_w.jpg",
+     "w": 14.3,
+     "zx": 600,
+     "zy": 200,
+     "zs": 2.1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       168,
+       437,
+       27,
+       "bin",
+       "plan, name, connections",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0",
+     "till": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -2.4,
+     "y": 3.3,
+     "t": "and2",
+     "h": 0.72,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 3.3,
+     "t": "dut",
+     "h": 0.72,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -2.4,
+     "y": 2.4,
+     "t": "which plan",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.0,
+     "y": 2.4,
+     "t": "its own name",
+     "h": 0.42,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.9,
+     "t": ".a(a)",
+     "h": 0.72,
+     "c": "bin",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.1,
+     "t": ".leg(my wire)",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.3"
+    }
+   ]
+  },
+  "stim": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/and_r.jpg",
+     "w": 14.3,
+     "zx": 600,
+     "zy": 260,
+     "zs": 1.7,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       224,
+       516,
+       27,
+       "dec",
+       "press, wait, print",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       243,
+       516,
+       64,
+       "dec",
+       "the other three cases",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       340,
+       299,
+       514,
+       27,
+       "red",
+       "done",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "who": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 4.2,
+     "t": "testbench",
+     "h": 0.6,
+     "c": "dec",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 4.2,
+     "t": "design",
+     "h": 0.6,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 3.0,
+     "t": "initial, #10",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 2.1,
+     "t": "$display, $finish",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 1.2,
+     "t": "loops, random numbers",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 3.0,
+     "t": "assign",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 2.1,
+     "t": "always @(posedge clk)",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 1.2,
+     "t": "other modules",
+     "h": 0.5,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.5,
+     "t": "can it be made of gates? then it's design",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.3"
+    }
+   ]
+  },
+  "bad": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/inst_r.jpg",
+     "w": 14.3,
+     "zx": 600,
+     "zy": 190,
+     "zs": 1.9,
+     "mv": [
+      [
+       "0.2",
+       {
+        "zx": 640,
+        "zy": 850,
+        "zs": 1.7
+       },
+       24
+      ]
+     ],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       168,
+       437,
+       27,
+       "red",
+       "and3? it is called and2",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       311,
+       797,
+       604,
+       27,
+       "red",
+       "unknown module",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.5,
+     "m": "paper",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.5,
+     "m": "drawers",
+     "s": 0.9,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.2,
+     "t": "the file name doesn't matter, the module name does",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.6,
+     "y": 2.3,
+     "m": "person",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": 4.6,
+     "y": 2.3,
+     "m": "person",
+     "s": 1.0,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.6,
+     "y": 0.3,
+     "t": "designer",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.6,
+     "y": 0.3,
+     "t": "verification engineer",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.9,
+     "t": "two people find more mistakes than one",
+     "h": 0.48,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "car",
+     "s": 0.8,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "design",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "becomes a chip",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "wrench",
+     "s": 0.8,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "testbench",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "only for testing",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "usb",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "ports",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "its legs",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "finger",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "reg, wire",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "I set it, it is driven",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "plug",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": ".a(a)",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "leg, then wire",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "watch",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "#10",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "wait, then look",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two windows, full of code. |But what's in the left one never becomes a chip. |Only the right one does. So why do we write so much on the left?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part six. Design and testbench. |After this, you'll never mix them up again.",
+   "cap": ""
+  },
+  {
+   "scene": "car",
+   "say": "Think of a car factory. |There's the car. That's what people buy. |And there's a test hall, with machines that press the brake ten thousand times. |Nobody sells the test hall. But without it, nobody would dare to sell the car. The design is the car. The testbench is the test hall.",
+   "cap": "Design = the car · Testbench = the test hall"
+  },
+  {
+   "scene": "dut",
+   "say": "Let's look at our design, from the outside. |It has two legs, where something comes in, and one, where something goes out. |By itself, it does nothing. Somebody has to give it ones and zeros. |In books, it's called D U T. That means, device under test. The thing, that we're testing.",
+   "cap": "DUT = device under test"
+  },
+  {
+   "scene": "ports",
+   "say": "In the right window, it looks like this. |After the name, the legs are listed. Input means, something comes in. Output means, something goes out. These legs are called ports. |And assign connects something permanently. Not once, but always. As if you had soldered a wire.",
+   "cap": "input, output = ports · assign = always connected"
+  },
+  {
+   "scene": "tbno",
+   "say": "Now the left window. Do you notice something in the first line? |There are no ports. Nothing comes from outside. The testbench is the whole world. |So it needs its own signals. A and B are our push buttons. And Y is the wire to our lamp.",
+   "cap": "The testbench is the whole world"
+  },
+  {
+   "scene": "regwire",
+   "say": "Why is one of them called reg, and the other one wire? |A reg keeps the value, that you give it. You press the button, and it stays pressed. |A wire only carries, what somebody else drives. Here, the design drives it. |In the newer language, you can simply write logic, for both. You'll see that in part twenty three.",
+   "cap": "reg = I set it · wire = it is driven"
+  },
+  {
+   "scene": "inst",
+   "say": "And this line puts the circuit onto the workbench. |Read it slowly. |And two is the plan. D U T is the name of this one real piece. You could plug in ten of them, with ten names. |Then come the connections. Dot A means, the leg called A. And in the brackets, there's my wire. So the dot is always the leg of the design.",
+   "cap": ".leg(wire)"
+  },
+  {
+   "scene": "stim",
+   "say": "The rest is simple. |Set A and B. Wait ten steps. Then print the three values. |And the same again, for the other three cases. |And finish. Why do we wait, before we print? Because the change must first go through the gate. Without waiting, you'd print the old value.",
+   "cap": "Set, wait, look"
+  },
+  {
+   "scene": "who",
+   "say": "How do you know, what belongs where? |Waiting, printing, and finishing belong to the left side. No gate can print. |On the right side, there's only, what can be built. |So ask yourself, can I make it out of gates and wires? If yes, it's design. If not, it's testbench.",
+   "cap": "Can it be built from gates?"
+  },
+  {
+   "scene": "bad",
+   "say": "Now the mistake, that everybody makes once. |The name in the testbench doesn't fit the name in the design. I've written and three here. |And the log says, unknown module type, and three. This is elaboration. The text is fine, but the part isn't in the box. |So first compare the two names, letter by letter.",
+   "cap": "Unknown module = compare the names"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. May I put two modules into one file? |Yes. The file has a name, and each module has its own name. Only the module name counts, when you plug it in. You'll see this in part nine, with the adder.",
+   "cap": "The module name counts"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Who writes the testbench in a real company? |Usually somebody else. One person designs, and another person tests. |That's good, because whoever builds something, doesn't see their own mistakes. Testing chips is a job of its own, and a very wanted one.",
+   "cap": "Designer and verification engineer"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The design becomes a chip. |The testbench only tests it. |Ports are the legs. |You set a reg, and a wire is driven. |First the leg, then your wire, in the brackets. |And wait, before you look. Next, we take this gate completely apart.",
+   "cap": ""
+  }
+ ]
+}

@@ -1,0 +1,1224 @@
+{
+ "id": "e09",
+ "title": "An Adder: How a Chip Calculates",
+ "yt": {},
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "school": "Like at school",
+  "half": "The half adder",
+  "code1": "In code",
+  "loop": "A loop in the test",
+  "log1": "It counts!",
+  "full": "Why only half?",
+  "code2": "The full adder",
+  "four": "Four of them in a row",
+  "code3": "Four instances",
+  "tb2": "Test all 256 cases",
+  "log2": "Zero mistakes",
+  "wave2": "The same as waves",
+  "carry": "Follow the carry: 7 + 5",
+  "d1": "Common doubt: why not simply write a + b?",
+  "d2": "Common doubt: isn't the chain slow?",
+  "recap": "What you know now"
+ },
+ "sets": {
+  "hook": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 2.6,
+     "t": "7 + 5 = 12",
+     "h": 1.5,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 2.5,
+     "m": "calc",
+     "s": 0.9,
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "over": "EDA PLAYGROUND FULL COURSE",
+   "sub": "Part 9 of 30",
+   "text": "An Adder",
+   "size": 1.25
+  },
+  "school": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 3.8,
+     "t": "  27",
+     "h": 0.8,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 2.8,
+     "t": "+ 15",
+     "h": 0.8,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 1.5,
+     "t": "7 + 5 = 12",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 0.6,
+     "t": "write 2, carry 1",
+     "h": 0.52,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 3.8,
+     "t": "  1",
+     "h": 0.8,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 2.8,
+     "t": "+ 1",
+     "h": 0.8,
+     "c": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 1.5,
+     "t": "1 + 1 = 10",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.6,
+     "t": "write 0, carry 1",
+     "h": 0.52,
+     "c": "bin",
+     "at": "0.3"
+    }
+   ]
+  },
+  "half": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "fp",
+     "x": -3.4,
+     "y": 3.3,
+     "m": "gate",
+     "g": "xor",
+     "i": "00",
+     "s": 0.62,
+     "mv": [
+      [
+       "0.1",
+       {
+        "i": "01"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "i": "11"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 3.3,
+     "t": "s = the digit you write",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": -3.4,
+     "y": 0.7,
+     "m": "gate",
+     "g": "and",
+     "i": "00",
+     "s": 0.62,
+     "mv": [
+      [
+       "0.1",
+       {
+        "i": "01"
+       },
+       1
+      ],
+      [
+       "0.2",
+       {
+        "i": "11"
+       },
+       1
+      ]
+     ],
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 1.6,
+     "y": 0.7,
+     "t": "c = the carry",
+     "h": 0.5,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "code1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/half_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 200,
+     "zs": 2.1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       149,
+       199,
+       27,
+       "dec",
+       "the digit: XOR",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       168,
+       199,
+       27,
+       "bin",
+       "the carry: AND",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "loop": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/half_w.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 240,
+     "zs": 1.95,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       243,
+       446,
+       27,
+       "oct",
+       "0, 1, 2, 3",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       261,
+       448,
+       27,
+       "dec",
+       "split into two bits",
+       "r"
+      ],
+      [
+       "0.3",
+       null,
+       340,
+       280,
+       446,
+       27,
+       "bin",
+       "c and s side by side",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log1": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/half_r.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 860,
+     "zs": 1.8,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       842,
+       116,
+       27,
+       "dec",
+       "one",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       311,
+       887,
+       434,
+       27,
+       "bin",
+       "two!",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "full": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -4.4,
+     "y": 4.2,
+     "t": "carry   1",
+     "h": 0.5,
+     "c": "red",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 3.2,
+     "t": "  1 1",
+     "h": 0.8,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 2.2,
+     "t": "+ 0 1",
+     "h": 0.8,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.0,
+     "y": 0.8,
+     "t": "the second column has 3 inputs",
+     "h": 0.46,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 3.6,
+     "y": 2.8,
+     "m": "train",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.6,
+     "y": 0.8,
+     "t": "the carry travels on",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.2"
+    }
+   ]
+  },
+  "code2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/full_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 200,
+     "zs": 2.0,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       131,
+       391,
+       45,
+       "oct",
+       "one more input: ci",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       168,
+       256,
+       27,
+       "dec",
+       "odd number of ones?",
+       1
+      ],
+      [
+       "0.3",
+       null,
+       1169,
+       187,
+       391,
+       27,
+       "bin",
+       "at least two ones?",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "four": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "mo",
+     "x": 5.4,
+     "y": 2.6,
+     "m": "chip",
+     "s": 0.8,
+     "t": "full",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 5.4,
+     "y": 0.9,
+     "t": "column 0",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 1.8000000000000003,
+     "y": 2.6,
+     "m": "chip",
+     "s": 0.8,
+     "t": "full",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 1.8000000000000003,
+     "y": 0.9,
+     "t": "column 1",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": -1.7999999999999998,
+     "y": 2.6,
+     "m": "chip",
+     "s": 0.8,
+     "t": "full",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -1.7999999999999998,
+     "y": 0.9,
+     "t": "column 2",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": -5.4,
+     "y": 2.6,
+     "m": "chip",
+     "s": 0.8,
+     "t": "full",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": -5.4,
+     "y": 0.9,
+     "t": "column 3",
+     "h": 0.42,
+     "c": "oct",
+     "at": "0.2"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       4.4,
+       2.6
+      ],
+      [
+       2.8,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       0.8000000000000003,
+       2.6
+      ],
+      [
+       -0.8000000000000003,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "line",
+     "x": 0,
+     "y": 0,
+     "pts": [
+      [
+       -2.8,
+       2.6
+      ],
+      [
+       -4.4,
+       2.6
+      ]
+     ],
+     "w": 0.06,
+     "c": "dec",
+     "glow": 0.3,
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.3,
+     "t": "← the carry runs from right to left",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.3"
+    }
+   ]
+  },
+  "code3": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/full_w.jpg",
+     "w": 14.3,
+     "zx": 1440,
+     "zy": 260,
+     "zs": 1.9,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       1169,
+       280,
+       160,
+       27,
+       "dec",
+       "three inner wires",
+       1
+      ],
+      [
+       "0.2",
+       "0.3",
+       1169,
+       299,
+       631,
+       27,
+       "bin",
+       "the first carry is 0",
+       1
+      ],
+      [
+       "0.3",
+       "0.4",
+       1169,
+       317,
+       631,
+       46,
+       "oct",
+       "c[1] in, c[2] out …",
+       1
+      ],
+      [
+       "0.4",
+       null,
+       1169,
+       355,
+       650,
+       27,
+       "red",
+       "the last carry = bit 4",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "tb2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/full_w.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 260,
+     "zs": 1.85,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       340,
+       243,
+       437,
+       27,
+       "oct",
+       "16 x 16 = 256 cases",
+       "r"
+      ],
+      [
+       "0.2",
+       "0.3",
+       340,
+       280,
+       389,
+       27,
+       "bin",
+       "the test checks by itself",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "log2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/full_r.jpg",
+     "w": 14.3,
+     "zx": 620,
+     "zy": 860,
+     "zs": 1.8,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       311,
+       819,
+       474,
+       27,
+       "dec",
+       "hello again",
+       "r"
+      ],
+      [
+       "0.2",
+       null,
+       311,
+       842,
+       454,
+       27,
+       "bin",
+       "all of them right",
+       "r"
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "wave2": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "img",
+     "x": 0,
+     "y": 1.6,
+     "src": "edap/full_v.jpg",
+     "w": 14.3,
+     "zx": 960,
+     "zy": 540,
+     "zs": 1,
+     "mv": [],
+     "marks": [
+      [
+       "0.1",
+       "0.2",
+       279,
+       409,
+       1293,
+       41,
+       "oct",
+       "b counts from 0 to 15",
+       1
+      ],
+      [
+       "0.2",
+       null,
+       1572,
+       361,
+       81,
+       137,
+       "bin",
+       "a = 1, and it starts again",
+       1
+      ]
+     ],
+     "mouse": [],
+     "len": 8,
+     "at": "+0.0"
+    }
+   ]
+  },
+  "carry": {
+   "type": "fpga",
+   "acc": "bin",
+   "o": [
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 4.2,
+     "t": "a = 0 1 1 1",
+     "h": 0.56,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.8,
+     "y": 3.3,
+     "t": "b = 0 1 0 1",
+     "h": 0.56,
+     "c": "white",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 4.2,
+     "t": "column 0: 1+1 = 10   carry",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 3.2,
+     "t": "column 1: 1+0+1 = 10   carry",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 2.2,
+     "t": "column 2: 1+1+1 = 11   carry",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 3.0,
+     "y": 1.2,
+     "t": "column 3: 0+0+1 = 01",
+     "h": 0.48,
+     "c": "bin",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": -0.3,
+     "t": "0 1 1 0 0 = 12",
+     "h": 0.72,
+     "c": "bin",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d1": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 3.3,
+     "t": "assign sum = a + b;",
+     "h": 0.8,
+     "c": "bin",
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 1.8,
+     "t": "yes! in real life you write exactly this",
+     "h": 0.5,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": 0,
+     "y": 0.7,
+     "t": "the tool builds the adder for you",
+     "h": 0.5,
+     "c": "oct",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "acc": "bin",
+   "type": "fpga",
+   "o": [
+    {
+     "k": "mo",
+     "x": -4.2,
+     "y": 2.5,
+     "m": "train",
+     "s": 1.0,
+     "at": "+0.0"
+    },
+    {
+     "k": "lbl",
+     "x": -4.2,
+     "y": 0.6,
+     "t": "64 columns: a long way",
+     "h": 0.48,
+     "c": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "mo",
+     "x": 4.2,
+     "y": 2.5,
+     "m": "relay",
+     "s": 1.0,
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 4.2,
+     "y": 0.6,
+     "t": "look ahead: carry known earlier",
+     "h": 0.46,
+     "c": "bin",
+     "at": "0.2"
+    }
+   ]
+  },
+  "recap": {
+   "type": "fpga",
+   "acc": "dec",
+   "o": [
+    {
+     "k": "fp",
+     "x": -5.3,
+     "y": 3.9,
+     "m": "gate",
+     "g": "xor",
+     "i": "10",
+     "s": 0.42,
+     "mv": [],
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.5999999999999996,
+     "t": "sum",
+     "h": 0.44,
+     "c": "dec",
+     "at": "0.1"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": 2.1799999999999997,
+     "t": "XOR",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "fp",
+     "x": 0.0,
+     "y": 3.9,
+     "m": "gate",
+     "g": "and",
+     "i": "11",
+     "s": 0.42,
+     "mv": [],
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.5999999999999996,
+     "t": "carry",
+     "h": 0.44,
+     "c": "bin",
+     "at": "0.2"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": 2.1799999999999997,
+     "t": "AND",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 3.9,
+     "m": "train",
+     "s": 0.8,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.5999999999999996,
+     "t": "full adder",
+     "h": 0.44,
+     "c": "oct",
+     "at": "0.3"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": 2.1799999999999997,
+     "t": "carry in, carry out",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "mo",
+     "x": -5.3,
+     "y": 0.7999999999999998,
+     "m": "chip",
+     "s": 0.8,
+     "c": "hex",
+     "at": "0.4",
+     "t": "CHIP"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.5000000000000002,
+     "t": "instances",
+     "h": 0.44,
+     "c": "hex",
+     "at": "0.4"
+    },
+    {
+     "k": "lbl",
+     "x": -5.3,
+     "y": -0.9200000000000002,
+     "t": "one plan, four pieces",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "mo",
+     "x": 0.0,
+     "y": 0.7999999999999998,
+     "m": "loop",
+     "s": 0.8,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.5000000000000002,
+     "t": "for",
+     "h": 0.44,
+     "c": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "lbl",
+     "x": 0.0,
+     "y": -0.9200000000000002,
+     "t": "all 256 cases",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "mo",
+     "x": 5.3,
+     "y": 0.7999999999999998,
+     "m": "ok",
+     "s": 0.8,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.5000000000000002,
+     "t": "self-check",
+     "h": 0.44,
+     "c": "red",
+     "at": "0.6"
+    },
+    {
+     "k": "lbl",
+     "x": 5.3,
+     "y": -0.9200000000000002,
+     "t": "the test compares",
+     "h": 0.32,
+     "c": "soft",
+     "at": "0.6"
+    }
+   ]
+  }
+ },
+ "early": [
+  "recap",
+  "d1",
+  "d2"
+ ],
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Seven plus five. You do that in your head. |But how does a piece of silicon do it, that only knows zero and one?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Part nine. An adder. |First for one bit, and then for real numbers.",
+   "cap": ""
+  },
+  {
+   "scene": "school",
+   "say": "Do you remember, how you added at school? Column by column. |Seven plus five is twelve. You write two, and carry one to the next column. |A chip does the same, only with zero and one. One plus one is two. In binary, that's one zero. |So write zero, and carry one. That's everything you need to know.",
+   "cap": "Write down, and carry"
+  },
+  {
+   "scene": "half",
+   "say": "Let's look, which gates can do this. |The digit, that you write, is one, if exactly one of the two is one. That's XOR. |And the carry is one, if both are one. That's our AND from before. |Two gates, and the thing can count to two. It's called a half adder.",
+   "cap": "Sum = XOR, carry = AND"
+  },
+  {
+   "scene": "code1",
+   "say": "In Verilog, that's two lines. |S is A XOR B. |And C is A and B. |Both lines work at the same time. It doesn't matter, which one is on top. They're two gates, not two steps.",
+   "cap": "Two lines = two gates at the same time"
+  },
+  {
+   "scene": "loop",
+   "say": "In the test, we save some writing now. |A for loop counts from zero to three. |And this is a nice trick. The curly brackets glue A and B together. So the number from the loop is split. One bit for A, and one for B. |And then we print carry and sum next to each other.",
+   "cap": "{a, b} glues bits together"
+  },
+  {
+   "scene": "log1",
+   "say": "And run. |Zero plus one is one. |One plus one is one zero. So, two. |Silicon has learned to calculate. With two gates.",
+   "cap": "1 + 1 = 10"
+  },
+  {
+   "scene": "full",
+   "say": "So why is it only called a half adder? Look at two columns. |In the second column, three bits come together. The two digits, and the carry from the right. Our half adder can't do that. |So we need one with three inputs. That's the full adder. And then the carry can travel from column to column.",
+   "cap": "Full adder = 3 inputs: a, b, carry in"
+  },
+  {
+   "scene": "code2",
+   "say": "Here it is. |C I means carry in, and C O means carry out. |The sum is an XOR of all three. It's one, if the number of ones is odd. |And the carry comes, if at least two of them are one. Either both digits, or the carry, and exactly one of them.",
+   "cap": "ci = carry in, co = carry out"
+  },
+  {
+   "scene": "four",
+   "say": "For numbers with four bits, we need four columns. |The first one is at the right, like at school. |Then three more. It's the same plan, used four times. |And the carry wire goes from each one to the next. So you can count up to fifteen plus fifteen.",
+   "cap": "One plan, four pieces"
+  },
+  {
+   "scene": "code3",
+   "say": "And in code, it looks like this. |These are the three wires between the columns. |The first adder gets a zero as its carry. One tick B zero means, one bit, with the value zero. |The second one takes the carry C one, and hands over C two. And so on, like a chain. |And the last carry becomes bit four of the sum. That's why the sum has five bits. Otherwise, fifteen plus one would be zero.",
+   "cap": "4 bits + 4 bits needs 5 bits"
+  },
+  {
+   "scene": "tb2",
+   "say": "Two numbers, with sixteen values each. That's two hundred fifty six cases. |Nobody wants to read them one by one. But a loop does it in a moment. |And here's the important line. The testbench adds by itself, and compares. If it's different, the counter goes up. The computer checks the computer. |Our design is made of gates, the test uses a plus sign. Two different ways, that must give the same result.",
+   "cap": "Let the test compare, don't read"
+  },
+  {
+   "scene": "log2",
+   "say": "Run. |Seven plus five is twelve. |And two hundred fifty six sums tested, wrong, zero. That's not a feeling. That's a proof, for every possible input.",
+   "cap": "All cases tested = proof"
+  },
+  {
+   "scene": "wave2",
+   "say": "In the waves, you see the work of the loop. |B counts from zero to fifteen. And as A is zero, the sum is the same number. |Then A goes to one, B starts again, and the sum is always one bigger.",
+   "cap": "The loop counts through everything"
+  },
+  {
+   "scene": "carry",
+   "say": "Now let's follow the carry once, through all four columns. Seven is zero one one one. Five is zero one zero one. |Column zero. One plus one. Write zero, carry one. |Column one. One plus zero, plus the carry. Again write zero, carry one. |Column two. Three ones! Write one, carry one. |Column three. Only the carry is left. Write one. The result is one one zero zero. Eight plus four, twelve.",
+   "cap": "The carry runs through all columns"
+  },
+  {
+   "scene": "d1",
+   "say": "Common doubt. Why don't we simply write, A plus B? |In real life, you do exactly that. |The tool then builds a good adder for you. But now you know, what stands behind this small plus sign. And in interviews, they love to ask for the full adder.",
+   "cap": "In real life: a + b"
+  },
+  {
+   "scene": "d2",
+   "say": "Common doubt. Isn't it slow, if the carry has to run through everything? |Yes! With sixty four bits, the last column waits a long time. |That's why fast chips work out the carries in advance. This is called carry look ahead. It needs more gates, but less time.",
+   "cap": "Carry look-ahead: more gates, less time"
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The sum is an XOR. |The carry is an AND. |A full adder also takes a carry. |One plan can be used many times. |A loop tests all cases. |And a good test checks by itself. Next, we build a switch for signals, and fall into a famous trap. On purpose.",
+   "cap": ""
+  }
+ ]
+}
