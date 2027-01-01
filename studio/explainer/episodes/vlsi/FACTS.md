@@ -10,3 +10,4 @@
 - Intel 4004: 2,300 transistors, 10 um, November 1971 (intel.com)
 - FinFET: first volume product at Intel's 22 nm generation, 2011/2012; gate-all-around: Samsung 3 nm, start of production June 2022; high-k gate: Intel 45 nm, 2007 (to be confirmed on the makers' pages before voicing)
 - Our blinker through Yosys (own run): 4 flip-flops and 14 gates (3 NAND, 6 NOR, 2 inverters, 2 XNOR, 1 XOR); simulated with Icarus: counts 0 to 15, light on from 8 to 15, holds with enable 0
+- To confirm before voicing (part 16, 17): mask 4 times larger than the picture on the wafer, largest picture 26 x 33 mm, mask plate 6 inch quartz; wafer 300 mm, 0.775 mm thick; silicon melts at 1414 C; trichlorosilane route; GDSII from the 1970s
