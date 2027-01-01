@@ -31,3 +31,6 @@ Yosys boxes: use ABC with cell library, memory -nomap, fsm -nomap, skip FSM step
 - Run: 60 seconds, 100 MB. Playground: 1,000,000 characters. EPWave: $dumpfile("dump.vcd"), $dumpvars, pop-ups allowed, Get Signals.
 - + adds a file, double click renames, `include for more files; VHDL needs the top entity. Yosys reads only the design side; "Show diagram after run".
 - Share: Private, Public (anyone with the link), Published (in the search). Deleted playgrounds: search deleted:true.
+
+## State (1 January 2027)
+- All 48 parts written, pictures of every scene looked at, every shown result made with the real tools. 237 minutes. The spoken text is frozen from now on (voices are made).
