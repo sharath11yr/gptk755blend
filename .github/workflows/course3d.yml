@@ -80,7 +80,8 @@ jobs:
           python3 course_queue.py info "$EP" props.json > info.json
           node course_thumb.mjs "$EP" thumb.jpg
           python3 course_queue.py videokey "$EP" > video.key
-          gh release upload "course-$EP" "$EP.mp4" info.json thumb.jpg --clobber && gh release upload "course-$EP" video.key --clobber
+          keep() { for n in 1 2 3 4 5; do gh release upload "course-$EP" "$@" --clobber && return 0; sleep $((n * 20)); done; return 1; }  # GitHub sometimes answers 500
+          keep "$EP.mp4" && keep info.json thumb.jpg && keep video.key
   next:   # start the next piece of work at once
     needs: [voice, join]
     if: always()
